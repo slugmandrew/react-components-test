@@ -1,0 +1,27 @@
+trigger:
+- master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  registryUrl: 'https://pkgs.dev.azure.com/FPipe/35ccd448-bcba-462a-b26c-61e3bc6bcc4f/_packaging/internal-releases-test/npm/registry/'
+  packageName: '@formpipe/react-components'
+
+steps:
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '18.x'
+    displayName: 'Install Node.js'
+
+  - script: yarn install
+    displayName: 'Install dependencies'
+
+  - script: yarn build
+    displayName: 'Build project'
+
+  - script: yarn version --minor --message "Upgrade to %s [skip ci]"
+    displayName: 'Bump package version'
+
+  - script: yarn publish --registry $(registryUrl)
+    displayName: 'Publish package'
