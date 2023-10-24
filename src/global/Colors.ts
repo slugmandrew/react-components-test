@@ -1,5 +1,4 @@
 import Color from "color"
-
 /**
  * General memoize function that can be used to cache return values
  */

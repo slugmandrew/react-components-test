@@ -1,6 +1,5 @@
 import React, { FC, forwardRef, HTMLAttributes } from "react"
 import { styled } from "styled-components"
-import { colorLookup, ColorName } from "global/Constants"
 import { colorDarkVariant, colorLightVariant } from "global/Colors"
 import Tippy from "@tippyjs/react"
 
@@ -8,7 +7,7 @@ export interface ButtonProps extends HTMLAttributes<HTMLButtonElement> {
   /**
    * The primary color to apply to this button.
    */
-  color: ColorName
+  color: string
   /**
    * The size of the button. Defaults to 'medium'.
    */
@@ -44,11 +43,11 @@ export interface ButtonProps extends HTMLAttributes<HTMLButtonElement> {
   /**
    * Overrides the icon hover color.
    */
-  $iconHoverColor?: ColorName
+  $iconHoverColor?: string
   /**
    * Overrides the background hover color.
    */
-  backgroundHoverColor?: ColorName
+  backgroundHoverColor?: string
   /**
    * Overrides the button width.
    */
@@ -80,7 +79,7 @@ const Wrapper = styled.button<ButtonProps>`
 
   // lighter variant for the background hover, unless it has been overridden
   &:hover {
-    background-color: ${(props) => (props.backgroundHoverColor ? colorLookup(props.backgroundHoverColor) : colorLightVariant(colorLookup(props.color)))};
+    background-color: ${(props) => (props.backgroundHoverColor ? props.backgroundHoverColor : colorLightVariant(props.color))};
   }
 
   // prevent browsers showing that ugly black border all the time
@@ -90,7 +89,7 @@ const Wrapper = styled.button<ButtonProps>`
 
   // set icon to correct color and size
   svg {
-    color: ${(props) => colorLookup(props.color)};
+    color: ${(props) => props.color};
     ${(props) => props.size === "small" && "font-size: 12px"};
     ${(props) => props.size === "medium" && "font-size: 16px"};
     ${(props) => props.size === "large" && "font-size: 20px"};
@@ -98,7 +97,7 @@ const Wrapper = styled.button<ButtonProps>`
 
   // darker variant for the icon hover, unless it has been overridden (useful to make those gray buttons pop!)
   &:hover svg {
-    color: ${(props) => (props.$iconHoverColor ? colorLookup(props.$iconHoverColor) : colorDarkVariant(colorLookup(props.color)))};
+    color: ${(props) => (props.$iconHoverColor ? props.$iconHoverColor : colorDarkVariant(props.color))};
   }
 
   // various booleans apply optional styles

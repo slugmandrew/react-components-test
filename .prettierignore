@@ -1,0 +1,12 @@
+# Public
+public/static
+
+# Yarn
+.yarn
+yarn.lock
+build
+
+# Misc
+README.md
+.env
+*.d.ts
