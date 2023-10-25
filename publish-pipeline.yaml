@@ -23,5 +23,8 @@ steps:
   - script: yarn version minor
     displayName: 'Bump package version'
 
-  - script: yarn npm publish --registry $(registryUrl)
-    displayName: 'Publish package'
+  - task: Npm@1
+    inputs:
+      command: 'publish'
+      publishRegistry: 'useFeed'
+      publishFeed: '35ccd448-bcba-462a-b26c-61e3bc6bcc4f/57a2b3cd-8f69-4e10-8acf-8c0ce608655e'
