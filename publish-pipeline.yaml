@@ -1,5 +1,5 @@
 trigger:
-- master
+  - master
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -23,5 +23,5 @@ steps:
   - script: yarn version minor
     displayName: 'Bump package version'
 
-  - script: yarn publish --registry $(registryUrl)
+  - script: yarn npm publish --registry $(registryUrl)
     displayName: 'Publish package'
