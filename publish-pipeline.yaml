@@ -20,7 +20,7 @@ steps:
   - script: yarn build
     displayName: 'Build project'
 
-  - script: yarn version --minor --message "Upgrade to %s [skip ci]"
+  - script: yarn version minor
     displayName: 'Bump package version'
 
   - script: yarn publish --registry $(registryUrl)
