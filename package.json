@@ -1,7 +1,11 @@
 {
   "name": "@formpipe/react-components",
   "version": "0.1.0",
+  "description": "Formpipe Shared React Components",
   "packageManager": "yarn@4.0.0",
+  "files": [
+    "dist/*"
+  ],
   "scripts": {
     "build": "vite build"
   },
