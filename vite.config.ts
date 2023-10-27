@@ -15,7 +15,7 @@ export default defineConfig({
     },
     rollupOptions: {
       // mark peer dependencies as external to ensure they are not included in the bundle
-      external: ["react", "react-dom", "styled-components", "color", "@tippyjs/react"], // Mark peer dependencies as external
+      external: ["react", "react-dom", "react/jsx-runtime", "styled-components", "color", "@tippyjs/react"], // Mark peer dependencies as external
       // generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(
         glob.sync("lib/**/*.{ts,tsx}").map((file) => [
