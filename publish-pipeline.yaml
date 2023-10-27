@@ -37,5 +37,6 @@ steps:
         git config --global user.email "PR-Product-Development-DMInternal@formpipe.com"
         git config --global user.name "Azure DevOps Pipeline"
         # Commit new version
+        git checkout master
         git commit -a -m "Bump minor version"
         git push origin master
