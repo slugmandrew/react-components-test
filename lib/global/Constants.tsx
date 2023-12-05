@@ -100,6 +100,10 @@ import {
   faWindowRestore,
   faSave,
   IconDefinition,
+  faHouse,
+  faMemoCircleInfo,
+  faPhoneVolume,
+  faGraduationCap,
 } from "@fortawesome/pro-solid-svg-icons"
 
 export const BASE_URL = "http://localhost:8080/rest/v1/"
@@ -268,6 +272,10 @@ export enum IconType {
   CircleCross = "circle-cross",
   TriangleExclamation = "triangle-exclamation",
   Barcode = "barcode",
+  Home="home",
+  Account = "account",
+  Support = "support",
+  Academy = "academy",
 }
 
 /* Defining a set of icons mapped to names that mean something in DM. Not sure how this will eventually look so this is fine for now */
@@ -487,6 +495,14 @@ export const iconTypeLookup = (type: IconType): IconDefinition => {
       return faChevronsRight
     case IconType.Barcode:
       return faBarcode
+    case IconType.Home:
+      return faHouse
+    case IconType.Account:
+      return faMemoCircleInfo
+    case IconType.Support:
+      return faPhoneVolume
+    case IconType.Academy:
+      return faGraduationCap
 
     default:
       return faInfo // TODO
