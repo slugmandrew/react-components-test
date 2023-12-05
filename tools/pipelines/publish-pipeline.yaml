@@ -1,0 +1,56 @@
+
+pool:
+ vmImage: 'ubuntu-latest'
+  
+
+variables:
+  registryUrl: 'https://pkgs.dev.azure.com/FPipe/05bb94f5-29a7-41a4-ad61-1f98814dd8ce/_packaging/react-components/npm/registry/'
+  packageName: '@formpipe/react-components'
+
+stages:
+  - stage: build_components_package
+    displayName: Build components package
+    jobs:
+    - job: build_job
+      displayName: Build Job
+      
+      steps:
+        - checkout: self
+          submodules: true
+          persistCredentials: true
+
+        - task: DownloadBuildArtifacts@1
+          inputs:
+            buildType: 'specific'
+            project: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce'
+            pipeline: '1630'
+            buildVersionToDownload: 'latest'
+            downloadType: 'single'
+            artifactName: 'react-components'
+            downloadPath: '$(System.ArtifactsDirectory)'     
+        - task: Npm@1
+          inputs:
+            command: 'publish'
+            workingDir: '$(System.ArtifactsDirectory)/react-components'
+            publishRegistry: 'useFeed'
+            publishFeed: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce/6cda486b-29e3-44c4-80a0-33f76149a306'
+        - task: PowerShell@2
+          displayName: 'Bump the version'
+          inputs:
+            targetType: 'inline'
+            script: |
+              $BranchName = "$(Build.SourceBranch)" -replace "refs/heads/"
+              git fetch
+              git checkout $BranchName
+              git config pull.rebase true
+              git pull
+              git config --global user.email "PR-Product-Development-DMInternal@formpipe.com"
+              git config --global user.name "Azure DevOps Pipeline"
+              yarn version minor
+              git add -A .
+              git commit -m "Bump minor package version from pipeline"
+              git push
+            workingDirectory: '$(Build.Repository.LocalPath)'
+
+
+
