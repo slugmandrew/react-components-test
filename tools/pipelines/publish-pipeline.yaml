@@ -29,6 +29,13 @@ stages:
             artifactName: 'react-components'
             downloadPath: '$(System.ArtifactsDirectory)'
             extractTars: true
+        - task: Bash@3
+          inputs:
+            targetType: 'inline'
+            script: |
+              pwd
+              ls -al
+            workingDirectory: '$(System.ArtifactsDirectoy)'
         - task: Npm@1
           inputs:
             command: 'publish'
