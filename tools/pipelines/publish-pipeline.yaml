@@ -24,21 +24,13 @@ stages:
           inputs:
             buildType: 'specific'
             project: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce'
-            pipeline: '1630'
+            pipeline: '1648'
             buildVersionToDownload: 'latest'
             downloadType: 'single'
             artifactName: 'react-components'
             downloadPath: '$(System.ArtifactsDirectory)'
             extractTars: true
-        # - task: Bash@3
-        #   inputs:
-        #     targetType: 'inline'
-        #     script: |
-        #       pwd
-        #       ls -al
-        #       ls -al react-components
-        #       ls -al extracted_tars/react-components
-        #     workingDirectory: '$(System.ArtifactsDirectory)'
+        
         - task: Npm@1
           inputs:
             command: 'publish'
