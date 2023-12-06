@@ -35,6 +35,8 @@ stages:
             script: |
               pwd
               ls -al
+              ls -al react-components
+              ls -al extracted-tars
             workingDirectory: '$(System.ArtifactsDirectory)'
         - task: Npm@1
           inputs:
