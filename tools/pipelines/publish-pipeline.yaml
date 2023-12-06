@@ -35,7 +35,7 @@ stages:
             script: |
               pwd
               ls -al
-            workingDirectory: '$(System.ArtifactsDirectoy)'
+            workingDirectory: '$(System.ArtifactsDirectory)'
         - task: Npm@1
           inputs:
             command: 'publish'
