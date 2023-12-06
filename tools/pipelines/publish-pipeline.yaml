@@ -27,7 +27,8 @@ stages:
             buildVersionToDownload: 'latest'
             downloadType: 'single'
             artifactName: 'react-components'
-            downloadPath: '$(System.ArtifactsDirectory)'     
+            downloadPath: '$(System.ArtifactsDirectory)'
+            extractTars: true
         - task: Npm@1
           inputs:
             command: 'publish'
