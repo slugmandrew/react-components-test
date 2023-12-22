@@ -10,8 +10,8 @@
     "dist/*"
   ],
   "scripts": {
-    "start": "vite dev",
-    "build": "vite build"
+    "start": "yarn dev",
+    "build": "yarn build"
   },
   "dependencies": {
     "@fortawesome/fontawesome-pro": "^6.2.1",
