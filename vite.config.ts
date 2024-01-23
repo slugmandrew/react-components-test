@@ -11,7 +11,7 @@ export default defineConfig({
     lib: {
       entry: resolve(__dirname, "lib/main.ts"),
       name: "FormpipeComponents",
-      formats: ["cjs"],
+      formats: ["es", "cjs"],
     },
     rollupOptions: {
       // mark peer dependencies as external to ensure they are not included in the bundle

@@ -1,10 +1,5 @@
 pool:
  vmImage: 'ubuntu-latest'
-  
-
-variables:
-  registryUrl: 'https://pkgs.dev.azure.com/FPipe/05bb94f5-29a7-41a4-ad61-1f98814dd8ce/_packaging/react-components/npm/registry/'
-  packageName: '@formpipe/react-components'
 
 stages:
   - stage: build_components_package
@@ -12,12 +7,12 @@ stages:
     jobs:
     - job: build_job
       displayName: Build Job
-      
+
       steps:
         - checkout: self
           submodules: true
           persistCredentials: true
-          
+
         - task: Cache@2
           inputs:
               key: 'yarn | $(Agent.OS) | yarn.lock'
@@ -31,25 +26,12 @@ stages:
           inputs:
             versionSpec: '18.x'
           displayName: 'Install Node.js'
-        - task: YarnInstaller@3
-          inputs:
-            versionSpec: '1.22.x'
-            checkLatest: true
-            includePrerelease: true
 
         - script: yarn install
           displayName: 'Install dependencies'
 
         - script: yarn build
           displayName: 'Build project'
-
-        - task: PublishBuildArtifacts@1
-          inputs:
-            PathtoPublish: '$(System.DefaultWorkingDirectory)'
-            ArtifactName: 'react-components'
-            publishLocation: 'Container'
-            StoreAsTar: true
-
 
 
 
