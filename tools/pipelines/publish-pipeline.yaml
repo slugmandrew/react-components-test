@@ -1,5 +1,3 @@
-
-
 pool:
  vmImage: 'ubuntu-latest'
   
@@ -24,7 +22,7 @@ stages:
           inputs:
             buildType: 'specific'
             project: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce'
-            pipeline: '1648'
+            pipeline: '1630'
             buildVersionToDownload: 'latest'
             downloadType: 'single'
             artifactName: 'react-components'
