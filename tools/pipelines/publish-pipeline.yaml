@@ -1,7 +1,6 @@
 pool:
  vmImage: 'ubuntu-latest'
   
-
 variables:
   registryUrl: 'https://pkgs.dev.azure.com/FPipe/05bb94f5-29a7-41a4-ad61-1f98814dd8ce/_packaging/react-components/npm/registry/'
   packageName: '@formpipe/react-components'
@@ -22,7 +21,7 @@ stages:
           inputs:
             buildType: 'specific'
             project: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce'
-            pipeline: '1630'
+            pipeline: '1648'
             buildVersionToDownload: 'latest'
             downloadType: 'single'
             artifactName: 'react-components'
