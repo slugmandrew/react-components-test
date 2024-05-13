@@ -1,4 +1,4 @@
-import { MantineSize, TextInput as MantineTextInput, TextInputProps as MantineTextInputProps } from '@mantine/core';
+import { TextInput as MantineTextInput, TextInputProps as MantineTextInputProps } from '@mantine/core';
 import classes from './textinput.module.css';
 
 type TextInputProps = {
@@ -17,4 +17,3 @@ type TextInputProps = {
     );
   }
  
-  export default {TextInput}

@@ -17,4 +17,3 @@ export const Paper: React.FC<PaperProps> = ({children, p="md", ...props}) => {
     
   );
 }
-export default {Paper} 
