@@ -18,6 +18,7 @@ stages:
           persistCredentials: true
 
         - task: DownloadBuildArtifacts@1
+          displayName: "Download build artifact"
           inputs:
             buildType: 'specific'
             project: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce'
@@ -29,6 +30,7 @@ stages:
             extractTars: true
         
         - task: Npm@1
+          displayName: "Publish to repository"
           inputs:
             command: 'publish'
             workingDir: '$(System.ArtifactsDirectory)/extracted_tars/react-components'
