@@ -1,6 +1,6 @@
 {
   "name": "@formpipe/react-components",
-  "version": "0.45.0",
+  "version": "0.46.0",
   "description": "Formpipe Shared React Components",
   "license": "UNLICENSED",
   "packageManager": "yarn@4.0.0",
