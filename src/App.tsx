@@ -1,16 +1,12 @@
-import { Button } from "../lib/components/Button"
 import { Anchor, ColorSwatch, Group, Space, Text, Title } from "@mantine/core"
-import styled from "styled-components"
 import { colors } from "../lib/global/FormpipeThemeProvider"
+import { Button } from "../lib/components/Button/Button"
 
-const Wrapper = styled.div`
-  padding: 40px;
-`
 const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 
 function App() {
   return (
-    <Wrapper>
+    <div style={{ padding: 40 }}>
       <Title order={1}>Formpipe 💜 React</Title>
       <p>Simple showcase of components while testing</p>
       <Title order={3}>Buttons</Title>
@@ -71,7 +67,7 @@ function App() {
           </Group>
         </div>
       ))}
-    </Wrapper>
+    </div>
   )
 }
 
