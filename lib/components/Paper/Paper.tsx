@@ -1,19 +1,16 @@
-import { Paper as MantinePaper, PaperBaseProps as MantinePaperProps} from '@mantine/core';
-import React, { ReactNode } from 'react';
-import classes from './paper.module.css'
+import { Paper as MantinePaper, PaperBaseProps as MantinePaperProps } from "@mantine/core"
+import React, { ReactNode } from "react"
+import classes from "lib/components/Paper/Paper.module.css"
 
 type PaperProps = {
-  children: ReactNode,
+  children: ReactNode
   p?: string
-} & Pick<MantinePaperProps, "withBorder" | "radius" | "shadow"  >
+} & Pick<MantinePaperProps, "withBorder" | "radius" | "shadow">
 
-
-export const Paper: React.FC<PaperProps> = ({children, p="md", ...props}) => {
-
+export const Paper: React.FC<PaperProps> = ({ children, p = "md", ...props }) => {
   return (
-     <MantinePaper className={classes.paper} p={p} pt="xs" miw="500px" {...props}>
-        {children}
+    <MantinePaper className={classes.paper} p={p} pt="xs" miw="500px" {...props}>
+      {children}
     </MantinePaper>
-    
-  );
+  )
 }
