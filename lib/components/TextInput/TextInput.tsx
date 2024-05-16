@@ -1,5 +1,5 @@
 import { TextInput as MantineTextInput, TextInputProps as MantineTextInputProps } from "@mantine/core"
-import classes from "lib/components/TextInput/Textinput.module.css"
+import classes from "./TextInput.module.css"
 
 type TextInputProps = {
   descriptionProps?: Record<string, any>
