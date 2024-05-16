@@ -1,7 +1,6 @@
 import React from "react"
 import { MantineProvider, MantineThemeOverride } from "@mantine/core"
 import "@mantine/core/styles.css"
-import "./fonts/fonts.css"
 
 export const colors = {
   primary: ["#feeaff", "#f4d2fd", "#e5a4f7", "#d672f1", "#c948ed", "#c12eea", "#be1fea", "#a713d0", "#950bbb", "#8200a4"],
