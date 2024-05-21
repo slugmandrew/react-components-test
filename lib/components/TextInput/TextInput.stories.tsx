@@ -25,7 +25,6 @@ export const Default: Story = {
   },
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)
-
     const emailInput = canvas.getByLabelText('FormpipeUI Text Input', {
       selector: 'input',
     });
@@ -34,6 +33,7 @@ export const Default: Story = {
       delay: 100,
     });
 
+    /** Input should have updated */
     expect(emailInput).toHaveDisplayValue('Formpipe Text Input Default')
   }
 };
@@ -43,9 +43,23 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
+    label: "FormpipeUI Text Input",
     value: 'Formpipe Text Input Disabled',
     disabled: true
   },
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement)
+    const emailInput = canvas.getByLabelText('FormpipeUI Text Input', {
+      selector: 'input',
+    });
+
+    await userEvent.type(emailInput, 'Formpipe Text Input Default', {
+      delay: 100,
+    });
+
+    /** Input should not have updated as it is disabled */
+    expect(emailInput).toHaveDisplayValue('Formpipe Text Input Disabled')
+  }
 };
 
 /**
@@ -55,6 +69,13 @@ export const Placeholder: Story = {
   args: {
     placeholder: 'Test placeholder...',
   },
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement)
+    const emailInput = canvas.getByPlaceholderText('Test placeholder...');
+
+    /** Input value should be null, therefore showing placeholder instead */
+    expect(emailInput).toHaveDisplayValue('')
+  }
 };
 
 /**

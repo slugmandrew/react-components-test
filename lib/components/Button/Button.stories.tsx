@@ -22,7 +22,7 @@ export const Primary: Story = {
   args: {
     size: 'md',
     color: 'primary',
-    children: 'Formpipe Button Primary',
+    children: 'FormpipeUI Button Primary',
   },
 };
 
@@ -33,7 +33,7 @@ export const Secondary: Story = {
   args: {
     size: 'md',
     color: 'secondary',
-    children: 'Formpipe Button Secondary',
+    children: 'FormpipeUI Button Secondary',
   },
 };
 
@@ -44,7 +44,7 @@ export const Light: Story = {
   args: {
     size: 'md',
     color: 'primary',
-    children: 'Formpipe Button Light',
+    children: 'FormpipeUI Button Light',
     variant: 'light'
   },
 };
@@ -55,7 +55,7 @@ export const Light: Story = {
 export const Outlined: Story = {
   args: {
     size: 'md',
-    children: 'Formpipe Button Outlined',
+    children: 'FormpipeUI Button Outlined',
     variant: 'outline'
   },
 };
@@ -67,7 +67,7 @@ export const Subtle: Story = {
   args: {
     size: 'md',
     color: 'primary',
-    children: 'Formpipe Button Subtle',
+    children: 'FormpipeUI Button Subtle',
     variant: 'subtle'
   },
 };
@@ -79,7 +79,7 @@ export const Transparent: Story = {
   args: {
     size: 'md',
     color: 'primary',
-    children: 'Formpipe Button Transparent',
+    children: 'FormpipeUI Button Transparent',
     variant: 'transparent'
   },
 };
@@ -91,7 +91,7 @@ export const White: Story = {
   args: {
     size: 'md',
     color: 'primary',
-    children: 'Formpipe Button White',
+    children: 'FormpipeUI Button White',
     variant: 'white'
   },
 };
@@ -102,7 +102,7 @@ export const White: Story = {
 export const Large: Story = {
   args: {
     size: 'lg',
-    children: 'Formpipe Button Large'
+    children: 'FormpipeUI Button Large'
   },
 };
 
@@ -112,7 +112,7 @@ export const Large: Story = {
 export const Small: Story = {
   args: {
     size: 'sm',
-    children: 'Formpipe Button Small'
+    children: 'FormpipeUI Button Small'
   },
 };
 
@@ -122,6 +122,6 @@ export const Small: Story = {
 export const Compact: Story = {
   args: {
     size: 'compact-md',
-    children: 'Formpipe Button Compact'
+    children: 'FormpipeUI Button Compact'
   },
 };

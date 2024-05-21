@@ -14,7 +14,7 @@ exports[`Components/Button Compact smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Compact
+      FormpipeUI Button Compact
     </span>
   </span>
 </button>
@@ -34,7 +34,7 @@ exports[`Components/Button Large smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Large
+      FormpipeUI Button Large
     </span>
   </span>
 </button>
@@ -55,7 +55,7 @@ exports[`Components/Button Light smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Light
+      FormpipeUI Button Light
     </span>
   </span>
 </button>
@@ -76,7 +76,7 @@ exports[`Components/Button Outlined smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Outlined
+      FormpipeUI Button Outlined
     </span>
   </span>
 </button>
@@ -96,7 +96,7 @@ exports[`Components/Button Primary smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Primary
+      FormpipeUI Button Primary
     </span>
   </span>
 </button>
@@ -116,7 +116,7 @@ exports[`Components/Button Secondary smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Secondary
+      FormpipeUI Button Secondary
     </span>
   </span>
 </button>
@@ -136,7 +136,7 @@ exports[`Components/Button Small smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Small
+      FormpipeUI Button Small
     </span>
   </span>
 </button>
@@ -157,7 +157,7 @@ exports[`Components/Button Subtle smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Subtle
+      FormpipeUI Button Subtle
     </span>
   </span>
 </button>
@@ -178,7 +178,7 @@ exports[`Components/Button Transparent smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button Transparent
+      FormpipeUI Button Transparent
     </span>
   </span>
 </button>
@@ -199,7 +199,7 @@ exports[`Components/Button White smoke-test 1`] = `
 >
   <span class="m_80f1301b mantine-Button-inner">
     <span class="m_811560b9 mantine-Button-label">
-      Formpipe Button White
+      FormpipeUI Button White
     </span>
   </span>
 </button>
