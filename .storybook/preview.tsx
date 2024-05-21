@@ -15,6 +15,10 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    /** Enable docs table of contents */
+    docs: {
+      toc: true,
+    }
   },
   /**
    *  Wrap all stories with the Formpipe mantine theme provider
@@ -26,6 +30,10 @@ const preview: Preview = {
       </FormpipeMantineProvider>
     ),
   ],
+  /**
+   * Enable auto-generated documentation
+   */
+  tags: ['autodocs'],
 }
 
 export default preview

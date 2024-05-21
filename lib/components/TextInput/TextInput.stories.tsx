@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, userEvent, within } from "@storybook/test"
 import { TextInput } from './TextInput';
 
 /**
@@ -20,8 +21,21 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   args: {
-    value: 'Formpipe Text Input Default',
+    label: "FormpipeUI Text Input",
   },
+  play: async ({canvasElement}) => {
+    const canvas = within(canvasElement)
+
+    const emailInput = canvas.getByLabelText('FormpipeUI Text Input', {
+      selector: 'input',
+    });
+
+    await userEvent.type(emailInput, 'Formpipe Text Input Default', {
+      delay: 100,
+    });
+
+    expect(emailInput).toHaveDisplayValue('Formpipe Text Input Default')
+  }
 };
 
 /**
@@ -59,7 +73,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: 'Test placeholder...',
-    labelProps: { label: 'Test Label' }
+    labelProps: { label: 'FormpipeUI Text Input' }
   },
 };
 
@@ -69,6 +83,6 @@ export const WithLabel: Story = {
 export const WithDescription: Story = {
   args: {
     placeholder: 'Test placeholder...',
-    description: 'This is a test description sentence'
+    description: 'This is a test description sentence.'
   },
 };

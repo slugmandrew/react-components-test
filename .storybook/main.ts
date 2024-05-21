@@ -8,7 +8,24 @@ const config: StorybookConfig = {
   stories: ["../src/storybook/*.mdx", "../lib/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
   /** Configure addons, which provide additional functionality */
-  addons: ["@storybook/addon-onboarding", "@storybook/addon-links", "@storybook/addon-essentials", "@chromatic-com/storybook", "@storybook/addon-interactions"],
+  addons: [
+    "@storybook/addon-onboarding",
+    "@storybook/addon-links",
+    "@storybook/addon-essentials",
+    "@chromatic-com/storybook",
+    "@storybook/addon-interactions",
+    {
+      name: '@storybook/addon-storysource',
+      options: {
+        rule: {
+          include: ['../lib', '../src']
+        },
+        loaderOptions: {
+          injectStoryParameters: false,
+        },
+      }
+    }
+  ],
 
   /** Setup Vite as our framework */
   framework: {

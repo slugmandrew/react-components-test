@@ -1,14 +1,14 @@
+import { ReactNode } from "react"
 import type { Meta, StoryObj } from '@storybook/react';
 import { Paper } from './Paper';
 import { Flex, Text } from "@mantine/core"
 
 /** Mock child component */
-const MockChild = () => (
+const MockChild: ReactNode =
   <Flex justify="center" p={10} direction="column">
     <Text size="xl">FormpipeUI Paper</Text>
     <Text size="sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Text>
   </Flex>
-)
 
 /**
  * Formpipe Paper story meta
@@ -29,7 +29,7 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   args: {
-    children: <MockChild />
+    children: MockChild
   },
 };
 
@@ -39,7 +39,7 @@ export const Default: Story = {
 export const WithBorder: Story = {
   args: {
     withBorder: true,
-    children: <MockChild />
+    children: MockChild
   },
 };
 
@@ -50,7 +50,7 @@ export const WithBorderAndRadius: Story = {
   args: {
     withBorder: true,
     radius: 50,
-    children: <MockChild />
+    children: MockChild
   },
 };
 
@@ -61,6 +61,6 @@ export const WithShadow: Story = {
   args: {
     withBorder: true,
     shadow: 'sm',
-    children: <MockChild />
+    children: MockChild
   },
 };
