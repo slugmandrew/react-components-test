@@ -15,7 +15,7 @@ exports[`Components/TextInput Default smoke-test 1`] = `
       <input class="m_8fb7ebe7 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              aria-invalid="false"
-             id="mantine-28s5j8ild"
+             id="mantine-mocked-id"
              value="Formpipe Text Input Default"
       >
     </div>
@@ -41,7 +41,7 @@ exports[`Components/TextInput Disabled smoke-test 1`] = `
              data-disabled="true"
              disabled
              aria-invalid="false"
-             id="mantine-httnvy1va"
+             id="mantine-mocked-id"
              value="Formpipe Text Input Disabled"
       >
     </div>
@@ -70,12 +70,12 @@ exports[`Components/TextInput Error smoke-test 1`] = `
              data-error="true"
              placeholder="Test placeholder..."
              aria-invalid="true"
-             aria-describedby="mantine-xfhksvgnk-error"
-             id="mantine-xfhksvgnk"
+             aria-describedby="mantine-mocked-id"
+             id="mantine-mocked-id"
       >
     </div>
     <p class="m_8f816625 mantine-InputWrapper-error mantine-TextInput-error"
-       id="mantine-xfhksvgnk-error"
+       id="mantine-mocked-id"
     >
       This is a test error message
     </p>
@@ -99,7 +99,7 @@ exports[`Components/TextInput Placeholder smoke-test 1`] = `
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
-             id="mantine-pmsy1lylk"
+             id="mantine-mocked-id"
       >
     </div>
   </div>
@@ -122,7 +122,7 @@ exports[`Components/TextInput WithDescription smoke-test 1`] = `
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
-             id="mantine-jdkmtnaku"
+             id="mantine-mocked-id"
       >
     </div>
   </div>
@@ -151,7 +151,7 @@ exports[`Components/TextInput WithLabel smoke-test 1`] = `
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
-             id="mantine-nytulzfhk"
+             id="mantine-mocked-id"
       >
     </div>
   </div>
