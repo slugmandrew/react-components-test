@@ -16,3 +16,4 @@
 /dist
 
 *storybook.log
+/storybook-static/
