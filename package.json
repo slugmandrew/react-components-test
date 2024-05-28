@@ -12,7 +12,8 @@
   "scripts": {
     "start": "vite dev",
     "build": "vite build",
-    "test-storybook": "test-storybook --watchAll",
+    "test-storybook": "test-storybook",
+    "test-storybook:watch": "test-storybook --watchAll",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
