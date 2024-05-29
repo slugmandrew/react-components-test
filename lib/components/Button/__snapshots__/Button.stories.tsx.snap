@@ -7,13 +7,13 @@ exports[`Components/Button Compact smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-size="compact-md"
         type="button"
         style="--button-height: var(--button-height-compact-md); --button-padding-x: var(--button-padding-x-compact-md); --button-fz: var(--mantine-font-size-md); --button-color: var(--mantine-color-white);"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Compact
     </span>
   </span>
@@ -27,13 +27,13 @@ exports[`Components/Button Large smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-size="lg"
         type="button"
         style="--button-height: var(--button-height-lg); --button-padding-x: var(--button-padding-x-lg); --button-fz: var(--mantine-font-size-lg); --button-color: var(--mantine-color-white);"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Large
     </span>
   </span>
@@ -47,14 +47,14 @@ exports[`Components/Button Light smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="light"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-light); --button-hover: var(--mantine-color-primary-light-hover); --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Light
     </span>
   </span>
@@ -68,14 +68,14 @@ exports[`Components/Button Outlined smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Outlined
     </span>
   </span>
@@ -89,13 +89,13 @@ exports[`Components/Button Primary smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Primary
     </span>
   </span>
@@ -109,13 +109,13 @@ exports[`Components/Button Secondary smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Secondary
     </span>
   </span>
@@ -129,13 +129,13 @@ exports[`Components/Button Small smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-size="sm"
         type="button"
         style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-color: var(--mantine-color-white);"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Small
     </span>
   </span>
@@ -149,14 +149,14 @@ exports[`Components/Button Subtle smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-light-hover); --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Subtle
     </span>
   </span>
@@ -170,14 +170,14 @@ exports[`Components/Button Transparent smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="transparent"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: transparent; --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button Transparent
     </span>
   </span>
@@ -191,14 +191,14 @@ exports[`Components/Button White smoke-test 1`] = `
 <style data-mantine-styles="classes">
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
-<button class="mantine-focus-auto mantine-active m_77c9d27d mantine-Button-root m_87cf2631 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="white"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-white); --button-hover: rgba(252, 252, 252, 1); --button-color: var(--mantine-color-primary-filled); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
-  <span class="m_80f1301b mantine-Button-inner">
-    <span class="m_811560b9 mantine-Button-label">
+  <span class="m_2 mantine-Button-inner">
+    <span class="m_3 mantine-Button-label">
       FormpipeUI Button White
     </span>
   </span>

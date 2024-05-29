@@ -8,20 +8,20 @@ exports[`Components/TextInput Default play-test 1`] = `
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
 <div>
-  <div class="m_46b77525 mantine-InputWrapper-root mantine-TextInput-root">
-    <label class="m_8fdc1311 mantine-InputWrapper-label mantine-TextInput-label"
-           for="mantine-mocked-id"
-           id="mantine-mocked-id"
+  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+    <label class="m_1 mantine-InputWrapper-label mantine-TextInput-label"
+           for="mantine-1"
+           id="mantine-0"
     >
       FormpipeUI Text Input
     </label>
-    <div class="m_6c018570 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
     >
-      <input class="m_8fb7ebe7 mantine-Input-input mantine-TextInput-input"
+      <input class="m_3 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              aria-invalid="false"
-             id="mantine-mocked-id"
+             id="mantine-1"
       >
     </div>
   </div>
@@ -36,23 +36,23 @@ exports[`Components/TextInput Disabled play-test 1`] = `
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
 <div>
-  <div class="m_46b77525 mantine-InputWrapper-root mantine-TextInput-root">
-    <label class="m_8fdc1311 mantine-InputWrapper-label mantine-TextInput-label"
-           for="mantine-mocked-id"
-           id="mantine-mocked-id"
+  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+    <label class="m_1 mantine-InputWrapper-label mantine-TextInput-label"
+           for="mantine-1"
+           id="mantine-0"
     >
       FormpipeUI Text Input
     </label>
-    <div class="m_6c018570 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
          data-disabled="true"
     >
-      <input class="m_8fb7ebe7 mantine-Input-input mantine-TextInput-input"
+      <input class="m_3 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              data-disabled="true"
              disabled
              aria-invalid="false"
-             id="mantine-mocked-id"
+             id="mantine-1"
              value="Formpipe Text Input Disabled"
       >
     </div>
@@ -68,25 +68,25 @@ exports[`Components/TextInput Error smoke-test 1`] = `
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
 <div>
-  <div class="m_46b77525 mantine-InputWrapper-root mantine-TextInput-root"
+  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root"
        data-error="true"
   >
-    <div class="m_6c018570 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
          data-error="true"
          style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
     >
-      <input class="m_8fb7ebe7 mantine-Input-input mantine-TextInput-input"
+      <input class="m_2 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              data-error="true"
              placeholder="Test placeholder..."
              aria-invalid="true"
-             aria-describedby="mantine-mocked-id"
-             id="mantine-mocked-id"
+             aria-describedby="mantine-1"
+             id="mantine-0"
       >
     </div>
-    <p class="m_8f816625 mantine-InputWrapper-error mantine-TextInput-error"
-       id="mantine-mocked-id"
+    <p class="m_3 mantine-InputWrapper-error mantine-TextInput-error"
+       id="mantine-1"
     >
       This is a test error message
     </p>
@@ -102,15 +102,15 @@ exports[`Components/TextInput Placeholder play-test 1`] = `
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
 <div>
-  <div class="m_46b77525 mantine-InputWrapper-root mantine-TextInput-root">
-    <div class="m_6c018570 mantine-Input-wrapper mantine-TextInput-wrapper"
+  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
     >
-      <input class="m_8fb7ebe7 mantine-Input-input mantine-TextInput-input"
+      <input class="m_2 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
-             id="mantine-mocked-id"
+             id="mantine-0"
       >
     </div>
   </div>
@@ -125,15 +125,15 @@ exports[`Components/TextInput WithDescription smoke-test 1`] = `
   @media (max-width: 35.99375em) {.mantine-visible-from-xs {display: none !important;}}@media (min-width: 36em) {.mantine-hidden-from-xs {display: none !important;}}@media (max-width: 47.99375em) {.mantine-visible-from-sm {display: none !important;}}@media (min-width: 48em) {.mantine-hidden-from-sm {display: none !important;}}@media (max-width: 61.99375em) {.mantine-visible-from-md {display: none !important;}}@media (min-width: 62em) {.mantine-hidden-from-md {display: none !important;}}@media (max-width: 74.99375em) {.mantine-visible-from-lg {display: none !important;}}@media (min-width: 75em) {.mantine-hidden-from-lg {display: none !important;}}@media (max-width: 87.99375em) {.mantine-visible-from-xl {display: none !important;}}@media (min-width: 88em) {.mantine-hidden-from-xl {display: none !important;}}
 </style>
 <div>
-  <div class="m_46b77525 mantine-InputWrapper-root mantine-TextInput-root">
-    <div class="m_6c018570 mantine-Input-wrapper mantine-TextInput-wrapper"
+  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
     >
-      <input class="m_8fb7ebe7 mantine-Input-input mantine-TextInput-input"
+      <input class="m_2 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
-             id="mantine-mocked-id"
+             id="mantine-0"
       >
     </div>
   </div>
@@ -154,15 +154,15 @@ exports[`Components/TextInput WithLabel smoke-test 1`] = `
   <div>
     FormpipeUI Text Input
   </div>
-  <div class="m_46b77525 mantine-InputWrapper-root mantine-TextInput-root">
-    <div class="m_6c018570 mantine-Input-wrapper mantine-TextInput-wrapper"
+  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
     >
-      <input class="m_8fb7ebe7 mantine-Input-input mantine-TextInput-input"
+      <input class="m_2 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
-             id="mantine-mocked-id"
+             id="mantine-0"
       >
     </div>
   </div>
