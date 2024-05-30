@@ -64,6 +64,12 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
     .replace(/aria-describedby="([\w-\s]+)"/g, (match, idNames: string) => {
       return `aria-describedby="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
     })
+    .replace(/aria-labelledby="([\w-\s]+)"/g, (match, idNames: string) => {
+      return `aria-labelledby="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
+    })
+    .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
+      return `aria-controls="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
+    })
 }
 
 /**
