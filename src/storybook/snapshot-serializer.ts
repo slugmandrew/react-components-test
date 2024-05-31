@@ -2,8 +2,8 @@
 const jestSerializerHtml = require('jest-serializer-html')
 
 /** Local interface for specifying pattern checking properties */
-interface INameCheckItem {
-  pattern: string
+interface IPatternCheckItem {
+  match: string
   matchCount: number
 }
 
@@ -34,20 +34,20 @@ module.exports = {
  */
 const replaceDynamicIDsAndClassNames = (markup: string): string => {
   /** Define our class name pattern checks */
-  const classNameChecks: INameCheckItem[] = [
-    { pattern: "m_", matchCount: 0, },      /** Mantine dynamic class names */
-    { pattern: "_paper_", matchCount: 0, }, /** Mantine Paper component dynamic class names */
-    { pattern: "sc-", matchCount: 0, },     /** Styled Components dynamic class names */
+  const classNameChecks: IPatternCheckItem[] = [
+    { match: "m_", matchCount: 0, },      /** Mantine dynamic class names */
+    { match: "_paper_", matchCount: 0, }, /** Mantine Paper component dynamic class names */
+    { match: "sc-", matchCount: 0, },     /** Styled Components dynamic class names */
   ]
 
   /** Define our ID name pattern checks */
-  const idNameChecks: INameCheckItem[] = [
-    { pattern: "mantine-", matchCount: 0, } /** Mantine dynamic ID names */
+  const idChecks: IPatternCheckItem[] = [
+    { match: "mantine-", matchCount: 0, } /** Mantine dynamic ID names */
   ]
 
   /** Keep track of ID and class names we've already seen */
   const classNameMap: Record<string, string> = {}
-  const idNameMap: Record<string, string> = {}
+  const idMap: Record<string, string> = {}
 
   return removeMantineStyleTags(markup)
     /** Cycle through classes and replace matching patterns */
@@ -56,26 +56,26 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
     })
     /** Cycle through IDs and replace matching patterns */
     .replace(/id="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `id="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
+      return `id="${replaceDynamicNames(idNames, idMap, idChecks)}"`
     })
     .replace(/for="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `for="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
+      return `for="${replaceDynamicNames(idNames, idMap, idChecks)}"`
     })
     .replace(/aria-describedby="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `aria-describedby="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
+      return `aria-describedby="${replaceDynamicNames(idNames, idMap, idChecks)}"`
     })
     .replace(/aria-labelledby="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `aria-labelledby="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
+      return `aria-labelledby="${replaceDynamicNames(idNames, idMap, idChecks)}"`
     })
     .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `aria-controls="${replaceDynamicNames(idNames, idNameMap, idNameChecks)}"`
+      return `aria-controls="${replaceDynamicNames(idNames, idMap, idChecks)}"`
     })
 }
 
 /**
  * Helper for replacing all dynamically generated names in string for passed checks
  */
-const replaceDynamicNames = (names: string, nameMap: Record<string, string>, nameChecks: INameCheckItem[]) => (
+const replaceDynamicNames = (names: string, nameMap: Record<string, string>, patternChecks: IPatternCheckItem[]) => (
   names
     .split(/\s+/)
     .map((name) => {
@@ -84,9 +84,9 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, nam
         return nameMap[name]
       }
       /** Loop through our defined pattern checks and replace if match */
-      for(let idx = 0; idx < nameChecks.length; idx++) {
-        if (name.startsWith(nameChecks[idx].pattern)) {
-          nameMap[name] = `${nameChecks[idx].pattern}${nameChecks[idx].matchCount++}`
+      for(let idx = 0; idx < patternChecks.length; idx++) {
+        if (name.startsWith(patternChecks[idx].match)) {
+          nameMap[name] = `${patternChecks[idx].match}${patternChecks[idx].matchCount++}`
           return nameMap[name]
         }
       }
