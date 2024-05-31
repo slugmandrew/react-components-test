@@ -9,10 +9,8 @@ const config: StorybookConfig = {
 
   /** Configure addons, which provide additional functionality */
   addons: [
-    "@storybook/addon-onboarding",
     "@storybook/addon-links",
     "@storybook/addon-essentials",
-    "@chromatic-com/storybook",
     "@storybook/addon-interactions",
     {
       name: '@storybook/addon-storysource',
