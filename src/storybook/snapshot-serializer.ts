@@ -49,7 +49,7 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
   const classNameMap: Record<string, string> = {}
   const idNameMap: Record<string, string> = {}
 
-  return markup
+  return removeMantineStyleTags(markup)
     /** Cycle through classes and replace matching patterns */
     .replace(/class="([\w-\s]+)"/g, (match, classNames: string) => {
       return `class="${replaceDynamicNames(classNames, classNameMap, classNameChecks)}"`
@@ -95,3 +95,16 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, nam
     })
     .join(" ")
 )
+
+/**
+ * Helper for removing all Mantine <style> tags from passed markup
+ */
+const removeMantineStyleTags = (markup: string) => {
+  let strippedMarkup = markup
+  while (strippedMarkup.includes("<style data-mantine-styles")) {
+    const mantineStart = strippedMarkup.indexOf("<style data-mantine-styles")
+    const mantineEnd = strippedMarkup.indexOf("</style>", mantineStart)
+    strippedMarkup = strippedMarkup.substring(0, mantineStart) + strippedMarkup.substring(mantineEnd + "</style>".length)
+  }
+  return strippedMarkup
+}
