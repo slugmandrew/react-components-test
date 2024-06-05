@@ -1,0 +1,91 @@
+import { Meta } from "@storybook/blocks";
+import Formpipe from "./assets/Formpipe.png"
+
+<Meta title="Introduction" />
+
+<style>
+  {`
+  .tip {
+    display: inline-block;
+    border-radius: 1em;
+    font-size: 11px;
+    line-height: 12px;
+    font-weight: 700;
+    background: #E7FDD8;
+    color: #66BF3C;
+    padding: 4px 12px;
+    margin-right: 10px;
+    vertical-align: top;
+  }
+
+  .tip-wrapper {
+    font-size: 13px;
+    line-height: 20px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+
+  .tip-wrapper code {
+    font-size: 12px;
+    display: inline-block;
+  }
+
+  .formpipe-logo {
+    float: right;
+    width: 250px;
+  }
+
+
+  `}
+</style>
+
+<img src={Formpipe} alt={"Formpipe Logo"} className={"formpipe-logo"} />
+
+# FormpipeUI - Shared Component Library
+
+## About
+
+This is a component library for Formpipe products. It is built using React and Typescript and is published to Azure Devops as an NPM package.
+
+All components that are provided by the library are included in this storybook, for testing purposes and for
+demonstrating each of the components as they would appear in a real world application.
+
+Browse all component stories by navigating to them in the sidebar.
+
+You can view their code in the `lib/components` directory of the project to learn how they work.
+
+We strive to follow a [**component-driven**](https://componentdriven.org) process, starting with the smallest components and working our way up.
+
+## Dependencies
+
+Any project that consumes this library will need libraries like `react` and `react-dom` installed.
+
+These are peer dependencies and are not included in the package:
+
+* react
+* react-dom
+* styled-components
+* @tippyjs/react
+
+## Workflow
+
+TODO
+
+## How to use
+
+We provide a customised `MantineProvider` in the form of `FormpipeMantineProvider` for you to import and place at the root of your project.
+
+Simply use it as you would use a regular `MantineProvider`, by placing it near the root of your application's component tree:
+
+```tsx
+// App.tsx
+const App = () => (
+  <FormpipeMantineProvider>
+    <div>
+      <FpButton size="lg" variant="filled">
+        Let's do documents!
+      </FpButton>
+    </div>
+  </FormpipeMantineProvider>
+)
+```

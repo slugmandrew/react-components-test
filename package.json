@@ -11,7 +11,11 @@
   ],
   "scripts": {
     "start": "vite dev",
-    "build": "vite build"
+    "build": "vite build",
+    "test-storybook": "test-storybook",
+    "test-storybook:watch": "test-storybook --watchAll",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@fortawesome/fontawesome-pro": "^6.5.2",
@@ -25,8 +29,11 @@
     "@mantine/notifications": "^7.9.1",
     "@tippyjs/react": "4.2.6",
     "color": "^4.2.3",
+    "concurrently": "^8.2.2",
+    "http-server": "^14.1.1",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "wait-on": "^7.2.0"
   },
   "peerDependencies": {
     "@mantine/core": "^7.1.7",
@@ -38,6 +45,15 @@
     "react-dom": "^18.2.0"
   },
   "devDependencies": {
+    "@storybook/addon-essentials": "^8.1.2",
+    "@storybook/addon-interactions": "^8.1.2",
+    "@storybook/addon-links": "^8.1.1",
+    "@storybook/addon-storysource": "^8.1.2",
+    "@storybook/blocks": "^8.1.2",
+    "@storybook/react": "^8.1.2",
+    "@storybook/react-vite": "^8.1.2",
+    "@storybook/test": "^8.1.2",
+    "@storybook/test-runner": "^0.18.1",
     "@types/color": "^3.0.6",
     "@types/node": "^20.12.11",
     "@types/react": "^18.3.2",
@@ -45,6 +61,8 @@
     "@vitejs/plugin-react": "^4.2.1",
     "glob": "^10.3.15",
     "prettier": "3.2.5",
+    "storybook": "^8.1.2",
+    "ts-node": "^10.9.2",
     "typescript": "5.4.5",
     "vite": "^5.2.11",
     "vite-plugin-dts": "^3.9.1"
