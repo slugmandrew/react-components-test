@@ -65,7 +65,7 @@ export const HexColor: Story = {
 };
 
 /**
- *  Empty color should still show the default color
+ *  Empty color should still show the default text color
  */
 export const EmptyColor: Story = {
     args: {
@@ -75,7 +75,7 @@ export const EmptyColor: Story = {
 };
 
 /**
- *  No title still uses space, would not recommend doing this though
+ *  No title still uses space, would not recommend doing this
  */
 export const NoTitle: Story = {
     args: {
