@@ -1,0 +1,118 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/Title Default smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(190, 31, 234);">
+    FormpipeUI
+  </span>
+  Title Example
+</h3>
+`;
+
+exports[`Components/Title EmptyColor smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span>
+    FormpipeUI
+  </span>
+  Title Example
+</h3>
+`;
+
+exports[`Components/Title HexColor smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(0, 255, 255);">
+    FormpipeUI
+  </span>
+  Title Example
+</h3>
+`;
+
+exports[`Components/Title LongTitle smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(190, 31, 234);">
+    FormpipeUI
+  </span>
+  Title Example with a really long title to test how the component handles it
+</h3>
+`;
+
+exports[`Components/Title MantineColor smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(21, 170, 191);">
+    FormpipeUI
+  </span>
+  Title Example
+</h3>
+`;
+
+exports[`Components/Title NoTitle smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(190, 31, 234);">
+  </span>
+</h3>
+`;
+
+exports[`Components/Title OneWord smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(190, 31, 234);">
+    FormpipeUI
+  </span>
+</h3>
+`;
+
+exports[`Components/Title Order smoke-test 1`] = `
+<h1 class="m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  <span style="color: rgb(190, 31, 234);">
+    FormpipeUI
+  </span>
+  Title Example
+</h1>
+`;
+
+exports[`Components/Title Quotation smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(190, 31, 234);">
+    "FormpipeUI
+  </span>
+  Title Example" with quotations
+</h3>
+`;
+
+exports[`Components/Title ThemeColor smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: rgb(121, 22, 248);">
+    FormpipeUI
+  </span>
+  Title Example
+</h3>
+`;
