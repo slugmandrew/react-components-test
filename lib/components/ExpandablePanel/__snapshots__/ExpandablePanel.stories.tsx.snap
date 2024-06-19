@@ -7,7 +7,7 @@ exports[`Components/ExpandablePanel CollapseOnClickAway play-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -47,7 +47,7 @@ exports[`Components/ExpandablePanel CollapseOnClickAway play-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r4v"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -75,7 +75,7 @@ exports[`Components/ExpandablePanel Default play-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -115,7 +115,7 @@ exports[`Components/ExpandablePanel Default play-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r8"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -143,7 +143,7 @@ exports[`Components/ExpandablePanel Disabled play-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -185,7 +185,7 @@ exports[`Components/ExpandablePanel Disabled play-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-rk"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -213,7 +213,7 @@ exports[`Components/ExpandablePanel FixedWidth smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -253,7 +253,7 @@ exports[`Components/ExpandablePanel FixedWidth smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r3b"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -281,7 +281,7 @@ exports[`Components/ExpandablePanel FullWidth smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -321,7 +321,7 @@ exports[`Components/ExpandablePanel FullWidth smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r3n"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -349,7 +349,7 @@ exports[`Components/ExpandablePanel LargeTitle smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h1 class="m_3 mantine-Title-root"
           data-order="1"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -389,7 +389,7 @@ exports[`Components/ExpandablePanel LargeTitle smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r1p"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -417,7 +417,7 @@ exports[`Components/ExpandablePanel LongTitle smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -457,7 +457,7 @@ exports[`Components/ExpandablePanel LongTitle smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r2i"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -485,7 +485,7 @@ exports[`Components/ExpandablePanel NoChildren smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -537,7 +537,7 @@ exports[`Components/ExpandablePanel NoShadow smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -577,7 +577,7 @@ exports[`Components/ExpandablePanel NoShadow smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r10"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -605,7 +605,7 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -672,7 +672,7 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r47"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -700,7 +700,7 @@ exports[`Components/ExpandablePanel WithLargeSubtitle smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h1 class="m_3 mantine-Title-root"
           data-order="1"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -746,7 +746,7 @@ exports[`Components/ExpandablePanel WithLargeSubtitle smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r26"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -774,7 +774,7 @@ exports[`Components/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -820,7 +820,7 @@ exports[`Components/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r2v"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -848,7 +848,7 @@ exports[`Components/ExpandablePanel WithSubtitle smoke-test 1`] = `
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <div class="_titleContainer_1pr4z_1">
+    <div class="c_0">
       <h4 class="m_3 mantine-Title-root"
           data-order="4"
           style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
@@ -894,7 +894,7 @@ exports[`Components/ExpandablePanel WithSubtitle smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r1d"
+      <div class="m_7 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
