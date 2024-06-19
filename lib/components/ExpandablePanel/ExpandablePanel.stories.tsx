@@ -39,6 +39,14 @@ export const Default: Story = {
     /** Panel should be expanded after click on dropdown arrow */
     await userEvent.click(dropdownArrow)
     await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "false")
+
+    /** Wait for expand animation to finish (ensures consistent snapshot) */
+    await waitFor(() => {
+      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
+        "style",
+        "box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;"
+      )
+    })
   }
 }
 
@@ -215,6 +223,14 @@ export const WithActions: Story = {
       expect(screen.queryByLabelText(`${args.title}-panel-popover-content`)).toBeNull()
     })
     args.actions?.forEach((action) => expect(screen.queryByText(`${action.label}`)).toBeNull())
+
+    /** Wait for collapse animation to finish (ensures consistent snapshot) */
+    await waitFor(() => {
+      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
+        "style",
+        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+      )
+    })
   }
 }
 
@@ -239,6 +255,14 @@ export const CollapseOnClickAway: Story = {
     /** Panel should be collapsed after click away */
     await userEvent.click(document.body)
     await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
+
+    /** Wait for collapse animation to finish (ensures consistent snapshot) */
+    await waitFor(() => {
+      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
+        "style",
+        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+      )
+    })
   }
 }
 

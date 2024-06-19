@@ -110,7 +110,7 @@ exports[`Components/ExpandablePanel Default play-test 1`] = `
   <div class
        aria-hidden="false"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s; display: block; height: 0px; overflow: hidden; will-change: height;"
+       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;"
   >
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
