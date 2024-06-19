@@ -1,7 +1,7 @@
 import { ReactNode } from "react"
 import type { Meta, StoryObj } from '@storybook/react'
-import { fn } from '@storybook/test'
-import { ExpandablePanel } from './ExpandablePanel'
+import { expect, fn, userEvent, within, screen, waitFor } from "@storybook/test"
+import { ExpandablePanel } from "./ExpandablePanel"
 import { Flex, Text } from "@mantine/core"
 import { IconType } from "../../global/Constants"
 
@@ -32,6 +32,14 @@ export const Default: Story = {
     children: MockChild,
     width: 600,
   },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const dropdownArrow = canvas.getByLabelText(`${args.title}-panel-button`)
+
+    /** Panel should be expanded after click on dropdown arrow */
+    await userEvent.click(dropdownArrow)
+    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "false")
+  }
 }
 
 /**
@@ -44,6 +52,14 @@ export const Disabled: Story = {
     width: 600,
     disabled: true,
   },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const dropdownArrow = canvas.getByLabelText(`${args.title}-panel-button`)
+
+    /** Panel should not expand after click on dropdown arrow */
+    await userEvent.click(dropdownArrow)
+    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
+  }
 }
 
 /**
@@ -66,7 +82,7 @@ export const WithSubtitle: Story = {
     title: "FormpipeUI Expandable Panel",
     children: MockChild,
     width: 600,
-    subtitle: 'FormpipeUI Expandable Panel Subtitle',
+    subtitle: "FormpipeUI Expandable Panel Subtitle",
   },
 }
 
@@ -91,7 +107,7 @@ export const WithLargeSubtitle: Story = {
     children: MockChild,
     width: 600,
     titleOrder: 1,
-    subtitle: 'FormpipeUI Expandable Panel Subtitle',
+    subtitle: "FormpipeUI Expandable Panel Subtitle",
     subtitleOrder: 3,
   },
 }
@@ -113,7 +129,7 @@ export const LongTitle: Story = {
 export const WithLongSubtitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
-    subtitle: 'FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders',
+    subtitle: "FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
     children: MockChild,
     width: 600,
   },
@@ -154,15 +170,52 @@ export const WithActions: Story = {
       {
         label: "Test Action 1",
         iconType: IconType.Download,
-        callback: fn,
+        callback: fn(),
       },
       {
         label: "Test Action 2",
         iconType: IconType.FileReplace,
-        callback: fn,
+        callback: fn(),
       }
     ]
   },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const popoverButton = canvas.getByLabelText(`${args.title}-panel-popover-button`)
+
+    /** Popover content should be displayed after click on button */
+    await userEvent.click(popoverButton)
+    await waitFor(() => {
+      expect(screen.queryByLabelText(`${args.title}-panel-popover-content`)).toBeTruthy()
+    })
+    args.actions?.forEach((action) => expect(screen.queryByText(`${action.label}`)).toBeTruthy())
+
+    /** Panel should still be collapsed */
+    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
+
+    /** Popover should not be shown after second click on button */
+    await userEvent.click(popoverButton)
+    await waitFor(() => {
+      expect(screen.queryByLabelText(`${args.title}-panel-popover-content`)).toBeNull()
+    })
+    args.actions?.forEach((action) => expect(screen.queryByText(`${action.label}`)).toBeNull())
+
+    /** Popover should reopen on third click */
+    await userEvent.click(popoverButton)
+    await waitFor(() => {
+      expect(screen.queryByLabelText(`${args.title}-panel-popover-content`)).toBeTruthy()
+    })
+    args.actions?.forEach((action) => expect(screen.queryByText(`${action.label}`)).toBeTruthy())
+
+    /** Clicking on action item 1 should invoke callback and close popover */
+    const actionOneItem = screen.getByText(`${args.actions && args.actions[0].label}`)
+    await userEvent.click(actionOneItem)
+    await expect(args.actions && args.actions[0].callback).toHaveBeenCalled()
+    await waitFor(() => {
+      expect(screen.queryByLabelText(`${args.title}-panel-popover-content`)).toBeNull()
+    })
+    args.actions?.forEach((action) => expect(screen.queryByText(`${action.label}`)).toBeNull())
+  }
 }
 
 /**
@@ -175,6 +228,18 @@ export const CollapseOnClickAway: Story = {
     width: 600,
     collapseOnClickAway: true,
   },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement)
+    const dropdownArrow = canvas.getByLabelText(`${args.title}-panel-button`)
+
+    /** Panel should be expanded after click on dropdown arrow */
+    await userEvent.click(dropdownArrow)
+    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "false")
+
+    /** Panel should be collapsed after click away */
+    await userEvent.click(document.body)
+    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
+  }
 }
 
 /**

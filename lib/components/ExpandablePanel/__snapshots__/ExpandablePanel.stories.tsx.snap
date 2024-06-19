@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/ExpandablePanel CollapseOnClickAway smoke-test 1`] = `
+exports[`Components/ExpandablePanel CollapseOnClickAway play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
 >
@@ -41,12 +41,13 @@ exports[`Components/ExpandablePanel CollapseOnClickAway smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
+       style="box-sizing: border-box; opacity: 0; transition: height 200ms ease 0s, opacity 200ms ease 0s; display: block; height: 84px; overflow: hidden; will-change: height;"
   >
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_7 mantine-Flex-root __m__-r4j"
+      <div class="m_7 mantine-Flex-root __m__-r4v"
            style="justify-content: center; flex-direction: column;"
       >
         <p class="mantine-focus-auto m_8 mantine-Text-root"
@@ -67,7 +68,7 @@ exports[`Components/ExpandablePanel CollapseOnClickAway smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ExpandablePanel Default smoke-test 1`] = `
+exports[`Components/ExpandablePanel Default play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
 >
@@ -92,14 +93,14 @@ exports[`Components/ExpandablePanel Default smoke-test 1`] = `
         <svg aria-hidden="true"
              focusable="false"
              data-prefix="fas"
-             data-icon="chevron-down"
-             class="svg-inline--fa fa-chevron-down fa-sm "
+             data-icon="chevron-up"
+             class="svg-inline--fa fa-chevron-up fa-sm "
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 512 512"
         >
           <path fill="currentColor"
-                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+                d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"
           >
           </path>
         </svg>
@@ -107,8 +108,9 @@ exports[`Components/ExpandablePanel Default smoke-test 1`] = `
     </button>
   </div>
   <div class
-       aria-hidden="true"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       aria-hidden="false"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
+       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s; display: block; height: 0px; overflow: hidden; will-change: height;"
   >
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
@@ -134,7 +136,7 @@ exports[`Components/ExpandablePanel Default smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ExpandablePanel Disabled smoke-test 1`] = `
+exports[`Components/ExpandablePanel Disabled play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
 >
@@ -177,6 +179,7 @@ exports[`Components/ExpandablePanel Disabled smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -244,6 +247,7 @@ exports[`Components/ExpandablePanel FixedWidth smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -311,6 +315,7 @@ exports[`Components/ExpandablePanel FullWidth smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -378,6 +383,7 @@ exports[`Components/ExpandablePanel LargeTitle smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -445,6 +451,7 @@ exports[`Components/ExpandablePanel LongTitle smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -512,6 +519,7 @@ exports[`Components/ExpandablePanel NoChildren smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -563,6 +571,7 @@ exports[`Components/ExpandablePanel NoShadow smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -589,7 +598,7 @@ exports[`Components/ExpandablePanel NoShadow smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ExpandablePanel WithActions smoke-test 1`] = `
+exports[`Components/ExpandablePanel WithActions play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
 >
@@ -657,6 +666,7 @@ exports[`Components/ExpandablePanel WithActions smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -730,6 +740,7 @@ exports[`Components/ExpandablePanel WithLargeSubtitle smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -803,6 +814,7 @@ exports[`Components/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class
@@ -876,6 +888,7 @@ exports[`Components/ExpandablePanel WithSubtitle smoke-test 1`] = `
   </div>
   <div class
        aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
     <div class

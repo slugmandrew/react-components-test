@@ -120,7 +120,7 @@ export const ExpandablePanel: FC<TExpandablePanelProps> = ({
                 <FontAwesomeIcon icon={faEllipsisVertical} size="sm" />
               </ActionIcon>
             </Popover.Target>
-            <Popover.Dropdown ref={setPopoverDropdown}>
+            <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`}>
               <List spacing="xs">
                 {actions.map((action) =>
                   <ListItem
@@ -144,7 +144,7 @@ export const ExpandablePanel: FC<TExpandablePanelProps> = ({
         }
       </Group>
 
-      <Collapse in={opened}>
+      <Collapse in={opened} aria-label={`${title}-panel-content`}>
         <Box mt={10}>
           {children}
         </Box>
