@@ -7,7 +7,6 @@ import {
 } from "@mantine/core";
 import {FC} from "react";
 
-
 type TitleProps = {
     title: string
     color?: MantineColor
@@ -15,7 +14,7 @@ type TitleProps = {
 
 export const Title: FC<TitleProps> = ({ title, order = 3, color = "primary" }) => {
     const theme = useMantineTheme()
-    // Get the primary color from the theme and assign it to the color variable if no color is provided
+    // Get the color shade from the theme where applicable
     const parsedColor = parseThemeColor({color, theme}).value
     const [firstWord, ...restOfTheTitle] = title.split(" ");
 
