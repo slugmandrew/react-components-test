@@ -35,10 +35,11 @@ module.exports = {
 const replaceDynamicIDsAndClassNames = (markup: string): string => {
   /** Define our class name pattern checks */
   const classNameChecks: IPatternCheckItem[] = [
-    { match: "m_", matchCount: 0, },      /** Mantine dynamic class names */
-    { match: "__m__-", matchCount: 0, },  /** Mantine dynamic class names */
-    { match: "_paper_", matchCount: 0, }, /** Mantine Paper component dynamic class names */
-    { match: "sc-", matchCount: 0, },     /** Styled Components dynamic class names */
+    { match: "m_", matchCount: 0, },                /** Mantine dynamic class names */
+    { match: "__m__-", matchCount: 0, },            /** Mantine dynamic class names */
+    { match: "_titleContainer_", matchCount: 0, },  /** Expandable Panel component dynamic class names */
+    { match: "_paper_", matchCount: 0, },           /** Mantine Paper component dynamic class names */
+    { match: "sc-", matchCount: 0, },               /** Styled Components dynamic class names */
   ]
 
   /** Define our ID name pattern checks */
