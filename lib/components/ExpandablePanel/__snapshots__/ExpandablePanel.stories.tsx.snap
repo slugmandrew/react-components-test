@@ -1,0 +1,903 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/ExpandablePanel CollapseOnClickAway smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r4j"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel Default smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r8"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel Disabled smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            data-disabled="true"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            disabled
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(184, 184, 184);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-rk"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel FixedWidth smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(18.75rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r3b"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel FullWidth smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r3n"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel LargeTitle smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h1 class="m_3 mantine-Title-root"
+          data-order="1"
+          style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h1>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r1p"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel LongTitle smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r2i"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel NoChildren smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel NoShadow smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r10"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel WithActions smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-popover-button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="mantine-1"
+            id="mantine-0"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+        >
+          <path fill="currentColor"
+                d="M64 360a56 56 0 1 0 0 112 56 56 0 1 0 0-112zm0-160a56 56 0 1 0 0 112 56 56 0 1 0 0-112zM120 96A56 56 0 1 0 8 96a56 56 0 1 0 112 0z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r47"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel WithLargeSubtitle smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h1 class="m_3 mantine-Title-root"
+          data-order="1"
+          style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h1>
+      <h3 class="m_3 mantine-Title-root"
+          data-order="3"
+          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size); color: rgb(173, 181, 189); font-weight: 400;"
+      >
+        FormpipeUI Expandable Panel Subtitle
+      </h3>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r26"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders
+      </h4>
+      <h6 class="m_3 mantine-Title-root"
+          data-order="6"
+          style="--title-fw: var(--mantine-h6-font-weight); --title-lh: var(--mantine-h6-line-height); --title-fz: var(--mantine-h6-font-size); color: rgb(173, 181, 189); font-weight: 400;"
+      >
+        FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders
+      </h6>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r2v"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel WithSubtitle smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
+    <div class="_titleContainer_1pr4z_1">
+      <h4 class="m_3 mantine-Title-root"
+          data-order="4"
+          style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h4>
+      <h6 class="m_3 mantine-Title-root"
+          data-order="6"
+          style="--title-fw: var(--mantine-h6-font-weight); --title-lh: var(--mantine-h6-line-height); --title-fz: var(--mantine-h6-font-size); color: rgb(173, 181, 189); font-weight: 400;"
+      >
+        FormpipeUI Expandable Panel Subtitle
+      </h6>
+    </div>
+    <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+            data-variant="subtle"
+            type="button"
+            aria-label="FormpipeUI Expandable Panel-panel-button"
+            style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+    >
+      <span class="m_6 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fas"
+             data-icon="chevron-down"
+             class="svg-inline--fa fa-chevron-down fa-sm "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+        >
+          <path fill="currentColor"
+                d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </div>
+  <div class
+       aria-hidden="true"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_7 mantine-Flex-root __m__-r1d"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_8 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
