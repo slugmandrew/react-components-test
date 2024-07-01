@@ -1,5 +1,17 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Components/Title CustomThemeColor smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  <span style="color: var(--mantine-color-lightblue-text);">
+    FormpipeUI
+  </span>
+  Title Example
+</h3>
+`;
+
 exports[`Components/Title Default smoke-test 1`] = `
 <h3 class="m_0 mantine-Title-root"
     data-order="3"
@@ -36,6 +48,19 @@ exports[`Components/Title HexColor smoke-test 1`] = `
 </h3>
 `;
 
+exports[`Components/Title HighlightingIndex smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  FormpipeUI
+  <span style="color: var(--mantine-color-primary-text);">
+    Title
+  </span>
+  Example
+</h3>
+`;
+
 exports[`Components/Title LongTitle smoke-test 1`] = `
 <h3 class="m_0 mantine-Title-root"
     data-order="3"
@@ -57,6 +82,15 @@ exports[`Components/Title MantineColor smoke-test 1`] = `
     FormpipeUI
   </span>
   Title Example
+</h3>
+`;
+
+exports[`Components/Title NoHighlighting smoke-test 1`] = `
+<h3 class="m_0 mantine-Title-root"
+    data-order="3"
+    style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+>
+  FormpipeUI Title Example
 </h3>
 `;
 
