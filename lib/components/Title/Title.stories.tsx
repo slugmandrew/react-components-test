@@ -1,5 +1,7 @@
 import {Meta, StoryObj} from "@storybook/react";
 import {Title} from "./Title";
+import {IconType} from "../../global/Constants";
+import {colors} from "../../global/FormpipeThemeProvider";
 
 /**
  * Formpipe Paper story meta
@@ -21,35 +23,23 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
         children: "FormpipeUI Title Example",
-        color: "primary",
-        size: 3,
+        icon: IconType.FileCreate,
         highlightedIndex: 0,
+        color: "primary",
     },
     argTypes: {
         children: {
             control: 'text',
             description: "The title text",
         },
-        color: {
-            control: {
-                type: 'select',
-                options: ['primary', 'secondary', 'lightblue', 'teal', 'green', 'yellowgreen', 'yellow', 'orange', 'red', 'pink']
-            },
-            description: "The color of the title. Can be set to any color or custom color from the Formpipe theme",
+        icon: {
+            control: { type: 'select',  },
+            options: ["None" , ...Object.keys(IconType)],
+            mapping: { None: undefined, ...IconType },
+            description: "The icon to display next to the title",
             table: {
-                type: { summary: `FormpipeColor` },
-            }
-        },
-        size: {
-            control: {
-                type: 'range',
-                min: 1,
-                max: 6
+                type: { summary: 'IconType', detail: Object.values(IconType).toString() },
             },
-            description: "The size of the title from 1 to 6 to display H1 to H6",
-            table: {
-                type: { summary: '1 | 2 | 3 | 4 | 5 | 6' },
-            }
         },
         highlightedIndex: {
             control: {
@@ -58,53 +48,23 @@ export const Default: Story = {
             },
             description: "The index of the word to highlight",
             table: {
-                type: { summary: 'number | null' },
+                type: { summary: 'number' },
+                category: "Highlighting",
             }
         },
+        color: {
+            control: {
+                type: 'select',
+                options: Object.keys(colors).toString()
+            },
+            description: "The color of the highlighted word. Can be set to any color or custom color from the Formpipe theme",
+            table: {
+                type: { summary: `FormpipeColor`, detail: Object.keys(colors).toString() },
+                category: "Highlighting",
+            }
+        },
+
     }
-};
-
-/**
- *  Order of 1 shows the title as a h1
- */
-export const Order: Story = {
-    ...Default,
-    args: {
-        children: "FormpipeUI Title Example",
-        size: 1,
-    },
-};
-
-/**
- *  Color can be set to any color from the theme, default is primary, but here it is set to secondary
- */
-export const ThemeColor: Story = {
-    ...Default,
-    args: {
-        children: "FormpipeUI Title Example",
-        color: "secondary",
-    },
-};
-
-/**
- *  Colors from the theme can be set to any custom color, here it is set to "lightblue"
- */
-export const CustomThemeColor: Story = {
-    ...Default,
-    args: {
-        children: "FormpipeUI Title Example",
-        color: "lightblue",
-    },
-};
-
-/**
- *  Highlighting can be removed by setting the index to `null`
- */
-export const NoHighlighting: Story = {
-    args: {
-        children: "FormpipeUI Title Example",
-        highlightedIndex: null,
-    },
 };
 
 /**
@@ -115,6 +75,51 @@ export const HighlightingIndex: Story = {
     args: {
         children: "FormpipeUI Title Example",
         highlightedIndex: 1,
+    },
+};
+
+/**
+ *  Highlighting can be removed by setting the index to `undefined`
+ */
+export const NoHighlighting: Story = {
+    args: {
+        children: "FormpipeUI Title Example",
+    },
+};
+
+/**
+ *  Color can be set to any color from the theme, default is primary, but here it is set to `secondary`
+ */
+export const ThemeColor: Story = {
+    ...Default,
+    args: {
+        children: "FormpipeUI Title Example",
+        highlightedIndex: 0,
+        color: "secondary",
+    },
+};
+
+/**
+ *  Colors from the theme can be set to any custom color, here it is set to `lightblue`
+ */
+export const CustomThemeColor: Story = {
+    ...Default,
+    args: {
+        children: "FormpipeUI Title Example",
+        highlightedIndex: 0,
+        color: "lightblue",
+    },
+};
+
+/**
+ *  Icon can be set to any icon from the `IconType` enum, here it is set to `ThumbsUp`
+ */
+export const Icon: Story = {
+    ...Default,
+    args: {
+        children: "FormpipeUI Title Example",
+        icon: IconType.ThumbsUp,
+        highlightedIndex: 0,
     },
 };
 
@@ -135,6 +140,7 @@ export const OneWord: Story = {
     ...Default,
     args: {
         children: "FormpipeUI",
+        highlightedIndex: 0,
     },
 };
 
@@ -145,6 +151,7 @@ export const LongTitle: Story = {
     ...Default,
     args: {
         children: "FormpipeUI Title Example with a really long title to test how the component handles it",
+        highlightedIndex: 0,
     },
 };
 
@@ -155,5 +162,6 @@ export const Quotation: Story = {
     ...Default,
     args: {
         children: `"FormpipeUI Title Example" with quotations`,
+        highlightedIndex: 0,
     },
 };
