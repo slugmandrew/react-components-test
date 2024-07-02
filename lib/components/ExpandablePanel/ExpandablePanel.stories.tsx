@@ -29,8 +29,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -56,8 +56,8 @@ export const Default: Story = {
 export const Disabled: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     disabled: true,
   },
   play: async ({ args, canvasElement }) => {
@@ -76,8 +76,8 @@ export const Disabled: Story = {
 export const NoShadow: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     shadow: false,
   },
 }
@@ -88,8 +88,8 @@ export const NoShadow: Story = {
 export const WithSubtitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     subtitle: "FormpipeUI Expandable Panel Subtitle",
   },
 }
@@ -100,8 +100,8 @@ export const WithSubtitle: Story = {
 export const LargeTitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     titleOrder: 1,
   },
 }
@@ -112,8 +112,8 @@ export const LargeTitle: Story = {
 export const WithLargeSubtitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     titleOrder: 1,
     subtitle: "FormpipeUI Expandable Panel Subtitle",
     subtitleOrder: 3,
@@ -126,8 +126,8 @@ export const WithLargeSubtitle: Story = {
 export const LongTitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
   },
 }
 
@@ -138,8 +138,8 @@ export const WithLongSubtitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
     subtitle: "FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
   },
 }
 
@@ -149,6 +149,7 @@ export const WithLongSubtitle: Story = {
 export const FixedWidth: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
     width: "300px",
   },
@@ -160,8 +161,8 @@ export const FixedWidth: Story = {
 export const FullWidth: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     fullWidth: true,
   },
 }
@@ -172,8 +173,8 @@ export const FullWidth: Story = {
 export const WithActions: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     actions: [
       {
         label: "Test Action 1",
@@ -189,7 +190,7 @@ export const WithActions: Story = {
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    const popoverButton = canvas.getByLabelText(`${args.title}-panel-popover-button`)
+    const popoverButton = canvas.getByLabelText(`${args.title}-panel-popover-action`)
 
     /** Popover content should be displayed after click on button */
     await userEvent.click(popoverButton)
@@ -235,13 +236,36 @@ export const WithActions: Story = {
 }
 
 /**
+ *  With Action Buttons story
+ */
+export const WithActionButtons: Story = {
+  args: {
+    title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
+    children: MockChild,
+    actionButtons: [
+      {
+        label: "Button 1",
+        iconType: IconType.Add,
+        callback: fn(),
+      },
+      {
+        label: "Button 2",
+        iconType: IconType.Groups,
+        callback: fn(),
+      }
+    ]
+  },
+}
+
+/**
  *  Collapse On Click Away story
  */
 export const CollapseOnClickAway: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
     children: MockChild,
-    width: 600,
     collapseOnClickAway: true,
   },
   play: async ({ args, canvasElement }) => {
@@ -267,11 +291,47 @@ export const CollapseOnClickAway: Story = {
 }
 
 /**
+ *  With All Options story
+ */
+export const WithAllOptions: Story = {
+  args: {
+    title: "FormpipeUI Expandable Panel",
+    panelIcon: IconType.Modules,
+    children: MockChild,
+    collapseOnClickAway: true,
+    actions: [
+      {
+        label: "Test Action 1",
+        iconType: IconType.Download,
+        callback: fn(),
+      },
+      {
+        label: "Test Action 2",
+        iconType: IconType.FileReplace,
+        callback: fn(),
+      }
+    ],
+    actionButtons: [
+      {
+        label: "Button 1",
+        iconType: IconType.Add,
+        callback: fn(),
+      },
+      {
+        label: "Button 2",
+        iconType: IconType.Groups,
+        callback: fn(),
+      }
+    ]
+  },
+}
+
+/**
  *  No Children story
  */
 export const NoChildren: Story = {
   args: {
     title: "FormpipeUI Expandable Panel",
-    width: 600,
+    panelIcon: IconType.Modules,
   },
 }
