@@ -58,7 +58,7 @@ export const Default: Story = {
             },
             description: "The index of the word to highlight",
             table: {
-                type: { summary: 'number' },
+                type: { summary: 'number | null' },
             }
         },
     }
@@ -98,7 +98,7 @@ export const CustomThemeColor: Story = {
 };
 
 /**
- *  Highlighting can be done by setting the index of the word to highlight
+ *  Highlighting can be removed by setting the index to `null`
  */
 export const NoHighlighting: Story = {
     args: {
@@ -108,7 +108,7 @@ export const NoHighlighting: Story = {
 };
 
 /**
- *  Highlighting can be done by setting the index of the word to highlight
+ *  Highlighting can be moved to any word in the title by setting the index to the word's position starting from 0
  */
 export const HighlightingIndex: Story = {
     ...Default,
