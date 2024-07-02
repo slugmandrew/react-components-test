@@ -12,30 +12,14 @@ const meta = {
     parameters: {
         layout: `padded`,
     },
-} satisfies Meta<typeof Title>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-/**
- *  Default story
- */
-export const Default: Story = {
-    args: {
-        children: "FormpipeUI Title Example",
-        icon: IconType.FileCreate,
-        highlightedIndex: 0,
-        color: "primary",
-    },
     argTypes: {
         children: {
             control: 'text',
             description: "The title text",
         },
         icon: {
-            control: { type: 'select',  },
-            options: ["None" , ...Object.keys(IconType)],
-            mapping: { None: undefined, ...IconType },
+            control: { type: 'select', labels: {"None": undefined} },
+            options: [undefined , ...Object.values(IconType)],
             description: "The icon to display next to the title",
             table: {
                 type: { summary: 'IconType', detail: Object.values(IconType).toString() },
@@ -63,15 +47,37 @@ export const Default: Story = {
                 category: "Highlighting",
             }
         },
+        subtitle: {
+            control: { type: 'boolean'},
+            description: "If the component should display as a subtitle",
+            table: {
+                type: { summary: 'boolean' },
 
+            }
+        },
     }
+} satisfies Meta<typeof Title>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/**
+ *  Default story
+ */
+export const Default: Story = {
+    args: {
+        children: "FormpipeUI Title Example",
+        icon: IconType.FileCreate,
+        highlightedIndex: 0,
+        color: "primary",
+        subtitle: false,
+    },
 };
 
 /**
  *  Highlighting can be moved to any word in the title by setting the index to the word's position starting from 0
  */
 export const HighlightingIndex: Story = {
-    ...Default,
     args: {
         children: "FormpipeUI Title Example",
         highlightedIndex: 1,
@@ -91,7 +97,6 @@ export const NoHighlighting: Story = {
  *  Color can be set to any color from the theme, default is primary, but here it is set to `secondary`
  */
 export const ThemeColor: Story = {
-    ...Default,
     args: {
         children: "FormpipeUI Title Example",
         highlightedIndex: 0,
@@ -103,7 +108,6 @@ export const ThemeColor: Story = {
  *  Colors from the theme can be set to any custom color, here it is set to `lightblue`
  */
 export const CustomThemeColor: Story = {
-    ...Default,
     args: {
         children: "FormpipeUI Title Example",
         highlightedIndex: 0,
@@ -115,7 +119,6 @@ export const CustomThemeColor: Story = {
  *  Icon can be set to any icon from the `IconType` enum, here it is set to `ThumbsUp`
  */
 export const Icon: Story = {
-    ...Default,
     args: {
         children: "FormpipeUI Title Example",
         icon: IconType.ThumbsUp,
@@ -124,10 +127,20 @@ export const Icon: Story = {
 };
 
 /**
+ *  Subtitle will display the title with a smaller font size
+ */
+export const Subtitle: Story = {
+    args: {
+        children: "FormpipeUI Title Example",
+        highlightedIndex: 0,
+        subtitle: true,
+    },
+};
+
+/**
  *  Empty title string
  */
 export const NoTitle: Story = {
-    ...Default,
     args: {
         children: "",
     },
@@ -137,7 +150,6 @@ export const NoTitle: Story = {
  *  One-word will show the whole title in the set color
  */
 export const OneWord: Story = {
-    ...Default,
     args: {
         children: "FormpipeUI",
         highlightedIndex: 0,
@@ -148,7 +160,6 @@ export const OneWord: Story = {
  *  Long titles will be handled the same way as short titles
  */
 export const LongTitle: Story = {
-    ...Default,
     args: {
         children: "FormpipeUI Title Example with a really long title to test how the component handles it",
         highlightedIndex: 0,
@@ -159,7 +170,6 @@ export const LongTitle: Story = {
  *  When the title has quotations, it will be handled the same way as titles without quotations
  */
 export const Quotation: Story = {
-    ...Default,
     args: {
         children: `"FormpipeUI Title Example" with quotations`,
         highlightedIndex: 0,

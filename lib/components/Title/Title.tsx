@@ -1,3 +1,5 @@
+'use client'
+
 import {Title as MantineTitle} from "@mantine/core";
 import {FC} from "react";
 import {colors} from "../../global/FormpipeThemeProvider";
@@ -13,6 +15,7 @@ type TitleProps = {
     icon?: IconType
     highlightedIndex?: number
     color?: FormpipeColor
+    subtitle?: boolean
 }
 
 /**
@@ -21,16 +24,16 @@ type TitleProps = {
  * @param icon - The iconType to display next to the title
  * @param color - The color of the title highlighted text
  * @param highlightedIndex - The index of the word to highlight
+ * @param subtitle - If the title is a subtitle
  */
-export const Title: FC<TitleProps> = ({  children, icon, color = "primary", highlightedIndex }) => {
+export const Title: FC<TitleProps> = ({  children, icon, color = "primary", highlightedIndex, subtitle = false }) => {
     // If an icon is provided, build the icon component
     const iconDef = icon ? iconTypeLookup(icon) : null
     const iconComponent = iconDef ? <FontAwesomeIcon icon={iconDef} size={"2xs"} style={{marginRight: "15px"}} /> : null
 
-
     // If highlighted index is provided as null, no highlighting is done
     if (highlightedIndex === undefined) {
-        return <MantineTitle order={1}>{iconComponent}{children}</MantineTitle>
+        return <MantineTitle order={subtitle ? 2 : 1}>{iconComponent}{children}</MantineTitle>
     }
 
     // Split the title into words
@@ -41,7 +44,7 @@ export const Title: FC<TitleProps> = ({  children, icon, color = "primary", high
     const after = words.slice(highlightedIndex + 1)
 
     return (
-        <MantineTitle order={1}>
+        <MantineTitle order={subtitle ? 2 : 1}>
             {iconComponent}
             {before.length > 0 && `${before.join(" ")} `}
             <span style={{color: `var(--mantine-color-${color}-text)`}}>{highlighted}</span>
