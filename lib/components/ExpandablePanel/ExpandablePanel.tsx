@@ -26,7 +26,7 @@ import { IconType, iconTypeLookup } from "../../global/Constants"
 /**
  * Panel action callback type
  */
-type TPanelAction = {
+type PanelAction = {
   label: string
   iconType: IconType
   callback: () => void
@@ -41,22 +41,19 @@ type TExpandablePanelProps = {
   subtitle?: string
   subtitleOrder?: TitleOrder
   panelIcon: IconType
-  actions?: TPanelAction[]
-  actionButtons?: TPanelAction[]
+  actions?: PanelAction[]
+  actionButtons?: PanelAction[]
   disabled?: boolean
   width?: string | number
   fullWidth?: boolean
   collapseOnClickAway?: boolean
-  shadow?: boolean
 } & PropsWithChildren
 
 /**
  * Expandable Panel
  *
  * @param title - panel title
- * @param titleOrder - number 1 - 6 to indicate which size title should be (h1 - h6)
  * @param subtitle - panel subtitle
- * @param subtitleOrder - number 1 - 6 to indicate which size subtitle should be (h1 - h6)
  * @param panelIcon - panel main icon to be displayed next to title
  * @param actions - panel action callbacks to be displayed in panel popover menu
  * @param actionButtons - buttons displayed on left hand side of panel next to title
@@ -64,14 +61,11 @@ type TExpandablePanelProps = {
  * @param width - desired width of panel, either number or string (i.e. "200px")
  * @param fullWidth - panel will fill 100% width of container
  * @param collapseOnClickAway - panel will collapse when user clicks off
- * @param shadow - panel will have shadow
  * @param children - child node(s)
  */
 export const ExpandablePanel: FC<TExpandablePanelProps> = ({
   title,
-  titleOrder = 5,
   subtitle,
-  subtitleOrder = 6,
   panelIcon,
   actions = [],
   actionButtons= [],
@@ -79,7 +73,6 @@ export const ExpandablePanel: FC<TExpandablePanelProps> = ({
   width= "auto",
   fullWidth = false,
   collapseOnClickAway = false,
-  shadow = true,
   children
 }) => {
   const theme = useMantineTheme()
@@ -100,20 +93,20 @@ export const ExpandablePanel: FC<TExpandablePanelProps> = ({
   }
 
   return (
-    <Card ref={ref} w={fullWidth ? "100%" : width} shadow={shadow ? "md" : ""}>
+    <Card ref={ref} w={fullWidth ? "100%" : width} shadow="md">
       <Group justify="left" wrap="nowrap">
         <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" style={{ marginRight: "20px" }} />
         <Box className={classes.titleContainer}>
-          <Title order={titleOrder}>{title}</Title>
+          <Title order={5}>{title}</Title>
           {subtitle &&
-            <Title order={subtitleOrder} c={theme.colors.gray[5]} fw={400}>
+            <Title order={6} c={theme.colors.gray[5]} fw={400}>
               {subtitle}
             </Title>
           }
         </Box>
         {actionButtons.length > 0 &&
           <Box className={classes.actionButtonsContainer}>
-            {actionButtons.map((actionButton: TPanelAction) =>
+            {actionButtons.map((actionButton: PanelAction) =>
               <Button
                 size="sm"
                 variant="outline"
@@ -126,7 +119,7 @@ export const ExpandablePanel: FC<TExpandablePanelProps> = ({
           </Box>
         }
         <Box className={classes.actionsContainer}>
-          {actions.length > 0 && actions.map((action: TPanelAction) =>
+          {actions.length > 0 && actions.map((action: PanelAction) =>
             <ActionIcon
               onClick={action.callback}
               variant="subtle"

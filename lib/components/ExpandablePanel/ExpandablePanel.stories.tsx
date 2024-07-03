@@ -71,18 +71,6 @@ export const Disabled: Story = {
 }
 
 /**
- *  No Shadow story
- */
-export const NoShadow: Story = {
-  args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
-    shadow: false,
-  },
-}
-
-/**
  *  With Subtitle story
  */
 export const WithSubtitle: Story = {
@@ -91,32 +79,6 @@ export const WithSubtitle: Story = {
     panelIcon: IconType.Modules,
     children: MockChild,
     subtitle: "FormpipeUI Expandable Panel Subtitle",
-  },
-}
-
-/**
- *  Large Title story
- */
-export const LargeTitle: Story = {
-  args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
-    titleOrder: 1,
-  },
-}
-
-/**
- *  With Large Subtitle story
- */
-export const WithLargeSubtitle: Story = {
-  args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
-    titleOrder: 1,
-    subtitle: "FormpipeUI Expandable Panel Subtitle",
-    subtitleOrder: 3,
   },
 }
 
