@@ -5,7 +5,6 @@ import {
   Box,
   Group,
   Title,
-  TitleOrder,
   Text,
   Collapse,
   ActionIcon,
@@ -35,11 +34,9 @@ type PanelAction = {
 /**
  * Expandable Panel Props interface
  */
-type TExpandablePanelProps = {
+type ExpandablePanelProps = {
   title: string
-  titleOrder?: TitleOrder
   subtitle?: string
-  subtitleOrder?: TitleOrder
   panelIcon: IconType
   actions?: PanelAction[]
   actionButtons?: PanelAction[]
@@ -63,7 +60,7 @@ type TExpandablePanelProps = {
  * @param collapseOnClickAway - panel will collapse when user clicks off
  * @param children - child node(s)
  */
-export const ExpandablePanel: FC<TExpandablePanelProps> = ({
+export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   title,
   subtitle,
   panelIcon,
