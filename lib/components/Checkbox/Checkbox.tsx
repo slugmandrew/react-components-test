@@ -1,3 +1,5 @@
+'use client'
+
 import { ChangeEvent, FC } from "react"
 import { Checkbox as MantineCheckbox } from "@mantine/core"
 import classes from './Checkbox.module.css'
