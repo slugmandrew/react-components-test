@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, useState, PropsWithChildren } from "react"
+import { FC, useState, PropsWithChildren, ChangeEvent, useEffect } from "react"
 import {
   Box,
   Group,
@@ -13,7 +13,8 @@ import {
   ListItem,
   Card,
   useMantineTheme,
-  Divider
+  Divider,
+  Checkbox
 } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
@@ -21,6 +22,9 @@ import { faEllipsisVertical, faChevronDown, faChevronUp } from "@fortawesome/pro
 import { Button } from '../Button/Button'
 import classes from "./ExpandablePanel.module.css"
 import { IconType, iconTypeLookup } from "../../global/Constants"
+
+/** Formpipe width type - to be replaced with API version when available */
+type FormpipeWidth = `auto` | `${number}%` | `${number}rem` | `${number}px` | number
 
 /**
  * Panel action callback type
@@ -32,18 +36,21 @@ type PanelAction = {
 }
 
 /**
- * Expandable Panel Props interface
+ * Expandable Panel Props type
  */
 type ExpandablePanelProps = {
   title: string
   subtitle?: string
-  panelIcon: IconType
+  isOpen?: boolean
+  panelIcon?: IconType
   actions?: PanelAction[]
   actionButtons?: PanelAction[]
   disabled?: boolean
-  width?: string | number
-  fullWidth?: boolean
+  width?: FormpipeWidth
   collapseOnClickAway?: boolean
+  showCheckbox?: boolean
+  isChecked?: boolean
+  onCheckboxChange?: (value: boolean) => void
 } & PropsWithChildren
 
 /**
@@ -51,34 +58,43 @@ type ExpandablePanelProps = {
  *
  * @param title - panel title
  * @param subtitle - panel subtitle
+ * @param isOpen - allows parent to set panel open state
  * @param panelIcon - panel main icon to be displayed next to title
  * @param actions - panel action callbacks to be displayed in panel popover menu
  * @param actionButtons - buttons displayed on left hand side of panel next to title
  * @param disabled - panel expansion disabled
  * @param width - desired width of panel, either number or string (i.e. "200px")
- * @param fullWidth - panel will fill 100% width of container
  * @param collapseOnClickAway - panel will collapse when user clicks off
+ * @param showCheckbox - display panel checkbox
+ * @param isChecked - current value of checkbox
+ * @param onCheckboxChange - panel checkbox change callback handler
  * @param children - child node(s)
  */
 export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   title,
   subtitle,
+  isOpen = false,
   panelIcon,
   actions = [],
   actionButtons= [],
   disabled = false,
   width= "auto",
-  fullWidth = false,
   collapseOnClickAway = false,
+  showCheckbox = false,
+  isChecked = false,
+  onCheckboxChange,
   children
 }) => {
   const theme = useMantineTheme()
-  const [opened, { close, toggle }] = useDisclosure(false)
+  const [opened, { open, close, toggle }] = useDisclosure(isOpen)
   const [popoverOpened, { close: closePopover, toggle: togglePopover }] = useDisclosure(false)
   const [popoverControl, setPopoverControl] = useState<HTMLElement | null>(null)
   const [popoverDropdown, setPopoverDropdown] = useState<HTMLElement | null>(null)
   const ref = useClickOutside(() => collapseOnClickAway ? close() : null )
   useClickOutside(() => closePopover(), null, [popoverControl, popoverDropdown] )
+
+  /** Handle updating of isOpen state from external source */
+  useEffect(() => isOpen ? open() : close(), [isOpen])
 
   /**
    * Handle registered action clicks
@@ -89,10 +105,23 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
     closePopover()
   }
 
+  /**
+   * Handle panel selection change event
+   * @param event checkbox change event
+   */
+  const handleSelectChange = (event: ChangeEvent<HTMLInputElement> ) => {
+    onCheckboxChange && onCheckboxChange(event.target.checked)
+  }
+
   return (
-    <Card ref={ref} w={fullWidth ? "100%" : width} shadow="md">
+    <Card ref={ref} w={width} shadow="md">
       <Group justify="left" wrap="nowrap">
-        <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" style={{ marginRight: "20px" }} />
+        {showCheckbox && <Checkbox checked={isChecked} onChange={handleSelectChange} size="14px" mt={-2} />}
+        {panelIcon &&
+          <Box className={classes.panelIconContainer}>
+            <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" />
+          </Box>
+        }
         <Box className={classes.titleContainer}>
           <Title order={5}>{title}</Title>
           {subtitle &&
@@ -107,6 +136,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
               <Button
                 size="sm"
                 variant="outline"
+                color="secondary"
                 aria-label={`${title}-${actionButton.label}-panel-button`}
               >
                 <FontAwesomeIcon icon={iconTypeLookup(actionButton.iconType)} size="sm" style={{marginRight: "10px"}}/>

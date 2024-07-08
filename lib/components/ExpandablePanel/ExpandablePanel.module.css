@@ -1,3 +1,7 @@
+.panelIconContainer {
+    width: 30px;
+}
+
 .titleContainer {
     display: flex;
     flex-direction: column;

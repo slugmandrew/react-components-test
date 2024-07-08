@@ -2,26 +2,11 @@
 
 exports[`Components/ExpandablePanel CollapseOnClickAway play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -93,26 +78,11 @@ exports[`Components/ExpandablePanel CollapseOnClickAway play-test 1`] = `
 
 exports[`Components/ExpandablePanel Default play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -184,26 +154,11 @@ exports[`Components/ExpandablePanel Default play-test 1`] = `
 
 exports[`Components/ExpandablePanel Disabled play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -275,28 +230,89 @@ exports[`Components/ExpandablePanel Disabled play-test 1`] = `
 </div>
 `;
 
-exports[`Components/ExpandablePanel FixedWidth smoke-test 1`] = `
+exports[`Components/ExpandablePanel ExternallyOpened smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: calc(18.75rem * var(--mantine-scale));"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
+    <div class="c_0">
+      <h5 class="m_3 mantine-Title-root"
+          data-order="5"
+          style="--title-fw: var(--mantine-h5-font-weight); --title-lh: var(--mantine-h5-line-height); --title-fz: var(--mantine-h5-font-size);"
       >
-      </path>
-    </svg>
+        FormpipeUI Expandable Panel
+      </h5>
+    </div>
+    <div class="c_1">
+      <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              type="button"
+              aria-label="FormpipeUI Expandable Panel-panel-button"
+              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+      >
+        <span class="m_6 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fas"
+               data-icon="chevron-up"
+               class="svg-inline--fa fa-chevron-up fa-sm "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+          >
+            <path fill="currentColor"
+                  d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class
+       aria-hidden="false"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
+       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;"
+  >
+    <div class="m_7 mantine-Divider-root"
+         data-orientation="horizontal"
+         role="separator"
+         style="margin-top: calc(1.25rem * var(--mantine-scale));"
+    >
+    </div>
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_8 mantine-Flex-root __m__-0"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_9 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_9 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 50%;"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -366,28 +382,89 @@ exports[`Components/ExpandablePanel FixedWidth smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ExpandablePanel FullWidth smoke-test 1`] = `
+exports[`Components/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
+    <div class="c_0">
+      <h5 class="m_3 mantine-Title-root"
+          data-order="5"
+          style="--title-fw: var(--mantine-h5-font-weight); --title-lh: var(--mantine-h5-line-height); --title-fz: var(--mantine-h5-font-size);"
       >
-      </path>
-    </svg>
+        FormpipeUI Expandable Panel
+      </h5>
+    </div>
+    <div class="c_1">
+      <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              type="button"
+              aria-label="FormpipeUI Expandable Panel-panel-button"
+              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+      >
+        <span class="m_6 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fas"
+               data-icon="chevron-down"
+               class="svg-inline--fa fa-chevron-down fa-sm "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+          >
+            <path fill="currentColor"
+                  d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class
+       aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class="m_7 mantine-Divider-root"
+         data-orientation="horizontal"
+         role="separator"
+         style="margin-top: calc(1.25rem * var(--mantine-scale));"
+    >
+    </div>
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_8 mantine-Flex-root __m__-0"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_9 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_9 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel FixedRemWidth smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: calc(30rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -459,26 +536,11 @@ exports[`Components/ExpandablePanel FullWidth smoke-test 1`] = `
 
 exports[`Components/ExpandablePanel LongTitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -550,26 +612,11 @@ exports[`Components/ExpandablePanel LongTitle smoke-test 1`] = `
 
 exports[`Components/ExpandablePanel NoChildren smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -623,28 +670,121 @@ exports[`Components/ExpandablePanel NoChildren smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ExpandablePanel WithActionButtons smoke-test 1`] = `
+exports[`Components/ExpandablePanel Selectable smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
+    <div class="m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
+         data-label-position="right"
+         data-checked="true"
+         style="--checkbox-size: calc(0.875rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-primary-filled); --label-fz: calc(0.875rem * var(--mantine-scale)); --label-lh: calc(0.875rem * var(--mantine-scale)); margin-top: calc(-0.125rem * var(--mantine-scale));"
     >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
+      <div class="m_5 mantine-Checkbox-body">
+        <div class="m_6 mantine-Checkbox-inner"
+             data-label-position="right"
+        >
+          <input class="mantine-focus-auto m_7 mantine-Checkbox-input"
+                 id="mantine-0"
+                 type="checkbox"
+                 checked
+          >
+          <svg viewbox="0 0 10 7"
+               fill="none"
+               xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true"
+               class="m_8 mantine-Checkbox-icon"
+          >
+            <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+            >
+            </path>
+          </svg>
+        </div>
+        <div class="m_9 mantine-Checkbox-labelWrapper">
+        </div>
+      </div>
+    </div>
+    <div class="c_0">
+      <h5 class="m_10 mantine-Title-root"
+          data-order="5"
+          style="--title-fw: var(--mantine-h5-font-weight); --title-lh: var(--mantine-h5-line-height); --title-fz: var(--mantine-h5-font-size);"
       >
-      </path>
-    </svg>
+        FormpipeUI Expandable Panel
+      </h5>
+    </div>
+    <div class="c_1">
+      <button class="mantine-focus-auto mantine-active m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              type="button"
+              aria-label="FormpipeUI Expandable Panel-panel-button"
+              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+      >
+        <span class="m_13 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fas"
+               data-icon="chevron-down"
+               class="svg-inline--fa fa-chevron-down fa-sm "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+          >
+            <path fill="currentColor"
+                  d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class
+       aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class="m_14 mantine-Divider-root"
+         data-orientation="horizontal"
+         role="separator"
+         style="margin-top: calc(1.25rem * var(--mantine-scale));"
+    >
+    </div>
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_15 mantine-Flex-root __m__-0"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_16 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_16 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel WithActionButtons smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -659,7 +799,7 @@ exports[`Components/ExpandablePanel WithActionButtons smoke-test 1`] = `
               data-size="sm"
               type="button"
               aria-label="FormpipeUI Expandable Panel-Button 1-panel-button"
-              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
       >
         <span class="m_6 mantine-Button-inner">
           <span class="m_7 mantine-Button-label">
@@ -687,7 +827,7 @@ exports[`Components/ExpandablePanel WithActionButtons smoke-test 1`] = `
               data-size="sm"
               type="button"
               aria-label="FormpipeUI Expandable Panel-Button 2-panel-button"
-              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
       >
         <span class="m_6 mantine-Button-inner">
           <span class="m_7 mantine-Button-label">
@@ -774,26 +914,11 @@ exports[`Components/ExpandablePanel WithActionButtons smoke-test 1`] = `
 
 exports[`Components/ExpandablePanel WithActions play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -813,14 +938,14 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
           <svg aria-hidden="true"
                focusable="false"
                data-prefix="fas"
-               data-icon="download"
-               class="svg-inline--fa fa-download fa-sm "
+               data-icon="arrow-down"
+               class="svg-inline--fa fa-arrow-down fa-sm "
                role="img"
                xmlns="http://www.w3.org/2000/svg"
-               viewbox="0 0 512 512"
+               viewbox="0 0 384 512"
           >
             <path fill="currentColor"
-                  d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"
+                  d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"
             >
             </path>
           </svg>
@@ -836,14 +961,37 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
           <svg aria-hidden="true"
                focusable="false"
                data-prefix="fas"
-               data-icon="file-arrow-up"
-               class="svg-inline--fa fa-file-arrow-up fa-sm "
+               data-icon="arrow-up"
+               class="svg-inline--fa fa-arrow-up fa-sm "
                role="img"
                xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 384 512"
           >
             <path fill="currentColor"
-                  d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM216 408c0 13.3-10.7 24-24 24s-24-10.7-24-24V305.9l-31 31c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l72-72c9.4-9.4 24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-31-31V408z"
+                  d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+      <button class="mantine-focus-auto mantine-active c_2 m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              type="button"
+              aria-label="FormpipeUI Expandable Panel-Test Action 3-panel-action"
+              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+      >
+        <span class="m_6 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fas"
+               data-icon="trash"
+               class="svg-inline--fa fa-trash fa-sm "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+          >
+            <path fill="currentColor"
+                  d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"
             >
             </path>
           </svg>
@@ -940,44 +1088,77 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
 
 exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
+    <div class="m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
+         data-label-position="right"
+         data-checked="true"
+         style="--checkbox-size: calc(0.875rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-primary-filled); --label-fz: calc(0.875rem * var(--mantine-scale)); --label-lh: calc(0.875rem * var(--mantine-scale)); margin-top: calc(-0.125rem * var(--mantine-scale));"
     >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
+      <div class="m_5 mantine-Checkbox-body">
+        <div class="m_6 mantine-Checkbox-inner"
+             data-label-position="right"
+        >
+          <input class="mantine-focus-auto m_7 mantine-Checkbox-input"
+                 id="mantine-0"
+                 type="checkbox"
+                 checked
+          >
+          <svg viewbox="0 0 10 7"
+               fill="none"
+               xmlns="http://www.w3.org/2000/svg"
+               aria-hidden="true"
+               class="m_8 mantine-Checkbox-icon"
+          >
+            <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+            >
+            </path>
+          </svg>
+        </div>
+        <div class="m_9 mantine-Checkbox-labelWrapper">
+        </div>
+      </div>
+    </div>
     <div class="c_0">
-      <h5 class="m_3 mantine-Title-root"
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fas"
+           data-icon="key"
+           class="svg-inline--fa fa-key fa-sm "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 512 512"
+      >
+        <path fill="currentColor"
+              d="M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17v80c0 13.3 10.7 24 24 24h80c13.3 0 24-10.7 24-24V448h40c13.3 0 24-10.7 24-24V384h40c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+        >
+        </path>
+      </svg>
+    </div>
+    <div class="c_1">
+      <h5 class="m_10 mantine-Title-root"
           data-order="5"
           style="--title-fw: var(--mantine-h5-font-weight); --title-lh: var(--mantine-h5-line-height); --title-fz: var(--mantine-h5-font-size);"
       >
         FormpipeUI Expandable Panel
       </h5>
     </div>
-    <div class="c_1">
-      <button class="mantine-focus-auto mantine-active m_4 mantine-Button-root m_5 mantine-UnstyledButton-root"
+    <div class="c_2">
+      <button class="mantine-focus-auto mantine-active m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
               data-variant="outline"
               data-size="sm"
               type="button"
               aria-label="FormpipeUI Expandable Panel-Button 1-panel-button"
-              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
       >
-        <span class="m_6 mantine-Button-inner">
-          <span class="m_7 mantine-Button-label">
+        <span class="m_13 mantine-Button-inner">
+          <span class="m_14 mantine-Button-label">
             <svg aria-hidden="true"
                  focusable="false"
                  data-prefix="fas"
@@ -997,15 +1178,15 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
           </span>
         </span>
       </button>
-      <button class="mantine-focus-auto mantine-active m_4 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
               data-variant="outline"
               data-size="sm"
               type="button"
               aria-label="FormpipeUI Expandable Panel-Button 2-panel-button"
-              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
       >
-        <span class="m_6 mantine-Button-inner">
-          <span class="m_7 mantine-Button-label">
+        <span class="m_13 mantine-Button-inner">
+          <span class="m_14 mantine-Button-label">
             <svg aria-hidden="true"
                  focusable="false"
                  data-prefix="fas"
@@ -1026,60 +1207,83 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
         </span>
       </button>
     </div>
-    <div class="c_2">
-      <button class="mantine-focus-auto mantine-active c_3 m_8 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+    <div class="c_3">
+      <button class="mantine-focus-auto mantine-active c_4 m_15 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
               data-variant="subtle"
               type="button"
               aria-label="FormpipeUI Expandable Panel-Test Action 1-panel-action"
               style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
       >
-        <span class="m_9 mantine-ActionIcon-icon">
+        <span class="m_16 mantine-ActionIcon-icon">
           <svg aria-hidden="true"
                focusable="false"
                data-prefix="fas"
-               data-icon="download"
-               class="svg-inline--fa fa-download fa-sm "
-               role="img"
-               xmlns="http://www.w3.org/2000/svg"
-               viewbox="0 0 512 512"
-          >
-            <path fill="currentColor"
-                  d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"
-            >
-            </path>
-          </svg>
-        </span>
-      </button>
-      <button class="mantine-focus-auto mantine-active c_3 m_8 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
-              data-variant="subtle"
-              type="button"
-              aria-label="FormpipeUI Expandable Panel-Test Action 2-panel-action"
-              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
-      >
-        <span class="m_9 mantine-ActionIcon-icon">
-          <svg aria-hidden="true"
-               focusable="false"
-               data-prefix="fas"
-               data-icon="file-arrow-up"
-               class="svg-inline--fa fa-file-arrow-up fa-sm "
+               data-icon="arrow-down"
+               class="svg-inline--fa fa-arrow-down fa-sm "
                role="img"
                xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 384 512"
           >
             <path fill="currentColor"
-                  d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM216 408c0 13.3-10.7 24-24 24s-24-10.7-24-24V305.9l-31 31c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l72-72c9.4-9.4 24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-31-31V408z"
+                  d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"
             >
             </path>
           </svg>
         </span>
       </button>
-      <button class="mantine-focus-auto mantine-active m_8 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_4 m_15 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              type="button"
+              aria-label="FormpipeUI Expandable Panel-Test Action 2-panel-action"
+              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+      >
+        <span class="m_16 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fas"
+               data-icon="arrow-up"
+               class="svg-inline--fa fa-arrow-up fa-sm "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 384 512"
+          >
+            <path fill="currentColor"
+                  d="M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2V448c0 17.7 14.3 32 32 32s32-14.3 32-32V141.2L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+      <button class="mantine-focus-auto mantine-active c_4 m_15 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              type="button"
+              aria-label="FormpipeUI Expandable Panel-Test Action 3-panel-action"
+              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+      >
+        <span class="m_16 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fas"
+               data-icon="trash"
+               class="svg-inline--fa fa-trash fa-sm "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+          >
+            <path fill="currentColor"
+                  d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+      <button class="mantine-focus-auto mantine-active m_15 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
               data-variant="subtle"
               type="button"
               aria-label="FormpipeUI Expandable Panel-panel-button"
               style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
       >
-        <span class="m_9 mantine-ActionIcon-icon">
+        <span class="m_16 mantine-ActionIcon-icon">
           <svg aria-hidden="true"
                focusable="false"
                data-prefix="fas"
@@ -1096,18 +1300,18 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
           </svg>
         </span>
       </button>
-      <div class="c_4">
-        <button class="mantine-focus-auto mantine-active m_8 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+      <div class="c_5">
+        <button class="mantine-focus-auto mantine-active m_15 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                 data-variant="subtle"
                 type="button"
                 aria-label="FormpipeUI Expandable Panel-panel-popover-action"
                 aria-haspopup="dialog"
                 aria-expanded="false"
-                aria-controls="mantine-1"
-                id="mantine-0"
+                aria-controls="mantine-2"
+                id="mantine-1"
                 style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
         >
-          <span class="m_9 mantine-ActionIcon-icon">
+          <span class="m_16 mantine-ActionIcon-icon">
             <svg aria-hidden="true"
                  focusable="false"
                  data-prefix="fas"
@@ -1132,7 +1336,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
        aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
   >
-    <div class="m_10 mantine-Divider-root"
+    <div class="m_17 mantine-Divider-root"
          data-orientation="horizontal"
          role="separator"
          style="margin-top: calc(1.25rem * var(--mantine-scale));"
@@ -1141,16 +1345,16 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_11 mantine-Flex-root __m__-0"
+      <div class="m_18 mantine-Flex-root __m__-0"
            style="justify-content: center; flex-direction: column;"
       >
-        <p class="mantine-focus-auto m_12 mantine-Text-root"
+        <p class="mantine-focus-auto m_19 mantine-Text-root"
            data-size="xl"
            style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
         >
           FormpipeUI Expandable Panel Mock Content
         </p>
-        <p class="mantine-focus-auto m_12 mantine-Text-root"
+        <p class="mantine-focus-auto m_19 mantine-Text-root"
            data-size="sm"
            style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
         >
@@ -1164,26 +1368,11 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
 
 exports[`Components/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
-      >
-      </path>
-    </svg>
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"
@@ -1259,28 +1448,105 @@ exports[`Components/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ExpandablePanel WithSubtitle smoke-test 1`] = `
+exports[`Components/ExpandablePanel WithPanelIcon smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: auto;"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
   >
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fas"
-         data-icon="server"
-         class="svg-inline--fa fa-server fa-sm "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 512 512"
-         style="margin-right: 20px;"
-    >
-      <path fill="currentColor"
-            d="M64 32C28.7 32 0 60.7 0 96v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm48 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0zM64 288c-35.3 0-64 28.7-64 64v64c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V352c0-35.3-28.7-64-64-64H64zm280 72a24 24 0 1 1 0 48 24 24 0 1 1 0-48zm56 24a24 24 0 1 1 48 0 24 24 0 1 1 -48 0z"
+    <div class="c_0">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fas"
+           data-icon="key"
+           class="svg-inline--fa fa-key fa-sm "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 512 512"
       >
-      </path>
-    </svg>
+        <path fill="currentColor"
+              d="M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17v80c0 13.3 10.7 24 24 24h80c13.3 0 24-10.7 24-24V448h40c13.3 0 24-10.7 24-24V384h40c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+        >
+        </path>
+      </svg>
+    </div>
+    <div class="c_1">
+      <h5 class="m_3 mantine-Title-root"
+          data-order="5"
+          style="--title-fw: var(--mantine-h5-font-weight); --title-lh: var(--mantine-h5-line-height); --title-fz: var(--mantine-h5-font-size);"
+      >
+        FormpipeUI Expandable Panel
+      </h5>
+    </div>
+    <div class="c_2">
+      <button class="mantine-focus-auto mantine-active m_4 mantine-ActionIcon-root m_5 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              type="button"
+              aria-label="FormpipeUI Expandable Panel-panel-button"
+              style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent; color: rgb(20, 20, 20);"
+      >
+        <span class="m_6 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fas"
+               data-icon="chevron-down"
+               class="svg-inline--fa fa-chevron-down fa-sm "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+          >
+            <path fill="currentColor"
+                  d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <div class
+       aria-hidden="true"
+       aria-label="FormpipeUI Expandable Panel-panel-content"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class="m_7 mantine-Divider-root"
+         data-orientation="horizontal"
+         role="separator"
+         style="margin-top: calc(1.25rem * var(--mantine-scale));"
+    >
+    </div>
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_8 mantine-Flex-root __m__-0"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_9 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          FormpipeUI Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_9 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Components/ExpandablePanel WithSubtitle smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: nowrap;"
+  >
     <div class="c_0">
       <h5 class="m_3 mantine-Title-root"
           data-order="5"

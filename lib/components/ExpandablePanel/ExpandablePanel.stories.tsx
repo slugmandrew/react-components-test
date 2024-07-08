@@ -1,4 +1,5 @@
-import { ReactNode } from "react"
+import { ReactNode, useState } from "react"
+import { Story } from "@storybook/blocks"
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within, screen, waitFor } from "@storybook/test"
 import { ExpandablePanel } from "./ExpandablePanel"
@@ -12,12 +13,160 @@ const MockChild: ReactNode =
     <Text size="sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Text>
   </Flex>
 
+/** Mock Actions */
+const mockActions = [
+  {
+    label: "Test Action 1",
+    iconType: IconType.ArrowDown,
+    callback: fn(),
+  },
+  {
+    label: "Test Action 2",
+    iconType: IconType.ArrowUp,
+    callback: fn(),
+  },
+  {
+    label: "Test Action 3",
+    iconType: IconType.Delete,
+    callback: fn(),
+  }
+]
+
+const mockActionButtons = [
+  {
+    label: "Button 1",
+    iconType: IconType.Add,
+    callback: fn(),
+  },
+  {
+    label: "Button 2",
+    iconType: IconType.Groups,
+    callback: fn(),
+  }
+]
+
 /**
  * Formpipe Expandable Panel story meta
  */
 const meta = {
   title: 'Components/ExpandablePanel',
   component: ExpandablePanel,
+  args: {
+    title: "FormpipeUI Expandable Panel",
+    subtitle: "",
+    isOpen: false,
+    panelIcon: undefined,
+    actions: [],
+    actionButtons: [],
+    disabled: false,
+    width: '100%',
+    collapseOnClickAway: false,
+    showCheckbox: false,
+    isChecked: false,
+    onCheckboxChange: undefined,
+    children: MockChild,
+  },
+  argTypes: {
+    title: {
+      control: { type: 'text' },
+      description: 'Displayed panel title',
+      table: {
+        type: { summary: 'string' },
+      }
+    },
+    subtitle: {
+      control: { type: 'text' },
+      description: 'Displayed panel subtitle, if provided',
+      table: {
+        type: { summary: 'string | undefined' },
+      }
+    },
+    isOpen: {
+      control: { type: 'boolean' },
+      description: 'External control for setting panel open/closed',
+      table: {
+        type: { summary: 'boolean | undefined' },
+      }
+    },
+    panelIcon: {
+      control: { type: 'select', labels: { 'None': undefined } },
+      options: [undefined , ...Object.values(IconType)],
+      description: 'The icon to display next to the title',
+      table: {
+        type: { summary: 'IconType | undefined', detail: Object.values(IconType).toString() },
+      },
+    },
+    actions: {
+      control: { type: 'select'  },
+      description: 'List of action icons to be displayed on the right hand side of panel',
+      options: [undefined, mockActions],
+      table: {
+        type: { summary: 'PanelIcon | undefined' },
+      },
+    },
+    actionButtons: {
+      control: { type: 'select'  },
+      description: 'List of action buttons to be displayed next to panel title',
+      options: [undefined, mockActionButtons],
+      table: {
+        type: { summary: 'PanelIcon | undefined' },
+      },
+    },
+    disabled: {
+      control: { type: 'boolean' },
+      description: 'Is panel open/close functionality disabled',
+      table: {
+        type: { summary: 'boolean | undefined' },
+      }
+    },
+    width: {
+      control: { type: 'select'  },
+      description: 'Defines the width of the panel',
+      options: [undefined, 'auto', '100%', '30rem', '300px', 400],
+      table: {
+        type: { summary: 'FormpipeWidth' }
+      }
+    },
+    collapseOnClickAway: {
+      control: { type: 'boolean' },
+      description: 'Does the panel close when user clicks away',
+      table: {
+        type: { summary: 'boolean | undefined' },
+      }
+    },
+    showCheckbox: {
+      control: { type: 'boolean' },
+      description: 'Does the panel display a checkbox to the left of panel title',
+      table: {
+        type: { summary: 'boolean | undefined' },
+      }
+    },
+    isChecked: {
+      control: { type: 'boolean' },
+      description: 'Is the panel checkbox currently checked',
+      table: {
+        type: { summary: 'boolean | undefined' },
+      }
+    },
+    onCheckboxChange: {
+      description: 'Callback handler for panel checkbox change',
+      table: {
+        type: { summary: '(value: boolean) => void' },
+      }
+    },
+    children: {
+      control: { type: 'select', labels: { 'None': undefined } },
+      options: [undefined , MockChild],
+      description: 'The panel content to be displayed when expanded',
+      table: {
+        type: { summary: 'ReactNode | undefined', },
+      },
+    },
+  },
+  render: (args) => {
+    const [mockIsSelected, setIsMockSelected] = useState<boolean>(args.isChecked ?? false)
+    return <ExpandablePanel {...args} isChecked={mockIsSelected} onCheckboxChange={(value) => setIsMockSelected(value)}/>
+  }
 } satisfies Meta<typeof ExpandablePanel>
 
 export default meta
@@ -27,11 +176,6 @@ type Story = StoryObj<typeof meta>
  *  Default story
  */
 export const Default: Story = {
-  args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
-  },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
     const dropdownArrow = canvas.getByLabelText(`${args.title}-panel-button`)
@@ -55,9 +199,6 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
     disabled: true,
   },
   play: async ({ args, canvasElement }) => {
@@ -75,9 +216,6 @@ export const Disabled: Story = {
  */
 export const WithSubtitle: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
     subtitle: "FormpipeUI Expandable Panel Subtitle",
   },
 }
@@ -88,8 +226,6 @@ export const WithSubtitle: Story = {
 export const LongTitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
-    panelIcon: IconType.Modules,
-    children: MockChild,
   },
 }
 
@@ -100,32 +236,61 @@ export const WithLongSubtitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
     subtitle: "FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
-    panelIcon: IconType.Modules,
-    children: MockChild,
   },
 }
 
 /**
- *  Fixed Width story
+ *  Fixed Pixel Width story
  */
-export const FixedWidth: Story = {
+export const FixedPixelWidth: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
     width: "300px",
   },
 }
 
 /**
- *  Full Width story
+ *  Fixed REM Width story
  */
-export const FullWidth: Story = {
+export const FixedRemWidth: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
-    fullWidth: true,
+    width: "30rem",
+  },
+}
+
+/**
+ *  Fixed % Width story
+ */
+export const FixedPercentWidth: Story = {
+  args: {
+    width: "50%",
+  },
+}
+
+/**
+ * With Panel Icon story
+ */
+export const WithPanelIcon: Story = {
+  args: {
+    panelIcon: IconType.ApiKeys,
+  },
+}
+
+/**
+ *  Selectable story
+ */
+export const Selectable: Story = {
+  args: {
+    showCheckbox: true,
+    isChecked: true
+  },
+}
+
+/**
+ *  Externally Opened story
+ */
+export const ExternallyOpened: Story = {
+  args: {
+    isOpen: true
   },
 }
 
@@ -134,21 +299,7 @@ export const FullWidth: Story = {
  */
 export const WithActions: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
-    actions: [
-      {
-        label: "Test Action 1",
-        iconType: IconType.Download,
-        callback: fn(),
-      },
-      {
-        label: "Test Action 2",
-        iconType: IconType.FileReplace,
-        callback: fn(),
-      }
-    ]
+    actions: mockActions
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -202,21 +353,7 @@ export const WithActions: Story = {
  */
 export const WithActionButtons: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
-    actionButtons: [
-      {
-        label: "Button 1",
-        iconType: IconType.Add,
-        callback: fn(),
-      },
-      {
-        label: "Button 2",
-        iconType: IconType.Groups,
-        callback: fn(),
-      }
-    ]
+    actionButtons: mockActionButtons
   },
 }
 
@@ -225,9 +362,6 @@ export const WithActionButtons: Story = {
  */
 export const CollapseOnClickAway: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
     collapseOnClickAway: true,
   },
   play: async ({ args, canvasElement }) => {
@@ -257,34 +391,12 @@ export const CollapseOnClickAway: Story = {
  */
 export const WithAllOptions: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
-    children: MockChild,
+    panelIcon: IconType.ApiKeys,
     collapseOnClickAway: true,
-    actions: [
-      {
-        label: "Test Action 1",
-        iconType: IconType.Download,
-        callback: fn(),
-      },
-      {
-        label: "Test Action 2",
-        iconType: IconType.FileReplace,
-        callback: fn(),
-      }
-    ],
-    actionButtons: [
-      {
-        label: "Button 1",
-        iconType: IconType.Add,
-        callback: fn(),
-      },
-      {
-        label: "Button 2",
-        iconType: IconType.Groups,
-        callback: fn(),
-      }
-    ]
+    showCheckbox: true,
+    isChecked: true,
+    actions: mockActions,
+    actionButtons: mockActionButtons
   },
 }
 
@@ -293,7 +405,6 @@ export const WithAllOptions: Story = {
  */
 export const NoChildren: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel",
-    panelIcon: IconType.Modules,
+    children: undefined
   },
 }
