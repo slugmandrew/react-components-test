@@ -1,5 +1,3 @@
-'use client'
-
 import {Title as MantineTitle} from "@mantine/core";
 import {FC} from "react";
 import {colors} from "../../global/FormpipeThemeProvider";
