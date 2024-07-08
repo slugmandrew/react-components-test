@@ -1,3 +1,4 @@
+import { useState } from "react"
 import type { Meta, StoryObj } from '@storybook/react';
 import { Checkbox } from './Checkbox';
 
@@ -86,6 +87,10 @@ const meta = {
   parameters: {
     layout: 'centered',
   },
+  render: (args) => {
+    const [mockChecked, setMockChecked] = useState<boolean>(args.checked ?? false)
+    return <Checkbox {...args} checked={mockChecked} onChange={(value) => setMockChecked(value)}/>
+  }
 } satisfies Meta<typeof Checkbox>;
 
 export default meta;
