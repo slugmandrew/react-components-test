@@ -32,6 +32,7 @@ const mockActions = [
   }
 ]
 
+/** Mock Action Buttons */
 const mockActionButtons = [
   {
     label: "Button 1",
@@ -78,45 +79,53 @@ const meta = {
       control: { type: 'text' },
       description: 'Displayed panel subtitle, if provided',
       table: {
-        type: { summary: 'string | undefined' },
+        type: { summary: 'string' },
       }
     },
     isOpen: {
       control: { type: 'boolean' },
       description: 'External control for setting panel open/closed',
       table: {
-        type: { summary: 'boolean | undefined' },
+        type: { summary: 'boolean' },
       }
     },
     panelIcon: {
-      control: { type: 'select', labels: { 'None': undefined } },
+      control: { type: 'select' },
       options: [undefined , ...Object.values(IconType)],
       description: 'The icon to display next to the title',
       table: {
-        type: { summary: 'IconType | undefined', detail: Object.values(IconType).toString() },
+        type: { summary: 'IconType', detail: `[${Object.values(IconType).toString()}]` },
       },
     },
     actions: {
       control: { type: 'select'  },
       description: 'List of action icons to be displayed on the right hand side of panel',
-      options: [undefined, mockActions],
+      options: ["None", "MockActions"],
+      mapping: {
+          None: undefined,
+          MockActions: mockActions
+      },
       table: {
-        type: { summary: 'PanelIcon | undefined' },
+        type: { summary: 'PanelAction[]', detail: `{ label: string, iconType: IconType, callback: () => void }[]` },
       },
     },
     actionButtons: {
       control: { type: 'select'  },
       description: 'List of action buttons to be displayed next to panel title',
-      options: [undefined, mockActionButtons],
+      options: ["None", "MockActionButtons"],
+      mapping: {
+        None: undefined,
+        MockActionButtons: mockActionButtons,
+      },
       table: {
-        type: { summary: 'PanelIcon | undefined' },
+        type: { summary: 'PanelAction[]', detail: `{ label: string, iconType: IconType, callback: () => void }[]` },
       },
     },
     disabled: {
       control: { type: 'boolean' },
       description: 'Is panel open/close functionality disabled',
       table: {
-        type: { summary: 'boolean | undefined' },
+        type: { summary: 'boolean' },
       }
     },
     width: {
@@ -124,42 +133,49 @@ const meta = {
       description: 'Defines the width of the panel',
       options: [undefined, 'auto', '100%', '30rem', '300px', 400],
       table: {
-        type: { summary: 'FormpipeWidth' }
+        type: { summary: 'FormpipeWidth', detail: `"auto" | \`\${number}%\` | \`\${number}px\` | \`\${number}rem\` | number` },
       }
     },
     collapseOnClickAway: {
       control: { type: 'boolean' },
       description: 'Does the panel close when user clicks away',
       table: {
-        type: { summary: 'boolean | undefined' },
+        type: { summary: 'booleans' },
       }
     },
     showCheckbox: {
       control: { type: 'boolean' },
       description: 'Does the panel display a checkbox to the left of panel title',
       table: {
-        type: { summary: 'boolean | undefined' },
+        type: { summary: 'boolean' },
+        category: 'Checkbox'
       }
     },
     isChecked: {
       control: { type: 'boolean' },
       description: 'Is the panel checkbox currently checked',
       table: {
-        type: { summary: 'boolean | undefined' },
+        type: { summary: 'boolean' },
+        category: 'Checkbox'
       }
     },
     onCheckboxChange: {
       description: 'Callback handler for panel checkbox change',
       table: {
         type: { summary: '(value: boolean) => void' },
+        category: 'Checkbox'
       }
     },
     children: {
       control: { type: 'select', labels: { 'None': undefined } },
-      options: [undefined , MockChild],
+      options: ["None" , "MockChild"],
+      mapping: {
+        None: undefined,
+        MockChild: MockChild
+      },
       description: 'The panel content to be displayed when expanded',
       table: {
-        type: { summary: 'ReactNode | undefined', },
+        type: { summary: 'ReactNode', },
       },
     },
   },
