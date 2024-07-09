@@ -12,7 +12,6 @@ import {
   List,
   ListItem,
   Card,
-  useMantineTheme,
   Divider,
   Checkbox
 } from "@mantine/core"
@@ -85,7 +84,6 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   onCheckboxChange,
   children
 }) => {
-  const theme = useMantineTheme()
   const [opened, { open, close, toggle }] = useDisclosure(isOpen)
   const [popoverOpened, { close: closePopover, toggle: togglePopover }] = useDisclosure(false)
   const [popoverControl, setPopoverControl] = useState<HTMLElement | null>(null)
@@ -116,7 +114,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   return (
     <Card ref={ref} w={width} shadow="md">
       <Group justify="left" wrap="nowrap">
-        {showCheckbox && <Checkbox checked={isChecked} onChange={handleSelectChange} size="14px" mt={-2} />}
+        {showCheckbox && <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" mt={-2} />}
         {panelIcon &&
           <Box className={classes.panelIconContainer}>
             <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" />
@@ -125,7 +123,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
         <Box className={classes.titleContainer}>
           <Title order={5}>{title}</Title>
           {subtitle &&
-            <Title order={6} c={theme.colors.gray[5]} fw={400}>
+            <Title order={6} className={classes.subtitle}>
               {subtitle}
             </Title>
           }
@@ -137,6 +135,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                 size="sm"
                 variant="outline"
                 color="secondary"
+                disabled={disabled}
                 aria-label={`${title}-${actionButton.label}-panel-button`}
               >
                 <FontAwesomeIcon icon={iconTypeLookup(actionButton.iconType)} size="sm" style={{marginRight: "10px"}}/>
@@ -152,8 +151,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
               variant="subtle"
               aria-label={`${title}-${action.label}-panel-action`}
               disabled={disabled}
-              c={theme.colors.dark[disabled ? 1 : 9]}
-              className={classes.desktopActions}
+              className={`${classes.desktopActions} ${classes.actionIcon}`}
             >
               <FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" />
             </ActionIcon>
@@ -163,7 +161,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
             variant="subtle"
             aria-label={`${title}-panel-button`}
             disabled={disabled}
-            c={theme.colors.dark[disabled ? 1 : 9]}
+            className={classes.actionIcon}
           >
             <FontAwesomeIcon icon={opened ? faChevronUp : faChevronDown} size="sm" />
           </ActionIcon>
@@ -176,7 +174,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                     variant="subtle"
                     aria-label={`${title}-panel-popover-action`}
                     disabled={disabled}
-                    c={theme.colors.dark[disabled ? 1 : 9]}
+                    className={classes.actionIcon}
                   >
                     <FontAwesomeIcon icon={faEllipsisVertical} size="sm" />
                   </ActionIcon>
@@ -196,7 +194,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                           />
                         }
                       >
-                        <Text size="md" c={theme.colors.gray[6]}>{action.label}</Text>
+                        <Text size="md" className={classes.actionIconText}>{action.label}</Text>
                       </ListItem>
                     )}
                   </List>
