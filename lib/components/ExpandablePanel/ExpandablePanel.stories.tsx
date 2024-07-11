@@ -2,9 +2,11 @@ import { ReactNode, useState } from "react"
 import { Story } from "@storybook/blocks"
 import type { Meta, StoryObj } from '@storybook/react'
 import { expect, fn, userEvent, within, screen, waitFor } from "@storybook/test"
-import { ExpandablePanel } from "./ExpandablePanel"
-import { Flex, Text } from "@mantine/core"
-import { IconType } from "../../global/Constants"
+import { ExpandablePanel, PanelAction } from "./ExpandablePanel"
+import { Select, Flex, Text, Group } from "@mantine/core"
+import { IconType, iconTypeLookup } from "../../global/Constants"
+import { Button } from "../Button/Button"
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 /** Mock child component */
 const MockChild: ReactNode =
@@ -46,6 +48,30 @@ const mockActionButtons = [
   }
 ]
 
+/** Mock centre content with control elements */
+const mockControlsCentreContent: ReactNode =
+  <Group>
+    <Select data={["AND", "OR"]} defaultValue="AND" maw={100} />
+    {mockActionButtons.map((actionButton: PanelAction) =>
+      <Button
+        size="sm"
+        variant="outline"
+        color="secondary"
+        aria-label={`FormpipeUI Expandable Panel-${actionButton.label}-panel-button`}
+      >
+        <FontAwesomeIcon icon={iconTypeLookup(actionButton.iconType)} size="sm" style={{marginRight: "10px"}}/>
+        {actionButton.label}
+      </Button>
+    )}
+  </Group>
+
+/** Mock centre content with text elements */
+const mockTextCentreContent: ReactNode =
+  <Group>
+    <Text>[input 1]</Text>
+    <Text>[document id]</Text>
+  </Group>
+
 /**
  * Formpipe Expandable Panel story meta
  */
@@ -58,7 +84,7 @@ const meta = {
     isOpen: false,
     panelIcon: undefined,
     actions: [],
-    actionButtons: [],
+    panelCentreContent: undefined,
     disabled: false,
     width: '100%',
     collapseOnClickAway: false,
@@ -109,16 +135,17 @@ const meta = {
         type: { summary: 'PanelAction[]', detail: `{ label: string, iconType: IconType, callback: () => void }[]` },
       },
     },
-    actionButtons: {
+    panelCentreContent: {
       control: { type: 'select'  },
-      description: 'List of action buttons to be displayed next to panel title',
-      options: ["None", "MockActionButtons"],
+      description: 'Component to be rendered in centre of panel next to panel title',
+      options: ["None", "MockCentreContentControls", "MockCentreContentText"],
       mapping: {
         None: undefined,
-        MockActionButtons: mockActionButtons,
+        MockCentreContentControls: mockControlsCentreContent,
+        MockCentreContentText: mockTextCentreContent
       },
       table: {
-        type: { summary: 'PanelAction[]', detail: `{ label: string, iconType: IconType, callback: () => void }[]` },
+        type: { summary: 'ReactNode' },
       },
     },
     disabled: {
@@ -365,11 +392,20 @@ export const WithActions: Story = {
 }
 
 /**
- *  With Action Buttons story
+ *  With Panel Central Controls Content story
  */
-export const WithActionButtons: Story = {
+export const WithPanelCentralControlsContent: Story = {
   args: {
-    actionButtons: mockActionButtons
+    panelCentreContent: mockControlsCentreContent
+  },
+}
+
+/**
+ *  With Panel Central Text Content story
+ */
+export const WithPanelCentralTextContent: Story = {
+  args: {
+    panelCentreContent: mockTextCentreContent
   },
 }
 
@@ -412,7 +448,7 @@ export const WithAllOptions: Story = {
     showCheckbox: true,
     isChecked: true,
     actions: mockActions,
-    actionButtons: mockActionButtons
+    panelCentreContent: mockControlsCentreContent
   },
 }
 

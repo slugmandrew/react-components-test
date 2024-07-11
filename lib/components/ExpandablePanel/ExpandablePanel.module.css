@@ -12,12 +12,6 @@
     color: light-dark(var(--mantine-color-dark-1), var(--mantine-color-dark-9));
 }
 
-.actionButtonsContainer {
-    display: flex;
-    justify-content: flex-start;
-    gap: var(--mantine-spacing-lg)
-}
-
 .actionsContainer {
     display: flex;
     flex-direction: row;

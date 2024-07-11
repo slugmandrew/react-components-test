@@ -1,6 +1,6 @@
 'use client'
 
-import { FC, useState, PropsWithChildren, ChangeEvent, useEffect } from "react"
+import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
 import {
   Box,
   Group,
@@ -18,7 +18,6 @@ import {
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faEllipsisVertical, faChevronDown, faChevronUp } from "@fortawesome/pro-solid-svg-icons"
-import { Button } from '../Button/Button'
 import classes from "./ExpandablePanel.module.css"
 import { IconType, iconTypeLookup } from "../../global/Constants"
 
@@ -28,7 +27,7 @@ type FormpipeWidth = `auto` | `${number}%` | `${number}rem` | `${number}px` | nu
 /**
  * Panel action callback type
  */
-type PanelAction = {
+export type PanelAction = {
   label: string
   iconType: IconType
   callback: () => void
@@ -43,7 +42,7 @@ type ExpandablePanelProps = {
   isOpen?: boolean
   panelIcon?: IconType
   actions?: PanelAction[]
-  actionButtons?: PanelAction[]
+  panelCentreContent?: ReactNode
   disabled?: boolean
   width?: FormpipeWidth
   collapseOnClickAway?: boolean
@@ -60,7 +59,7 @@ type ExpandablePanelProps = {
  * @param isOpen - allows parent to set panel open state
  * @param panelIcon - panel main icon to be displayed next to title
  * @param actions - panel action callbacks to be displayed in panel popover menu
- * @param actionButtons - buttons displayed on left hand side of panel next to title
+ * @param panelCentreContent - component to be rendered in centre of panel, next to title
  * @param disabled - panel expansion disabled
  * @param width - desired width of panel, either number or string (i.e. "200px")
  * @param collapseOnClickAway - panel will collapse when user clicks off
@@ -75,7 +74,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   isOpen = false,
   panelIcon,
   actions = [],
-  actionButtons= [],
+  panelCentreContent,
   disabled = false,
   width= "auto",
   collapseOnClickAway = false,
@@ -128,22 +127,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
             </Title>
           }
         </Box>
-        {actionButtons.length > 0 &&
-          <Box className={classes.actionButtonsContainer}>
-            {actionButtons.map((actionButton: PanelAction) =>
-              <Button
-                size="sm"
-                variant="outline"
-                color="secondary"
-                disabled={disabled}
-                aria-label={`${title}-${actionButton.label}-panel-button`}
-              >
-                <FontAwesomeIcon icon={iconTypeLookup(actionButton.iconType)} size="sm" style={{marginRight: "10px"}}/>
-                {actionButton.label}
-              </Button>
-            )}
-          </Box>
-        }
+        {panelCentreContent}
         <Box className={classes.actionsContainer}>
           {actions.length > 0 && actions.map((action: PanelAction) =>
             <ActionIcon
