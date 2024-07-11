@@ -1,6 +1,7 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from '@storybook/react';
 import { Checkbox } from './Checkbox';
+import { colors } from "../../global/FormpipeThemeProvider";
 
 /**
  * Formpipe Checkbox story meta
@@ -37,14 +38,14 @@ const meta = {
       control: { type: "color" },
       description: 'Input background color in checked state',
       table: {
-        type: { summary: "FormpipeColor" }
+        type: { summary: "FormpipeColor", detail: Object.keys(colors).toString() }
       }
     },
     label: {
       control: { type: 'text' },
       description: "Label text for checkbox",
       table: {
-        type: { summary: "string | undefined" }
+        type: { summary: "string" }
       }
     },
     labelPosition: {
@@ -59,14 +60,14 @@ const meta = {
       control: { type: 'text' },
       description: "Description text for checkbox",
       table: {
-        type: { summary: "string | undefined" }
+        type: { summary: "string" }
       }
     },
     error: {
       control: { type: 'text' },
       description: "Error message text for checkbox",
       table: {
-        type: { summary: "string | undefined" }
+        type: { summary: "string" }
       }
     },
     size: {
@@ -74,19 +75,26 @@ const meta = {
       description: "Error message text for checkbox",
       options: [undefined, 'xs', 'md', 'lg', 'xl', '20px'],
       table: {
-        type: { summary: "FormpipeSize | undefined" }
+        type: { summary: "FormpipeSize", detail: `'xs' | 'md' | 'lg' | 'xl' | string` }
       }
     },
     onChange: {
       description: "Callback handler for input state changes",
       table: {
-        type: { summary: "(value: boolean) => void"}
+        type: { summary: "(value: boolean) => void" }
       }
     }
   },
   parameters: {
-    layout: 'centered',
+    layout: 'padded',
   },
+  decorators: [
+    (Story) => (
+      <div style={{ margin: 10 }}>
+        <Story />
+      </div>
+    ),
+  ],
   render: (args) => {
     const [mockChecked, setMockChecked] = useState<boolean>(args.checked ?? false)
     return <Checkbox {...args} checked={mockChecked} onChange={(value) => setMockChecked(value)}/>
