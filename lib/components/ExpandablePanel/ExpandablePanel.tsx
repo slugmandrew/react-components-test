@@ -3,7 +3,6 @@
 import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
 import {
   Box,
-  Group,
   Title,
   Text,
   Collapse,
@@ -13,7 +12,7 @@ import {
   ListItem,
   Card,
   Divider,
-  Checkbox
+  Checkbox, Grid
 } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
@@ -112,82 +111,92 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
 
   return (
     <Card ref={ref} w={width} shadow="md">
-      <Group justify="left" wrap="nowrap">
-        {showCheckbox && <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" mt={-2} />}
-        {panelIcon &&
-          <Box className={classes.panelIconContainer}>
-            <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" />
-          </Box>
+      <Grid grow>
+        {showCheckbox &&
+          <Grid.Col span="content" style={{ maxWidth: "35px" }}>
+            <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
+          </Grid.Col>
         }
-        <Box className={classes.titleContainer}>
+        {panelIcon &&
+          <Grid.Col span="content" style={{ maxWidth: "35px" }}>
+            <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" />
+          </Grid.Col>
+        }
+        <Grid.Col span="content">
           <Title order={5}>{title}</Title>
           {subtitle &&
             <Title order={6} className={classes.subtitle}>
               {subtitle}
             </Title>
           }
-        </Box>
-        {panelCentreContent}
-        <Box className={classes.actionsContainer}>
-          {actions.length > 0 && actions.map((action: PanelAction) =>
+        </Grid.Col>
+        {panelCentreContent &&
+          <Grid.Col span="content" >
+            {panelCentreContent}
+          </Grid.Col>
+        }
+        <Grid.Col span="content">
+          <Box className={classes.actionsContainer}>
+            {actions.length > 0 && actions.map((action: PanelAction) =>
+              <ActionIcon
+                onClick={action.callback}
+                variant="subtle"
+                aria-label={`${title}-${action.label}-panel-action`}
+                disabled={disabled}
+                className={`${classes.desktopActions} ${classes.actionIcon}`}
+              >
+                <FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" />
+              </ActionIcon>
+            )}
             <ActionIcon
-              onClick={action.callback}
+              onClick={toggle}
               variant="subtle"
-              aria-label={`${title}-${action.label}-panel-action`}
+              aria-label={`${title}-panel-button`}
               disabled={disabled}
-              className={`${classes.desktopActions} ${classes.actionIcon}`}
+              className={classes.actionIcon}
             >
-              <FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" />
+              <FontAwesomeIcon icon={opened ? faChevronUp : faChevronDown} size="sm" />
             </ActionIcon>
-          )}
-          <ActionIcon
-            onClick={toggle}
-            variant="subtle"
-            aria-label={`${title}-panel-button`}
-            disabled={disabled}
-            className={classes.actionIcon}
-          >
-            <FontAwesomeIcon icon={opened ? faChevronUp : faChevronDown} size="sm" />
-          </ActionIcon>
-          {actions.length > 0 &&
-            <Box className={classes.mobileActions}>
-              <Popover opened={popoverOpened} closeOnClickOutside position="bottom" withArrow shadow="md">
-                <Popover.Target ref={setPopoverControl}>
-                  <ActionIcon
-                    onClick={togglePopover}
-                    variant="subtle"
-                    aria-label={`${title}-panel-popover-action`}
-                    disabled={disabled}
-                    className={classes.actionIcon}
-                  >
-                    <FontAwesomeIcon icon={faEllipsisVertical} size="sm" />
-                  </ActionIcon>
-                </Popover.Target>
-                <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`}>
-                  <List spacing="xs">
-                    {actions.map((action) =>
-                      <ListItem
-                        key={action.label}
-                        onClick={() => handleActionClick(action.callback)}
-                        className={classes.actionItem}
-                        icon={
-                          <FontAwesomeIcon
-                            icon={iconTypeLookup(action.iconType)}
-                            size="sm"
-                            className={classes.actionItemIcon}
-                          />
-                        }
-                      >
-                        <Text size="md" className={classes.actionIconText}>{action.label}</Text>
-                      </ListItem>
-                    )}
-                  </List>
-                </Popover.Dropdown>
-              </Popover>
-            </Box>
-          }
-        </Box>
-      </Group>
+            {actions.length > 0 &&
+              <Box className={classes.mobileActions}>
+                <Popover opened={popoverOpened} closeOnClickOutside position="bottom" withArrow shadow="md">
+                  <Popover.Target ref={setPopoverControl}>
+                    <ActionIcon
+                      onClick={togglePopover}
+                      variant="subtle"
+                      aria-label={`${title}-panel-popover-action`}
+                      disabled={disabled}
+                      className={classes.actionIcon}
+                    >
+                      <FontAwesomeIcon icon={faEllipsisVertical} size="sm" />
+                    </ActionIcon>
+                  </Popover.Target>
+                  <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`}>
+                    <List spacing="xs">
+                      {actions.map((action) =>
+                        <ListItem
+                          key={action.label}
+                          onClick={() => handleActionClick(action.callback)}
+                          className={classes.actionItem}
+                          icon={
+                            <FontAwesomeIcon
+                              icon={iconTypeLookup(action.iconType)}
+                              size="sm"
+                              className={classes.actionItemIcon}
+                            />
+                          }
+                        >
+                          <Text size="md" className={classes.actionIconText}>{action.label}</Text>
+                        </ListItem>
+                      )}
+                    </List>
+                  </Popover.Dropdown>
+                </Popover>
+              </Box>
+            }
+          </Box>
+        </Grid.Col>
+      </Grid>
 
       <Collapse in={opened} aria-label={`${title}-panel-content`}>
         <Divider mt={20} />
