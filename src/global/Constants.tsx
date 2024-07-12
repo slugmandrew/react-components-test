@@ -99,67 +99,12 @@ import {
   faWindowMinimize,
   faWindowRestore,
   faSave,
-  IconDefinition,
   faHouse,
   faMemoCircleInfo,
   faPhoneVolume,
   faGraduationCap,
-} from "@fortawesome/pro-solid-svg-icons"
-
-export const BASE_URL = "http://localhost:8080/rest/v1/"
-export const FeContextPath = "/dm"
-
-export const METHODS = {
-  GET: "get",
-  POST: "post",
-  DELETE: "delete",
-  PUT: "put",
-}
-
-export const RestApiDateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSSZZZ"
-
-// the name of the field array used for the key bindings on the admin screens
-export const fieldArrayName = "currentBindings"
-
-export const UserLocale = navigator.language
-
-export const RESOURCES = {
-  frontendPath: function (path: string): string {
-    return FeContextPath + (path.startsWith("/") ? path : "/" + path)
-  },
-  DOC_DEFS: "document-defs",
-  DOCUMENT_IMPORTS: "applications/web-import",
-  KEY_DEFS: "key-defs",
-  DOCUMENTS: "documents",
-  SESSIONS: "sessions",
-  USERS: "users",
-}
-
-export const config = {
-  baseURL: BASE_URL,
-  withCredentials: true,
-  headers: {
-    "Content-Type": "application/json",
-  },
-}
-
-export const ROUTES = {
-  APPLICATIONS: {
-    id: "applications",
-    label: "Applications",
-    icon: "applications",
-  },
-  ADMINISTRATION: {},
-}
-
-// Simple prop type mixins for use where things need to know about mobile or collapse context
-export type CollapseProps = {
-  collapse: boolean
-}
-
-export type MobileProps = {
-  mobile: boolean
-}
+  IconDefinition,
+} from "@fortawesome/sharp-regular-svg-icons"
 
 /**
  * TODO sort alphabetically
@@ -272,7 +217,7 @@ export enum IconType {
   CircleCross = "circle-cross",
   TriangleExclamation = "triangle-exclamation",
   Barcode = "barcode",
-  Home="home",
+  Home = "home",
   Account = "account",
   Support = "support",
   Academy = "academy",
@@ -599,23 +544,3 @@ export const colorLookup = (color: ColorName): string => {
       return "#ccc" // TODO FIX
   }
 }
-
-export enum InputType {
-  INPUT = "INPUT",
-  DROPDOWN = "DROPDOWN",
-}
-
-export enum ImportErrorTypes {
-  IncorrectDocumentDefinition = "INCORRECT_DOCUMENT_DEFINITION",
-  IncorrectDocumentID = "INCORRECT_DOCUMENT_ID",
-  InvalidKeysPresent = "INVALID_KEYS_PRESENT",
-  MissingRequiredKeys = "MISSING_REQUIRED_KEYS",
-  ReadOnlyKeysValueMismatch = "READ_ONLY_KEYS_VALUE_MISMATCH",
-  HiddenKeysValueMismatch = "HIDDEN_KEYS_VALUE_MISMATCH",
-  DropdownKeysValueMismatch = "DROPDOWN_KEYS_VALUE_MISMATCH",
-  InvalidRegexKeysValue = "INVALID_REGEX_KEYS_VALUE",
-  InvalidImportName = "INVALID_IMPORT_NAME",
-  BadRequest = "BAD_REQUEST",
-}
-
-export type ValuesInObject<T> = T[keyof T]
