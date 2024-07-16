@@ -71,6 +71,30 @@ const formpipeTheme: MantineThemeOverride = {
         },
       },
     },
+    Tabs: {
+      defaultProps: {
+        color: "secondary.8",
+      },
+      styles: {
+        tab: {
+          fontFamily: "DM Sans Variable, Arial, sans-serif",
+          fontSize: "1.2rem",
+          lineHeight: "1.5",
+          fontWeight: 700,
+          paddingLeft: "1.8rem",
+          paddingRight: "1.8rem",
+          borderBottomWidth: "2px",
+        },
+        // How top deal with tabs that are too wide for the container?
+        // list: {
+        //   flexWrap: "nowrap",
+        //   overflow: "hidden",
+        // },
+        panel: {
+          paddingTop: "1.8rem",
+        },
+      },
+    },
   },
 }
 
