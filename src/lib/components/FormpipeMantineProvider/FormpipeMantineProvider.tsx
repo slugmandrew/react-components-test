@@ -1,5 +1,5 @@
 import React, { FC } from "react"
-import { MantineProvider, MantineThemeOverride, Tooltip } from "@mantine/core"
+import { MantineProvider, MantineThemeOverride } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"

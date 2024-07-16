@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import Card from "./Card"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faEllipsisVertical, faPlus, faUser } from "@fortawesome/sharp-regular-svg-icons"
+import { faEllipsisVertical, faUser } from "@fortawesome/sharp-regular-svg-icons"
 import React from "react"
 import { Group, Stack, Text, Title } from "@mantine/core"
 import { lengthControl, textOptions } from "global/mixins"

@@ -7,6 +7,8 @@ const config: StorybookConfig = {
   /** Define which stories will be picked up */
   stories: ["../src/storybook/*.mdx", "../src/lib/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
+  staticDirs: ["../src/public"],
+
   /** Configure addons, which provide additional functionality */
   addons: [
     "@storybook/addon-links",

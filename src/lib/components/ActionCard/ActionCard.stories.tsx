@@ -215,7 +215,7 @@ export const TruncatedText: Story = {
     ...RegularCard.args,
     text: "Runnable Search, not editable, and is too big to fit on the card",
   },
-  play: async ({ canvasElement, args }) => {
+  play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     // check the title exists
     const text = canvas.getByText("Runnable Search, not editable, and is too big to fit on the card")
@@ -225,14 +225,6 @@ export const TruncatedText: Story = {
 
 // A title that breaks onto two lines
 export const LongSecondaryText: Story = {
-  args: {
-    ...RegularCard.args,
-    secondaryText: "You can click this card to perform a search, or click the icon to edit the search",
-  },
-}
-
-// A title that breaks onto two lines
-export const LongTextOnBoth: Story = {
   args: {
     ...TruncatedText.args,
     secondaryText: "You can click this card to perform a search, or click the icon to edit the search",

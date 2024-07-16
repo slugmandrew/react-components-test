@@ -1,5 +1,5 @@
 import React, { FC } from "react"
-import { ActionIcon, Card, Group, Paper, Stack, Text, Title, Tooltip } from "@mantine/core"
+import { Card, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { IconType, iconTypeLookup } from "global/Constants"
 import classes from "./ActionCard.module.css"
