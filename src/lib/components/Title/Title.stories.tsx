@@ -1,6 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { Title } from "./Title"
 import { IconType } from "global/Constants"
+import { iconControl } from "global/mixins"
 
 /**
  * Formpipe Paper story meta
@@ -17,8 +18,7 @@ const meta = {
       description: "The title text",
     },
     icon: {
-      control: { type: "select", labels: { None: undefined } },
-      options: [undefined, ...Object.values(IconType)],
+      ...iconControl,
       description: "The icon to display next to the title",
       table: {
         type: { summary: "IconType", detail: Object.values(IconType).toString() },

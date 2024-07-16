@@ -2,6 +2,8 @@ import {
   faArrowDown,
   faArrowsAltH,
   faArrowUp,
+  faArrowLeft,
+  faArrowRight,
   faAsterisk,
   faBan,
   faBarcode,
@@ -31,6 +33,7 @@ import {
   faCopy,
   faCubes,
   faDownload,
+  faEdit,
   faEnvelopeSquare,
   faExclamationTriangle,
   faExpand,
@@ -50,10 +53,12 @@ import {
   faFilePlus,
   faFont,
   faGear,
+  faGraduationCap,
   faGripLines,
   faGripLinesVertical,
   faHashtag,
   faHeartbeat,
+  faHouse,
   faIdCard,
   faImage,
   faInfo,
@@ -62,7 +67,9 @@ import {
   faLink,
   faListAlt,
   faLock,
+  faMemoCircleInfo,
   faMinusCircle,
+  faPhoneVolume,
   faPlay,
   faPlus,
   faPlusCircle,
@@ -73,6 +80,7 @@ import {
   faRedo,
   faRoute,
   faS,
+  faSave,
   faSearch,
   faServer,
   faSignInAlt,
@@ -98,11 +106,6 @@ import {
   faWindowMaximize,
   faWindowMinimize,
   faWindowRestore,
-  faSave,
-  faHouse,
-  faMemoCircleInfo,
-  faPhoneVolume,
-  faGraduationCap,
   IconDefinition,
 } from "@fortawesome/sharp-regular-svg-icons"
 
@@ -110,6 +113,9 @@ import {
  * TODO sort alphabetically
  */
 export enum IconType {
+  ArrowRight = "arrow-right",
+  ArrowLeft = "arrow-left",
+  Edit = "edit",
   Clipboard = "clipboard",
   Route = "route",
   Server = "server",
@@ -226,6 +232,8 @@ export enum IconType {
 /* Defining a set of icons mapped to names that mean something in DM. Not sure how this will eventually look so this is fine for now */
 export const iconTypeLookup = (type: IconType): IconDefinition => {
   switch (type) {
+    case IconType.Edit:
+      return faEdit
     case IconType.TriangleExclamation:
       return faTriangleExclamation
     case IconType.CircleCheck:
@@ -262,6 +270,10 @@ export const iconTypeLookup = (type: IconType): IconDefinition => {
       return faArrowUp
     case IconType.ArrowDown:
       return faArrowDown
+    case IconType.ArrowLeft:
+      return faArrowLeft
+    case IconType.ArrowRight:
+      return faArrowRight
     case IconType.ArrowsAltH:
       return faArrowsAltH
     case IconType.Delete:
@@ -448,99 +460,7 @@ export const iconTypeLookup = (type: IconType): IconDefinition => {
       return faPhoneVolume
     case IconType.Academy:
       return faGraduationCap
-
     default:
-      return faInfo // TODO
-  }
-}
-
-/**
- * Defines a set of standardised color names that can be passed around as strings
- */
-export enum ColorName {
-  Transparent = "transparent",
-  Green = "Green",
-  LightGreen = "LightGreen",
-  DarkGreen = "DarkGreen",
-  Red = "Red",
-  Magenta = "Magenta",
-  BabyBlue = "BabyBlue",
-  LightBlue = "LightBlue",
-  Blue = "Blue",
-  DarkBlue = "DarkBlue", // The @sn approved color naming system!
-  Black = "Black",
-  White = "White",
-  Gray = "Gray",
-  LightGray = "LightGray",
-  DarkGray = "DarkGray",
-  DarkestGray = "DarkestGray",
-  Lavender = "Lavender",
-  Grape = "Grape",
-  Purple = "Purple",
-  Pink = "Pink",
-  LightPink = "LightPink",
-  Orange = "Orange",
-  Peach = "Peach",
-  Carrot = "Carrot",
-  Lime = "Lime",
-}
-
-/**
- * Looks up the desired color value based on the ColorName
- */
-export const colorLookup = (color: ColorName): string => {
-  switch (color) {
-    case ColorName.Transparent:
-      return "transparent"
-    case ColorName.Green:
-      return "#81C784"
-    case ColorName.Lime:
-      return "#32CD32"
-    case ColorName.LightGreen:
-      return "#c8e6c9"
-    case ColorName.DarkGreen:
-      return "#4caf50"
-    case ColorName.Red:
-      return "#E57373"
-    case ColorName.Magenta:
-      return "#E91E63"
-    case ColorName.BabyBlue:
-      return "#b3e5fc"
-    case ColorName.LightBlue:
-      return "#4fc3f7"
-    case ColorName.Blue:
-      return "#03a9f4"
-    case ColorName.DarkBlue:
-      return "#003e7e"
-    case ColorName.Black:
-      return "#000"
-    case ColorName.White:
-      return "#fff"
-    case ColorName.Gray:
-      return "#cacaca"
-    case ColorName.DarkGray:
-      return "#777"
-    case ColorName.DarkestGray:
-      return "#474747"
-    case ColorName.LightGray:
-      return "#f2f2f2"
-    case ColorName.Lavender:
-      return "#9999FF"
-    case ColorName.Purple:
-      return "#5100B3"
-    case ColorName.Grape:
-      return "#AB13D5"
-    case ColorName.Pink:
-      return "#ffcdd2"
-    case ColorName.LightPink:
-      return "#ffeaec"
-    case ColorName.Orange:
-      return "#ffc54d"
-    case ColorName.Peach:
-      return "#fddbb6"
-    case ColorName.Carrot:
-      return "#ff8c00"
-    default:
-      return "#ccc" // TODO FIX
+      throw new Error(`IconType ${type} not found`)
   }
 }

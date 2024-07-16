@@ -1,5 +1,5 @@
 import React, { FC } from "react"
-import { MantineProvider, MantineThemeOverride } from "@mantine/core"
+import { MantineProvider, MantineThemeOverride, Tooltip } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"
@@ -43,7 +43,16 @@ const formpipeTheme: MantineThemeOverride = {
   white: "#fff",
   black: "#222",
   cursorType: "pointer",
+
+  // Customise components globally
   components: {
+    Tooltip: {
+      defaultProps: {
+        radius: "sm",
+        p: "sm",
+        arrowSize: 8,
+      },
+    },
     Checkbox: {
       defaultProps: {
         color: "secondary",
