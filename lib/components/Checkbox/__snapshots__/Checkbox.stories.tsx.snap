@@ -15,7 +15,6 @@ exports[`Components/Checkbox Checked smoke-test 1`] = `
                id="mantine-0"
                type="checkbox"
                checked
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
@@ -51,7 +50,6 @@ exports[`Components/Checkbox Default smoke-test 1`] = `
         <input class="mantine-focus-auto _checkboxInput_1ef5c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
@@ -88,7 +86,6 @@ exports[`Components/Checkbox Indeterminate smoke-test 1`] = `
                data-indeterminate="true"
                id="mantine-0"
                type="checkbox"
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg xmlns="http://www.w3.org/2000/svg"
              fill="none"
@@ -126,7 +123,6 @@ exports[`Components/Checkbox PrimaryColor smoke-test 1`] = `
                id="mantine-0"
                type="checkbox"
                checked
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
@@ -162,7 +158,6 @@ exports[`Components/Checkbox WithDescription smoke-test 1`] = `
         <input class="mantine-focus-auto _checkboxInput_1ef5c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
@@ -209,7 +204,6 @@ exports[`Components/Checkbox WithError smoke-test 1`] = `
                data-error="true"
                id="mantine-0"
                type="checkbox"
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
@@ -255,7 +249,6 @@ exports[`Components/Checkbox WithLabel smoke-test 1`] = `
         <input class="mantine-focus-auto _checkboxInput_1ef5c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
@@ -296,7 +289,6 @@ exports[`Components/Checkbox WithLabelLeft smoke-test 1`] = `
         <input class="mantine-focus-auto _checkboxInput_1ef5c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
@@ -340,7 +332,6 @@ exports[`Components/Checkbox WithSizeLarge smoke-test 1`] = `
                id="mantine-0"
                type="checkbox"
                checked
-               style="cursor: pointer; border-radius: 1px; border-width: 1px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"

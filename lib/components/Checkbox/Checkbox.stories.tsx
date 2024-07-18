@@ -1,7 +1,6 @@
 import { useState } from "react"
 import type { Meta, StoryObj } from '@storybook/react';
 import { Checkbox } from './Checkbox';
-import { colors } from "../../global/FormpipeThemeProvider";
 
 /**
  * Formpipe Checkbox story meta
@@ -35,10 +34,11 @@ const meta = {
       }
     },
     color: {
-      control: { type: "color" },
+      control: { type: "select" },
+      options: ["primary", "secondary", "navy", "blue", "teal", "green", "yellow", "orange", "red", "pink", "gray", "dark"],
       description: 'Input background color in checked state',
       table: {
-        type: { summary: "FormpipeColor", detail: Object.keys(colors).toString() }
+        type: { summary: "FormpipeColor", detail: 'primary,secondary,navy,blue,teal,green,yellow,orange,red,pink,gray,dark' }
       }
     },
     label: {

@@ -3,10 +3,21 @@
 import { ChangeEvent, FC } from "react"
 import { Checkbox as MantineCheckbox } from "@mantine/core"
 import classes from './Checkbox.module.css'
-import { colors } from "../../global/FormpipeThemeProvider";
 
 /** These to be moved to API when available */
-type FormpipeColor = keyof typeof colors
+export type FormpipeColor =
+  | "primary"
+  | "secondary"
+  | "navy"
+  | "blue"
+  | "teal"
+  | "green"
+  | "yellow"
+  | "orange"
+  | "red"
+  | "pink"
+  | "gray"
+  | "dark"
 type FormpipeSize = 'xs' | 'md' | 'lg' | 'xl' | string
 
 type CheckboxProps = {
