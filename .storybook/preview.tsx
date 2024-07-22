@@ -1,10 +1,11 @@
 import type { Preview } from "@storybook/react"
 import { useMantineColorScheme } from "@mantine/core"
-import { useDarkMode } from "storybook-dark-mode"
-import { FC, useEffect } from "react"
+import { DARK_MODE_EVENT_NAME, useDarkMode } from "storybook-dark-mode"
+import { FC, useEffect, useState } from "react"
 import { themes } from "@storybook/theming"
 import { FormpipeMantineProvider } from "../src/global/FormpipeThemeProvider"
-
+import { addons } from "@storybook/preview-api"
+import { DocsContainer, DocsContainerProps } from "@storybook/blocks"
 /**
  * Storybook rendering configuration file.
  *
@@ -28,11 +29,12 @@ const DarkModeSwitcher: FC = () => {
   return null
 }
 
+const channel = addons.getChannel()
+
 const preview: Preview = {
   parameters: {
     controls: {
       matchers: {
-        color: /(background|color)$/i,
         date: /Date$/i,
       },
     },
@@ -42,13 +44,21 @@ const preview: Preview = {
       // Override the default light theme
       light: { ...themes.normal, appBg: "#f4ecf7" },
     },
-    /** Enable docs table of contents */
     docs: {
+      // Enable dark mode on the documentation page
+      container: (props: DocsContainerProps) => {
+        const [isDark, setDark] = useState()
+        useEffect(() => {
+          channel.on(DARK_MODE_EVENT_NAME, setDark)
+          return () => channel.removeListener(DARK_MODE_EVENT_NAME, setDark)
+        }, [channel, setDark])
+        return <DocsContainer {...props} theme={isDark ? themes.dark : themes.light} />
+      },
+      // Enable docs table of contents
       toc: {
         enable: true,
         title: "Contents",
       },
-      theme: themes.light, // how to call useDarkMode here?
     },
   },
   /**
