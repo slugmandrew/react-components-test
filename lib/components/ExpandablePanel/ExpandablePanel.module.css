@@ -1,0 +1,50 @@
+.titleContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.subtitle {
+    font-weight: 400;
+    color: light-dark(var(--mantine-color-dark-1), var(--mantine-color-dark-9));
+}
+
+.actionsContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: var(--mantine-spacing-sm);
+}
+
+.actionIcon,
+.actionIconText {
+    color: light-dark(var(--mantine-color-dark-9), var(--mantine-color-dark-1));
+    &:hover {
+        color: light-dark(var(--mantine-color-dark-9), var(--mantine-color-dark-1));
+    }
+    &[data-disabled] {
+        color: light-dark(var(--mantine-color-dark-1), var(--mantine-color-dark-9));
+    }
+}
+
+.desktopActions {
+    display: none;
+    @media (min-width: 480px) {
+        display: block;
+    }
+}
+
+.mobileActions {
+    display: none;
+    @media (max-width: 479px) {
+        display: block;
+    }
+}
+
+.actionItem {
+    cursor: pointer;
+}
+
+.actionItemIcon {
+    min-width: 20px;
+}

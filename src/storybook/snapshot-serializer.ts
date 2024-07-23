@@ -3,7 +3,7 @@ const jestSerializerHtml = require('jest-serializer-html')
 
 /** Local interface for specifying pattern checking properties */
 interface IPatternCheckItem {
-  match: string
+  match: string | RegExp
   matchCount: number
 }
 
@@ -35,9 +35,10 @@ module.exports = {
 const replaceDynamicIDsAndClassNames = (markup: string): string => {
   /** Define our class name pattern checks */
   const classNameChecks: IPatternCheckItem[] = [
-    { match: "m_", matchCount: 0, },      /** Mantine dynamic class names */
-    { match: "_paper_", matchCount: 0, }, /** Mantine Paper component dynamic class names */
-    { match: "sc-", matchCount: 0, },     /** Styled Components dynamic class names */
+    { match: "m_", matchCount: 0, },                /** Mantine dynamic class names */
+    { match: "__m__-", matchCount: 0, },            /** Mantine dynamic class names */
+    { match: /_([a-zA-Z0-9])+_/g, matchCount: 0, }, /** CSS Module dynamic class names */
+    { match: "sc-", matchCount: 0, },               /** Styled Components dynamic class names */
   ]
 
   /** Define our ID name pattern checks */
@@ -85,9 +86,20 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
       }
       /** Loop through our defined pattern checks and replace if match */
       for(let idx = 0; idx < patternChecks.length; idx++) {
-        if (name.startsWith(patternChecks[idx].match)) {
-          nameMap[name] = `${patternChecks[idx].match}${patternChecks[idx].matchCount++}`
-          return nameMap[name]
+        const match = patternChecks[idx].match
+        if (typeof match === 'string') {
+          /** Process string comparison */
+          if (name.startsWith(match)) {
+            nameMap[name] = `${match}${patternChecks[idx].matchCount++}`
+            return nameMap[name]
+          }
+        } else {
+          /** Process RegExp comparison */
+          const searchPattern = new RegExp(match)
+          if (searchPattern.test(name)) {
+            nameMap[name] = `c_${patternChecks[idx].matchCount++}`
+            return nameMap[name]
+          }
         }
       }
       /** return original name if no pattern match */
