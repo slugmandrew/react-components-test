@@ -1,9 +1,9 @@
-import React from "react"
+import React, { FC } from "react"
 import { MantineProvider, MantineThemeOverride } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"
-import "./global.module.css"
+import "global/global.module.css"
 
 // leave it on one line, prettier!
 // prettier-ignore
@@ -65,6 +65,4 @@ const formpipeTheme: MantineThemeOverride = {
   },
 }
 
-export const FormpipeMantineProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <MantineProvider theme={formpipeTheme}>{children}</MantineProvider>
-)
+export const FormpipeMantineProvider: FC<{ children: React.ReactNode }> = ({ children }) => <MantineProvider theme={formpipeTheme}>{children}</MantineProvider>

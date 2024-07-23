@@ -32,10 +32,15 @@ export type FormpipeRem = `${number}rem`
 export type FormpipePercentage = `${number}%`
 
 /**
+ * FormpipePixel is a simple representation of a length in pixel units. Possible values: 1px, 20px, 300px, etc.
+ */
+export type FormpipePixel = `${number}px`
+
+/**
  * FormpipeLength is a simple representation of a length in rem units or a percentage,
  * or just a plain number, which will be interpreted as a pixel size.
  */
-export type FormpipeLength = FormpipeRem | FormpipePercentage | number
+export type FormpipeLength = FormpipeRem | FormpipePercentage | FormpipePixel | number
 
 /**
  * FormpipeColor is a simple representation of a color. This excludes any default Mantine colors,

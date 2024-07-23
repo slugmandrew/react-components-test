@@ -1,7 +1,7 @@
 import { Anchor, ColorSwatch, Group, Space, Stack, Text, Title } from "@mantine/core"
-import { colors } from "global/FormpipeThemeProvider"
 import { Button } from "lib/components/Button/Button"
 import ColorSchemeToggle from "lib/components/ColorSchemeToggle/ColorSchemeToggle"
+import { colors } from "lib/components/FormpipeMantineProvider/FormpipeMantineProvider"
 
 const numbers = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 

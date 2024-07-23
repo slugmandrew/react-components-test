@@ -3,7 +3,8 @@ import { useMantineColorScheme } from "@mantine/core"
 import { DARK_MODE_EVENT_NAME, useDarkMode } from "storybook-dark-mode"
 import { FC, useEffect, useState } from "react"
 import { themes } from "@storybook/theming"
-import { FormpipeMantineProvider } from "../src/global/FormpipeThemeProvider"
+// Not sure why this doesn't respect the baseUrl in tsconfig.json
+import { FormpipeMantineProvider } from "../src/lib/components/FormpipeMantineProvider/FormpipeMantineProvider"
 import { addons } from "@storybook/preview-api"
 import { DocsContainer, DocsContainerProps } from "@storybook/blocks"
 /**
