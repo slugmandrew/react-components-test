@@ -1,19 +1,20 @@
 import { ReactNode, useState } from "react"
 import { Story } from "@storybook/blocks"
-import type { Meta, StoryObj } from '@storybook/react'
+import type { Meta, StoryObj } from "@storybook/react"
 import { expect, fn, userEvent, within, screen, waitFor } from "@storybook/test"
 import { ExpandablePanel, PanelAction } from "./ExpandablePanel"
 import { Select, Flex, Text, Group } from "@mantine/core"
-import { IconType, iconTypeLookup } from "../../global/Constants"
+import { IconType, iconTypeLookup } from "global/Constants"
 import { Button } from "../Button/Button"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
 /** Mock child component */
-const MockChild: ReactNode =
+const MockChild: ReactNode = (
   <Flex justify="center" direction="column">
     <Text size="xl">FormpipeUI Expandable Panel Mock Content</Text>
     <Text size="sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Text>
   </Flex>
+)
 
 /** Mock Actions */
 const mockActions = [
@@ -31,7 +32,7 @@ const mockActions = [
     label: "Test Action 3",
     iconType: IconType.Delete,
     callback: fn(),
-  }
+  },
 ]
 
 /** Mock Action Buttons */
@@ -45,38 +46,35 @@ const mockActionButtons = [
     label: "Button 2",
     iconType: IconType.Groups,
     callback: fn(),
-  }
+  },
 ]
 
 /** Mock centre content with control elements */
-const mockControlsCentreContent: ReactNode =
+const mockControlsCentreContent: ReactNode = (
   <Group>
     <Select data={["AND", "OR"]} defaultValue="AND" maw={100} />
-    {mockActionButtons.map((actionButton: PanelAction) =>
-      <Button
-        size="sm"
-        variant="outline"
-        color="secondary"
-        aria-label={`FormpipeUI Expandable Panel-${actionButton.label}-panel-button`}
-      >
-        <FontAwesomeIcon icon={iconTypeLookup(actionButton.iconType)} size="sm" style={{marginRight: "10px"}}/>
+    {mockActionButtons.map((actionButton: PanelAction) => (
+      <Button size="sm" variant="outline" color="secondary" aria-label={`FormpipeUI Expandable Panel-${actionButton.label}-panel-button`}>
+        <FontAwesomeIcon icon={iconTypeLookup(actionButton.iconType)} size="sm" style={{ marginRight: "10px" }} />
         {actionButton.label}
       </Button>
-    )}
+    ))}
   </Group>
+)
 
 /** Mock centre content with text elements */
-const mockTextCentreContent: ReactNode =
+const mockTextCentreContent: ReactNode = (
   <Group>
     <Text>[input 1]</Text>
     <Text>[document id]</Text>
   </Group>
+)
 
 /**
  * Formpipe Expandable Panel story meta
  */
 const meta = {
-  title: 'Components/ExpandablePanel',
+  title: "Components/ExpandablePanel",
   component: ExpandablePanel,
   args: {
     title: "FormpipeUI Expandable Panel",
@@ -86,7 +84,7 @@ const meta = {
     actions: [],
     panelCentreContent: undefined,
     disabled: false,
-    width: '100%',
+    width: "100%",
     collapseOnClickAway: false,
     showCheckbox: false,
     isChecked: false,
@@ -95,121 +93,121 @@ const meta = {
   },
   argTypes: {
     title: {
-      control: { type: 'text' },
-      description: 'Displayed panel title',
+      control: { type: "text" },
+      description: "Displayed panel title",
       table: {
-        type: { summary: 'string' },
-      }
+        type: { summary: "string" },
+      },
     },
     subtitle: {
-      control: { type: 'text' },
-      description: 'Displayed panel subtitle, if provided',
+      control: { type: "text" },
+      description: "Displayed panel subtitle, if provided",
       table: {
-        type: { summary: 'string' },
-      }
+        type: { summary: "string" },
+      },
     },
     isOpen: {
-      control: { type: 'boolean' },
-      description: 'External control for setting panel open/closed',
+      control: { type: "boolean" },
+      description: "External control for setting panel open/closed",
       table: {
-        type: { summary: 'boolean' },
-      }
+        type: { summary: "boolean" },
+      },
     },
     panelIcon: {
-      control: { type: 'select' },
-      options: [undefined , ...Object.values(IconType)],
-      description: 'The icon to display next to the title',
+      control: { type: "select" },
+      options: [undefined, ...Object.values(IconType)],
+      description: "The icon to display next to the title",
       table: {
-        type: { summary: 'IconType', detail: `[${Object.values(IconType).toString()}]` },
+        type: { summary: "IconType", detail: `[${Object.values(IconType).toString()}]` },
       },
     },
     actions: {
-      control: { type: 'select'  },
-      description: 'List of action icons to be displayed on the right hand side of panel',
+      control: { type: "select" },
+      description: "List of action icons to be displayed on the right hand side of panel",
       options: ["None", "MockActions"],
       mapping: {
-          None: undefined,
-          MockActions: mockActions
+        None: undefined,
+        MockActions: mockActions,
       },
       table: {
-        type: { summary: 'PanelAction[]', detail: `{ label: string, iconType: IconType, callback: () => void }[]` },
+        type: { summary: "PanelAction[]", detail: `{ label: string, iconType: IconType, callback: () => void }[]` },
       },
     },
     panelCentreContent: {
-      control: { type: 'select'  },
-      description: 'Component to be rendered in centre of panel next to panel title',
+      control: { type: "select" },
+      description: "Component to be rendered in centre of panel next to panel title",
       options: ["None", "MockCentreContentControls", "MockCentreContentText"],
       mapping: {
         None: undefined,
         MockCentreContentControls: mockControlsCentreContent,
-        MockCentreContentText: mockTextCentreContent
+        MockCentreContentText: mockTextCentreContent,
       },
       table: {
-        type: { summary: 'ReactNode' },
+        type: { summary: "ReactNode" },
       },
     },
     disabled: {
-      control: { type: 'boolean' },
-      description: 'Is panel open/close functionality disabled',
+      control: { type: "boolean" },
+      description: "Is panel open/close functionality disabled",
       table: {
-        type: { summary: 'boolean' },
-      }
+        type: { summary: "boolean" },
+      },
     },
     width: {
-      control: { type: 'select'  },
-      description: 'Defines the width of the panel',
-      options: [undefined, 'auto', '100%', '30rem', '300px', 400],
+      control: { type: "select" },
+      description: "Defines the width of the panel",
+      options: [undefined, "auto", "100%", "30rem", "300px", 400],
       table: {
-        type: { summary: 'FormpipeWidth', detail: `"auto" | \`\${number}%\` | \`\${number}px\` | \`\${number}rem\` | number` },
-      }
+        type: { summary: "FormpipeWidth", detail: `"auto" | \`\${number}%\` | \`\${number}px\` | \`\${number}rem\` | number` },
+      },
     },
     collapseOnClickAway: {
-      control: { type: 'boolean' },
-      description: 'Does the panel close when user clicks away',
+      control: { type: "boolean" },
+      description: "Does the panel close when user clicks away",
       table: {
-        type: { summary: 'booleans' },
-      }
+        type: { summary: "booleans" },
+      },
     },
     showCheckbox: {
-      control: { type: 'boolean' },
-      description: 'Does the panel display a checkbox to the left of panel title',
+      control: { type: "boolean" },
+      description: "Does the panel display a checkbox to the left of panel title",
       table: {
-        type: { summary: 'boolean' },
-        category: 'Checkbox'
-      }
+        type: { summary: "boolean" },
+        category: "Checkbox",
+      },
     },
     isChecked: {
-      control: { type: 'boolean' },
-      description: 'Is the panel checkbox currently checked',
+      control: { type: "boolean" },
+      description: "Is the panel checkbox currently checked",
       table: {
-        type: { summary: 'boolean' },
-        category: 'Checkbox'
-      }
+        type: { summary: "boolean" },
+        category: "Checkbox",
+      },
     },
     onCheckboxChange: {
-      description: 'Callback handler for panel checkbox change',
+      description: "Callback handler for panel checkbox change",
       table: {
-        type: { summary: '(value: boolean) => void' },
-        category: 'Checkbox'
-      }
+        type: { summary: "(value: boolean) => void" },
+        category: "Checkbox",
+      },
     },
     children: {
-      control: { type: 'select', labels: { 'None': undefined } },
-      options: ["None" , "MockChild"],
+      control: { type: "select", labels: { None: undefined } },
+      options: ["None", "MockChild"],
       mapping: {
         None: undefined,
-        MockChild: MockChild
+        MockChild: MockChild,
       },
-      description: 'The panel content to be displayed when expanded',
+      description: "The panel content to be displayed when expanded",
       table: {
-        type: { summary: 'ReactNode', },
+        type: { summary: "ReactNode" },
       },
     },
   },
   render: (args) => {
     const [mockIsSelected, setIsMockSelected] = useState<boolean>(args.isChecked ?? false)
-    return <ExpandablePanel {...args} isChecked={mockIsSelected} onCheckboxChange={(value) => setIsMockSelected(value)}/>
-  }
+    return <ExpandablePanel {...args} isChecked={mockIsSelected} onCheckboxChange={(value) => setIsMockSelected(value)} />
+  },
 } satisfies Meta<typeof ExpandablePanel>
 
 export default meta
@@ -231,10 +229,10 @@ export const Default: Story = {
     await waitFor(() => {
       expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
         "style",
-        "box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;"
+        "box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;",
       )
     })
-  }
+  },
 }
 
 /**
@@ -251,7 +249,7 @@ export const Disabled: Story = {
     /** Panel should not expand after click on dropdown arrow */
     await userEvent.click(dropdownArrow)
     await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
-  }
+  },
 }
 
 /**
@@ -278,7 +276,8 @@ export const LongTitle: Story = {
 export const WithLongSubtitle: Story = {
   args: {
     title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
-    subtitle: "FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
+    subtitle:
+      "FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
   },
 }
 
@@ -324,7 +323,7 @@ export const WithPanelIcon: Story = {
 export const Selectable: Story = {
   args: {
     showCheckbox: true,
-    isChecked: true
+    isChecked: true,
   },
 }
 
@@ -333,7 +332,7 @@ export const Selectable: Story = {
  */
 export const ExternallyOpened: Story = {
   args: {
-    isOpen: true
+    isOpen: true,
   },
 }
 
@@ -342,7 +341,7 @@ export const ExternallyOpened: Story = {
  */
 export const WithActions: Story = {
   args: {
-    actions: mockActions
+    actions: mockActions,
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
@@ -385,10 +384,10 @@ export const WithActions: Story = {
     await waitFor(() => {
       expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
         "style",
-        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;",
       )
     })
-  }
+  },
 }
 
 /**
@@ -396,7 +395,7 @@ export const WithActions: Story = {
  */
 export const WithPanelCentralControlsContent: Story = {
   args: {
-    panelCentreContent: mockControlsCentreContent
+    panelCentreContent: mockControlsCentreContent,
   },
 }
 
@@ -405,7 +404,7 @@ export const WithPanelCentralControlsContent: Story = {
  */
 export const WithPanelCentralTextContent: Story = {
   args: {
-    panelCentreContent: mockTextCentreContent
+    panelCentreContent: mockTextCentreContent,
   },
 }
 
@@ -432,10 +431,10 @@ export const CollapseOnClickAway: Story = {
     await waitFor(() => {
       expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
         "style",
-        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;",
       )
     })
-  }
+  },
 }
 
 /**
@@ -448,7 +447,7 @@ export const WithAllOptions: Story = {
     showCheckbox: true,
     isChecked: true,
     actions: mockActions,
-    panelCentreContent: mockControlsCentreContent
+    panelCentreContent: mockControlsCentreContent,
   },
 }
 
@@ -457,6 +456,6 @@ export const WithAllOptions: Story = {
  */
 export const NoChildren: Story = {
   args: {
-    children: undefined
+    children: undefined,
   },
 }

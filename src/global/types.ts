@@ -1,0 +1,55 @@
+/**
+ * General-purpose types that serve as a custom API for all Formpipe components.
+ *
+ * The idea is to abstract away Mantine as a dependency,
+ * so that we can swap it out for another library in the future.
+ *
+ * This also has the additional benefit of allowing us to further limit the behaviour of our components,
+ * as these types tend to be a subset of the Mantine types.
+ */
+
+/**
+ * FormpipeSpacing is a simple representation of the size of a spacing value.
+ * These include padding, margin, gap, etc.
+ * Note the addition of "xxl" which is not a default Mantine value.
+ */
+export type FormpipeSpacing = "xs" | "sm" | "md" | "lg" | "xl" | "xxl"
+
+export type FormpipeSize = "xs" | "sm" | "md" | "lg" | "xl"
+
+export type FormpipeRadius = FormpipeSize
+
+/**
+ * FormpipeLength is a simple representation of a length in rem units.
+ * Possible values: 0.2rem, 1rem, 2rem, etc.
+ */
+export type FormpipeRem = `${number}rem`
+
+/**
+ * FormpipePercentage is a simple representation of a percentage.
+ * Possible values: 0.1%, 50%, 100%, etc.
+ */
+export type FormpipePercentage = `${number}%`
+
+/**
+ * FormpipePixel is a simple representation of a length in pixel units. Possible values: 1px, 20px, 300px, etc.
+ */
+export type FormpipePixel = `${number}px`
+
+/**
+ * FormpipeLength is a simple representation of a length in rem units or a percentage,
+ * or just a plain number, which will be interpreted as a pixel size.
+ */
+export type FormpipeLength = FormpipeRem | FormpipePercentage | FormpipePixel | number
+
+/**
+ * FormpipeColor is a simple representation of a color. This excludes any default Mantine colors,
+ * and does not allow hex codes, etc.
+ */
+
+export type FormpipeColor = "primary" | "secondary" | "navy" | "blue" | "teal" | "green" | "yellow" | "orange" | "red" | "pink" | "gray" | "dark"
+
+/**
+ * FormpipeVariant is a simple representation of a variant.
+ */
+export type FormpipeVariant = "filled" | "light" | "outline" | "subtle" | "transparent" | "white"

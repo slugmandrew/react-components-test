@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Components/Paper Default smoke-test 1`] = `
-<div class="c_0 m_0 mantine-Paper-root"
+<div class="m_0 mantine-Paper-root"
      style="padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
 >
   <div class="m_1 mantine-Flex-root __m__-0"
@@ -24,7 +24,7 @@ exports[`Components/Paper Default smoke-test 1`] = `
 `;
 
 exports[`Components/Paper WithBorder smoke-test 1`] = `
-<div class="c_0 m_0 mantine-Paper-root"
+<div class="m_0 mantine-Paper-root"
      data-with-border="true"
      style="padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
 >
@@ -48,7 +48,7 @@ exports[`Components/Paper WithBorder smoke-test 1`] = `
 `;
 
 exports[`Components/Paper WithBorderAndRadius smoke-test 1`] = `
-<div class="c_0 m_0 mantine-Paper-root"
+<div class="m_0 mantine-Paper-root"
      data-with-border="true"
      style="--paper-radius: calc(3.125rem * var(--mantine-scale)); padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
 >
@@ -72,7 +72,7 @@ exports[`Components/Paper WithBorderAndRadius smoke-test 1`] = `
 `;
 
 exports[`Components/Paper WithShadow smoke-test 1`] = `
-<div class="c_0 m_0 mantine-Paper-root"
+<div class="m_0 mantine-Paper-root"
      data-with-border="true"
      style="--paper-shadow: var(--mantine-shadow-sm); padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
 >

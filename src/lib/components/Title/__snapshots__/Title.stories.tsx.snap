@@ -5,7 +5,7 @@ exports[`Components/Title CustomThemeColor smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: var(--mantine-color-lightblue-text);">
+  <span style="color: var(--mantine-color-blue-text);">
     FormpipeUI
   </span>
   Title Example
@@ -19,7 +19,7 @@ exports[`Components/Title Default smoke-test 1`] = `
 >
   <svg aria-hidden="true"
        focusable="false"
-       data-prefix="fas"
+       data-prefix="fasr"
        data-icon="file-plus"
        class="svg-inline--fa fa-file-plus fa-2xs "
        role="img"
@@ -28,7 +28,7 @@ exports[`Components/Title Default smoke-test 1`] = `
        style="margin-right: 15px;"
   >
     <path fill="currentColor"
-          d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM192 240c13.3 0 24 10.7 24 24v48h48c13.3 0 24 10.7 24 24s-10.7 24-24 24H216v48c0 13.3-10.7 24-24 24s-24-10.7-24-24V360H120c-13.3 0-24-10.7-24-24s10.7-24 24-24h48V264c0-13.3 10.7-24 24-24z"
+          d="M48 464V48H224V160H336V464H48zM256 0H48 0V48 464v48H48 336h48V464 128L256 0zM216 208H168v24 48H120 96v48h24 48v48 24h48V376 328h48 24V280H264 216V232 208z"
     >
     </path>
   </svg>
@@ -59,7 +59,7 @@ exports[`Components/Title Icon smoke-test 1`] = `
 >
   <svg aria-hidden="true"
        focusable="false"
-       data-prefix="fas"
+       data-prefix="fasr"
        data-icon="thumbs-up"
        class="svg-inline--fa fa-thumbs-up fa-2xs "
        role="img"
@@ -68,7 +68,7 @@ exports[`Components/Title Icon smoke-test 1`] = `
        style="margin-right: 15px;"
   >
     <path fill="currentColor"
-          d="M313.4 32.9c26 5.2 42.9 30.5 37.7 56.5l-2.3 11.4c-5.3 26.7-15.1 52.1-28.8 75.2H464c26.5 0 48 21.5 48 48c0 18.5-10.5 34.6-25.9 42.6C497 275.4 504 288.9 504 304c0 23.4-16.8 42.9-38.9 47.1c4.4 7.3 6.9 15.8 6.9 24.9c0 21.3-13.9 39.4-33.1 45.6c.7 3.3 1.1 6.8 1.1 10.4c0 26.5-21.5 48-48 48H294.5c-19 0-37.5-5.6-53.3-16.1l-38.5-25.7C176 420.4 160 390.4 160 358.3V320 272 247.1c0-29.2 13.3-56.7 36-75l7.4-5.9c26.5-21.2 44.6-51 51.2-84.2l2.3-11.4c5.2-26 30.5-42.9 56.5-37.7zM32 192H96c17.7 0 32 14.3 32 32V448c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32V224c0-17.7 14.3-32 32-32z"
+          d="M224 32h24 96 24V56 89c0 30.3-5.9 59.8-16.9 87H448h40 24v24 80 24H496v40 24H472v40 24H448v24 24H424 384 272 259.9h-7.3l-6-4-10.1-6.7-76.5-51V360.6l103.1 68.8 4 2.7H272 384h16V408 384h24V344 320h24V280 256h16V224H448 311.9 268.4l23.2-36.8C309.8 158.3 320 124.4 320 89V80H272v9c0 49.8-27.2 95.6-70.9 119.4l-4.6 2.5-18.6 10.1-5.4 2.9h-6.1H164h-4V176h.3l13.2-7.2 4.6-2.5C206.4 150.9 224 121.2 224 89V56 32zM128 192V480H0V192H128z"
     >
     </path>
   </svg>
@@ -152,5 +152,18 @@ exports[`Components/Title ThemeColor smoke-test 1`] = `
     FormpipeUI
   </span>
   Title Example
+</h1>
+`;
+
+exports[`Components/Title Welcome smoke-test 1`] = `
+<h1 class="m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  Welcome
+  <span style="color: var(--mantine-color-primary-text);">
+    Ben,
+  </span>
+  what would you like to do today?
 </h1>
 `;

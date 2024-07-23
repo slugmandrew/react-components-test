@@ -1,39 +1,84 @@
 import type { Preview } from "@storybook/react"
-import { FormpipeMantineProvider } from "../lib/global/FormpipeThemeProvider"
-
+import { useMantineColorScheme } from "@mantine/core"
+import { DARK_MODE_EVENT_NAME, useDarkMode } from "storybook-dark-mode"
+import { FC, useEffect, useState } from "react"
+import { themes } from "@storybook/theming"
+// Not sure why this doesn't respect the baseUrl in tsconfig.json
+import { FormpipeMantineProvider } from "../src/lib/components/FormpipeMantineProvider/FormpipeMantineProvider"
+import { addons } from "@storybook/preview-api"
+import { DocsContainer, DocsContainerProps } from "@storybook/blocks"
 /**
  * Storybook rendering configuration file.
  *
  * Can be used to change the way stories are ordered, or provide context and additional data.
  */
 
+/**
+ * Switches the color scheme of the Mantine theme based on the dark mode state.
+ * Only used in Storybook, and does not affect docs / .mdx files.
+ */
+const DarkModeSwitcher: FC = () => {
+  // Get the setColorScheme function from the Mantine color scheme hook
+  const { setColorScheme } = useMantineColorScheme()
+  // Read the dark mode state from the Storybook dark mode addon
+  const darkMode = useDarkMode()
+  // Set the color scheme based on the dark mode state
+  useEffect(() => {
+    setColorScheme(darkMode ? "dark" : "light")
+  }, [darkMode])
+  // Return nothing as this component is only used for side effects
+  return null
+}
+
+const channel = addons.getChannel()
+
 const preview: Preview = {
   parameters: {
     controls: {
       matchers: {
-        color: /(background|color)$/i,
         date: /Date$/i,
       },
     },
-    /** Enable docs table of contents */
+    darkMode: {
+      // Override the default dark theme
+      dark: { ...themes.dark, appBg: "#341d50" },
+      // Override the default light theme
+      light: { ...themes.normal, appBg: "#f4ecf7" },
+    },
     docs: {
-      toc: true,
-    }
+      // Enable dark mode on the documentation page
+      container: (props: DocsContainerProps) => {
+        const [isDark, setDark] = useState()
+        useEffect(() => {
+          channel.on(DARK_MODE_EVENT_NAME, setDark)
+          return () => channel.removeListener(DARK_MODE_EVENT_NAME, setDark)
+        }, [channel, setDark])
+        return <DocsContainer {...props} theme={isDark ? themes.dark : themes.light} />
+      },
+      // Enable docs table of contents
+      toc: {
+        enable: true,
+        title: "Contents",
+      },
+    },
   },
   /**
-   *  Wrap all stories with the Formpipe mantine theme provider
+   *  Wrap all stories with the Formpipe mantine theme provider and a dark mode switcher.
    */
   decorators: [
-    (Story) => (
-      <FormpipeMantineProvider>
-        <Story />
-      </FormpipeMantineProvider>
-    ),
+    (Story) => {
+      return (
+        <FormpipeMantineProvider>
+          <DarkModeSwitcher />
+          <Story />
+        </FormpipeMantineProvider>
+      )
+    },
   ],
   /**
    * Enable auto-generated documentation
    */
-  tags: ['autodocs'],
+  tags: ["autodocs"],
 }
 
 export default preview

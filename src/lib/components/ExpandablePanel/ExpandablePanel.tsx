@@ -1,27 +1,13 @@
-'use client'
+"use client"
 
 import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
-import {
-  Box,
-  Title,
-  Text,
-  Collapse,
-  ActionIcon,
-  Popover,
-  List,
-  ListItem,
-  Card,
-  Divider,
-  Checkbox, Grid
-} from "@mantine/core"
+import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faEllipsisVertical, faChevronDown, faChevronUp } from "@fortawesome/pro-solid-svg-icons"
 import classes from "./ExpandablePanel.module.css"
-import { IconType, iconTypeLookup } from "../../global/Constants"
-
-/** Formpipe width type - to be replaced with API version when available */
-type FormpipeWidth = `auto` | `${number}%` | `${number}rem` | `${number}px` | number
+import { IconType, iconTypeLookup } from "global/Constants"
+import { faChevronDown, faChevronUp, faEllipsisVertical } from "@fortawesome/sharp-regular-svg-icons"
+import { FormpipeLength } from "global/types"
 
 /**
  * Panel action callback type
@@ -43,7 +29,7 @@ type ExpandablePanelProps = {
   actions?: PanelAction[]
   panelCentreContent?: ReactNode
   disabled?: boolean
-  width?: FormpipeWidth
+  width?: FormpipeLength
   collapseOnClickAway?: boolean
   showCheckbox?: boolean
   isChecked?: boolean
@@ -75,22 +61,22 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   actions = [],
   panelCentreContent,
   disabled = false,
-  width= "auto",
+  width = "auto",
   collapseOnClickAway = false,
   showCheckbox = false,
   isChecked = false,
   onCheckboxChange,
-  children
+  children,
 }) => {
   const [opened, { open, close, toggle }] = useDisclosure(isOpen)
   const [popoverOpened, { close: closePopover, toggle: togglePopover }] = useDisclosure(false)
   const [popoverControl, setPopoverControl] = useState<HTMLElement | null>(null)
   const [popoverDropdown, setPopoverDropdown] = useState<HTMLElement | null>(null)
-  const ref = useClickOutside(() => collapseOnClickAway ? close() : null )
-  useClickOutside(() => closePopover(), null, [popoverControl, popoverDropdown] )
+  const ref = useClickOutside(() => (collapseOnClickAway ? close() : null))
+  useClickOutside(() => closePopover(), null, [popoverControl, popoverDropdown])
 
   /** Handle updating of isOpen state from external source */
-  useEffect(() => isOpen ? open() : close(), [isOpen])
+  useEffect(() => (isOpen ? open() : close()), [isOpen])
 
   /**
    * Handle registered action clicks
@@ -105,59 +91,49 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
    * Handle panel selection change event
    * @param event checkbox change event
    */
-  const handleSelectChange = (event: ChangeEvent<HTMLInputElement> ) => {
+  const handleSelectChange = (event: ChangeEvent<HTMLInputElement>) => {
     onCheckboxChange && onCheckboxChange(event.target.checked)
   }
 
   return (
     <Card ref={ref} w={width} shadow="md">
       <Grid grow>
-        {showCheckbox &&
+        {showCheckbox && (
           <Grid.Col span="content" style={{ maxWidth: "35px" }}>
             <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
           </Grid.Col>
-        }
-        {panelIcon &&
+        )}
+        {panelIcon && (
           <Grid.Col span="content" style={{ maxWidth: "35px" }}>
             <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" />
           </Grid.Col>
-        }
+        )}
         <Grid.Col span="content">
           <Title order={5}>{title}</Title>
-          {subtitle &&
+          {subtitle && (
             <Title order={6} className={classes.subtitle}>
               {subtitle}
             </Title>
-          }
+          )}
         </Grid.Col>
-        {panelCentreContent &&
-          <Grid.Col span="content" >
-            {panelCentreContent}
-          </Grid.Col>
-        }
+        {panelCentreContent && <Grid.Col span="content">{panelCentreContent}</Grid.Col>}
         <Grid.Col span="content">
           <Box className={classes.actionsContainer}>
-            {actions.length > 0 && actions.map((action: PanelAction) =>
-              <ActionIcon
-                onClick={action.callback}
-                variant="subtle"
-                aria-label={`${title}-${action.label}-panel-action`}
-                disabled={disabled}
-                className={`${classes.desktopActions} ${classes.actionIcon}`}
-              >
-                <FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" />
-              </ActionIcon>
-            )}
-            <ActionIcon
-              onClick={toggle}
-              variant="subtle"
-              aria-label={`${title}-panel-button`}
-              disabled={disabled}
-              className={classes.actionIcon}
-            >
+            {actions.length > 0 &&
+              actions.map((action: PanelAction) => (
+                <ActionIcon
+                  onClick={action.callback}
+                  variant="subtle"
+                  aria-label={`${title}-${action.label}-panel-action`}
+                  disabled={disabled}
+                  className={`${classes.desktopActions} ${classes.actionIcon}`}>
+                  <FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" />
+                </ActionIcon>
+              ))}
+            <ActionIcon onClick={toggle} variant="subtle" aria-label={`${title}-panel-button`} disabled={disabled} className={classes.actionIcon}>
               <FontAwesomeIcon icon={opened ? faChevronUp : faChevronDown} size="sm" />
             </ActionIcon>
-            {actions.length > 0 &&
+            {actions.length > 0 && (
               <Box className={classes.mobileActions}>
                 <Popover opened={popoverOpened} closeOnClickOutside position="bottom" withArrow shadow="md">
                   <Popover.Target ref={setPopoverControl}>
@@ -166,43 +142,35 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                       variant="subtle"
                       aria-label={`${title}-panel-popover-action`}
                       disabled={disabled}
-                      className={classes.actionIcon}
-                    >
+                      className={classes.actionIcon}>
                       <FontAwesomeIcon icon={faEllipsisVertical} size="sm" />
                     </ActionIcon>
                   </Popover.Target>
                   <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`}>
                     <List spacing="xs">
-                      {actions.map((action) =>
+                      {actions.map((action) => (
                         <ListItem
                           key={action.label}
                           onClick={() => handleActionClick(action.callback)}
                           className={classes.actionItem}
-                          icon={
-                            <FontAwesomeIcon
-                              icon={iconTypeLookup(action.iconType)}
-                              size="sm"
-                              className={classes.actionItemIcon}
-                            />
-                          }
-                        >
-                          <Text size="md" className={classes.actionIconText}>{action.label}</Text>
+                          icon={<FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" className={classes.actionItemIcon} />}>
+                          <Text size="md" className={classes.actionIconText}>
+                            {action.label}
+                          </Text>
                         </ListItem>
-                      )}
+                      ))}
                     </List>
                   </Popover.Dropdown>
                 </Popover>
               </Box>
-            }
+            )}
           </Box>
         </Grid.Col>
       </Grid>
 
       <Collapse in={opened} aria-label={`${title}-panel-content`}>
         <Divider mt={20} />
-        <Box mt={10}>
-          {children}
-        </Box>
+        <Box mt={10}>{children}</Box>
       </Collapse>
     </Card>
   )

@@ -1,0 +1,5 @@
+/* sets custom colors for the light and dark themes */
+body {
+  background-color: light-dark(#fcfcfc, #222);
+  color: light-dark(#222, #fcfcfc);
+}

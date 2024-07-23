@@ -4,26 +4,44 @@ import react from "@vitejs/plugin-react"
 import { glob } from "glob"
 import { extname, relative, resolve } from "path"
 import { fileURLToPath } from "url"
+import tsconfigPaths from "vite-tsconfig-paths"
 
 export default defineConfig({
-  plugins: [react(), dts({ include: ["lib"] })],
+  plugins: [react(), dts({ include: ["src/lib"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
   build: {
     lib: {
-      entry: resolve(__dirname, "lib/main.ts"),
+      entry: resolve(__dirname, "src/lib/main.ts"),
       name: "FormpipeComponents",
       formats: ["es", "cjs"],
     },
+    outDir: "dist",
     rollupOptions: {
-      // mark peer dependencies as external to ensure they are not included in the bundle
-      external: ["react", "react-dom", "react/jsx-runtime", "color", "@tippyjs/react"], // Mark peer dependencies as external
-      // generate entry points for each component, allowing consumers to import only what they need
+      // Mark peer dependencies as external to ensure they are not included in the bundle
+      external: [
+        // React
+        "react",
+        "react-dom",
+        "react/jsx-runtime",
+        // Mantine
+        "@mantine/core",
+        "@mantine/hooks",
+        // FontAwesome
+        "@fortawesome/fontawesome-pro",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/react-fontawesome",
+        "@fortawesome/sharp-regular-svg-icons",
+        // Custom Fonts
+        "@fontsource-variable/dm-sans",
+        "@fontsource-variable/lexend",
+      ],
+      // Generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(
-        glob.sync("lib/**/*.{ts,tsx}").map((file) => [
+        glob.sync("src/lib/**/*.{ts,tsx}", { ignore: ["**/*.stories.*"] }).map((file) => [
           // The name of the entry point
-          // lib/nested/foo.ts becomes nested/foo
-          relative("lib", file.slice(0, file.length - extname(file).length)),
+          // src/lib/nested/foo.ts becomes nested/foo
+          relative("src", file.slice(0, file.length - extname(file).length)),
           // The absolute path to the entry file
-          // lib/nested/foo.ts becomes /project/lib/nested/foo.ts
+          // src/lib/components/foo.ts becomes /dist/lib/nested/foo.ts
           fileURLToPath(new URL(file, import.meta.url)),
         ]),
       ),
