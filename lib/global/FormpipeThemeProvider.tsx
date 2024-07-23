@@ -25,6 +25,27 @@ export const companyTheme: MantineThemeOverride = {
   headings: {
     fontFamily: "Futura PT Heavy, Century Gothic Bold, Arial, sans-serif",
   },
+  cursorType: "pointer",
+  components: {
+    Checkbox: {
+      defaultProps: {
+        color: "secondary",
+        size: "10px",
+      },
+      styles: {
+        input: {
+          border: "1px solid var(--mantine-color-secondary-7)",
+          borderRadius: 0,
+          backgroundColor: "white",
+        },
+        icon: {
+          color: "black",
+          height: "80%",
+          width: "80%",
+        },
+      },
+    },
+  },
 }
 
 export const FormpipeMantineProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => (
