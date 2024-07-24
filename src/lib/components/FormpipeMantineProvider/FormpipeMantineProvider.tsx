@@ -43,7 +43,16 @@ const formpipeTheme: MantineThemeOverride = {
   white: "#fff",
   black: "#222",
   cursorType: "pointer",
+
+  // Customise components globally
   components: {
+    Tooltip: {
+      defaultProps: {
+        radius: "sm",
+        p: "sm",
+        arrowSize: 8,
+      },
+    },
     Checkbox: {
       defaultProps: {
         color: "secondary",
