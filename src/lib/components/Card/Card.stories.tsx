@@ -4,7 +4,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { faEllipsisVertical, faUser } from "@fortawesome/sharp-regular-svg-icons"
 import React from "react"
 import { Group, Stack, Text, Title } from "@mantine/core"
-import { lengthControl, textOptions } from "global/mixins"
+import { lengthControl, spacingControl, textOptions } from "global/mixins"
 
 const meta = {
   title: "Components/Card",
@@ -13,6 +13,7 @@ const meta = {
     layout: "centered",
   },
   argTypes: {
+    padding: spacingControl,
     height: lengthControl,
     minHeight: lengthControl,
     maxHeight: lengthControl,

@@ -21,10 +21,22 @@ export const lengthOptions: FormpipeLength[] = [
 export const lengthControl: InputType = {
   control: "select",
   options: lengthOptions,
+  table: {
+    type: { summary: "FormpipeLength", detail: '"rem" | "%" | "px" | "number"' },
+  },
 }
 
 // An icon control for use in stories where we require setting an icon
 export const iconControl: InputType = {
   control: { type: "select", labels: { None: undefined } },
   options: [...Object.values(IconType)],
+}
+
+// A spacing control for use in stories where we require setting padding or margins
+export const spacingControl: InputType = {
+  control: "select",
+  options: ["xs", "sm", "md", "lg", "xl", "xxl"],
+  table: {
+    type: { summary: "FormpipeSpacing", detail: '"xs" | "sm" | "md" | "lg" | "xl" | "xxl"' },
+  },
 }
