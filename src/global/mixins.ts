@@ -12,9 +12,10 @@ export const textOptions = [
 
 // prettier-ignore
 export const lengthOptions: FormpipeLength[] = [
-  100, 200, 400, 600, 1000,
+  "100px", "200px", "400px", "600px", "1000px",
   "10rem", "20rem", "40rem", "60rem", "100rem",
-  "10%", "20%", "40%", "60%", "100%"
+  "10%", "20%", "40%", "60%", "100%",
+  100, 200, 400, 600, 1000
 ]
 
 // A length control for use in stories where we require setting the height, width, etc.
@@ -22,7 +23,7 @@ export const lengthControl: InputType = {
   control: "select",
   options: lengthOptions,
   table: {
-    type: { summary: "FormpipeLength", detail: '"rem" | "%" | "px" | "number"' },
+    type: { summary: "FormpipeLength", detail: `"__rem" | "__%" | "__px" | number` },
   },
 }
 
