@@ -3,18 +3,16 @@
 import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
 import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import classes from "./ExpandablePanel.module.css"
-import { IconType, iconTypeLookup } from "global/Constants"
-import { faChevronDown, faChevronUp, faEllipsisVertical } from "@fortawesome/sharp-regular-svg-icons"
-import { FormpipeLength } from "global/types"
+import { FormpipeIcon, FormpipeLength } from "global/types"
+import Icon from "lib/components/Icon/Icon"
 
 /**
  * Panel action callback type
  */
 export type PanelAction = {
   label: string
-  iconType: IconType
+  icon: FormpipeIcon
   callback: () => void
 }
 
@@ -25,7 +23,7 @@ type ExpandablePanelProps = {
   title: string
   subtitle?: string
   isOpen?: boolean
-  panelIcon?: IconType
+  icon?: FormpipeIcon
   actions?: PanelAction[]
   panelCentreContent?: ReactNode
   disabled?: boolean
@@ -57,7 +55,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   title,
   subtitle,
   isOpen = false,
-  panelIcon,
+  icon,
   actions = [],
   panelCentreContent,
   disabled = false,
@@ -103,9 +101,9 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
             <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
           </Grid.Col>
         )}
-        {panelIcon && (
+        {icon && (
           <Grid.Col span="content" style={{ maxWidth: "35px" }}>
-            <FontAwesomeIcon icon={iconTypeLookup(panelIcon)} size="sm" />
+            <Icon name={icon} size="sm" />
           </Grid.Col>
         )}
         <Grid.Col span="content">
@@ -127,11 +125,11 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                   aria-label={`${title}-${action.label}-panel-action`}
                   disabled={disabled}
                   className={`${classes.desktopActions} ${classes.actionIcon}`}>
-                  <FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" />
+                  <Icon name={action.icon} size="sm" />
                 </ActionIcon>
               ))}
             <ActionIcon onClick={toggle} variant="subtle" aria-label={`${title}-panel-button`} disabled={disabled} className={classes.actionIcon}>
-              <FontAwesomeIcon icon={opened ? faChevronUp : faChevronDown} size="sm" />
+              <Icon name={opened ? "angle-up" : "angle-down"} size="sm" />
             </ActionIcon>
             {actions.length > 0 && (
               <Box className={classes.mobileActions}>
@@ -143,7 +141,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                       aria-label={`${title}-panel-popover-action`}
                       disabled={disabled}
                       className={classes.actionIcon}>
-                      <FontAwesomeIcon icon={faEllipsisVertical} size="sm" />
+                      <Icon name={"ellipsis-vertical"} size="sm" />
                     </ActionIcon>
                   </Popover.Target>
                   <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`}>
@@ -153,7 +151,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                           key={action.label}
                           onClick={() => handleActionClick(action.callback)}
                           className={classes.actionItem}
-                          icon={<FontAwesomeIcon icon={iconTypeLookup(action.iconType)} size="sm" className={classes.actionItemIcon} />}>
+                          icon={<Icon name={action.icon} size="sm" />}>
                           <Text size="md" className={classes.actionIconText}>
                             {action.label}
                           </Text>

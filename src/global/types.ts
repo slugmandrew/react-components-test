@@ -1,3 +1,5 @@
+import { icons } from "global/icons"
+
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
  *
@@ -17,6 +19,9 @@ export type FormpipeSpacing = "xs" | "sm" | "md" | "lg" | "xl" | "xxl"
 
 export type FormpipeSize = "xs" | "sm" | "md" | "lg" | "xl"
 
+export type FormpipeIconSize = FormpipeSize | "2xs" | "2xl"
+
+// I don't think we'll need this, as we're setting the radius globally. Still, here for completeness for now.
 export type FormpipeRadius = FormpipeSize
 
 /**
@@ -53,3 +58,8 @@ export type FormpipeColor = "primary" | "secondary" | "navy" | "blue" | "teal" |
  * FormpipeVariant is a simple representation of a variant.
  */
 export type FormpipeVariant = "filled" | "light" | "outline" | "subtle" | "transparent" | "white"
+
+/**
+ * FormpipeIcon is a simple representation of an icon's name, which is used to look up the actual icon component with font awesome.
+ */
+export type FormpipeIcon = keyof typeof icons

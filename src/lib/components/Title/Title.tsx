@@ -1,12 +1,11 @@
 import { Title as MantineTitle } from "@mantine/core"
 import { FC } from "react"
-import { IconType, iconTypeLookup } from "global/Constants"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { FormpipeColor } from "global/types"
+import { FormpipeColor, FormpipeIcon } from "global/types"
+import Icon from "lib/components/Icon/Icon"
 
 type TitleProps = {
   children: string
-  icon?: IconType
+  icon?: FormpipeIcon
   highlightedIndex?: number
   color?: FormpipeColor
   subtitle?: boolean
@@ -22,8 +21,11 @@ type TitleProps = {
  */
 export const Title: FC<TitleProps> = ({ children, icon, color = "primary", highlightedIndex, subtitle = false }) => {
   // If an icon is provided, build the icon component
-  const iconDef = icon ? iconTypeLookup(icon) : null
-  const iconComponent = iconDef ? <FontAwesomeIcon icon={iconDef} size={"2xs"} style={{ marginRight: "15px" }} /> : null
+  const iconComponent = icon ? (
+    <span style={{ marginRight: subtitle ? 10 : 15 }}>
+      <Icon name={icon} size={"2xs"} />
+    </span>
+  ) : null
 
   // If highlighted index is provided as null, no highlighting is done
   if (highlightedIndex === undefined) {

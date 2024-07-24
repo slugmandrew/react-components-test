@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { ActionCard } from "lib/components/ActionCard/ActionCard"
-import { IconType } from "global/Constants"
 import { expect, fn, userEvent, within } from "@storybook/test"
 import { Group } from "@mantine/core"
 import { iconControl } from "global/mixins"
@@ -30,7 +29,7 @@ const meta = {
       ...iconControl,
       description: "The icon to display next to the title",
       table: {
-        type: { summary: "IconType", detail: Object.values(IconType).toString() },
+        type: { summary: "FormpipeIcon" },
         category: "Primary Action",
       },
     },
@@ -45,7 +44,7 @@ const meta = {
       ...iconControl,
       description: "The icon to display next to the secondary text, shows on hover",
       table: {
-        type: { summary: "IconType", detail: Object.values(IconType).toString() },
+        type: { summary: "FormpipeIcon" },
         category: "Secondary Action",
       },
     },
@@ -87,9 +86,9 @@ type Story = StoryObj<typeof meta>
 export const RegularCard: Story = {
   args: {
     text: "Invoice Search",
-    icon: IconType.ArrowRight,
+    icon: "arrow-right",
     secondaryText: "More Info",
-    secondaryIcon: IconType.Edit,
+    secondaryIcon: "pen-to-square",
     secondaryToolTip: "Edit this search",
     action: fn(),
     secondaryAction: fn(),
@@ -120,7 +119,7 @@ export const RegularCard: Story = {
 export const FeaturedCard: Story = {
   args: {
     ...RegularCard.args,
-    icon: IconType.Add,
+    icon: "plus",
     featured: true,
   },
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
@@ -235,7 +234,7 @@ export const LongSecondaryText: Story = {
 export const MinimalContent: Story = {
   args: {
     text: "Create new search",
-    icon: IconType.ArrowRight,
+    icon: "arrow-right",
   },
 }
 

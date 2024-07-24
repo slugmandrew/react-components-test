@@ -4,9 +4,8 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { expect, fn, userEvent, within, screen, waitFor } from "@storybook/test"
 import { ExpandablePanel, PanelAction } from "./ExpandablePanel"
 import { Select, Flex, Text, Group } from "@mantine/core"
-import { IconType, iconTypeLookup } from "global/Constants"
 import { Button } from "../Button/Button"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import Icon from "lib/components/Icon/Icon"
 
 /** Mock child component */
 const MockChild: ReactNode = (
@@ -17,34 +16,34 @@ const MockChild: ReactNode = (
 )
 
 /** Mock Actions */
-const mockActions = [
+const mockActions: PanelAction[] = [
   {
     label: "Test Action 1",
-    iconType: IconType.ArrowDown,
+    icon: "arrow-down",
     callback: fn(),
   },
   {
     label: "Test Action 2",
-    iconType: IconType.ArrowUp,
+    icon: "arrow-up",
     callback: fn(),
   },
   {
     label: "Test Action 3",
-    iconType: IconType.Delete,
+    icon: "trash-can",
     callback: fn(),
   },
 ]
 
 /** Mock Action Buttons */
-const mockActionButtons = [
+const mockActionButtons: PanelAction[] = [
   {
     label: "Button 1",
-    iconType: IconType.Add,
+    icon: "plus",
     callback: fn(),
   },
   {
     label: "Button 2",
-    iconType: IconType.Groups,
+    icon: "graduation-cap",
     callback: fn(),
   },
 ]
@@ -55,7 +54,7 @@ const mockControlsCentreContent: ReactNode = (
     <Select data={["AND", "OR"]} defaultValue="AND" maw={100} />
     {mockActionButtons.map((actionButton: PanelAction) => (
       <Button size="sm" variant="outline" color="secondary" aria-label={`FormpipeUI Expandable Panel-${actionButton.label}-panel-button`}>
-        <FontAwesomeIcon icon={iconTypeLookup(actionButton.iconType)} size="sm" style={{ marginRight: "10px" }} />
+        <Icon name={actionButton.icon} size="sm" />
         {actionButton.label}
       </Button>
     ))}
@@ -80,7 +79,7 @@ const meta = {
     title: "FormpipeUI Expandable Panel",
     subtitle: "",
     isOpen: false,
-    panelIcon: undefined,
+    icon: undefined,
     actions: [],
     panelCentreContent: undefined,
     disabled: false,
@@ -113,12 +112,12 @@ const meta = {
         type: { summary: "boolean" },
       },
     },
-    panelIcon: {
+    icon: {
       control: { type: "select" },
-      options: [undefined, ...Object.values(IconType)],
+      // options: [undefined, ...Object.values(IconType)],
       description: "The icon to display next to the title",
       table: {
-        type: { summary: "IconType", detail: `[${Object.values(IconType).toString()}]` },
+        type: { summary: "FormpipeIcon" },
       },
     },
     actions: {
@@ -310,7 +309,7 @@ export const FixedPercentWidth: Story = {
  */
 export const WithPanelIcon: Story = {
   args: {
-    panelIcon: IconType.ApiKeys,
+    icon: "key",
   },
 }
 
@@ -439,7 +438,7 @@ export const CollapseOnClickAway: Story = {
  */
 export const WithAllOptions: Story = {
   args: {
-    panelIcon: IconType.ApiKeys,
+    icon: "key",
     collapseOnClickAway: true,
     showCheckbox: true,
     isChecked: true,

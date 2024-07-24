@@ -1,6 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { Title } from "./Title"
-import { IconType } from "global/Constants"
 import { iconControl } from "global/mixins"
 
 /**
@@ -21,7 +20,7 @@ const meta = {
       ...iconControl,
       description: "The icon to display next to the title",
       table: {
-        type: { summary: "IconType", detail: Object.values(IconType).toString() },
+        type: { summary: "FormpipeIcon" },
       },
     },
     highlightedIndex: {
@@ -61,7 +60,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {
     children: "FormpipeUI Title Example",
-    icon: IconType.FileCreate,
+    icon: "arrow-up",
     highlightedIndex: 0,
     color: "primary",
     subtitle: false,
@@ -115,7 +114,7 @@ export const CustomThemeColor: Story = {
 export const Icon: Story = {
   args: {
     children: "FormpipeUI Title Example",
-    icon: IconType.ThumbsUp,
+    icon: "arrow-right",
     highlightedIndex: 0,
   },
 }
