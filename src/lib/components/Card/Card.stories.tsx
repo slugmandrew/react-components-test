@@ -3,7 +3,7 @@ import Card from "./Card"
 import React from "react"
 import { Group, Stack, Text, Title } from "@mantine/core"
 import { lengthControl, spacingControl, textOptions } from "global/mixins"
-import Icon from "lib/components/Icon/Icon"
+import { Icon } from "lib/components/Icon/Icon"
 
 const meta = {
   title: "Components/Card",

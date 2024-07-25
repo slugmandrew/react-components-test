@@ -1,7 +1,7 @@
-// various text options to be used in stories that need text
 import { FormpipeLength } from "global/types"
 import { InputType } from "storybook/internal/types"
 
+// various text options to be used in stories that need text
 export const textOptions = [
   "Some short text",
   "Some text that is a bit longer, but not massively long",
@@ -28,7 +28,10 @@ export const lengthControl: InputType = {
 
 // An icon control for use in stories where we require setting an icon
 export const iconControl: InputType = {
-  control: { type: "select", labels: { None: undefined } },
+  control: "select",
+  table: {
+    type: { summary: "FormpipeIcon" },
+  },
 }
 
 // A spacing control for use in stories where we require setting padding or margins

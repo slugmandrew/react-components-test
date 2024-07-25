@@ -5,7 +5,7 @@ import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, 
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import classes from "./ExpandablePanel.module.css"
 import { FormpipeIcon, FormpipeLength } from "global/types"
-import Icon from "lib/components/Icon/Icon"
+import { Icon } from "lib/components/Icon/Icon"
 
 /**
  * Panel action callback type

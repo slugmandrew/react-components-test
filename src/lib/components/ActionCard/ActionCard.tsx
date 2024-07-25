@@ -2,7 +2,7 @@ import React, { FC } from "react"
 import { Card, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { FormpipeIcon } from "global/types"
-import Icon from "lib/components/Icon/Icon"
+import { Icon } from "lib/components/Icon/Icon"
 
 type ActionCardProps = {
   text: string
@@ -57,14 +57,13 @@ export const ActionCard: FC<ActionCardProps> = ({
             <Text className={classes.secondaryText}>{secondaryText}</Text>
             {secondaryIcon && (
               <Tooltip label={secondaryToolTip} disabled={!secondaryToolTip} position="top" withArrow>
-                <span
-                  data-testid={"secondary-action"}
+                <Icon
+                  name={secondaryIcon}
                   onClick={(e) => {
                     e.stopPropagation()
                     secondaryAction && secondaryAction()
-                  }}>
-                  <Icon name={secondaryIcon} />
-                </span>
+                  }}
+                />
               </Tooltip>
             )}
           </Group>

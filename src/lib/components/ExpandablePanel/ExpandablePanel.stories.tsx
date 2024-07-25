@@ -5,7 +5,7 @@ import { expect, fn, userEvent, within, screen, waitFor } from "@storybook/test"
 import { ExpandablePanel, PanelAction } from "./ExpandablePanel"
 import { Select, Flex, Text, Group } from "@mantine/core"
 import { Button } from "../Button/Button"
-import Icon from "lib/components/Icon/Icon"
+import { Icon } from "lib/components/Icon/Icon"
 
 /** Mock child component */
 const MockChild: ReactNode = (

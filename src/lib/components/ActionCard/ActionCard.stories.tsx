@@ -105,7 +105,7 @@ export const RegularCard: Story = {
     // check the secondary action was not called
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon exists
-    const secondaryIcon = canvas.getByTestId("secondary-action")
+    const secondaryIcon = canvas.getByTestId("icon-pen-to-square")
     expect(secondaryIcon).toBeInTheDocument()
     await userEvent.click(secondaryIcon)
     // check the secondary action was called
@@ -143,7 +143,7 @@ export const DisabledCard: Story = {
     expect(args.action).not.toHaveBeenCalled()
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon does not exist
-    const secondaryIcon = await canvas.queryByTestId("secondary-action")
+    const secondaryIcon = await canvas.queryByTestId("icon-pen-to-square")
     expect(secondaryIcon).not.toBeInTheDocument()
   },
 }
@@ -167,7 +167,7 @@ export const NoPrimaryAction: Story = {
     expect(args.action).toBe(undefined)
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon exists
-    const secondaryIcon = await canvas.getByTestId("secondary-action")
+    const secondaryIcon = await canvas.getByTestId("icon-pen-to-square")
     expect(secondaryIcon).toBeInTheDocument()
     await userEvent.click(secondaryIcon)
     // check the secondary action was called
@@ -195,7 +195,7 @@ export const NoSecondaryAction: Story = {
     // check the secondary action was not called
     expect(args.secondaryAction).toBe(undefined)
     // check the secondary action icon does not exist
-    const secondaryIcon = canvas.queryByTestId("secondary-action")
+    const secondaryIcon = canvas.queryByTestId("icon-pen-to-square")
     expect(secondaryIcon).not.toBeInTheDocument()
   },
 }

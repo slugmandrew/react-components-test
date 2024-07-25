@@ -1,7 +1,7 @@
 import { Title as MantineTitle } from "@mantine/core"
 import { FC } from "react"
 import { FormpipeColor, FormpipeIcon } from "global/types"
-import Icon from "lib/components/Icon/Icon"
+import { Icon } from "lib/components/Icon/Icon"
 
 type TitleProps = {
   children: string

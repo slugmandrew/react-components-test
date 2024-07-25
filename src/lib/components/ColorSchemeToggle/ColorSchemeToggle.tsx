@@ -1,5 +1,5 @@
 import { ActionIcon, useMantineColorScheme } from "@mantine/core"
-import Icon from "lib/components/Icon/Icon"
+import { Icon } from "lib/components/Icon/Icon"
 
 const ColorSchemeToggle = () => {
   const { colorScheme, setColorScheme } = useMantineColorScheme()

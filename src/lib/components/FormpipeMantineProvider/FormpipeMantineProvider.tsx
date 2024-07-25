@@ -90,7 +90,7 @@ const formpipeTheme: MantineThemeOverride = {
           paddingRight: "1.8rem",
           borderBottomWidth: "2px",
         },
-        // How top deal with tabs that are too wide for the container?
+        // How to deal with tabs that are too wide for the container?
         // list: {
         //   flexWrap: "nowrap",
         //   overflow: "hidden",
