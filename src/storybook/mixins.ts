@@ -17,20 +17,21 @@ export const lengthOptions: FormpipeLength[] = [
   100, 200, 400, 600, 1000
 ]
 
+// An icon control for use in stories where we require setting an icon
+export const iconControl: InputType = {
+  control: "select",
+  table: {
+    type: { summary: "FormpipeIcon" },
+  },
+}
+
 // A length control for use in stories where we require setting the height, width, etc.
 export const lengthControl: InputType = {
   control: "select",
   options: lengthOptions,
   table: {
     type: { summary: "FormpipeLength", detail: `"__rem" | "__%" | "__px" | number` },
-  },
-}
-
-// An icon control for use in stories where we require setting an icon
-export const iconControl: InputType = {
-  control: "select",
-  table: {
-    type: { summary: "FormpipeIcon" },
+    category: "Layout",
   },
 }
 
@@ -40,5 +41,39 @@ export const spacingControl: InputType = {
   options: ["xs", "sm", "md", "lg", "xl", "xxl"],
   table: {
     type: { summary: "FormpipeSpacing", detail: '"xs" | "sm" | "md" | "lg" | "xl" | "xxl"' },
+    category: "Layout",
+  },
+}
+
+// A size control for use in stories where we require setting a size
+export const sizeControl: InputType = {
+  control: "inline-radio",
+  options: ["xs", "sm", "md", "lg", "xl"],
+  table: {
+    type: { summary: "FormpipeSize", detail: '"xs" | "sm" | "md" | "lg" | "xl"' },
+    category: "Visual",
+  },
+}
+
+// A control for setting a variant
+export const variantControl: InputType = {
+  control: "select",
+  options: ["filled", "light", "outline", "subtle", "transparent", "white"],
+  table: {
+    type: { summary: "FormpipeVariant", detail: '"filled" | "light" | "outline" | "subtle" | "transparent" | "white"' },
+    category: "Visual",
+  },
+}
+
+// A control for setting a color
+export const colorControl: InputType = {
+  control: "select",
+  options: ["primary", "secondary", "navy", "blue", "teal", "green", "yellow", "orange", "red", "pink", "gray", "dark"],
+  table: {
+    type: {
+      summary: "FormpipeColor",
+      detail: '"primary" | "secondary" | "navy" | "blue" | "teal" | "green" | "yellow" | "orange" | "red" | "pink" | "gray" | "dark"',
+    },
+    category: "Visual",
   },
 }

@@ -1,5 +1,5 @@
-import type { Meta } from '@storybook/react';
-import { Checkbox } from '@mantine/core';
+import type { Meta, StoryObj } from "@storybook/react"
+import { Checkbox } from "@mantine/core"
 
 /**
  * Checkbox is showcased here with some simple examples.
@@ -8,9 +8,20 @@ import { Checkbox } from '@mantine/core';
  * correct styles, as set in the theme.
  */
 const meta = {
-  title: 'Components/Checkbox',
+  component: Checkbox,
+  title: "Components/Checkbox",
   parameters: {
-    layout: 'padded',
+    layout: "padded",
+  },
+  argTypes: {
+    checked: { control: "boolean" },
+    indeterminate: { control: "boolean" },
+    disabled: { control: "boolean" },
+    label: { control: "text" },
+    labelPosition: { control: "inline-radio", options: ["right", "left"] },
+    description: { control: "text" },
+    error: { control: "text" },
+    size: { control: "inline-radio", options: ["xs", "sm", "md", "lg", "xl"] },
   },
   decorators: [
     (Story) => (
@@ -21,68 +32,89 @@ const meta = {
   ],
 } satisfies Meta<typeof Checkbox>
 
-export default meta;
+export default meta
+
+type Story = StoryObj<typeof meta>
 
 /**
  *  Default story
  */
-export const Default = () => (
-  <Checkbox />
-)
+export const Default: Story = {}
 
 /**
  *  Checked story
  */
-export const Checked = () => (
-  <Checkbox checked />
-)
+export const Checked: Story = {
+  args: {
+    checked: true,
+  },
+}
 
 /**
  *  Indeterminate story
  */
-export const Indeterminate = () => (
-  <Checkbox indeterminate />
-)
+export const Indeterminate: Story = {
+  args: {
+    indeterminate: true,
+  },
+}
 
 /**
  *  Disabled story
  */
-export const Disabled = () => (
-  <Checkbox disabled />
-)
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+  },
+}
 
 /**
  *  With Label story
  */
-export const WithLabel = () => (
-  <Checkbox label="FormpipeUI Checkbox" />
-)
+export const WithLabel: Story = {
+  args: {
+    label: "FormpipeUI Checkbox",
+  },
+}
 
 /**
  *  With Label Left story
  */
-export const WithLabelLeft = () => (
-  <Checkbox label="FormpipeUI Checkbox" labelPosition="left" />
-)
+export const WithLabelLeft: Story = {
+  args: {
+    label: "FormpipeUI Checkbox",
+    labelPosition: "left",
+  },
+}
 
 /**
  *  With Description story
  */
-export const WithDescription = () => (
-  <Checkbox label="FormpipeUI Checkbox" description="FormpipeUI description example text" />
-)
+export const WithDescription: Story = {
+  args: {
+    label: "FormpipeUI Checkbox",
+    description: "FormpipeUI Checkbox description example text",
+  },
+}
 
 /**
  *  With Error story
  */
-export const WithError = () => (
-  <Checkbox label="FormpipeUI Checkbox" error="FormpipeUI error message example text" />
-)
+export const WithError: Story = {
+  args: {
+    label: "FormpipeUI Checkbox",
+    error: "There is something wrong!",
+  },
+}
 
 /**
  *  With Size Large story
  */
-export const WithSizeLarge = () => (
-  <Checkbox label="FormpipeUI large checkbox example" size="lg" />
-)
-
+export const Large = {
+  args: {
+    label: "FormpipeUI Large Checkbox",
+    error: "There is something wrong!",
+    description: "FormpipeUI Checkbox description example text",
+    size: "lg",
+  },
+}

@@ -2,27 +2,28 @@
 
 exports[`Components/Checkbox Checked smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="right"
        data-checked="true"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
                checked
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -41,25 +42,26 @@ exports[`Components/Checkbox Checked smoke-test 1`] = `
 
 exports[`Components/Checkbox Default smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="right"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -78,26 +80,27 @@ exports[`Components/Checkbox Default smoke-test 1`] = `
 
 exports[`Components/Checkbox Disabled smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="right"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                disabled
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -118,26 +121,27 @@ exports[`Components/Checkbox Disabled smoke-test 1`] = `
 
 exports[`Components/Checkbox Indeterminate smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="right"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                data-indeterminate="true"
                id="mantine-0"
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg xmlns="http://www.w3.org/2000/svg"
              fill="none"
              viewbox="0 0 32 6"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <rect width="32"
                 height="6"
@@ -156,25 +160,26 @@ exports[`Components/Checkbox Indeterminate smoke-test 1`] = `
 
 exports[`Components/Checkbox WithDescription smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="right"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -191,9 +196,10 @@ exports[`Components/Checkbox WithDescription smoke-test 1`] = `
           FormpipeUI Checkbox
         </label>
         <p class="m_8 mantine-Checkbox-description m_9 mantine-InputWrapper-description"
-           style="--input-description-size: calc(calc(0.625rem * var(--mantine-scale)) - calc(0.125rem * var(--mantine-scale)));"
+           data-size="xs"
+           style="--input-description-size: calc(var(--mantine-font-size-xs) - calc(0.125rem * var(--mantine-scale)));"
         >
-          FormpipeUI description example text
+          FormpipeUI Checkbox description example text
         </p>
       </div>
     </div>
@@ -203,26 +209,27 @@ exports[`Components/Checkbox WithDescription smoke-test 1`] = `
 
 exports[`Components/Checkbox WithError smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="right"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                data-error="true"
                id="mantine-0"
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -233,15 +240,11 @@ exports[`Components/Checkbox WithError smoke-test 1`] = `
         </svg>
       </div>
       <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
-               for="mantine-0"
+        <p class="m_7 mantine-Checkbox-error m_8 mantine-InputWrapper-error"
+           data-size="xs"
+           style="--input-error-size: calc(var(--mantine-font-size-xs) - calc(0.125rem * var(--mantine-scale)));"
         >
-          FormpipeUI Checkbox
-        </label>
-        <p class="m_8 mantine-Checkbox-error m_9 mantine-InputWrapper-error"
-           style="--input-error-size: calc(calc(0.625rem * var(--mantine-scale)) - calc(0.125rem * var(--mantine-scale)));"
-        >
-          FormpipeUI error message example text
+          FormpipeUI Checkbox error example text
         </p>
       </div>
     </div>
@@ -251,25 +254,26 @@ exports[`Components/Checkbox WithError smoke-test 1`] = `
 
 exports[`Components/Checkbox WithLabel smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="right"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -293,25 +297,26 @@ exports[`Components/Checkbox WithLabel smoke-test 1`] = `
 
 exports[`Components/Checkbox WithLabelLeft smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+       data-size="xs"
        data-label-position="left"
-       style="--checkbox-size: calc(0.625rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.625rem * var(--mantine-scale)); --label-lh: calc(0.625rem * var(--mantine-scale));"
+       style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
     <div class="m_2 mantine-Checkbox-body">
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="left"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -335,7 +340,7 @@ exports[`Components/Checkbox WithLabelLeft smoke-test 1`] = `
 
 exports[`Components/Checkbox WithSizeLarge smoke-test 1`] = `
 <div style="margin: 10px;">
-  <div class="m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
        data-size="lg"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-lg); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-lg); --label-lh: var(--label-lh-lg);"
@@ -344,17 +349,17 @@ exports[`Components/Checkbox WithSizeLarge smoke-test 1`] = `
       <div class="m_3 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
-               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px; background-color: white;"
+               style="border: 1px solid var(--mantine-color-secondary-7); border-radius: 0px;"
         >
         <svg viewbox="0 0 10 7"
              fill="none"
              xmlns="http://www.w3.org/2000/svg"
              aria-hidden="true"
              class="m_5 mantine-Checkbox-icon"
-             style="color: black; height: 80%; width: 80%;"
+             style="height: 75%; width: 75%;"
         >
           <path d="M4 4.586L1.707 2.293A1 1 0 1 0 .293 3.707l3 3a.997.997 0 0 0 1.414 0l5-5A1 1 0 1 0 8.293.293L4 4.586z"
                 fill="currentColor"
@@ -368,7 +373,7 @@ exports[`Components/Checkbox WithSizeLarge smoke-test 1`] = `
         <label class="m_7 mantine-Checkbox-label"
                for="mantine-0"
         >
-          FormpipeUI large checkbox example
+          FormpipeUI Large Checkbox
         </label>
       </div>
     </div>

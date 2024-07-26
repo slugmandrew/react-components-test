@@ -1,4 +1,5 @@
 export { ActionCard } from "./components/ActionCard/ActionCard"
+export { ActionIcon } from "./components/ActionIcon/ActionIcon"
 export { Button } from "./components/Button/Button"
 export { Card } from "./components/Card/Card"
 export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeToggle"
@@ -6,6 +7,7 @@ export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"
 export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/FormpipeMantineProvider"
 export { Icon } from "./components/Icon/Icon"
 export { Paper } from "./components/Paper/Paper"
+export { Table } from "./components/Table/Table"
 export { TextInput } from "./components/TextInput/TextInput"
 export { Title } from "./components/Title/Title"
 

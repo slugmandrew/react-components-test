@@ -1,0 +1,163 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/ActionIcon Default smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
+        data-size="lg"
+        type="button"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+>
+  <span class="m_2 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="lock-keyhole"
+         class="svg-inline--fa fa-lock-keyhole fa-lg "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-lock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c44.2 0 80 35.8 80 80v64H144V128c0-44.2 35.8-80 80-80zM96 128v64H48 0v48V464v48H48 400h48V464 240 192H400 352V128C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240H400V464H48V240zm200 80V296H200v24 64 24h48V384 320z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Components/ActionIcon Filled smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+        data-variant="filled"
+        data-size="lg"
+        type="button"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: var(--mantine-color-secondary-filled); --ai-hover: var(--mantine-color-secondary-filled-hover); --ai-color: var(--mantine-color-white); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+>
+  <span class="m_2 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="lock-keyhole"
+         class="svg-inline--fa fa-lock-keyhole fa-lg "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-lock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c44.2 0 80 35.8 80 80v64H144V128c0-44.2 35.8-80 80-80zM96 128v64H48 0v48V464v48H48 400h48V464 240 192H400 352V128C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240H400V464H48V240zm200 80V296H200v24 64 24h48V384 320z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Components/ActionIcon Outline smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
+        data-size="lg"
+        type="button"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+>
+  <span class="m_2 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="lock-keyhole"
+         class="svg-inline--fa fa-lock-keyhole fa-lg "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-lock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c44.2 0 80 35.8 80 80v64H144V128c0-44.2 35.8-80 80-80zM96 128v64H48 0v48V464v48H48 400h48V464 240 192H400 352V128C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240H400V464H48V240zm200 80V296H200v24 64 24h48V384 320z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Components/ActionIcon Subtle smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+        data-variant="subtle"
+        data-size="lg"
+        type="button"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+>
+  <span class="m_2 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="lock-keyhole"
+         class="svg-inline--fa fa-lock-keyhole fa-lg "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-lock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c44.2 0 80 35.8 80 80v64H144V128c0-44.2 35.8-80 80-80zM96 128v64H48 0v48V464v48H48 400h48V464 240 192H400 352V128C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240H400V464H48V240zm200 80V296H200v24 64 24h48V384 320z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Components/ActionIcon Transparent smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+        data-variant="transparent"
+        data-size="lg"
+        type="button"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: transparent; --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+>
+  <span class="m_2 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="lock-keyhole"
+         class="svg-inline--fa fa-lock-keyhole fa-lg "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-lock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c44.2 0 80 35.8 80 80v64H144V128c0-44.2 35.8-80 80-80zM96 128v64H48 0v48V464v48H48 400h48V464 240 192H400 352V128C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240H400V464H48V240zm200 80V296H200v24 64 24h48V384 320z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Components/ActionIcon White smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+        data-variant="white"
+        data-size="lg"
+        type="button"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: var(--mantine-color-white); --ai-hover: rgba(252, 252, 252, 1); --ai-color: var(--mantine-color-secondary-filled); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+>
+  <span class="m_2 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="lock-keyhole"
+         class="svg-inline--fa fa-lock-keyhole fa-lg "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-lock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c44.2 0 80 35.8 80 80v64H144V128c0-44.2 35.8-80 80-80zM96 128v64H48 0v48V464v48H48 400h48V464 240 192H400 352V128C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240H400V464H48V240zm200 80V296H200v24 64 24h48V384 320z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
