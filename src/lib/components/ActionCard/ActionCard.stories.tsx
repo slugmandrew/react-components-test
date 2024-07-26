@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import { Meta, StoryObj } from "@storybook/react"
 import { ActionCard, ActionCardProps } from "./ActionCard"
 import { expect, fn, userEvent, within } from "@storybook/test"
 import { Group } from "@mantine/core"
 import { iconControl } from "storybook/mixins"
 
 const meta = {
-  title: "Components/ActionCard",
+  title: "Formpipe/ActionCard",
   component: ActionCard,
   parameters: {
     layout: "centered",
@@ -78,7 +78,6 @@ const meta = {
 } satisfies Meta<typeof ActionCard>
 
 export default meta
-
 type Story = StoryObj<typeof ActionCard>
 
 export const RegularCard: Story = {

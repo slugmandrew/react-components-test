@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/Title CustomThemeColor smoke-test 1`] = `
+exports[`Formpipe/Title CustomThemeColor smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -12,7 +12,7 @@ exports[`Components/Title CustomThemeColor smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title Default smoke-test 1`] = `
+exports[`Formpipe/Title Default smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -41,7 +41,7 @@ exports[`Components/Title Default smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title HighlightingIndex smoke-test 1`] = `
+exports[`Formpipe/Title HighlightingIndex smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -54,7 +54,7 @@ exports[`Components/Title HighlightingIndex smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title Icon smoke-test 1`] = `
+exports[`Formpipe/Title Icon smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -83,7 +83,7 @@ exports[`Components/Title Icon smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title LongTitle smoke-test 1`] = `
+exports[`Formpipe/Title LongTitle smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -95,7 +95,7 @@ exports[`Components/Title LongTitle smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title NoHighlighting smoke-test 1`] = `
+exports[`Formpipe/Title NoHighlighting smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -104,7 +104,7 @@ exports[`Components/Title NoHighlighting smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title NoTitle smoke-test 1`] = `
+exports[`Formpipe/Title NoTitle smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -112,7 +112,7 @@ exports[`Components/Title NoTitle smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title OneWord smoke-test 1`] = `
+exports[`Formpipe/Title OneWord smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -123,7 +123,7 @@ exports[`Components/Title OneWord smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title Quotation smoke-test 1`] = `
+exports[`Formpipe/Title Quotation smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -135,7 +135,7 @@ exports[`Components/Title Quotation smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title Subtitle smoke-test 1`] = `
+exports[`Formpipe/Title Subtitle smoke-test 1`] = `
 <h2 class="m_0 mantine-Title-root"
     data-order="2"
     style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
@@ -147,7 +147,7 @@ exports[`Components/Title Subtitle smoke-test 1`] = `
 </h2>
 `;
 
-exports[`Components/Title ThemeColor smoke-test 1`] = `
+exports[`Formpipe/Title ThemeColor smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
@@ -159,7 +159,7 @@ exports[`Components/Title ThemeColor smoke-test 1`] = `
 </h1>
 `;
 
-exports[`Components/Title Welcome smoke-test 1`] = `
+exports[`Formpipe/Title Welcome smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"

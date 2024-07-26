@@ -33,17 +33,29 @@ table {
 }
 
 .select {
-  border: 1px solid var(--mantine-color-secondary-outline);
+  /*border: 1px solid var(--mantine-color-secondary-outline);*/
+  border: light-dark(1px solid var(--mantine-color-secondary-8), 1px solid var(--mantine-color-secondary-4));
   border-radius: var(--mantine-radius-sm);
   height: 28px;
+  font-weight: 600;
+}
+
+.section {
+  &[data-position="right"] {
+    color: light-dark(var(--mantine-color-green), var(--mantine-color-white));
+  }
 }
 
 .input {
+  color: light-dark(var(--mantine-color-green), var(--mantine-color-white));
   min-height: 26px;
   max-height: 26px;
   border: none;
 
   &[data-expanded] {
     border: none;
+  }
+  &:hover {
+    background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-8));
   }
 }

@@ -1,0 +1,118 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Components/StatCard RegularCard smoke-test 1`] = `
+<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_3 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+    >
+      <h2 class="c_2 m_4 mantine-Title-root"
+          data-order="2"
+          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+      >
+        000
+      </h2>
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="arrow-right"
+           class="svg-inline--fa fa-arrow-right fa-lg "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 448 512"
+           data-testid="icon-arrow-right"
+      >
+        <path fill="currentColor"
+              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        >
+        </path>
+      </svg>
+    </div>
+    <p class="mantine-focus-auto m_5 mantine-Text-root">
+      Tickets open
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Components/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
+<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_3 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+    >
+      <h2 class="c_2 m_4 mantine-Title-root"
+          data-order="2"
+          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+      >
+        000
+      </h2>
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="arrow-right"
+           class="svg-inline--fa fa-arrow-right fa-lg "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 448 512"
+           data-testid="icon-arrow-right"
+      >
+        <path fill="currentColor"
+              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        >
+        </path>
+      </svg>
+    </div>
+    <p class="mantine-focus-auto m_5 mantine-Text-root">
+      Tickets awaiting feedback
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Components/StatCard TicketsOpen smoke-test 1`] = `
+<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_3 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+    >
+      <h2 class="c_2 m_4 mantine-Title-root"
+          data-order="2"
+          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+      >
+        000
+      </h2>
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="arrow-right"
+           class="svg-inline--fa fa-arrow-right fa-lg "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 448 512"
+           data-testid="icon-arrow-right"
+      >
+        <path fill="currentColor"
+              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        >
+        </path>
+      </svg>
+    </div>
+    <p class="mantine-focus-auto m_5 mantine-Text-root">
+      Tickets open
+    </p>
+  </div>
+</div>
+`;

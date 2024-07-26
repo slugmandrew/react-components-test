@@ -1,9 +1,9 @@
-import { ActionIcon } from "lib/components/ActionIcon/ActionIcon"
-import { colorControl, iconControl, sizeControl, variantControl } from "storybook/mixins"
 import type { Meta, StoryObj } from "@storybook/react"
+import { ActionIcon } from "./ActionIcon"
+import { iconControl, sizeControl, variantControl } from "storybook/mixins"
 
 const meta = {
-  title: "Components/ActionIcon",
+  title: "Formpipe/ActionIcon",
   component: ActionIcon,
   parameters: {
     layout: "centered",
@@ -11,7 +11,6 @@ const meta = {
   argTypes: {
     icon: iconControl,
     size: sizeControl,
-    color: colorControl,
     variant: variantControl,
   },
 } satisfies Meta<typeof ActionIcon>
@@ -32,6 +31,14 @@ export const Filled: Story = {
   },
 }
 
+export const FilledDisabled: Story = {
+  args: {
+    icon: "lock-keyhole",
+    variant: "filled",
+    disabled: true,
+  },
+}
+
 export const Outline: Story = {
   args: {
     icon: "lock-keyhole",
@@ -39,9 +46,64 @@ export const Outline: Story = {
   },
 }
 
+export const OutlineDisabled: Story = {
+  args: {
+    icon: "lock-keyhole",
+    variant: "outline",
+    disabled: true,
+  },
+}
+
 export const Subtle: Story = {
   args: {
     icon: "lock-keyhole",
     variant: "subtle",
+  },
+}
+
+export const SubtleDisabled: Story = {
+  args: {
+    icon: "lock-keyhole",
+    variant: "subtle",
+    disabled: true,
+  },
+}
+
+/**
+ * Sizes
+ */
+
+export const ExtraSmall: Story = {
+  args: {
+    icon: "lock-keyhole",
+    size: "xs",
+  },
+}
+
+export const Small: Story = {
+  args: {
+    icon: "lock-keyhole",
+    size: "sm",
+  },
+}
+
+export const Medium: Story = {
+  args: {
+    icon: "lock-keyhole",
+    size: "md",
+  },
+}
+
+export const Large: Story = {
+  args: {
+    icon: "lock-keyhole",
+    size: "lg",
+  },
+}
+
+export const ExtraLarge: Story = {
+  args: {
+    icon: "lock-keyhole",
+    size: "xl",
   },
 }

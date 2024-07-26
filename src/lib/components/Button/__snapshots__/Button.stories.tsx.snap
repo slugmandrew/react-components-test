@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/Button ExtraLarge smoke-test 1`] = `
+exports[`Formpipe/Button ExtraLarge smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xl"
@@ -55,7 +55,7 @@ exports[`Components/Button ExtraLarge smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button ExtraSmall smoke-test 1`] = `
+exports[`Formpipe/Button ExtraSmall smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xs"
@@ -110,7 +110,7 @@ exports[`Components/Button ExtraSmall smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button Filled smoke-test 1`] = `
+exports[`Formpipe/Button Filled smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
@@ -125,7 +125,7 @@ exports[`Components/Button Filled smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button FilledDisabled smoke-test 1`] = `
+exports[`Formpipe/Button FilledDisabled smoke-test 1`] = `
 <button class="mantine-focus-auto c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
@@ -142,7 +142,7 @@ exports[`Components/Button FilledDisabled smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button Large smoke-test 1`] = `
+exports[`Formpipe/Button Large smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="lg"
@@ -197,7 +197,7 @@ exports[`Components/Button Large smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button LeftIcon smoke-test 1`] = `
+exports[`Formpipe/Button LeftIcon smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -232,7 +232,7 @@ exports[`Components/Button LeftIcon smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button Medium smoke-test 1`] = `
+exports[`Formpipe/Button Medium smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -287,7 +287,7 @@ exports[`Components/Button Medium smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button Outline smoke-test 1`] = `
+exports[`Formpipe/Button Outline smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -302,7 +302,7 @@ exports[`Components/Button Outline smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button OutlineDisabled smoke-test 1`] = `
+exports[`Formpipe/Button OutlineDisabled smoke-test 1`] = `
 <button class="mantine-focus-auto c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -319,7 +319,7 @@ exports[`Components/Button OutlineDisabled smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button RightIcon smoke-test 1`] = `
+exports[`Formpipe/Button RightIcon smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -354,7 +354,7 @@ exports[`Components/Button RightIcon smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button Small smoke-test 1`] = `
+exports[`Formpipe/Button Small smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="sm"
@@ -409,7 +409,7 @@ exports[`Components/Button Small smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button Subtle smoke-test 1`] = `
+exports[`Formpipe/Button Subtle smoke-test 1`] = `
 <button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
@@ -424,7 +424,7 @@ exports[`Components/Button Subtle smoke-test 1`] = `
 </button>
 `;
 
-exports[`Components/Button SubtleDisabled smoke-test 1`] = `
+exports[`Formpipe/Button SubtleDisabled smoke-test 1`] = `
 <button class="mantine-focus-auto c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"

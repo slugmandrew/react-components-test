@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/Icon Clickable play-test 1`] = `
+exports[`Formpipe/Icon Clickable play-test 1`] = `
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"
@@ -18,7 +18,7 @@ exports[`Components/Icon Clickable play-test 1`] = `
 </svg>
 `;
 
-exports[`Components/Icon Default smoke-test 1`] = `
+exports[`Formpipe/Icon Default smoke-test 1`] = `
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"
@@ -36,7 +36,7 @@ exports[`Components/Icon Default smoke-test 1`] = `
 </svg>
 `;
 
-exports[`Components/Icon Large smoke-test 1`] = `
+exports[`Formpipe/Icon Large smoke-test 1`] = `
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"
@@ -54,7 +54,7 @@ exports[`Components/Icon Large smoke-test 1`] = `
 </svg>
 `;
 
-exports[`Components/Icon Small smoke-test 1`] = `
+exports[`Formpipe/Icon Small smoke-test 1`] = `
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"

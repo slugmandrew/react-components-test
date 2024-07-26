@@ -1,28 +1,37 @@
-import React, { FC, ReactNode } from "react"
-import { Button as MantineButton, Stack } from "@mantine/core"
+import React, { AriaAttributes, FC, ReactNode } from "react"
+import { Button as MantineButton } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import classes from "./Button.module.css"
 
-export type ButtonProps = {
+export type ButtonProps = AriaAttributes & {
+  variant?: FormpipeVariant
+  size?: FormpipeSize
   leftIcon?: FormpipeIcon
   rightIcon?: FormpipeIcon
-  size?: FormpipeSize
-  variant?: FormpipeVariant
-  children?: ReactNode
   onClick?: () => void
   disabled?: boolean
+  children?: ReactNode
 }
 
-export const Button: FC<ButtonProps> = ({ children, onClick, leftIcon, rightIcon, size = "lg", variant = "filled", disabled }) => (
+/**
+ * Button component with **three variants** and left and right icons.
+ *
+ * This button is **deliberately very restrictive** in its props to ensure consistency across the application.
+ * There are three main variants, which render a button as a solid purple block, an outlined purple block, or a text link.
+ *
+ * Standard controls such as `size`, `onClick` and `disabled` are also available.
+ */
+export const Button: FC<ButtonProps> = ({ variant = "filled", size = "md", leftIcon, rightIcon, onClick, disabled, children, ...rest }) => (
   <MantineButton
     classNames={classes}
     variant={variant}
     size={size}
+    leftSection={leftIcon && <Icon name={leftIcon} />}
+    rightSection={rightIcon && <Icon name={rightIcon} />}
     onClick={onClick}
     disabled={disabled}
-    leftSection={leftIcon && <Icon name={leftIcon} />}
-    rightSection={rightIcon && <Icon name={rightIcon} />}>
+    {...rest}>
     {children}
   </MantineButton>
 )

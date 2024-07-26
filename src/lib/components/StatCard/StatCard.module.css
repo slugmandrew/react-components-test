@@ -1,0 +1,16 @@
+.card {
+}
+
+.title {
+  font-size: 3.2rem;
+  color: light-dark(var(--mantine-color-secondary-8), var(--mantine-color-gray-2));
+  line-height: 1;
+}
+
+.root {
+  cursor: pointer;
+
+  &:hover {
+    background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-dark-5));
+  }
+}

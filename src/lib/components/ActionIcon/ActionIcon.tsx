@@ -1,15 +1,15 @@
-import { FC } from "react"
+import { AriaAttributes, FC } from "react"
 import { ActionIcon as MantineActionIcon } from "@mantine/core"
-import { FormpipeColor, FormpipeIcon, FormpipeSize, FormpipeVariant } from "global/types"
-import { Icon } from "lib/components/Icon/Icon"
+import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "global/types"
+import { Icon } from "../Icon/Icon"
 import classes from "./ActionIcon.module.css"
 
-type ActionIconProps = {
+type ActionIconProps = AriaAttributes & {
   icon: FormpipeIcon
   onClick: () => void
   size?: FormpipeSize
-  color?: FormpipeColor
   variant?: FormpipeVariant
+  disabled?: boolean
 }
 
 /**
@@ -21,16 +21,9 @@ type ActionIconProps = {
  * @param color The color of the icon. Defaults to "secondary"
  * @param variant The variant of the icon. Defaults to "outline"
  */
-export const ActionIcon: FC<ActionIconProps> = ({ icon, onClick, size = "lg", color = "secondary", variant = "outline" }) => {
+export const ActionIcon: FC<ActionIconProps> = ({ icon, onClick, size = "lg", variant = "outline", disabled, ...rest }) => {
   return (
-    <MantineActionIcon
-      // Add a data-variant to use it in the CSS
-      data-variant={variant}
-      classNames={classes}
-      variant={variant}
-      size={size}
-      color={color}
-      onClick={onClick}>
+    <MantineActionIcon classNames={classes} variant={variant} size={size} onClick={onClick} disabled={disabled} {...rest}>
       <Icon size={size} name={icon} />
     </MantineActionIcon>
   )

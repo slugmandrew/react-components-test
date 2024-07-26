@@ -1,7 +1,8 @@
-import { ReactNode } from "react"
+import React, { ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 import { Paper } from "./Paper"
-import { Flex, Text } from "@mantine/core"
+import { Flex, Group, Stack, Text } from "@mantine/core"
+import { lengthControl, spacingControl, textOptions } from "storybook/mixins"
 
 /** Mock child component */
 const MockChild: ReactNode = (
@@ -11,57 +12,70 @@ const MockChild: ReactNode = (
   </Flex>
 )
 
-/**
- * Formpipe Paper story meta
- */
 const meta = {
-  title: "Components/Paper",
+  title: "Formpipe/Paper",
   component: Paper,
   parameters: {
     layout: "centered",
+  },
+  argTypes: {
+    padding: spacingControl,
+    height: lengthControl,
+    minHeight: lengthControl,
+    maxHeight: lengthControl,
+    width: lengthControl,
+    minWidth: lengthControl,
+    maxWidth: lengthControl,
+    children: {
+      options: textOptions,
+    },
+  },
+  args: {
+    children: textOptions[0],
   },
 } satisfies Meta<typeof Paper>
 
 export default meta
 type Story = StoryObj<typeof Paper>
 
-/**
- *  Default story
- */
-export const Default: Story = {
+export const Default: Story = {}
+
+export const SmallPadding: Story = {
   args: {
-    children: MockChild,
+    padding: "sm",
   },
 }
 
-/**
- *  With Border story
- */
-export const WithBorder: Story = {
+export const ExtraLargePadding: Story = {
   args: {
-    withBorder: true,
-    children: MockChild,
+    padding: "xxl",
   },
 }
 
-/**
- *  With Border & Radius story
- */
-export const WithBorderAndRadius: Story = {
+export const CustomHeight: Story = {
   args: {
-    withBorder: true,
-    radius: 50,
-    children: MockChild,
+    height: "10rem",
+    children: (
+      <Stack h={"100%"} justify={"center"}>
+        {textOptions[1]}
+      </Stack>
+    ),
   },
 }
 
-/**
- *  With Shadow story
- */
-export const WithShadow: Story = {
+export const CustomWidth: Story = {
   args: {
-    withBorder: true,
-    shadow: "sm",
+    width: "40rem",
+    children: (
+      <Group w={"100%"} justify={"flex-end"}>
+        {textOptions[1]}
+      </Group>
+    ),
+  },
+}
+
+export const WithChild: Story = {
+  args: {
     children: MockChild,
   },
 }

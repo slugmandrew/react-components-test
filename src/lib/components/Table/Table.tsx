@@ -13,13 +13,14 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
-import { FormpipeSpacing } from "global/types"
+import { Center, Flex, Group, Menu, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
 import classes from "./Table.module.css"
+import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
-import { Button } from "lib/components/Button/Button"
-import { Icon } from "lib/components/Icon/Icon"
-import { ActionIcon } from "lib/components/ActionIcon/ActionIcon"
+import { Button } from "../Button/Button"
+import { Icon } from "../Icon/Icon"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { Select } from "../Select/Select"
 
 type TablePaginationProps = {
   state: PaginationState
@@ -259,7 +260,6 @@ const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageInd
     total: pageCount,
     page: pageIndex + 1,
     onChange: (page: number) => {
-      console.log("Changing page to", page - 1)
       setPageIndex(page - 1)
     },
   })
@@ -269,21 +269,17 @@ const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageInd
       <Group justify={"flex-start"} gap={"sm"}>
         {pageCount && (
           <>
-            <ActionIcon icon={"arrow-left-to-line"} size={"md"} color={"secondary"} variant={"outline"} onClick={pagination.first} />
-            <ActionIcon icon={"arrow-left"} size={"md"} color={"secondary"} variant={"outline"} onClick={pagination.previous} />
+            <ActionIcon icon={"arrow-left-to-line"} size={"md"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
+            <ActionIcon icon={"arrow-left"} size={"md"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
             <Select
-              classNames={{
-                wrapper: classes.select,
-                input: classes.input,
-              }}
-              size={"xs"}
-              w={110}
               value={`Page ${pageIndex + 1}`}
               onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
               data={selectValues}
+              width={100}
+              aria-label={"Select page"}
             />
-            <ActionIcon icon={"arrow-right"} size={"md"} color={"secondary"} variant={"outline"} onClick={pagination.next} />
-            <ActionIcon icon={"arrow-right-to-line"} size={"md"} color={"secondary"} variant={"outline"} onClick={pagination.last} />
+            <ActionIcon icon={"arrow-right"} size={"md"} variant={"outline"} onClick={pagination.next} aria-label={"Go to next page"} />
+            <ActionIcon icon={"arrow-right-to-line"} size={"md"} variant={"outline"} onClick={pagination.last} aria-label={"Go to last page"} />
           </>
         )}
       </Group>

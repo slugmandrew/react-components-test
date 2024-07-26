@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/TextInput Default play-test 1`] = `
+exports[`Formpipe/TextInput Default play-test 1`] = `
 <div>
   <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
     <label class="m_1 mantine-InputWrapper-label mantine-TextInput-label"
@@ -22,7 +22,7 @@ exports[`Components/TextInput Default play-test 1`] = `
 </div>
 `;
 
-exports[`Components/TextInput Disabled play-test 1`] = `
+exports[`Formpipe/TextInput Disabled play-test 1`] = `
 <div>
   <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
     <label class="m_1 mantine-InputWrapper-label mantine-TextInput-label"
@@ -48,7 +48,7 @@ exports[`Components/TextInput Disabled play-test 1`] = `
 </div>
 `;
 
-exports[`Components/TextInput Error smoke-test 1`] = `
+exports[`Formpipe/TextInput Error smoke-test 1`] = `
 <div>
   <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root"
        data-error="true"
@@ -76,7 +76,7 @@ exports[`Components/TextInput Error smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/TextInput Placeholder play-test 1`] = `
+exports[`Formpipe/TextInput Placeholder play-test 1`] = `
 <div>
   <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
     <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
@@ -93,7 +93,7 @@ exports[`Components/TextInput Placeholder play-test 1`] = `
 </div>
 `;
 
-exports[`Components/TextInput WithDescription smoke-test 1`] = `
+exports[`Formpipe/TextInput WithDescription smoke-test 1`] = `
 <div>
   <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
     <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
@@ -113,7 +113,7 @@ exports[`Components/TextInput WithDescription smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/TextInput WithLabel smoke-test 1`] = `
+exports[`Formpipe/TextInput WithLabel smoke-test 1`] = `
 <div>
   <div>
     FormpipeUI Text Input

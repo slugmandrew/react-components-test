@@ -4,7 +4,7 @@ import { iconControl } from "storybook/mixins"
 import { expect, fn, userEvent, within } from "@storybook/test"
 
 const meta = {
-  title: "Components/Icon",
+  title: "Formpipe/Icon",
   component: Icon,
   args: {
     name: "lock-keyhole",

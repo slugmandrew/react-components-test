@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/Tabs Default smoke-test 1`] = `
+exports[`Mantine/Tabs Default smoke-test 1`] = `
 <div class="m_0 mantine-Tabs-root"
      data-variant="default"
      data-orientation="horizontal"
@@ -186,7 +186,7 @@ exports[`Components/Tabs Default smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/Tabs Wizard smoke-test 1`] = `
+exports[`Mantine/Tabs Wizard smoke-test 1`] = `
 <div class="m_0 mantine-Tabs-root"
      data-variant="default"
      data-orientation="horizontal"

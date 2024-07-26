@@ -6,7 +6,7 @@ import { TextInput } from "./TextInput"
  * Formpipe Text Input story meta
  */
 const meta = {
-  title: "Components/TextInput",
+  title: "Formpipe/TextInput",
   component: TextInput,
   parameters: {
     layout: "centered",

@@ -1,0 +1,27 @@
+.wrapper {
+  border: light-dark(1px solid var(--mantine-color-secondary-8), 1px solid var(--mantine-color-secondary-4));
+  border-radius: var(--mantine-radius-sm);
+  height: 28px;
+  font-weight: 600;
+}
+
+.input {
+  color: light-dark(var(--mantine-color-green), var(--mantine-color-white));
+  min-height: 26px;
+  max-height: 26px;
+  border: none;
+  background-color: light-dark(transparent, transparent);
+
+  &[data-expanded] {
+    border: none;
+  }
+  &:hover {
+    background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-8));
+  }
+}
+
+.section {
+  &[data-position="right"] {
+    color: light-dark(var(--mantine-color-green), var(--mantine-color-white));
+  }
+}

@@ -8,7 +8,7 @@ import { Button } from "lib/components/Button/Button"
  * We do not have our own Tabs component as it is not needed. Simply using the Mantine tabs will use the correct styles, as set in the theme.
  */
 const meta = {
-  title: "Components/Tabs",
+  title: "Mantine/Tabs",
 }
 
 export default meta

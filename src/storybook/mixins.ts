@@ -57,10 +57,10 @@ export const sizeControl: InputType = {
 
 // A control for setting a variant
 export const variantControl: InputType = {
-  control: "select",
-  options: ["filled", "light", "outline", "subtle", "transparent", "white"],
+  control: "inline-radio",
+  options: ["filled", "outline", "subtle"],
   table: {
-    type: { summary: "FormpipeVariant", detail: '"filled" | "light" | "outline" | "subtle" | "transparent" | "white"' },
+    type: { summary: "FormpipeVariant", detail: '"filled" | "outline" | "subtle"' },
     category: "Visual",
   },
 }

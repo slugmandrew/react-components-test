@@ -18,7 +18,7 @@ export type CardProps = {
  */
 export const Card: FC<CardProps> = ({ padding = "md", height, minHeight, maxHeight, width, minWidth, maxWidth, children }) => {
   return (
-    <MantineCard shadow={"xs"} radius={"sm"} padding={padding} h={height} mih={minHeight} mah={maxHeight} w={width} miw={minWidth} maw={maxWidth}>
+    <MantineCard shadow={"xs"} radius={"sm"} p={padding} h={height} mih={minHeight} mah={maxHeight} w={width} miw={minWidth} maw={maxWidth}>
       {children}
     </MantineCard>
   )

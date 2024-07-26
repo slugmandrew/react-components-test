@@ -5,10 +5,16 @@ import { Checkbox, Flex } from "@mantine/core"
 import { faker } from "@faker-js/faker"
 import { Table, TableProps } from "lib/components/Table/Table"
 import { spacingControl } from "storybook/mixins"
+import { expect, userEvent, within } from "@storybook/test"
 
 // region Columns and data
 
-/* Column Setup Section */
+/**
+ * Column Setup - WARNING! Changing the column setup may break the stories, due to the deterministic nature of the data generation.
+ */
+
+// set Faker to always return the same data
+faker.seed(123)
 
 // Why is this the helper if it creates types that literally break the type system? grr.
 const columnHelper = createColumnHelper<Person>()
@@ -25,9 +31,6 @@ const allColumns: ColumnDef<Person>[] = [
 const someColumns = allColumns.slice(0, 3)
 
 /* Test Data Section */
-
-// set Faker to always return the same data
-faker.seed(123)
 
 // A simple type to represent the data in the table
 type Person = {
@@ -53,8 +56,10 @@ const someData = allData.slice(0, 10)
 
 // endregion
 
+// region Storybook Meta
+
 const meta = {
-  title: "Components/Table",
+  title: "Formpipe/Table",
   component: Table,
   argTypes: {
     columns: {
@@ -174,10 +179,19 @@ export default meta
 
 type Story = StoryObj<typeof Table<Person>>
 
+// endregion
+
 export const Basic: Story = {
   args: {
     columns: allColumns,
     data: allData,
+  },
+  play: ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // check that 100 rows are rendered
+    const rows = canvas.getAllByRole("row")
+    // includes the header row
+    expect(rows).toHaveLength(101)
   },
 }
 
@@ -186,12 +200,34 @@ export const NoColumnsOrData: Story = {
     columns: [],
     data: [],
   },
+  play: ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // check that 100 rows are rendered
+    const rows = canvas.getAllByRole("row")
+    // includes the header row
+    expect(rows).toHaveLength(2)
+    // check that the no data message is displayed
+    const noData = canvas.getByText("No data available")
+    expect(noData).toBeInTheDocument()
+  },
 }
 
 export const ColumnsWithNoData: Story = {
   args: {
     columns: allColumns,
     data: [],
+  },
+  play: ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // check that 100 rows are rendered
+    const rows = canvas.getAllByRole("row")
+    // includes the header row
+    expect(rows).toHaveLength(2)
+    // check that the no data message is displayed
+    expect(canvas.getByText("No data available")).toBeInTheDocument()
+    // check for "Name" and "Date of Birth" columns
+    expect(canvas.getByText("Name")).toBeInTheDocument()
+    expect(canvas.getByText("Date of Birth")).toBeInTheDocument()
   },
 }
 
@@ -220,6 +256,38 @@ export const Sorting: Story = {
     columns: allColumns,
     data: allData,
   },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // get all rows
+    let rows = canvas.getAllByRole("row")
+    // check that 100 rows are rendered (includes the header row)
+    expect(rows).toHaveLength(101)
+    // check for "Name" and "Date of Birth" columns
+    const nameHeader = canvas.getByText("Name")
+    expect(nameHeader).toBeInTheDocument()
+    const dateOfBirthHeader = canvas.getByText("Date of Birth")
+    expect(dateOfBirthHeader).toBeInTheDocument()
+    // get first row and check it's Annette Gottlieb
+    expect(rows[1]).toHaveTextContent("Annette Gottlieb")
+    expect(rows[1]).toHaveTextContent("07 Dec 2004")
+    // click the name header to sort by name
+    await userEvent.click(nameHeader)
+    // get first row and check it's now Al Kerluke
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Al Kerluke")
+    expect(rows[1]).toHaveTextContent("18 Mar 1964")
+    // click the name header again to sort by name descending
+    await userEvent.click(nameHeader)
+    // get first row and check it's now Verna Hoeger
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Verna Hoeger")
+    expect(rows[1]).toHaveTextContent("10 Feb 1984")
+    // reset to sort by date of birth
+    await userEvent.click(dateOfBirthHeader)
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Annette Gottlieb")
+    expect(rows[1]).toHaveTextContent("07 Dec 2004")
+  },
 }
 
 type PaginationProps = Pick<TableProps<Person>, "pagination">
@@ -244,6 +312,47 @@ export const Pagination: Story = {
   args: {
     columns: allColumns,
     data: allData,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // get all rows
+    let rows = canvas.getAllByRole("row")
+    // check that 100 rows are rendered (includes the header row)
+    expect(rows).toHaveLength(6)
+    // check for "Name" and "Date of Birth" columns
+    const nameHeader = canvas.getByText("Name")
+    expect(nameHeader).toBeInTheDocument()
+    const dateOfBirthHeader = canvas.getByText("Date of Birth")
+    expect(dateOfBirthHeader).toBeInTheDocument()
+    // get first row and check it's Damon Keebler
+    expect(rows[1]).toHaveTextContent("Damon Keebler")
+    expect(rows[1]).toHaveTextContent("11 Jul 1985")
+    // click the next page button
+    const nextPageButton = canvas.getByRole("button", { name: "Go to next page" })
+    await userEvent.click(nextPageButton)
+    // get first row and check it's Dr. Loren Kshlerin
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Dr. Loren Kshlerin")
+    expect(rows[1]).toHaveTextContent("30 Dec 1979")
+    // click the last page button
+    const lastPageButton = canvas.getByRole("button", { name: "Go to last page" })
+    await userEvent.click(lastPageButton)
+    // get first row and check it's Earl Wisoky
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Earl Wisoky")
+    expect(rows[1]).toHaveTextContent("02 Feb 1949")
+    // click the first page button
+    const firstPageButton = canvas.getByRole("button", { name: "Go to first page" })
+    await userEvent.click(firstPageButton)
+    // get first row and check it's Damon Keebler
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Damon Keebler")
+    expect(rows[1]).toHaveTextContent("11 Jul 1985")
+    // select Page 5 from the dropdown
+    // Annoyingly here, Mantine renders a Select as a textbox,  which then seems to pop up a combobox
+    // in a portal. We might need to roll our own combobox if we want better control here.
+    // const pageSelect = canvas.getByRole("textbox", { name: "Select page" })
+    // await userEvent.click(pageSelect)
   },
 }
 

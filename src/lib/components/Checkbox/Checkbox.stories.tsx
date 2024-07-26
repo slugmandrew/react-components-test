@@ -9,7 +9,7 @@ import { Checkbox } from "@mantine/core"
  */
 const meta = {
   component: Checkbox,
-  title: "Components/Checkbox",
+  title: "Mantine/Checkbox",
   parameters: {
     layout: "padded",
   },
