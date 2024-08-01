@@ -4,7 +4,7 @@ pool:
 variables:
   registryUrl: 'https://pkgs.dev.azure.com/FPipe/05bb94f5-29a7-41a4-ad61-1f98814dd8ce/_packaging/react-components/npm/registry/'
   packageName: '@formpipe/react-components'
-  tag: "$(Build.BuildId)"
+  isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
 
 stages:
   - stage: build_components_package
