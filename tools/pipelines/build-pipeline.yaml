@@ -12,10 +12,6 @@ stages:
         - checkout: self
           submodules: true
           persistCredentials: true
-        
-        - bash:
-            jq 'name="@formpipe/react-components-dev"' package.json > output/package.json
-          displayName: 'copy package.json'
 
         - task: Cache@2
           inputs:
@@ -38,7 +34,9 @@ stages:
             yarn build 
           displayName: 'Build project'
         
-
+        - bash:
+            jq 'name="@formpipe/react-components-dev"' package.json > output/package.json
+          displayName: 'copy package.json'
           
         - script:
             cp README.md output 
