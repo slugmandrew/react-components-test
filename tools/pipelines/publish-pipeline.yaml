@@ -4,6 +4,7 @@ pool:
 variables:
   registryUrl: 'https://pkgs.dev.azure.com/FPipe/05bb94f5-29a7-41a4-ad61-1f98814dd8ce/_packaging/react-components/npm/registry/'
   packageName: '@formpipe/react-components'
+  tag: "$(Build.BuildId)"
 
 stages:
   - stage: build_components_package
@@ -29,6 +30,17 @@ stages:
             downloadPath: '$(System.ArtifactsDirectory)'
             extractTars: true
         
+        - bash: |
+            echo $(Build.SourceBranchName)
+            if [[ $(Build.SourceBranchName) == dev* ]]
+            then
+              tag=`node -p "require('./production/package.json').version.split('.').splice(0,2).join('.')"`
+            else
+              tag=`node -p "require('./production/package.json').version.split('.').splice(0,2).join('.')"`".$(Build.SourceBranchName)"
+            fi
+            echo "##vso[task.setVariable variable=tag]$tag"
+          name: repositorytag
+          displayName: Set repository tag
         - task: Npm@1
           displayName: "Publish to repository"
           inputs:
