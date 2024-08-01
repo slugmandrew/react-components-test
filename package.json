@@ -5,8 +5,8 @@
   "description": "Formpipe Shared React Components",
   "license": "UNLICENSED",
   "packageManager": "yarn@4.0.0",
-  "main": "dist/main.js",
-  "types": "dist/main.d.ts",
+  "main": "dist/lib/main.js",
+  "types": "dist/lib/main.d.ts",
   "files": [
     "dist/*"
   ],
