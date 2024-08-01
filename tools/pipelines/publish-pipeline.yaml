@@ -30,17 +30,6 @@ stages:
             downloadPath: '$(System.ArtifactsDirectory)'
             extractTars: true
         
-        - bash: |
-            echo $(Build.SourceBranchName)
-            if [[ $(Build.SourceBranchName) == dev* ]]
-            then
-              tag=`node -p "require('./production/package.json').version.split('.').splice(0,2).join('.')"`
-            else
-              tag=`node -p "require('./production/package.json').version.split('.').splice(0,2).join('.')"`".$(Build.SourceBranchName)"
-            fi
-            echo "##vso[task.setVariable variable=tag]$tag"
-          name: repositorytag
-          displayName: Set repository tag
         - task: Npm@1
           displayName: "Publish to repository"
           inputs:
@@ -48,6 +37,7 @@ stages:
             workingDir: '$(System.ArtifactsDirectory)/extracted_tars/react-components'
             publishRegistry: 'useFeed'
             publishFeed: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce/6cda486b-29e3-44c4-80a0-33f76149a306'
+        
         - task: PowerShell@2
           displayName: 'Bump the version'
           inputs:
