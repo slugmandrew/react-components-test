@@ -1,6 +1,8 @@
 pool:
  vmImage: 'ubuntu-latest'
 
+variables:
+  isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
 stages:
   - stage: build_components_package
     displayName: Build components package
@@ -34,9 +36,15 @@ stages:
             yarn build 
           displayName: 'Build project'
         
+        - script:
+            cp package.json output 
+          condition: eq(variables.isMaster, true)
+          displayName: 'copy package.json'
+
         - bash:
             jq '.name="@formpipe/react-components-dev"' package.json > output/package.json
-          displayName: 'copy package.json'
+          condition: eq(variables.isMaster, false)
+          displayName: 'copy package.json change name'
           
         - script:
             cp README.md output 
