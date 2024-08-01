@@ -31,8 +31,8 @@ stages:
           displayName: 'Install dependencies'
 
         - script:
-            yarn build
-            cp package.json output
+            yarn build |
+            cp package.json output |
             cp README.md output
           displayName: 'Build project'
          
