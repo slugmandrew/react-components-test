@@ -14,7 +14,7 @@ export default defineConfig({
       name: "FormpipeComponents",
       formats: ["es", "cjs"],
     },
-    outDir: "dist",
+    outDir: "output/dist",
     rollupOptions: {
       // Mark peer dependencies as external to ensure they are not included in the bundle
       external: [
