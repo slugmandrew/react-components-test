@@ -14,7 +14,7 @@ stages:
           persistCredentials: true
         
         - bash:
-            jq 'name="@formpipe/react-components-dev" package.json > output/package.json
+            jq 'name="@formpipe/react-components-dev"' package.json > output/package.json
           displayName: 'copy package.json'
 
         - task: Cache@2
