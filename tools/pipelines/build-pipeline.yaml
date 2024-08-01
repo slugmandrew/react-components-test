@@ -39,7 +39,7 @@ stages:
           displayName: 'copy package.json'
           
         - script:
-            cp README.md output |
+            cp README.md output 
           displayName: 'Copy readme'
          
         - task: PublishBuildArtifacts@1
