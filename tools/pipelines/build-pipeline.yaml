@@ -38,7 +38,7 @@ stages:
          
         - task: PublishBuildArtifacts@1
           inputs:
-            PathtoPublish: '$(System.DefaultWorkingDirectory)'
+            PathtoPublish: '$(System.DefaultWorkingDirectory)/output'
             ArtifactName: 'react-components'
             publishLocation: 'Container'
             StoreAsTar: true
