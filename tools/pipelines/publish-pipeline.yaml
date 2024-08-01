@@ -40,6 +40,7 @@ stages:
         
         - task: PowerShell@2
           displayName: 'Bump the version'
+          condition: eq(variables.isMaster, true)
           inputs:
             targetType: 'inline'
             script: |
