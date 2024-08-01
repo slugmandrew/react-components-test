@@ -4,6 +4,7 @@ pool:
 variables:
   registryUrl: 'https://pkgs.dev.azure.com/FPipe/05bb94f5-29a7-41a4-ad61-1f98814dd8ce/_packaging/react-components/npm/registry/'
   packageName: '@formpipe/react-components'
+  isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
 
 stages:
   - stage: build_components_package
@@ -36,8 +37,10 @@ stages:
             workingDir: '$(System.ArtifactsDirectory)/extracted_tars/react-components'
             publishRegistry: 'useFeed'
             publishFeed: '05bb94f5-29a7-41a4-ad61-1f98814dd8ce/6cda486b-29e3-44c4-80a0-33f76149a306'
+        
         - task: PowerShell@2
           displayName: 'Bump the version'
+          condition: eq(variables.isMaster, true)
           inputs:
             targetType: 'inline'
             script: |
