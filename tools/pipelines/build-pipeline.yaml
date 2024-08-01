@@ -32,9 +32,15 @@ stages:
 
         - script:
             yarn build |
-            cp package.json output |
-            cp README.md output
           displayName: 'Build project'
+        
+        - script:
+            cp package.json output
+          displayName: 'copy package.json'
+          
+        - script:
+            cp README.md output |
+          displayName: 'Copy readme'
          
         - task: PublishBuildArtifacts@1
           inputs:
