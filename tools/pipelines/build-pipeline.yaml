@@ -31,7 +31,7 @@ stages:
           displayName: 'Install dependencies'
 
         - script:
-            yarn build |
+            yarn build 
           displayName: 'Build project'
         
         - script:
