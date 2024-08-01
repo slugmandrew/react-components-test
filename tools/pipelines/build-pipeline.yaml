@@ -30,7 +30,10 @@ stages:
         - script: yarn install
           displayName: 'Install dependencies'
 
-        - script: yarn build
+        - script:
+            yarn build
+            cp package.json output
+            cp README.md output
           displayName: 'Build project'
          
         - task: PublishBuildArtifacts@1
