@@ -1,18 +1,23 @@
-import { defineConfig } from "vite"
+import { defineConfig, UserConfig } from "vite"
 import dts from "vite-plugin-dts"
 import react from "@vitejs/plugin-react"
 import { glob } from "glob"
 import { extname, relative, resolve } from "path"
 import { fileURLToPath } from "url"
+
 import tsconfigPaths from "vite-tsconfig-paths"
 
 export default defineConfig({
+  base: "./",
   plugins: [react(), dts({ include: ["src/lib"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
+  resolve: { alias: { src: resolve('src/') } },
   build: {
+    sourcemap: true,
     lib: {
       entry: resolve(__dirname, "src/lib/main.ts"),
       name: "FormpipeComponents",
       formats: ["es", "cjs"],
+      fileName: (format) => `formpipe-components.${format}.js`,
     },
     outDir: "dist",
     rollupOptions: {
@@ -49,7 +54,11 @@ export default defineConfig({
         // name things appropriately
         assetFileNames: "assets/[name][extname]",
         entryFileNames: "[name].js",
+        globals: {
+          react: "React",
+          "react-dom": "ReactDOM",
+        }
       },
     },
   },
-})
+}satisfies UserConfig)
