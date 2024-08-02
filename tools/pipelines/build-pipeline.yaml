@@ -42,7 +42,7 @@ stages:
           displayName: 'copy package.json'
 
         - bash:
-            jq '.name="@formpipe/react-components-dev"' package.json > output/package.json
+            jq '.name="@formpipe/react-components-$(Build.BuildId)-dev"' package.json > output/package.json
           condition: eq(variables.isMaster, false)
           displayName: 'copy package.json change name'
           
