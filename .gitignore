@@ -17,3 +17,5 @@
 
 *storybook.log
 /storybook-static/
+/output/dist
+/output
