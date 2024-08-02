@@ -1,6 +1,8 @@
 pool:
  vmImage: 'ubuntu-latest'
 
+variables:
+  isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
 stages:
   - stage: build_components_package
     displayName: Build components package
@@ -30,12 +32,27 @@ stages:
         - script: yarn install
           displayName: 'Install dependencies'
 
-        - script: yarn build
+        - script:
+            yarn build 
           displayName: 'Build project'
+        
+        - script:
+            cp package.json output 
+          condition: eq(variables.isMaster, true)
+          displayName: 'copy package.json'
+
+        - bash:
+            jq '.name="@formpipe/react-components-$(Build.BuildId)-dev"' package.json > output/package.json
+          condition: eq(variables.isMaster, false)
+          displayName: 'copy package.json change name'
+          
+        - script:
+            cp README.md output 
+          displayName: 'Copy readme'
          
         - task: PublishBuildArtifacts@1
           inputs:
-            PathtoPublish: '$(System.DefaultWorkingDirectory)'
+            PathtoPublish: '$(System.DefaultWorkingDirectory)/output'
             ArtifactName: 'react-components'
             publishLocation: 'Container'
             StoreAsTar: true
