@@ -49,6 +49,10 @@ stages:
         - script:
             cp README.md output 
           displayName: 'Copy readme'
+        
+        - script:
+            cp src/lib/main.ts output/dist/main.d.ts 
+          displayName: 'Copy readme'
          
         - task: PublishBuildArtifacts@1
           inputs:
