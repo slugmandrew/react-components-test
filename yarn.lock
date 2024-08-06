@@ -1713,13 +1713,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@formpipe/react-components@file:, @formpipe/react-components@workspace:.":
+"@formpipe/react-components@workspace:.":
   version: 0.0.0-use.local
   resolution: "@formpipe/react-components@workspace:."
   dependencies:
     "@fontsource-variable/dm-sans": "npm:^5.0.6"
     "@fontsource-variable/lexend": "npm:^5.0.20"
-    "@formpipe/react-components": "file:"
     "@fortawesome/fontawesome-pro": "npm:^6.5.2"
     "@fortawesome/fontawesome-svg-core": "npm:^6.5.2"
     "@fortawesome/react-fontawesome": "npm:^0.2.0"
