@@ -1,2 +1,0 @@
-"use strict";Object.defineProperty(exports,Symbol.toStringTag,{value:"Module"});const t=require("react/jsx-runtime"),u=require("@mantine/core"),c="_textInput_1v1uk_1",r={textInput:c},x=({description:e,labelProps:n,...s})=>t.jsxs("div",{className:r.test,children:[n&&t.jsx("div",{children:n.label}),t.jsx(u.TextInput,{...s}),e&&t.jsx("div",{children:e})]});exports.TextInput=x;
-//# sourceMappingURL=TextInput.js.map
