@@ -47,3 +47,9 @@ const App = () => (
 `storybook` - starts the storybook server. This is a great way to see all the components in action and also for development. If it's hard to write storybook
 stories for, it's probably hard to consume generally!
 
+`test-storybook` - runs the storybook tests. This is a good way to ensure that the stories are working as expected.
+
+`test-storybook:watch` - runs the storybook tests in watch mode. This is useful for development and to update snapshots. Storybook must be running for this to
+work.
+
+`playwright-install` - Installs and updates the playwright browsers (needed for storybook testing locally)

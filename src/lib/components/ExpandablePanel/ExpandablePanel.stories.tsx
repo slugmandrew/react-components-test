@@ -227,10 +227,7 @@ export const Default: Story = {
 
     /** Wait for expand animation to finish (ensures consistent snapshot) */
     await waitFor(() => {
-      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
-        "style",
-        "box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;",
-      )
+      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("style", "box-sizing: border-box; opacity: 1; transition: opacity 200ms;")
     })
   },
 }
@@ -384,7 +381,7 @@ export const WithActions: Story = {
     await waitFor(() => {
       expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
         "style",
-        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;",
+        "box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;",
       )
     })
   },
@@ -431,7 +428,7 @@ export const CollapseOnClickAway: Story = {
     await waitFor(() => {
       expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
         "style",
-        "box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;",
+        "box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;",
       )
     })
   },

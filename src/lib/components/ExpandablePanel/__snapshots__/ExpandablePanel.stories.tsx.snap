@@ -46,7 +46,7 @@ exports[`Components/ExpandablePanel CollapseOnClickAway play-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -124,7 +124,7 @@ exports[`Components/ExpandablePanel Default play-test 1`] = `
   <div class
        aria-hidden="false"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;"
+       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -204,7 +204,7 @@ exports[`Components/ExpandablePanel Disabled play-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -282,7 +282,7 @@ exports[`Components/ExpandablePanel ExternallyOpened smoke-test 1`] = `
   <div class
        aria-hidden="false"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms ease 0s;"
+       style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -360,7 +360,7 @@ exports[`Components/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -438,7 +438,7 @@ exports[`Components/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -516,7 +516,7 @@ exports[`Components/ExpandablePanel FixedRemWidth smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -594,7 +594,7 @@ exports[`Components/ExpandablePanel LongTitle smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -672,7 +672,7 @@ exports[`Components/ExpandablePanel NoChildren smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -772,7 +772,7 @@ exports[`Components/ExpandablePanel Selectable smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_16 mantine-Divider-root"
          data-orientation="horizontal"
@@ -837,7 +837,7 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
                    viewbox="0 0 384 512"
               >
                 <path fill="currentColor"
-                      d="M175 461.8l17 17 17-17L362.6 308.2l17-17-33.9-33.9-17 17L216 386.9 216 56l0-24-48 0 0 24 0 330.8L55.4 274.2l-17-17L4.5 291.2l17 17L175 461.8z"
+                      d="M175 461.8l17 17 17-17L362.6 308.2l17-17-33.9-33.9-17 17L216 386.9 216 56l0-24-48 0 0 24 0 330.9L55.4 274.2l-17-17L4.5 291.2l17 17L175 461.8z"
                 >
                 </path>
               </svg>
@@ -860,7 +860,7 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
                    viewbox="0 0 384 512"
               >
                 <path fill="currentColor"
-                      d="M209 50.2l-17-17-17 17L21.4 203.8l-17 17 33.9 33.9 17-17L168 125.1V456v24h48V456 125.1L328.6 237.8l17 17 33.9-33.9-17-17L209 50.2z"
+                      d="M209 50.2l-17-17-17 17L21.4 203.8l-17 17 33.9 33.9 17-17L168 125.1 168 456l0 24 48 0 0-24 0-330.8L328.6 237.8l17 17 33.9-33.9-17-17L209 50.2z"
                 >
                 </path>
               </svg>
@@ -883,7 +883,7 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
                    viewbox="0 0 448 512"
               >
                 <path fill="currentColor"
-                      d="M147.2 0H160 288h12.8L308 10.7 354.2 80h13.7H416h32v48H412.4L384 512H64L35.6 128H0V80H32 80.1 93.8L140 10.7 147.2 0zm4.4 80h145L275.2 48H172.8L151.5 80zM83.7 128l24.9 336H339.4l24.9-336H83.7z"
+                      d="M147.2 0L160 0 288 0l12.8 0L308 10.7 354.2 80l13.7 0L416 80l32 0 0 48-35.6 0L384 512 64 512 35.6 128 0 128 0 80l32 0 48.1 0 13.7 0L140 10.7 147.2 0zm4.4 80l145 0L275.2 48 172.8 48 151.5 80zM83.7 128l24.9 336 230.8 0 24.9-336L83.7 128z"
                 >
                 </path>
               </svg>
@@ -934,7 +934,7 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
                      viewbox="0 0 128 512"
                 >
                   <path fill="currentColor"
-                        d="M24 56h80v80H24V56zm0 160h80v80H24V216zm80 160v80H24V376h80z"
+                        d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
                   >
                   </path>
                 </svg>
@@ -948,7 +948,7 @@ exports[`Components/ExpandablePanel WithActions play-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -1037,7 +1037,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
              viewbox="0 0 512 512"
         >
           <path fill="currentColor"
-                d="M315.7 302.4l-24.2-3.8-17.3 17.3L254.1 336H224 176v48 16H160 112v48 16H48V385.9L196.1 237.8l17.3-17.3-3.8-24.2c-1-6.6-1.6-13.4-1.6-20.3c0-70.7 57.3-128 128-128s128 57.3 128 128s-57.3 128-128 128c-6.9 0-13.7-.5-20.3-1.6zM272 384h1.9l7-7 27.2-27.2c9.1 1.4 18.4 2.2 27.9 2.2c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 9.5 .7 18.8 2.2 27.9L7 359l-7 7V376v88 24 24H24 48h64 24 24V496v-8V464 448h16 24 8 16V432v-8V400 384h40 8zm96-208a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
+                d="M315.7 302.4l-24.2-3.8-17.3 17.3L254.1 336 224 336l-48 0 0 48 0 16-16 0-48 0 0 48 0 16-64 0 0-78.1L196.1 237.8l17.3-17.3-3.8-24.2c-1-6.6-1.6-13.4-1.6-20.3c0-70.7 57.3-128 128-128s128 57.3 128 128s-57.3 128-128 128c-6.9 0-13.7-.5-20.3-1.6zM272 384l1.9 0 7-7 27.2-27.2c9.1 1.4 18.4 2.2 27.9 2.2c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 9.5 .7 18.8 2.2 27.9L7 359l-7 7L0 376l0 88 0 24 0 24 24 0 24 0 64 0 24 0 24 0 0-16 0-8 0-24 0-16 16 0 24 0 8 0 16 0 0-16 0-8 0-24 0-16 40 0 8 0zm96-208a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
           >
           </path>
         </svg>
@@ -1114,7 +1114,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                      style="margin-right: 10px;"
                 >
                   <path fill="currentColor"
-                        d="M248 72V48H200V72 232H40 16v48H40 200V440v24h48V440 280H408h24V232H408 248V72z"
+                        d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
                   >
                   </path>
                 </svg>
@@ -1142,7 +1142,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                      style="margin-right: 10px;"
                 >
                   <path fill="currentColor"
-                        d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320H235.3c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32H48zM640 320L592 192H444c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96H640zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400H428.3l19.2 64h-255l19.2-64zM464 352H176L142.4 464 128 512h50.1H461.9 512l-14.4-48L464 352z"
+                        d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
                   >
                   </path>
                 </svg>
@@ -1171,7 +1171,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                    viewbox="0 0 384 512"
               >
                 <path fill="currentColor"
-                      d="M175 461.8l17 17 17-17L362.6 308.2l17-17-33.9-33.9-17 17L216 386.9 216 56l0-24-48 0 0 24 0 330.8L55.4 274.2l-17-17L4.5 291.2l17 17L175 461.8z"
+                      d="M175 461.8l17 17 17-17L362.6 308.2l17-17-33.9-33.9-17 17L216 386.9 216 56l0-24-48 0 0 24 0 330.9L55.4 274.2l-17-17L4.5 291.2l17 17L175 461.8z"
                 >
                 </path>
               </svg>
@@ -1194,7 +1194,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                    viewbox="0 0 384 512"
               >
                 <path fill="currentColor"
-                      d="M209 50.2l-17-17-17 17L21.4 203.8l-17 17 33.9 33.9 17-17L168 125.1V456v24h48V456 125.1L328.6 237.8l17 17 33.9-33.9-17-17L209 50.2z"
+                      d="M209 50.2l-17-17-17 17L21.4 203.8l-17 17 33.9 33.9 17-17L168 125.1 168 456l0 24 48 0 0-24 0-330.8L328.6 237.8l17 17 33.9-33.9-17-17L209 50.2z"
                 >
                 </path>
               </svg>
@@ -1217,7 +1217,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                    viewbox="0 0 448 512"
               >
                 <path fill="currentColor"
-                      d="M147.2 0H160 288h12.8L308 10.7 354.2 80h13.7H416h32v48H412.4L384 512H64L35.6 128H0V80H32 80.1 93.8L140 10.7 147.2 0zm4.4 80h145L275.2 48H172.8L151.5 80zM83.7 128l24.9 336H339.4l24.9-336H83.7z"
+                      d="M147.2 0L160 0 288 0l12.8 0L308 10.7 354.2 80l13.7 0L416 80l32 0 0 48-35.6 0L384 512 64 512 35.6 128 0 128 0 80l32 0 48.1 0 13.7 0L140 10.7 147.2 0zm4.4 80l145 0L275.2 48 172.8 48 151.5 80zM83.7 128l24.9 336 230.8 0 24.9-336L83.7 128z"
                 >
                 </path>
               </svg>
@@ -1268,7 +1268,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                      viewbox="0 0 128 512"
                 >
                   <path fill="currentColor"
-                        d="M24 56h80v80H24V56zm0 160h80v80H24V216zm80 160v80H24V376h80z"
+                        d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
                   >
                   </path>
                 </svg>
@@ -1282,7 +1282,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_25 mantine-Divider-root"
          data-orientation="horizontal"
@@ -1366,7 +1366,7 @@ exports[`Components/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -1476,7 +1476,7 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
                      style="margin-right: 10px;"
                 >
                   <path fill="currentColor"
-                        d="M248 72V48H200V72 232H40 16v48H40 200V440v24h48V440 280H408h24V232H408 248V72z"
+                        d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
                   >
                   </path>
                 </svg>
@@ -1504,7 +1504,7 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
                      style="margin-right: 10px;"
                 >
                   <path fill="currentColor"
-                        d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320H235.3c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32H48zM640 320L592 192H444c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96H640zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400H428.3l19.2 64h-255l19.2-64zM464 352H176L142.4 464 128 512h50.1H461.9 512l-14.4-48L464 352z"
+                        d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
                   >
                   </path>
                 </svg>
@@ -1546,7 +1546,7 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_18 mantine-Divider-root"
          data-orientation="horizontal"
@@ -1636,7 +1636,7 @@ exports[`Components/ExpandablePanel WithPanelCentralTextContent smoke-test 1`] =
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_11 mantine-Divider-root"
          data-orientation="horizontal"
@@ -1687,7 +1687,7 @@ exports[`Components/ExpandablePanel WithPanelIcon smoke-test 1`] = `
              viewbox="0 0 512 512"
         >
           <path fill="currentColor"
-                d="M315.7 302.4l-24.2-3.8-17.3 17.3L254.1 336H224 176v48 16H160 112v48 16H48V385.9L196.1 237.8l17.3-17.3-3.8-24.2c-1-6.6-1.6-13.4-1.6-20.3c0-70.7 57.3-128 128-128s128 57.3 128 128s-57.3 128-128 128c-6.9 0-13.7-.5-20.3-1.6zM272 384h1.9l7-7 27.2-27.2c9.1 1.4 18.4 2.2 27.9 2.2c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 9.5 .7 18.8 2.2 27.9L7 359l-7 7V376v88 24 24H24 48h64 24 24V496v-8V464 448h16 24 8 16V432v-8V400 384h40 8zm96-208a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
+                d="M315.7 302.4l-24.2-3.8-17.3 17.3L254.1 336 224 336l-48 0 0 48 0 16-16 0-48 0 0 48 0 16-64 0 0-78.1L196.1 237.8l17.3-17.3-3.8-24.2c-1-6.6-1.6-13.4-1.6-20.3c0-70.7 57.3-128 128-128s128 57.3 128 128s-57.3 128-128 128c-6.9 0-13.7-.5-20.3-1.6zM272 384l1.9 0 7-7 27.2-27.2c9.1 1.4 18.4 2.2 27.9 2.2c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 9.5 .7 18.8 2.2 27.9L7 359l-7 7L0 376l0 88 0 24 0 24 24 0 24 0 64 0 24 0 24 0 0-16 0-8 0-24 0-16 16 0 24 0 8 0 16 0 0-16 0-8 0-24 0-16 40 0 8 0zm96-208a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
           >
           </path>
         </svg>
@@ -1732,7 +1732,7 @@ exports[`Components/ExpandablePanel WithPanelIcon smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"
@@ -1816,7 +1816,7 @@ exports[`Components/ExpandablePanel WithSubtitle smoke-test 1`] = `
   <div class
        aria-hidden="true"
        aria-label="FormpipeUI Expandable Panel-panel-content"
-       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms ease 0s; display: none; height: 0px; overflow: hidden;"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
     <div class="m_9 mantine-Divider-root"
          data-orientation="horizontal"

@@ -1723,11 +1723,12 @@ __metadata:
     "@fortawesome/fontawesome-svg-core": "npm:^6.5.2"
     "@fortawesome/react-fontawesome": "npm:^0.2.0"
     "@fortawesome/sharp-regular-svg-icons": "npm:^6.5.2"
-    "@mantine/code-highlight": "npm:^7.9.1"
-    "@mantine/core": "npm:^7.9.1"
-    "@mantine/form": "npm:^7.9.1"
-    "@mantine/hooks": "npm:^7.9.1"
-    "@mantine/notifications": "npm:^7.9.1"
+    "@mantine/code-highlight": "npm:7.9.1"
+    "@mantine/core": "npm:7.9.1"
+    "@mantine/form": "npm:7.9.1"
+    "@mantine/hooks": "npm:7.9.1"
+    "@mantine/notifications": "npm:7.9.1"
+    "@playwright/test": "npm:^1.41.2"
     "@storybook/addon-essentials": "npm:^8.2.2"
     "@storybook/addon-interactions": "npm:^8.2.2"
     "@storybook/addon-links": "npm:^8.1.1"
@@ -1763,9 +1764,9 @@ __metadata:
     "@fortawesome/fontawesome-svg-core": ^6.5.2
     "@fortawesome/react-fontawesome": ^0.2.0
     "@fortawesome/sharp-regular-svg-icons": ^6.5.2
-    "@mantine/core": ^7.9.1
-    "@mantine/form": ^7.9.1
-    "@mantine/hooks": ^7.9.1
+    "@mantine/core": 7.9.1
+    "@mantine/form": 7.9.1
+    "@mantine/hooks": 7.9.1
     react: ^18.2.0
     react-dom: ^18.2.0
   languageName: unknown
@@ -2174,81 +2175,81 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mantine/code-highlight@npm:^7.9.1":
-  version: 7.12.0
-  resolution: "@mantine/code-highlight@npm:7.12.0"
+"@mantine/code-highlight@npm:7.9.1":
+  version: 7.9.1
+  resolution: "@mantine/code-highlight@npm:7.9.1"
   dependencies:
-    clsx: "npm:^2.1.1"
+    clsx: "npm:2.1.0"
     highlight.js: "npm:^11.9.0"
   peerDependencies:
-    "@mantine/core": 7.12.0
-    "@mantine/hooks": 7.12.0
+    "@mantine/core": 7.9.1
+    "@mantine/hooks": 7.9.1
     react: ^18.2.0
     react-dom: ^18.2.0
-  checksum: caec875f771d31ea83bd0c28647f0437902d71993e716c7c5afd7776791ff3bb13a72803cda868f0d826e926c3ef086f443c464ef6a342243884cc97920a6fee
+  checksum: 80cde359202fc0e335b1aba898a666285cd4ef21e1647a99d0757b3bc6946e5b5baba1dafbc375de057dda904cbccb01fe312d6033f720a51b150a1a76a75c03
   languageName: node
   linkType: hard
 
-"@mantine/core@npm:^7.9.1":
-  version: 7.12.0
-  resolution: "@mantine/core@npm:7.12.0"
+"@mantine/core@npm:7.9.1":
+  version: 7.9.1
+  resolution: "@mantine/core@npm:7.9.1"
   dependencies:
     "@floating-ui/react": "npm:^0.26.9"
-    clsx: "npm:^2.1.1"
+    clsx: "npm:2.1.0"
     react-number-format: "npm:^5.3.1"
     react-remove-scroll: "npm:^2.5.7"
     react-textarea-autosize: "npm:8.5.3"
     type-fest: "npm:^4.12.0"
   peerDependencies:
-    "@mantine/hooks": 7.12.0
+    "@mantine/hooks": 7.9.1
     react: ^18.2.0
     react-dom: ^18.2.0
-  checksum: 3b5d84f66f64cf52ec847311925fa0e98dfde228e274d5489fb7db0ab004ff73e6a86e76555142357c155081a187226b4b87c4a06e29753e01bbc6fc3d24fbe8
+  checksum: 7a34a542a0c1ed4ff86f0cb9ce9370c822125d2ff1a127786192f44c15ae4231d929d1602b73a4003556f35f6e5c28bf6f8196d69fc0e0edf7d0d082490277ea
   languageName: node
   linkType: hard
 
-"@mantine/form@npm:^7.9.1":
-  version: 7.12.0
-  resolution: "@mantine/form@npm:7.12.0"
+"@mantine/form@npm:7.9.1":
+  version: 7.9.1
+  resolution: "@mantine/form@npm:7.9.1"
   dependencies:
     fast-deep-equal: "npm:^3.1.3"
     klona: "npm:^2.0.6"
   peerDependencies:
     react: ^18.2.0
-  checksum: d5f362859074dea8812caaa4d18ab56825408375d749cefc1218a15a6ea6f951832a979823b757d7ff4523e89c3cc46453aab684a3a2bcc959b9d7aa92a14867
+  checksum: 9cff868cafc70aa4aa1f676e8a97bccc5c74445abd4199c3cea2b3ac05f15d67ed4ceb5addac38568737fea41d25e0ea6c3884dcba4b16000511dc80cc0d0287
   languageName: node
   linkType: hard
 
-"@mantine/hooks@npm:^7.9.1":
-  version: 7.12.0
-  resolution: "@mantine/hooks@npm:7.12.0"
+"@mantine/hooks@npm:7.9.1":
+  version: 7.9.1
+  resolution: "@mantine/hooks@npm:7.9.1"
   peerDependencies:
     react: ^18.2.0
-  checksum: cf2af278ea2d6f3ed452161ebe52d01d03d0c93e444930093bf0e3a037ac77771adc0dccf01f002969f86bdf988fbf166e24aca3abd4ae79255972dd0b6b3f05
+  checksum: 8329e2ad179f9e14db285f0dfd56a520a8003f650a22b4f8f98bdc98361512f603f701532a493ffc01e964e2495b69fe6c5fe1c114a23e23fbedf7e6101a3724
   languageName: node
   linkType: hard
 
-"@mantine/notifications@npm:^7.9.1":
-  version: 7.12.0
-  resolution: "@mantine/notifications@npm:7.12.0"
+"@mantine/notifications@npm:7.9.1":
+  version: 7.9.1
+  resolution: "@mantine/notifications@npm:7.9.1"
   dependencies:
-    "@mantine/store": "npm:7.12.0"
+    "@mantine/store": "npm:7.9.1"
     react-transition-group: "npm:4.4.5"
   peerDependencies:
-    "@mantine/core": 7.12.0
-    "@mantine/hooks": 7.12.0
+    "@mantine/core": 7.9.1
+    "@mantine/hooks": 7.9.1
     react: ^18.2.0
     react-dom: ^18.2.0
-  checksum: dace9376b11a82a925361e623fca83a172f0480295812a8d696258ce759eae2ffe14942f4649c06aa99881198b7712784763db369c66444dd359e13a6b75409e
+  checksum: bd9923552ed4bc029f2608a03c42533a692b555904d18f8a1827aebae038012ee1c1202c335b196c55c19624ac2f8540f2d6b03e90132eb1270e0591b893251a
   languageName: node
   linkType: hard
 
-"@mantine/store@npm:7.12.0":
-  version: 7.12.0
-  resolution: "@mantine/store@npm:7.12.0"
+"@mantine/store@npm:7.9.1":
+  version: 7.9.1
+  resolution: "@mantine/store@npm:7.9.1"
   peerDependencies:
     react: ^18.2.0
-  checksum: 327b7f7a7350b56089b57692eb0a1c710fc819ff6b7e1eaaa8b5a5820ea702079413127162a79720c52440cb036ece52c470bbf029eb2c7ee32ad730fbdabbf4
+  checksum: f9b1877419d9a68fee7cd3ccf6e25f298fceabc1d72caa96b68d77fa0214bcb675373ff8a087cad84fd6fa4f7e380a1037fe13c12085f972b749c47ccd9066c4
   languageName: node
   linkType: hard
 
@@ -2370,6 +2371,17 @@ __metadata:
   version: 0.11.0
   resolution: "@pkgjs/parseargs@npm:0.11.0"
   checksum: 115e8ceeec6bc69dff2048b35c0ab4f8bbee12d8bb6c1f4af758604586d802b6e669dcb02dda61d078de42c2b4ddce41b3d9e726d7daa6b4b850f4adbf7333ff
+  languageName: node
+  linkType: hard
+
+"@playwright/test@npm:^1.41.2":
+  version: 1.46.0
+  resolution: "@playwright/test@npm:1.46.0"
+  dependencies:
+    playwright: "npm:1.46.0"
+  bin:
+    playwright: cli.js
+  checksum: 710bf451555e67476bf6e911a07ec0e011474f769a10f8073b3b22fe9b81086a83b6821da354900a6d6d14d60e4320b2c9f7249cc5480e3923de56a8501b7ffe
   languageName: node
   linkType: hard
 
@@ -4843,10 +4855,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"clsx@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "clsx@npm:2.1.1"
-  checksum: cdfb57fa6c7649bbff98d9028c2f0de2f91c86f551179541cf784b1cfdc1562dcb951955f46d54d930a3879931a980e32a46b598acaea274728dbe068deca919
+"clsx@npm:2.1.0":
+  version: 2.1.0
+  resolution: "clsx@npm:2.1.0"
+  checksum: 2e0ce7c3b6803d74fc8147c408f88e79245583202ac14abd9691e2aebb9f312de44270b79154320d10bb7804a9197869635d1291741084826cff20820f31542b
   languageName: node
   linkType: hard
 
@@ -8885,7 +8897,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"playwright@npm:^1.14.0":
+"playwright@npm:1.46.0, playwright@npm:^1.14.0":
   version: 1.46.0
   resolution: "playwright@npm:1.46.0"
   dependencies:
