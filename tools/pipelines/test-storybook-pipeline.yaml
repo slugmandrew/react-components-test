@@ -1,6 +1,9 @@
 pool:
   vmImage: 'ubuntu-latest'
 
+trigger:
+  none
+  
 stages:
   - stage: test_components_storybook
     displayName: Test components Storybook
