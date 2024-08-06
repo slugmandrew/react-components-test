@@ -47,7 +47,7 @@ stages:
           inputs:
             command: 'publish'
             publishRegistry: 'useFeed'
-            publishFeed: 'PRIVATE - PM - FUI/Frontend-libraries'
+            publishFeed: 'PRIVATE - PM - FUI/frontend-libraries'
         
         - task: PowerShell@2
           displayName: 'Bump the version'
