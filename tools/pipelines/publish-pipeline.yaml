@@ -48,7 +48,6 @@ stages:
           displayName: "Publish to repository"
           inputs:
             command: 'publish'
-            workingDir: '$(System.ArtifactsDirectory)/extracted_tars/react-components'
             publishRegistry: 'useFeed'
             publishFeed: 'PRIVATE - PM - FUI/Frontend-libraries'
         
