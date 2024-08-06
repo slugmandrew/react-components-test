@@ -1,25 +1,20 @@
-import { defineConfig, UserConfig } from "vite"
+import { defineConfig } from "vite"
 import dts from "vite-plugin-dts"
 import react from "@vitejs/plugin-react"
 import { glob } from "glob"
 import { extname, relative, resolve } from "path"
 import { fileURLToPath } from "url"
-
 import tsconfigPaths from "vite-tsconfig-paths"
 
 export default defineConfig({
-  base: "./",
   plugins: [react(), dts({ include: ["src/lib"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
-  resolve: { alias: { src: resolve('src/') } },
   build: {
-    sourcemap: true,
     lib: {
       entry: resolve(__dirname, "src/lib/main.ts"),
       name: "FormpipeComponents",
       formats: ["es", "cjs"],
-      fileName: (format) => `formpipe-components.${format}.js`,
     },
-    outDir: "output/dist",
+    outDir: "dist",
     rollupOptions: {
       // Mark peer dependencies as external to ensure they are not included in the bundle
       external: [
@@ -28,16 +23,12 @@ export default defineConfig({
         "react-dom",
         "react/jsx-runtime",
         // Mantine
+        "@mantine/code-highlight",
         "@mantine/core",
+        "@mantine/form",
         "@mantine/hooks",
-        // FontAwesome
-        "@fortawesome/fontawesome-pro",
-        "@fortawesome/fontawesome-svg-core",
-        "@fortawesome/react-fontawesome",
-        "@fortawesome/sharp-regular-svg-icons",
-        // Custom Fonts
-        "@fontsource-variable/dm-sans",
-        "@fontsource-variable/lexend",
+        "@mantine/notifications",
+        // FontAwesome and font libraries are not included here on purpose
       ],
       // Generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(
@@ -53,12 +44,8 @@ export default defineConfig({
       output: {
         // name things appropriately
         assetFileNames: "assets/[name][extname]",
-        entryFileNames: "[name].js",
-        globals: {
-          react: "React",
-          "react-dom": "ReactDOM",
-        }
+        entryFileNames: "[name].[format].js",
       },
     },
   },
-}satisfies UserConfig)
+})

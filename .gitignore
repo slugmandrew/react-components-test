@@ -14,13 +14,6 @@
 .idea
 
 /dist
-/output
 
 *storybook.log
 /storybook-static/
-<<<<<<< HEAD
-
-=======
-/output/dist
-/output
->>>>>>> azpipelines
