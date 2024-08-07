@@ -5,9 +5,16 @@
   "description": "Formpipe Shared React Components",
   "license": "UNLICENSED",
   "packageManager": "yarn@4.0.0",
-  "main": "dist/lib/main.cjs.js",
   "module": "dist/lib/main.es.js",
+  "main": "dist/lib/main.cjs.js",
   "types": "dist/lib/main.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/lib/main.es.js",
+      "require": "./dist/lib/main.cjs.js"
+    },
+    "./style.css": "./dist/assets/style.css"
+  },
   "files": [
     "dist/*"
   ],
