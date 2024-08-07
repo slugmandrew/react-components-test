@@ -23,16 +23,12 @@ export default defineConfig({
         "react-dom",
         "react/jsx-runtime",
         // Mantine
+        "@mantine/code-highlight",
         "@mantine/core",
+        "@mantine/form",
         "@mantine/hooks",
-        // FontAwesome
-        "@fortawesome/fontawesome-pro",
-        "@fortawesome/fontawesome-svg-core",
-        "@fortawesome/react-fontawesome",
-        "@fortawesome/sharp-regular-svg-icons",
-        // Custom Fonts
-        "@fontsource-variable/dm-sans",
-        "@fontsource-variable/lexend",
+        "@mantine/notifications",
+        // FontAwesome and font libraries are not included here on purpose
       ],
       // Generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(
@@ -48,7 +44,7 @@ export default defineConfig({
       output: {
         // name things appropriately
         assetFileNames: "assets/[name][extname]",
-        entryFileNames: "[name].js",
+        entryFileNames: "[name].[format].js",
       },
     },
   },

@@ -1,6 +1,8 @@
 pool:
  vmImage: 'ubuntu-latest'
 
+variables:
+  isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
 stages:
   - stage: build_components_package
     displayName: Build components package
@@ -30,15 +32,9 @@ stages:
         - script: yarn install
           displayName: 'Install dependencies'
 
-        - script: yarn build
+        - script:
+            yarn build 
           displayName: 'Build project'
-         
-        - task: PublishBuildArtifacts@1
-          inputs:
-            PathtoPublish: '$(System.DefaultWorkingDirectory)'
-            ArtifactName: 'react-components'
-            publishLocation: 'Container'
-            StoreAsTar: true
 
 
 

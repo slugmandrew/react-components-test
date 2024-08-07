@@ -63,7 +63,7 @@ exports[`Components/Card NoteCard smoke-test 1`] = `
              viewbox="0 0 448 512"
         >
           <path fill="currentColor"
-                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464H383L348.5 352H99.5L65 464zM64 304H384l49.2 160L448 512H397.8 50.2 0l14.8-48L64 304z"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
           >
           </path>
         </svg>
@@ -90,7 +90,7 @@ exports[`Components/Card NoteCard smoke-test 1`] = `
              viewbox="0 0 128 512"
         >
           <path fill="currentColor"
-                d="M24 56h80v80H24V56zm0 160h80v80H24V216zm80 160v80H24V376h80z"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
           >
           </path>
         </svg>
