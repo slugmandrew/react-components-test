@@ -11,11 +11,11 @@ const meta = {
   },
   argTypes: {
     name: {
-      ...iconControl,
       description: "The name of the icon (from FontAwesome)",
+      table: iconControl.table,
     },
     size: {
-      control: "inline-radio",
+      control: { type: "inline-radio" },
       options: ["2xs", "xs", "sm", "md", "lg", "xl", "2xl"],
       description: "The size of the icon",
       table: {
@@ -29,7 +29,7 @@ const meta = {
 } satisfies Meta<typeof Icon>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof Icon>
 
 export const Default: Story = {}
 

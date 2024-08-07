@@ -26,10 +26,9 @@ const meta = {
       },
     },
     icon: {
-      ...iconControl,
       description: "The icon to display next to the title",
       table: {
-        type: { summary: "FormpipeIcon" },
+        ...iconControl.table,
         category: "Primary Action",
       },
     },
@@ -41,10 +40,9 @@ const meta = {
       },
     },
     secondaryIcon: {
-      ...iconControl,
       description: "The icon to display next to the secondary text, shows on hover",
       table: {
-        type: { summary: "FormpipeIcon" },
+        ...iconControl.table,
         category: "Secondary Action",
       },
     },

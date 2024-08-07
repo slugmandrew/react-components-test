@@ -17,9 +17,9 @@ const meta = {
       description: "The title text",
     },
     icon: {
-      ...iconControl,
       description: "The icon to display next to the title",
       table: {
+        ...iconControl.table,
         type: { summary: "FormpipeIcon" },
       },
     },
@@ -52,7 +52,8 @@ const meta = {
 } satisfies Meta<typeof Title>
 
 export default meta
-type Story = StoryObj<typeof meta>
+
+type Story = StoryObj<typeof Title>
 
 /**
  *  Default story
