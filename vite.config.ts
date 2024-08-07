@@ -28,7 +28,11 @@ export default defineConfig({
         "@mantine/form",
         "@mantine/hooks",
         "@mantine/notifications",
-        // FontAwesome and font libraries are not included here on purpose
+        // FontAwesome
+        "@fortawesome/react-fontawesome",
+        "@fortawesome/fontawesome-pro",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/sharp-regular-svg-icons",
       ],
       // Generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(

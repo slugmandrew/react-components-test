@@ -44,6 +44,10 @@
     "vite-plugin-svgr": "^4.2.0"
   },
   "peerDependencies": {
+    "@fortawesome/fontawesome-pro": "^6.5.2",
+    "@fortawesome/fontawesome-svg-core": "^6.5.2",
+    "@fortawesome/react-fontawesome": "^0.2.0",
+    "@fortawesome/sharp-regular-svg-icons": "^6.5.2",
     "@mantine/code-highlight": "^7.9.1",
     "@mantine/core": "^7.9.1",
     "@mantine/form": "^7.9.1",
@@ -73,6 +77,7 @@
     "postcss": "^8.4.39",
     "postcss-preset-mantine": "^1.15.0",
     "prettier": "3.2.5",
+    "rollup-plugin-visualizer": "^5.12.0",
     "storybook": "^8.2.2",
     "storybook-dark-mode": "4.0.1",
     "ts-node": "^10.9.2",
