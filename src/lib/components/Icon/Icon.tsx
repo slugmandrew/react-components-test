@@ -1,8 +1,8 @@
 import React, { FC, MouseEventHandler } from "react"
-import { FormpipeIcon, FormpipeIconSize } from "global/types"
+import { FormpipeIcon, FormpipeIconSize } from "../../../global/types"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 
-type IconProps = {
+export type IconProps = {
   name: FormpipeIcon
   size?: FormpipeIconSize
   onClick?: MouseEventHandler<SVGSVGElement>

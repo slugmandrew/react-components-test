@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react"
 import Card from "./Card"
 import React from "react"
 import { Group, Stack, Text, Title } from "@mantine/core"
-import { lengthControl, spacingControl, textOptions } from "global/mixins"
+import { lengthControl, spacingControl, textOptions } from "storybook/mixins"
 import { Icon } from "lib/components/Icon/Icon"
 
 const meta = {

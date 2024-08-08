@@ -1,7 +1,8 @@
+import { FC } from "react"
 import { ActionIcon, useMantineColorScheme } from "@mantine/core"
-import { Icon } from "lib/components/Icon/Icon"
+import { Icon } from "../Icon/Icon"
 
-const ColorSchemeToggle = () => {
+export const ColorSchemeToggle: FC = () => {
   const { colorScheme, setColorScheme } = useMantineColorScheme()
   const isLight = colorScheme === "light"
   return (
@@ -10,5 +11,3 @@ const ColorSchemeToggle = () => {
     </ActionIcon>
   )
 }
-
-export default ColorSchemeToggle

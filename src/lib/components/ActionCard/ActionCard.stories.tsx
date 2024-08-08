@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { ActionCard } from "lib/components/ActionCard/ActionCard"
+import { ActionCard } from "../../../lib/components/ActionCard/ActionCard"
 import { expect, fn, userEvent, within } from "@storybook/test"
 import { Group } from "@mantine/core"
-import { iconControl } from "global/mixins"
+import { iconControl } from "../../../storybook/mixins"
 
 const meta = {
   title: "Components/ActionCard",

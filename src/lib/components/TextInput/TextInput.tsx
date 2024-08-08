@@ -1,7 +1,7 @@
 import { TextInput as MantineTextInput, TextInputProps as MantineTextInputProps } from "@mantine/core"
 import classes from "./TextInput.module.css"
 
-type TextInputProps = {
+export type TextInputProps = {
   descriptionProps?: Record<string, any>
   disabled?: boolean
   labelProps?: Record<string, any>

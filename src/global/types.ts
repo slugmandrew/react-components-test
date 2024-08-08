@@ -1,4 +1,4 @@
-import { icons } from "global/icons"
+import { icons } from "./icons"
 
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
