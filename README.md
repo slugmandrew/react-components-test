@@ -4,16 +4,23 @@
 
 This is a component library for Formpipe products. It is built using React and Typescript and is published to Azure Devops as an NPM package.
 
+## Build Status
+
+Build: [![Build Status](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_apis/build/status%2Freact-components-build?branchName=master)](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_build/latest?definitionId=1648&branchName=master) Storybook: [![Build Status](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_apis/build/status%2Freact-components-test-storybook?branchName=master)](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_build/latest?definitionId=1840&branchName=master)
+
 ## Dependencies
 
 Any project that consumes this library will need libraries like `react` and `react-dom` installed.
 
-These are peer dependencies and are not included in the package:
+These are peer dependencies and are not included in the package, so need to be installed in the consuming project:
 
-* react
-* react-dom
-* styled-components
-* @tippyjs/react
+* `react`
+* `react-dom`
+* `@mantine/core`
+* `@mantine/form`
+* `@mantine/hooks`
+
+See peerDependencies in `package.json` for the current list and version numbers.
 
 ## Workflow
 
@@ -23,19 +30,23 @@ TODO
 
 We provide a customised `MantineProvider` in the form of `FormpipeMantineProvider` for you to import and place at the root of your project.
 
-Simply use it as you would use a regular `MantineProvider`, by placing it near the root of your application's component tree:
+Simply use it as you would use a regular `MantineProvider`, by placing it near the root of your application's component tree and also include the `styles.css`:
 
 ```tsx
 // App.tsx
+
+// import things as you usually would from a library
+import { FormpipeMantineProvider, Button } from "@formpipe/react-components";
+// adds the CSS for Mantine, icons and fonts
+import "@formpipe/react-components/style.css";
+
 const App = () => (
   <FormpipeMantineProvider>
-    <div>
-      <FpButton size="lg" variant="filled">
-        Let's do documents!
-      </FpButton>
-    </div>
+    <Button size="lg" variant="filled">
+      Let's do documents!
+    </Button>
   </FormpipeMantineProvider>
-)
+);
 ```
 
 ## Scripts

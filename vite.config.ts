@@ -7,7 +7,7 @@ import { fileURLToPath } from "url"
 import tsconfigPaths from "vite-tsconfig-paths"
 
 export default defineConfig({
-  plugins: [react(), dts({ include: ["src/lib"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
+  plugins: [react(), dts({ include: ["src/lib", "src/global"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
   build: {
     lib: {
       entry: resolve(__dirname, "src/lib/main.ts"),
