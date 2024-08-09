@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj   } from '@storybook/react';
 import { Button } from './Button';
+import { expect, fn, userEvent, within } from "@storybook/test"
 
 /**
  * Formpipe Button story meta
  */
-const meta = {
+const meta: Meta<typeof Button> = {
   title: 'Components/Button',
   component: Button,
   parameters: {
@@ -38,14 +39,14 @@ export const Secondary: Story = {
 };
 
 /**
- *  Light story
+ *  Filled story
  */
-export const Light: Story = {
+export const Filled: Story = {
   args: {
     size: 'md',
     color: 'primary',
-    children: 'FormpipeUI Button Light',
-    variant: 'light'
+    children: 'FormpipeUI Button Subtle',
+    variant: 'filled'
   },
 };
 
@@ -73,30 +74,6 @@ export const Subtle: Story = {
 };
 
 /**
- *  Transparent story
- */
-export const Transparent: Story = {
-  args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Transparent',
-    variant: 'transparent'
-  },
-};
-
-/**
- *  White story
- */
-export const White: Story = {
-  args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button White',
-    variant: 'white'
-  },
-};
-
-/**
  *  Large story
  */
 export const Large: Story = {
@@ -115,13 +92,30 @@ export const Small: Story = {
     children: 'FormpipeUI Button Small'
   },
 };
+/**
+ *  Disabled story
+ */
+export const Disabled: Story = {
+  args: {
+    size: 'md',
+    color: 'primary',
+    children: 'FormpipeUI Button Disabled',
+    disabled: true,
+  },
+};
 
 /**
- *  Compact story
+ *  Hover story
  */
-export const Compact: Story = {
+export const Hover: Story = {
   args: {
-    size: 'compact-md',
-    children: 'FormpipeUI Button Compact'
+    size: 'md',
+    color: 'primary',
+    children: 'FormpipeUI Button Hover',
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole('button');
+    await userEvent.hover(button);
   },
 };
