@@ -1,15 +1,15 @@
 import React, { FC } from "react"
 import { Card, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { IconType, iconTypeLookup } from "global/Constants"
 import classes from "./ActionCard.module.css"
+import { FormpipeIcon } from "global/types"
+import { Icon } from "lib/components/Icon/Icon"
 
 type ActionCardProps = {
   text: string
-  icon?: IconType
+  icon?: FormpipeIcon
   action?: () => void
   secondaryText?: string
-  secondaryIcon?: IconType
+  secondaryIcon?: FormpipeIcon
   secondaryAction?: () => void
   secondaryToolTip?: string
   featured?: boolean
@@ -50,20 +50,19 @@ export const ActionCard: FC<ActionCardProps> = ({
           <Title order={3} className={classes.title}>
             {text}
           </Title>
-          {icon && <FontAwesomeIcon icon={iconTypeLookup(icon)}></FontAwesomeIcon>}
+          {icon && <Icon name={icon} />}
         </Group>
         {!disabled && (
           <Group className={classes.secondarySection} justify={"space-between"}>
             <Text className={classes.secondaryText}>{secondaryText}</Text>
             {secondaryIcon && (
               <Tooltip label={secondaryToolTip} disabled={!secondaryToolTip} position="top" withArrow>
-                <FontAwesomeIcon
-                  data-testid={"secondary-action"}
+                <Icon
+                  name={secondaryIcon}
                   onClick={(e) => {
                     e.stopPropagation()
                     secondaryAction && secondaryAction()
                   }}
-                  icon={iconTypeLookup(secondaryIcon)}
                 />
               </Tooltip>
             )}

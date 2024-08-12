@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { ActionCard } from "lib/components/ActionCard/ActionCard"
-import { IconType } from "global/Constants"
 import { expect, fn, userEvent, within } from "@storybook/test"
 import { Group } from "@mantine/core"
 import { iconControl } from "global/mixins"
@@ -27,10 +26,9 @@ const meta = {
       },
     },
     icon: {
-      ...iconControl,
       description: "The icon to display next to the title",
       table: {
-        type: { summary: "IconType", detail: Object.values(IconType).toString() },
+        ...iconControl.table,
         category: "Primary Action",
       },
     },
@@ -42,10 +40,9 @@ const meta = {
       },
     },
     secondaryIcon: {
-      ...iconControl,
       description: "The icon to display next to the secondary text, shows on hover",
       table: {
-        type: { summary: "IconType", detail: Object.values(IconType).toString() },
+        ...iconControl.table,
         category: "Secondary Action",
       },
     },
@@ -87,9 +84,9 @@ type Story = StoryObj<typeof meta>
 export const RegularCard: Story = {
   args: {
     text: "Invoice Search",
-    icon: IconType.ArrowRight,
+    icon: "arrow-right",
     secondaryText: "More Info",
-    secondaryIcon: IconType.Edit,
+    secondaryIcon: "pen-to-square",
     secondaryToolTip: "Edit this search",
     action: fn(),
     secondaryAction: fn(),
@@ -106,7 +103,7 @@ export const RegularCard: Story = {
     // check the secondary action was not called
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon exists
-    const secondaryIcon = canvas.getByTestId("secondary-action")
+    const secondaryIcon = canvas.getByTestId("icon-pen-to-square")
     expect(secondaryIcon).toBeInTheDocument()
     await userEvent.click(secondaryIcon)
     // check the secondary action was called
@@ -120,7 +117,7 @@ export const RegularCard: Story = {
 export const FeaturedCard: Story = {
   args: {
     ...RegularCard.args,
-    icon: IconType.Add,
+    icon: "plus",
     featured: true,
   },
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
@@ -144,7 +141,7 @@ export const DisabledCard: Story = {
     expect(args.action).not.toHaveBeenCalled()
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon does not exist
-    const secondaryIcon = await canvas.queryByTestId("secondary-action")
+    const secondaryIcon = await canvas.queryByTestId("icon-pen-to-square")
     expect(secondaryIcon).not.toBeInTheDocument()
   },
 }
@@ -168,7 +165,7 @@ export const NoPrimaryAction: Story = {
     expect(args.action).toBe(undefined)
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon exists
-    const secondaryIcon = await canvas.getByTestId("secondary-action")
+    const secondaryIcon = await canvas.getByTestId("icon-pen-to-square")
     expect(secondaryIcon).toBeInTheDocument()
     await userEvent.click(secondaryIcon)
     // check the secondary action was called
@@ -196,7 +193,7 @@ export const NoSecondaryAction: Story = {
     // check the secondary action was not called
     expect(args.secondaryAction).toBe(undefined)
     // check the secondary action icon does not exist
-    const secondaryIcon = canvas.queryByTestId("secondary-action")
+    const secondaryIcon = canvas.queryByTestId("icon-pen-to-square")
     expect(secondaryIcon).not.toBeInTheDocument()
   },
 }
@@ -235,7 +232,7 @@ export const LongSecondaryText: Story = {
 export const MinimalContent: Story = {
   args: {
     text: "Create new search",
-    icon: IconType.ArrowRight,
+    icon: "arrow-right",
   },
 }
 

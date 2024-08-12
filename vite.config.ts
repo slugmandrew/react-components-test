@@ -7,7 +7,7 @@ import { fileURLToPath } from "url"
 import tsconfigPaths from "vite-tsconfig-paths"
 
 export default defineConfig({
-  plugins: [react(), dts({ include: ["src/lib"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
+  plugins: [react(), dts({ include: ["src/lib", "src/global"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
   build: {
     lib: {
       entry: resolve(__dirname, "src/lib/main.ts"),
@@ -28,7 +28,11 @@ export default defineConfig({
         "@mantine/form",
         "@mantine/hooks",
         "@mantine/notifications",
-        // FontAwesome and font libraries are not included here on purpose
+        // FontAwesome
+        "@fortawesome/react-fontawesome",
+        "@fortawesome/fontawesome-pro",
+        "@fortawesome/fontawesome-svg-core",
+        "@fortawesome/sharp-regular-svg-icons",
       ],
       // Generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(

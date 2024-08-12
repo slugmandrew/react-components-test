@@ -1,9 +1,14 @@
-import React, { FC } from "react"
+import React, { FC, ReactNode } from "react"
 import { MantineProvider, MantineThemeOverride } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"
 import "global/global.module.css"
+import { library } from "@fortawesome/fontawesome-svg-core"
+import { icons } from "global/icons"
+
+// set up our icons globally
+library.add(icons)
 
 // leave it on one line, prettier!
 // prettier-ignore
@@ -85,7 +90,7 @@ const formpipeTheme: MantineThemeOverride = {
           paddingRight: "1.8rem",
           borderBottomWidth: "2px",
         },
-        // How top deal with tabs that are too wide for the container?
+        // How to deal with tabs that are too wide for the container?
         // list: {
         //   flexWrap: "nowrap",
         //   overflow: "hidden",
@@ -98,4 +103,4 @@ const formpipeTheme: MantineThemeOverride = {
   },
 }
 
-export const FormpipeMantineProvider: FC<{ children: React.ReactNode }> = ({ children }) => <MantineProvider theme={formpipeTheme}>{children}</MantineProvider>
+export const FormpipeMantineProvider: FC<{ children: ReactNode }> = ({ children }) => <MantineProvider theme={formpipeTheme}>{children}</MantineProvider>

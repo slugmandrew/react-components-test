@@ -13,7 +13,11 @@
 .yarn/cache
 .idea
 
+# The actual package
 /dist
 
 *storybook.log
 /storybook-static/
+
+# Rollup visualiser output
+stats.html

@@ -1,16 +1,12 @@
 import { ActionIcon, useMantineColorScheme } from "@mantine/core"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faMoon, faSunBright } from "@fortawesome/sharp-regular-svg-icons"
+import { Icon } from "lib/components/Icon/Icon"
 
 const ColorSchemeToggle = () => {
   const { colorScheme, setColorScheme } = useMantineColorScheme()
   const isLight = colorScheme === "light"
   return (
     <ActionIcon variant="subtle" aria-label="Color Scheme Toggle">
-      <FontAwesomeIcon
-        icon={isLight ? faMoon : faSunBright}
-        onClick={() => setColorScheme(isLight ? "dark" : "light")}
-      />
+      <Icon name={isLight ? "moon" : "sun-bright"} size={"lg"} onClick={() => setColorScheme(isLight ? "dark" : "light")} />
     </ActionIcon>
   )
 }

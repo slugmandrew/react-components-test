@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import Card from "./Card"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faEllipsisVertical, faUser } from "@fortawesome/sharp-regular-svg-icons"
 import React from "react"
 import { Group, Stack, Text, Title } from "@mantine/core"
 import { lengthControl, spacingControl, textOptions } from "global/mixins"
+import { Icon } from "lib/components/Icon/Icon"
 
 const meta = {
   title: "Components/Card",
@@ -77,12 +76,12 @@ export const NoteCard: Story = {
       <Stack h="100%" justify={"space-between"}>
         <Group justify={"space-between"}>
           <Group>
-            <FontAwesomeIcon icon={faUser}></FontAwesomeIcon>
+            <Icon name={"user"} />
             <Title order={4}>A. NAME</Title>
           </Group>
           <Group>
             <Text>3:44 PM</Text>
-            <FontAwesomeIcon icon={faEllipsisVertical}></FontAwesomeIcon>
+            <Icon name={"ellipsis-vertical"} />
           </Group>
         </Group>
 
