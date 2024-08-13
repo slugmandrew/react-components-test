@@ -4,8 +4,8 @@ import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } fr
 import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import classes from "./ExpandablePanel.module.css"
-import { FormpipeIcon, FormpipeLength } from "global/types"
-import { Icon } from "lib/components/Icon/Icon"
+import { FormpipeIcon, FormpipeLength } from "../../../global/types"
+import { Icon } from "../Icon/Icon"
 
 /**
  * Panel action callback type
@@ -19,7 +19,7 @@ export type PanelAction = {
 /**
  * Expandable Panel Props type
  */
-type ExpandablePanelProps = {
+export type ExpandablePanelProps = {
   title: string
   subtitle?: string
   isOpen?: boolean

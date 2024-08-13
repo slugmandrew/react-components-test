@@ -101,6 +101,8 @@ import {
   faUserPen,
   faUsers,
   faXmark,
+  faMagnifyingGlass,
+  faDownload,
 } from "@fortawesome/sharp-regular-svg-icons"
 
 /**
@@ -154,6 +156,7 @@ export const icons = {
   "code-compare": faCodeCompare,
   "copy": faCopy,
   "cut": faCut,
+  "download": faDownload,
   "ellipsis": faEllipsis,
   "ellipsis-vertical": faEllipsisVertical,
   "equals": faEquals,
@@ -188,6 +191,7 @@ export const icons = {
   "loader": faLoader,
   "lock-keyhole": faLockKeyhole,
   "location-dot": faLocationDot,
+  "magnifying-glass": faMagnifyingGlass,
   "message": faMessage,
   "message-dots": faMessageDots,
   "minus": faMinus,

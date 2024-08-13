@@ -1,8 +1,8 @@
 import { Card as MantineCard } from "@mantine/core"
 import { FC, ReactNode } from "react"
-import { FormpipeLength, FormpipeSpacing } from "global/types"
+import { FormpipeLength, FormpipeSpacing } from "../../../global/types"
 
-type CardProps = {
+export type CardProps = {
   padding?: FormpipeSpacing
   width?: FormpipeLength
   minWidth?: FormpipeLength
@@ -16,12 +16,10 @@ type CardProps = {
 /**
  * Card component with set shadow and border radius. Padding can be controlled as well as height, width, and min and max values.
  */
-const Card: FC<CardProps> = ({ padding = "md", height, minHeight, maxHeight, width, minWidth, maxWidth, children }) => {
+export const Card: FC<CardProps> = ({ padding = "md", height, minHeight, maxHeight, width, minWidth, maxWidth, children }) => {
   return (
     <MantineCard shadow={"xs"} radius={"sm"} padding={padding} h={height} mih={minHeight} mah={maxHeight} w={width} miw={minWidth} maw={maxWidth}>
       {children}
     </MantineCard>
   )
 }
-
-export default Card

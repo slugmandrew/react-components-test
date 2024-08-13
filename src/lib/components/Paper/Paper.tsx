@@ -1,6 +1,7 @@
 import { Paper as MantinePaper, PaperBaseProps as MantinePaperProps } from "@mantine/core"
 import React, { ReactNode } from "react"
 import classes from "./Paper.module.css"
+
 type PaperProps = {
   children: ReactNode
   p?: string

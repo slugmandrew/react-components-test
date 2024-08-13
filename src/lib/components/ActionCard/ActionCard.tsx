@@ -1,10 +1,10 @@
 import React, { FC } from "react"
 import { Card, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ActionCard.module.css"
-import { FormpipeIcon } from "global/types"
-import { Icon } from "lib/components/Icon/Icon"
+import { FormpipeIcon } from "../../../global/types"
+import { Icon } from "../Icon/Icon"
 
-type ActionCardProps = {
+export type ActionCardProps = {
   text: string
   icon?: FormpipeIcon
   action?: () => void

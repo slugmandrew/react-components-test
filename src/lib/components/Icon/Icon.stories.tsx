@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Icon } from "lib/components/Icon/Icon"
-import { iconControl } from "global/mixins"
+import { iconControl } from "storybook/mixins"
 import { expect, fn, userEvent, within } from "@storybook/test"
 
 const meta = {

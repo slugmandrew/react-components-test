@@ -1,127 +1,122 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from './Button';
+import type { Meta, StoryObj } from "@storybook/react"
+import { fn } from "@storybook/test"
+import { Button } from "lib/components/Button/Button"
 
 /**
  * Formpipe Button story meta
  */
 const meta = {
-  title: 'Components/Button',
+  title: "Components/Button",
   component: Button,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-} satisfies Meta<typeof Button>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-/**
- *  Primary story
- */
-export const Primary: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Primary',
+    size: "md",
+    children: "Formpipe Button",
+    variant: "outline",
+    onClick: fn(),
   },
-};
+} satisfies Meta<typeof Button>
+
+export default meta
+type Story = StoryObj<typeof Button>
 
 /**
- *  Secondary story
+ * Variants
  */
-export const Secondary: Story = {
+export const Filled: Story = {
   args: {
-    size: 'md',
-    color: 'secondary',
-    children: 'FormpipeUI Button Secondary',
+    variant: "filled",
   },
-};
+}
 
-/**
- *  Light story
- */
-export const Light: Story = {
+export const FilledDisabled: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Light',
-    variant: 'light'
+    variant: "filled",
+    disabled: true,
   },
-};
+}
 
-/**
- *  Outlined story
- */
-export const Outlined: Story = {
+export const Outline: Story = {
   args: {
-    size: 'md',
-    children: 'FormpipeUI Button Outlined',
-    variant: 'outline'
+    variant: "outline",
   },
-};
+}
 
-/**
- *  Subtle story
- */
+export const OutlineDisabled: Story = {
+  args: {
+    variant: "outline",
+    disabled: true,
+  },
+}
+
 export const Subtle: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Subtle',
-    variant: 'subtle'
+    variant: "subtle",
   },
-};
-
-/**
- *  Transparent story
- */
-export const Transparent: Story = {
+}
+export const SubtleDisabled: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Transparent',
-    variant: 'transparent'
+    variant: "subtle",
+    disabled: true,
   },
-};
+}
 
 /**
- *  White story
+ *  Sizes
  */
-export const White: Story = {
+export const ExtraSmall: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button White',
-    variant: 'white'
+    size: "xs",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
   },
-};
+}
 
-/**
- *  Large story
- */
-export const Large: Story = {
-  args: {
-    size: 'lg',
-    children: 'FormpipeUI Button Large'
-  },
-};
-
-/**
- *  Small story
- */
 export const Small: Story = {
   args: {
-    size: 'sm',
-    children: 'FormpipeUI Button Small'
+    size: "sm",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
   },
-};
+}
+
+export const Medium: Story = {
+  args: {
+    size: "md",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
+  },
+}
+
+export const Large: Story = {
+  args: {
+    size: "lg",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
+  },
+}
+
+export const ExtraLarge: Story = {
+  args: {
+    size: "xl",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
+  },
+}
 
 /**
- *  Compact story
+ * Icons
  */
-export const Compact: Story = {
+export const LeftIcon: Story = {
   args: {
-    size: 'compact-md',
-    children: 'FormpipeUI Button Compact'
+    leftIcon: "xmark",
   },
-};
+}
+
+export const RightIcon: Story = {
+  args: {
+    rightIcon: "xmark",
+  },
+}

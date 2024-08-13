@@ -11,7 +11,8 @@
   "exports": {
     ".": {
       "import": "./dist/lib/main.es.js",
-      "require": "./dist/lib/main.cjs.js"
+      "require": "./dist/lib/main.cjs.js",
+      "types": "./dist/lib/main.d.ts"
     },
     "./style.css": "./dist/assets/style.css"
   },
