@@ -3,6 +3,8 @@
   --disabled-color: var(--mantine-color-gray-5);
   --disabled-bg-color-dark: var(--mantine-color-dark-6);
 
+  /* Main button variants, which are deliberately restrictive */
+
   &[data-variant="filled"] {
     background-color: var(--mantine-color-secondary-8);
 
@@ -21,7 +23,8 @@
     color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
 
     &:hover {
-      background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-9));
+      background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-8));
+      color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
     }
 
     &[data-disabled="true"] {
@@ -36,7 +39,8 @@
     text-decoration: underline;
 
     &:hover {
-      background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-9));
+      background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-8));
+      color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
     }
 
     &[data-disabled="true"] {
@@ -46,6 +50,7 @@
   }
 }
 
+/* Slightly increase spacing around icons */
 .section {
   &[data-position="right"] {
     margin-inline-start: var(--mantine-spacing-sm);
@@ -56,6 +61,7 @@
   }
 }
 
+/* Text is always the same size */
 .label {
   font-size: var(--mantine-font-size-sm);
 }
