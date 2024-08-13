@@ -1,20 +1,61 @@
 .root {
-    &[data-variant="outline"],
-    &[data-variant="subtle"],
-    &[data-variant="filled"] {
-      color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+  --disabled-bg-color: var(--mantine-color-gray-1);
+  --disabled-color: var(--mantine-color-gray-5);
+  --disabled-bg-color-dark: var(--mantine-color-dark-6);
+
+  &[data-variant="filled"] {
+    background-color: var(--mantine-color-secondary-8);
+
+    &:hover {
+      background-color: var(--mantine-color-secondary-9);
     }
 
-    &[data-variant="subtle"] {
-        background-color: var(--mantine-color-secondary-1);
-      }
-    &:hover {
-        background-color: var(--mantine-color-primary-9);
-      }
-    
-      &:disabled {
-        background-color: var(--mantine-color-gray-1);
-        color: var(--mantine-color-gray-600);
-        cursor: not-allowed;
-      }
+    &[data-disabled="true"] {
+      background-color: light-dark(var(--disabled-bg-color), var(--disabled-bg-color-dark));
+      color: var(--disabled-color);
+    }
   }
+
+  &[data-variant="outline"] {
+    border-color: light-dark(var(--mantine-color-secondary-8), var(--mantine-color-secondary-4));
+    color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+
+    &:hover {
+      background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-9));
+    }
+
+    &[data-disabled="true"] {
+      background-color: light-dark(var(--disabled-bg-color), var(--disabled-bg-color-dark));
+      color: var(--disabled-color);
+      border: none;
+    }
+  }
+
+  &[data-variant="subtle"] {
+    color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+    text-decoration: underline;
+
+    &:hover {
+      background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-9));
+    }
+
+    &[data-disabled="true"] {
+      background-color: light-dark(transparent, transparent);
+      color: var(--disabled-color);
+    }
+  }
+}
+
+.section {
+  &[data-position="right"] {
+    margin-inline-start: var(--mantine-spacing-sm);
+  }
+
+  &[data-position="left"] {
+    margin-inline-end: var(--mantine-spacing-sm);
+  }
+}
+
+.label {
+  font-size: var(--mantine-font-size-sm);
+}

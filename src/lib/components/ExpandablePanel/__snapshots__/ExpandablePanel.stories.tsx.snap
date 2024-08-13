@@ -1110,20 +1110,22 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
           <input type="hidden"
                  value="AND"
           >
-          <button class="mantine-focus-auto mantine-active m_19 mantine-Button-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_0 m_19 mantine-Button-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
+                  data-with-left-section="true"
                   type="button"
-                  aria-label="FormpipeUI Expandable Panel-Button 1-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_21 mantine-Button-inner">
-              <span class="m_22 mantine-Button-label">
+              <span class="c_1 m_22 mantine-Button-section"
+                    data-position="left"
+              >
                 <svg aria-hidden="true"
                      focusable="false"
                      data-prefix="fasr"
                      data-icon="plus"
-                     class="svg-inline--fa fa-plus fa-sm "
+                     class="svg-inline--fa fa-plus "
                      role="img"
                      xmlns="http://www.w3.org/2000/svg"
                      viewbox="0 0 448 512"
@@ -1134,24 +1136,28 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   >
                   </path>
                 </svg>
+              </span>
+              <span class="c_2 m_23 mantine-Button-label">
                 Button 1
               </span>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active m_19 mantine-Button-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_0 m_19 mantine-Button-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
+                  data-with-left-section="true"
                   type="button"
-                  aria-label="FormpipeUI Expandable Panel-Button 2-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_21 mantine-Button-inner">
-              <span class="m_22 mantine-Button-label">
+              <span class="c_1 m_22 mantine-Button-section"
+                    data-position="left"
+              >
                 <svg aria-hidden="true"
                      focusable="false"
                      data-prefix="fasr"
                      data-icon="graduation-cap"
-                     class="svg-inline--fa fa-graduation-cap fa-sm "
+                     class="svg-inline--fa fa-graduation-cap "
                      role="img"
                      xmlns="http://www.w3.org/2000/svg"
                      viewbox="0 0 640 512"
@@ -1162,6 +1168,8 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   >
                   </path>
                 </svg>
+              </span>
+              <span class="c_2 m_23 mantine-Button-label">
                 Button 2
               </span>
             </span>
@@ -1169,14 +1177,14 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
         </div>
       </div>
       <div class="m_4 mantine-Grid-col __m__-5">
-        <div class="c_0">
-          <button class="mantine-focus-auto mantine-active c_1 c_2 m_23 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+        <div class="c_3">
+          <button class="mantine-focus-auto mantine-active c_4 c_5 m_24 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="FormpipeUI Expandable Panel-Test Action 1-panel-action"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
-            <span class="m_24 mantine-ActionIcon-icon">
+            <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
                    focusable="false"
                    data-prefix="fasr"
@@ -1194,13 +1202,13 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_1 c_2 m_23 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 m_24 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="FormpipeUI Expandable Panel-Test Action 2-panel-action"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
-            <span class="m_24 mantine-ActionIcon-icon">
+            <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
                    focusable="false"
                    data-prefix="fasr"
@@ -1218,13 +1226,13 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_1 c_2 m_23 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 m_24 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="FormpipeUI Expandable Panel-Test Action 3-panel-action"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
-            <span class="m_24 mantine-ActionIcon-icon">
+            <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
                    focusable="false"
                    data-prefix="fasr"
@@ -1242,13 +1250,13 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_2 m_23 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_5 m_24 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="FormpipeUI Expandable Panel-panel-button"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
-            <span class="m_24 mantine-ActionIcon-icon">
+            <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
                    focusable="false"
                    data-prefix="fasr"
@@ -1266,8 +1274,8 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <div class="c_3">
-            <button class="mantine-focus-auto mantine-active c_2 m_23 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <div class="c_6">
+            <button class="mantine-focus-auto mantine-active c_5 m_24 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
                     aria-label="FormpipeUI Expandable Panel-panel-popover-action"
@@ -1277,7 +1285,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
                     id="mantine-2"
                     style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
             >
-              <span class="m_24 mantine-ActionIcon-icon">
+              <span class="m_25 mantine-ActionIcon-icon">
                 <svg aria-hidden="true"
                      focusable="false"
                      data-prefix="fasr"
@@ -1305,7 +1313,7 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
        aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
-    <div class="m_25 mantine-Divider-root"
+    <div class="m_26 mantine-Divider-root"
          data-orientation="horizontal"
          role="separator"
          style="margin-top: calc(1.25rem * var(--mantine-scale));"
@@ -1314,16 +1322,16 @@ exports[`Components/ExpandablePanel WithAllOptions smoke-test 1`] = `
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_26 mantine-Flex-root __m__-6"
+      <div class="m_27 mantine-Flex-root __m__-6"
            style="justify-content: center; flex-direction: column;"
       >
-        <p class="mantine-focus-auto m_27 mantine-Text-root"
+        <p class="mantine-focus-auto m_28 mantine-Text-root"
            data-size="xl"
            style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
         >
           FormpipeUI Expandable Panel Mock Content
         </p>
-        <p class="mantine-focus-auto m_27 mantine-Text-root"
+        <p class="mantine-focus-auto m_28 mantine-Text-root"
            data-size="sm"
            style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
         >
@@ -1478,20 +1486,22 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
           <input type="hidden"
                  value="AND"
           >
-          <button class="mantine-focus-auto mantine-active m_12 mantine-Button-root m_13 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_0 m_12 mantine-Button-root m_13 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
+                  data-with-left-section="true"
                   type="button"
-                  aria-label="FormpipeUI Expandable Panel-Button 1-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_14 mantine-Button-inner">
-              <span class="m_15 mantine-Button-label">
+              <span class="c_1 m_15 mantine-Button-section"
+                    data-position="left"
+              >
                 <svg aria-hidden="true"
                      focusable="false"
                      data-prefix="fasr"
                      data-icon="plus"
-                     class="svg-inline--fa fa-plus fa-sm "
+                     class="svg-inline--fa fa-plus "
                      role="img"
                      xmlns="http://www.w3.org/2000/svg"
                      viewbox="0 0 448 512"
@@ -1502,24 +1512,28 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
                   >
                   </path>
                 </svg>
+              </span>
+              <span class="c_2 m_16 mantine-Button-label">
                 Button 1
               </span>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active m_12 mantine-Button-root m_13 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_0 m_12 mantine-Button-root m_13 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
+                  data-with-left-section="true"
                   type="button"
-                  aria-label="FormpipeUI Expandable Panel-Button 2-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_14 mantine-Button-inner">
-              <span class="m_15 mantine-Button-label">
+              <span class="c_1 m_15 mantine-Button-section"
+                    data-position="left"
+              >
                 <svg aria-hidden="true"
                      focusable="false"
                      data-prefix="fasr"
                      data-icon="graduation-cap"
-                     class="svg-inline--fa fa-graduation-cap fa-sm "
+                     class="svg-inline--fa fa-graduation-cap "
                      role="img"
                      xmlns="http://www.w3.org/2000/svg"
                      viewbox="0 0 640 512"
@@ -1530,6 +1544,8 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
                   >
                   </path>
                 </svg>
+              </span>
+              <span class="c_2 m_16 mantine-Button-label">
                 Button 2
               </span>
             </span>
@@ -1537,14 +1553,14 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
         </div>
       </div>
       <div class="m_4 mantine-Grid-col __m__-3">
-        <div class="c_0">
-          <button class="mantine-focus-auto mantine-active c_1 m_16 mantine-ActionIcon-root m_13 mantine-UnstyledButton-root"
+        <div class="c_3">
+          <button class="mantine-focus-auto mantine-active c_4 m_17 mantine-ActionIcon-root m_13 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="FormpipeUI Expandable Panel-panel-button"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
-            <span class="m_17 mantine-ActionIcon-icon">
+            <span class="m_18 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
                    focusable="false"
                    data-prefix="fasr"
@@ -1571,7 +1587,7 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
        aria-label="FormpipeUI Expandable Panel-panel-content"
        style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
   >
-    <div class="m_18 mantine-Divider-root"
+    <div class="m_19 mantine-Divider-root"
          data-orientation="horizontal"
          role="separator"
          style="margin-top: calc(1.25rem * var(--mantine-scale));"
@@ -1580,16 +1596,16 @@ exports[`Components/ExpandablePanel WithPanelCentralControlsContent smoke-test 1
     <div class
          style="margin-top: calc(0.625rem * var(--mantine-scale));"
     >
-      <div class="m_19 mantine-Flex-root __m__-4"
+      <div class="m_20 mantine-Flex-root __m__-4"
            style="justify-content: center; flex-direction: column;"
       >
-        <p class="mantine-focus-auto m_20 mantine-Text-root"
+        <p class="mantine-focus-auto m_21 mantine-Text-root"
            data-size="xl"
            style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
         >
           FormpipeUI Expandable Panel Mock Content
         </p>
-        <p class="mantine-focus-auto m_20 mantine-Text-root"
+        <p class="mantine-focus-auto m_21 mantine-Text-root"
            data-size="sm"
            style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
         >

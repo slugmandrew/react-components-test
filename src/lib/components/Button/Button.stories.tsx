@@ -1,121 +1,122 @@
-import type { Meta, StoryObj   } from '@storybook/react';
-import { Button } from './Button';
-import { expect, fn, userEvent, within } from "@storybook/test"
+import type { Meta, StoryObj } from "@storybook/react"
+import { fn } from "@storybook/test"
+import { Button } from "lib/components/Button/Button"
 
 /**
  * Formpipe Button story meta
  */
-const meta: Meta<typeof Button> = {
-  title: 'Components/Button',
+const meta = {
+  title: "Components/Button",
   component: Button,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-} satisfies Meta<typeof Button>;
-
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-/**
- *  Primary story
- */
-export const Primary: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Primary',
+    size: "md",
+    children: "Formpipe Button",
+    variant: "outline",
+    onClick: fn(),
   },
-};
+} satisfies Meta<typeof Button>
+
+export default meta
+type Story = StoryObj<typeof Button>
 
 /**
- *  Secondary story
- */
-export const Secondary: Story = {
-  args: {
-    size: 'md',
-    color: 'secondary',
-    children: 'FormpipeUI Button Secondary',
-  },
-};
-
-/**
- *  Filled story
+ * Variants
  */
 export const Filled: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Subtle',
-    variant: 'filled'
+    variant: "filled",
   },
-};
+}
 
-/**
- *  Outlined story
- */
-export const Outlined: Story = {
+export const FilledDisabled: Story = {
   args: {
-    size: 'md',
-    children: 'FormpipeUI Button Outlined',
-    variant: 'outline'
-  },
-};
-
-/**
- *  Subtle story
- */
-export const Subtle: Story = {
-  args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Subtle',
-    variant: 'subtle'
-  },
-};
-
-/**
- *  Large story
- */
-export const Large: Story = {
-  args: {
-    size: 'lg',
-    children: 'FormpipeUI Button Large'
-  },
-};
-
-/**
- *  Small story
- */
-export const Small: Story = {
-  args: {
-    size: 'sm',
-    children: 'FormpipeUI Button Small'
-  },
-};
-/**
- *  Disabled story
- */
-export const Disabled: Story = {
-  args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Disabled',
+    variant: "filled",
     disabled: true,
   },
-};
+}
+
+export const Outline: Story = {
+  args: {
+    variant: "outline",
+  },
+}
+
+export const OutlineDisabled: Story = {
+  args: {
+    variant: "outline",
+    disabled: true,
+  },
+}
+
+export const Subtle: Story = {
+  args: {
+    variant: "subtle",
+  },
+}
+export const SubtleDisabled: Story = {
+  args: {
+    variant: "subtle",
+    disabled: true,
+  },
+}
 
 /**
- *  Hover story
+ *  Sizes
  */
-export const Hover: Story = {
+export const ExtraSmall: Story = {
   args: {
-    size: 'md',
-    color: 'primary',
-    children: 'FormpipeUI Button Hover',
+    size: "xs",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
   },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const button = canvas.getByRole('button');
-    await userEvent.hover(button);
+}
+
+export const Small: Story = {
+  args: {
+    size: "sm",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
   },
-};
+}
+
+export const Medium: Story = {
+  args: {
+    size: "md",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
+  },
+}
+
+export const Large: Story = {
+  args: {
+    size: "lg",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
+  },
+}
+
+export const ExtraLarge: Story = {
+  args: {
+    size: "xl",
+    leftIcon: "xmark",
+    rightIcon: "xmark",
+  },
+}
+
+/**
+ * Icons
+ */
+export const LeftIcon: Story = {
+  args: {
+    leftIcon: "xmark",
+  },
+}
+
+export const RightIcon: Story = {
+  args: {
+    rightIcon: "xmark",
+  },
+}

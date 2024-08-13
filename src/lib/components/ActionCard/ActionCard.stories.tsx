@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { ActionCard } from "../../../lib/components/ActionCard/ActionCard"
+import { ActionCard, ActionCardProps } from "./ActionCard"
 import { expect, fn, userEvent, within } from "@storybook/test"
 import { Group } from "@mantine/core"
-import { iconControl } from "../../../storybook/mixins"
+import { iconControl } from "storybook/mixins"
 
 const meta = {
   title: "Components/ActionCard",
@@ -79,7 +79,7 @@ const meta = {
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof ActionCard>
 
 export const RegularCard: Story = {
   args: {
@@ -239,12 +239,12 @@ export const MinimalContent: Story = {
 // A nice way to get a view on how the cards look together
 const GridExample = () => (
   <Group gap={"lg"} justify={"left"}>
-    <ActionCard {...FeaturedCard.args} />
-    <ActionCard {...RegularCard.args} />
-    <ActionCard {...DisabledCard.args} />
-    <ActionCard {...NoPrimaryAction.args} />
-    <ActionCard {...NoSecondaryAction.args} />
-    <ActionCard {...TruncatedText.args} />
+    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
+    <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+    <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
+    <ActionCard {...(NoSecondaryAction.args as ActionCardProps)} />
+    <ActionCard {...(TruncatedText.args as ActionCardProps)} />
   </Group>
 )
 

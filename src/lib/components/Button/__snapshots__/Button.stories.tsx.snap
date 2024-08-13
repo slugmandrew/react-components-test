@@ -1,145 +1,441 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/Button Compact smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
-        data-size="compact-md"
+exports[`Components/Button ExtraLarge smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
+        data-size="xl"
+        data-with-left-section="true"
+        data-with-right-section="true"
         type="button"
-        style="--button-height: var(--button-height-compact-md); --button-padding-x: var(--button-padding-x-compact-md); --button-fz: var(--mantine-font-size-md); --button-color: var(--mantine-color-white);"
+        style="--button-height: var(--button-height-xl); --button-padding-x: var(--button-padding-x-xl); --button-fz: var(--mantine-font-size-xl); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Compact
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="left"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+    <span class="c_2 m_4 mantine-Button-label">
+      Formpipe Button
+    </span>
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="right"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+  </span>
+</button>
+`;
+
+exports[`Components/Button ExtraSmall smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
+        data-size="xs"
+        data-with-left-section="true"
+        data-with-right-section="true"
+        type="button"
+        style="--button-height: var(--button-height-xs); --button-padding-x: var(--button-padding-x-xs); --button-fz: var(--mantine-font-size-xs); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+>
+  <span class="m_2 mantine-Button-inner">
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="left"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+    <span class="c_2 m_4 mantine-Button-label">
+      Formpipe Button
+    </span>
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="right"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+  </span>
+</button>
+`;
+
+exports[`Components/Button Filled smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="filled"
+        data-size="md"
+        type="button"
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+>
+  <span class="m_2 mantine-Button-inner">
+    <span class="c_1 m_3 mantine-Button-label">
+      Formpipe Button
+    </span>
+  </span>
+</button>
+`;
+
+exports[`Components/Button FilledDisabled smoke-test 1`] = `
+<button class="mantine-focus-auto c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="filled"
+        data-size="md"
+        data-disabled="true"
+        type="button"
+        disabled
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+>
+  <span class="m_2 mantine-Button-inner">
+    <span class="c_1 m_3 mantine-Button-label">
+      Formpipe Button
     </span>
   </span>
 </button>
 `;
 
 exports[`Components/Button Large smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
         data-size="lg"
+        data-with-left-section="true"
+        data-with-right-section="true"
         type="button"
-        style="--button-height: var(--button-height-lg); --button-padding-x: var(--button-padding-x-lg); --button-fz: var(--mantine-font-size-lg); --button-color: var(--mantine-color-white);"
+        style="--button-height: var(--button-height-lg); --button-padding-x: var(--button-padding-x-lg); --button-fz: var(--mantine-font-size-lg); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Large
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="left"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+    <span class="c_2 m_4 mantine-Button-label">
+      Formpipe Button
+    </span>
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="right"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
     </span>
   </span>
 </button>
 `;
 
-exports[`Components/Button Light smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
-        data-variant="light"
+exports[`Components/Button LeftIcon smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
         data-size="md"
+        data-with-left-section="true"
         type="button"
-        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-light); --button-hover: var(--mantine-color-primary-light-hover); --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Light
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="left"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+    <span class="c_2 m_4 mantine-Button-label">
+      Formpipe Button
     </span>
   </span>
 </button>
 `;
 
-exports[`Components/Button Outlined smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+exports[`Components/Button Medium smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
+        data-size="md"
+        data-with-left-section="true"
+        data-with-right-section="true"
+        type="button"
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+>
+  <span class="m_2 mantine-Button-inner">
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="left"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+    <span class="c_2 m_4 mantine-Button-label">
+      Formpipe Button
+    </span>
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="right"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+  </span>
+</button>
+`;
+
+exports[`Components/Button Outline smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Outlined
+    <span class="c_1 m_3 mantine-Button-label">
+      Formpipe Button
     </span>
   </span>
 </button>
 `;
 
-exports[`Components/Button Primary smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+exports[`Components/Button OutlineDisabled smoke-test 1`] = `
+<button class="mantine-focus-auto c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
         data-size="md"
+        data-disabled="true"
         type="button"
-        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        disabled
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Primary
+    <span class="c_1 m_3 mantine-Button-label">
+      Formpipe Button
     </span>
   </span>
 </button>
 `;
 
-exports[`Components/Button Secondary smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+exports[`Components/Button RightIcon smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
         data-size="md"
+        data-with-right-section="true"
         type="button"
-        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Secondary
+    <span class="c_1 m_3 mantine-Button-label">
+      Formpipe Button
+    </span>
+    <span class="c_2 m_4 mantine-Button-section"
+          data-position="right"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
     </span>
   </span>
 </button>
 `;
 
 exports[`Components/Button Small smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
         data-size="sm"
+        data-with-left-section="true"
+        data-with-right-section="true"
         type="button"
-        style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-color: var(--mantine-color-white);"
+        style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Small
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="left"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
+    </span>
+    <span class="c_2 m_4 mantine-Button-label">
+      Formpipe Button
+    </span>
+    <span class="c_1 m_3 mantine-Button-section"
+          data-position="right"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="xmark"
+           class="svg-inline--fa fa-xmark "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 384 512"
+           data-testid="icon-xmark"
+      >
+        <path fill="currentColor"
+              d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+        >
+        </path>
+      </svg>
     </span>
   </span>
 </button>
 `;
 
 exports[`Components/Button Subtle smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-light-hover); --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Subtle
+    <span class="c_1 m_3 mantine-Button-label">
+      Formpipe Button
     </span>
   </span>
 </button>
 `;
 
-exports[`Components/Button Transparent smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
-        data-variant="transparent"
+exports[`Components/Button SubtleDisabled smoke-test 1`] = `
+<button class="mantine-focus-auto c_0 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="subtle"
         data-size="md"
+        data-disabled="true"
         type="button"
-        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: transparent; --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        disabled
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-light-hover); --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button Transparent
-    </span>
-  </span>
-</button>
-`;
-
-exports[`Components/Button White smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
-        data-variant="white"
-        data-size="md"
-        type="button"
-        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-white); --button-hover: rgba(252, 252, 252, 1); --button-color: var(--mantine-color-primary-filled); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
->
-  <span class="m_2 mantine-Button-inner">
-    <span class="m_3 mantine-Button-label">
-      FormpipeUI Button White
+    <span class="c_1 m_3 mantine-Button-label">
+      Formpipe Button
     </span>
   </span>
 </button>

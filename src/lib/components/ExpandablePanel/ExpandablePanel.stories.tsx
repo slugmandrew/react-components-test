@@ -53,8 +53,7 @@ const mockControlsCentreContent: ReactNode = (
   <Group>
     <Select data={["AND", "OR"]} defaultValue="AND" maw={100} />
     {mockActionButtons.map((actionButton: PanelAction) => (
-      <Button size="sm" variant="outline" color="secondary" aria-label={`FormpipeUI Expandable Panel-${actionButton.label}-panel-button`}>
-        <Icon name={actionButton.icon} size="sm" />
+      <Button size="sm" variant="outline" aria-label={`FormpipeUI Expandable Panel-${actionButton.label}-panel-button`} leftIcon={actionButton.icon}>
         {actionButton.label}
       </Button>
     ))}
@@ -210,7 +209,7 @@ const meta = {
 } satisfies Meta<typeof ExpandablePanel>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof ExpandablePanel>
 
 /**
  *  Default story

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import Card from "./Card"
+import { Card } from "./Card"
 import React from "react"
 import { Group, Stack, Text, Title } from "@mantine/core"
 import { lengthControl, spacingControl, textOptions } from "storybook/mixins"
@@ -29,7 +29,7 @@ const meta = {
 } satisfies Meta<typeof Card>
 
 export default meta
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<typeof Card>
 
 export const Default: Story = {}
 

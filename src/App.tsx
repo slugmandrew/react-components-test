@@ -28,27 +28,9 @@ function App() {
         <div key={index}>
           <Title order={4}>{colorName.toUpperCase()}</Title>
           <Group key={index}>
-            <Button color={colorName} variant={"default"}>
-              Default
-            </Button>
-            <Button color={colorName} variant={"filled"}>
-              Filled
-            </Button>
-            <Button color={colorName} variant={"light"}>
-              Light
-            </Button>
-            <Button color={colorName} variant={"outline"}>
-              Outline
-            </Button>
-            <Button color={colorName} variant={"subtle"}>
-              Subtle
-            </Button>
-            <Button color={colorName} variant={"transparent"}>
-              Transparent
-            </Button>
-            <Button color={colorName} variant={"white"}>
-              White
-            </Button>
+            <Button variant={"filled"}>Filled</Button>
+            <Button variant={"outline"}>Outline</Button>
+            <Button variant={"subtle"}>Subtle</Button>
           </Group>
         </div>
       ))}
