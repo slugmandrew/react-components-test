@@ -18,7 +18,7 @@ const meta = {
         category: "Primary Action",
       },
     },
-    action: {
+    onClick: {
       control: false,
       description: "The action to run when the card is clicked",
       table: {
@@ -51,14 +51,13 @@ export const TicketsOpen: Story = {
     text: "000",
     icon: "arrow-right",
     secondaryText: "Tickets open",
-    action: fn(),
+    onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const card = canvas.getByRole("button")
-    expect(card).toBeInTheDocument()
+    const card = canvas.getByLabelText("stat-card")
     await userEvent.click(card)
-    expect(args.action).toHaveBeenCalled()
+    expect(args.onClick).toHaveBeenCalled()
   },
 }
 
@@ -67,6 +66,13 @@ export const TicketsAwaitingFeedback: Story = {
     text: "000",
     icon: "arrow-right",
     secondaryText: "Tickets awaiting feedback",
-    action: fn(),
+    onClick: fn(),
+  },
+}
+
+export const NoAction: Story = {
+  args: {
+    text: "69%",
+    secondaryText: "Tickets answered within 1 hour",
   },
 }

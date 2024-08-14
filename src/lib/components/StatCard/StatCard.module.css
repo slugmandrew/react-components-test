@@ -10,7 +10,13 @@
 .root {
   cursor: pointer;
 
-  &:hover {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+  &[data-clickable="true"] {
+    &:hover {
+      background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+    }
+  }
+
+  &[data-clickable="false"] {
+    cursor: unset;
   }
 }

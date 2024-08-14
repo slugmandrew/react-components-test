@@ -1,13 +1,13 @@
 import React, { FC } from "react"
 import { Card, Group, Stack, Text, Title } from "@mantine/core"
-import classes from "lib/components/StatCard/StatCard.module.css"
+import classes from "./StatCard.module.css"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 
 export type StatCardProps = {
   text: string
   icon?: FormpipeIcon
-  action?: () => void
+  onClick?: () => void
   secondaryText?: string
 }
 
@@ -16,9 +16,19 @@ export type StatCardProps = {
  *  The primary action is called by clicking the card itself, which can also have an icon that appears in the top right.
  *  The secondary text is displayed below the main text.
  */
-export const StatCard: FC<StatCardProps> = ({ text, icon, action, secondaryText }) => (
-  <Card w={"22rem"} h={"8rem"} p={"md"} shadow={"xs"} radius={"sm"} className={classes.card} classNames={classes} onClick={action}>
-    <Stack h="100%" justify={"space-between"}>
+export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText }) => (
+  <Card
+    w={"22rem"}
+    h={"8rem"}
+    p={"md"}
+    shadow={"xs"}
+    radius={"sm"}
+    className={classes.card}
+    classNames={classes}
+    onClick={onClick}
+    aria-label={"stat-card"}
+    data-clickable={!!onClick}>
+    <Stack h="100%" justify={"space-between"} aria-role={onClick ? "button" : "region"}>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Title order={2} className={classes.title}>
           {text}

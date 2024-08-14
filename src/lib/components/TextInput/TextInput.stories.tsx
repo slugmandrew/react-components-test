@@ -1,12 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { expect, userEvent, within } from "@storybook/test"
-import { TextInput } from "./TextInput"
+import { TextInput } from "@mantine/core"
 
-/**
- * Formpipe Text Input story meta
- */
 const meta = {
-  title: "Formpipe/TextInput",
+  title: "Mantine/TextInput",
   component: TextInput,
   parameters: {
     layout: "centered",
@@ -94,7 +91,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: "Test placeholder...",
-    labelProps: { label: "FormpipeUI Text Input" },
+    label: "FormpipeUI Text Input",
   },
 }
 
@@ -105,5 +102,22 @@ export const WithDescription: Story = {
   args: {
     placeholder: "Test placeholder...",
     description: "This is a test description sentence.",
+  },
+}
+
+export const WithLabelAndDescription: Story = {
+  args: {
+    placeholder: "Test placeholder...",
+    label: "FormpipeUI Text Input",
+    description: "This is a test description sentence.",
+  },
+}
+
+export const WithLabelAndDescriptionAndError: Story = {
+  args: {
+    placeholder: "Test placeholder...",
+    label: "FormpipeUI Text Input",
+    description: "This is a test description sentence.",
+    error: "This is a test error message",
   },
 }

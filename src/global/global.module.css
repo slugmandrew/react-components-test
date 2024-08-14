@@ -26,5 +26,5 @@ body {
 
   /* Colours for error states */
   --error-text-light: var(--mantine-color-red-6);
-  --error-text-dark: var(--mantine-color-pink-9);
+  --error-text-dark: var(--mantine-color-pink-5);
 }

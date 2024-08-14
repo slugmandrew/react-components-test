@@ -1,9 +1,10 @@
 import React, { FC, ReactNode } from "react"
-import { Checkbox, CSSVariablesResolver, MantineProvider, MantineThemeOverride } from "@mantine/core"
+import { Checkbox, CSSVariablesResolver, MantineProvider, MantineThemeOverride, TextInput } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"
 import checkboxClasses from "./Checkbox.module.css"
+import textInputClasses from "./TextInput.module.css"
 import "../../../global/global.module.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
@@ -89,6 +90,9 @@ const formpipeTheme: MantineThemeOverride = {
         },
       },
     },
+    TextInput: TextInput.extend({
+      classNames: textInputClasses,
+    }),
   },
   // Extra variables for use in CSS
   other: {
