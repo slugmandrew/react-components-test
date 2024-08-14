@@ -168,7 +168,7 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Flex h={600}>
+      <Flex h={600} w={1000}>
         <Story />
       </Flex>
     ),
