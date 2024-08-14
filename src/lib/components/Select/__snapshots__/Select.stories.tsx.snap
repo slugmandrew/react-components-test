@@ -1,0 +1,47 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/Select Default smoke-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-Select-root"
+     data-size="xs"
+>
+  <div class="c_0 m_1 mantine-Input-wrapper mantine-Select-wrapper"
+       data-variant="default"
+       data-size="xs"
+       data-pointer="true"
+       data-with-right-section="true"
+       style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
+  >
+    <input class="c_1 m_2 mantine-Input-input mantine-Select-input"
+           data-variant="default"
+           readonly
+           aria-haspopup="listbox"
+           autocomplete="off"
+           aria-invalid="false"
+           id="mantine-0"
+           value="Page 1"
+    >
+    <div data-position="right"
+         class="c_2 m_3 mantine-Input-section mantine-Select-section"
+    >
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="angle-down"
+           class="svg-inline--fa fa-angle-down "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 448 512"
+           data-testid="icon-angle-down"
+      >
+        <path fill="currentColor"
+              d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+        >
+        </path>
+      </svg>
+    </div>
+  </div>
+</div>
+<input type="hidden"
+       value="Page 1"
+>
+`;

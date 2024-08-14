@@ -1111,6 +1111,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
+                  aria-label="FormpipeUI Expandable Panel-Button 1-panel-button"
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_21 mantine-Button-inner">
@@ -1143,6 +1144,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
+                  aria-label="FormpipeUI Expandable Panel-Button 2-panel-button"
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_21 mantine-Button-inner">
@@ -1487,6 +1489,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
+                  aria-label="FormpipeUI Expandable Panel-Button 1-panel-button"
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_14 mantine-Button-inner">
@@ -1519,6 +1522,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
+                  aria-label="FormpipeUI Expandable Panel-Button 2-panel-button"
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
           >
             <span class="m_14 mantine-Button-inner">

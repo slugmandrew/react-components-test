@@ -1,27 +1,19 @@
-.wrapper {
-  border: light-dark(1px solid var(--mantine-color-secondary-8), 1px solid var(--mantine-color-secondary-4));
-  border-radius: var(--mantine-radius-sm);
-  height: 28px;
-  font-weight: 600;
-}
-
 .input {
-  color: light-dark(var(--mantine-color-green), var(--mantine-color-white));
-  min-height: 26px;
-  max-height: 26px;
-  border: none;
+  color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
+  font-weight: 600;
+  font-size: var(--mantine-font-size-sm);
+
+  border: light-dark(1px solid var(--outline-color-light), 1px solid var(--outline-color-dark)) !important;
+  border-radius: var(--mantine-radius-sm);
   background-color: light-dark(transparent, transparent);
 
-  &[data-expanded] {
-    border: none;
-  }
   &:hover {
-    background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-gray-8));
+    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
   }
 }
 
 .section {
   &[data-position="right"] {
-    color: light-dark(var(--mantine-color-green), var(--mantine-color-white));
+    color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
   }
 }

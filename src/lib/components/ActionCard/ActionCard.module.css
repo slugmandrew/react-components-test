@@ -34,21 +34,21 @@
 
 .disabled {
   cursor: not-allowed;
-  background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-5));
-  color: var(--mantine-color-gray-6);
+  background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
+  color: var(--disabled-color);
 }
 
 .featured {
-  background-color: var(--mantine-color-secondary-8);
+  background-color: var(--solid-purple-color);
   color: var(--mantine-color-white);
 
   &:hover {
-    background-color: light-dark(var(--mantine-color-secondary-9), var(--mantine-color-secondary-7));
+    background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark));
   }
 }
 
 .regular {
   &:hover {
-    background-color: light-dark(var(--mantine-color-secondary-0), var(--mantine-color-dark-5));
+    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
   }
 }

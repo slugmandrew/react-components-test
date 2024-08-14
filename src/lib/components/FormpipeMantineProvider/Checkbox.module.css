@@ -5,7 +5,7 @@
 .input {
   border-radius: 2px;
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-black)) !important;
-  border-color: light-dark(var(--mantine-color-secondary-8), var(--mantine-color-secondary-4)) !important;
+  border-color: light-dark(var(--outline-color-light), var(--outline-color-dark));
 }
 
 .icon {
@@ -14,5 +14,5 @@
 }
 
 .error {
-  color: light-dark(var(--mantine-color-red-6), var(--mantine-color-pink-9));
+  color: light-dark(var(--error-text-light), var(--error-text-dark));
 }

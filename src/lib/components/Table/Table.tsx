@@ -269,17 +269,18 @@ const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageInd
       <Group justify={"flex-start"} gap={"sm"}>
         {pageCount && (
           <>
-            <ActionIcon icon={"arrow-left-to-line"} size={"md"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
-            <ActionIcon icon={"arrow-left"} size={"md"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
+            <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
+            <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
             <Select
+              size={"xs"}
               value={`Page ${pageIndex + 1}`}
               onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
               data={selectValues}
               width={100}
               aria-label={"Select page"}
             />
-            <ActionIcon icon={"arrow-right"} size={"md"} variant={"outline"} onClick={pagination.next} aria-label={"Go to next page"} />
-            <ActionIcon icon={"arrow-right-to-line"} size={"md"} variant={"outline"} onClick={pagination.last} aria-label={"Go to last page"} />
+            <ActionIcon matchFormSize icon={"arrow-right"} size={"xs"} variant={"outline"} onClick={pagination.next} aria-label={"Go to next page"} />
+            <ActionIcon matchFormSize icon={"arrow-right-to-line"} size={"xs"} variant={"outline"} onClick={pagination.last} aria-label={"Go to last page"} />
           </>
         )}
       </Group>

@@ -1,5 +1,30 @@
-/* sets custom colors for the light and dark themes */
+/* This file sets global CSS and makes CSS variables globally available */
+
 body {
+  /* Colours for background and text */
   background-color: light-dark(#fcfcfc, #222);
   color: light-dark(#222, #fcfcfc);
+
+  /* Colours for disabled buttons */
+  --disabled-color: var(--mantine-color-gray-5);
+  --disabled-bg-color-light: var(--mantine-color-gray-1);
+  --disabled-bg-color-dark: var(--mantine-color-dark-6);
+
+  /* Colours for outline and subtle button hover */
+  --hover-bg-light: var(--mantine-color-secondary-0);
+  --hover-bg-dark: var(--mantine-color-gray-8);
+
+  /* Colours for solid dark purple buttons, cards, etc. */
+  --solid-purple-color: var(--mantine-color-secondary-8);
+  --solid-purple-color-dark: var(--mantine-color-secondary-2);
+  --solid-purple-color-hover-light: var(--mantine-color-secondary-9);
+  --solid-purple-color-hover-dark: var(--mantine-color-secondary-7);
+
+  /* Colours for outline borders */
+  --outline-color-light: var(--mantine-color-secondary-8);
+  --outline-color-dark: var(--mantine-color-secondary-4);
+
+  /* Colours for error states */
+  --error-text-light: var(--mantine-color-red-6);
+  --error-text-dark: var(--mantine-color-pink-9);
 }

@@ -2,7 +2,7 @@
 
 exports[`Formpipe/Card CustomHeight smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); --card-padding: var(--mantine-spacing-md); height: calc(10rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); height: calc(10rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: center; height: 100%;"
@@ -14,7 +14,7 @@ exports[`Formpipe/Card CustomHeight smoke-test 1`] = `
 
 exports[`Formpipe/Card CustomWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); --card-padding: var(--mantine-spacing-md); width: calc(40rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(40rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Group-root"
        style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap; width: 100%;"
@@ -26,7 +26,7 @@ exports[`Formpipe/Card CustomWidth smoke-test 1`] = `
 
 exports[`Formpipe/Card Default smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); --card-padding: var(--mantine-spacing-md);"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md);"
 >
   Some short text
 </div>
@@ -34,7 +34,7 @@ exports[`Formpipe/Card Default smoke-test 1`] = `
 
 exports[`Formpipe/Card ExtraLargePadding smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); --card-padding: var(--mantine-spacing-xxl);"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-xxl);"
 >
   Some short text
 </div>
@@ -42,7 +42,7 @@ exports[`Formpipe/Card ExtraLargePadding smoke-test 1`] = `
 
 exports[`Formpipe/Card NoteCard smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); --card-padding: var(--mantine-spacing-lg); width: calc(50rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-lg); width: calc(50rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -107,7 +107,7 @@ exports[`Formpipe/Card NoteCard smoke-test 1`] = `
 
 exports[`Formpipe/Card SmallPadding smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); --card-padding: var(--mantine-spacing-sm);"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-sm);"
 >
   Some short text
 </div>

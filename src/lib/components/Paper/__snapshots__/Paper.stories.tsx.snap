@@ -1,80 +1,56 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Formpipe/Paper CustomHeight smoke-test 1`] = `
+<div class="m_0 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); height: calc(10rem * var(--mantine-scale));"
+>
+  <div class="m_1 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: center; height: 100%;"
+  >
+    Some text that is a bit longer, but not massively long
+  </div>
+</div>
+`;
+
+exports[`Formpipe/Paper CustomWidth smoke-test 1`] = `
+<div class="m_0 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(40rem * var(--mantine-scale));"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap; width: 100%;"
+  >
+    Some text that is a bit longer, but not massively long
+  </div>
+</div>
+`;
+
 exports[`Formpipe/Paper Default smoke-test 1`] = `
 <div class="m_0 mantine-Paper-root"
-     style="padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md);"
 >
-  <div class="m_1 mantine-Flex-root __m__-0"
-       style="justify-content: center; flex-direction: column; padding: calc(0.625rem * var(--mantine-scale));"
-  >
-    <p class="mantine-focus-auto m_2 mantine-Text-root"
-       data-size="xl"
-       style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
-    >
-      FormpipeUI Paper
-    </p>
-    <p class="mantine-focus-auto m_2 mantine-Text-root"
-       data-size="sm"
-       style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-    </p>
-  </div>
+  Some short text
 </div>
 `;
 
-exports[`Formpipe/Paper WithBorder smoke-test 1`] = `
+exports[`Formpipe/Paper ExtraLargePadding smoke-test 1`] = `
 <div class="m_0 mantine-Paper-root"
-     data-with-border="true"
-     style="padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-xxl);"
 >
-  <div class="m_1 mantine-Flex-root __m__-0"
-       style="justify-content: center; flex-direction: column; padding: calc(0.625rem * var(--mantine-scale));"
-  >
-    <p class="mantine-focus-auto m_2 mantine-Text-root"
-       data-size="xl"
-       style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
-    >
-      FormpipeUI Paper
-    </p>
-    <p class="mantine-focus-auto m_2 mantine-Text-root"
-       data-size="sm"
-       style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-    </p>
-  </div>
+  Some short text
 </div>
 `;
 
-exports[`Formpipe/Paper WithBorderAndRadius smoke-test 1`] = `
+exports[`Formpipe/Paper SmallPadding smoke-test 1`] = `
 <div class="m_0 mantine-Paper-root"
-     data-with-border="true"
-     style="--paper-radius: calc(3.125rem * var(--mantine-scale)); padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-sm);"
 >
-  <div class="m_1 mantine-Flex-root __m__-0"
-       style="justify-content: center; flex-direction: column; padding: calc(0.625rem * var(--mantine-scale));"
-  >
-    <p class="mantine-focus-auto m_2 mantine-Text-root"
-       data-size="xl"
-       style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
-    >
-      FormpipeUI Paper
-    </p>
-    <p class="mantine-focus-auto m_2 mantine-Text-root"
-       data-size="sm"
-       style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-    </p>
-  </div>
+  Some short text
 </div>
 `;
 
-exports[`Formpipe/Paper WithShadow smoke-test 1`] = `
+exports[`Formpipe/Paper WithChild smoke-test 1`] = `
 <div class="m_0 mantine-Paper-root"
-     data-with-border="true"
-     style="--paper-shadow: var(--mantine-shadow-sm); padding-top: var(--mantine-spacing-xs); padding-right: ; padding-bottom: ; padding-left: ; min-width: calc(31.25rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md);"
 >
   <div class="m_1 mantine-Flex-root __m__-0"
        style="justify-content: center; flex-direction: column; padding: calc(0.625rem * var(--mantine-scale));"
