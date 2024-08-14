@@ -24317,15 +24317,25 @@ exports[`Formpipe/Table Selection smoke-test 1`] = `
            class="m_19 mantine-ScrollArea-scrollbar"
            style="position: absolute; --sa-thumb-width: 18px;"
       >
+        <div data-state="visible"
+             class="m_20 mantine-ScrollArea-thumb"
+             style="width: var(--sa-thumb-width); height: var(--sa-thumb-height); transform: translate3d(0px, 0px, 0px);"
+        >
+        </div>
       </div>
       <div data-state="hidden"
            class="m_19 mantine-ScrollArea-scrollbar"
            data-orientation="vertical"
            style="position: absolute; --sa-thumb-height: 18px;"
       >
+        <div data-state="visible"
+             class="m_20 mantine-ScrollArea-thumb"
+             style="width: var(--sa-thumb-width); height: var(--sa-thumb-height); transform: translate3d(0px, 0px, 0px);"
+        >
+        </div>
       </div>
     </div>
-    <div class="m_20 mantine-Group-root"
+    <div class="m_21 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
       <div class>
