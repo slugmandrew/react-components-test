@@ -6,7 +6,7 @@ exports[`Formpipe/Title CustomThemeColor smoke-test 1`] = `
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: var(--mantine-color-blue-text);">
-    FormpipeUI
+    Formpipe
   </span>
   Title Example
 </h1>
@@ -35,7 +35,7 @@ exports[`Formpipe/Title Default smoke-test 1`] = `
     </svg>
   </span>
   <span style="color: var(--mantine-color-primary-text);">
-    FormpipeUI
+    Formpipe
   </span>
   Title Example
 </h1>
@@ -46,7 +46,7 @@ exports[`Formpipe/Title HighlightingIndex smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  FormpipeUI
+  Formpipe
   <span style="color: var(--mantine-color-primary-text);">
     Title
   </span>
@@ -77,7 +77,7 @@ exports[`Formpipe/Title Icon smoke-test 1`] = `
     </svg>
   </span>
   <span style="color: var(--mantine-color-primary-text);">
-    FormpipeUI
+    Formpipe
   </span>
   Title Example
 </h1>
@@ -89,7 +89,7 @@ exports[`Formpipe/Title LongTitle smoke-test 1`] = `
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: var(--mantine-color-primary-text);">
-    FormpipeUI
+    Formpipe
   </span>
   Title Example with a really long title to test how the component handles it
 </h1>
@@ -100,7 +100,7 @@ exports[`Formpipe/Title NoHighlighting smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  FormpipeUI Title Example
+  Formpipe Title Example
 </h1>
 `;
 
@@ -118,7 +118,7 @@ exports[`Formpipe/Title OneWord smoke-test 1`] = `
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: var(--mantine-color-primary-text);">
-    FormpipeUI
+    Formpipe
   </span>
 </h1>
 `;
@@ -129,7 +129,7 @@ exports[`Formpipe/Title Quotation smoke-test 1`] = `
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: var(--mantine-color-primary-text);">
-    "FormpipeUI
+    "Formpipe
   </span>
   Title Example" with quotations
 </h1>
@@ -141,7 +141,7 @@ exports[`Formpipe/Title Subtitle smoke-test 1`] = `
     style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
 >
   <span style="color: var(--mantine-color-primary-text);">
-    FormpipeUI
+    Formpipe
   </span>
   Title Example
 </h2>
@@ -153,7 +153,7 @@ exports[`Formpipe/Title ThemeColor smoke-test 1`] = `
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: var(--mantine-color-secondary-text);">
-    FormpipeUI
+    Formpipe
   </span>
   Title Example
 </h1>

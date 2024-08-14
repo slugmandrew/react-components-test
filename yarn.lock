@@ -1894,6 +1894,7 @@ __metadata:
     "@fortawesome/sharp-regular-svg-icons": "npm:^6.5.2"
     "@mantine/code-highlight": "npm:7.9.1"
     "@mantine/core": "npm:7.9.1"
+    "@mantine/dates": "npm:7.9.1"
     "@mantine/form": "npm:7.9.1"
     "@mantine/hooks": "npm:7.9.1"
     "@mantine/notifications": "npm:7.9.1"
@@ -1913,6 +1914,7 @@ __metadata:
     "@types/react-dom": "npm:^18.3.0"
     "@vitejs/plugin-react": "npm:^4.2.1"
     concurrently: "npm:^8.2.2"
+    dayjs: "npm:^1.11.12"
     glob: "npm:^10.3.15"
     http-server: "npm:^14.1.1"
     postcss: "npm:^8.4.39"
@@ -1937,9 +1939,11 @@ __metadata:
     "@fortawesome/sharp-regular-svg-icons": ^6.5.2
     "@mantine/code-highlight": ^7.9.1
     "@mantine/core": ^7.9.1
+    "@mantine/dates": 7.9.1
     "@mantine/form": ^7.9.1
     "@mantine/hooks": ^7.9.1
     "@mantine/notifications": ^7.9.1
+    dayjs: ^1.11.12
     react: ^18.3.1
     react-dom: ^18.3.1
   languageName: unknown
@@ -2378,6 +2382,21 @@ __metadata:
     react: ^18.2.0
     react-dom: ^18.2.0
   checksum: 7a34a542a0c1ed4ff86f0cb9ce9370c822125d2ff1a127786192f44c15ae4231d929d1602b73a4003556f35f6e5c28bf6f8196d69fc0e0edf7d0d082490277ea
+  languageName: node
+  linkType: hard
+
+"@mantine/dates@npm:7.9.1":
+  version: 7.9.1
+  resolution: "@mantine/dates@npm:7.9.1"
+  dependencies:
+    clsx: "npm:2.1.0"
+  peerDependencies:
+    "@mantine/core": 7.9.1
+    "@mantine/hooks": 7.9.1
+    dayjs: ">=1.0.0"
+    react: ^18.2.0
+    react-dom: ^18.2.0
+  checksum: df5b8ae246938ee85854a1ffc0f97495d3183b4b58395e74e8816d068693995bbfe014c063f4d1d24e2a5a55cc00b12df6f8b7cf208e96d10d5a4ce780198c5a
   languageName: node
   linkType: hard
 
@@ -5352,6 +5371,13 @@ __metadata:
   dependencies:
     "@babel/runtime": "npm:^7.21.0"
   checksum: 70b3e8ea7aaaaeaa2cd80bd889622a4bcb5d8028b4de9162cbcda359db06e16ff6e9309e54eead5341e71031818497f19aaf9839c87d1aba1e27bb4796e758a9
+  languageName: node
+  linkType: hard
+
+"dayjs@npm:^1.11.12":
+  version: 1.11.12
+  resolution: "dayjs@npm:1.11.12"
+  checksum: 8ee7c1e14961fd08d40b788d0c0e930dc6288b3d32911bb911b2fb31bb703c262788164fbe678ee9e50e2a35268d667b8c8ba43fd1806771c1f404c300a2b428
   languageName: node
   linkType: hard
 

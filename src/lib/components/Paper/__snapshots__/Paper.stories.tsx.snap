@@ -59,7 +59,7 @@ exports[`Formpipe/Paper WithChild smoke-test 1`] = `
        data-size="xl"
        style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
     >
-      FormpipeUI Paper
+      Formpipe Paper
     </p>
     <p class="mantine-focus-auto m_2 mantine-Text-root"
        data-size="sm"

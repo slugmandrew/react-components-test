@@ -1,13 +1,31 @@
 import React, { FC, ReactNode } from "react"
-import { Checkbox, CSSVariablesResolver, MantineProvider, MantineThemeOverride, TextInput } from "@mantine/core"
+import {
+  ActionIcon,
+  Checkbox,
+  CheckboxGroup,
+  CSSVariablesResolver,
+  FileInput,
+  MantineProvider,
+  MantineThemeOverride,
+  NumberInput,
+  PasswordInput,
+  Textarea,
+  TextInput,
+} from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"
+import "@mantine/dates/styles.css"
+import actionIconClasses from "../ActionIcon/ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
-import textInputClasses from "./TextInput.module.css"
+import inputClasses from "./Input.module.css"
+import datePickerClasses from "./DatePicker.module.css"
+import timeInputClasses from "./TimeInput.module.css"
 import "../../../global/global.module.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
+import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
+import { Icon } from "../Icon/Icon"
 
 // set up our icons globally
 library.add(icons)
@@ -53,6 +71,9 @@ const formpipeTheme: MantineThemeOverride = {
 
   // Customise components globally
   components: {
+    ActionIcon: ActionIcon.extend({
+      classNames: actionIconClasses,
+    }),
     Tooltip: {
       defaultProps: {
         radius: "sm",
@@ -63,7 +84,16 @@ const formpipeTheme: MantineThemeOverride = {
     Checkbox: Checkbox.extend({
       classNames: checkboxClasses,
       defaultProps: {
-        size: "xs",
+        size: "sm",
+        icon: ({ indeterminate, ...others }) => (indeterminate ? <Icon name={"dash"} {...others} /> : <Icon name={"check"} {...others} />),
+      },
+    }),
+    CheckboxGroup: CheckboxGroup.extend({
+      styles: {
+        label: {
+          fontWeight: 700,
+          fontFamily: "var(--mantine-font-family-headings)",
+        },
       },
     }),
     Tabs: {
@@ -72,7 +102,7 @@ const formpipeTheme: MantineThemeOverride = {
       },
       styles: {
         tab: {
-          fontFamily: "DM Sans Variable, Arial, sans-serif",
+          fontFamily: "var(--mantine-font-family)",
           fontSize: "1.2rem",
           lineHeight: "1.5",
           fontWeight: 700,
@@ -91,7 +121,55 @@ const formpipeTheme: MantineThemeOverride = {
       },
     },
     TextInput: TextInput.extend({
-      classNames: textInputClasses,
+      classNames: inputClasses,
+    }),
+    NumberInput: NumberInput.extend({
+      classNames: inputClasses,
+    }),
+    PasswordInput: PasswordInput.extend({
+      classNames: inputClasses,
+    }),
+    FileInput: FileInput.extend({
+      classNames: inputClasses,
+      defaultProps: {
+        leftSection: <Icon name="folder-open" />,
+        placeholder: "Select file",
+        clearable: true,
+      },
+    }),
+    Textarea: Textarea.extend({
+      classNames: inputClasses,
+    }),
+    TimeInput: TimeInput.extend({
+      classNames: inputClasses,
+      defaultProps: {
+        leftSection: <Icon name="clock" />,
+      },
+    }),
+    DatePickerInput: DatePickerInput.extend({
+      classNames: { ...inputClasses, ...datePickerClasses },
+      defaultProps: {
+        clearable: true,
+        placeholder: "Select date",
+        leftSection: <Icon name="calendar" />,
+        leftSectionPointerEvents: "none",
+        previousIcon: <Icon name="arrow-left" />,
+        nextIcon: <Icon name="arrow-right" />,
+      },
+    }),
+    DateTimePicker: DateTimePicker.extend({
+      classNames: { ...inputClasses, ...datePickerClasses },
+      defaultProps: {
+        clearable: true,
+        placeholder: "Select date and time",
+        leftSection: <Icon name="calendar" />,
+        leftSectionPointerEvents: "none",
+        previousIcon: <Icon name="arrow-left" />,
+        nextIcon: <Icon name="arrow-right" />,
+        submitButtonProps: {
+          variant: "outline",
+        },
+      },
     }),
   },
   // Extra variables for use in CSS

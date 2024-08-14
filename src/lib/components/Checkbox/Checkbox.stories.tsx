@@ -73,7 +73,7 @@ export const Disabled: Story = {
  */
 export const WithLabel: Story = {
   args: {
-    label: "FormpipeUI Checkbox",
+    label: "Formpipe Checkbox",
   },
 }
 
@@ -82,7 +82,7 @@ export const WithLabel: Story = {
  */
 export const WithLabelLeft: Story = {
   args: {
-    label: "FormpipeUI Checkbox",
+    label: "Formpipe Checkbox",
     labelPosition: "left",
   },
 }
@@ -92,8 +92,8 @@ export const WithLabelLeft: Story = {
  */
 export const WithDescription: Story = {
   args: {
-    label: "FormpipeUI Checkbox",
-    description: "FormpipeUI Checkbox description example text",
+    label: "Formpipe Checkbox",
+    description: "Formpipe Checkbox description example text",
   },
 }
 
@@ -102,19 +102,50 @@ export const WithDescription: Story = {
  */
 export const WithError: Story = {
   args: {
-    label: "FormpipeUI Checkbox",
+    label: "Formpipe Checkbox",
     error: "There is something wrong!",
   },
 }
 
 /**
- *  With Size Large story
+ *  Various sizes
  */
+export const ExtraSmall = {
+  args: {
+    label: "Formpipe Extra Small Checkbox",
+    description: "Formpipe Checkbox description example text",
+    size: "xs",
+  },
+}
+
+export const Small = {
+  args: {
+    label: "Formpipe Small Checkbox",
+    description: "Formpipe Checkbox description example text",
+    size: "sm",
+  },
+}
+
+export const Medium = {
+  args: {
+    label: "Formpipe Medium Checkbox",
+    description: "Formpipe Checkbox description example text",
+    size: "md",
+  },
+}
+
 export const Large = {
   args: {
-    label: "FormpipeUI Large Checkbox",
-    error: "There is something wrong!",
-    description: "FormpipeUI Checkbox description example text",
+    label: "Formpipe Large Checkbox",
+    description: "Formpipe Checkbox description example text",
     size: "lg",
+  },
+}
+
+export const ExtraLarge = {
+  args: {
+    label: "Formpipe Extra Large Checkbox",
+    description: "Formpipe Checkbox description example text",
+    size: "xl",
   },
 }

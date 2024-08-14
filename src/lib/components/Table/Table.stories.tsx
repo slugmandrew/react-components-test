@@ -365,7 +365,12 @@ const selectionColumn: ColumnDef<Person> = {
   id: "select",
   header: ({ table }) => (
     <div style={{ textAlign: "center" }}>
-      <Checkbox checked={table.getIsAllRowsSelected()} indeterminate={table.getIsSomeRowsSelected()} onChange={table.getToggleAllRowsSelectedHandler()} />
+      <Checkbox
+        size={"xs"}
+        checked={table.getIsAllRowsSelected()}
+        indeterminate={table.getIsSomeRowsSelected()}
+        onChange={table.getToggleAllRowsSelectedHandler()}
+      />
     </div>
   ),
   cell: ({ row }) => <Checkbox color={"grape.6"} checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} />,

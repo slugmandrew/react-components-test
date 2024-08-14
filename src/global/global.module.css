@@ -40,7 +40,7 @@ body {
 
   /* Colours for solid dark purple buttons, cards, etc. */
   --solid-purple-color: var(--mantine-color-secondary-8);
-  --solid-purple-color-dark: var(--mantine-color-secondary-2);
+  --solid-purple-color-dark: var(--mantine-color-secondary-4);
   --solid-purple-color-hover-light: var(--mantine-color-secondary-9);
   --solid-purple-color-hover-dark: var(--mantine-color-secondary-7);
 
@@ -50,5 +50,5 @@ body {
 
   /* Colours for error states */
   --error-text-light: var(--mantine-color-red-6);
-  --error-text-dark: var(--mantine-color-pink-5);
+  --error-text-dark: var(--mantine-color-red-8);
 }

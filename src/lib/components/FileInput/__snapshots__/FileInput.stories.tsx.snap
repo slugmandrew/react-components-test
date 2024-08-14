@@ -1,0 +1,443 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Mantine/FileInput Default smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-FileInput-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe File Input
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-pointer="true"
+         data-multiline="true"
+         data-with-left-section="true"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              type="button"
+              aria-invalid="false"
+              id="mantine-1"
+      >
+        <span class="m_5 mantine-InputPlaceholder-placeholder">
+          Select file
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;
+
+exports[`Mantine/FileInput Disabled smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-FileInput-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe File Input
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-pointer="true"
+         data-disabled="true"
+         data-multiline="true"
+         data-with-left-section="true"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              data-disabled="true"
+              type="button"
+              disabled
+              aria-invalid="false"
+              id="mantine-1"
+      >
+        <span class="m_5 mantine-InputPlaceholder-placeholder">
+          Select file
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;
+
+exports[`Mantine/FileInput Error smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root"
+       data-error="true"
+  >
+    <div class="m_1 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-error="true"
+         data-pointer="true"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <div data-position="left"
+           class="c_0 m_2 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_1 m_3 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              data-error="true"
+              type="button"
+              aria-invalid="true"
+              aria-describedby="mantine-1"
+              id="mantine-0"
+      >
+        <span class="m_4 mantine-InputPlaceholder-placeholder">
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+    <p class="c_2 m_5 mantine-InputWrapper-error mantine-FileInput-error"
+       id="mantine-1"
+    >
+      This is a test error message
+    </p>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;
+
+exports[`Mantine/FileInput Placeholder smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root">
+    <div class="m_1 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-pointer="true"
+         data-multiline="true"
+         data-with-left-section="true"
+    >
+      <div data-position="left"
+           class="c_0 m_2 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_1 m_3 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              type="button"
+              aria-invalid="false"
+              id="mantine-0"
+      >
+        <span class="m_4 mantine-InputPlaceholder-placeholder">
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;
+
+exports[`Mantine/FileInput WithDescription smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root">
+    <p class="c_0 m_1 mantine-InputWrapper-description mantine-FileInput-description"
+       id="mantine-0"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-pointer="true"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              type="button"
+              aria-invalid="false"
+              aria-describedby="mantine-0"
+              id="mantine-1"
+      >
+        <span class="m_5 mantine-InputPlaceholder-placeholder">
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;
+
+exports[`Mantine/FileInput WithLabel smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-FileInput-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe File Input
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-pointer="true"
+         data-multiline="true"
+         data-with-left-section="true"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              type="button"
+              aria-invalid="false"
+              id="mantine-1"
+      >
+        <span class="m_5 mantine-InputPlaceholder-placeholder">
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;
+
+exports[`Mantine/FileInput WithLabelAndDescription smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-FileInput-label"
+           for="mantine-2"
+           id="mantine-0"
+    >
+      Formpipe File Input
+    </label>
+    <p class="c_1 m_2 mantine-InputWrapper-description mantine-FileInput-description"
+       id="mantine-1"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_3 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-pointer="true"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <div data-position="left"
+           class="c_2 m_4 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_3 m_5 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              type="button"
+              aria-invalid="false"
+              aria-describedby="mantine-1"
+              id="mantine-2"
+      >
+        <span class="m_6 mantine-InputPlaceholder-placeholder">
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;
+
+exports[`Mantine/FileInput WithLabelAndDescriptionAndError smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root"
+       data-error="true"
+  >
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-FileInput-label"
+           for="mantine-2"
+           id="mantine-0"
+    >
+      Formpipe File Input
+    </label>
+    <p class="c_1 m_2 mantine-InputWrapper-description mantine-FileInput-description"
+       id="mantine-1"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_3 mantine-Input-wrapper mantine-FileInput-wrapper"
+         data-variant="default"
+         data-error="true"
+         data-pointer="true"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <div data-position="left"
+           class="c_2 m_4 mantine-Input-section mantine-FileInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="folder-open"
+             class="svg-inline--fa fa-folder-open "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-folder-open"
+        >
+          <path fill="currentColor"
+                d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_3 m_5 mantine-Input-input mantine-FileInput-input"
+              data-variant="default"
+              data-error="true"
+              type="button"
+              aria-invalid="true"
+              aria-describedby="mantine-3 mantine-1"
+              id="mantine-2"
+      >
+        <span class="m_6 mantine-InputPlaceholder-placeholder">
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+    <p class="c_4 m_7 mantine-InputWrapper-error mantine-FileInput-error"
+       id="mantine-3"
+    >
+      This is a test error message
+    </p>
+  </div>
+  <input type="file"
+         style="display: none;"
+  >
+</div>
+`;

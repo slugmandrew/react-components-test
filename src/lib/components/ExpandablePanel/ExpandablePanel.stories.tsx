@@ -10,7 +10,7 @@ import { Icon } from "lib/components/Icon/Icon"
 /** Mock child component */
 const MockChild: ReactNode = (
   <Flex justify="center" direction="column">
-    <Text size="xl">FormpipeUI Expandable Panel Mock Content</Text>
+    <Text size="xl">Formpipe Expandable Panel Mock Content</Text>
     <Text size="sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Text>
   </Flex>
 )
@@ -53,7 +53,7 @@ const mockControlsCentreContent: ReactNode = (
   <Group>
     <Select data={["AND", "OR"]} defaultValue="AND" maw={100} />
     {mockActionButtons.map((actionButton: PanelAction) => (
-      <Button size="sm" variant="outline" aria-label={`FormpipeUI Expandable Panel-${actionButton.label}-panel-button`} leftIcon={actionButton.icon}>
+      <Button size="sm" variant="outline" aria-label={`Formpipe Expandable Panel-${actionButton.label}-panel-button`} leftIcon={actionButton.icon}>
         {actionButton.label}
       </Button>
     ))}
@@ -72,7 +72,7 @@ const meta = {
   title: "Formpipe/ExpandablePanel",
   component: ExpandablePanel,
   args: {
-    title: "FormpipeUI Expandable Panel",
+    title: "Formpipe Expandable Panel",
     subtitle: "",
     isOpen: false,
     icon: undefined,
@@ -249,7 +249,7 @@ export const Disabled: Story = {
  */
 export const WithSubtitle: Story = {
   args: {
-    subtitle: "FormpipeUI Expandable Panel Subtitle",
+    subtitle: "Formpipe Expandable Panel Subtitle",
   },
 }
 
@@ -258,7 +258,7 @@ export const WithSubtitle: Story = {
  */
 export const LongTitle: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
+    title: "Formpipe Expandable Panel With An Extremely Long Title To See How The Component Renders",
   },
 }
 
@@ -267,9 +267,9 @@ export const LongTitle: Story = {
  */
 export const WithLongSubtitle: Story = {
   args: {
-    title: "FormpipeUI Expandable Panel With An Extremely Long Title To See How The Component Renders",
+    title: "Formpipe Expandable Panel With An Extremely Long Title To See How The Component Renders",
     subtitle:
-      "FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders FormpipeUI Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
+      "Formpipe Expandable Panel With An Extremely Long Subtitle To See How The Component Renders Formpipe Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
   },
 }
 

@@ -7,7 +7,7 @@ import { lengthControl, spacingControl, textOptions } from "storybook/mixins"
 /** Mock child component */
 const MockChild: ReactNode = (
   <Flex justify="center" p={10} direction="column">
-    <Text size="xl">FormpipeUI Paper</Text>
+    <Text size="xl">Formpipe Paper</Text>
     <Text size="sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Text>
   </Flex>
 )
