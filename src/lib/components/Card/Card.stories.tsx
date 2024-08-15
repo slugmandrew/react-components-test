@@ -6,7 +6,7 @@ import { lengthControl, spacingControl, textOptions } from "storybook/mixins"
 import { Icon } from "lib/components/Icon/Icon"
 
 const meta = {
-  title: "Components/Card",
+  title: "Formpipe/Card",
   component: Card,
   parameters: {
     layout: "centered",

@@ -1,0 +1,34 @@
+table {
+  --light: white;
+  --lighter: var(--mantine-color-gray-1);
+  --lightest: var(--mantine-color-gray-0);
+
+  --dark: var(--mantine-color-dark-7);
+  --darker: var(--mantine-color-dark-8);
+  --darkest: var(--mantine-color-dark-9);
+}
+
+/* Set the text of the header and the rows */
+.thead,
+.tbody {
+  color: light-dark(black, white);
+}
+
+/* Set the background color of the header */
+.th {
+  background-color: light-dark(var(--lighter), var(--darker));
+}
+
+.tr {
+  background-color: light-dark(--light, black);
+
+  &:hover {
+    background-color: light-dark(var(--lightest), var(--darker));
+  }
+}
+
+.caption {
+  text-align: left;
+  color: light-dark(var(--mantine-color-secondary-8), white);
+  font-weight: 700;
+}

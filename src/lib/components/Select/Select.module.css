@@ -1,0 +1,19 @@
+.input {
+  color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
+  font-weight: 600;
+  font-size: var(--mantine-font-size-sm);
+
+  border: light-dark(1px solid var(--outline-color-light), 1px solid var(--outline-color-dark)) !important;
+  border-radius: var(--mantine-radius-sm);
+  background-color: light-dark(transparent, transparent);
+
+  &:hover {
+    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+  }
+}
+
+.section {
+  &[data-position="right"] {
+    color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
+  }
+}

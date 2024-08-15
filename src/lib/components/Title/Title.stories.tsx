@@ -6,7 +6,7 @@ import { iconControl } from "storybook/mixins"
  * Formpipe Paper story meta
  */
 const meta = {
-  title: "Components/Title",
+  title: "Formpipe/Title",
   component: Title,
   parameters: {
     layout: `padded`,

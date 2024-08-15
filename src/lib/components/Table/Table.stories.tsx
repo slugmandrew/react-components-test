@@ -1,0 +1,464 @@
+import React, { FC, useState } from "react"
+import { Meta, StoryFn, StoryObj } from "@storybook/react"
+import { ColumnDef, createColumnHelper, PaginationState, RowSelectionState, SortingState, Updater } from "@tanstack/react-table"
+import { Checkbox, Flex } from "@mantine/core"
+import { faker } from "@faker-js/faker"
+import { Table, TableProps } from "lib/components/Table/Table"
+import { spacingControl } from "storybook/mixins"
+import { expect, userEvent, within } from "@storybook/test"
+
+// region Columns and data
+
+/**
+ * Column Setup - WARNING! Changing the column setup may break the stories, due to the deterministic nature of the data generation.
+ */
+
+// set Faker to always return the same data
+faker.seed(123)
+
+// Why is this the helper if it creates types that literally break the type system? grr.
+const columnHelper = createColumnHelper<Person>()
+
+const allColumns: ColumnDef<Person>[] = [
+  columnHelper.accessor("id", { header: "ID" }),
+  columnHelper.accessor("name", { header: "Name" }),
+  columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString() }),
+  columnHelper.accessor("country", { header: "Country" }),
+  columnHelper.accessor("favouriteNumber", { header: "Favourite Number" }),
+  columnHelper.accessor("email", { header: "Email" }),
+  columnHelper.accessor("bio", { header: "Bio" }),
+] as ColumnDef<Person>[] // bit of a hack to make TypeScript Happy: https://github.com/TanStack/table/issues/4302
+
+const someColumns = allColumns.slice(0, 3)
+
+/* Test Data Section */
+
+// A simple type to represent the data in the table
+type Person = {
+  id: number
+  name: string
+  dob: Date
+  country: string
+  favouriteNumber: number
+  email: string
+  bio: string
+}
+
+// Generate some fake data
+const allData: Person[] = Array.from({ length: 100 }, (_, i) => ({
+  id: i + 1,
+  name: faker.person.fullName(),
+  dob: faker.date.birthdate({ mode: "age", refDate: "2023-01-01T00:00:00.000Z" }), // sets a ref date to ensure consistency
+  country: faker.location.country(),
+  favouriteNumber: faker.number.int({ min: 1, max: 100 }),
+  email: faker.internet.email(),
+  bio: faker.person.bio(),
+}))
+
+const someData = allData.slice(0, 10)
+
+// endregion
+
+// region Storybook Meta
+
+const meta = {
+  title: "Formpipe/Table",
+  component: Table,
+  argTypes: {
+    columns: {
+      control: "select",
+      description: "The columns to display in the table",
+      options: ["All Columns", "Some Columns", "No Columns"],
+      mapping: {
+        "All Columns": allColumns,
+        "Some Columns": someColumns,
+        "No Columns": [],
+      },
+      table: {
+        type: { summary: "ColumnDef<T>[]", detail: "An array of Tanstack Table ColumnDef<T> objects" },
+      },
+    },
+    data: {
+      control: "select",
+      description: "The data to display in the table",
+      options: ["All Data", "Some Data", "No Data"],
+      mapping: {
+        "All Data": allData,
+        "Some Data": someData,
+        "No Data": [],
+      },
+      table: {
+        type: { summary: "T[]", detail: "An array of type T, which must match T in columns" },
+      },
+    },
+    pagination: {
+      control: false,
+      description: "The pagination configuration for the table. See the sub-items below for detail about each element.",
+      table: {
+        type: {
+          summary: "TablePaginationProps",
+          detail:
+            "state: PaginationState\n" +
+            "setPaginationState: (updater: Updater<PaginationState>) => void\n" +
+            "fullResultCount?: number\n" +
+            "manualPagination: boolean",
+        },
+        category: "State",
+      },
+    },
+    sorting: {
+      control: false,
+      description: "The sorting configuration for the table. See the sub-items below for detail about each element.",
+      table: {
+        type: {
+          summary: "TableSortingProps",
+          detail:
+            "state: SortingState\n" + "setSortingState: (updater: Updater<SortingState>) => void\n" + "manualSorting: boolean\n" + "enableMultiSort?: boolean",
+        },
+        category: "State",
+      },
+    },
+    selection: {
+      control: false,
+      description: "The pagination configuration for the table. See the sub-items below for detail about each element.",
+      table: {
+        type: {
+          summary: "TableSelectionProps<T>",
+          detail:
+            "state: RowSelectionState\n" +
+            "setRowSelectionState: (updater: Updater<RowSelectionState>) => void\n" +
+            "selectionColumn: ColumnDef<T>\n" +
+            "enableRowSelection: true\n" +
+            "enableMultiRowSelection?: boolean",
+        },
+        category: "State",
+      },
+    },
+    visibility: {
+      control: false,
+      description: "The pagination configuration for the table. See the sub-items below for detail about each element.",
+      table: {
+        type: {
+          summary: "TableVisibilityProps",
+          detail: "state: VisibilityState\n" + "setVisibilityState: (updater: Updater<VisibilityState>) => void",
+        },
+        category: "State",
+      },
+    },
+    caption: {
+      control: "text",
+      description: "The caption to display at the bottom of the table",
+      table: { category: "Layout" },
+    },
+    stickyHeader: {
+      control: "boolean",
+      description: "Whether to make the header sticky",
+      table: { category: "Layout" },
+    },
+    fullWidth: {
+      control: "boolean",
+      description: "Whether the table should be full width. In this mode the table will take up the full width of its container, and scroll horizontally.",
+      table: { category: "Layout" },
+    },
+    verticalSpacing: {
+      description: "The vertical spacing between elements in the table",
+      table: spacingControl.table,
+    },
+    horizontalSpacing: {
+      description: "The horizontal spacing between elements in the table",
+      table: spacingControl.table,
+    },
+  },
+  decorators: [
+    (Story: StoryFn) => (
+      <Flex h={600} w={1000}>
+        <Story />
+      </Flex>
+    ),
+  ],
+} satisfies Meta<typeof Table<Person>>
+
+export default meta
+
+type Story = StoryObj<typeof Table<Person>>
+
+// endregion
+
+export const Basic: Story = {
+  args: {
+    columns: allColumns,
+    data: allData,
+  },
+  play: ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // check that 100 rows are rendered
+    const rows = canvas.getAllByRole("row")
+    // includes the header row
+    expect(rows).toHaveLength(101)
+  },
+}
+
+export const NoColumnsOrData: Story = {
+  args: {
+    columns: [],
+    data: [],
+  },
+  play: ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // check that 100 rows are rendered
+    const rows = canvas.getAllByRole("row")
+    // includes the header row
+    expect(rows).toHaveLength(2)
+    // check that the no data message is displayed
+    const noData = canvas.getByText("No data available")
+    expect(noData).toBeInTheDocument()
+  },
+}
+
+export const ColumnsWithNoData: Story = {
+  args: {
+    columns: allColumns,
+    data: [],
+  },
+  play: ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // check that 100 rows are rendered
+    const rows = canvas.getAllByRole("row")
+    // includes the header row
+    expect(rows).toHaveLength(2)
+    // check that the no data message is displayed
+    expect(canvas.getByText("No data available")).toBeInTheDocument()
+    // check for "Name" and "Date of Birth" columns
+    expect(canvas.getByText("Name")).toBeInTheDocument()
+    expect(canvas.getByText("Date of Birth")).toBeInTheDocument()
+  },
+}
+
+// local state management, that we pass into the table to use
+type SortingProps = Pick<TableProps<Person>, "sorting">
+
+const useSortingState: (initialState: SortingState) => SortingProps = (initialState: SortingState) => {
+  const [state, setState] = useState(initialState)
+  const setSortingState = (updater: Updater<SortingState>) => {
+    const newSorting = typeof updater === "function" ? updater(state ?? []) : updater
+    console.debug("Setting table sorting from", state, "to", newSorting)
+    setState(newSorting)
+  }
+  return { sorting: { state, setSortingState, enableMultiSort: true, manualSorting: false } }
+}
+
+// Helper component to wrap the GenericTableMantine component with sorting state
+const TableWithSorting: FC<TableProps<Person>> = (args) => {
+  const { sorting } = useSortingState([{ id: "dob", desc: true }])
+  return <Table<Person> {...args} sorting={sorting} />
+}
+
+export const Sorting: Story = {
+  render: (args) => <TableWithSorting {...args} />,
+  args: {
+    columns: allColumns,
+    data: allData,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // get all rows
+    let rows = canvas.getAllByRole("row")
+    // check that 100 rows are rendered (includes the header row)
+    expect(rows).toHaveLength(101)
+    // check for "Name" and "Date of Birth" columns
+    const nameHeader = canvas.getByText("Name")
+    expect(nameHeader).toBeInTheDocument()
+    const dateOfBirthHeader = canvas.getByText("Date of Birth")
+    expect(dateOfBirthHeader).toBeInTheDocument()
+    // get first row and check it's Gina Walker
+    expect(rows[1]).toHaveTextContent("Gina Walker")
+    expect(rows[1]).toHaveTextContent("01 Dec 2004")
+    // click the name header to sort by name
+    await userEvent.click(nameHeader)
+    // get first row and check it's now Agnes Herman
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Agnes Herman")
+    expect(rows[1]).toHaveTextContent("23 Aug 1966")
+    // click the name header again to sort by name descending
+    await userEvent.click(nameHeader)
+    // get first row and check it's now Zachary Ebert
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Zachary Ebert")
+    expect(rows[1]).toHaveTextContent("15 Jul 1968")
+    // reset to sort by date of birth
+    await userEvent.click(dateOfBirthHeader)
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Gina Walker")
+    expect(rows[1]).toHaveTextContent("01 Dec 2004")
+  },
+}
+
+type PaginationProps = Pick<TableProps<Person>, "pagination">
+
+const usePaginationState: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
+  const [state, setState] = useState(initialState)
+  const setPaginationState = (updater: Updater<PaginationState>) => {
+    const newPagination = typeof updater === "function" ? updater(state) : updater
+    console.debug("Setting table pagination from", state, "to", newPagination)
+    setState(newPagination)
+  }
+  return { pagination: { state, setPaginationState, fullResultCount: allData.length, manualPagination: false } }
+}
+
+const TableWithPagination: FC<TableProps<Person>> = (args) => {
+  const { pagination } = usePaginationState({ pageIndex: 0, pageSize: 5 })
+  return <Table<Person> {...args} pagination={pagination} />
+}
+
+export const Pagination: Story = {
+  render: (args) => <TableWithPagination {...args} />,
+  args: {
+    columns: allColumns,
+    data: allData,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    // get all rows
+    let rows = canvas.getAllByRole("row")
+    // check that 100 rows are rendered (includes the header row)
+    expect(rows).toHaveLength(6)
+    // check for "Name" and "Date of Birth" columns
+    const nameHeader = canvas.getByText("Name")
+    expect(nameHeader).toBeInTheDocument()
+    const dateOfBirthHeader = canvas.getByText("Date of Birth")
+    expect(dateOfBirthHeader).toBeInTheDocument()
+    // get first row and check it's Damon Keebler
+    expect(rows[1]).toHaveTextContent("Damon Keebler")
+    expect(rows[1]).toHaveTextContent("11 Jul 1985")
+    // click the next page button
+    const nextPageButton = canvas.getByRole("button", { name: "Go to next page" })
+    await userEvent.click(nextPageButton)
+    // get first row and check it's Dr. Willie Shanahan
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Dr. Willie Shanahan")
+    expect(rows[1]).toHaveTextContent("24 Oct 1959")
+    // click the last page button
+    const lastPageButton = canvas.getByRole("button", { name: "Go to last page" })
+    await userEvent.click(lastPageButton)
+    // get first row and check it's Rodney Pagac
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Rodney Pagac")
+    expect(rows[1]).toHaveTextContent("17 Nov 1970")
+    // click the first page button
+    const firstPageButton = canvas.getByRole("button", { name: "Go to first page" })
+    await userEvent.click(firstPageButton)
+    // get first row and check it's Damon Keebler
+    rows = canvas.getAllByRole("row")
+    expect(rows[1]).toHaveTextContent("Damon Keebler")
+    expect(rows[1]).toHaveTextContent("11 Jul 1985")
+    // select Page 5 from the dropdown
+    // Annoyingly here, Mantine renders a Select as a textbox,  which then seems to pop up a combobox
+    // in a portal. We might need to roll our own combobox if we want better control here.
+    // const pageSelect = canvas.getByRole("textbox", { name: "Select page" })
+    // await userEvent.click(pageSelect)
+  },
+}
+
+type SelectionProps = Pick<TableProps<Person>, "selection">
+
+const selectionColumn: ColumnDef<Person> = {
+  id: "select",
+  header: ({ table }) => (
+    <div style={{ textAlign: "center" }}>
+      <Checkbox checked={table.getIsAllRowsSelected()} indeterminate={table.getIsSomeRowsSelected()} onChange={table.getToggleAllRowsSelectedHandler()} />
+    </div>
+  ),
+  cell: ({ row }) => <Checkbox color={"grape.6"} checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} />,
+}
+
+const useSelectionState: () => SelectionProps = () => {
+  const [state, setState] = useState({})
+  const setRowSelectionState = (updater: Updater<RowSelectionState>) => {
+    const newRowSelection = typeof updater === "function" ? updater(state) : updater
+    console.debug("Setting row selection from", state, "to", newRowSelection)
+    setState(newRowSelection)
+  }
+  return { selection: { state, setRowSelectionState, selectionColumn, enableRowSelection: true, enableMultiRowSelection: true } }
+}
+
+const TableWithSelection: FC<TableProps<Person>> = (args) => {
+  const { selection } = useSelectionState()
+  return <Table<Person> {...args} selection={selection} />
+}
+
+export const Selection: Story = {
+  render: (args) => <TableWithSelection {...args} />,
+  args: {
+    columns: allColumns,
+    data: allData,
+  },
+}
+
+type VisibilityProps = Pick<TableProps<Person>, "visibility">
+
+function useVisibilityState(): VisibilityProps {
+  const [state, setState] = useState({})
+  const setVisibilityState = (updater: Updater<RowSelectionState>) => {
+    const newVisibility = typeof updater === "function" ? updater(state) : updater
+    console.debug("Setting row visibility from", state, "to", newVisibility)
+    setState(newVisibility)
+  }
+  return { visibility: { state, setVisibilityState } }
+}
+
+const TableWithVisibility: FC<TableProps<Person>> = (args) => {
+  const { visibility } = useVisibilityState()
+
+  return <Table<Person> {...args} visibility={visibility} />
+}
+
+export const Visibility: Story = {
+  render: (args) => <TableWithVisibility {...args} />,
+  args: {
+    columns: allColumns,
+    data: allData,
+  },
+}
+
+export const StickyHeader: Story = {
+  args: {
+    columns: allColumns,
+    data: allData,
+    stickyHeader: true,
+  },
+}
+
+export const NotFullWidth: Story = {
+  args: {
+    columns: allColumns,
+    data: allData,
+    fullWidth: false,
+  },
+}
+
+export const CustomSpacing: Story = {
+  args: {
+    columns: allColumns,
+    data: allData,
+    verticalSpacing: "xs",
+    horizontalSpacing: "xl",
+    caption: "This is a custom caption",
+  },
+}
+
+const TableWithEverything: FC<TableProps<Person>> = (args) => {
+  const { sorting } = useSortingState([{ id: "age", desc: true }])
+  const { pagination } = usePaginationState({ pageIndex: 0, pageSize: 5 })
+  const { selection } = useSelectionState()
+  const { visibility } = useVisibilityState()
+  const caption = selection?.state ? `${Object.keys(selection.state).length} rows selected` : "No rows selected"
+  return <Table<Person> {...args} sorting={sorting} pagination={pagination} selection={selection} visibility={visibility} caption={caption} />
+}
+
+export const KitchenSink: Story = {
+  render: (args) => <TableWithEverything {...args} />,
+  args: {
+    columns: allColumns,
+    data: allData,
+  },
+}

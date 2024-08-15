@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/ActionCard CardGrid smoke-test 1`] = `
+exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
 <div class="m_0 mantine-Group-root"
      style="--group-gap: var(--mantine-spacing-lg); --group-align: center; --group-justify: left; --group-wrap: wrap;"
 >
@@ -285,7 +285,7 @@ exports[`Components/ActionCard CardGrid smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard DisabledCard play-test 1`] = `
+exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -321,7 +321,7 @@ exports[`Components/ActionCard DisabledCard play-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard FeaturedCard play-test 1`] = `
+exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -379,7 +379,7 @@ exports[`Components/ActionCard FeaturedCard play-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard LongSecondaryText smoke-test 1`] = `
+exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -437,7 +437,7 @@ exports[`Components/ActionCard LongSecondaryText smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard LongText smoke-test 1`] = `
+exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -495,7 +495,7 @@ exports[`Components/ActionCard LongText smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard MinimalContent smoke-test 1`] = `
+exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -537,7 +537,7 @@ exports[`Components/ActionCard MinimalContent smoke-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard NoPrimaryAction play-test 1`] = `
+exports[`Formpipe/ActionCard NoPrimaryAction play-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -580,7 +580,7 @@ exports[`Components/ActionCard NoPrimaryAction play-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard NoSecondaryAction play-test 1`] = `
+exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -623,7 +623,7 @@ exports[`Components/ActionCard NoSecondaryAction play-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard RegularCard play-test 1`] = `
+exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
@@ -681,7 +681,7 @@ exports[`Components/ActionCard RegularCard play-test 1`] = `
 </div>
 `;
 
-exports[`Components/ActionCard TruncatedText play-test 1`] = `
+exports[`Formpipe/ActionCard TruncatedText play-test 1`] = `
 <div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >

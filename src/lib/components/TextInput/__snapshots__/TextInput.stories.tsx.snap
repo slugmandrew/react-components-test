@@ -1,134 +1,194 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Components/TextInput Default play-test 1`] = `
-<div>
-  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
-    <label class="m_1 mantine-InputWrapper-label mantine-TextInput-label"
-           for="mantine-1"
-           id="mantine-0"
-    >
-      FormpipeUI Text Input
-    </label>
-    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
-         data-variant="default"
-    >
-      <input class="m_3 mantine-Input-input mantine-TextInput-input"
-             data-variant="default"
-             aria-invalid="false"
-             id="mantine-1"
-      >
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Components/TextInput Disabled play-test 1`] = `
-<div>
-  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
-    <label class="m_1 mantine-InputWrapper-label mantine-TextInput-label"
-           for="mantine-1"
-           id="mantine-0"
-    >
-      FormpipeUI Text Input
-    </label>
-    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
-         data-variant="default"
-         data-disabled="true"
-    >
-      <input class="m_3 mantine-Input-input mantine-TextInput-input"
-             data-variant="default"
-             data-disabled="true"
-             disabled
-             aria-invalid="false"
-             id="mantine-1"
-             value="Formpipe Text Input Disabled"
-      >
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Components/TextInput Error smoke-test 1`] = `
-<div>
-  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root"
-       data-error="true"
+exports[`Mantine/TextInput Default play-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+  <label class="c_0 m_1 mantine-InputWrapper-label mantine-TextInput-label"
+         for="mantine-1"
+         id="mantine-0"
   >
-    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
-         data-variant="default"
-         data-error="true"
-         style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
-    >
-      <input class="m_2 mantine-Input-input mantine-TextInput-input"
-             data-variant="default"
-             data-error="true"
-             placeholder="Test placeholder..."
-             aria-invalid="true"
-             aria-describedby="mantine-1"
-             id="mantine-0"
-      >
-    </div>
-    <p class="m_3 mantine-InputWrapper-error mantine-TextInput-error"
-       id="mantine-1"
-    >
-      This is a test error message
-    </p>
-  </div>
-</div>
-`;
-
-exports[`Components/TextInput Placeholder play-test 1`] = `
-<div>
-  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
-    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
-         data-variant="default"
-    >
-      <input class="m_2 mantine-Input-input mantine-TextInput-input"
-             data-variant="default"
-             placeholder="Test placeholder..."
-             aria-invalid="false"
-             id="mantine-0"
-      >
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Components/TextInput WithDescription smoke-test 1`] = `
-<div>
-  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
-    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
-         data-variant="default"
-    >
-      <input class="m_2 mantine-Input-input mantine-TextInput-input"
-             data-variant="default"
-             placeholder="Test placeholder..."
-             aria-invalid="false"
-             id="mantine-0"
-      >
-    </div>
-  </div>
-  <div>
-    This is a test description sentence.
-  </div>
-</div>
-`;
-
-exports[`Components/TextInput WithLabel smoke-test 1`] = `
-<div>
-  <div>
     FormpipeUI Text Input
-  </div>
-  <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
-    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
-         data-variant="default"
+  </label>
+  <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+  >
+    <input class="c_1 m_3 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           aria-invalid="false"
+           id="mantine-1"
     >
-      <input class="m_2 mantine-Input-input mantine-TextInput-input"
-             data-variant="default"
-             placeholder="Test placeholder..."
-             aria-invalid="false"
-             id="mantine-0"
-      >
-    </div>
   </div>
+</div>
+`;
+
+exports[`Mantine/TextInput Disabled play-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+  <label class="c_0 m_1 mantine-InputWrapper-label mantine-TextInput-label"
+         for="mantine-1"
+         id="mantine-0"
+  >
+    FormpipeUI Text Input
+  </label>
+  <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+       data-disabled="true"
+  >
+    <input class="c_1 m_3 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           data-disabled="true"
+           disabled
+           aria-invalid="false"
+           id="mantine-1"
+           value="Formpipe Text Input Disabled"
+    >
+  </div>
+</div>
+`;
+
+exports[`Mantine/TextInput Error smoke-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root"
+     data-error="true"
+>
+  <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+       data-error="true"
+       style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
+  >
+    <input class="c_0 m_2 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           data-error="true"
+           placeholder="Test placeholder..."
+           aria-invalid="true"
+           aria-describedby="mantine-1"
+           id="mantine-0"
+    >
+  </div>
+  <p class="c_1 m_3 mantine-InputWrapper-error mantine-TextInput-error"
+     id="mantine-1"
+  >
+    This is a test error message
+  </p>
+</div>
+`;
+
+exports[`Mantine/TextInput Placeholder play-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+  <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+  >
+    <input class="c_0 m_2 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           placeholder="Test placeholder..."
+           aria-invalid="false"
+           id="mantine-0"
+    >
+  </div>
+</div>
+`;
+
+exports[`Mantine/TextInput WithDescription smoke-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+  <p class="c_0 m_1 mantine-InputWrapper-description mantine-TextInput-description"
+     id="mantine-0"
+  >
+    This is a test description sentence.
+  </p>
+  <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+  >
+    <input class="c_1 m_3 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           placeholder="Test placeholder..."
+           aria-invalid="false"
+           aria-describedby="mantine-0"
+           id="mantine-1"
+    >
+  </div>
+</div>
+`;
+
+exports[`Mantine/TextInput WithLabel smoke-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+  <label class="c_0 m_1 mantine-InputWrapper-label mantine-TextInput-label"
+         for="mantine-1"
+         id="mantine-0"
+  >
+    FormpipeUI Text Input
+  </label>
+  <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+  >
+    <input class="c_1 m_3 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           placeholder="Test placeholder..."
+           aria-invalid="false"
+           id="mantine-1"
+    >
+  </div>
+</div>
+`;
+
+exports[`Mantine/TextInput WithLabelAndDescription smoke-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
+  <label class="c_0 m_1 mantine-InputWrapper-label mantine-TextInput-label"
+         for="mantine-2"
+         id="mantine-0"
+  >
+    FormpipeUI Text Input
+  </label>
+  <p class="c_1 m_2 mantine-InputWrapper-description mantine-TextInput-description"
+     id="mantine-1"
+  >
+    This is a test description sentence.
+  </p>
+  <div class="m_3 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+  >
+    <input class="c_2 m_4 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           placeholder="Test placeholder..."
+           aria-invalid="false"
+           aria-describedby="mantine-1"
+           id="mantine-2"
+    >
+  </div>
+</div>
+`;
+
+exports[`Mantine/TextInput WithLabelAndDescriptionAndError smoke-test 1`] = `
+<div class="m_0 mantine-InputWrapper-root mantine-TextInput-root"
+     data-error="true"
+>
+  <label class="c_0 m_1 mantine-InputWrapper-label mantine-TextInput-label"
+         for="mantine-2"
+         id="mantine-0"
+  >
+    FormpipeUI Text Input
+  </label>
+  <p class="c_1 m_2 mantine-InputWrapper-description mantine-TextInput-description"
+     id="mantine-1"
+  >
+    This is a test description sentence.
+  </p>
+  <div class="m_3 mantine-Input-wrapper mantine-TextInput-wrapper"
+       data-variant="default"
+       data-error="true"
+       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
+  >
+    <input class="c_2 m_4 mantine-Input-input mantine-TextInput-input"
+           data-variant="default"
+           data-error="true"
+           placeholder="Test placeholder..."
+           aria-invalid="true"
+           aria-describedby="mantine-3 mantine-1"
+           id="mantine-2"
+    >
+  </div>
+  <p class="c_3 m_5 mantine-InputWrapper-error mantine-TextInput-error"
+     id="mantine-3"
+  >
+    This is a test error message
+  </p>
 </div>
 `;

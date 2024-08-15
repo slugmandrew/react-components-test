@@ -68,11 +68,8 @@ const mockTextCentreContent: ReactNode = (
   </Group>
 )
 
-/**
- * Formpipe Expandable Panel story meta
- */
 const meta = {
-  title: "Components/ExpandablePanel",
+  title: "Formpipe/ExpandablePanel",
   component: ExpandablePanel,
   args: {
     title: "FormpipeUI Expandable Panel",

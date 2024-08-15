@@ -1,12 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { fn } from "@storybook/test"
 import { Button } from "lib/components/Button/Button"
+import { iconControl, sizeControl, variantControl } from "storybook/mixins"
 
-/**
- * Formpipe Button story meta
- */
 const meta = {
-  title: "Components/Button",
+  title: "Formpipe/Button",
   component: Button,
   parameters: {
     layout: "centered",
@@ -16,6 +14,12 @@ const meta = {
     children: "Formpipe Button",
     variant: "outline",
     onClick: fn(),
+  },
+  argTypes: {
+    size: sizeControl,
+    variant: variantControl,
+    leftIcon: iconControl,
+    rightIcon: iconControl,
   },
 } satisfies Meta<typeof Button>
 
