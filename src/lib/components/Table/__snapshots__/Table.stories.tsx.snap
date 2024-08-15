@@ -11706,7 +11706,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
         <div class="m_9 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_8 c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -11731,7 +11731,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_8 c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -11801,7 +11801,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
           <input type="hidden"
                  value="Page 1"
           >
-          <button class="mantine-focus-auto mantine-active c_8 c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -11826,7 +11826,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_8 c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_8 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -17778,7 +17778,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
         <div class="m_10 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_4 c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -17803,7 +17803,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -17874,7 +17874,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
           <input type="hidden"
                  value="Page 1"
           >
-          <button class="mantine-focus-auto mantine-active c_4 c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -17899,7 +17899,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"

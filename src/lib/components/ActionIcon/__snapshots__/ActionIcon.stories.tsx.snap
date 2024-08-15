@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/ActionIcon Default smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="lg"
         type="button"
@@ -28,7 +28,7 @@ exports[`Formpipe/ActionIcon Default smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon ExtraLarge smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xl"
         type="button"
@@ -55,7 +55,7 @@ exports[`Formpipe/ActionIcon ExtraLarge smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon ExtraSmall smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xs"
         type="button"
@@ -82,7 +82,7 @@ exports[`Formpipe/ActionIcon ExtraSmall smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon Filled smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="lg"
         type="button"
@@ -109,7 +109,7 @@ exports[`Formpipe/ActionIcon Filled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon FilledDisabled smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="lg"
         data-disabled="true"
@@ -138,7 +138,7 @@ exports[`Formpipe/ActionIcon FilledDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon Large smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="lg"
         type="button"
@@ -165,7 +165,7 @@ exports[`Formpipe/ActionIcon Large smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon Medium smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         type="button"
@@ -192,7 +192,7 @@ exports[`Formpipe/ActionIcon Medium smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon Outline smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="lg"
         type="button"
@@ -219,7 +219,7 @@ exports[`Formpipe/ActionIcon Outline smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon OutlineDisabled smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="lg"
         data-disabled="true"
@@ -248,7 +248,7 @@ exports[`Formpipe/ActionIcon OutlineDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon Small smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="sm"
         type="button"
@@ -275,7 +275,7 @@ exports[`Formpipe/ActionIcon Small smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon Subtle smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="lg"
         type="button"
@@ -302,7 +302,7 @@ exports[`Formpipe/ActionIcon Subtle smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionIcon SubtleDisabled smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 m_0 mantine-ActionIcon-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="lg"
         data-disabled="true"

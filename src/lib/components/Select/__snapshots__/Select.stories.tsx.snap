@@ -59,7 +59,7 @@ exports[`Formpipe/Select AlongsideButton smoke-test 1`] = `
       </span>
     </span>
   </button>
-  <button class="mantine-focus-auto mantine-active c_4 c_4 m_9 mantine-ActionIcon-root m_6 mantine-UnstyledButton-root"
+  <button class="mantine-focus-auto mantine-active c_4 m_9 mantine-ActionIcon-root m_6 mantine-UnstyledButton-root"
           data-variant="outline"
           data-size="input-xs"
           type="button"

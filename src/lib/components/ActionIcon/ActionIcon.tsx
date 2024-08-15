@@ -2,7 +2,6 @@ import { AriaAttributes, FC } from "react"
 import { ActionIcon as MantineActionIcon } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "global/types"
 import { Icon } from "../Icon/Icon"
-import classes from "./ActionIcon.module.css"
 
 function biggerSize(size: FormpipeSize): FormpipeSize {
   return size === "xs" ? "sm" : size === "sm" ? "md" : size === "md" ? "lg" : "xl"
@@ -29,7 +28,7 @@ type ActionIconProps = AriaAttributes & {
  */
 export const ActionIcon: FC<ActionIconProps> = ({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, ...rest }) => {
   return (
-    <MantineActionIcon classNames={classes} variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
+    <MantineActionIcon variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
       <Icon size={"md"} name={icon} />
     </MantineActionIcon>
   )
