@@ -23,6 +23,7 @@ const allColumns: ColumnDef<Person>[] = [
   columnHelper.accessor("id", { header: "ID" }),
   columnHelper.accessor("name", { header: "Name" }),
   columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString() }),
+  columnHelper.accessor("country", { header: "Country" }),
   columnHelper.accessor("favouriteNumber", { header: "Favourite Number" }),
   columnHelper.accessor("email", { header: "Email" }),
   columnHelper.accessor("bio", { header: "Bio" }),
@@ -37,6 +38,7 @@ type Person = {
   id: number
   name: string
   dob: Date
+  country: string
   favouriteNumber: number
   email: string
   bio: string
@@ -47,6 +49,7 @@ const allData: Person[] = Array.from({ length: 100 }, (_, i) => ({
   id: i + 1,
   name: faker.person.fullName(),
   dob: faker.date.birthdate({ mode: "age", refDate: "2023-01-01T00:00:00.000Z" }), // sets a ref date to ensure consistency
+  country: faker.location.country(),
   favouriteNumber: faker.number.int({ min: 1, max: 100 }),
   email: faker.internet.email(),
   bio: faker.person.bio(),
@@ -267,26 +270,26 @@ export const Sorting: Story = {
     expect(nameHeader).toBeInTheDocument()
     const dateOfBirthHeader = canvas.getByText("Date of Birth")
     expect(dateOfBirthHeader).toBeInTheDocument()
-    // get first row and check it's Annette Gottlieb
-    expect(rows[1]).toHaveTextContent("Annette Gottlieb")
-    expect(rows[1]).toHaveTextContent("07 Dec 2004")
+    // get first row and check it's Gina Walker
+    expect(rows[1]).toHaveTextContent("Gina Walker")
+    expect(rows[1]).toHaveTextContent("01 Dec 2004")
     // click the name header to sort by name
     await userEvent.click(nameHeader)
-    // get first row and check it's now Al Kerluke
+    // get first row and check it's now Agnes Herman
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Al Kerluke")
-    expect(rows[1]).toHaveTextContent("18 Mar 1964")
+    expect(rows[1]).toHaveTextContent("Agnes Herman")
+    expect(rows[1]).toHaveTextContent("23 Aug 1966")
     // click the name header again to sort by name descending
     await userEvent.click(nameHeader)
-    // get first row and check it's now Verna Hoeger
+    // get first row and check it's now Zachary Ebert
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Verna Hoeger")
-    expect(rows[1]).toHaveTextContent("10 Feb 1984")
+    expect(rows[1]).toHaveTextContent("Zachary Ebert")
+    expect(rows[1]).toHaveTextContent("15 Jul 1968")
     // reset to sort by date of birth
     await userEvent.click(dateOfBirthHeader)
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Annette Gottlieb")
-    expect(rows[1]).toHaveTextContent("07 Dec 2004")
+    expect(rows[1]).toHaveTextContent("Gina Walker")
+    expect(rows[1]).toHaveTextContent("01 Dec 2004")
   },
 }
 
@@ -330,17 +333,17 @@ export const Pagination: Story = {
     // click the next page button
     const nextPageButton = canvas.getByRole("button", { name: "Go to next page" })
     await userEvent.click(nextPageButton)
-    // get first row and check it's Dr. Loren Kshlerin
+    // get first row and check it's Dr. Willie Shanahan
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Dr. Loren Kshlerin")
-    expect(rows[1]).toHaveTextContent("30 Dec 1979")
+    expect(rows[1]).toHaveTextContent("Dr. Willie Shanahan")
+    expect(rows[1]).toHaveTextContent("24 Oct 1959")
     // click the last page button
     const lastPageButton = canvas.getByRole("button", { name: "Go to last page" })
     await userEvent.click(lastPageButton)
-    // get first row and check it's Earl Wisoky
+    // get first row and check it's Rodney Pagac
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Earl Wisoky")
-    expect(rows[1]).toHaveTextContent("02 Feb 1949")
+    expect(rows[1]).toHaveTextContent("Rodney Pagac")
+    expect(rows[1]).toHaveTextContent("17 Nov 1970")
     // click the first page button
     const firstPageButton = canvas.getByRole("button", { name: "Go to first page" })
     await userEvent.click(firstPageButton)

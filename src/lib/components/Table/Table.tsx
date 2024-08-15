@@ -148,7 +148,7 @@ export const Table = <T,>({
 
   return (
     <Stack w={fullWidth ? "100%" : undefined} gap={"md"}>
-      <MantineTable.ScrollContainer minWidth={fullWidth ? "1000px" : "200px"}>
+      <MantineTable.ScrollContainer minWidth={"100%"} type={"native"}>
         <MantineTable
           stickyHeader={stickyHeader}
           withColumnBorders={true}
@@ -158,12 +158,8 @@ export const Table = <T,>({
           horizontalSpacing={horizontalSpacing}
           highlightOnHover
           highlightOnHoverColor={"gray.0"}
-          classNames={{
-            thead: classes.thead,
-            tbody: classes.tbody,
-            th: classes.th,
-            tr: classes.tr,
-          }}>
+          captionSide={"bottom"}
+          classNames={classes}>
           {caption && <MantineTable.Caption pos={"sticky"}>{caption}</MantineTable.Caption>}
           {/* header, including sorting functionality */}
           <MantineTable.Thead>

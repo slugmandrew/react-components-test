@@ -1,6 +1,30 @@
 /* This file sets global CSS and makes CSS variables globally available */
 
 body {
+  /* Styles scrollbars globally */
+
+  /* Width */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #f5f5f5;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 8px;
+  }
+
+  /* Handle on hover */
+  ::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+  }
+
   /* Colours for background and text */
   background-color: light-dark(#fcfcfc, #222);
   color: light-dark(#222, #fcfcfc);

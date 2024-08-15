@@ -26,3 +26,9 @@ table {
     background-color: light-dark(var(--lightest), var(--darker));
   }
 }
+
+.caption {
+  text-align: left;
+  color: light-dark(var(--mantine-color-secondary-8), white);
+  font-weight: 700;
+}
