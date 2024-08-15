@@ -23,7 +23,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="true"
             tabindex="0"
             aria-controls="mantine-8"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Basic details
@@ -38,7 +38,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-9"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Document definitions
@@ -53,7 +53,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-10"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Query
@@ -68,7 +68,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-11"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Settings
@@ -83,7 +83,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-12"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Results
@@ -98,7 +98,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-13"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Editable keys
@@ -113,7 +113,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-14"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Access
@@ -209,7 +209,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="true"
             tabindex="0"
             aria-controls="mantine-8"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Basic details
@@ -226,7 +226,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-9"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Document definitions
@@ -243,7 +243,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-10"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Query
@@ -260,7 +260,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-11"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Settings
@@ -277,7 +277,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-12"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Results
@@ -294,7 +294,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-13"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Editable keys
@@ -311,7 +311,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-14"
-            style="font-family: &quot;DM Sans Variable&quot;, Arial, sans-serif; font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
+            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Access

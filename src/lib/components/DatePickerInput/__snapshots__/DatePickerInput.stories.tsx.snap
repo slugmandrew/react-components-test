@@ -1,0 +1,481 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Mantine/DatePickerInput Default smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Date Picker
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              aria-label="Select date"
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-2"
+              aria-invalid="false"
+              id="mantine-1"
+      >
+        <span class="m_6 mantine-InputPlaceholder-placeholder">
+          Select date
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="hidden"
+         value
+  >
+</div>
+`;
+
+exports[`Mantine/DatePickerInput Disabled smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Date Picker
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-disabled="true"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              data-disabled="true"
+              aria-label="January 1, 2001"
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-2"
+              disabled
+              aria-invalid="false"
+              id="mantine-1"
+      >
+        January 1, 2001
+      </button>
+    </div>
+  </div>
+  <input type="hidden"
+         value="2001-01-01T00:00:00.000Z"
+  >
+</div>
+`;
+
+exports[`Mantine/DatePickerInput Error smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root"
+       data-error="true"
+  >
+    <div class="m_1 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-error="true"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2); --input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_0 m_2 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_1 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              data-error="true"
+              aria-label="Test placeholder..."
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-2"
+              aria-invalid="true"
+              aria-describedby="mantine-1"
+              id="mantine-0"
+      >
+        <span class="m_5 mantine-InputPlaceholder-placeholder"
+              data-error="true"
+        >
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+    <p class="c_2 m_6 mantine-InputWrapper-error mantine-DatePickerInput-error"
+       id="mantine-1"
+    >
+      This is a test error message
+    </p>
+  </div>
+  <input type="hidden"
+         value
+  >
+</div>
+`;
+
+exports[`Mantine/DatePickerInput Placeholder smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
+    <div class="m_1 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_0 m_2 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_1 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              aria-label="Test placeholder..."
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-1"
+              aria-invalid="false"
+              id="mantine-0"
+      >
+        <span class="m_5 mantine-InputPlaceholder-placeholder">
+          Test placeholder...
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="hidden"
+         value
+  >
+</div>
+`;
+
+exports[`Mantine/DatePickerInput WithDescription smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
+    <p class="c_0 m_1 mantine-InputWrapper-description mantine-DatePickerInput-description"
+       id="mantine-0"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_2 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              aria-label="Select date"
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-2"
+              aria-invalid="false"
+              aria-describedby="mantine-0"
+              id="mantine-1"
+      >
+        <span class="m_6 mantine-InputPlaceholder-placeholder">
+          Select date
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="hidden"
+         value
+  >
+</div>
+`;
+
+exports[`Mantine/DatePickerInput WithLabel smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Date Picker
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_1 m_3 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              aria-label="Select date"
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-2"
+              aria-invalid="false"
+              id="mantine-1"
+      >
+        <span class="m_6 mantine-InputPlaceholder-placeholder">
+          Select date
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="hidden"
+         value
+  >
+</div>
+`;
+
+exports[`Mantine/DatePickerInput WithLabelAndDescription smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
+           for="mantine-2"
+           id="mantine-0"
+    >
+      Formpipe Date Picker
+    </label>
+    <p class="c_1 m_2 mantine-InputWrapper-description mantine-DatePickerInput-description"
+       id="mantine-1"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_3 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_2 m_4 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_3 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              aria-label="Select date"
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-3"
+              aria-invalid="false"
+              aria-describedby="mantine-1"
+              id="mantine-2"
+      >
+        <span class="m_7 mantine-InputPlaceholder-placeholder">
+          Select date
+        </span>
+      </button>
+    </div>
+  </div>
+  <input type="hidden"
+         value
+  >
+</div>
+`;
+
+exports[`Mantine/DatePickerInput WithLabelAndDescriptionAndError smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root"
+       data-error="true"
+  >
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
+           for="mantine-2"
+           id="mantine-0"
+    >
+      Formpipe Date Picker
+    </label>
+    <p class="c_1 m_2 mantine-InputWrapper-description mantine-DatePickerInput-description"
+       id="mantine-1"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_3 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+         data-variant="default"
+         data-error="true"
+         data-multiline="true"
+         data-with-left-section="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-margin-bottom: calc(var(--mantine-spacing-xs) / 2); --input-left-section-pointer-events: none;"
+    >
+      <div data-position="left"
+           class="c_2 m_4 mantine-Input-section mantine-DatePickerInput-section"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="calendar"
+             class="svg-inline--fa fa-calendar "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-calendar"
+        >
+          <path fill="currentColor"
+                d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+          >
+          </path>
+        </svg>
+      </div>
+      <button class="c_3 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
+              data-variant="default"
+              data-error="true"
+              aria-label="Select date"
+              data-dates-input="true"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded="false"
+              aria-controls="mantine-4"
+              aria-invalid="true"
+              aria-describedby="mantine-3 mantine-1"
+              id="mantine-2"
+      >
+        <span class="m_7 mantine-InputPlaceholder-placeholder"
+              data-error="true"
+        >
+          Select date
+        </span>
+      </button>
+    </div>
+    <p class="c_4 m_8 mantine-InputWrapper-error mantine-DatePickerInput-error"
+       id="mantine-3"
+    >
+      This is a test error message
+    </p>
+  </div>
+  <input type="hidden"
+         value
+  >
+</div>
+`;

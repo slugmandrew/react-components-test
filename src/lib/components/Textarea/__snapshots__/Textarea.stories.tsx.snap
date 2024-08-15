@@ -1,0 +1,230 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Mantine/Textarea Default smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-Textarea-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Text Area
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-multiline="true"
+    >
+      <textarea class="c_1 m_3 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                aria-invalid="false"
+                id="mantine-1"
+      >
+      </textarea>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Textarea Disabled smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-Textarea-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Text Area
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-disabled="true"
+         data-multiline="true"
+    >
+      <textarea class="c_1 m_3 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                data-disabled="true"
+                disabled
+                aria-invalid="false"
+                id="mantine-1"
+      >
+        Formpipe Text Area Disabled
+      </textarea>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Textarea Error smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root"
+       data-error="true"
+  >
+    <div class="m_1 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-error="true"
+         data-multiline="true"
+         style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <textarea class="c_0 m_2 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                data-error="true"
+                placeholder="Test placeholder..."
+                aria-invalid="true"
+                aria-describedby="mantine-1"
+                id="mantine-0"
+      >
+      </textarea>
+    </div>
+    <p class="c_1 m_3 mantine-InputWrapper-error mantine-Textarea-error"
+       id="mantine-1"
+    >
+      This is a test error message
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Textarea Placeholder smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-Textarea-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Text Area
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-multiline="true"
+    >
+      <textarea class="c_1 m_3 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                placeholder="Test placeholder..."
+                aria-invalid="false"
+                id="mantine-1"
+      >
+      </textarea>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Textarea WithDescription smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root">
+    <p class="c_0 m_1 mantine-InputWrapper-description mantine-Textarea-description"
+       id="mantine-0"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_2 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-multiline="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <textarea class="c_1 m_3 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                placeholder="Test placeholder..."
+                aria-invalid="false"
+                aria-describedby="mantine-0"
+                id="mantine-1"
+      >
+      </textarea>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Textarea WithLabel smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-Textarea-label"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Text Area
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-multiline="true"
+    >
+      <textarea class="c_1 m_3 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                placeholder="Test placeholder..."
+                aria-invalid="false"
+                id="mantine-1"
+      >
+      </textarea>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Textarea WithLabelAndDescription smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root">
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-Textarea-label"
+           for="mantine-2"
+           id="mantine-0"
+    >
+      Formpipe Text Area
+    </label>
+    <p class="c_1 m_2 mantine-InputWrapper-description mantine-Textarea-description"
+       id="mantine-1"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_3 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-multiline="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <textarea class="c_2 m_4 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                aria-invalid="false"
+                aria-describedby="mantine-1"
+                id="mantine-2"
+      >
+      </textarea>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Textarea WithLabelAndDescriptionAndError smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root"
+       data-error="true"
+  >
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-Textarea-label"
+           for="mantine-2"
+           id="mantine-0"
+    >
+      Formpipe Text Area
+    </label>
+    <p class="c_1 m_2 mantine-InputWrapper-description mantine-Textarea-description"
+       id="mantine-1"
+    >
+      This is a test description sentence.
+    </p>
+    <div class="m_3 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-error="true"
+         data-multiline="true"
+         style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
+    >
+      <textarea class="c_2 m_4 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                data-error="true"
+                aria-invalid="true"
+                aria-describedby="mantine-3 mantine-1"
+                id="mantine-2"
+      >
+      </textarea>
+    </div>
+    <p class="c_3 m_5 mantine-InputWrapper-error mantine-Textarea-error"
+       id="mantine-3"
+    >
+      This is a test error message
+    </p>
+  </div>
+</div>
+`;

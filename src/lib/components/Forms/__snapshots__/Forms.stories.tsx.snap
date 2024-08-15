@@ -1,0 +1,537 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Examples/Forms Default smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+  >
+    <div class="m_1 mantine-InputWrapper-root mantine-TextInput-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-TextInput-label"
+             for="mantine-2"
+             id="mantine-0"
+      >
+        Text Input
+      </label>
+      <p class="c_1 m_3 mantine-InputWrapper-description mantine-TextInput-description"
+         id="mantine-1"
+      >
+        The icon here could be used for DM key input fields
+      </p>
+      <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
+           data-variant="default"
+           data-with-left-section="true"
+           style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+      >
+        <div data-position="left"
+             class="c_2 m_5 mantine-Input-section mantine-TextInput-section"
+        >
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="input-text"
+               class="svg-inline--fa fa-input-text "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 640 512"
+               data-testid="icon-input-text"
+          >
+            <path fill="currentColor"
+                  d="M48 112l0 288 544 0 0-288L48 112zM0 64l48 0 544 0 48 0 0 48 0 288 0 48-48 0L48 448 0 448l0-48L0 112 0 64zm328 96l52 0c33.1 0 60 26.9 60 60c0 9.2-2.1 17.9-5.8 25.7c13.3 11 21.8 27.6 21.8 46.3c0 33.1-26.9 60-60 60l-68 0-24 0 0-24 0-8 0-64 0-64 0-8 0-24 24 0zm24 72l28 0c6.6 0 12-5.4 12-12s-5.4-12-12-12l-28 0 0 24zm44 72c6.6 0 12-5.4 12-12s-5.4-12-12-12l-16 0-28 0 0 24 44 0zM203.4 160l2.8 7.1 72 180 2 4.9-51.7 0L219 328 149 328l-9.6 24-51.7 0 2-4.9 72-180 2.8-7.1 38.9 0zm-3.7 120L184 240.6 168.2 280l31.5 0z"
+            >
+            </path>
+          </svg>
+        </div>
+        <input class="c_3 m_6 mantine-Input-input mantine-TextInput-input"
+               data-variant="default"
+               aria-invalid="false"
+               aria-describedby="mantine-1"
+               id="mantine-2"
+        >
+      </div>
+    </div>
+    <div class="m_7 m_1 mantine-InputWrapper-root mantine-NumberInput-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-NumberInput-label"
+             for="mantine-5"
+             id="mantine-3"
+      >
+        Number Input
+      </label>
+      <p class="c_1 m_3 mantine-InputWrapper-description mantine-NumberInput-description"
+         id="mantine-4"
+      >
+        The icon here could be used for DM key input fields
+      </p>
+      <div class="m_4 mantine-Input-wrapper mantine-NumberInput-wrapper"
+           data-variant="default"
+           data-with-right-section="true"
+           data-with-left-section="true"
+           style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-width: var(--ni-right-section-width-sm);"
+      >
+        <div data-position="left"
+             class="c_2 m_5 mantine-Input-section mantine-NumberInput-section"
+        >
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="input-numeric"
+               class="svg-inline--fa fa-input-numeric "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 640 512"
+               data-testid="icon-input-numeric"
+          >
+            <path fill="currentColor"
+                  d="M592 112l0 288L48 400l0-288 544 0zM48 64L0 64l0 48L0 400l0 48 48 0 544 0 48 0 0-48 0-288 0-48-48 0L48 64zm56 96l0 48 24 0 8 0 0 96-16 0-24 0 0 48 24 0 80 0 24 0 0-48-24 0-16 0 0-120 0-24-24 0-32 0-24 0zm213.4 51.8c5.9 6.7 5.7 16.7-.3 23.3L248 309.9l0 42.1 16 0 88 0 24 0 0-48-24 0-33.2 0 33.6-36.4c17-18.4 21.5-44.1 13.5-66.4l3.4-3-15.8-18.1c-26.2-30-73-29.7-98.9 .5l-16.9 19.7 36.4 31.2 16.9-19.7c6.9-8.1 19.3-8.1 26.3-.1z"
+            >
+            </path>
+          </svg>
+        </div>
+        <input class="c_3 m_6 mantine-Input-input mantine-NumberInput-input"
+               data-variant="default"
+               aria-invalid="false"
+               aria-describedby="mantine-4"
+               id="mantine-5"
+               type="text"
+               value
+               inputmode="numeric"
+        >
+        <div data-position="right"
+             class="c_2 m_5 mantine-Input-section mantine-NumberInput-section"
+        >
+          <div class="m_8 mantine-NumberInput-controls">
+            <button class="mantine-focus-auto m_9 mantine-NumberInput-control m_10 mantine-UnstyledButton-root"
+                    data-direction="up"
+                    type="button"
+                    tabindex="-1"
+                    aria-hidden="true"
+            >
+              <svg viewbox="0 0 15 15"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+                   style="width: var(--ni-chevron-size); height: var(--ni-chevron-size); transform: rotate(180deg);"
+              >
+                <path d="M3.13523 6.15803C3.3241 5.95657 3.64052 5.94637 3.84197 6.13523L7.5 9.56464L11.158 6.13523C11.3595 5.94637 11.6759 5.95657 11.8648 6.15803C12.0536 6.35949 12.0434 6.67591 11.842 6.86477L7.84197 10.6148C7.64964 10.7951 7.35036 10.7951 7.15803 10.6148L3.15803 6.86477C2.95657 6.67591 2.94637 6.35949 3.13523 6.15803Z"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                >
+                </path>
+              </svg>
+            </button>
+            <button class="mantine-focus-auto m_9 mantine-NumberInput-control m_10 mantine-UnstyledButton-root"
+                    data-direction="down"
+                    type="button"
+                    tabindex="-1"
+                    aria-hidden="true"
+            >
+              <svg viewbox="0 0 15 15"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+                   style="width: var(--ni-chevron-size); height: var(--ni-chevron-size);"
+              >
+                <path d="M3.13523 6.15803C3.3241 5.95657 3.64052 5.94637 3.84197 6.13523L7.5 9.56464L11.158 6.13523C11.3595 5.94637 11.6759 5.95657 11.8648 6.15803C12.0536 6.35949 12.0434 6.67591 11.842 6.86477L7.84197 10.6148C7.64964 10.7951 7.35036 10.7951 7.15803 10.6148L3.15803 6.86477C2.95657 6.67591 2.94637 6.35949 3.13523 6.15803Z"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                >
+                </path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="m_11 mantine-PasswordInput-root m_1 mantine-InputWrapper-root mantine-PasswordInput-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-PasswordInput-label"
+             for="mantine-7"
+             id="mantine-6"
+      >
+        Password Input
+      </label>
+      <div class="m_4 mantine-Input-wrapper mantine-PasswordInput-wrapper"
+           data-variant="default"
+           data-with-right-section="true"
+           style="--input-left-section-pointer-events: none; --input-right-section-pointer-events: all;"
+      >
+        <div class="c_3 m_12 m_6 mantine-Input-input mantine-PasswordInput-input"
+             data-variant="default"
+        >
+          <input class="m_13 mantine-PasswordInput-innerInput"
+                 id="mantine-7"
+                 autocomplete="off"
+                 type="password"
+          >
+        </div>
+        <div data-position="right"
+             class="c_2 m_5 mantine-Input-section mantine-PasswordInput-section"
+        >
+          <button class="mantine-focus-auto mantine-active c_4 m_14 mantine-PasswordInput-visibilityToggle m_15 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  type="button"
+                  aria-hidden="true"
+                  tabindex="-1"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-gray-light-hover); --ai-color: var(--mantine-color-gray-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_16 mantine-ActionIcon-icon">
+              <svg viewbox="0 0 15 15"
+                   fill="none"
+                   xmlns="http://www.w3.org/2000/svg"
+                   style="width: var(--psi-icon-size); height: var(--psi-icon-size);"
+              >
+                <path d="M7.5 11C4.80285 11 2.52952 9.62184 1.09622 7.50001C2.52952 5.37816 4.80285 4 7.5 4C10.1971 4 12.4705 5.37816 13.9038 7.50001C12.4705 9.62183 10.1971 11 7.5 11ZM7.5 3C4.30786 3 1.65639 4.70638 0.0760002 7.23501C-0.0253338 7.39715 -0.0253334 7.60288 0.0760014 7.76501C1.65639 10.2936 4.30786 12 7.5 12C10.6921 12 13.3436 10.2936 14.924 7.76501C15.0253 7.60288 15.0253 7.39715 14.924 7.23501C13.3436 4.70638 10.6921 3 7.5 3ZM7.5 9.5C8.60457 9.5 9.5 8.60457 9.5 7.5C9.5 6.39543 8.60457 5.5 7.5 5.5C6.39543 5.5 5.5 6.39543 5.5 7.5C5.5 8.60457 6.39543 9.5 7.5 9.5Z"
+                      fill="currentColor"
+                      fill-rule="evenodd"
+                      clip-rule="evenodd"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="m_1 mantine-InputWrapper-root mantine-CheckboxGroup-root">
+      <div class="m_2 mantine-InputWrapper-label mantine-CheckboxGroup-label"
+           id="mantine-8"
+           style="font-weight: 700; font-family: var(--mantine-font-family-headings);"
+      >
+        Checkbox Group
+      </div>
+      <div role="group"
+           aria-labelledby="mantine-8"
+      >
+        <div class="m_17 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; margin-top: var(--mantine-spacing-xs);"
+        >
+          <div class="c_5 c_5 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
+               data-size="sm"
+               data-label-position="right"
+               style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+          >
+            <div class="m_20 mantine-Checkbox-body">
+              <div class="m_21 mantine-Checkbox-inner"
+                   data-label-position="right"
+              >
+                <input class="mantine-focus-auto c_6 m_22 mantine-Checkbox-input"
+                       id="mantine-9"
+                       type="checkbox"
+                       value="1"
+                >
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="check"
+                     class="svg-inline--fa fa-check c_7 m_23 mantine-Checkbox-icon"
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-check"
+                >
+                  <path fill="currentColor"
+                        d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                  >
+                  </path>
+                </svg>
+              </div>
+              <div class="m_24 mantine-Checkbox-labelWrapper">
+                <label class="m_25 mantine-Checkbox-label"
+                       for="mantine-9"
+                >
+                  Option 1
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="c_5 c_5 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
+               data-size="sm"
+               data-label-position="right"
+               style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+          >
+            <div class="m_20 mantine-Checkbox-body">
+              <div class="m_21 mantine-Checkbox-inner"
+                   data-label-position="right"
+              >
+                <input class="mantine-focus-auto c_6 m_22 mantine-Checkbox-input"
+                       id="mantine-10"
+                       type="checkbox"
+                       value="2"
+                >
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="check"
+                     class="svg-inline--fa fa-check c_7 m_23 mantine-Checkbox-icon"
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-check"
+                >
+                  <path fill="currentColor"
+                        d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                  >
+                  </path>
+                </svg>
+              </div>
+              <div class="m_24 mantine-Checkbox-labelWrapper">
+                <label class="m_25 mantine-Checkbox-label"
+                       for="mantine-10"
+                >
+                  Option 2
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="c_5 c_5 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
+               data-size="sm"
+               data-label-position="right"
+               style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+          >
+            <div class="m_20 mantine-Checkbox-body">
+              <div class="m_21 mantine-Checkbox-inner"
+                   data-label-position="right"
+              >
+                <input class="mantine-focus-auto c_6 m_22 mantine-Checkbox-input"
+                       id="mantine-11"
+                       type="checkbox"
+                       value="3"
+                >
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="check"
+                     class="svg-inline--fa fa-check c_7 m_23 mantine-Checkbox-icon"
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-check"
+                >
+                  <path fill="currentColor"
+                        d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                  >
+                  </path>
+                </svg>
+              </div>
+              <div class="m_24 mantine-Checkbox-labelWrapper">
+                <label class="m_25 mantine-Checkbox-label"
+                       for="mantine-11"
+                >
+                  Option 3
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="m_1 mantine-InputWrapper-root mantine-Textarea-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-Textarea-label"
+             for="mantine-13"
+             id="mantine-12"
+      >
+        Text Area
+      </label>
+      <div class="m_4 mantine-Input-wrapper mantine-Textarea-wrapper"
+           data-variant="default"
+           data-multiline="true"
+      >
+        <textarea class="c_3 m_6 mantine-Input-input mantine-Textarea-input"
+                  data-variant="default"
+                  aria-invalid="false"
+                  id="mantine-13"
+        >
+        </textarea>
+      </div>
+    </div>
+    <div class="m_1 mantine-InputWrapper-root mantine-DatePickerInput-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-DatePickerInput-label"
+             for="mantine-15"
+             id="mantine-14"
+      >
+        Date Picker
+      </label>
+      <div class="m_4 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
+           data-variant="default"
+           data-multiline="true"
+           data-with-left-section="true"
+           style="--input-left-section-pointer-events: none;"
+      >
+        <div data-position="left"
+             class="c_2 m_5 mantine-Input-section mantine-DatePickerInput-section"
+        >
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="calendar"
+               class="svg-inline--fa fa-calendar "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-calendar"
+          >
+            <path fill="currentColor"
+                  d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+            >
+            </path>
+          </svg>
+        </div>
+        <button class="c_3 m_26 m_6 mantine-Input-input mantine-DatePickerInput-input"
+                data-variant="default"
+                aria-label="Select date"
+                data-dates-input="true"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-22"
+                aria-invalid="false"
+                id="mantine-15"
+        >
+          <span class="m_27 mantine-InputPlaceholder-placeholder">
+            Select date
+          </span>
+        </button>
+      </div>
+    </div>
+    <input type="hidden"
+           value
+    >
+    <div class="m_1 mantine-InputWrapper-root mantine-TimeInput-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-TimeInput-label"
+             for="mantine-17"
+             id="mantine-16"
+      >
+        Time Input
+      </label>
+      <div class="m_4 mantine-Input-wrapper mantine-TimeInput-wrapper"
+           data-variant="default"
+           data-with-left-section="true"
+      >
+        <div data-position="left"
+             class="c_2 m_5 mantine-Input-section mantine-TimeInput-section"
+        >
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="clock"
+               class="svg-inline--fa fa-clock "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+               data-testid="icon-clock"
+          >
+            <path fill="currentColor"
+                  d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136 0 12.8 10.7 7.1 96 64 20 13.3 26.6-39.9-20-13.3L280 243.2 280 120l0-24-48 0 0 24z"
+            >
+            </path>
+          </svg>
+        </div>
+        <input class="c_3 m_28 m_6 mantine-Input-input mantine-TimeInput-input"
+               data-variant="default"
+               step="60"
+               type="time"
+               aria-invalid="false"
+               id="mantine-17"
+        >
+      </div>
+    </div>
+    <div class="m_1 mantine-InputWrapper-root mantine-DateTimePicker-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-DateTimePicker-label"
+             for="mantine-19"
+             id="mantine-18"
+      >
+        Date Time Picker
+      </label>
+      <div class="m_4 mantine-Input-wrapper mantine-DateTimePicker-wrapper"
+           data-variant="default"
+           data-multiline="true"
+           data-with-left-section="true"
+           style="--input-left-section-pointer-events: none;"
+      >
+        <div data-position="left"
+             class="c_2 m_5 mantine-Input-section mantine-DateTimePicker-section"
+        >
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="calendar"
+               class="svg-inline--fa fa-calendar "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-calendar"
+          >
+            <path fill="currentColor"
+                  d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+            >
+            </path>
+          </svg>
+        </div>
+        <button class="c_3 m_26 m_6 mantine-Input-input mantine-DateTimePicker-input"
+                data-variant="default"
+                aria-label="Select date and time"
+                data-dates-input="true"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-23"
+                aria-invalid="false"
+                id="mantine-19"
+        >
+          <span class="m_27 mantine-InputPlaceholder-placeholder">
+            Select date and time
+          </span>
+        </button>
+      </div>
+    </div>
+    <input type="hidden"
+           value
+    >
+    <div class="m_1 mantine-InputWrapper-root mantine-FileInput-root">
+      <label class="c_0 m_2 mantine-InputWrapper-label mantine-FileInput-label"
+             for="mantine-21"
+             id="mantine-20"
+      >
+        File Input
+      </label>
+      <div class="m_4 mantine-Input-wrapper mantine-FileInput-wrapper"
+           data-variant="default"
+           data-pointer="true"
+           data-multiline="true"
+           data-with-left-section="true"
+      >
+        <div data-position="left"
+             class="c_2 m_5 mantine-Input-section mantine-FileInput-section"
+        >
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="folder-open"
+               class="svg-inline--fa fa-folder-open "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 576 512"
+               data-testid="icon-folder-open"
+          >
+            <path fill="currentColor"
+                  d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+            >
+            </path>
+          </svg>
+        </div>
+        <button class="c_3 m_6 mantine-Input-input mantine-FileInput-input"
+                data-variant="default"
+                type="button"
+                aria-invalid="false"
+                id="mantine-21"
+        >
+          <span class="m_27 mantine-InputPlaceholder-placeholder">
+            Select file
+          </span>
+        </button>
+      </div>
+    </div>
+    <input type="file"
+           style="display: none;"
+    >
+  </div>
+</div>
+`;

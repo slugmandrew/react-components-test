@@ -60,7 +60,7 @@ type Story = StoryObj<typeof Title>
  */
 export const Default: Story = {
   args: {
-    children: "FormpipeUI Title Example",
+    children: "Formpipe Title Example",
     icon: "arrow-up",
     highlightedIndex: 0,
     color: "primary",
@@ -73,7 +73,7 @@ export const Default: Story = {
  */
 export const HighlightingIndex: Story = {
   args: {
-    children: "FormpipeUI Title Example",
+    children: "Formpipe Title Example",
     highlightedIndex: 1,
   },
 }
@@ -83,7 +83,7 @@ export const HighlightingIndex: Story = {
  */
 export const NoHighlighting: Story = {
   args: {
-    children: "FormpipeUI Title Example",
+    children: "Formpipe Title Example",
   },
 }
 
@@ -92,7 +92,7 @@ export const NoHighlighting: Story = {
  */
 export const ThemeColor: Story = {
   args: {
-    children: "FormpipeUI Title Example",
+    children: "Formpipe Title Example",
     highlightedIndex: 0,
     color: "secondary",
   },
@@ -103,7 +103,7 @@ export const ThemeColor: Story = {
  */
 export const CustomThemeColor: Story = {
   args: {
-    children: "FormpipeUI Title Example",
+    children: "Formpipe Title Example",
     highlightedIndex: 0,
     color: "blue",
   },
@@ -114,7 +114,7 @@ export const CustomThemeColor: Story = {
  */
 export const Icon: Story = {
   args: {
-    children: "FormpipeUI Title Example",
+    children: "Formpipe Title Example",
     icon: "arrow-right",
     highlightedIndex: 0,
   },
@@ -125,7 +125,7 @@ export const Icon: Story = {
  */
 export const Subtitle: Story = {
   args: {
-    children: "FormpipeUI Title Example",
+    children: "Formpipe Title Example",
     highlightedIndex: 0,
     subtitle: true,
   },
@@ -145,7 +145,7 @@ export const NoTitle: Story = {
  */
 export const OneWord: Story = {
   args: {
-    children: "FormpipeUI",
+    children: "Formpipe",
     highlightedIndex: 0,
   },
 }
@@ -155,7 +155,7 @@ export const OneWord: Story = {
  */
 export const LongTitle: Story = {
   args: {
-    children: "FormpipeUI Title Example with a really long title to test how the component handles it",
+    children: "Formpipe Title Example with a really long title to test how the component handles it",
     highlightedIndex: 0,
   },
 }
@@ -165,7 +165,7 @@ export const LongTitle: Story = {
  */
 export const Quotation: Story = {
   args: {
-    children: `"FormpipeUI Title Example" with quotations`,
+    children: `"Formpipe Title Example" with quotations`,
     highlightedIndex: 0,
   },
 }

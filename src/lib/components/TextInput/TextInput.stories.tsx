@@ -8,6 +8,11 @@ const meta = {
   parameters: {
     layout: "centered",
   },
+  render: (args) => (
+    <div style={{ width: "300px" }}>
+      <TextInput {...args} />
+    </div>
+  ),
 } satisfies Meta<typeof TextInput>
 
 export default meta
@@ -18,11 +23,11 @@ type Story = StoryObj<typeof TextInput>
  */
 export const Default: Story = {
   args: {
-    label: "FormpipeUI Text Input",
+    label: "Formpipe Text Input",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const emailInput = canvas.getByLabelText("FormpipeUI Text Input", {
+    const emailInput = canvas.getByLabelText("Formpipe Text Input", {
       selector: "input",
     })
 
@@ -40,13 +45,13 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "FormpipeUI Text Input",
+    label: "Formpipe Text Input",
     value: "Formpipe Text Input Disabled",
     disabled: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const emailInput = canvas.getByLabelText("FormpipeUI Text Input", {
+    const emailInput = canvas.getByLabelText("Formpipe Text Input", {
       selector: "input",
     })
 
@@ -91,7 +96,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "FormpipeUI Text Input",
+    label: "Formpipe Text Input",
   },
 }
 
@@ -108,7 +113,7 @@ export const WithDescription: Story = {
 export const WithLabelAndDescription: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "FormpipeUI Text Input",
+    label: "Formpipe Text Input",
     description: "This is a test description sentence.",
   },
 }
@@ -116,7 +121,7 @@ export const WithLabelAndDescription: Story = {
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "FormpipeUI Text Input",
+    label: "Formpipe Text Input",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },
