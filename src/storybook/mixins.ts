@@ -1,5 +1,6 @@
 import { FormpipeLength } from "global/types"
 import { InputType } from "storybook/internal/types"
+import { faker } from "@faker-js/faker"
 
 // various text options to be used in stories that need text
 export const textOptions = [
@@ -77,3 +78,35 @@ export const colorControl: InputType = {
     category: "Visual",
   },
 }
+
+// region Person Data
+
+export type Person = {
+  id: number
+  name: string
+  dob: Date
+  country: string
+  favouriteNumber: number
+  email: string
+  bio: string
+}
+
+// set Faker to always return the same data
+faker.seed(123)
+
+// Generate some fake data
+export const allPeople: Person[] = Array.from({ length: 100 }, (_, i) => ({
+  id: i + 1,
+  name: faker.person.fullName(),
+  dob: faker.date.birthdate({ mode: "age", refDate: "2023-01-01T00:00:00.000Z" }), // sets a ref date to ensure consistency
+  country: faker.location.country(),
+  favouriteNumber: faker.number.int({ min: 1, max: 100 }),
+  email: faker.internet.email(),
+  bio: faker.person.bio(),
+}))
+
+export const somePeople = allPeople.slice(0, 10)
+
+export const onePerson = allPeople[0]
+
+// endregion

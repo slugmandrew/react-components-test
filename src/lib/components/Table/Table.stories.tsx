@@ -2,19 +2,15 @@ import React, { FC, useState } from "react"
 import { Meta, StoryFn, StoryObj } from "@storybook/react"
 import { ColumnDef, createColumnHelper, PaginationState, RowSelectionState, SortingState, Updater } from "@tanstack/react-table"
 import { Checkbox, Flex } from "@mantine/core"
-import { faker } from "@faker-js/faker"
 import { Table, TableProps } from "lib/components/Table/Table"
-import { spacingControl } from "storybook/mixins"
+import { allPeople, Person, somePeople, spacingControl } from "storybook/mixins"
 import { expect, userEvent, within } from "@storybook/test"
 
-// region Columns and data
+// region Column Setup
 
 /**
  * Column Setup - WARNING! Changing the column setup may break the stories, due to the deterministic nature of the data generation.
  */
-
-// set Faker to always return the same data
-faker.seed(123)
 
 // Why is this the helper if it creates types that literally break the type system? grr.
 const columnHelper = createColumnHelper<Person>()
@@ -30,32 +26,6 @@ const allColumns: ColumnDef<Person>[] = [
 ] as ColumnDef<Person>[] // bit of a hack to make TypeScript Happy: https://github.com/TanStack/table/issues/4302
 
 const someColumns = allColumns.slice(0, 3)
-
-/* Test Data Section */
-
-// A simple type to represent the data in the table
-type Person = {
-  id: number
-  name: string
-  dob: Date
-  country: string
-  favouriteNumber: number
-  email: string
-  bio: string
-}
-
-// Generate some fake data
-const allData: Person[] = Array.from({ length: 100 }, (_, i) => ({
-  id: i + 1,
-  name: faker.person.fullName(),
-  dob: faker.date.birthdate({ mode: "age", refDate: "2023-01-01T00:00:00.000Z" }), // sets a ref date to ensure consistency
-  country: faker.location.country(),
-  favouriteNumber: faker.number.int({ min: 1, max: 100 }),
-  email: faker.internet.email(),
-  bio: faker.person.bio(),
-}))
-
-const someData = allData.slice(0, 10)
 
 // endregion
 
@@ -83,8 +53,8 @@ const meta = {
       description: "The data to display in the table",
       options: ["All Data", "Some Data", "No Data"],
       mapping: {
-        "All Data": allData,
-        "Some Data": someData,
+        "All Data": allPeople,
+        "Some Data": somePeople,
         "No Data": [],
       },
       table: {
@@ -187,7 +157,7 @@ type Story = StoryObj<typeof Table<Person>>
 export const Basic: Story = {
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
   },
   play: ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
@@ -257,7 +227,7 @@ export const Sorting: Story = {
   render: (args) => <TableWithSorting {...args} />,
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
@@ -302,7 +272,7 @@ const usePaginationState: (initialState: PaginationState) => PaginationProps = (
     console.debug("Setting table pagination from", state, "to", newPagination)
     setState(newPagination)
   }
-  return { pagination: { state, setPaginationState, fullResultCount: allData.length, manualPagination: false } }
+  return { pagination: { state, setPaginationState, fullResultCount: allPeople.length, manualPagination: false } }
 }
 
 const TableWithPagination: FC<TableProps<Person>> = (args) => {
@@ -314,7 +284,7 @@ export const Pagination: Story = {
   render: (args) => <TableWithPagination {...args} />,
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
@@ -395,7 +365,7 @@ export const Selection: Story = {
   render: (args) => <TableWithSelection {...args} />,
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
   },
 }
 
@@ -421,14 +391,14 @@ export const Visibility: Story = {
   render: (args) => <TableWithVisibility {...args} />,
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
   },
 }
 
 export const StickyHeader: Story = {
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
     stickyHeader: true,
   },
 }
@@ -436,7 +406,7 @@ export const StickyHeader: Story = {
 export const NotFullWidth: Story = {
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
     fullWidth: false,
   },
 }
@@ -444,7 +414,7 @@ export const NotFullWidth: Story = {
 export const CustomSpacing: Story = {
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
     verticalSpacing: "xs",
     horizontalSpacing: "xl",
     caption: "This is a custom caption",
@@ -464,6 +434,6 @@ export const KitchenSink: Story = {
   render: (args) => <TableWithEverything {...args} />,
   args: {
     columns: allColumns,
-    data: allData,
+    data: allPeople,
   },
 }

@@ -84,6 +84,7 @@
     "postcss": "^8.4.39",
     "postcss-preset-mantine": "^1.15.0",
     "prettier": "3.2.5",
+    "react-hook-form": "latest",
     "rollup-plugin-visualizer": "^5.12.0",
     "storybook": "^8.2.2",
     "storybook-dark-mode": "4.0.1",
