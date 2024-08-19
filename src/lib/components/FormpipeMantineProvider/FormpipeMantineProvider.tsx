@@ -9,6 +9,7 @@ import {
   MantineThemeOverride,
   NumberInput,
   PasswordInput,
+  SegmentedControl,
   Textarea,
   TextInput,
 } from "@mantine/core"
@@ -20,6 +21,7 @@ import actionIconClasses from "./ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
 import inputClasses from "./Input.module.css"
 import datePickerClasses from "./DatePicker.module.css"
+import segmentedControlClasses from "./SegmentedControl.module.css"
 import "../../../global/global.module.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
@@ -119,6 +121,13 @@ const formpipeTheme: MantineThemeOverride = {
         },
       },
     },
+    SegmentedControl: SegmentedControl.extend({
+      classNames: segmentedControlClasses,
+      defaultProps: {
+        withItemsBorders: false,
+        size: "md",
+      },
+    }),
     TextInput: TextInput.extend({
       classNames: inputClasses,
     }),
