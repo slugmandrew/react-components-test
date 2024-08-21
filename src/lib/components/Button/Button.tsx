@@ -10,8 +10,11 @@ export type ButtonProps = AriaAttributes & {
   leftIcon?: FormpipeIcon
   rightIcon?: FormpipeIcon
   onClick?: () => void
+  onMouseEnter?: () => void
   disabled?: boolean
   children?: ReactNode
+  type?: "button" | "submit" | "reset" | undefined
+  fullWidth?: boolean
 }
 
 /**
@@ -22,15 +25,18 @@ export type ButtonProps = AriaAttributes & {
  *
  * Standard controls such as `size`, `onClick` and `disabled` are also available.
  */
-export const Button: FC<ButtonProps> = ({ variant = "filled", size = "md", leftIcon, rightIcon, onClick, disabled, children, ...rest }) => (
+export const Button: FC<ButtonProps> = ({ variant = "filled", size = "md", leftIcon, rightIcon, onClick, onMouseEnter, disabled, type, fullWidth, children, ...rest }) => (
   <MantineButton
     classNames={classes}
     variant={variant}
     size={size}
+    type={type}
     leftSection={leftIcon && <Icon name={leftIcon} />}
     rightSection={rightIcon && <Icon name={rightIcon} />}
     onClick={onClick}
+    onMouseEnter={onMouseEnter}
     disabled={disabled}
+    fullWidth={fullWidth}
     {...rest}>
     {children}
   </MantineButton>
