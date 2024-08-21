@@ -10,6 +10,7 @@ export type SelectProps = AriaAttributes & {
   value: string | null
   onChange: (value: string | null) => void
   width?: FormpipeLength
+  allowDeselect?: boolean
 }
 
 /**
@@ -24,7 +25,7 @@ export type SelectProps = AriaAttributes & {
  * @param onChange The change handler
  * @param width The width of the dropdown
  */
-export const Select: FC<SelectProps> = ({ size = "md", data, value, onChange, width, ...rest }) => {
+export const Select: FC<SelectProps> = ({ size = "md", data, value, onChange, width, allowDeselect, ...rest }) => {
   return (
     <MantineSelect
       classNames={classes}
@@ -36,6 +37,7 @@ export const Select: FC<SelectProps> = ({ size = "md", data, value, onChange, wi
       value={value}
       onChange={onChange}
       w={width}
+      allowDeselect={allowDeselect}
       // aria props
       {...rest}
     />

@@ -1,4 +1,6 @@
 .input {
+  composes: animate from "../../../global/animation.module.css";
+
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
   font-weight: 600;
   font-size: var(--mantine-font-size-sm);

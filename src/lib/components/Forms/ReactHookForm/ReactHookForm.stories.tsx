@@ -1,10 +1,11 @@
 import { Controller, useForm } from "react-hook-form"
-import { Group, JsonInput, NumberInput, Stack, TextInput } from "@mantine/core"
+import { Checkbox, Group, JsonInput, NumberInput, Stack, TextInput } from "@mantine/core"
 import { DatePickerInput } from "@mantine/dates"
 import { Button } from "lib/components/Button/Button"
 import React, { useState } from "react"
 import { onePerson, Person } from "storybook/mixins"
 import { WrappedTextInput } from "./WrappedTextInput"
+import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
 
 const meta = {
   title: "Examples/React Hook Form",
@@ -48,6 +49,12 @@ const RHF = () => {
         <Controller control={control} name={"favouriteNumber"} render={({ field }) => <NumberInput label={"Favourite Number"} {...field} />} />
         <TextInput label={"Email"} {...register("email", { pattern: { value: /^\S+@\S+$/, message: "Email must be valid" } })} error={errors.email?.message} />
         <TextInput label={"Bio"} {...register("bio")} />
+        <Controller control={control} name={"available"} render={({ field }) => <CheckboxCard checked={field.value} label={"Available?"} {...field} />} />
+        <Controller
+          control={control}
+          name={"available"}
+          render={({ field: { onChange, value } }) => <Checkbox label={"Available?"} onChange={onChange} checked={value} />}
+        />
         <Group justify={"space-between"}>
           <Button onClick={handleSubmit((data) => setData(data))}>Submit</Button>
           <Button variant={"outline"} onClick={() => reset()}>

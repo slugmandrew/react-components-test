@@ -63,7 +63,7 @@ const formpipeTheme: MantineThemeOverride = {
     md: "1rem",
     lg: "2rem",
     xl: "4rem",
-    xxl: "8rem", // adding a new spacing size, which better matches our design system
+    xxl: "8rem",
   },
   defaultRadius: "sm", // 4px
   white: "#fff",

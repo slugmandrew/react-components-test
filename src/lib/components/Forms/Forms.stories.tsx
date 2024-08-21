@@ -1,6 +1,7 @@
 import { Checkbox, FileInput, Group, NumberInput, PasswordInput, Stack, Textarea, TextInput } from "@mantine/core"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
 import { Icon } from "lib/components/Icon/Icon"
+import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
 
 /**
  * Example of how forms look when shown together.
@@ -12,7 +13,7 @@ const meta = {
 export default meta
 
 export const Default = () => (
-  <div style={{ width: "300px" }}>
+  <div style={{ width: "20rem" }}>
     <Stack gap={"md"}>
       <TextInput leftSection={<Icon name={"input-text"} />} label="Text Input" description={"The icon here could be used for DM key input fields"} />
       <NumberInput leftSection={<Icon name={"input-numeric"} />} label="Number Input" description={"The icon here could be used for DM key input fields"} />
@@ -24,6 +25,7 @@ export const Default = () => (
           <Checkbox label="Option 3" value="3" />
         </Group>
       </Checkbox.Group>
+      <CheckboxCard defaultChecked={false} label="Checkbox Card" description="This is a checkbox card" />
       <Textarea label="Text Area" />
       <DatePickerInput label="Date Picker" />
       <TimeInput label="Time Input" />

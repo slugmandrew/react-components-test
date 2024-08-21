@@ -1,14 +1,15 @@
-import { Group, JsonInput, NumberInput, Stack, TextInput } from "@mantine/core"
+import { Checkbox, Group, JsonInput, NumberInput, Stack, TextInput } from "@mantine/core"
 import { useForm } from "@mantine/form"
 import { DatePickerInput } from "@mantine/dates"
 import { Button } from "lib/components/Button/Button"
 import React, { FC, useState } from "react"
 import { FormMode, FormValidateInput } from "@mantine/form/lib/types"
 import { onePerson, Person } from "storybook/mixins"
+import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
 
 const meta = {
   title: "Examples/Mantine Form",
-  // component: ReactHookForm,
+  // component: MantineForm,
   parameters: {
     layout: "centered",
   },
@@ -40,6 +41,9 @@ const MF: FC<{ mode: FormMode }> = ({ mode }) => {
         <NumberInput label={"Favourite Number"} {...form.getInputProps("favouriteNumber")} />
         <TextInput label={"Email"} {...form.getInputProps("email")} />
         <TextInput label={"Bio"} {...form.getInputProps("bio")} />
+        {/* CheckboxCard doesn't seem to work in uncontrolled mode. */}
+        <CheckboxCard label={"Available?"} {...form.getInputProps("available", { type: "checkbox" })} />
+        <Checkbox label={"Available?"} {...form.getInputProps("available", { type: "checkbox" })} />
         <Group justify={"space-between"}>
           <Button onClick={form.onSubmit((data) => setData(data))}>Submit</Button>
           <Button variant={"outline"} onClick={() => form.reset()}>

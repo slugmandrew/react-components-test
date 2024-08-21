@@ -1,4 +1,6 @@
 .root {
+  composes: animate from "../../../global/animation.module.css";
+
   /* Get rid of the gray container that houses the buttons */
   background-color: light-dark(transparent, transparent) !important;
   /* Remove the padding */

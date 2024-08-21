@@ -1,4 +1,5 @@
 .card {
+  composes: animate from "../../../global/animation.module.css";
   cursor: pointer;
 
   /* Hide the secondary action by default */

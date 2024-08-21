@@ -1,6 +1,3 @@
-.card {
-}
-
 .title {
   font-size: 3.2rem;
   color: light-dark(var(--solid-purple-color), var(--solid-purple-color-dark));
@@ -8,6 +5,7 @@
 }
 
 .root {
+  composes: animate from "../../../global/animation.module.css";
   cursor: pointer;
 
   &[data-clickable="true"] {

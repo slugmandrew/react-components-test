@@ -89,6 +89,7 @@ export type Person = {
   favouriteNumber: number
   email: string
   bio: string
+  available: boolean
 }
 
 // set Faker to always return the same data
@@ -103,6 +104,7 @@ export const allPeople: Person[] = Array.from({ length: 100 }, (_, i) => ({
   favouriteNumber: faker.number.int({ min: 1, max: 100 }),
   email: faker.internet.email(),
   bio: faker.person.bio(),
+  available: true, // 50% chance of being true
 }))
 
 export const somePeople = allPeople.slice(0, 10)
