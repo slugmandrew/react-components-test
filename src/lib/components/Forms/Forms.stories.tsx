@@ -25,7 +25,7 @@ export const Default = () => (
           <Checkbox label="Option 3" value="3" />
         </Group>
       </Checkbox.Group>
-      <CheckboxCard defaultChecked={false} label="Checkbox Card" description="This is a checkbox card" />
+      <CheckboxCard defaultChecked={false} label="Checkbox Card" description="This is a checkbox card" onChange={console.log} />
       <Textarea label="Text Area" />
       <DatePickerInput label="Date Picker" />
       <TimeInput label="Time Input" />

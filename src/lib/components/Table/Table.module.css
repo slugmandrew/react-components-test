@@ -1,5 +1,4 @@
 table {
-  --light: white;
   --lighter: var(--mantine-color-gray-1);
   --lightest: var(--mantine-color-gray-0);
 
@@ -25,10 +24,14 @@ table {
   &:hover {
     background-color: light-dark(var(--lightest), var(--darker));
   }
+
+  &[data-selected="true"] {
+    background-color: light-dark(var(--lighter), var(--dark));
+  }
 }
 
 .caption {
   text-align: left;
-  color: light-dark(var(--mantine-color-secondary-8), white);
+  color: light-dark(var(--solid-purple-color), var(--solid-purple-color-dark));
   font-weight: 700;
 }

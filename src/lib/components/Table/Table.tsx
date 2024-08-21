@@ -197,7 +197,7 @@ export const Table = <T,>({
             ) : (
               // Print the table data
               table.getRowModel().rows.map((row, index) => (
-                <MantineTable.Tr key={`${row.id}-${index}`} bg={selection && row.getIsSelected() ? "var(--mantine-color-gray-1)" : undefined}>
+                <MantineTable.Tr key={`${row.id}-${index}`} data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => (
                     <MantineTable.Td key={`${cell.id}-${index}`}>
                       <InternalCellDiv>{flexRender(cell.column.columnDef.cell, cell.getContext())}</InternalCellDiv>
