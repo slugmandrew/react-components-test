@@ -13,14 +13,13 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, Menu, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
+import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
 import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
-import { Select } from "../Select/Select"
 
 type TablePaginationProps = {
   state: PaginationState

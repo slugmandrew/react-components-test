@@ -1,15 +1,20 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { Select, SelectProps } from "./Select"
 import { FC, useState } from "react"
 import { Button } from "../Button/Button"
 import { ActionIcon } from "lib/components/ActionIcon/ActionIcon"
-import { Button as MantineButton, ActionIcon as MantineActionIcon, Group } from "@mantine/core"
-import { Icon } from "lib/components/Icon/Icon"
+import { Group, Select, SelectProps } from "@mantine/core"
+import { sizeControl } from "storybook/mixins"
+import { FormpipeSize } from "global/types"
 
 const pageData = ["Page 1", "Page 2", "Page 3"]
 
+const groupedData = [
+  { group: "Group 1", items: ["Option 1", "Option 2", "Option 3"] },
+  { group: "Group 2", items: ["Option 4", "Option 5", "Option 6"] },
+]
+
 const meta = {
-  title: "Formpipe/Select",
+  title: "Mantine/Select",
   component: Select,
   parameters: {
     layout: "centered",
@@ -17,6 +22,9 @@ const meta = {
   args: {
     data: pageData,
     value: "Page 1",
+  },
+  argTypes: {
+    size: sizeControl,
   },
 } satisfies Meta<typeof Select>
 
@@ -39,11 +47,11 @@ export const Default: Story = {
 const SelectAndButtons: FC<SelectProps> = (args) => {
   return (
     <Group>
-      <SelectWithState {...args} />
-      <Button variant={"outline"} size={args.size}>
+      <SelectWithState {...args} w={200} />
+      <Button variant={"outline"} size={args.size as FormpipeSize}>
         Button of same size
       </Button>
-      <ActionIcon matchFormSize icon={"stars"} size={args.size} />
+      <ActionIcon matchFormSize icon={"stars"} size={args.size as FormpipeSize} />
     </Group>
   )
 }
@@ -55,23 +63,10 @@ export const AlongsideButton: Story = {
   },
 }
 
-// const SelectAndButtonsMantine: FC<SelectProps> = (args) => {
-//   return (
-//     <>
-//       <SelectWithState {...args} />
-//       <MantineButton variant={"outline"} size={args.size}>
-//         Button of same size
-//       </MantineButton>
-//       <MantineActionIcon size={args.size}>
-//         <Icon name={"stars"} />
-//       </MantineActionIcon>
-//     </>
-//   )
-// }
-//
-// export const AlongsideButtonMantine: Story = {
-//   render: (args) => <SelectAndButtonsMantine {...args} />,
-//   args: {
-//     size: "xs",
-//   },
-// }
+export const GroupedOptions: Story = {
+  render: (args) => <SelectWithState {...args} />,
+  args: {
+    data: groupedData,
+    value: "Option 1",
+  },
+}

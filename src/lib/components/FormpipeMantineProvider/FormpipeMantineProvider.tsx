@@ -7,9 +7,11 @@ import {
   FileInput,
   MantineProvider,
   MantineThemeOverride,
+  MultiSelect,
   NumberInput,
   PasswordInput,
   SegmentedControl,
+  Select,
   Textarea,
   TextInput,
 } from "@mantine/core"
@@ -22,6 +24,7 @@ import checkboxClasses from "./Checkbox.module.css"
 import inputClasses from "./Input.module.css"
 import datePickerClasses from "./DatePicker.module.css"
 import segmentedControlClasses from "./SegmentedControl.module.css"
+import selectClasses from "./Select.module.css"
 import "../../../global/global.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
@@ -177,6 +180,20 @@ const formpipeTheme: MantineThemeOverride = {
         submitButtonProps: {
           variant: "outline",
         },
+      },
+    }),
+    Select: Select.extend({
+      classNames: selectClasses,
+      defaultProps: {
+        rightSection: <Icon name="angle-down" />,
+        checkIconPosition: "right",
+      },
+    }),
+    MultiSelect: MultiSelect.extend({
+      classNames: selectClasses,
+      defaultProps: {
+        rightSection: <Icon name="angle-down" />,
+        checkIconPosition: "right",
       },
     }),
   },
