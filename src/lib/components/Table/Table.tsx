@@ -166,7 +166,7 @@ export const Table = <T,>({
             {table.getHeaderGroups().map((headerGroup, index) => (
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
                 {headerGroup.headers.map((header, index) => (
-                  <MantineTable.Th key={`${header.id}-${index}`}>
+                  <MantineTable.Th key={`${header.id}-${index}`} colSpan={header.colSpan}>
                     {/* If sorting has been passed in, we render a sortable column */}
                     {sorting ? (
                       <InternalCellDiv style={{ cursor: "pointer" }} onClick={header.column.getToggleSortingHandler()}>

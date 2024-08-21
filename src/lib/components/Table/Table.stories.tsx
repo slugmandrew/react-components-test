@@ -1,6 +1,6 @@
 import React, { FC, useState } from "react"
 import { Meta, StoryFn, StoryObj } from "@storybook/react"
-import { ColumnDef, createColumnHelper, PaginationState, RowSelectionState, SortingState, Updater } from "@tanstack/react-table"
+import { ColumnDef, createColumnHelper, GroupColumnDef, PaginationState, RowSelectionState, SortingState, Updater } from "@tanstack/react-table"
 import { Checkbox, Flex } from "@mantine/core"
 import { Table, TableProps } from "lib/components/Table/Table"
 import { allPeople, Person, somePeople, spacingControl } from "storybook/mixins"
@@ -26,6 +26,17 @@ const allColumns: ColumnDef<Person>[] = [
 ] as ColumnDef<Person>[] // bit of a hack to make TypeScript Happy: https://github.com/TanStack/table/issues/4302
 
 const someColumns = allColumns.slice(0, 3)
+
+const nestedColumns: GroupColumnDef<Person>[] = [
+  columnHelper.group({
+    header: "Contact Info",
+    columns: [allColumns[1], allColumns[2], allColumns[3], allColumns[5]],
+  }),
+  columnHelper.group({
+    header: "Other Info",
+    columns: [allColumns[0], allColumns[4], allColumns[6]],
+  }),
+] as GroupColumnDef<Person>[]
 
 // endregion
 
@@ -141,7 +152,7 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Flex h={600} w={1000}>
+      <Flex h={600} w={1200}>
         <Story />
       </Flex>
     ),
@@ -434,6 +445,13 @@ export const KitchenSink: Story = {
   render: (args) => <TableWithEverything {...args} />,
   args: {
     columns: allColumns,
+    data: allPeople,
+  },
+}
+
+export const ColumnSpan: Story = {
+  args: {
+    columns: nestedColumns,
     data: allPeople,
   },
 }
