@@ -1,4 +1,4 @@
-import React, { CSSProperties, FC, ReactElement, ReactNode } from "react"
+import React, { CSSProperties, FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -64,6 +64,10 @@ export type TableProps<T> = {
   caption?: string
   // whether the table is full-width
   fullWidth?: boolean
+  // whether the table should truncate text
+  truncation?: boolean
+  // whether the table should allow resizing
+  resizable?: boolean
   // A subset of Mantine's table props, to allow different visual styles
   verticalSpacing?: FormpipeSpacing
   horizontalSpacing?: FormpipeSpacing
@@ -94,6 +98,8 @@ const InternalCellDiv: FC<{ children: ReactNode; style?: CSSProperties; onClick?
  * @param visibility - The visibility state and updater. This allows columns to be hidden or shown.
  * @param caption - The text to display at the bottom of the table
  * @param fullWidth - Whether the table should take up all available horizontal space. Defaults to true.
+ * @param truncation - Whether the table should truncate text and add an ellipsis if necessary. Defaults to true.
+ * @param resizable - Whether the table should allow resizing of columns. Defaults to false.
  * @param verticalSpacing - The vertical spacing between rows (MantineSpacing). Defaults to "md".
  * @param horizontalSpacing - The horizontal spacing between columns (MantineSpacing). Defaults to "md".
  * @param stickyHeader - Whether the header should be sticky (boolean). Defaults to false.
@@ -106,13 +112,23 @@ export const Table = <T,>({
   selection,
   visibility,
   caption,
-  fullWidth = true,
+  fullWidth,
+  resizable = false,
   verticalSpacing = "sm",
   horizontalSpacing = "md",
   stickyHeader = false,
 }: TableProps<T>): ReactElement => {
+  // console.log("Table Columns: ", columns)
+  // Store the column widths for resizing
+  const [columnWidths, setColumnWidths] = useState<Record<string, number>>({})
+  const [initialRender, setInitialRender] = useState(true)
+
   // Time to set up tanstack table...
   const table = useReactTable<T>({
+    defaultColumn: {
+      size: 50,
+      minSize: 50,
+    },
     // if selection props were passed in, add the mandatory selection column as the first column. This MUST be the case as we slice off a column later on.
     columns: selection ? [selection.selectionColumn, ...columns] : columns,
     data,
@@ -126,7 +142,9 @@ export const Table = <T,>({
       sorting: sorting?.state,
       rowSelection: selection?.state,
       columnVisibility: visibility?.state,
+      columnSizing: resizable ? columnWidths : {},
     },
+
     // pagination
     onPaginationChange: pagination?.setPaginationState,
     manualPagination: pagination?.manualPagination,
@@ -142,13 +160,38 @@ export const Table = <T,>({
     enableRowSelection: selection?.enableRowSelection,
     enableMultiRowSelection: selection?.enableMultiRowSelection,
     // resizing
+    enableColumnResizing: resizable,
     columnResizeMode: "onChange",
+    onColumnSizingChange: resizable ? setColumnWidths : undefined,
   })
+
+  const tableRef = useRef<HTMLTableElement>(null)
+
+  useEffect(() => {
+    if (resizable) {
+      console.log("Running Table useEffect...")
+      const widths: Record<string, number> = {}
+      const tableElement = tableRef.current
+      if (tableElement) {
+        const headers = tableElement.querySelectorAll("th")
+        headers.forEach((header) => {
+          const clientWidth = header.offsetWidth
+          const columnName = header.getAttribute("data-name")
+          console.log("Header: ", columnName, clientWidth)
+          widths[columnName!] = clientWidth
+        })
+        console.log("Widths: ", widths)
+        setColumnWidths(widths)
+        setInitialRender(false)
+      }
+    }
+  }, [])
 
   return (
     <Stack w={fullWidth ? "100%" : undefined} gap={"md"}>
       <MantineTable.ScrollContainer minWidth={"100%"} type={"native"}>
         <MantineTable
+          ref={tableRef}
           stickyHeader={stickyHeader}
           withColumnBorders={true}
           withRowBorders={true}
@@ -165,22 +208,37 @@ export const Table = <T,>({
             {table.getHeaderGroups().map((headerGroup, index) => (
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
                 {headerGroup.headers.map((header, index) => (
-                  <MantineTable.Th key={`${header.id}-${index}`} colSpan={header.colSpan}>
-                    {/* If sorting has been passed in, we render a sortable column */}
-                    {sorting ? (
-                      <InternalCellDiv style={{ cursor: "pointer" }} onClick={header.column.getToggleSortingHandler()}>
-                        <Group>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                          {{
-                            asc: <Icon name={"arrow-up"} />,
-                            desc: <Icon name={"arrow-down"} />,
-                          }[header.column.getIsSorted() as string] ?? null}
-                        </Group>
-                      </InternalCellDiv>
-                    ) : (
-                      // Otherwise, we just render the header
-                      <InternalCellDiv>{flexRender(header.column.columnDef.header, header.getContext())}</InternalCellDiv>
-                    )}
+                  <MantineTable.Th
+                    key={`${header.id}-${index}`}
+                    colSpan={header.colSpan}
+                    /* On the initial render, we want to set max-content on the header, and after that we just render the exact size */
+                    style={{ width: initialRender ? "max-content" : header.getSize() }}
+                    data-name={header.id}>
+                    <>
+                      {/* If sorting has been passed in, we render a sortable column */}
+                      {sorting ? (
+                        <div onClick={header.column.getToggleSortingHandler()}>
+                          <Group>
+                            {flexRender(header.column.columnDef.header, header.getContext())}
+                            {{
+                              asc: <Icon name={"arrow-up"} />,
+                              desc: <Icon name={"arrow-down"} />,
+                            }[header.column.getIsSorted() as string] ?? null}
+                          </Group>
+                        </div>
+                      ) : (
+                        // Otherwise, we just render the header
+                        <span>{flexRender(header.column.columnDef.header, header.getContext())}</span>
+                      )}
+                      {resizable && (
+                        <div
+                          className={classes.resizer}
+                          data-resizing={header.column.getIsResizing()}
+                          onMouseDown={header.getResizeHandler()}
+                          onTouchStart={header.getResizeHandler()}
+                        />
+                      )}
+                    </>
                   </MantineTable.Th>
                 ))}
               </MantineTable.Tr>
@@ -199,8 +257,9 @@ export const Table = <T,>({
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr key={`${row.id}-${index}`} data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => (
-                    <MantineTable.Td key={`${cell.id}-${index}`}>
-                      <InternalCellDiv>{flexRender(cell.column.columnDef.cell, cell.getContext())}</InternalCellDiv>
+                    /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
+                    <MantineTable.Td key={`${cell.id}-${index}`} style={{ width: initialRender ? "max-content" : cell.column.getSize() }}>
+                      <span>{flexRender(cell.column.columnDef.cell, cell.getContext())}</span>
                     </MantineTable.Td>
                   ))}
                 </MantineTable.Tr>

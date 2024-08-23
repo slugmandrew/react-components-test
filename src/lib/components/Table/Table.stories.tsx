@@ -17,7 +17,7 @@ const columnHelper = createColumnHelper<Person>()
 
 const allColumns: ColumnDef<Person>[] = [
   columnHelper.accessor("id", { header: "ID" }),
-  columnHelper.accessor("name", { header: "Name" }),
+  columnHelper.accessor("name", { header: "Name is a really long column" }),
   columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString() }),
   columnHelper.accessor("country", { header: "Country" }),
   columnHelper.accessor("favouriteNumber", { header: "Favourite Number" }),
@@ -152,7 +152,7 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Flex h={600} w={1200}>
+      <Flex h={600} w={2000}>
         <Story />
       </Flex>
     ),
@@ -453,5 +453,21 @@ export const ColumnSpan: Story = {
   args: {
     columns: nestedColumns,
     data: allPeople,
+  },
+}
+
+export const ResizingOn: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizing: true,
+  },
+}
+
+export const ResizingOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizing: false,
   },
 }
