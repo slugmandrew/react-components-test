@@ -57,7 +57,7 @@ table {
     }
 
     &[data-truncation="false"] {
-      width: max-content !important;
+      min-width: max-content !important;
       overflow: hidden;
       white-space: nowrap;
     }

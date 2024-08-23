@@ -68,6 +68,8 @@ export type TableProps<T> = {
   truncation?: boolean
   // whether the table should allow resizing
   resizable?: boolean
+  // whether the table should automatically set column width based on the content
+  autoColumnWidth?: boolean
   // A subset of Mantine's table props, to allow different visual styles
   verticalSpacing?: FormpipeSpacing
   horizontalSpacing?: FormpipeSpacing
@@ -98,8 +100,9 @@ const InternalCellDiv: FC<{ children: ReactNode; style?: CSSProperties; onClick?
  * @param visibility - The visibility state and updater. This allows columns to be hidden or shown.
  * @param caption - The text to display at the bottom of the table
  * @param fullWidth - Whether the table should take up all available horizontal space. Defaults to true.
- * @param truncation - Whether the table should truncate text and add an ellipsis if necessary. Defaults to true.
+ * @param truncation - Whether the table should truncate text and add an ellipsis if necessary. Defaults to false.
  * @param resizable - Whether the table should allow resizing of columns. Defaults to false.
+ * @param autoColumnWidth - Whether the table should automatically set column width based on the content. Defaults to false.
  * @param verticalSpacing - The vertical spacing between rows (MantineSpacing). Defaults to "md".
  * @param horizontalSpacing - The horizontal spacing between columns (MantineSpacing). Defaults to "md".
  * @param stickyHeader - Whether the header should be sticky (boolean). Defaults to false.
@@ -115,18 +118,19 @@ export const Table = <T,>({
   fullWidth = false,
   resizable = false,
   truncation = false,
+  autoColumnWidth = false,
   verticalSpacing = "sm",
   horizontalSpacing = "md",
   stickyHeader = false,
 }: TableProps<T>): ReactElement => {
-  // console.log("Table Columns: ", columns)
   // Store the column widths for resizing
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({})
+  // Keep track of whether we are on the initial render (see useEffect below)
   const [initialRender, setInitialRender] = useState(true)
 
   // Time to set up tanstack table...
   const table = useReactTable<T>({
-    defaultColumn: { size: 100, minSize: 100 },
+    defaultColumn: { size: 50, minSize: 50 },
     // if selection props were passed in, add the mandatory selection column as the first column. This MUST be the case as we slice off a column later on.
     columns: selection ? [selection.selectionColumn, ...columns] : columns,
     data,
@@ -142,7 +146,6 @@ export const Table = <T,>({
       columnVisibility: visibility?.state,
       columnSizing: columnWidths,
     },
-
     // pagination
     onPaginationChange: pagination?.setPaginationState,
     manualPagination: pagination?.manualPagination,
@@ -160,13 +163,18 @@ export const Table = <T,>({
     // resizing
     enableColumnResizing: resizable,
     columnResizeMode: "onChange",
-    onColumnSizingChange: resizable ? setColumnWidths : undefined,
+    onColumnSizingChange: setColumnWidths,
   })
 
   const tableRef = useRef<HTMLTableElement>(null)
 
+  /**
+   * Calculate the column widths on the initial render, if autoColumnWidth or resizable is set.
+   * This is done by measuring the width of each header cell in the table, and setting values in columnWidths.
+   * This ensures that column resizing works correctly, as each column knows its correct width.
+   */
   useEffect(() => {
-    if (resizable) {
+    if (autoColumnWidth && initialRender) {
       console.log("Running Table useEffect...")
       const widths: Record<string, number> = {}
       const tableElement = tableRef.current
@@ -175,14 +183,15 @@ export const Table = <T,>({
         headers.forEach((header) => {
           const clientWidth = header.offsetWidth + 4
           const columnName = header.getAttribute("data-name")
-          console.log("Header: ", columnName, clientWidth)
           widths[columnName!] = clientWidth
         })
         console.log("Widths: ", widths)
         setColumnWidths(widths)
         setInitialRender(false)
       }
+      console.log("Table useEffect complete.", columns)
     }
+    setInitialRender(false)
   }, [])
 
   return (
@@ -236,6 +245,7 @@ export const Table = <T,>({
                           data-resizing={header.column.getIsResizing()}
                           onMouseDown={header.getResizeHandler()}
                           onTouchStart={header.getResizeHandler()}
+                          onDoubleClick={() => header.column.resetSize()}
                         />
                       )}
                     </>

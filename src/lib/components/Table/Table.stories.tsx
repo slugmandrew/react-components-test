@@ -16,13 +16,13 @@ import { expect, userEvent, within } from "@storybook/test"
 const columnHelper = createColumnHelper<Person>()
 
 const allColumns: ColumnDef<Person>[] = [
-  columnHelper.accessor("id", { header: "ID" }),
-  columnHelper.accessor("name", { header: "Name is a really long column" }),
-  columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString() }),
-  columnHelper.accessor("country", { header: "Country" }),
-  columnHelper.accessor("favouriteNumber", { header: "Favourite Number" }),
-  columnHelper.accessor("email", { header: "Email" }),
-  columnHelper.accessor("bio", { header: "Bio" }),
+  columnHelper.accessor("id", { header: "ID", size: 50 }),
+  columnHelper.accessor("name", { header: "Name", size: 150 }),
+  columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString(), size: 200 }),
+  columnHelper.accessor("country", { header: "Country", size: 150 }),
+  columnHelper.accessor("favouriteNumber", { header: "Favourite Number", size: 100 }),
+  columnHelper.accessor("email", { header: "Email", size: 225 }),
+  columnHelper.accessor("bio", { header: "Bio", size: 250 }),
 ] as ColumnDef<Person>[] // bit of a hack to make TypeScript Happy: https://github.com/TanStack/table/issues/4302
 
 const someColumns = allColumns.slice(0, 3)
@@ -152,7 +152,7 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Flex h={600} w={2000}>
+      <Flex h={600} w={1000}>
         <Story />
       </Flex>
     ),
@@ -456,38 +456,92 @@ export const ColumnSpan: Story = {
   },
 }
 
-export const ResizingOnTruncationOn: Story = {
+// Check all possible combinations (cartesian product):
+
+// ✔✔✔
+export const ResizingOnTruncationOnAutoWidthOn: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
     resizable: true,
     truncation: true,
+    autoColumnWidth: true,
   },
 }
 
-export const ResizingOffTruncationOn: Story = {
+// ✔✔✖
+export const ResizingOnTruncationOnAutoWidthOff: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-    resizable: false,
+    resizable: true,
     truncation: true,
+    autoColumnWidth: false,
   },
 }
 
-export const ResizingOnTruncationOff: Story = {
+// ✔✖✔
+export const ResizingOnTruncationOffAutoWidthOn: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
     resizable: true,
     truncation: false,
+    autoColumnWidth: true,
   },
 }
 
-export const ResizingOffTruncationOff: Story = {
+// ✔✖✖
+export const ResizingOnTruncationOffAutoWidthOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizable: true,
+    truncation: false,
+    autoColumnWidth: false,
+  },
+}
+
+// ✖✔✔
+export const ResizingOffTruncationOnAutoWidthOn: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizable: false,
+    truncation: true,
+    autoColumnWidth: true,
+  },
+}
+
+// ✖✔✖
+export const ResizingOffTruncationOnAutoWidthOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizable: false,
+    truncation: true,
+    autoColumnWidth: false,
+  },
+}
+
+// ✖✖✔
+export const ResizingOffTruncationOffAutoWidthOn: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
     resizable: false,
     truncation: false,
+    autoColumnWidth: true,
+  },
+}
+
+// ✖✖✖
+export const ResizingOffTruncationOffAutoWidthOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizable: false,
+    truncation: false,
+    autoColumnWidth: false,
   },
 }
