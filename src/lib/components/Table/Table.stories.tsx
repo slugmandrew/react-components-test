@@ -456,18 +456,38 @@ export const ColumnSpan: Story = {
   },
 }
 
-export const ResizingOn: Story = {
+export const ResizingOnTruncationOn: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-    resizing: true,
+    resizable: true,
+    truncation: true,
   },
 }
 
-export const ResizingOff: Story = {
+export const ResizingOffTruncationOn: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-    resizing: false,
+    resizable: false,
+    truncation: true,
+  },
+}
+
+export const ResizingOnTruncationOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizable: true,
+    truncation: false,
+  },
+}
+
+export const ResizingOffTruncationOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    resizable: false,
+    truncation: false,
   },
 }

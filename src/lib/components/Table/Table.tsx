@@ -112,8 +112,9 @@ export const Table = <T,>({
   selection,
   visibility,
   caption,
-  fullWidth,
+  fullWidth = false,
   resizable = false,
+  truncation = false,
   verticalSpacing = "sm",
   horizontalSpacing = "md",
   stickyHeader = false,
@@ -125,10 +126,7 @@ export const Table = <T,>({
 
   // Time to set up tanstack table...
   const table = useReactTable<T>({
-    defaultColumn: {
-      size: 50,
-      minSize: 50,
-    },
+    defaultColumn: { size: 100, minSize: 100 },
     // if selection props were passed in, add the mandatory selection column as the first column. This MUST be the case as we slice off a column later on.
     columns: selection ? [selection.selectionColumn, ...columns] : columns,
     data,
@@ -142,7 +140,7 @@ export const Table = <T,>({
       sorting: sorting?.state,
       rowSelection: selection?.state,
       columnVisibility: visibility?.state,
-      columnSizing: resizable ? columnWidths : {},
+      columnSizing: columnWidths,
     },
 
     // pagination
@@ -175,7 +173,7 @@ export const Table = <T,>({
       if (tableElement) {
         const headers = tableElement.querySelectorAll("th")
         headers.forEach((header) => {
-          const clientWidth = header.offsetWidth
+          const clientWidth = header.offsetWidth + 4
           const columnName = header.getAttribute("data-name")
           console.log("Header: ", columnName, clientWidth)
           widths[columnName!] = clientWidth
@@ -228,7 +226,9 @@ export const Table = <T,>({
                         </div>
                       ) : (
                         // Otherwise, we just render the header
-                        <span>{flexRender(header.column.columnDef.header, header.getContext())}</span>
+                        <div style={{ width: initialRender ? "max-content" : header.getSize() - 32 }} data-truncation={truncation}>
+                          {flexRender(header.column.columnDef.header, header.getContext())}
+                        </div>
                       )}
                       {resizable && (
                         <div
@@ -259,7 +259,9 @@ export const Table = <T,>({
                   {row.getVisibleCells().map((cell, index) => (
                     /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
                     <MantineTable.Td key={`${cell.id}-${index}`} style={{ width: initialRender ? "max-content" : cell.column.getSize() }}>
-                      <span>{flexRender(cell.column.columnDef.cell, cell.getContext())}</span>
+                      <div style={{ width: initialRender ? "max-content" : cell.column.getSize() - 32 }} data-truncation={truncation}>
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </div>
                     </MantineTable.Td>
                   ))}
                 </MantineTable.Tr>

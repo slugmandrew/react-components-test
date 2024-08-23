@@ -20,21 +20,23 @@ table {
   position: relative;
   background-color: light-dark(var(--lighter), var(--darker));
 
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
+  div {
+    &[data-truncation="true"] {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
 
-  span {
-    display: inline-block;
-    width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    &[data-truncation="false"] {
+      width: max-content !important;
+      overflow: hidden;
+      white-space: nowrap;
+    }
   }
 }
 
 .tr {
   background-color: light-dark(--light, black);
-  /*word-break: break-all;*/
 
   &:hover {
     background-color: light-dark(var(--lightest), var(--darker));
@@ -42,6 +44,23 @@ table {
 
   &[data-selected="true"] {
     background-color: light-dark(var(--lighter), var(--dark));
+  }
+
+  overflow: hidden;
+  white-space: nowrap;
+
+  div {
+    &[data-truncation="true"] {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &[data-truncation="false"] {
+      width: max-content !important;
+      overflow: hidden;
+      white-space: nowrap;
+    }
   }
 }
 
