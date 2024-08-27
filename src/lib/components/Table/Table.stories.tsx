@@ -152,7 +152,7 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Flex h={600} w={1000}>
+      <Flex h={600} w={1400}>
         <Story />
       </Flex>
     ),
@@ -346,12 +346,7 @@ const selectionColumn: ColumnDef<Person> = {
   id: "select",
   header: ({ table }) => (
     <div style={{ textAlign: "center" }}>
-      <Checkbox
-        size={"xs"}
-        checked={table.getIsAllRowsSelected()}
-        indeterminate={table.getIsSomeRowsSelected()}
-        onChange={table.getToggleAllRowsSelectedHandler()}
-      />
+      <Checkbox checked={table.getIsAllRowsSelected()} indeterminate={table.getIsSomeRowsSelected()} onChange={table.getToggleAllRowsSelectedHandler()} />
     </div>
   ),
   cell: ({ row }) => <Checkbox color={"grape.6"} checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} />,
@@ -456,92 +451,42 @@ export const ColumnSpan: Story = {
   },
 }
 
-// Check all possible combinations (cartesian product):
-
-// ✔✔✔
-export const ResizingOnTruncationOnAutoWidthOn: Story = {
+// You can resize and columns scale based on content
+export const ResizingOnAutoWidthOn: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-    resizable: true,
-    truncation: true,
+    enableColumnResizing: true,
     autoColumnWidth: true,
   },
 }
 
-// ✔✔✖
-export const ResizingOnTruncationOnAutoWidthOff: Story = {
+// You can resize, but columns use given initial column widths
+export const ResizingOnAutoWidthOff: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-    resizable: true,
-    truncation: true,
+    enableColumnResizing: true,
     autoColumnWidth: false,
   },
 }
 
-// ✔✖✔
-export const ResizingOnTruncationOffAutoWidthOn: Story = {
+// You can't resize but columns should scale based on content
+export const ResizingOffAutoWidthOn: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-    resizable: true,
-    truncation: false,
+    enableColumnResizing: false,
     autoColumnWidth: true,
   },
 }
 
-// ✔✖✖
-export const ResizingOnTruncationOffAutoWidthOff: Story = {
+// You can't resize but columns use initial size
+export const ResizingOffAutoWidthOff: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-    resizable: true,
-    truncation: false,
-    autoColumnWidth: false,
-  },
-}
-
-// ✖✔✔
-export const ResizingOffTruncationOnAutoWidthOn: Story = {
-  args: {
-    columns: allColumns,
-    data: allPeople,
-    resizable: false,
-    truncation: true,
-    autoColumnWidth: true,
-  },
-}
-
-// ✖✔✖
-export const ResizingOffTruncationOnAutoWidthOff: Story = {
-  args: {
-    columns: allColumns,
-    data: allPeople,
-    resizable: false,
-    truncation: true,
-    autoColumnWidth: false,
-  },
-}
-
-// ✖✖✔
-export const ResizingOffTruncationOffAutoWidthOn: Story = {
-  args: {
-    columns: allColumns,
-    data: allPeople,
-    resizable: false,
-    truncation: false,
-    autoColumnWidth: true,
-  },
-}
-
-// ✖✖✖
-export const ResizingOffTruncationOffAutoWidthOff: Story = {
-  args: {
-    columns: allColumns,
-    data: allPeople,
-    resizable: false,
-    truncation: false,
+    enableColumnResizing: false,
     autoColumnWidth: false,
   },
 }
