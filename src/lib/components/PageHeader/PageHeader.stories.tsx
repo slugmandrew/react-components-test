@@ -1,18 +1,16 @@
-import { Page } from "lib/components/Page/Page"
+import { PageHeader } from "lib/components/PageHeader/PageHeader"
 import { Meta, StoryObj } from "@storybook/react"
 import { Title } from "lib/components/Title/Title"
 import { Button } from "lib/components/Button/Button"
-import { Icon } from "lib/components/Icon/Icon"
 import { Group } from "@mantine/core"
 import { fn } from "@storybook/test"
-import { Default, Wizard } from "lib/components/Tabs/Tabs.stories"
 
-type Story = StoryObj<typeof Page>
+type Story = StoryObj<typeof PageHeader>
 
 export default {
-  title: "Formpipe/Page",
-  component: Page,
-} satisfies Meta<typeof Page>
+  title: "Formpipe/PageHeader",
+  component: PageHeader,
+} satisfies Meta<typeof PageHeader>
 
 export const Welcome: Story = {
   args: {
@@ -22,7 +20,7 @@ export const Welcome: Story = {
       </Title>
     ),
     description: "To get started use the options below.",
-    rightWidgets: (
+    rightSection: (
       <Group gap={"sm"}>
         <Button size={"sm"} variant={"filled"} leftIcon={"plus"} onClick={fn()}>
           Upload
@@ -51,7 +49,7 @@ export const UploadFiles8: Story = {
       </Title>
     ),
     description: "To get started use the options below.",
-    rightWidgets: (
+    rightSection: (
       <Group gap={"sm"}>
         <Button size={"sm"} variant={"outline"} leftIcon={"plus"} onClick={fn()}>
           Add more
@@ -74,14 +72,14 @@ export const NewSearch: Story = {
         New search
       </Title>
     ),
-    leftWidgets: (
+    leftSection: (
       <Group gap={"sm"}>
         <Button size={"sm"} variant={"subtle"} onClick={fn()}>
           Edit name
         </Button>
       </Group>
     ),
-    rightWidgets: (
+    rightSection: (
       <Group gap={"sm"}>
         <Button size={"sm"} variant={"subtle"} onClick={fn()}>
           <u>Cancel</u>
@@ -91,6 +89,5 @@ export const NewSearch: Story = {
         </Button>
       </Group>
     ),
-    children: Default(),
   },
 }

@@ -36,7 +36,6 @@ exports[`Mantine/DatePickerInput Default smoke-test 1`] = `
       </div>
       <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
-              aria-label="Select date"
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"
@@ -95,7 +94,6 @@ exports[`Mantine/DatePickerInput Disabled smoke-test 1`] = `
       <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-disabled="true"
-              aria-label="January 1, 2001"
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"
@@ -149,7 +147,6 @@ exports[`Mantine/DatePickerInput Error smoke-test 1`] = `
       <button class="c_1 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-error="true"
-              aria-label="Test placeholder..."
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"
@@ -208,7 +205,6 @@ exports[`Mantine/DatePickerInput Placeholder smoke-test 1`] = `
       </div>
       <button class="c_1 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
-              aria-label="Test placeholder..."
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"
@@ -264,7 +260,6 @@ exports[`Mantine/DatePickerInput WithDescription smoke-test 1`] = `
       </div>
       <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
-              aria-label="Select date"
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"
@@ -322,7 +317,6 @@ exports[`Mantine/DatePickerInput WithLabel smoke-test 1`] = `
       </div>
       <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
-              aria-label="Select date"
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"
@@ -384,7 +378,6 @@ exports[`Mantine/DatePickerInput WithLabelAndDescription smoke-test 1`] = `
       </div>
       <button class="c_3 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
-              aria-label="Select date"
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"
@@ -451,7 +444,6 @@ exports[`Mantine/DatePickerInput WithLabelAndDescriptionAndError smoke-test 1`] 
       <button class="c_3 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-error="true"
-              aria-label="Select date"
               data-dates-input="true"
               type="button"
               aria-haspopup="dialog"

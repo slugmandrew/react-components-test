@@ -24,6 +24,7 @@
     "build": "vite build",
     "test-storybook": "test-storybook",
     "test-storybook:watch": "test-storybook --watchAll",
+    "test-storybook:update": "test-storybook --watchAll --updateSnapshot",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "playwright-install": "playwright install"

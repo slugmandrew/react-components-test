@@ -1,0 +1,296 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/PageHeader NewSearch smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+  >
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+    >
+      <h2 class="m_2 mantine-Title-root"
+          data-order="2"
+          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+      >
+        <span style="color: var(--mantine-color-primary-text);">
+          New
+        </span>
+        search
+      </h2>
+      <div class="m_3 mantine-Divider-root"
+           data-orientation="vertical"
+           role="separator"
+      >
+      </div>
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+      >
+        <button class="mantine-focus-auto mantine-active c_0 c_1 m_4 mantine-Button-root m_5 mantine-UnstyledButton-root"
+                data-variant="subtle"
+                data-size="sm"
+                type="button"
+                style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-light-hover); --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_6 mantine-Button-inner">
+            <span class="c_2 m_7 mantine-Button-label">
+              Edit name
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+    >
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_4 mantine-Button-root m_5 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              data-size="sm"
+              type="button"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-light-hover); --button-color: var(--mantine-color-primary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+      >
+        <span class="m_6 mantine-Button-inner">
+          <span class="c_2 m_7 mantine-Button-label">
+            <u>
+              Cancel
+            </u>
+          </span>
+        </span>
+      </button>
+      <button class="mantine-focus-auto c_0 c_1 m_4 mantine-Button-root m_5 mantine-UnstyledButton-root"
+              data-variant="filled"
+              data-size="sm"
+              data-disabled="true"
+              type="button"
+              disabled
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+      >
+        <span class="m_6 mantine-Button-inner">
+          <span class="c_2 m_7 mantine-Button-label">
+            Create search
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Formpipe/PageHeader UploadFiles smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+  >
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+    >
+      <h2 class="m_2 mantine-Title-root"
+          data-order="2"
+          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+      >
+        <span style="color: var(--mantine-color-primary-text);">
+          Upload
+        </span>
+        files
+      </h2>
+    </div>
+  </div>
+  <p class="mantine-focus-auto m_3 mantine-Text-root">
+    To get started use the options below.
+  </p>
+</div>
+`;
+
+exports[`Formpipe/PageHeader UploadFiles8 smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+  >
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+    >
+      <h2 class="m_2 mantine-Title-root"
+          data-order="2"
+          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+      >
+        <span style="color: var(--mantine-color-primary-text);">
+          Upload
+        </span>
+        files (8)
+      </h2>
+    </div>
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+    >
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_3 mantine-Button-root m_4 mantine-UnstyledButton-root"
+              data-variant="outline"
+              data-size="sm"
+              data-with-left-section="true"
+              type="button"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+      >
+        <span class="m_5 mantine-Button-inner">
+          <span class="c_2 m_6 mantine-Button-section"
+                data-position="left"
+          >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="plus"
+                 class="svg-inline--fa fa-plus "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-plus"
+            >
+              <path fill="currentColor"
+                    d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
+              >
+              </path>
+            </svg>
+          </span>
+          <span class="c_3 m_7 mantine-Button-label">
+            Add more
+          </span>
+        </span>
+      </button>
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_3 mantine-Button-root m_4 mantine-UnstyledButton-root"
+              data-variant="outline"
+              data-size="sm"
+              data-with-left-section="true"
+              type="button"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+      >
+        <span class="m_5 mantine-Button-inner">
+          <span class="c_2 m_6 mantine-Button-section"
+                data-position="left"
+          >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="trash-can"
+                 class="svg-inline--fa fa-trash-can "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-trash-can"
+            >
+              <path fill="currentColor"
+                    d="M160 0L147.2 0 140 10.7 93.8 80 80 80 32 80 0 80l0 48 32 0 0 336 0 48 48 0 288 0 48 0 0-48 0-336 32 0 0-48-32 0-48 0-13.8 0L308 10.7 300.8 0 288 0 160 0zM296.5 80l-145 0 21.3-32 102.3 0 21.3 32zM80 464l0-336 288 0 0 336L80 464zm80-272l0-16-32 0 0 16 0 208 0 16 32 0 0-16 0-208zm80 0l0-16-32 0 0 16 0 208 0 16 32 0 0-16 0-208zm80 0l0-16-32 0 0 16 0 208 0 16 32 0 0-16 0-208z"
+              >
+              </path>
+            </svg>
+          </span>
+          <span class="c_3 m_7 mantine-Button-label">
+            Delete
+          </span>
+        </span>
+      </button>
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_3 mantine-Button-root m_4 mantine-UnstyledButton-root"
+              data-variant="filled"
+              data-size="sm"
+              data-with-left-section="true"
+              type="button"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+      >
+        <span class="m_5 mantine-Button-inner">
+          <span class="c_2 m_6 mantine-Button-section"
+                data-position="left"
+          >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="arrow-up-from-bracket"
+                 class="svg-inline--fa fa-arrow-up-from-bracket "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-arrow-up-from-bracket"
+            >
+              <path fill="currentColor"
+                    d="M241 18.2l-17-17-17 17L79 146.2l-17 17L96 197.1l17-17 87-87L200 328l0 24 48 0 0-24 0-234.9 87 87 17 17 33.9-33.9-17-17L241 18.2zM48 344l0-24L0 320l0 24L0 488l0 24 24 0 400 0 24 0 0-24 0-144 0-24-48 0 0 24 0 120L48 464l0-120z"
+              >
+              </path>
+            </svg>
+          </span>
+          <span class="c_3 m_7 mantine-Button-label">
+            Upload files (8)
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+  <p class="mantine-focus-auto m_8 mantine-Text-root">
+    To get started use the options below.
+  </p>
+</div>
+`;
+
+exports[`Formpipe/PageHeader Welcome smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+  >
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+    >
+      <h2 class="m_2 mantine-Title-root"
+          data-order="2"
+          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+      >
+        Welcome
+        <span style="color: var(--mantine-color-primary-text);">
+          Ben,
+        </span>
+        what would you like to do today?
+      </h2>
+    </div>
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+    >
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_3 mantine-Button-root m_4 mantine-UnstyledButton-root"
+              data-variant="filled"
+              data-size="sm"
+              data-with-left-section="true"
+              type="button"
+              style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+      >
+        <span class="m_5 mantine-Button-inner">
+          <span class="c_2 m_6 mantine-Button-section"
+                data-position="left"
+          >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="plus"
+                 class="svg-inline--fa fa-plus "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-plus"
+            >
+              <path fill="currentColor"
+                    d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
+              >
+              </path>
+            </svg>
+          </span>
+          <span class="c_3 m_7 mantine-Button-label">
+            Upload
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+  <p class="mantine-focus-auto m_8 mantine-Text-root">
+    To get started use the options below.
+  </p>
+</div>
+`;

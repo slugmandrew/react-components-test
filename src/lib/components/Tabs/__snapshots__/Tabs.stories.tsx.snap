@@ -329,14 +329,14 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Basic Details
-      <button class="mantine-focus-auto mantine-active c_0 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_1 m_10 mantine-Button-label">
+          <span class="c_2 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
@@ -354,14 +354,14 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Document Definitions
-      <button class="mantine-focus-auto mantine-active c_0 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_1 m_10 mantine-Button-label">
+          <span class="c_2 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
@@ -379,14 +379,14 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Query
-      <button class="mantine-focus-auto mantine-active c_0 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_1 m_10 mantine-Button-label">
+          <span class="c_2 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
@@ -404,14 +404,14 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Settings
-      <button class="mantine-focus-auto mantine-active c_0 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_1 m_10 mantine-Button-label">
+          <span class="c_2 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
@@ -429,14 +429,14 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Results
-      <button class="mantine-focus-auto mantine-active c_0 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_1 m_10 mantine-Button-label">
+          <span class="c_2 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
@@ -454,14 +454,14 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Editable Keys
-      <button class="mantine-focus-auto mantine-active c_0 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_1 m_10 mantine-Button-label">
+          <span class="c_2 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
@@ -479,14 +479,14 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Access
-      <button class="mantine-focus-auto mantine-active c_0 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_1 m_10 mantine-Button-label">
+          <span class="c_2 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
