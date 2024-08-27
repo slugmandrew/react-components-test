@@ -1,6 +1,4 @@
 .root {
-  composes: animate from "../../../global/animation.module.css";
-
   /* Get rid of the gray container that houses the buttons */
   background-color: light-dark(transparent, transparent) !important;
   /* Remove the padding */
@@ -10,11 +8,14 @@
 }
 
 .label {
+  composes: animate from "../../../global/animation.module.css";
+
   /* Unselected buttons appear the same as outline buttons */
-  border: 1px solid var(--solid-purple-color);
+  border: light-dark(1px solid var(--solid-purple-color), 1px solid var(--solid-purple-color-dark)) !important;
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
 
   &[data-active="true"] {
+    border: 1px solid var(--solid-purple-color) !important;
     color: light-dark(var(--mantine-color-white), var(--mantine-color-white)) !important;
     &:hover {
       background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark)) !important;
@@ -27,6 +28,7 @@
 
   &[data-disabled="true"] {
     border: none;
+    color: var(--disabled-color) !important;
 
     &:hover {
       background-color: light-dark(unset, unset) !important;
@@ -36,9 +38,8 @@
 
 .indicator {
   /* Selected button is the standard solid purple */
-  background-color: light-dark(var(--solid-purple-color), var(--solid-purple-color-dark)) !important;
+  background-color: var(--solid-purple-color) !important;
 
   /* Customise transition */
-  transition-duration: 0.2s;
   transition-timing-function: step-start;
 }

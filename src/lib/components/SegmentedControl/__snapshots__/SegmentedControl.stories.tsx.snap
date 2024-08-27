@@ -1,15 +1,15 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Mantine/SegmentedControl Default smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="md"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px; transition-duration: 0ms;"
         data-initialized="true"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px;"
   >
   </span>
   <div class="m_3 mantine-SegmentedControl-control"
@@ -17,13 +17,13 @@ exports[`Mantine/SegmentedControl Default smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-hxd87fsv9"
+           name="mantine-r0c9dpxl3"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -35,12 +35,12 @@ exports[`Mantine/SegmentedControl Default smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-hxd87fsv9"
+           name="mantine-r0c9dpxl3"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -51,12 +51,12 @@ exports[`Mantine/SegmentedControl Default smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-hxd87fsv9"
+           name="mantine-r0c9dpxl3"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -68,16 +68,16 @@ exports[`Mantine/SegmentedControl Default smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl Disabled smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="md"
      role="radiogroup"
      data-disabled="true"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
         data-initialized="true"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 59.125px; height: 38.7969px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px; transition-duration: 0ms;"
   >
   </span>
   <div class="m_3 mantine-SegmentedControl-control"
@@ -86,13 +86,13 @@ exports[`Mantine/SegmentedControl Disabled smoke-test 1`] = `
     <input class="m_4 mantine-SegmentedControl-input"
            disabled
            type="radio"
-           name="mantine-fpujkasfo"
+           name="mantine-afh160cgr"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-disabled="true"
            for="mantine-0"
     >
@@ -105,12 +105,12 @@ exports[`Mantine/SegmentedControl Disabled smoke-test 1`] = `
     <input class="m_4 mantine-SegmentedControl-input"
            disabled
            type="radio"
-           name="mantine-fpujkasfo"
+           name="mantine-afh160cgr"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-disabled="true"
            for="mantine-1"
     >
@@ -123,12 +123,12 @@ exports[`Mantine/SegmentedControl Disabled smoke-test 1`] = `
     <input class="m_4 mantine-SegmentedControl-input"
            disabled
            type="radio"
-           name="mantine-fpujkasfo"
+           name="mantine-afh160cgr"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-disabled="true"
            for="mantine-2"
     >
@@ -141,15 +141,15 @@ exports[`Mantine/SegmentedControl Disabled smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl ExtraLarge smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="xl"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-xl); --sc-font-size: var(--mantine-font-size-xl);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 80.9062px; height: 57px; transition-duration: 0ms;"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
         data-initialized="true"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 80.9062px; height: 57px;"
   >
   </span>
   <div class="m_3 mantine-SegmentedControl-control"
@@ -157,13 +157,13 @@ exports[`Mantine/SegmentedControl ExtraLarge smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qkn5c93j3"
+           name="mantine-dgky9iden"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -175,12 +175,12 @@ exports[`Mantine/SegmentedControl ExtraLarge smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qkn5c93j3"
+           name="mantine-dgky9iden"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -191,12 +191,12 @@ exports[`Mantine/SegmentedControl ExtraLarge smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qkn5c93j3"
+           name="mantine-dgky9iden"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -208,13 +208,13 @@ exports[`Mantine/SegmentedControl ExtraLarge smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl ExtraSmall smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="xs"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-xs); --sc-font-size: var(--mantine-font-size-xs);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
         style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 37.3438px; height: 26.5938px; transition-duration: 0ms;"
         data-initialized="true"
   >
@@ -224,13 +224,13 @@ exports[`Mantine/SegmentedControl ExtraSmall smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qviwneke1"
+           name="mantine-sie2lhy82"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -242,12 +242,12 @@ exports[`Mantine/SegmentedControl ExtraSmall smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qviwneke1"
+           name="mantine-sie2lhy82"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -258,12 +258,12 @@ exports[`Mantine/SegmentedControl ExtraSmall smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qviwneke1"
+           name="mantine-sie2lhy82"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -275,16 +275,16 @@ exports[`Mantine/SegmentedControl ExtraSmall smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl FullWidth smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="md"
      data-full-width="true"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
         data-initialized="true"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 405.328px; height: 40.7969px; transition-duration: 0ms;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 405.328px; height: 40.7969px;"
   >
   </span>
   <div class="m_3 mantine-SegmentedControl-control"
@@ -292,13 +292,13 @@ exports[`Mantine/SegmentedControl FullWidth smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-6b6ixc9ax"
+           name="mantine-5r3io56bg"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -310,12 +310,12 @@ exports[`Mantine/SegmentedControl FullWidth smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-6b6ixc9ax"
+           name="mantine-5r3io56bg"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -326,12 +326,12 @@ exports[`Mantine/SegmentedControl FullWidth smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-6b6ixc9ax"
+           name="mantine-5r3io56bg"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -343,15 +343,15 @@ exports[`Mantine/SegmentedControl FullWidth smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl Large smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="lg"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-lg); --sc-font-size: var(--mantine-font-size-lg);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        data-initialized="true"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
         style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 69.0156px; height: 47.8906px;"
+        data-initialized="true"
   >
   </span>
   <div class="m_3 mantine-SegmentedControl-control"
@@ -359,13 +359,13 @@ exports[`Mantine/SegmentedControl Large smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-nndnvi17r"
+           name="mantine-mz7x0xmr6"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -377,12 +377,12 @@ exports[`Mantine/SegmentedControl Large smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-nndnvi17r"
+           name="mantine-mz7x0xmr6"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -393,12 +393,12 @@ exports[`Mantine/SegmentedControl Large smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-nndnvi17r"
+           name="mantine-mz7x0xmr6"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -410,13 +410,13 @@ exports[`Mantine/SegmentedControl Large smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl Medium smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="md"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
         style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px; transition-duration: 0ms;"
         data-initialized="true"
   >
@@ -426,13 +426,13 @@ exports[`Mantine/SegmentedControl Medium smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-w2uluu1fe"
+           name="mantine-brbitdi8o"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -444,12 +444,12 @@ exports[`Mantine/SegmentedControl Medium smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-w2uluu1fe"
+           name="mantine-brbitdi8o"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -460,12 +460,12 @@ exports[`Mantine/SegmentedControl Medium smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-w2uluu1fe"
+           name="mantine-brbitdi8o"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -477,27 +477,27 @@ exports[`Mantine/SegmentedControl Medium smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl PartlyDisabled smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="md"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(77.125px); width: 60.0625px; height: 40.7969px; transition-duration: 0ms;"
         data-initialized="true"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(75.125px); width: 60.0625px; height: 40.7969px; transition-duration: 0ms;"
   >
   </span>
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            disabled
            type="radio"
-           name="mantine-d2ql47ak1"
+           name="mantine-bnfzr1hms"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-disabled="true"
            for="mantine-0"
     >
@@ -511,13 +511,13 @@ exports[`Mantine/SegmentedControl PartlyDisabled smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-d2ql47ak1"
+           name="mantine-bnfzr1hms"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-1"
     >
@@ -530,12 +530,12 @@ exports[`Mantine/SegmentedControl PartlyDisabled smoke-test 1`] = `
     <input class="m_4 mantine-SegmentedControl-input"
            disabled
            type="radio"
-           name="mantine-d2ql47ak1"
+           name="mantine-bnfzr1hms"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-disabled="true"
            for="mantine-2"
     >
@@ -548,14 +548,14 @@ exports[`Mantine/SegmentedControl PartlyDisabled smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl Small smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="sm"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-sm); --sc-font-size: var(--mantine-font-size-sm);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 49.2344px; height: 33.6875px;"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 49.2344px; height: 33.6875px; transition-duration: 0ms;"
         data-initialized="true"
   >
   </span>
@@ -564,13 +564,13 @@ exports[`Mantine/SegmentedControl Small smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qrmhkp1pw"
+           name="mantine-pnv75nd81"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -582,12 +582,12 @@ exports[`Mantine/SegmentedControl Small smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qrmhkp1pw"
+           name="mantine-pnv75nd81"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -598,12 +598,12 @@ exports[`Mantine/SegmentedControl Small smoke-test 1`] = `
   <div class="m_3 mantine-SegmentedControl-control">
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-qrmhkp1pw"
+           name="mantine-pnv75nd81"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -615,16 +615,16 @@ exports[`Mantine/SegmentedControl Small smoke-test 1`] = `
 `;
 
 exports[`Mantine/SegmentedControl Vertical smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-SegmentedControl-root"
+<div class="c_0 m_0 mantine-SegmentedControl-root"
      data-size="md"
      data-orientation="vertical"
      role="radiogroup"
      data-initialized="true"
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
-  <span class="c_2 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        data-initialized="true"
+  <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
         style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 72.9688px; height: 40.7969px; transition-duration: 0ms;"
+        data-initialized="true"
   >
   </span>
   <div class="m_3 mantine-SegmentedControl-control"
@@ -633,13 +633,13 @@ exports[`Mantine/SegmentedControl Vertical smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-3aqq740y2"
+           name="mantine-xi0andftg"
            id="mantine-0"
            data-focus-ring="auto"
            value="One"
            checked
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            data-active="true"
            for="mantine-0"
     >
@@ -653,12 +653,12 @@ exports[`Mantine/SegmentedControl Vertical smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-3aqq740y2"
+           name="mantine-xi0andftg"
            id="mantine-1"
            data-focus-ring="auto"
            value="Two"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-1"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
@@ -671,12 +671,12 @@ exports[`Mantine/SegmentedControl Vertical smoke-test 1`] = `
   >
     <input class="m_4 mantine-SegmentedControl-input"
            type="radio"
-           name="mantine-3aqq740y2"
+           name="mantine-xi0andftg"
            id="mantine-2"
            data-focus-ring="auto"
            value="Three"
     >
-    <label class="c_3 m_5 mantine-SegmentedControl-label"
+    <label class="c_2 c_3 m_5 mantine-SegmentedControl-label"
            for="mantine-2"
     >
       <span class="m_6 mantine-SegmentedControl-innerLabel">
