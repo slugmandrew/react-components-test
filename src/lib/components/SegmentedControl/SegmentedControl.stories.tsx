@@ -1,5 +1,6 @@
 import { SegmentedControl } from "@mantine/core"
 import { Meta, StoryObj } from "@storybook/react"
+import { expect, waitFor, within } from "@storybook/test"
 
 /**
  * SegmentedControl is showcased here with some simple examples.
@@ -17,6 +18,16 @@ const meta = {
     data: ["One", "Two", "Three"],
   },
   argTypes: {},
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await waitFor(() => {
+      // Hack to ensure the control is initialized and has the correct transition state
+      const radioGroup = canvas.getByRole("radiogroup")
+      expect(radioGroup.getAttribute("data-initialized")).toBe("true")
+      const span = radioGroup.querySelector("span")
+      expect(span).toHaveStyle("transition-duration: 0.2s")
+    })
+  },
 } satisfies Meta<typeof SegmentedControl>
 
 export default meta
@@ -44,8 +55,8 @@ export const Disabled: Story = {
 export const PartlyDisabled: Story = {
   args: {
     data: [
-      { value: "One", label: "One", disabled: true },
-      { value: "Two", label: "Two" },
+      { value: "One", label: "One" },
+      { value: "Two", label: "Two", disabled: true },
       { value: "Three", label: "Three", disabled: true },
     ],
   },

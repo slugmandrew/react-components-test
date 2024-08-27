@@ -1,4 +1,5 @@
 .root {
+  transition: none;
   /* Get rid of the gray container that houses the buttons */
   background-color: light-dark(transparent, transparent) !important;
   /* Remove the padding */
@@ -41,5 +42,6 @@
   background-color: var(--solid-purple-color) !important;
 
   /* Customise transition */
+  transition-duration: 200ms;
   transition-timing-function: step-start;
 }
