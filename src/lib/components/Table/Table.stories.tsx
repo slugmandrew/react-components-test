@@ -276,7 +276,7 @@ export const Sorting: Story = {
 
 type PaginationProps = Pick<TableProps<Person>, "pagination">
 
-const usePaginationState: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
+const usePaginationStateAllData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
   const [state, setState] = useState(initialState)
   const setPaginationState = (updater: Updater<PaginationState>) => {
     const newPagination = typeof updater === "function" ? updater(state) : updater
@@ -286,13 +286,13 @@ const usePaginationState: (initialState: PaginationState) => PaginationProps = (
   return { pagination: { state, setPaginationState, fullResultCount: allPeople.length, manualPagination: false } }
 }
 
-const TableWithPagination: FC<TableProps<Person>> = (args) => {
-  const { pagination } = usePaginationState({ pageIndex: 0, pageSize: 5 })
+const TableWithPaginationAllData: FC<TableProps<Person>> = (args) => {
+  const { pagination } = usePaginationStateAllData({ pageIndex: 0, pageSize: 10 })
   return <Table<Person> {...args} pagination={pagination} />
 }
 
 export const Pagination: Story = {
-  render: (args) => <TableWithPagination {...args} />,
+  render: (args) => <TableWithPaginationAllData {...args} />,
   args: {
     columns: allColumns,
     data: allPeople,
@@ -302,7 +302,7 @@ export const Pagination: Story = {
     // get all rows
     let rows = canvas.getAllByRole("row")
     // check that 100 rows are rendered (includes the header row)
-    expect(rows).toHaveLength(6)
+    expect(rows).toHaveLength(11)
     // check for "Name" and "Date of Birth" columns
     const nameHeader = canvas.getByText("Name")
     expect(nameHeader).toBeInTheDocument()
@@ -314,17 +314,17 @@ export const Pagination: Story = {
     // click the next page button
     const nextPageButton = canvas.getByRole("button", { name: "Go to next page" })
     await userEvent.click(nextPageButton)
-    // get first row and check it's Dr. Willie Shanahan
+    // get first row and check it's Vivian Swift
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Dr. Willie Shanahan")
-    expect(rows[1]).toHaveTextContent("24 Oct 1959")
+    expect(rows[1]).toHaveTextContent("Vivian Swift")
+    expect(rows[1]).toHaveTextContent("09 Nov 1943")
     // click the last page button
     const lastPageButton = canvas.getByRole("button", { name: "Go to last page" })
     await userEvent.click(lastPageButton)
-    // get first row and check it's Rodney Pagac
+    // get first row and check it's Walter Bode
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Rodney Pagac")
-    expect(rows[1]).toHaveTextContent("17 Nov 1970")
+    expect(rows[1]).toHaveTextContent("Walter Bode")
+    expect(rows[1]).toHaveTextContent("15 Apr 1995")
     // click the first page button
     const firstPageButton = canvas.getByRole("button", { name: "Go to first page" })
     await userEvent.click(firstPageButton)
@@ -337,6 +337,30 @@ export const Pagination: Story = {
     // in a portal. We might need to roll our own combobox if we want better control here.
     // const pageSelect = canvas.getByRole("textbox", { name: "Select page" })
     // await userEvent.click(pageSelect)
+  },
+}
+
+// A bit of duplication here but lesser of two evils
+const usePaginationStateSomeData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
+  const [state, setState] = useState(initialState)
+  const setPaginationState = (updater: Updater<PaginationState>) => {
+    const newPagination = typeof updater === "function" ? updater(state) : updater
+    console.debug("Setting table pagination from", state, "to", newPagination)
+    setState(newPagination)
+  }
+  return { pagination: { state, setPaginationState, fullResultCount: somePeople.length, manualPagination: false } }
+}
+
+const TableWithPaginationSomeData: FC<TableProps<Person>> = (args) => {
+  const { pagination } = usePaginationStateSomeData({ pageIndex: 0, pageSize: 10 })
+  return <Table<Person> {...args} pagination={pagination} />
+}
+
+export const PaginationSmallDataSet: Story = {
+  render: (args) => <TableWithPaginationSomeData {...args} />,
+  args: {
+    columns: allColumns,
+    data: somePeople,
   },
 }
 
@@ -429,7 +453,7 @@ export const CustomSpacing: Story = {
 
 const TableWithEverything: FC<TableProps<Person>> = (args) => {
   const { sorting } = useSortingState([{ id: "age", desc: true }])
-  const { pagination } = usePaginationState({ pageIndex: 0, pageSize: 5 })
+  const { pagination } = usePaginationStateAllData({ pageIndex: 0, pageSize: 5 })
   const { selection } = useSelectionState()
   const { visibility } = useVisibilityState()
   const caption = selection?.state ? `${Object.keys(selection.state).length} rows selected` : "No rows selected"

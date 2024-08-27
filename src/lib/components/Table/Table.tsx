@@ -74,17 +74,6 @@ export type TableProps<T> = {
   stickyHeader: boolean
 }
 
-// Ensures the cell content never wraps onto multiple lines
-const InternalCellDiv: FC<{ children: ReactNode; style?: CSSProperties; onClick?: (event: unknown) => void }> = ({ children, style, onClick }) => {
-  const defaultStyle = { width: "max-content" }
-  const combinedStyle = { ...defaultStyle, ...style }
-  return (
-    <div style={combinedStyle} onClick={onClick}>
-      {children}
-    </div>
-  )
-}
-
 /**
  * A generic table component that uses the Mantine Table component with Tanstack Table. The table requires a type T of data to display.
  *
@@ -359,7 +348,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
       <Text>
         Showing{" "}
         <Text span fw={700}>
-          {pageSize} of {fullResultCount}{" "}
+          {Math.min(pageSize, fullResultCount)} of {fullResultCount}{" "}
         </Text>{" "}
         results
       </Text>
