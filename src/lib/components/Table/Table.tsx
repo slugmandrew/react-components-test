@@ -13,14 +13,13 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, Menu, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
+import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
 import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
-import { Select } from "../Select/Select"
 
 type TablePaginationProps = {
   state: PaginationState
@@ -166,7 +165,7 @@ export const Table = <T,>({
             {table.getHeaderGroups().map((headerGroup, index) => (
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
                 {headerGroup.headers.map((header, index) => (
-                  <MantineTable.Th key={`${header.id}-${index}`}>
+                  <MantineTable.Th key={`${header.id}-${index}`} colSpan={header.colSpan}>
                     {/* If sorting has been passed in, we render a sortable column */}
                     {sorting ? (
                       <InternalCellDiv style={{ cursor: "pointer" }} onClick={header.column.getToggleSortingHandler()}>
@@ -198,7 +197,7 @@ export const Table = <T,>({
             ) : (
               // Print the table data
               table.getRowModel().rows.map((row, index) => (
-                <MantineTable.Tr key={`${row.id}-${index}`} bg={selection && row.getIsSelected() ? "var(--mantine-color-gray-1)" : undefined}>
+                <MantineTable.Tr key={`${row.id}-${index}`} data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => (
                     <MantineTable.Td key={`${cell.id}-${index}`}>
                       <InternalCellDiv>{flexRender(cell.column.columnDef.cell, cell.getContext())}</InternalCellDiv>

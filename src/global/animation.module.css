@@ -1,0 +1,5 @@
+.animate {
+  transition:
+    border-color 250ms ease,
+    background-color 250ms ease;
+}

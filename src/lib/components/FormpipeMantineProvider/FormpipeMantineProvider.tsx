@@ -7,8 +7,11 @@ import {
   FileInput,
   MantineProvider,
   MantineThemeOverride,
+  MultiSelect,
   NumberInput,
   PasswordInput,
+  SegmentedControl,
+  Select,
   Textarea,
   TextInput,
 } from "@mantine/core"
@@ -20,7 +23,9 @@ import actionIconClasses from "./ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
 import inputClasses from "./Input.module.css"
 import datePickerClasses from "./DatePicker.module.css"
-import "../../../global/global.module.css"
+import segmentedControlClasses from "./SegmentedControl.module.css"
+import selectClasses from "./Select.module.css"
+import "../../../global/global.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
@@ -61,7 +66,7 @@ const formpipeTheme: MantineThemeOverride = {
     md: "1rem",
     lg: "2rem",
     xl: "4rem",
-    xxl: "8rem", // adding a new spacing size, which better matches our design system
+    xxl: "8rem",
   },
   defaultRadius: "sm", // 4px
   white: "#fff",
@@ -119,6 +124,13 @@ const formpipeTheme: MantineThemeOverride = {
         },
       },
     },
+    SegmentedControl: SegmentedControl.extend({
+      classNames: segmentedControlClasses,
+      defaultProps: {
+        withItemsBorders: false,
+        size: "md",
+      },
+    }),
     TextInput: TextInput.extend({
       classNames: inputClasses,
     }),
@@ -168,6 +180,20 @@ const formpipeTheme: MantineThemeOverride = {
         submitButtonProps: {
           variant: "outline",
         },
+      },
+    }),
+    Select: Select.extend({
+      classNames: selectClasses,
+      defaultProps: {
+        rightSection: <Icon name="angle-down" />,
+        checkIconPosition: "right",
+      },
+    }),
+    MultiSelect: MultiSelect.extend({
+      classNames: selectClasses,
+      defaultProps: {
+        rightSection: <Icon name="angle-down" />,
+        checkIconPosition: "right",
       },
     }),
   },

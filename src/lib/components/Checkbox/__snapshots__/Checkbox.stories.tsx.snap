@@ -1,18 +1,20 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Mantine/Checkbox Checked smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        data-checked="true"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
                checked
@@ -21,7 +23,7 @@ exports[`Mantine/Checkbox Checked smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -33,7 +35,7 @@ exports[`Mantine/Checkbox Checked smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
+      <div class="m_7 mantine-Checkbox-labelWrapper">
       </div>
     </div>
   </div>
@@ -41,17 +43,19 @@ exports[`Mantine/Checkbox Checked smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox Default smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -59,7 +63,7 @@ exports[`Mantine/Checkbox Default smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -71,7 +75,7 @@ exports[`Mantine/Checkbox Default smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
+      <div class="m_7 mantine-Checkbox-labelWrapper">
       </div>
     </div>
   </div>
@@ -79,17 +83,19 @@ exports[`Mantine/Checkbox Default smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox Disabled smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                disabled
                type="checkbox"
@@ -98,7 +104,7 @@ exports[`Mantine/Checkbox Disabled smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -110,7 +116,7 @@ exports[`Mantine/Checkbox Disabled smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper"
+      <div class="m_7 mantine-Checkbox-labelWrapper"
            data-disabled="true"
       >
       </div>
@@ -120,17 +126,19 @@ exports[`Mantine/Checkbox Disabled smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox ExtraLarge smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="xl"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-xl); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xl); --label-lh: var(--label-lh-xl);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -138,7 +146,7 @@ exports[`Mantine/Checkbox ExtraLarge smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -150,13 +158,13 @@ exports[`Mantine/Checkbox ExtraLarge smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Extra Large Checkbox
         </label>
-        <p class="c_3 m_8 mantine-Checkbox-description m_9 mantine-InputWrapper-description"
+        <p class="c_3 m_9 mantine-Checkbox-description m_10 mantine-InputWrapper-description"
            data-size="xl"
            style="--input-description-size: calc(var(--mantine-font-size-xl) - calc(0.125rem * var(--mantine-scale)));"
         >
@@ -169,17 +177,19 @@ exports[`Mantine/Checkbox ExtraLarge smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox ExtraSmall smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="xs"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-xs); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-xs); --label-lh: var(--label-lh-xs);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -187,7 +197,7 @@ exports[`Mantine/Checkbox ExtraSmall smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -199,13 +209,13 @@ exports[`Mantine/Checkbox ExtraSmall smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Extra Small Checkbox
         </label>
-        <p class="c_3 m_8 mantine-Checkbox-description m_9 mantine-InputWrapper-description"
+        <p class="c_3 m_9 mantine-Checkbox-description m_10 mantine-InputWrapper-description"
            data-size="xs"
            style="--input-description-size: calc(var(--mantine-font-size-xs) - calc(0.125rem * var(--mantine-scale)));"
         >
@@ -218,17 +228,19 @@ exports[`Mantine/Checkbox ExtraSmall smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox Indeterminate smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                data-indeterminate="true"
                id="mantine-0"
                type="checkbox"
@@ -237,7 +249,7 @@ exports[`Mantine/Checkbox Indeterminate smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="dash"
-             class="svg-inline--fa fa-dash c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-dash c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 512 512"
@@ -249,7 +261,7 @@ exports[`Mantine/Checkbox Indeterminate smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
+      <div class="m_7 mantine-Checkbox-labelWrapper">
       </div>
     </div>
   </div>
@@ -257,17 +269,19 @@ exports[`Mantine/Checkbox Indeterminate smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox Large smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="lg"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-lg); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-lg); --label-lh: var(--label-lh-lg);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -275,7 +289,7 @@ exports[`Mantine/Checkbox Large smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -287,13 +301,13 @@ exports[`Mantine/Checkbox Large smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Large Checkbox
         </label>
-        <p class="c_3 m_8 mantine-Checkbox-description m_9 mantine-InputWrapper-description"
+        <p class="c_3 m_9 mantine-Checkbox-description m_10 mantine-InputWrapper-description"
            data-size="lg"
            style="--input-description-size: calc(var(--mantine-font-size-lg) - calc(0.125rem * var(--mantine-scale)));"
         >
@@ -306,17 +320,19 @@ exports[`Mantine/Checkbox Large smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox Medium smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="md"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-md); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-md); --label-lh: var(--label-lh-md);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -324,7 +340,7 @@ exports[`Mantine/Checkbox Medium smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -336,13 +352,13 @@ exports[`Mantine/Checkbox Medium smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Medium Checkbox
         </label>
-        <p class="c_3 m_8 mantine-Checkbox-description m_9 mantine-InputWrapper-description"
+        <p class="c_3 m_9 mantine-Checkbox-description m_10 mantine-InputWrapper-description"
            data-size="md"
            style="--input-description-size: calc(var(--mantine-font-size-md) - calc(0.125rem * var(--mantine-scale)));"
         >
@@ -355,17 +371,19 @@ exports[`Mantine/Checkbox Medium smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox Small smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -373,7 +391,7 @@ exports[`Mantine/Checkbox Small smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -385,13 +403,13 @@ exports[`Mantine/Checkbox Small smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Small Checkbox
         </label>
-        <p class="c_3 m_8 mantine-Checkbox-description m_9 mantine-InputWrapper-description"
+        <p class="c_3 m_9 mantine-Checkbox-description m_10 mantine-InputWrapper-description"
            data-size="sm"
            style="--input-description-size: calc(var(--mantine-font-size-sm) - calc(0.125rem * var(--mantine-scale)));"
         >
@@ -404,17 +422,19 @@ exports[`Mantine/Checkbox Small smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox WithDescription smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -422,7 +442,7 @@ exports[`Mantine/Checkbox WithDescription smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -434,13 +454,13 @@ exports[`Mantine/Checkbox WithDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Checkbox
         </label>
-        <p class="c_3 m_8 mantine-Checkbox-description m_9 mantine-InputWrapper-description"
+        <p class="c_3 m_9 mantine-Checkbox-description m_10 mantine-InputWrapper-description"
            data-size="sm"
            style="--input-description-size: calc(var(--mantine-font-size-sm) - calc(0.125rem * var(--mantine-scale)));"
         >
@@ -453,17 +473,19 @@ exports[`Mantine/Checkbox WithDescription smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox WithError smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                data-error="true"
                id="mantine-0"
                type="checkbox"
@@ -472,7 +494,7 @@ exports[`Mantine/Checkbox WithError smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -484,13 +506,13 @@ exports[`Mantine/Checkbox WithError smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Checkbox
         </label>
-        <p class="c_3 m_8 mantine-Checkbox-error m_9 mantine-InputWrapper-error"
+        <p class="c_3 m_9 mantine-Checkbox-error m_10 mantine-InputWrapper-error"
            data-size="sm"
            style="--input-error-size: calc(var(--mantine-font-size-sm) - calc(0.125rem * var(--mantine-scale)));"
         >
@@ -503,17 +525,19 @@ exports[`Mantine/Checkbox WithError smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox WithLabel smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="right"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="right"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -521,7 +545,7 @@ exports[`Mantine/Checkbox WithLabel smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -533,8 +557,8 @@ exports[`Mantine/Checkbox WithLabel smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Checkbox
@@ -546,17 +570,19 @@ exports[`Mantine/Checkbox WithLabel smoke-test 1`] = `
 `;
 
 exports[`Mantine/Checkbox WithLabelLeft smoke-test 1`] = `
-<div style="margin: 10px;">
-  <div class="c_0 c_0 m_0 mantine-Checkbox-root m_1 mantine-Checkbox-root"
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="margin: var(--mantine-spacing-xs);"
+>
+  <div class="c_0 c_0 m_1 mantine-Checkbox-root m_2 mantine-Checkbox-root"
        data-size="sm"
        data-label-position="left"
        style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
   >
-    <div class="m_2 mantine-Checkbox-body">
-      <div class="m_3 mantine-Checkbox-inner"
+    <div class="m_3 mantine-Checkbox-body">
+      <div class="m_4 mantine-Checkbox-inner"
            data-label-position="left"
       >
-        <input class="mantine-focus-auto c_1 m_4 mantine-Checkbox-input"
+        <input class="mantine-focus-auto c_1 m_5 mantine-Checkbox-input"
                id="mantine-0"
                type="checkbox"
         >
@@ -564,7 +590,7 @@ exports[`Mantine/Checkbox WithLabelLeft smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="check"
-             class="svg-inline--fa fa-check c_2 m_5 mantine-Checkbox-icon"
+             class="svg-inline--fa fa-check c_2 m_6 mantine-Checkbox-icon"
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -576,8 +602,8 @@ exports[`Mantine/Checkbox WithLabelLeft smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="m_6 mantine-Checkbox-labelWrapper">
-        <label class="m_7 mantine-Checkbox-label"
+      <div class="m_7 mantine-Checkbox-labelWrapper">
+        <label class="m_8 mantine-Checkbox-label"
                for="mantine-0"
         >
           Formpipe Checkbox

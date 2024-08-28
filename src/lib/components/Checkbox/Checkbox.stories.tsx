@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { Checkbox } from "@mantine/core"
+import { Checkbox, Flex } from "@mantine/core"
 
 /**
  * Checkbox is showcased here with some simple examples.
@@ -25,9 +25,9 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ margin: 10 }}>
+      <Flex m={"xs"}>
         <Story />
-      </div>
+      </Flex>
     ),
   ],
 } satisfies Meta<typeof Checkbox>

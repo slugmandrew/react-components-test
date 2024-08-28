@@ -1,6 +1,6 @@
 /* This file sets global CSS and makes CSS variables globally available */
 
-body {
+:root {
   /* Styles scrollbars globally */
 
   /* Width */

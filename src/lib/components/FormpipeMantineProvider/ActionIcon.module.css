@@ -1,4 +1,6 @@
 .root {
+  composes: animate from "../../../global/animation.module.css";
+
   &[data-variant="filled"] {
     background-color: var(--solid-purple-color);
 

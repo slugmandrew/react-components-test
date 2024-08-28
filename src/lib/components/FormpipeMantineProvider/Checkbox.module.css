@@ -13,6 +13,12 @@
   border-radius: 2px;
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-black)) !important;
   border-color: light-dark(var(--outline-color-light), var(--outline-color-dark)) !important;
+
+  &:disabled {
+    /*background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));*/
+    border-color: var(--disabled-color) !important;
+    /*border: none;*/
+  }
 }
 
 .icon {
@@ -26,4 +32,7 @@
 
 .error {
   color: light-dark(var(--error-text-light), var(--error-text-dark)) !important;
+}
+
+.indicator {
 }

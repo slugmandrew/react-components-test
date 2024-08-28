@@ -1,4 +1,6 @@
 .root {
+  composes: animate from "../../../global/animation.module.css";
+
   /* Main button variants, which are deliberately restrictive */
 
   &[data-variant="filled"] {

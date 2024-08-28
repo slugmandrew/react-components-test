@@ -1,5 +1,5 @@
 /** The jest-serializer-html package is available as a dependency of the test-runner */
-const jestSerializerHtml = require('jest-serializer-html')
+const jestSerializerHtml = require("jest-serializer-html")
 
 /** Local interface for specifying pattern checking properties */
 interface IPatternCheckItem {
@@ -35,59 +35,62 @@ module.exports = {
 const replaceDynamicIDsAndClassNames = (markup: string): string => {
   /** Define our class name pattern checks */
   const classNameChecks: IPatternCheckItem[] = [
-    { match: "m_", matchCount: 0, },                /** Mantine dynamic class names */
-    { match: "__m__-", matchCount: 0, },            /** Mantine dynamic class names */
-    { match: /_([a-zA-Z0-9])+_/g, matchCount: 0, }, /** CSS Module dynamic class names */
-    { match: "sc-", matchCount: 0, },               /** Styled Components dynamic class names */
+    { match: "m_", matchCount: 0 } /** Mantine dynamic class names */,
+    { match: "__m__-", matchCount: 0 } /** Mantine dynamic class names */,
+    { match: /_([a-zA-Z0-9])+_/g, matchCount: 0 } /** CSS Module dynamic class names */,
+    { match: "sc-", matchCount: 0 } /** Styled Components dynamic class names */,
   ]
 
   /** Define our ID name pattern checks */
-  const idChecks: IPatternCheckItem[] = [
-    { match: "mantine-", matchCount: 0, } /** Mantine dynamic ID names */
-  ]
+  const idChecks: IPatternCheckItem[] = [{ match: "mantine-", matchCount: 0 } /** Mantine dynamic ID names */]
 
   /** Keep track of ID and class names we've already seen */
   const classNameMap: Record<string, string> = {}
   const idMap: Record<string, string> = {}
 
-  return removeMantineStyleTags(markup)
-    /** Cycle through classes and replace matching patterns */
-    .replace(/class="([\w-\s]+)"/g, (match, classNames: string) => {
-      return `class="${replaceDynamicNames(classNames, classNameMap, classNameChecks)}"`
-    })
-    /** Cycle through IDs and replace matching patterns */
-    .replace(/id="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `id="${replaceDynamicNames(idNames, idMap, idChecks)}"`
-    })
-    .replace(/for="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `for="${replaceDynamicNames(idNames, idMap, idChecks)}"`
-    })
-    .replace(/aria-describedby="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `aria-describedby="${replaceDynamicNames(idNames, idMap, idChecks)}"`
-    })
-    .replace(/aria-labelledby="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `aria-labelledby="${replaceDynamicNames(idNames, idMap, idChecks)}"`
-    })
-    .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
-      return `aria-controls="${replaceDynamicNames(idNames, idMap, idChecks)}"`
-    })
+  return (
+    removeMantineStyleTags(markup)
+      /** Cycle through classes and replace matching patterns */
+      .replace(/class="([\w-\s]+)"/g, (match, classNames: string) => {
+        return `class="${replaceDynamicNames(classNames, classNameMap, classNameChecks)}"`
+      })
+      /** Cycle through IDs and replace matching patterns */
+      .replace(/id="([\w-\s]+)"/g, (match, idNames: string) => {
+        return `id="${replaceDynamicNames(idNames, idMap, idChecks)}"`
+      })
+      .replace(/name="([\w-\s]+)"/g, (match, idNames: string) => {
+        return `name="${replaceDynamicNames(idNames, idMap, idChecks)}"`
+      })
+      .replace(/for="([\w-\s]+)"/g, (match, idNames: string) => {
+        return `for="${replaceDynamicNames(idNames, idMap, idChecks)}"`
+      })
+      .replace(/aria-describedby="([\w-\s]+)"/g, (match, idNames: string) => {
+        return `aria-describedby="${replaceDynamicNames(idNames, idMap, idChecks)}"`
+      })
+      .replace(/aria-labelledby="([\w-\s]+)"/g, (match, idNames: string) => {
+        return `aria-labelledby="${replaceDynamicNames(idNames, idMap, idChecks)}"`
+      })
+      .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
+        return `aria-controls="${replaceDynamicNames(idNames, idMap, idChecks)}"`
+      })
+  )
 }
 
 /**
  * Helper for replacing all dynamically generated names in string for passed checks
  */
-const replaceDynamicNames = (names: string, nameMap: Record<string, string>, patternChecks: IPatternCheckItem[]) => (
+const replaceDynamicNames = (names: string, nameMap: Record<string, string>, patternChecks: IPatternCheckItem[]) =>
   names
     .split(/\s+/)
     .map((name) => {
       /** First, check if this is a name we've already generated a replacement for */
-      if(Object.keys(nameMap).includes(name)) {
+      if (Object.keys(nameMap).includes(name)) {
         return nameMap[name]
       }
       /** Loop through our defined pattern checks and replace if match */
-      for(let idx = 0; idx < patternChecks.length; idx++) {
+      for (let idx = 0; idx < patternChecks.length; idx++) {
         const match = patternChecks[idx].match
-        if (typeof match === 'string') {
+        if (typeof match === "string") {
           /** Process string comparison */
           if (name.startsWith(match)) {
             nameMap[name] = `${match}${patternChecks[idx].matchCount++}`
@@ -106,7 +109,6 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
       return name
     })
     .join(" ")
-)
 
 /**
  * Helper for removing all Mantine <style> tags from passed markup

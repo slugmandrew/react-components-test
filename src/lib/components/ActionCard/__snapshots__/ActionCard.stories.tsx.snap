@@ -4,7 +4,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
 <div class="m_0 mantine-Group-root"
      style="--group-gap: var(--mantine-spacing-lg); --group-align: center; --group-justify: left; --group-wrap: wrap;"
 >
-  <div class="c_0 c_1 m_1 mantine-Card-root m_2 mantine-Paper-root"
+  <div class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
   >
     <div class="m_3 mantine-Stack-root"
@@ -13,7 +13,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       <div class="m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_2 m_4 mantine-Title-root"
+        <h3 class="c_3 m_4 mantine-Title-root"
             data-order="3"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
@@ -35,10 +35,10 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="c_3 m_0 mantine-Group-root"
+      <div class="c_4 m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
           More Info
         </p>
         <svg aria-hidden="true"
@@ -59,7 +59,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       </div>
     </div>
   </div>
-  <div class="c_5 c_1 m_1 mantine-Card-root m_2 mantine-Paper-root"
+  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
   >
     <div class="m_3 mantine-Stack-root"
@@ -68,7 +68,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       <div class="m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_2 m_4 mantine-Title-root"
+        <h3 class="c_3 m_4 mantine-Title-root"
             data-order="3"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
@@ -90,10 +90,10 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="c_3 m_0 mantine-Group-root"
+      <div class="c_4 m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
           More Info
         </p>
         <svg aria-hidden="true"
@@ -114,7 +114,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       </div>
     </div>
   </div>
-  <div class="c_6 c_1 m_1 mantine-Card-root m_2 mantine-Paper-root"
+  <div class="c_7 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
   >
     <div class="m_3 mantine-Stack-root"
@@ -123,7 +123,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       <div class="m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_2 m_4 mantine-Title-root"
+        <h3 class="c_3 m_4 mantine-Title-root"
             data-order="3"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
@@ -147,7 +147,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       </div>
     </div>
   </div>
-  <div class="c_5 c_1 m_1 mantine-Card-root m_2 mantine-Paper-root"
+  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
   >
     <div class="m_3 mantine-Stack-root"
@@ -156,17 +156,17 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       <div class="m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_2 m_4 mantine-Title-root"
+        <h3 class="c_3 m_4 mantine-Title-root"
             data-order="3"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Editable Search
         </h3>
       </div>
-      <div class="c_3 m_0 mantine-Group-root"
+      <div class="c_4 m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
           More Info
         </p>
         <svg aria-hidden="true"
@@ -187,7 +187,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       </div>
     </div>
   </div>
-  <div class="c_5 c_1 m_1 mantine-Card-root m_2 mantine-Paper-root"
+  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
   >
     <div class="m_3 mantine-Stack-root"
@@ -196,7 +196,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       <div class="m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_2 m_4 mantine-Title-root"
+        <h3 class="c_3 m_4 mantine-Title-root"
             data-order="3"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
@@ -218,16 +218,16 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="c_3 m_0 mantine-Group-root"
+      <div class="c_4 m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
           More Info
         </p>
       </div>
     </div>
   </div>
-  <div class="c_5 c_1 m_1 mantine-Card-root m_2 mantine-Paper-root"
+  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
   >
     <div class="m_3 mantine-Stack-root"
@@ -236,7 +236,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       <div class="m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_2 m_4 mantine-Title-root"
+        <h3 class="c_3 m_4 mantine-Title-root"
             data-order="3"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
@@ -258,10 +258,10 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="c_3 m_0 mantine-Group-root"
+      <div class="c_4 m_0 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
           More Info
         </p>
         <svg aria-hidden="true"
@@ -286,7 +286,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -295,7 +295,7 @@ exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -322,7 +322,7 @@ exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -331,7 +331,7 @@ exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -353,10 +353,10 @@ exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
         </path>
       </svg>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
         More Info
       </p>
       <svg aria-hidden="true"
@@ -380,7 +380,7 @@ exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -389,7 +389,7 @@ exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -411,10 +411,10 @@ exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
         </path>
       </svg>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
         You can click this card to perform a search, or click the icon to edit the search
       </p>
       <svg aria-hidden="true"
@@ -438,7 +438,7 @@ exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -447,7 +447,7 @@ exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -469,10 +469,10 @@ exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
         </path>
       </svg>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
         More Info
       </p>
       <svg aria-hidden="true"
@@ -496,7 +496,7 @@ exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -505,7 +505,7 @@ exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -527,10 +527,10 @@ exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
         </path>
       </svg>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
       </p>
     </div>
   </div>
@@ -538,7 +538,7 @@ exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard NoPrimaryAction play-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -547,17 +547,17 @@ exports[`Formpipe/ActionCard NoPrimaryAction play-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
         Editable Search
       </h3>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
         More Info
       </p>
       <svg aria-hidden="true"
@@ -581,7 +581,7 @@ exports[`Formpipe/ActionCard NoPrimaryAction play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -590,7 +590,7 @@ exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -612,10 +612,10 @@ exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
         </path>
       </svg>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
         More Info
       </p>
     </div>
@@ -624,7 +624,7 @@ exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -633,7 +633,7 @@ exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -655,10 +655,10 @@ exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
         </path>
       </svg>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
         More Info
       </p>
       <svg aria-hidden="true"
@@ -682,7 +682,7 @@ exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard TruncatedText play-test 1`] = `
-<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
@@ -691,7 +691,7 @@ exports[`Formpipe/ActionCard TruncatedText play-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h3 class="c_2 m_4 mantine-Title-root"
+      <h3 class="c_3 m_4 mantine-Title-root"
           data-order="3"
           style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
       >
@@ -713,10 +713,10 @@ exports[`Formpipe/ActionCard TruncatedText play-test 1`] = `
         </path>
       </svg>
     </div>
-    <div class="c_3 m_3 mantine-Group-root"
+    <div class="c_4 m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto c_4 m_5 mantine-Text-root">
+      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
         More Info
       </p>
       <svg aria-hidden="true"

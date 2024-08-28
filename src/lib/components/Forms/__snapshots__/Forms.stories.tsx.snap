@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Examples/Forms Default smoke-test 1`] = `
-<div style="width: 300px;">
+<div style="width: 20rem;">
   <div class="m_0 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
   >
@@ -165,7 +165,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
         <div data-position="right"
              class="c_2 m_5 mantine-Input-section mantine-PasswordInput-section"
         >
-          <button class="mantine-focus-auto mantine-active c_4 m_14 mantine-PasswordInput-visibilityToggle m_15 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 m_14 mantine-PasswordInput-visibilityToggle m_15 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-hidden="true"
@@ -203,7 +203,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
         <div class="m_17 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; margin-top: var(--mantine-spacing-xs);"
         >
-          <div class="c_5 c_5 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
+          <div class="c_6 c_6 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
                data-size="sm"
                data-label-position="right"
                style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
@@ -212,7 +212,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
               <div class="m_21 mantine-Checkbox-inner"
                    data-label-position="right"
               >
-                <input class="mantine-focus-auto c_6 m_22 mantine-Checkbox-input"
+                <input class="mantine-focus-auto c_7 m_22 mantine-Checkbox-input"
                        id="mantine-9"
                        type="checkbox"
                        value="1"
@@ -221,7 +221,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
                      focusable="false"
                      data-prefix="fasr"
                      data-icon="check"
-                     class="svg-inline--fa fa-check c_7 m_23 mantine-Checkbox-icon"
+                     class="svg-inline--fa fa-check c_8 m_23 mantine-Checkbox-icon"
                      role="img"
                      xmlns="http://www.w3.org/2000/svg"
                      viewbox="0 0 448 512"
@@ -242,7 +242,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
               </div>
             </div>
           </div>
-          <div class="c_5 c_5 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
+          <div class="c_6 c_6 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
                data-size="sm"
                data-label-position="right"
                style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
@@ -251,7 +251,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
               <div class="m_21 mantine-Checkbox-inner"
                    data-label-position="right"
               >
-                <input class="mantine-focus-auto c_6 m_22 mantine-Checkbox-input"
+                <input class="mantine-focus-auto c_7 m_22 mantine-Checkbox-input"
                        id="mantine-10"
                        type="checkbox"
                        value="2"
@@ -260,7 +260,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
                      focusable="false"
                      data-prefix="fasr"
                      data-icon="check"
-                     class="svg-inline--fa fa-check c_7 m_23 mantine-Checkbox-icon"
+                     class="svg-inline--fa fa-check c_8 m_23 mantine-Checkbox-icon"
                      role="img"
                      xmlns="http://www.w3.org/2000/svg"
                      viewbox="0 0 448 512"
@@ -281,7 +281,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
               </div>
             </div>
           </div>
-          <div class="c_5 c_5 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
+          <div class="c_6 c_6 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
                data-size="sm"
                data-label-position="right"
                style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
@@ -290,7 +290,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
               <div class="m_21 mantine-Checkbox-inner"
                    data-label-position="right"
               >
-                <input class="mantine-focus-auto c_6 m_22 mantine-Checkbox-input"
+                <input class="mantine-focus-auto c_7 m_22 mantine-Checkbox-input"
                        id="mantine-11"
                        type="checkbox"
                        value="3"
@@ -299,7 +299,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
                      focusable="false"
                      data-prefix="fasr"
                      data-icon="check"
-                     class="svg-inline--fa fa-check c_7 m_23 mantine-Checkbox-icon"
+                     class="svg-inline--fa fa-check c_8 m_23 mantine-Checkbox-icon"
                      role="img"
                      xmlns="http://www.w3.org/2000/svg"
                      viewbox="0 0 448 512"
@@ -323,10 +323,65 @@ exports[`Examples/Forms Default smoke-test 1`] = `
         </div>
       </div>
     </div>
+    <button class="mantine-focus-auto c_9 c_5 m_26 mantine-CheckboxCard-card m_10 mantine-UnstyledButton-root"
+            data-with-border="true"
+            type="button"
+            role="checkbox"
+            aria-checked="false"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_17 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_6 c_6 m_18 mantine-Checkbox-root m_19 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_20 mantine-Checkbox-body">
+            <div class="m_21 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_7 m_22 mantine-Checkbox-input"
+                     id="mantine-12"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_8 m_23 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_24 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Checkbox Card-CheckboxCard"
+                 class="c_10"
+          >
+            Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_11 m_27 mantine-Text-root">
+            This is a checkbox card
+          </p>
+        </div>
+      </div>
+    </button>
     <div class="m_1 mantine-InputWrapper-root mantine-Textarea-root">
       <label class="c_0 m_2 mantine-InputWrapper-label mantine-Textarea-label"
-             for="mantine-13"
-             id="mantine-12"
+             for="mantine-14"
+             id="mantine-13"
       >
         Text Area
       </label>
@@ -337,15 +392,15 @@ exports[`Examples/Forms Default smoke-test 1`] = `
         <textarea class="c_3 m_6 mantine-Input-input mantine-Textarea-input"
                   data-variant="default"
                   aria-invalid="false"
-                  id="mantine-13"
+                  id="mantine-14"
         >
         </textarea>
       </div>
     </div>
     <div class="m_1 mantine-InputWrapper-root mantine-DatePickerInput-root">
       <label class="c_0 m_2 mantine-InputWrapper-label mantine-DatePickerInput-label"
-             for="mantine-15"
-             id="mantine-14"
+             for="mantine-16"
+             id="mantine-15"
       >
         Date Picker
       </label>
@@ -374,18 +429,17 @@ exports[`Examples/Forms Default smoke-test 1`] = `
             </path>
           </svg>
         </div>
-        <button class="c_3 m_26 m_6 mantine-Input-input mantine-DatePickerInput-input"
+        <button class="c_3 m_28 m_6 mantine-Input-input mantine-DatePickerInput-input"
                 data-variant="default"
-                aria-label="Select date"
                 data-dates-input="true"
                 type="button"
                 aria-haspopup="dialog"
                 aria-expanded="false"
-                aria-controls="mantine-22"
+                aria-controls="mantine-23"
                 aria-invalid="false"
-                id="mantine-15"
+                id="mantine-16"
         >
-          <span class="m_27 mantine-InputPlaceholder-placeholder">
+          <span class="m_29 mantine-InputPlaceholder-placeholder">
             Select date
           </span>
         </button>
@@ -396,8 +450,8 @@ exports[`Examples/Forms Default smoke-test 1`] = `
     >
     <div class="m_1 mantine-InputWrapper-root mantine-TimeInput-root">
       <label class="c_0 m_2 mantine-InputWrapper-label mantine-TimeInput-label"
-             for="mantine-17"
-             id="mantine-16"
+             for="mantine-18"
+             id="mantine-17"
       >
         Time Input
       </label>
@@ -424,19 +478,19 @@ exports[`Examples/Forms Default smoke-test 1`] = `
             </path>
           </svg>
         </div>
-        <input class="c_3 m_28 m_6 mantine-Input-input mantine-TimeInput-input"
+        <input class="c_3 m_30 m_6 mantine-Input-input mantine-TimeInput-input"
                data-variant="default"
                step="60"
                type="time"
                aria-invalid="false"
-               id="mantine-17"
+               id="mantine-18"
         >
       </div>
     </div>
     <div class="m_1 mantine-InputWrapper-root mantine-DateTimePicker-root">
       <label class="c_0 m_2 mantine-InputWrapper-label mantine-DateTimePicker-label"
-             for="mantine-19"
-             id="mantine-18"
+             for="mantine-20"
+             id="mantine-19"
       >
         Date Time Picker
       </label>
@@ -465,18 +519,17 @@ exports[`Examples/Forms Default smoke-test 1`] = `
             </path>
           </svg>
         </div>
-        <button class="c_3 m_26 m_6 mantine-Input-input mantine-DateTimePicker-input"
+        <button class="c_3 m_28 m_6 mantine-Input-input mantine-DateTimePicker-input"
                 data-variant="default"
-                aria-label="Select date and time"
                 data-dates-input="true"
                 type="button"
                 aria-haspopup="dialog"
                 aria-expanded="false"
-                aria-controls="mantine-23"
+                aria-controls="mantine-24"
                 aria-invalid="false"
-                id="mantine-19"
+                id="mantine-20"
         >
-          <span class="m_27 mantine-InputPlaceholder-placeholder">
+          <span class="m_29 mantine-InputPlaceholder-placeholder">
             Select date and time
           </span>
         </button>
@@ -487,8 +540,8 @@ exports[`Examples/Forms Default smoke-test 1`] = `
     >
     <div class="m_1 mantine-InputWrapper-root mantine-FileInput-root">
       <label class="c_0 m_2 mantine-InputWrapper-label mantine-FileInput-label"
-             for="mantine-21"
-             id="mantine-20"
+             for="mantine-22"
+             id="mantine-21"
       >
         File Input
       </label>
@@ -521,9 +574,9 @@ exports[`Examples/Forms Default smoke-test 1`] = `
                 data-variant="default"
                 type="button"
                 aria-invalid="false"
-                id="mantine-21"
+                id="mantine-22"
         >
-          <span class="m_27 mantine-InputPlaceholder-placeholder">
+          <span class="m_29 mantine-InputPlaceholder-placeholder">
             Select file
           </span>
         </button>
