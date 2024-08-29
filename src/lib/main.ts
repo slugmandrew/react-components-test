@@ -1,3 +1,8 @@
+/**
+ * Main entry point for the library. Anything that needs to be exported should be done so here.
+ */
+
+// Components
 export { ActionCard } from "./components/ActionCard/ActionCard"
 export { ActionIcon } from "./components/ActionIcon/ActionIcon"
 export { Button } from "./components/Button/Button"
@@ -12,4 +17,8 @@ export { StatCard } from "./components/StatCard/StatCard"
 export { Table } from "./components/Table/Table"
 export { Title } from "./components/Title/Title"
 
+// Hooks
+export { useToast } from "./hooks/useToast"
+
+// Types
 export * from "../global/types"

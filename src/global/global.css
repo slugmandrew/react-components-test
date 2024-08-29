@@ -49,6 +49,10 @@
   --outline-color-dark: var(--mantine-color-secondary-4);
 
   /* Colours for error states */
-  --error-text-light: var(--mantine-color-red-6);
-  --error-text-dark: var(--mantine-color-red-8);
+  --error-color-light: var(--mantine-color-red-8);
+  --error-color-dark: var(--mantine-color-red-6);
+
+  /* Colours for success states */
+  --success-color-light: var(--mantine-color-green-8);
+  --success-color-dark: var(--mantine-color-green-6);
 }

@@ -57,9 +57,15 @@ export type FormpipeColor = "primary" | "secondary" | "navy" | "blue" | "teal" |
 /**
  * FormpipeVariant is a simple representation of a variant.
  */
-export type FormpipeVariant = "filled" | "outline" | "subtle" 
+export type FormpipeVariant = "filled" | "outline" | "subtle"
 
 /**
  * FormpipeIcon is a simple representation of an icon's name, which is used to look up the actual icon component with font awesome.
  */
 export type FormpipeIcon = keyof typeof icons
+
+/**
+ * FormpipeNotificationCategory is a simple representation of a notification category.
+ * The category passed in determines the variant of the notification, which sets the colour and icon.
+ */
+export type FormpipeNotificationCategory = "info" | "error" | "success"
