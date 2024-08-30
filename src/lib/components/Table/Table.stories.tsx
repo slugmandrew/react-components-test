@@ -16,13 +16,13 @@ import { expect, userEvent, within } from "@storybook/test"
 const columnHelper = createColumnHelper<Person>()
 
 const allColumns: ColumnDef<Person>[] = [
-  columnHelper.accessor("id", { header: "ID" }),
-  columnHelper.accessor("name", { header: "Name" }),
-  columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString() }),
-  columnHelper.accessor("country", { header: "Country" }),
-  columnHelper.accessor("favouriteNumber", { header: "Favourite Number" }),
-  columnHelper.accessor("email", { header: "Email" }),
-  columnHelper.accessor("bio", { header: "Bio" }),
+  columnHelper.accessor("id", { header: "ID", size: 50 }),
+  columnHelper.accessor("name", { header: "Name", size: 150 }),
+  columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString(), size: 200 }),
+  columnHelper.accessor("country", { header: "Country", size: 150 }),
+  columnHelper.accessor("favouriteNumber", { header: "Favourite Number", size: 100 }),
+  columnHelper.accessor("email", { header: "Email", size: 225 }),
+  columnHelper.accessor("bio", { header: "Bio", size: 250 }),
 ] as ColumnDef<Person>[] // bit of a hack to make TypeScript Happy: https://github.com/TanStack/table/issues/4302
 
 const someColumns = allColumns.slice(0, 3)
@@ -152,7 +152,7 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Flex h={600} w={1200}>
+      <Flex h={600} w={1400}>
         <Story />
       </Flex>
     ),
@@ -276,7 +276,7 @@ export const Sorting: Story = {
 
 type PaginationProps = Pick<TableProps<Person>, "pagination">
 
-const usePaginationState: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
+const usePaginationStateAllData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
   const [state, setState] = useState(initialState)
   const setPaginationState = (updater: Updater<PaginationState>) => {
     const newPagination = typeof updater === "function" ? updater(state) : updater
@@ -286,13 +286,13 @@ const usePaginationState: (initialState: PaginationState) => PaginationProps = (
   return { pagination: { state, setPaginationState, fullResultCount: allPeople.length, manualPagination: false } }
 }
 
-const TableWithPagination: FC<TableProps<Person>> = (args) => {
-  const { pagination } = usePaginationState({ pageIndex: 0, pageSize: 5 })
+const TableWithPaginationAllData: FC<TableProps<Person>> = (args) => {
+  const { pagination } = usePaginationStateAllData({ pageIndex: 0, pageSize: 10 })
   return <Table<Person> {...args} pagination={pagination} />
 }
 
 export const Pagination: Story = {
-  render: (args) => <TableWithPagination {...args} />,
+  render: (args) => <TableWithPaginationAllData {...args} />,
   args: {
     columns: allColumns,
     data: allPeople,
@@ -302,7 +302,7 @@ export const Pagination: Story = {
     // get all rows
     let rows = canvas.getAllByRole("row")
     // check that 100 rows are rendered (includes the header row)
-    expect(rows).toHaveLength(6)
+    expect(rows).toHaveLength(11)
     // check for "Name" and "Date of Birth" columns
     const nameHeader = canvas.getByText("Name")
     expect(nameHeader).toBeInTheDocument()
@@ -314,17 +314,17 @@ export const Pagination: Story = {
     // click the next page button
     const nextPageButton = canvas.getByRole("button", { name: "Go to next page" })
     await userEvent.click(nextPageButton)
-    // get first row and check it's Dr. Willie Shanahan
+    // get first row and check it's Vivian Swift
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Dr. Willie Shanahan")
-    expect(rows[1]).toHaveTextContent("24 Oct 1959")
+    expect(rows[1]).toHaveTextContent("Vivian Swift")
+    expect(rows[1]).toHaveTextContent("09 Nov 1943")
     // click the last page button
     const lastPageButton = canvas.getByRole("button", { name: "Go to last page" })
     await userEvent.click(lastPageButton)
-    // get first row and check it's Rodney Pagac
+    // get first row and check it's Walter Bode
     rows = canvas.getAllByRole("row")
-    expect(rows[1]).toHaveTextContent("Rodney Pagac")
-    expect(rows[1]).toHaveTextContent("17 Nov 1970")
+    expect(rows[1]).toHaveTextContent("Walter Bode")
+    expect(rows[1]).toHaveTextContent("15 Apr 1995")
     // click the first page button
     const firstPageButton = canvas.getByRole("button", { name: "Go to first page" })
     await userEvent.click(firstPageButton)
@@ -340,18 +340,37 @@ export const Pagination: Story = {
   },
 }
 
+// A bit of duplication here but lesser of two evils
+const usePaginationStateSomeData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
+  const [state, setState] = useState(initialState)
+  const setPaginationState = (updater: Updater<PaginationState>) => {
+    const newPagination = typeof updater === "function" ? updater(state) : updater
+    console.debug("Setting table pagination from", state, "to", newPagination)
+    setState(newPagination)
+  }
+  return { pagination: { state, setPaginationState, fullResultCount: somePeople.length, manualPagination: false } }
+}
+
+const TableWithPaginationSomeData: FC<TableProps<Person>> = (args) => {
+  const { pagination } = usePaginationStateSomeData({ pageIndex: 0, pageSize: 10 })
+  return <Table<Person> {...args} pagination={pagination} />
+}
+
+export const PaginationSmallDataSet: Story = {
+  render: (args) => <TableWithPaginationSomeData {...args} />,
+  args: {
+    columns: allColumns,
+    data: somePeople,
+  },
+}
+
 type SelectionProps = Pick<TableProps<Person>, "selection">
 
 const selectionColumn: ColumnDef<Person> = {
   id: "select",
   header: ({ table }) => (
     <div style={{ textAlign: "center" }}>
-      <Checkbox
-        size={"xs"}
-        checked={table.getIsAllRowsSelected()}
-        indeterminate={table.getIsSomeRowsSelected()}
-        onChange={table.getToggleAllRowsSelectedHandler()}
-      />
+      <Checkbox checked={table.getIsAllRowsSelected()} indeterminate={table.getIsSomeRowsSelected()} onChange={table.getToggleAllRowsSelectedHandler()} />
     </div>
   ),
   cell: ({ row }) => <Checkbox color={"grape.6"} checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} />,
@@ -434,7 +453,7 @@ export const CustomSpacing: Story = {
 
 const TableWithEverything: FC<TableProps<Person>> = (args) => {
   const { sorting } = useSortingState([{ id: "age", desc: true }])
-  const { pagination } = usePaginationState({ pageIndex: 0, pageSize: 5 })
+  const { pagination } = usePaginationStateAllData({ pageIndex: 0, pageSize: 5 })
   const { selection } = useSelectionState()
   const { visibility } = useVisibilityState()
   const caption = selection?.state ? `${Object.keys(selection.state).length} rows selected` : "No rows selected"
@@ -453,5 +472,45 @@ export const ColumnSpan: Story = {
   args: {
     columns: nestedColumns,
     data: allPeople,
+  },
+}
+
+// You can resize and columns scale based on content
+export const ResizingOnAutoWidthOn: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    enableColumnResizing: true,
+    autoColumnWidth: true,
+  },
+}
+
+// You can resize, but columns use given initial column widths
+export const ResizingOnAutoWidthOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    enableColumnResizing: true,
+    autoColumnWidth: false,
+  },
+}
+
+// You can't resize but columns should scale based on content
+export const ResizingOffAutoWidthOn: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    enableColumnResizing: false,
+    autoColumnWidth: true,
+  },
+}
+
+// You can't resize but columns use initial size
+export const ResizingOffAutoWidthOff: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    enableColumnResizing: false,
+    autoColumnWidth: false,
   },
 }

@@ -104,10 +104,10 @@ export const allPeople: Person[] = Array.from({ length: 100 }, (_, i) => ({
   favouriteNumber: faker.number.int({ min: 1, max: 100 }),
   email: faker.internet.email(),
   bio: faker.person.bio(),
-  available: true, // 50% chance of being true
+  available: true,
 }))
 
-export const somePeople = allPeople.slice(0, 10)
+export const somePeople = allPeople.slice(0, 8) // 8 is less than page size of 10
 
 export const onePerson = allPeople[0]
 
