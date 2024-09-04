@@ -48,7 +48,7 @@ export const Title: FC<TitleProps> = ({ children, icon, color = "primary", highl
 
   // If an icon is provided, build the icon component
   const iconComponent = icon ? (
-    <span className="margin10">
+    <span style={{ marginRight: subtitle ? 10 : 15 }}>
       <Icon name={icon} size={"2xs"} />
     </span>
   ) : null;
