@@ -27,7 +27,7 @@ const meta = {
       control: {
         type: "text",
       },
-      description: "Decoration to indicate the highlighted word. Can be set to any character, default is caret ()",
+      description: "Highlighted word within the title",
       table: {
         type: { summary: "text" },
         category: "Highlighting",
@@ -43,6 +43,20 @@ const meta = {
     subtitle: {
       control: { type: "boolean" },
       description: "If the component should display as a subtitle",
+      table: {
+        type: { summary: "boolean" },
+      },
+    },
+    firstMatch: {
+      control: { type: "boolean" },
+      description: "Only match the first instance of the highlighted word",
+      table: {
+        type: { summary: "boolean" },
+      },
+    },
+    matchCase: {
+      control: { type: "boolean" },
+      description: "Match the case of the highlighted word",
       table: {
         type: { summary: "boolean" },
       },
@@ -207,6 +221,6 @@ export const CaseSensitive = {
   args: {
     children: `Formpipe, this is formpipe`,
     highlight: "formpipe",
-    caseSensitive: true
+    matchCase: true
   },
 }
