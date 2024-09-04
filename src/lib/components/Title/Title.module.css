@@ -3,5 +3,13 @@
 }
 
 .margin15 {
-    margin-right:15px;
+    margin-right: 15px;
+}
+
+.formpipe-primary {
+    color: var(--mantine-color-primary-text);
+}
+
+.formpipe-secondary {
+    color: var(--mantine-color-secondary-text);
 }
