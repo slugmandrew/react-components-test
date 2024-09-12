@@ -40,6 +40,13 @@ export const Default: Story = {
   },
 }
 
+export const Required: Story = {
+  args: {
+    label: "Formpipe Number Input",
+    required: true,
+  },
+}
+
 /**
  *  Disabled story
  */

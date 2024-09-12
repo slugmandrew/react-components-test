@@ -5,17 +5,15 @@ import {
   CheckboxGroup,
   CSSVariablesResolver,
   FileInput,
+  Input,
+  InputWrapper,
   MantineProvider,
   MantineThemeOverride,
   MultiSelect,
-  NumberInput,
-  PasswordInput,
-  SegmentedControl,
-  Select,
-  Textarea,
-  TextInput,
   Notification,
   Progress,
+  SegmentedControl,
+  Select,
 } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
@@ -25,6 +23,7 @@ import "@mantine/notifications/styles.css"
 import actionIconClasses from "./ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
 import inputClasses from "./Input.module.css"
+import inputWrapperClasses from "./InputWrapper.module.css"
 import datePickerClasses from "./DatePicker.module.css"
 import segmentedControlClasses from "./SegmentedControl.module.css"
 import selectClasses from "./Select.module.css"
@@ -55,8 +54,8 @@ export const colors = {
   pink: ["#ffe9f7", "#ffd3e6", "#f7a4c8", "#f173a9", "#eb498f", "#e92f7f", "#e82077", "#cf1165", "#ba075a", "#a3004d"],
 }
 const formpipeTheme: MantineThemeOverride = {
-  primaryColor: "primary",
-  primaryShade: 6,
+  primaryColor: "secondary",
+  primaryShade: 8,
   // @ts-ignore it's easier to leave colors untyped, Mantine knows what it's doing.
   colors: colors,
   fontFamily: "DM Sans Variable, Arial, sans-serif",
@@ -137,34 +136,26 @@ const formpipeTheme: MantineThemeOverride = {
         size: "md",
       },
     }),
-    TextInput: TextInput.extend({
+    Input: Input.extend({
       classNames: inputClasses,
     }),
-    NumberInput: NumberInput.extend({
-      classNames: inputClasses,
-    }),
-    PasswordInput: PasswordInput.extend({
-      classNames: inputClasses,
+    InputWrapper: InputWrapper.extend({
+      classNames: inputWrapperClasses,
     }),
     FileInput: FileInput.extend({
-      classNames: inputClasses,
       defaultProps: {
         leftSection: <Icon name="folder-open" />,
         placeholder: "Select file",
         clearable: true,
       },
     }),
-    Textarea: Textarea.extend({
-      classNames: inputClasses,
-    }),
     TimeInput: TimeInput.extend({
-      classNames: inputClasses,
       defaultProps: {
         leftSection: <Icon name="clock" />,
       },
     }),
     DatePickerInput: DatePickerInput.extend({
-      classNames: { ...inputClasses, ...datePickerClasses },
+      classNames: datePickerClasses,
       defaultProps: {
         clearable: true,
         placeholder: "Select date",
@@ -175,7 +166,7 @@ const formpipeTheme: MantineThemeOverride = {
       },
     }),
     DateTimePicker: DateTimePicker.extend({
-      classNames: { ...inputClasses, ...datePickerClasses },
+      classNames: datePickerClasses,
       defaultProps: {
         clearable: true,
         placeholder: "Select date and time",
@@ -218,37 +209,27 @@ const formpipeTheme: MantineThemeOverride = {
       },
     }),
   },
-  // Extra variables for use in CSS
-  other: {
-    paginationSizes: {
-      xs: "10px",
-      sm: "15px",
-      md: "50px",
-      lg: "80px",
-      xl: "100px",
-    },
-  },
 }
 
 // Leaving this here for now as it will likely be useful later on
 const resolver: CSSVariablesResolver = (theme) => ({
-  variables: {
-    "--pagination-control-size-xs": theme.other.paginationSizes.xs,
-    "--pagination-control-size-sm": theme.other.paginationSizes.sm,
-    "--pagination-control-size-md": theme.other.paginationSizes.md,
-    "--pagination-control-size-lg": theme.other.paginationSizes.lg,
-    "--pagination-control-size-xl": theme.other.paginationSizes.xl,
-  },
+  variables: {},
   light: {
     "--mantine-color-body": theme.colors.gray[0],
+    "--mantine-color-error": theme.colors.red[8],
+    "--mantine-color-success": theme.colors.green[8],
+    "--input-asterisk-color": theme.colors.secondary[8],
   },
   dark: {
     "--mantine-color-body": theme.colors.dark[8],
+    "--mantine-color-error": theme.colors.red[6],
+    "--mantine-color-success": theme.colors.green[6],
+    "--input-asterisk-color": theme.colors.secondary[4],
   },
 })
 
 export const FormpipeMantineProvider: FC<{ children: ReactNode }> = ({ children }) => (
-  <MantineProvider defaultColorScheme="auto" theme={formpipeTheme} cssVariablesResolver={resolver} deduplicateCssVariables={true}>
+  <MantineProvider defaultColorScheme="auto" theme={formpipeTheme} cssVariablesResolver={resolver}>
     <Notifications position={"top-center"} />
     {children}
   </MantineProvider>

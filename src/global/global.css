@@ -25,10 +25,6 @@
     background: #aaa;
   }
 
-  /* Colours for background and text */
-  background-color: light-dark(#fcfcfc, #222);
-  color: light-dark(#222, #fcfcfc);
-
   /* Colours for disabled buttons */
   --disabled-color: var(--mantine-color-gray-5);
   --disabled-bg-color-light: var(--mantine-color-gray-1);
