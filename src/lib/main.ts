@@ -12,6 +12,7 @@ export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeTog
 export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"
 export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/FormpipeMantineProvider"
 export { Icon } from "./components/Icon/Icon"
+export { NotificationDrawer } from "./components/NotificationDrawer/NotificationDrawer"
 export { Paper } from "./components/Paper/Paper"
 export { StatCard } from "./components/StatCard/StatCard"
 export { Table } from "./components/Table/Table"

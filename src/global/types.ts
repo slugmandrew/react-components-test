@@ -1,4 +1,5 @@
 import { icons } from "./icons"
+import { ReactNode } from "react"
 
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
@@ -65,7 +66,20 @@ export type FormpipeVariant = "filled" | "outline" | "subtle"
 export type FormpipeIcon = keyof typeof icons
 
 /**
- * FormpipeNotificationCategory is a simple representation of a notification category.
+ * FormpipeNotificationVariant is a simple representation of a notification category.
  * The category passed in determines the variant of the notification, which sets the colour and icon.
  */
-export type FormpipeNotificationCategory = "info" | "error" | "success"
+export type FormpipeNotificationVariant = "info" | "error" | "success"
+
+/**
+ * FormpipeNotification is a simple representation of a notification.
+ */
+export type FormpipeNotification = {
+  id: string
+  title: string
+  message: string | string[]
+  variant: FormpipeNotificationVariant
+  loading?: boolean
+  progress?: number
+  timestamp: number
+}
