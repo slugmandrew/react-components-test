@@ -1,97 +1,126 @@
-import React, { FC, useState } from "react"
-import { Card, Center, CloseButton, Divider, Group, Indicator, Popover, Progress, Stack, Text } from "@mantine/core"
-import { useLocalStorage } from "@mantine/hooks"
-import { FormpipeIcon, FormpipeNotification } from "../../../global/types"
+import React, { FC } from "react"
+import { Card, Center, CloseButton, Group, Indicator, ScrollArea, Stack, Text, Title, Tooltip, Transition } from "@mantine/core"
+import { FormpipeNotification } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { Button } from "../Button/Button"
+import classes from "./NotificationDrawer.module.css"
+import { SideDrawer } from "../SideDrawer/SideDrawer"
+import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { iconName } from "../../hooks/useToast"
+import { useNotificationStorage } from "../../hooks/useNotificationStorage"
 
-const CustomNotification: FC<FormpipeNotification> = ({ id, variant, message, title, timestamp }) => {
-  const [storedNotifications, setStoredNotifications] = useLocalStorage<FormpipeNotification[]>({
-    key: "formpipe-notifications",
-    defaultValue: [],
-  })
+export const NotificationDrawer: FC = () => {
+  const { activeSidePanel, setActiveSidePanel } = useGlobalStore()
+  const opened = activeSidePanel === "notification"
+  const toggle = () => setActiveSidePanel(opened ? "none" : "notification")
+  const close = () => setActiveSidePanel("none")
 
-  function clearNotification() {
-    setStoredNotifications(storedNotifications.filter((value) => value.id !== id))
-  }
+  const [storedNotifications, setStoredNotifications] = useNotificationStorage()
 
-  const iconName: FormpipeIcon = variant === "error" ? "message-exclamation" : variant === "success" ? "message-check" : "message-dots"
-
-  // TODO timestamp rendering can be improved. This is just a quick and dirty implementation.
-  const timestampLabel = `${new Date(timestamp).toLocaleDateString()} at ${new Date(timestamp).toLocaleTimeString()}`
-
-  // TODO this styling can be improved. This is just a quick and dirty implementation.
+  const panelContent =
+    storedNotifications.length > 0 ? (
+      <Stack gap={"xs"} px={"lg"}>
+        {storedNotifications
+          // Filter out any temporary states
+          .filter((value) => !value.loading && !value.progress)
+          // Reverse the order to show the latest notifications first
+          .reverse()
+          .map((notification) => (
+            <CustomNotification {...notification} />
+          ))}
+      </Stack>
+    ) : (
+      <Card m={"lg"} withBorder>
+        <Center p={"lg"}>
+          <Text fw={700}>No notifications 🌞</Text>
+        </Center>
+      </Card>
+    )
   return (
-    <Card padding="xs" withBorder={false}>
-      <Group justify={"space-between"}>
-        <Group justify={"space-between"}>
-          <Text>
-            <Icon name={iconName} />
-          </Text>
-          <Stack gap={"xs"}>
-            <Text size="sm" fw={700}>
-              {title}
-            </Text>
-            {typeof message === "string" ? (
-              <Text size="xs">{message}</Text>
-            ) : (
-              <Stack gap={"xs"}>
-                {message.map((line) => (
-                  <Text key={line} fz={"xs"}>
-                    {line}
-                  </Text>
-                ))}
-              </Stack>
-            )}
-          </Stack>
-        </Group>
-        <CloseButton size={"sm"} onClick={clearNotification} />
-      </Group>
-      <Group justify={"flex-end"}>
-        <Text size={"xs"} c={""}>
-          {timestampLabel}
-        </Text>
-      </Group>
-    </Card>
+    <>
+      <Tooltip label={"Notifications"}>
+        <Indicator size={6} offset={7} position="top-end" color="primary.6" disabled={storedNotifications.length === 0}>
+          <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} />
+        </Indicator>
+      </Tooltip>
+      <Transition mounted={opened} transition="slide-left" duration={200} timingFunction="ease">
+        {(transitionStyles) => (
+          <SideDrawer
+            header={
+              <Group justify={"space-between"}>
+                <Text pt={5} fz={"md"} fw={700}>
+                  Notifications
+                </Text>
+                <CloseButton size={"md"} onClick={close} />
+              </Group>
+            }
+            content={
+              <>
+                <Group h={65} p={"md"} px={"lg"} justify={"space-between"}>
+                  <Title order={6} pt={5} fz={"sm"} fw={700}>
+                    LATEST
+                  </Title>
+                  <Button leftIcon={"envelope-open"} variant="outline" onClick={() => setStoredNotifications([])} size={"xs"}>
+                    Mark all as read
+                  </Button>
+                </Group>
+                <ScrollArea className={classes.scrollable}>{panelContent}</ScrollArea>
+              </>
+            }
+            style={{ ...transitionStyles }}
+          />
+        )}
+      </Transition>
+    </>
   )
 }
 
-export const NotificationDrawer: FC = () => {
-  const [opened, setOpened] = useState(true)
-
-  const [storedNotifications, setStoredNotifications] = useLocalStorage<FormpipeNotification[]>({
-    key: "formpipe-notifications",
-    defaultValue: [],
-  })
+/**
+ * Simple representation of a notification for use in the NotificationDrawer.
+ */
+const CustomNotification: FC<FormpipeNotification> = ({ id, variant, message, title, timestamp }) => {
+  const [notificationStorage, setNotificationStorage] = useNotificationStorage()
+  // Remove the notification from the storage
+  const clearNotification = () => setNotificationStorage(notificationStorage.filter((value) => value.id !== id))
+  // TODO timestamp rendering can be improved. This is just a quick and dirty implementation.
+  const timestampLabel = `${new Date(timestamp).toLocaleDateString()} ${new Date(timestamp).toLocaleTimeString()}`
 
   return (
-    <>
-      <Popover opened={opened} onChange={setOpened} withArrow arrowSize={12} width={"25rem"}>
-        <Popover.Target>
-          <div>
-            <Indicator size={6} offset={7} position="top-end" color="primary.6" disabled={storedNotifications.length === 0}>
-              <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={() => setOpened(!opened)} />
-            </Indicator>
-          </div>
-        </Popover.Target>
-        <Popover.Dropdown p={"sm"}>
-          {storedNotifications.length > 0 ? (
-            <Stack gap="xs">
-              {storedNotifications
-                .filter((value) => !value.loading && !value.progress)
-                .reverse()
-                .map((notification) => {
-                  console.log("storedNotifications", storedNotifications)
-                  return <CustomNotification {...notification} />
-                })}
-            </Stack>
+    <Card padding="md" withBorder={false} className={classes.notification}>
+      <Stack>
+        <Group justify={"space-between"}>
+          <Group justify={"flex-start"} align={"flex-start"}>
+            <Text>
+              <Icon name={iconName(variant)} />
+            </Text>
+            <Group justify={"space-between"}>
+              <Text size="sm" fw={700}>
+                {title}
+              </Text>
+            </Group>
+          </Group>
+          <CloseButton size={"sm"} onClick={clearNotification} />
+        </Group>
+
+        <Group justify={"space-between"} align={"flex-end"}>
+          {typeof message === "string" ? (
+            <Text size="xs">{message}</Text>
           ) : (
-            <Center p={"xl"}>
-              <Text fw={700}>No notifications 🌞</Text>
-            </Center>
+            <Stack gap={"xs"}>
+              {message.map((line) => (
+                <Text key={line} fz={"xs"}>
+                  {line}
+                </Text>
+              ))}
+            </Stack>
           )}
-        </Popover.Dropdown>
-      </Popover>
-    </>
+
+          <Text size={"xs"} fw={700}>
+            {timestampLabel}
+          </Text>
+        </Group>
+      </Stack>
+    </Card>
   )
 }

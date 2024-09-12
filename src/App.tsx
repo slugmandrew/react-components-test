@@ -4,22 +4,25 @@ import { Header } from "Header"
 import { Link, useLocation } from "wouter"
 import { Routes } from "routes"
 import { Router } from "Router"
-import { Icon } from "lib/components/Icon/Icon"
+import { Icon } from "lib/main"
+import classes from "./App.module.css"
 
+/**
+ * This mini app is useful for showcasing / testing components that require more than just storybook.
+ */
 function App() {
   const [opened, { toggle }] = useDisclosure()
   const [location] = useLocation()
-
   return (
     <AppShell
-      header={{ height: { base: 60, md: 70, lg: 80 } }}
+      header={{ height: 65 }}
       navbar={{
         width: { base: 200, md: 250, lg: 300 },
         breakpoint: "sm",
         collapsed: { mobile: !opened },
       }}
       padding="md">
-      <AppShell.Header>
+      <AppShell.Header className={classes.header}>
         <Header opened={opened} toggle={toggle} />
       </AppShell.Header>
       <AppShell.Navbar>

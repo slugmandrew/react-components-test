@@ -47,7 +47,8 @@
     "dayjs": "^1.11.12",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "vite-plugin-svgr": "^4.2.0"
+    "vite-plugin-svgr": "^4.2.0",
+    "zustand": "4.5.5"
   },
   "peerDependencies": {
     "@fortawesome/fontawesome-pro": "^6.5.2",
@@ -62,7 +63,8 @@
     "@mantine/notifications": "^7.12.1",
     "dayjs": "^1.11.12",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "zustand": "4.5.5"
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",

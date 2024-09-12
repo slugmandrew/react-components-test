@@ -21,6 +21,7 @@ import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"
 import "@mantine/dates/styles.css"
+import "@mantine/notifications/styles.css"
 import actionIconClasses from "./ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
 import inputClasses from "./Input.module.css"
@@ -251,7 +252,7 @@ const resolver: CSSVariablesResolver = (theme) => ({
 
 export const FormpipeMantineProvider: FC<{ children: ReactNode }> = ({ children }) => (
   <MantineProvider theme={formpipeTheme} cssVariablesResolver={resolver} deduplicateCssVariables={true}>
-    <Notifications position={"top-right"} />
+    <Notifications position={"top-center"} />
     {children}
   </MantineProvider>
 )

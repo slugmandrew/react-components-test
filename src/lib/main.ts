@@ -14,11 +14,14 @@ export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/Fo
 export { Icon } from "./components/Icon/Icon"
 export { NotificationDrawer } from "./components/NotificationDrawer/NotificationDrawer"
 export { Paper } from "./components/Paper/Paper"
+export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { StatCard } from "./components/StatCard/StatCard"
 export { Table } from "./components/Table/Table"
 export { Title } from "./components/Title/Title"
 
 // Hooks
+export { useGlobalStore } from "./hooks/useGlobalStore"
+export { useNotificationStorage } from "./hooks/useNotificationStorage"
 export { useToast } from "./hooks/useToast"
 
 // Types

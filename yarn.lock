@@ -1935,6 +1935,7 @@ __metadata:
     vite-tsconfig-paths: "npm:4.3.2"
     wait-on: "npm:^7.2.0"
     wouter: "npm:^3.3.5"
+    zustand: "npm:4.5.5"
   peerDependencies:
     "@fortawesome/fontawesome-pro": ^6.5.2
     "@fortawesome/fontawesome-svg-core": ^6.5.2
@@ -1949,6 +1950,7 @@ __metadata:
     dayjs: ^1.11.12
     react: ^18.3.1
     react-dom: ^18.3.1
+    zustand: 4.5.5
   languageName: unknown
   linkType: soft
 
@@ -11319,7 +11321,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"use-sync-external-store@npm:^1.0.0":
+"use-sync-external-store@npm:1.2.2, use-sync-external-store@npm:^1.0.0":
   version: 1.2.2
   resolution: "use-sync-external-store@npm:1.2.2"
   peerDependencies:
@@ -11864,5 +11866,25 @@ __metadata:
   bin:
     z-schema: bin/z-schema
   checksum: 8ac2fa445f5a00e790d1f91a48aeff0ccfc340f84626771853e03f4d97cdc2f5f798cdb2e38418f7815ffc3aac3952c45caabcf077bf4f83fedf0cdef43b885b
+  languageName: node
+  linkType: hard
+
+"zustand@npm:4.5.5":
+  version: 4.5.5
+  resolution: "zustand@npm:4.5.5"
+  dependencies:
+    use-sync-external-store: "npm:1.2.2"
+  peerDependencies:
+    "@types/react": ">=16.8"
+    immer: ">=9.0.6"
+    react: ">=16.8"
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    immer:
+      optional: true
+    react:
+      optional: true
+  checksum: 481b8210187b69678074a1ca51107654c2379688e90407bfcb7961e0803a259742bfd0d77171c3f07e290896ad55fe9659b3863f30d34cb2572650ead1249f25
   languageName: node
   linkType: hard

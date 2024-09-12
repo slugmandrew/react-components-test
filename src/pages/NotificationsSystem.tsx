@@ -8,8 +8,8 @@ import { Title } from "lib/components/Title/Title"
 const NotificationsSystem = () => {
   const [category, setCategory] = useState<FormpipeNotificationVariant>("info")
 
-  const [visible1, setVisible1] = useState(true)
-  const [visible2, setVisible2] = useState(true)
+  const [visible1, setVisible1] = useState(false)
+  const [visible2, setVisible2] = useState(false)
 
   const { toast } = useToast()
 

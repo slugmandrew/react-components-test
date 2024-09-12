@@ -1,28 +1,25 @@
 import { NotificationData, notifications, useNotifications } from "@mantine/notifications"
-import { FormpipeIcon, FormpipeNotification, FormpipeNotificationVariant } from "../../global/types"
-import { Icon } from "../components/Icon/Icon"
 import { Progress, Stack, Text } from "@mantine/core"
-import { useLocalStorage } from "@mantine/hooks"
+import { FormpipeNotification, FormpipeNotificationVariant } from "../../global/types"
+import { Icon } from "../components/Icon/Icon"
+import { useNotificationStorage } from "./useNotificationStorage"
 
 /**
- * Hook to show a basic toast notification at the top right of the screen.
+ * Hook to show a basic toast notification at the top of the screen.
  *
  * For anything more complex you can call Mantine directly.
  */
 const useToast = () => {
-  // Get the notifications store, so we can check for existing notifications
-  const notificationsStore = useNotifications()
-
-  const [storedNotifications, setStoredNotifications] = useLocalStorage<FormpipeNotification[]>({
-    key: "formpipe-notifications",
-    defaultValue: [],
-  })
+  // Mantine notifications state, that contains any currently showing notifications, and any in the queue.
+  const notificationsState = useNotifications()
+  // Local storage for notifications. We add any non-temporary notifications to this storage so they can be viewed later.
+  const [notificationStorage, setNotificationStorage] = useNotificationStorage()
 
   /**
    * Function to show a toast notification.
    *
    * Notifications can be in a loading state, show progress, and have different categories.
-   * If a notification is still in some kind of loading state, it will not auto-close.
+   * If a notification is for an error, or still in some kind of loading state, it will not auto-close.
    *
    * @param id Unique ID of the notification. We always require an ID to prevent duplicates and allow for updates.
    * @param category Determines the icon and styling by setting the variant. Possible values: "info", "success", "error".
@@ -35,11 +32,9 @@ const useToast = () => {
     // If we didn't receive a title, just use a simple default
     const finalTitle = title ?? variant.charAt(0).toUpperCase() + variant.slice(1)
 
-    // Determine the icon based on the category of error
-    const iconName: FormpipeIcon = variant === "error" ? "message-exclamation" : variant === "success" ? "message-check" : "message-dots"
-
     // Check if a notification with the same ID already exists
-    const notificationExists = notificationsStore.notifications.find((notification) => notification.id === id)
+    const notificationCurrentlyShowing = notificationsState.notifications.find((nfn) => nfn.id === id)
+    const notificationExistsInStorage = notificationStorage.find((nfn) => nfn.id === id)
 
     // Does the notification need to be updated in the future?
     // If showing a loading state or the progress bar is not yet at 100%, we won't auto-close because we are going to update at some point
@@ -59,9 +54,11 @@ const useToast = () => {
      * If a notification with the id already exists, we replace it, otherwise we add it.
      */
     if (!needsUpdateInFuture) {
-      notificationExists
-        ? setStoredNotifications(storedNotifications.map((nfn) => (nfn.id === id ? data : nfn))) // Replace
-        : setStoredNotifications([...storedNotifications, data]) // Add
+      if (notificationExistsInStorage) {
+        setNotificationStorage(notificationStorage.map((nfn) => (nfn.id === id ? data : nfn)))
+      } else {
+        setNotificationStorage([...notificationStorage, data])
+      } // Add
     }
 
     // Now proceed to showing the notification...
@@ -92,14 +89,19 @@ const useToast = () => {
       message: content,
       // if we need an update in the future, or it's an error, don't auto-close, otherwise close fairly quickly
       autoClose: needsUpdateInFuture || variant === "error" ? false : 3000,
-      icon: <Icon name={iconName} />,
+      icon: <Icon name={iconName(variant)} />,
     }
 
     // Update or show based on presence of existing notification with same ID
-    notificationExists ? notifications.update(options) : notifications.show(options)
+    notificationCurrentlyShowing ? notifications.update(options) : notifications.show(options)
   }
 
   return { toast }
 }
 
-export { useToast }
+// Determine the icon based on the category of the notification
+function iconName(variant: FormpipeNotificationVariant) {
+  return variant === "error" ? "triangle-exclamation" : variant === "success" ? "check" : "circle-info"
+}
+
+export { useToast, iconName }
