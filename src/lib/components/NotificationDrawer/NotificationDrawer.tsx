@@ -1,11 +1,11 @@
 import React, { FC, useState } from "react"
-import { Card, Center, CloseButton, Group, Indicator, Popover, Progress, Stack, Text } from "@mantine/core"
+import { Card, Center, CloseButton, Divider, Group, Indicator, Popover, Progress, Stack, Text } from "@mantine/core"
 import { useLocalStorage } from "@mantine/hooks"
 import { FormpipeIcon, FormpipeNotification } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 
-const CustomNotification: FC<FormpipeNotification> = ({ id, variant, message, title, progress }) => {
+const CustomNotification: FC<FormpipeNotification> = ({ id, variant, message, title, timestamp }) => {
   const [storedNotifications, setStoredNotifications] = useLocalStorage<FormpipeNotification[]>({
     key: "formpipe-notifications",
     defaultValue: [],
@@ -17,6 +17,10 @@ const CustomNotification: FC<FormpipeNotification> = ({ id, variant, message, ti
 
   const iconName: FormpipeIcon = variant === "error" ? "message-exclamation" : variant === "success" ? "message-check" : "message-dots"
 
+  // TODO timestamp rendering can be improved. This is just a quick and dirty implementation.
+  const timestampLabel = `${new Date(timestamp).toLocaleDateString()} at ${new Date(timestamp).toLocaleTimeString()}`
+
+  // TODO this styling can be improved. This is just a quick and dirty implementation.
   return (
     <Card padding="xs" withBorder={false}>
       <Group justify={"space-between"}>
@@ -42,6 +46,11 @@ const CustomNotification: FC<FormpipeNotification> = ({ id, variant, message, ti
           </Stack>
         </Group>
         <CloseButton size={"sm"} onClick={clearNotification} />
+      </Group>
+      <Group justify={"flex-end"}>
+        <Text size={"xs"} c={""}>
+          {timestampLabel}
+        </Text>
       </Group>
     </Card>
   )
