@@ -1,7 +1,8 @@
-import { Notification, Progress, Stack, Text } from "@mantine/core"
+import { Flex, Notification, Progress, Stack, Text } from "@mantine/core"
 import type { Meta, StoryObj } from "@storybook/react"
 import React from "react"
 import { Icon } from "lib/components/Icon/Icon"
+import { iconName } from "lib/hooks/useToast"
 
 const meta = {
   component: Notification,
@@ -10,6 +11,12 @@ const meta = {
     layout: "centered",
   },
   argTypes: {},
+  render: (args) => (
+    // Slight hack to ensure Notifications render at a consistent width, like they do in the real container.
+    <Flex w={"25rem"}>
+      <Notification w={"100%"} {...args} />
+    </Flex>
+  ),
 } satisfies Meta<typeof Notification>
 
 export default meta
@@ -46,7 +53,6 @@ export const Info: Story = {
   args: {
     title: "Notification title",
     children: "Notification message",
-    icon: <Icon name={"message"} />,
     variant: "info",
   },
 }
@@ -55,7 +61,7 @@ export const InfoLoading: Story = {
   args: {
     title: "Something is happening...",
     children: "Notification message",
-    icon: <Icon name={"message"} />,
+    icon: <Icon name={iconName("success")} />,
     loading: true,
     variant: "info",
   },
@@ -65,7 +71,7 @@ export const Success: Story = {
   args: {
     title: "Notification title",
     children: "Notification message",
-    icon: <Icon name={"message-check"} />,
+    icon: <Icon name={iconName("success")} />,
     variant: "success",
   },
 }
@@ -74,7 +80,7 @@ export const SuccessLoading: Story = {
   args: {
     title: "Something is happening...",
     children: "Notification message",
-    icon: <Icon name={"message-check"} />,
+    icon: <Icon name={iconName("success")} />,
     variant: "success",
     loading: true,
   },
@@ -84,7 +90,7 @@ export const Error: Story = {
   args: {
     title: "Notification title",
     children: "Notification message",
-    icon: <Icon name={"message-exclamation"} />,
+    icon: <Icon name={iconName("error")} />,
     variant: "error",
   },
 }
@@ -93,7 +99,7 @@ export const ErrorLoading: Story = {
   args: {
     title: "Something is happening...",
     children: "Notification message",
-    icon: <Icon name={"message-exclamation"} />,
+    icon: <Icon name={iconName("error")} />,
     variant: "error",
     loading: true,
   },
@@ -110,7 +116,6 @@ export const ProgressInfo: Story = {
         <Progress value={50} variant={"info"} />
       </Stack>
     ),
-    icon: <Icon name={"message"} />,
   },
 }
 
@@ -124,7 +129,7 @@ export const ProgressSuccess: Story = {
         <Progress value={50} variant={"success"} />
       </Stack>
     ),
-    icon: <Icon name={"message-check"} />,
+    icon: <Icon name={iconName("success")} />,
   },
 }
 
@@ -138,6 +143,6 @@ export const ProgressError: Story = {
         <Progress value={50} variant={"error"} />
       </Stack>
     ),
-    icon: <Icon name={"message-exclamation"} />,
+    icon: <Icon name={iconName("error")} />,
   },
 }

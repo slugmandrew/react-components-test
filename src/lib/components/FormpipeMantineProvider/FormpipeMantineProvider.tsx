@@ -207,7 +207,7 @@ const formpipeTheme: MantineThemeOverride = {
       defaultProps: {
         variant: "info",
         p: "md",
-        icon: <Icon name="message" />,
+        icon: <Icon name="circle-info" />,
       },
     }),
     Progress: Progress.extend({
@@ -216,9 +216,6 @@ const formpipeTheme: MantineThemeOverride = {
         radius: "xl",
         size: "sm",
       },
-      // vars: (theme, props) => {
-      //   if
-      // }
     }),
   },
   // Extra variables for use in CSS

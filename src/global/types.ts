@@ -1,5 +1,4 @@
 import { icons } from "./icons"
-import { ReactNode } from "react"
 
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
