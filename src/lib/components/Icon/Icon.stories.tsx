@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { Icon } from "lib/components/Icon/Icon"
 import { iconControl } from "storybook/mixins"
 import { expect, fn, userEvent, within } from "@storybook/test"
+import { icons } from "global/icons"
+import { FormpipeIcon } from "global/types"
+import { SimpleGrid, Stack, Text, Tooltip } from "@mantine/core"
 
 const meta = {
   title: "Formpipe/Icon",
@@ -58,5 +61,21 @@ export const Clickable: Story = {
     await userEvent.click(icon)
     // check the action was called
     expect(args.onClick).toHaveBeenCalled()
+  },
+}
+
+export const AllIcons: Story = {
+  render: (args) => {
+    return (
+      <SimpleGrid cols={10} spacing={"md"}>
+        {Object.keys(icons).map((name) => (
+          <Tooltip label={name}>
+            <div>
+              <Icon key={name} name={name as FormpipeIcon} size={args.size} />
+            </div>
+          </Tooltip>
+        ))}
+      </SimpleGrid>
+    )
   },
 }

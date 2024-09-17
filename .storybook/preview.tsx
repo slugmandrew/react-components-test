@@ -39,6 +39,15 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
+    backgrounds: {
+      values: [
+        { name: "Light Mode", value: "#f8f9fa" },
+        { name: "Dark Mode", value: "#1f1f1f" },
+        { name: "Mauve", value: "#f0edf5" },
+        { name: "White", value: "#fff" },
+        { name: "Black", value: "#000" },
+      ],
+    },
     darkMode: {
       // Override the default dark theme
       dark: { ...themes.dark, appBg: "#341d50" },
@@ -48,7 +57,7 @@ const preview: Preview = {
     docs: {
       // Enable dark mode on the documentation page
       container: (props: DocsContainerProps) => {
-        const [isDark, setDark] = useState()
+        const [isDark, setDark] = useState(false)
         useEffect(() => {
           channel.on(DARK_MODE_EVENT_NAME, setDark)
           return () => channel.removeListener(DARK_MODE_EVENT_NAME, setDark)
