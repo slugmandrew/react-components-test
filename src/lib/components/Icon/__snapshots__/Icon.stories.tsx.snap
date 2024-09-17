@@ -1,5 +1,2101 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
+<div class="m_0 mantine-SimpleGrid-root __m__-0">
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="align-center"
+         class="svg-inline--fa fa-align-center "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-align-center"
+    >
+      <path fill="currentColor"
+            d="M120 40L96 40l0 48 24 0 208 0 24 0 0-48-24 0L120 40zM24 168L0 168l0 48 24 0 400 0 24 0 0-48-24 0L24 168zM96 296l0 48 24 0 208 0 24 0 0-48-24 0-208 0-24 0zM24 424L0 424l0 48 24 0 400 0 24 0 0-48-24 0L24 424z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="align-justify"
+         class="svg-inline--fa fa-align-justify "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-align-justify"
+    >
+      <path fill="currentColor"
+            d="M24 40L0 40 0 88l24 0 400 0 24 0 0-48-24 0L24 40zm0 128L0 168l0 48 24 0 400 0 24 0 0-48-24 0L24 168zM0 296l0 48 24 0 400 0 24 0 0-48-24 0L24 296 0 296zM24 424L0 424l0 48 24 0 400 0 24 0 0-48-24 0L24 424z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="align-left"
+         class="svg-inline--fa fa-align-left "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-align-left"
+    >
+      <path fill="currentColor"
+            d="M24 40L0 40 0 88l24 0 240 0 24 0 0-48-24 0L24 40zm0 128L0 168l0 48 24 0 400 0 24 0 0-48-24 0L24 168zM0 296l0 48 24 0 240 0 24 0 0-48-24 0L24 296 0 296zM24 424L0 424l0 48 24 0 400 0 24 0 0-48-24 0L24 424z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="align-right"
+         class="svg-inline--fa fa-align-right "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-align-right"
+    >
+      <path fill="currentColor"
+            d="M424 40l24 0 0 48-24 0L184 88l-24 0 0-48 24 0 240 0zm0 128l24 0 0 48-24 0L24 216 0 216l0-48 24 0 400 0zm24 128l0 48-24 0-240 0-24 0 0-48 24 0 240 0 24 0zM424 424l24 0 0 48-24 0L24 472 0 472l0-48 24 0 400 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="angle-down"
+         class="svg-inline--fa fa-angle-down "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-angle-down"
+    >
+      <path fill="currentColor"
+            d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="angle-left"
+         class="svg-inline--fa fa-angle-left "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 320 512"
+         data-testid="icon-angle-left"
+    >
+      <path fill="currentColor"
+            d="M30.1 256l17-17L207 79l17-17L257.9 96l-17 17L97.9 256 241 399l17 17L224 449.9l-17-17L47 273l-17-17z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="angle-right"
+         class="svg-inline--fa fa-angle-right "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 320 512"
+         data-testid="icon-angle-right"
+    >
+      <path fill="currentColor"
+            d="M289.9 256l-17 17L113 433l-17 17L62.1 416l17-17 143-143L79 113l-17-17L96 62.1l17 17L273 239l17 17z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="angle-up"
+         class="svg-inline--fa fa-angle-up "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-angle-up"
+    >
+      <path fill="currentColor"
+            d="M224 126.1l17 17L401 303l17 17L384 353.9l-17-17-143-143L81 337l-17 17L30.1 320l17-17L207 143l17-17z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrows-up-down-left-right"
+         class="svg-inline--fa fa-arrows-up-down-left-right "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-arrows-up-down-left-right"
+    >
+      <path fill="currentColor"
+            d="M311 124.2l17 17 33.9-33.9-17-17-72-72-17-17-17 17-72 72-17 17L184 141.1l17-17 31-31L232 232 93.1 232l31-31 17-17-33.9-33.9-17 17-72 72-17 17 17 17 72 72 17 17L141.1 328l-17-17-31-31L232 280l0 138.9-31-31-17-17-33.9 33.9 17 17 72 72 17 17 17-17 72-72 17-17L328 370.9l-17 17-31 31L280 280l138.9 0-31 31-17 17 33.9 33.9 17-17 72-72 17-17-17-17-72-72-17-17L370.9 184l17 17 31 31L280 232l0-138.9 31 31z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-down"
+         class="svg-inline--fa fa-arrow-down "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-arrow-down"
+    >
+      <path fill="currentColor"
+            d="M175 461.8l17 17 17-17L362.6 308.2l17-17-33.9-33.9-17 17L216 386.9 216 56l0-24-48 0 0 24 0 330.9L55.4 274.2l-17-17L4.5 291.2l17 17L175 461.8z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-down-to-bracket"
+         class="svg-inline--fa fa-arrow-down-to-bracket "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-down-to-bracket"
+    >
+      <path fill="currentColor"
+            d="M241 345l-17 17-17-17L79 217l-17-17L96 166.1l17 17 87 87L200 24l0-24 48 0 0 24 0 246.1 87-87 17-17L385.9 200l-17 17L241 345zM48 344l0 120 352 0 0-120 0-24 48 0 0 24 0 144 0 24-24 0L24 512 0 512l0-24L0 344l0-24 48 0 0 24z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-left"
+         class="svg-inline--fa fa-arrow-left "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-left"
+    >
+      <path fill="currentColor"
+            d="M18.2 273l-17-17 17-17L171.8 85.4l17-17 33.9 33.9-17 17L93.1 232 424 232l24 0 0 48-24 0L93.1 280 205.8 392.6l17 17-33.9 33.9-17-17L18.2 273z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-left-from-line"
+         class="svg-inline--fa fa-arrow-left-from-line "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-left-from-line"
+    >
+      <path fill="currentColor"
+            d="M400 88l0-24 48 0 0 24 0 336 0 24-48 0 0-24 0-336zM18.8 273.5L.2 256l18.6-17.5 136-128 17.5-16.4 32.9 35-17.5 16.4L95.7 232 296 232l24 0 0 48-24 0L95.7 280l91.9 86.5L205.1 383l-32.9 35-17.5-16.5-136-128z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-left-to-line"
+         class="svg-inline--fa fa-arrow-left-to-line "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-left-to-line"
+    >
+      <path fill="currentColor"
+            d="M0 88L0 64l48 0 0 24 0 336 0 24L0 448l0-24L0 88zM135.6 273.5L117 256l18.6-17.5 136-128L289 94.1l32.9 35-17.5 16.4L212.5 232l83.5 0 128 0 24 0 0 48-24 0-128 0-83.5 0 91.9 86.5L321.9 383l-32.9 35-17.5-16.4-136-128z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-progress"
+         class="svg-inline--fa fa-arrow-progress "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-arrow-progress"
+    >
+      <path fill="currentColor"
+            d="M256 88l0 40 24 0 72-64L280 0 256 0l0 40L24 40 0 40 0 64 0 256l0 24 24 0 440 0 0 144-48 0 0-40-40 0-48 0-40 0 0 40 0 48 0 40 40 0 48 0 40 0 0-40 72 0 24 0 0-24 0-192 0-24-24 0L48 232 48 88l208 0zM160 384l0 40-32 0 0-40-40 0-48 0L0 384l0 40 0 48 0 40 40 0 48 0 40 0 0-40 32 0 0 40 24 0 72-64-72-64-24 0zM424 40l48 0 0 48-48 0 0-48zM384 0l0 40 0 48 0 40 40 0 48 0 40 0 0-40 0-48 0-40L472 0 424 0 384 0zM88 424l0 48-48 0 0-48 48 0zm240 0l48 0 0 48-48 0 0-48z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-right"
+         class="svg-inline--fa fa-arrow-right "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-right"
+    >
+      <path fill="currentColor"
+            d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-right-from-line"
+         class="svg-inline--fa fa-arrow-right-from-line "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-right-from-line"
+    >
+      <path fill="currentColor"
+            d="M48 88l0-24L0 64 0 88 0 424l0 24 48 0 0-24L48 88zM429.2 273.5L447.8 256l-18.6-17.5-136-128L275.8 94.1l-32.9 35 17.5 16.4L352.3 232 152 232l-24 0 0 48 24 0 200.3 0-91.9 86.5L242.9 383l32.9 35 17.5-16.5 136-128z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-right-to-line"
+         class="svg-inline--fa fa-arrow-right-to-line "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-right-to-line"
+    >
+      <path fill="currentColor"
+            d="M448 88l0-24-48 0 0 24 0 336 0 24 48 0 0-24 0-336zM312.4 273.5L331 256l-18.6-17.5-136-128L159 94.1l-32.9 35 17.5 16.4L235.5 232 152 232 24 232 0 232l0 48 24 0 128 0 83.5 0-91.9 86.5L126.1 383l32.9 35 17.5-16.4 136-128z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-rotate-left"
+         class="svg-inline--fa fa-arrow-rotate-left "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-arrow-rotate-left"
+    >
+      <path fill="currentColor"
+            d="M40 224l-24 0 0-24L16 56l0-24 48 0 0 24 0 80.1 20-23.5C125 63.4 186.9 32 256 32c123.7 0 224 100.3 224 224s-100.3 224-224 224c-50.4 0-97-16.7-134.4-44.8l28.8-38.4C179.8 418.9 216.3 432 256 432c97.2 0 176-78.8 176-176s-78.8-176-176-176c-54.3 0-102.9 24.6-135.2 63.4l-.1 .2s0 0 0 0L93.1 176l90.9 0 24 0 0 48-24 0L40 224z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-rotate-right"
+         class="svg-inline--fa fa-arrow-rotate-right "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-arrow-rotate-right"
+    >
+      <path fill="currentColor"
+            d="M472 224l24 0 0-24 0-144 0-24-48 0 0 24 0 80.1-20-23.5C387 63.4 325.1 32 256 32C132.3 32 32 132.3 32 256s100.3 224 224 224c50.4 0 97-16.7 134.4-44.8l-28.8-38.4C332.2 418.9 295.7 432 256 432c-97.2 0-176-78.8-176-176s78.8-176 176-176c54.3 0 102.9 24.6 135.2 63.4l.1 .2s0 0 0 0L418.9 176 328 176l-24 0 0 48 24 0 144 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-up"
+         class="svg-inline--fa fa-arrow-up "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-arrow-up"
+    >
+      <path fill="currentColor"
+            d="M209 50.2l-17-17-17 17L21.4 203.8l-17 17 33.9 33.9 17-17L168 125.1 168 456l0 24 48 0 0-24 0-330.8L328.6 237.8l17 17 33.9-33.9-17-17L209 50.2z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-up-from-bracket"
+         class="svg-inline--fa fa-arrow-up-from-bracket "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-up-from-bracket"
+    >
+      <path fill="currentColor"
+            d="M241 18.2l-17-17-17 17L79 146.2l-17 17L96 197.1l17-17 87-87L200 328l0 24 48 0 0-24 0-234.9 87 87 17 17 33.9-33.9-17-17L241 18.2zM48 344l0-24L0 320l0 24L0 488l0 24 24 0 400 0 24 0 0-24 0-144 0-24-48 0 0 24 0 120L48 464l0-120z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-up-right-and-arrow-down-left-from-center"
+         class="svg-inline--fa fa-arrow-up-right-and-arrow-down-left-from-center "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-arrow-up-right-and-arrow-down-left-from-center"
+    >
+      <path fill="currentColor"
+            d="M295 183l-17 17L312 233.9l17-17 135-135 0 86.1 0 24 48 0 0-24 0-144 0-24L488 0 344 0 320 0l0 48 24 0 86.1 0L295 183zM217 329l17-17L200 278.1l-17 17L48 430.1 48 344l0-24L0 320l0 24L0 488l0 24 24 0 144 0 24 0 0-48-24 0-86.1 0L217 329z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-up-right-from-square"
+         class="svg-inline--fa fa-arrow-up-right-from-square "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-arrow-up-right-from-square"
+    >
+      <path fill="currentColor"
+            d="M328 0L304 0l0 48 24 0 102.1 0L207 271l-17 17L224 321.9l17-17 223-223L464 184l0 24 48 0 0-24 0-160 0-24L488 0 328 0zM24 32L0 32 0 56 0 488l0 24 24 0 432 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464 48 80l152 0 24 0 0-48-24 0L24 32z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="barcode"
+         class="svg-inline--fa fa-barcode "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-barcode"
+    >
+      <path fill="currentColor"
+            d="M48 32L0 32 0 480l48 0L48 32zm80 0L96 32l0 448 32 0 0-448zm80 0l-48 0 0 448 48 0 0-448zm112 0l-48 0 0 448 48 0 0-448zm144 0l0 448 48 0 0-448-48 0zm-64 0l0 448 32 0 0-448-32 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="bell"
+         class="svg-inline--fa fa-bell "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-bell"
+    >
+      <path fill="currentColor"
+            d="M256 0L192 0l0 51.2C119 66 64 130.6 64 208l0 88L0 368l0 48 48 0 352 0 48 0 0-48-64-72 0-88c0-77.4-55-142-128-156.8L256 0zm80 314.2l12.1 13.6L383.8 368 64.2 368l35.7-40.1L112 314.2l0-18.2 0-88c0-61.9 50.1-112 112-112s112 50.1 112 112l0 88 0 18.2zM288 448l-64 0-64 0c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="bold"
+         class="svg-inline--fa fa-bold "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-bold"
+    >
+      <path fill="currentColor"
+            d="M0 32l24 0 24 0 24 0 16 0 24 0 100 0c68.5 0 124 55.5 124 124c0 34.7-14.3 66.2-37.3 88.7C339.7 264.9 368 307.1 368 356c0 68.5-55.5 124-124 124l-132 0-24 0-16 0-24 0-24 0L0 480l0-48 24 0 24 0 0-176L48 80 24 80 0 80 0 32zM96 432l16 0 132 0c42 0 76-34 76-76s-34-76-76-76l-32 0L96 280l0 152zm0-200l116 0c42 0 76-34 76-76s-34-76-76-76L112 80 96 80l0 152z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="border-bottom"
+         class="svg-inline--fa fa-border-bottom "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-border-bottom"
+    >
+      <path fill="currentColor"
+            d="M448 480L0 480l0-48 448 0 0 48zm0-96l-64 0 0-64 64 0 0 64zM0 384l0-64 64 0 0 64L0 384zm256 0l-64 0 0-64 64 0 0 64zM384 192l0-64 64 0 0 64-64 0zM64 192L0 192l0-64 64 0 0 64zm128 0l0-64 64 0 0 64-64 0zm256 96l-64 0 0-64 64 0 0 64zM0 288l0-64 64 0 0 64L0 288zm256 0l-64 0 0-64 64 0 0 64zM384 96l0-64 64 0 0 64-64 0zM64 96L0 96 0 32l64 0 0 64zm128 0l0-64 64 0 0 64-64 0zM352 288l-64 0 0-64 64 0 0 64zM288 96l0-64 64 0 0 64-64 0zM160 96L96 96l0-64 64 0 0 64zM96 288l0-64 64 0 0 64-64 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="border-center-h"
+         class="svg-inline--fa fa-border-center-h "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-border-center-h"
+    >
+      <path fill="currentColor"
+            d="M0 480l64 0 0-64L0 416l0 64zm96 0l64 0 0-64-64 0 0 64zM96 96l64 0 0-64L96 32l0 64zM288 416l0 64 64 0 0-64-64 0zm0-320l64 0 0-64-64 0 0 64zM192 416l0 64 64 0 0-64-64 0zm0-320l64 0 0-64-64 0 0 64zM384 416l0 64 64 0 0-64-64 0zm0-384l0 64 64 0 0-64-64 0zM0 96l64 0 0-64L0 32 0 96zM192 320l0 64 64 0 0-64-64 0zm192 64l64 0 0-64-64 0 0 64zM0 320l0 64 64 0 0-64L0 320zM384 192l64 0 0-64-64 0 0 64zM0 128l0 64 64 0 0-64L0 128zm192 64l64 0 0-64-64 0 0 64zM24 232L0 232l0 48 24 0 400 0 24 0 0-48-24 0L24 232z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="border-center-v"
+         class="svg-inline--fa fa-border-center-v "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-border-center-v"
+    >
+      <path fill="currentColor"
+            d="M448 480l0-64-64 0 0 64 64 0zm0-96l0-64-64 0 0 64 64 0zM64 384l0-64L0 320l0 64 64 0zM384 192l64 0 0-64-64 0 0 64zM64 192l0-64L0 128l0 64 64 0zm320 96l64 0 0-64-64 0 0 64zM64 288l0-64L0 224l0 64 64 0zM384 96l64 0 0-64-64 0 0 64zM0 96l64 0 0-64L0 32 0 96zM64 480l0-64L0 416l0 64 64 0zM288 288l64 0 0-64-64 0 0 64zM352 96l0-64-64 0 0 64 64 0zM288 480l64 0 0-64-64 0 0 64zM160 96l0-64L96 32l0 64 64 0zM96 480l64 0 0-64-64 0 0 64zm64-192l0-64-64 0 0 64 64 0zm40 168l0 24 48 0 0-24 0-400 0-24-48 0 0 24 0 400z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="border-left"
+         class="svg-inline--fa fa-border-left "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-border-left"
+    >
+      <path fill="currentColor"
+            d="M0 480L0 32l48 0 0 448L0 480zm96 0l0-64 64 0 0 64-64 0zM96 32l64 0 0 64L96 96l0-64zm0 256l0-64 64 0 0 64-64 0zM288 416l64 0 0 64-64 0 0-64zm0-320l0-64 64 0 0 64-64 0zm0 128l64 0 0 64-64 0 0-64zM192 480l0-64 64 0 0 64-64 0zm0-448l64 0 0 64-64 0 0-64zm0 256l0-64 64 0 0 64-64 0zM384 416l64 0 0 64-64 0 0-64zm0-320l0-64 64 0 0 64-64 0zm0 128l64 0 0 64-64 0 0-64zM192 384l0-64 64 0 0 64-64 0zm192-64l64 0 0 64-64 0 0-64zm0-128l0-64 64 0 0 64-64 0zM192 128l64 0 0 64-64 0 0-64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="border-right"
+         class="svg-inline--fa fa-border-right "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-border-right"
+    >
+      <path fill="currentColor"
+            d="M448 32l0 448-48 0 0-448 48 0zm-96 0l0 64-64 0 0-64 64 0zm0 448l-64 0 0-64 64 0 0 64zm0-256l0 64-64 0 0-64 64 0zM160 96L96 96l0-64 64 0 0 64zm0 320l0 64-64 0 0-64 64 0zm0-128l-64 0 0-64 64 0 0 64zM256 32l0 64-64 0 0-64 64 0zm0 448l-64 0 0-64 64 0 0 64zm0-256l0 64-64 0 0-64 64 0zM64 96L0 96 0 32l64 0 0 64zm0 320l0 64L0 480l0-64 64 0zm0-128L0 288l0-64 64 0 0 64zM256 128l0 64-64 0 0-64 64 0zM64 192L0 192l0-64 64 0 0 64zm0 128l0 64L0 384l0-64 64 0zm192 64l-64 0 0-64 64 0 0 64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="border-top"
+         class="svg-inline--fa fa-border-top "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-border-top"
+    >
+      <path fill="currentColor"
+            d="M0 32l448 0 0 48L0 80 0 32zm0 96l64 0 0 64L0 192l0-64zm448 0l0 64-64 0 0-64 64 0zm-256 0l64 0 0 64-64 0 0-64zM64 320l0 64L0 384l0-64 64 0zm320 0l64 0 0 64-64 0 0-64zm-128 0l0 64-64 0 0-64 64 0zM0 224l64 0 0 64L0 288l0-64zm448 0l0 64-64 0 0-64 64 0zm-256 0l64 0 0 64-64 0 0-64zM64 416l0 64L0 480l0-64 64 0zm320 0l64 0 0 64-64 0 0-64zm-128 0l0 64-64 0 0-64 64 0zM96 224l64 0 0 64-64 0 0-64zm64 192l0 64-64 0 0-64 64 0zm128 0l64 0 0 64-64 0 0-64zm64-192l0 64-64 0 0-64 64 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="boxes-stacked"
+         class="svg-inline--fa fa-boxes-stacked "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-boxes-stacked"
+    >
+      <path fill="currentColor"
+            d="M400 48l0 144 48 0 0-144 0-48L400 0 176 0 128 0l0 48 0 144 48 0 0-144 72 0 0 80 80 0 0-80 72 0zM352 512l176 0 48 0 0-48 0-192 0-48-48 0-176 0 0 48 24 0 0 80 80 0 0-80 72 0 0 192-176 0 0 48zM272 272l0 192L48 464l0-192 72 0 0 80 80 0 0-80 72 0zM48 224L0 224l0 48L0 464l0 48 48 0 224 0 48 0 0-48 0-192 0-48-48 0L48 224z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="calendar"
+         class="svg-inline--fa fa-calendar "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-calendar"
+    >
+      <path fill="currentColor"
+            d="M152 24l0-24L104 0l0 24 0 40L0 64l0 80 0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-272 0-48 0-80L344 64l0-40 0-24L296 0l0 24 0 40L152 64l0-40zM48 192l352 0 0 272L48 464l0-272z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="calculator-simple"
+         class="svg-inline--fa fa-calculator-simple "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-calculator-simple"
+    >
+      <path fill="currentColor"
+            d="M280 0l0 24 0 208 208 0 24 0 0 48-24 0-208 0 0 208 0 24-48 0 0-24 0-208L24 280 0 280l0-48 24 0 208 0 0-208 0-24 48 0zM400 32l24 0 0 24 0 32 32 0 24 0 0 24 0 24-24 0-32 0 0 32 0 24-24 0-24 0 0-24 0-32-32 0-24 0 0-24 0-24 24 0 32 0 0-32 0-24 24 0zM72.4 326.5l17 17L112 366.1l22.6-22.6 17-17 33.9 33.9-17 17L145.9 400l22.6 22.6 17 17-33.9 33.9-17-17L112 433.9 89.4 456.6l-17 17L38.5 439.6l17-17L78.1 400 55.4 377.4l-17-17 33.9-33.9zM64 88l96 0 24 0 0 48-24 0-96 0-24 0 0-48 24 0zM352 336l96 0 24 0 0 48-24 0-96 0-24 0 0-48 24 0zm0 80l96 0 24 0 0 48-24 0-96 0-24 0 0-48 24 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="chart-line"
+         class="svg-inline--fa fa-chart-line "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-chart-line"
+    >
+      <path fill="currentColor"
+            d="M48 56l0-24L0 32 0 56 0 456l0 24 24 0 464 0 24 0 0-48-24 0L48 432 48 56zM473 169l17-17L456 118.1l-17 17-119 119-79-79-17-17-17 17-96 96-17 17L128 321.9l17-17 79-79 79 79 17 17 17-17L473 169z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="check"
+         class="svg-inline--fa fa-check "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-check"
+    >
+      <path fill="currentColor"
+            d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="circle-check"
+         class="svg-inline--fa fa-circle-check "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-circle-check"
+    >
+      <path fill="currentColor"
+            d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209l17-17L352 158.1l-17 17-111 111-47-47-17-17L126.1 256l17 17 64 64 17 17 17-17L369 209z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="circle-info"
+         class="svg-inline--fa fa-circle-info "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-circle-info"
+    >
+      <path fill="currentColor"
+            d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="clock"
+         class="svg-inline--fa fa-clock "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-clock"
+    >
+      <path fill="currentColor"
+            d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136 0 12.8 10.7 7.1 96 64 20 13.3 26.6-39.9-20-13.3L280 243.2 280 120l0-24-48 0 0 24z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="clock-rotate-left"
+         class="svg-inline--fa fa-clock-rotate-left "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-clock-rotate-left"
+    >
+      <path fill="currentColor"
+            d="M48 106.7L48 56l0-24L0 32 0 56 0 168l0 24 24 0 112 0 24 0 0-48-24 0-55.3 0c37-57.8 101.7-96 175.3-96c114.9 0 208 93.1 208 208s-93.1 208-208 208c-42.5 0-81.9-12.7-114.7-34.5l-20-13.3-26.5 40 20 13.3C155.2 496.4 203.8 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C170.3 0 94.4 42.1 48 106.7zM280 128l-48 0 0 24 0 104 0 9.9 7 7 72 72 17 17L361.9 328l-17-17-65-65 0-94.1 0-24z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="code-compare"
+         class="svg-inline--fa fa-code-compare "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-code-compare"
+    >
+      <path fill="currentColor"
+            d="M192 416l96-96 32 0 0 72 16 0c39.8 0 72-32.2 72-72l0-160-8 0-48 0 0-48 0-64 0-48 48 0 64 0 48 0 0 48 0 64 0 48-48 0-8 0 0 160c0 66.3-53.7 120-120 120l-16 0 0 72-32 0-96-96zM400 48l0 64 64 0 0-64-64 0zM320 96l-96 96-32 0 0-72-16 0c-39.8 0-72 32.2-72 72l0 160 8 0 48 0 0 48 0 64 0 48-48 0-64 0L0 512l0-48 0-64 0-48 48 0 8 0 0-160c0-66.3 53.7-120 120-120l16 0 0-72 32 0 96 96zM48 400l0 64 64 0 0-64-64 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="copy"
+         class="svg-inline--fa fa-copy "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-copy"
+    >
+      <path fill="currentColor"
+            d="M400 336l-224 0 0-288 156.1 0L400 115.9 400 336zM448 96L352 0 176 0 128 0l0 48 0 288 0 48 48 0 224 0 48 0 0-48 0-240zM48 128L0 128l0 48L0 464l0 48 48 0 224 0 48 0 0-48 0-48-48 0 0 48L48 464l0-288 48 0 0-48-48 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="scissors"
+         class="svg-inline--fa fa-scissors "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-cut"
+    >
+      <path fill="currentColor"
+            d="M504.2 404.9l-30.7 36.9-18.5-15.3L312.6 308 350 276.7 485.8 389.5l18.5 15.3zM112 48a64 64 0 1 0 0 128 64 64 0 1 0 0-128zm0-48c61.9 0 112 50.1 112 112c0 17.9-4.2 34.8-11.6 49.8l75.4 63.2L464.6 77.6l18.4-15.4 30.7 36.9-18.4 15.4-283 235.8c7.4 15 11.6 31.9 11.6 49.7c0 61.9-50.1 112-112 112S0 461.9 0 400s50.1-112 112-112c26.6 0 51.1 9.3 70.3 24.8l68-56.7-68-57C163.1 214.7 138.6 224 112 224C50.1 224 0 173.9 0 112S50.1 0 112 0zm64 400A64 64 0 1 0 48 400a64 64 0 1 0 128 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="dash"
+         class="svg-inline--fa fa-dash "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-dash"
+    >
+      <path fill="currentColor"
+            d="M0 232l24 0 464 0 24 0 0 48-24 0L24 280 0 280l0-48z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="download"
+         class="svg-inline--fa fa-download "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-download"
+    >
+      <path fill="currentColor"
+            d="M280 24l0-24L232 0l0 24 0 270.1-95-95-17-17L86.1 216l17 17L239 369l17 17 17-17L409 233l17-17L392 182.1l-17 17-95 95L280 24zM128.8 304L48 304 0 304l0 48L0 464l0 48 48 0 416 0 48 0 0-48 0-112 0-48-48 0-80.8 0-48 48L464 352l0 112L48 464l0-112 128.8 0-48-48zM432 408a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis"
+         class="svg-inline--fa fa-ellipsis "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-ellipsis"
+    >
+      <path fill="currentColor"
+            d="M24 296l0-80 80 0 0 80-80 0zm160 0l0-80 80 0 0 80-80 0zm160-80l80 0 0 80-80 0 0-80z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="envelope-open"
+         class="svg-inline--fa fa-envelope-open "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-envelope-open"
+    >
+      <path fill="currentColor"
+            d="M48 271.9L48 464l416 0 0-192.1-194.5 132L256 413l-13.5-9.1L48 271.9zm414.5-57L256 60 49.5 214.9 256 355 462.5 214.9zM0 192L256 0 512 192l0 272 0 48-48 0L48 512 0 512l0-48L0 192z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="equals"
+         class="svg-inline--fa fa-equals "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-equals"
+    >
+      <path fill="currentColor"
+            d="M40 144l-24 0 0 48 24 0 368 0 24 0 0-48-24 0L40 144zm0 176l-24 0 0 48 24 0 368 0 24 0 0-48-24 0L40 320z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="exclamation"
+         class="svg-inline--fa fa-exclamation "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-exclamation"
+    >
+      <path fill="currentColor"
+            d="M88 56l0-24L40 32l0 24 0 288 0 24 48 0 0-24L88 56zm8 360l-64 0 0 64 64 0 0-64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="eye"
+         class="svg-inline--fa fa-eye "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-eye"
+    >
+      <path fill="currentColor"
+            d="M129.1 361.4C93.6 327.2 67.7 286.9 52.5 256c15.1-30.9 41-71.2 76.6-105.4C171.8 109.5 224.9 80 288 80s116.2 29.5 158.9 70.6c35.6 34.3 61.5 74.5 76.6 105.4c-15.1 30.9-41 71.2-76.6 105.4C404.2 402.5 351.1 432 288 432s-116.2-29.5-158.9-70.6zM288 480c158.4 0 258-149.3 288-224C546 181.3 446.4 32 288 32S30 181.3 0 256c30 74.7 129.6 224 288 224zm0-144c-44.2 0-80-35.8-80-80c0-5.4 .5-10.6 1.5-15.7L288 256l-15.7-78.5c5.1-1 10.3-1.5 15.7-1.5c44.2 0 80 35.8 80 80s-35.8 80-80 80zM160 256c0 70.7 57.3 128 128 128s128-57.3 128-128s-57.3-128-128-128c-8.6 0-17 .8-25.1 2.5c-50.3 10-90 49.5-100.3 99.7l-.1 .7c-1.6 8.1-2.5 16.5-2.5 25.1z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="eye-slash"
+         class="svg-inline--fa fa-eye-slash "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-eye-slash"
+    >
+      <path fill="currentColor"
+            d="M48.4 14.8L29.4 .1 0 38 19 52.7 591.5 497.2l19 14.7L639.9 474l-19-14.7L524 384.1c41.9-44 70.2-93.9 84-128.1C578 181.3 478.4 32 320 32c-66.9 0-123.2 26.6-168.3 63L48.4 14.8zM190.8 125.4C227.6 98 270.8 80 320 80c63 0 116.2 29.5 158.9 70.6c35.6 34.3 61.5 74.5 76.6 105.4c-14.1 28.9-37.6 65.8-69.6 98.5L434 314.2c8.9-17.5 14-37.2 14-58.2c0-70.7-57.3-128-128-128c-8.6 0-17 .8-25.1 2.5c-22.5 4.5-42.9 14.9-59.5 29.5l-44.6-34.6zM395 283.9l-82.2-63.8-8.5-42.6c5.1-1 10.3-1.5 15.7-1.5c44.2 0 80 35.8 80 80c0 9.8-1.8 19.2-5 27.9zm49.9 162.7l-41.6-32.7C377.9 425.3 350.1 432 320 432c-63.1 0-116.2-29.5-158.9-70.6C125.6 327.2 99.7 286.9 84.5 256c9.1-18.7 22.2-40.7 38.9-62.8L85.7 163.5C60.2 197.1 42.1 230.8 32 256c30 74.7 129.6 224 288 224c46.9 0 88.6-13.1 124.9-33.4zm-86.7-68.3L302 334c-23.5-5.4-43.1-21.2-53.7-42.3l-56.1-44.2c-.2 2.8-.3 5.6-.3 8.5c0 70.7 57.3 128 128 128c13.3 0 26.1-2 38.2-5.8z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file"
+         class="svg-inline--fa fa-file "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-file"
+    >
+      <path fill="currentColor"
+            d="M336 464l0-304-112 0 0-112L48 48l0 416 288 0zM48 0L256 0 384 128l0 336 0 48-48 0L48 512 0 512l0-48L0 48 0 0 48 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file-arrow-up"
+         class="svg-inline--fa fa-file-arrow-up "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-file-arrow-up"
+    >
+      <path fill="currentColor"
+            d="M48 48l176 0 0 112 112 0 0 304L48 464 48 48zM256 0L48 0 0 0 0 48 0 464l0 48 48 0 288 0 48 0 0-48 0-336L256 0zM216 408l0-102.1 31 31 17 17L297.9 320l-17-17-72-72-17-17-17 17-72 72-17 17L120 353.9l17-17 31-31L168 408l0 24 48 0 0-24z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file-chart-pie"
+         class="svg-inline--fa fa-file-chart-pie "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-file-chart-pie"
+    >
+      <path fill="currentColor"
+            d="M336 464l0-304-112 0 0-112L48 48l0 416 288 0zM48 0L256 0 384 128l0 336 0 48-48 0L48 512 0 512l0-48L0 48 0 0 48 0zM176 238.7l0 97.3 96.2 0c-.1 7.8-1.2 15.7-3.3 23.6c-13.7 51.2-66.4 81.6-117.6 67.9s-81.6-66.4-67.9-117.6C95 267 133.7 238.8 176 238.7zM208 208c53 0 96 43 96 96l-96 0 0-96z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file-export"
+         class="svg-inline--fa fa-file-export "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-file-export"
+    >
+      <path fill="currentColor"
+            d="M336 368l0 96L48 464 48 48l176 0 0 112 112 0 0 96 48 0 0-128L256 0 48 0 0 0 0 48 0 464l0 48 48 0 288 0 48 0 0-48 0-96-48 0zM481 223l-17-17L430.1 240l17 17 31 31L216 288l-24 0 0 48 24 0 262.1 0-31 31-17 17L464 417.9l17-17 72-72 17-17-17-17-72-72z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file-import"
+         class="svg-inline--fa fa-file-import "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-file-import"
+    >
+      <path fill="currentColor"
+            d="M464 464l-288 0 0-96-48 0 0 96 0 48 48 0 288 0 48 0 0-48 0-336L384 0 176 0 128 0l0 48 0 208 48 0 0-208 176 0 0 112 112 0 0 304zM297 215l-17-17L246.1 232l17 17 39 39L24 288 0 288l0 48 24 0 278.1 0-39 39-17 17L280 425.9l17-17 80-80 17-17-17-17-80-80z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file-pdf"
+         class="svg-inline--fa fa-file-pdf "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-file-pdf"
+    >
+      <path fill="currentColor"
+            d="M112 464l-64 0L48 48l176 0 0 112 112 0 0 144 48 0 0-176L256 0 48 0 0 0 0 48 0 464l0 48 48 0 64 0 0-48zm64-112l-16 0 0 16 0 80 0 64 32 0 0-48 16 0c30.9 0 56-25.1 56-56s-25.1-56-56-56l-32 0zm32 80l-16 0 0-48 16 0c13.3 0 24 10.7 24 24s-10.7 24-24 24zm96-80l-16 0 0 16 0 128 0 16 16 0 32 0c26.5 0 48-21.5 48-48l0-64c0-26.5-21.5-48-48-48l-32 0zm32 128l-16 0 0-96 16 0c8.8 0 16 7.2 16 16l0 64c0 8.8-7.2 16-16 16zm80-128l0 16 0 64 0 64 0 16 32 0 0-16 0-48 32 0 16 0 0-32-16 0-32 0 0-32 32 0 16 0 0-32-16 0-48 0-16 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file-pen"
+         class="svg-inline--fa fa-file-pen "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-file-pen"
+    >
+      <path fill="currentColor"
+            d="M48 464l212.3 0-6.9 48L48 512 0 512l0-48L0 48 0 0 48 0 256 0 384 128l0 172.4-48 48L336 160l-112 0 0-112L48 48l0 416zM505 223.8l71 71-41.3 41.3-71-71L505 223.8zm-63.9 63.9l71 71L370.9 500 288 511.9 299.9 429 441.1 287.8z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="file-plus"
+         class="svg-inline--fa fa-file-plus "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-file-plus"
+    >
+      <path fill="currentColor"
+            d="M48 464L48 48l176 0 0 112 112 0 0 304L48 464zM256 0L48 0 0 0 0 48 0 464l0 48 48 0 288 0 48 0 0-48 0-336L256 0zM216 208l-48 0 0 24 0 48-48 0-24 0 0 48 24 0 48 0 0 48 0 24 48 0 0-24 0-48 48 0 24 0 0-48-24 0-48 0 0-48 0-24z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="flag-checkered"
+         class="svg-inline--fa fa-flag-checkered "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-flag-checkered"
+    >
+      <path fill="currentColor"
+            d="M48 0l0 24 0 28 85-21.2c38.1-9.5 78.3-5.1 113.5 12.5c46.3 23.2 100.8 23.2 147.1 0L400 40l48-24 0 53.7L448 368l-55.5 20.8c-46.2 17.3-97.6 14.6-141.7-7.4c-37.9-19-81.3-23.7-122.5-13.4L48 388l0 100 0 24L0 512l0-24 0-88 0-49.5L0 64 0 24 0 0 48 0zm0 150.7l80-17.4 0-51.9-80 20 0 49.3zm0 49.1l0 46.9 80-17.4 0-46.9L48 199.9zm0 96l0 42.7 68.6-17.2c3.8-.9 7.6-1.8 11.4-2.5l0-40.4L48 295.9zm128 18.8c33.1 .7 65.9 8.7 96 23.7l0-49.8-55.4-16.3c-13.2-3.9-27-5.1-40.6-3.6l0 46zm144 37c18.7 1.5 37.7-1.1 55.6-7.8l24.4-9.1 0-46.7L374.3 294c-17.9 4.1-36.1 5.5-54.3 4.3l0 53.5zm80-113l0-46.7L374.3 198c-17.9 4.1-36.1 5.5-54.3 4.3l0 47.8c14.5 1.4 29.2 .4 43.5-2.9l36.5-8.4zm0-96l0-49.8c-25.6 10.4-52.8 15.6-80 15.6l0 45.5c14.5 1.4 29.2 .4 43.5-2.9l36.5-8.4zM272 103.1c-16.1-3.7-31.9-9.4-47-16.9c-15.3-7.7-32.1-11.8-49-12.3l0 50.6c18.2-1.3 36.5 .6 54.1 5.8L272 142.5l0-39.4zm0 89.5l-55.4-16.3c-13.2-3.9-27-5.1-40.6-3.6l0 47.8c18.2-1.3 36.5 .6 54.1 5.8L272 238.5l0-46z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="floppy-disks"
+         class="svg-inline--fa fa-floppy-disks "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-floppy-disks"
+    >
+      <path fill="currentColor"
+            d="M96 416l48 0 320 0 48 0 0-48 0-256L400 0 224 0 176 0 144 0 96 0l0 48 0 320 0 48zM176 48l0 72 0 24 24 0 160 0 24 0 0-24 0-68.1 80 80L464 368l-320 0 0-320 32 0zm160 0l0 48L224 96l0-48 112 0zM48 120l0-24L0 96l0 24L0 488l0 24 24 0 368 0 24 0 0-48-24 0L48 464l0-344zM368 256a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="folder"
+         class="svg-inline--fa fa-folder "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-folder"
+    >
+      <path fill="currentColor"
+            d="M272 96L224 32 48 32 0 32 0 80 0 432l0 48 48 0 416 0 48 0 0-48 0-288 0-48-48 0L272 96zm192 48l0 288L48 432 48 80l152 0 33.6 44.8L248 144l24 0 192 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="folder-magnifying-glass"
+         class="svg-inline--fa fa-folder-magnifying-glass "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-folder-magnifying-glass"
+    >
+      <path fill="currentColor"
+            d="M224 32l48 64 192 0 48 0 0 48 0 288 0 48-48 0L48 480 0 480l0-48L0 80 0 32l48 0 176 0zm48 112l-24 0-14.4-19.2L200 80 48 80l0 352 416 0 0-288-192 0zm64 128c0 17.8-4.9 34.5-13.3 48.9L361 359.2l17 17L344 410.1l-17-17-38.4-38.4C274.4 363.2 257.8 368 240 368c-53 0-96-43-96-96s43-96 96-96s96 43 96 96zm-96 48a48 48 0 1 0 0-96 48 48 0 1 0 0 96z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="folder-open"
+         class="svg-inline--fa fa-folder-open "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-folder-open"
+    >
+      <path fill="currentColor"
+            d="M272 96L208 32 48 32 0 32 0 80 0 432l0 48 48 0 336 0 64 0L576 224l-448 0L48 384 48 80l140.1 0 49.9 49.9L252.1 144l19.9 0 160 0 0 48 48 0 0-48 0-48-48 0L272 96z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="font"
+         class="svg-inline--fa fa-font "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-font"
+    >
+      <path fill="currentColor"
+            d="M201.8 46.9L207.9 32l32.3 0 6.1 14.9L351.1 304l.9 0 0 2.1L403.4 432l20.6 0 24 0 0 48-24 0-112 0-24 0 0-48 24 0 39.5 0-32.7-80-189.8 0L96.5 432l39.5 0 24 0 0 48-24 0L24 480 0 480l0-48 24 0 20.6 0L96 306.1l0-2.1 .9 0L201.8 46.9zM148.7 304l150.6 0L224 119.5 148.7 304z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="gear-complex"
+         class="svg-inline--fa fa-gear-complex "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-gear-complex"
+    >
+      <path fill="currentColor"
+            d="M216 0L197.1 0l-4.4 18.4L180 71l-1.1 .4L132.8 43.2l-16.1-9.9L103.3 46.7 46.7 103.3 33.3 116.6l9.9 16.1 28.2 46.2L71 180 18.4 192.7 0 197.1 0 216l0 80 0 18.9 18.4 4.4L71 332l.4 1.1L43.2 379.3l-9.9 16.1 13.4 13.4 56.6 56.6 13.4 13.4 16.1-9.9 46.2-28.2 1.1 .4 12.7 52.6 4.4 18.4 18.9 0 80 0 18.9 0 4.4-18.4L332 441l1.1-.4 46.2 28.2 16.1 9.9 13.4-13.4 56.6-56.6 13.4-13.4-9.9-16.1-28.2-46.2 .4-1.1 52.6-12.7 18.4-4.4 0-18.9 0-80 0-18.9-18.4-4.4L441 180l-.4-1.1 28.2-46.2 9.9-16.1-13.4-13.4L408.7 46.7 395.4 33.3l-16.1 9.9L333.1 71.4 332 71 319.3 18.4 314.9 0 296 0 216 0zm7.6 94.6L234.9 48l42.2 0 11.3 46.6 3.1 12.9 12.6 4.2c6.8 2.3 13.5 5 19.9 8.2l11.9 6 11.4-6.9 40.9-25L418 123.8l-25 40.9L386 176.1l6 11.9c3.2 6.4 6 13 8.2 19.9l4.2 12.6 12.9 3.1L464 234.9l0 42.2-46.6 11.3-12.9 3.1-4.2 12.6c-2.3 6.8-5 13.5-8.2 19.9l-6 11.9 6.9 11.4 25 40.9L388.2 418l-40.9-25L335.9 386 324 392c-6.4 3.2-13 6-19.9 8.2l-12.6 4.2-3.1 12.9L277.1 464l-42.2 0-11.3-46.6-3.1-12.9-12.6-4.2c-6.8-2.3-13.5-5-19.9-8.2l-11.9-6L164.8 393l-40.9 25L94 388.2l25-40.9 6.9-11.4L120 324c-3.2-6.4-6-13-8.2-19.9l-4.2-12.6-12.9-3.1L48 277.1l0-42.2 46.6-11.3 12.9-3.1 4.2-12.6c2.3-6.8 5-13.5 8.2-19.9l6-11.9L119 164.8 94 123.8 123.8 94l40.9 25 11.4 6.9 11.9-6c6.4-3.2 13-6 19.9-8.2l12.6-4.2 3.1-12.9zM208 256a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm144 0a96 96 0 1 0 -192 0 96 96 0 1 0 192 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="gears"
+         class="svg-inline--fa fa-gears "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-gears"
+    >
+      <path fill="currentColor"
+            d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="globe"
+         class="svg-inline--fa fa-globe "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-globe"
+    >
+      <path fill="currentColor"
+            d="M197.1 455.5c-54.6-16.1-99.8-54-125.6-103.5l70.7 0c13.4 43.5 34.5 77.9 54.9 103.5zm33.2-35.5c-13.6-18-27.3-40.6-37.5-68.1l126.3 0c-10.2 27.4-23.8 50-37.5 68.1c-8.9 11.8-17.8 21.6-25.7 29.4c-7.9-7.8-16.8-17.6-25.7-29.4zM176 256c0-17.1 1.4-33 4-48l152 0c2.5 15 4 30.9 4 48s-1.4 33-4 48l-152 0c-2.5-15-4-30.9-4-48zm-44.6-48c-2.2 15.1-3.4 31.1-3.4 48s1.2 32.9 3.4 48l-77.8 0c-3.6-15.4-5.6-31.5-5.6-48s1.9-32.6 5.6-48l77.8 0zm61.4-48c10.2-27.4 23.8-50 37.5-68.1c8.9-11.8 17.8-21.6 25.7-29.4c7.9 7.8 16.8 17.6 25.7 29.4c13.6 18 27.3 40.6 37.5 68.1l-126.3 0zm187.8 48l77.8 0c3.6 15.4 5.6 31.5 5.6 48s-1.9 32.6-5.6 48l-77.8 0c2.2-15.1 3.4-31.1 3.4-48s-1.2-32.9-3.4-48zm60-48l-70.7 0c-13.4-43.5-34.5-77.9-54.9-103.5c54.6 16.1 99.8 54 125.6 103.5zm-298.4 0l-70.7 0c25.8-49.6 71.1-87.4 125.6-103.5c-20.4 25.6-41.5 60-54.9 103.5zM314.9 455.5c20.4-25.6 41.5-60 54.9-103.5l70.7 0c-25.8 49.6-71.1 87.4-125.6 103.5zM256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="graduation-cap"
+         class="svg-inline--fa fa-graduation-cap "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-graduation-cap"
+    >
+      <path fill="currentColor"
+            d="M640 176l-12.8 4.5-14.2 5L320 288 126.3 220.2 80 263l0 83.8c15.4 25.1 27.8 68.4 0 133.2L0 464s32.5-46.5 48-96.9L48 256l0-7 5.1-4.8 38.9-36L26.9 185.4l-14.2-5L0 176l0-32 12.8-4.5 14.2-5L320 32 613.1 134.6l14.2 5L640 144l0 32zM320 237.1L540.4 160 320 82.9 99.6 160l41.9 14.7 172.9-64.8 11.2 30-137 51.4 131.4 46zm-176.4 23l46.6 16.3-13 123.5c4.8 3.5 12.8 8 24.6 12.6C230 423.6 272 432 320 432s90-8.4 118.3-19.4c11.8-4.6 19.8-9.2 24.6-12.6l-13-123.5 46.6-16.3L512 408c0 35.3-86 72-192 72s-192-36.7-192-72l15.6-147.8zM467.4 396c0 0-.1 .1-.3 .4c.2-.3 .3-.4 .3-.4zm-294.8 0c0 0 .1 .1 .3 .4c-.2-.3-.3-.4-.3-.4z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="grid-round-2"
+         class="svg-inline--fa fa-grid-round-2 "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-grid-round-2"
+    >
+      <path fill="currentColor"
+            d="M128 176a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm96-48A96 96 0 1 1 32 128a96 96 0 1 1 192 0zM128 432a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm96-48A96 96 0 1 1 32 384a96 96 0 1 1 192 0zM336 128a48 48 0 1 0 96 0 48 48 0 1 0 -96 0zm48 96a96 96 0 1 1 0-192 96 96 0 1 1 0 192zm0 208a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm96-48a96 96 0 1 1 -192 0 96 96 0 1 1 192 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="grip"
+         class="svg-inline--fa fa-grip "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-grip"
+    >
+      <path fill="currentColor"
+            d="M408 376l0-48-48 0 0 48 48 0zm40 40l-40 0-48 0-40 0 0-40 0-48 0-40 40 0 48 0 40 0 0 40 0 48 0 40zM408 184l0-48-48 0 0 48 48 0zm40 40l-40 0-48 0-40 0 0-40 0-48 0-40 40 0 48 0 40 0 0 40 0 48 0 40zM200 376l48 0 0-48-48 0 0 48zm48 40l-48 0-40 0 0-40 0-48 0-40 40 0 48 0 40 0 0 40 0 48 0 40-40 0zm0-232l0-48-48 0 0 48 48 0zm40 40l-40 0-48 0-40 0 0-40 0-48 0-40 40 0 48 0 40 0 0 40 0 48 0 40zM40 376l48 0 0-48-48 0 0 48zm48 40l-48 0L0 416l0-40 0-48 0-40 40 0 48 0 40 0 0 40 0 48 0 40-40 0zm0-232l0-48-48 0 0 48 48 0zm40 40l-40 0-48 0L0 224l0-40 0-48L0 96l40 0 48 0 40 0 0 40 0 48 0 40z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="grip-dots"
+         class="svg-inline--fa fa-grip-dots "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-grip-dots"
+    >
+      <path fill="currentColor"
+            d="M352 192a32 32 0 1 0 64 0 32 32 0 1 0 -64 0zm-160 0a32 32 0 1 0 64 0 32 32 0 1 0 -64 0zM64 224a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm288 96a32 32 0 1 0 64 0 32 32 0 1 0 -64 0zM224 352a32 32 0 1 0 0-64 32 32 0 1 0 0 64zM32 320a32 32 0 1 0 64 0 32 32 0 1 0 -64 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="hand-pointer"
+         class="svg-inline--fa fa-hand-pointer "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-hand-pointer"
+    >
+      <path fill="currentColor"
+            d="M136 0L112 0l0 24 0 236.6L95.1 235.2l-13.3-20-20 13.3L10.7 262.6 0 269.7l0 12.8 0 33.5 0 7.3 4 6 6.7 10.1L78.2 440.8c29.7 44.5 79.6 71.2 133.1 71.2l.7 0s0 0 0 0l.1 0s0 0 0 0L328 512c66.3 0 120-53.7 120-120l0-16 0-88 0-48 0-24-24 0-40 0 0-24-24 0-48 0 0-8 0-24-24 0-48 0 0-136 0-24L216 0 136 0zM264 240l24 0 48 0 0 24 24 0 40 0 0 24 0 88 0 16c0 39.8-32.2 72-72 72l-115.7 0s0 0 0 0l-.1 0s0 0 0 0l-.7 0c-37.4 0-72.4-18.7-93.2-49.9L50.7 312.9l-2.7-4 0-13.4 20.4-13.6 8.9 13.3 24.4 36.5L117.9 356l20.7-20.7L153 321l7-7 0-9.9 0-256 32 0 0 136 0 24 24 0 48 0 0 8 0 24zm-40 64l0-16-32 0 0 16 0 96 0 16 32 0 0-16 0-96zm64-16l-32 0 0 16 0 96 0 16 32 0 0-16 0-96 0-16zm64 16l0-16-32 0 0 16 0 96 0 16 32 0 0-16 0-96z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="hashtag"
+         class="svg-inline--fa fa-hashtag "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-hashtag"
+    >
+      <path fill="currentColor"
+            d="M447.5 136L424 136l-71.5 0L373.3 32l-49 0L303.5 136l-111 0L213.3 32l-49 0L143.5 136 56 136l-7.5 0-9.6 48L56 184l77.9 0L105.1 328 24 328l-13.9 0L.5 376 24 376l71.5 0L74.7 480l49 0 20.8-104 111 0L234.7 480l49 0 20.8-104 87.5 0 7.5 0 9.6-48L392 328l-77.9 0 28.8-144 81.1 0 13.9 0 9.6-48zM182.9 184l111 0L265.1 328l-111 0 28.8-144z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="heart"
+         class="svg-inline--fa fa-heart "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-heart"
+    >
+      <path fill="currentColor"
+            d="M256 163.9L222.1 130l-24.2-24.2C181.4 89.3 159 80 135.8 80C87.3 80 48 119.3 48 167.8c0 23.3 9.2 45.6 25.7 62.1l24.2 24.2L256 412.1 414.1 254.1l24.2-24.2c16.5-16.5 25.7-38.8 25.7-62.1c0-48.5-39.3-87.8-87.8-87.8c-23.3 0-45.6 9.2-62.1 25.7L289.9 130 256 163.9zm33.9 282.2L256 480l-33.9-33.9L64 288 39.8 263.8C14.3 238.3 0 203.8 0 167.8C0 92.8 60.8 32 135.8 32c36 0 70.5 14.3 96 39.8L256 96l24.2-24.2c0 0 0 0 0 0c25.5-25.4 60-39.7 96-39.7C451.2 32 512 92.8 512 167.8c0 36-14.3 70.5-39.8 96L448 288 289.9 446.1z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="house-chimney"
+         class="svg-inline--fa fa-house-chimney "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-house-chimney"
+    >
+      <path fill="currentColor"
+            d="M288 .5l15.5 13.2L464 149.9 464 88l0-24 48 0 0 24 0 96 0 6.6 55.5 47.1-31.1 36.6L512 253.5 512 488l0 24-24 0L88 512l-24 0 0-24 0-234.5L39.5 274.3 8.5 237.7l264-224L288 .5zM112 212.8L112 464l80 0 0-168 0-24 24 0 144 0 24 0 0 24 0 168 80 0 0-251.2L288 63.5 112 212.8zM336 320l-96 0 0 144 96 0 0-144z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="image"
+         class="svg-inline--fa fa-image "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-image"
+    >
+      <path fill="currentColor"
+            d="M464 80l0 347.2-12.6-17.3-128-176L303.8 207 284.5 234 194.3 360.3 161 327l-17.9-17.9-16.9 18.8-72 80L48 414.8 48 80l416 0zM48 32L0 32 0 80 0 432l0 48 48 0 416 0 48 0 0-48 0-352 0-48-48 0L48 32zM192 176a48 48 0 1 0 -96 0 48 48 0 1 0 96 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="info"
+         class="svg-inline--fa fa-info "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 192 512"
+         data-testid="icon-info"
+    >
+      <path fill="currentColor"
+            d="M128 32l0 80-80 0 0-80 80 0zM16 176l24 0 56 0 24 0 0 24 0 264 48 0 24 0 0 48-24 0L24 512 0 512l0-48 24 0 48 0 0-240-32 0-24 0 0-48z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="italic"
+         class="svg-inline--fa fa-italic "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-italic"
+    >
+      <path fill="currentColor"
+            d="M128 32l24 0 208 0 24 0 0 48-24 0-68.7 0L144.7 432l87.3 0 24 0 0 48-24 0L24 480 0 480l0-48 24 0 68.7 0L239.3 80 152 80l-24 0 0-48z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="input-text"
+         class="svg-inline--fa fa-input-text "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-input-text"
+    >
+      <path fill="currentColor"
+            d="M48 112l0 288 544 0 0-288L48 112zM0 64l48 0 544 0 48 0 0 48 0 288 0 48-48 0L48 448 0 448l0-48L0 112 0 64zm328 96l52 0c33.1 0 60 26.9 60 60c0 9.2-2.1 17.9-5.8 25.7c13.3 11 21.8 27.6 21.8 46.3c0 33.1-26.9 60-60 60l-68 0-24 0 0-24 0-8 0-64 0-64 0-8 0-24 24 0zm24 72l28 0c6.6 0 12-5.4 12-12s-5.4-12-12-12l-28 0 0 24zm44 72c6.6 0 12-5.4 12-12s-5.4-12-12-12l-16 0-28 0 0 24 44 0zM203.4 160l2.8 7.1 72 180 2 4.9-51.7 0L219 328 149 328l-9.6 24-51.7 0 2-4.9 72-180 2.8-7.1 38.9 0zm-3.7 120L184 240.6 168.2 280l31.5 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="input-numeric"
+         class="svg-inline--fa fa-input-numeric "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-input-numeric"
+    >
+      <path fill="currentColor"
+            d="M592 112l0 288L48 400l0-288 544 0zM48 64L0 64l0 48L0 400l0 48 48 0 544 0 48 0 0-48 0-288 0-48-48 0L48 64zm56 96l0 48 24 0 8 0 0 96-16 0-24 0 0 48 24 0 80 0 24 0 0-48-24 0-16 0 0-120 0-24-24 0-32 0-24 0zm213.4 51.8c5.9 6.7 5.7 16.7-.3 23.3L248 309.9l0 42.1 16 0 88 0 24 0 0-48-24 0-33.2 0 33.6-36.4c17-18.4 21.5-44.1 13.5-66.4l3.4-3-15.8-18.1c-26.2-30-73-29.7-98.9 .5l-16.9 19.7 36.4 31.2 16.9-19.7c6.9-8.1 19.3-8.1 26.3-.1z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="key"
+         class="svg-inline--fa fa-key "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-key"
+    >
+      <path fill="currentColor"
+            d="M315.7 302.4l-24.2-3.8-17.3 17.3L254.1 336 224 336l-48 0 0 48 0 16-16 0-48 0 0 48 0 16-64 0 0-78.1L196.1 237.8l17.3-17.3-3.8-24.2c-1-6.6-1.6-13.4-1.6-20.3c0-70.7 57.3-128 128-128s128 57.3 128 128s-57.3 128-128 128c-6.9 0-13.7-.5-20.3-1.6zM272 384l1.9 0 7-7 27.2-27.2c9.1 1.4 18.4 2.2 27.9 2.2c97.2 0 176-78.8 176-176S433.2 0 336 0S160 78.8 160 176c0 9.5 .7 18.8 2.2 27.9L7 359l-7 7L0 376l0 88 0 24 0 24 24 0 24 0 64 0 24 0 24 0 0-16 0-8 0-24 0-16 16 0 24 0 8 0 16 0 0-16 0-8 0-24 0-16 40 0 8 0zm96-208a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="less-than"
+         class="svg-inline--fa fa-less-than "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-less-than"
+    >
+      <path fill="currentColor"
+            d="M384 64.9L14 234.2 0 240.6l0 30.8 14 6.4L384 447.2l0-52.8L81.7 256 384 117.6l0-52.8z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="less-than-equal"
+         class="svg-inline--fa fa-less-than-equal "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-less-than-equal"
+    >
+      <path fill="currentColor"
+            d="M47.6 169.5L416 32.3l0 51.2L124.8 192 416 300.5l0 51.2L47.6 214.5 32 208.7l0-33.3 15.6-5.8zM24 432l400 0 24 0 0 48-24 0L24 480 0 480l0-48 24 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="list-ul"
+         class="svg-inline--fa fa-list-ul "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-list-ul"
+    >
+      <path fill="currentColor"
+            d="M64 64a32 32 0 1 0 0 64 32 32 0 1 0 0-64zm120 8l-24 0 0 48 24 0 304 0 24 0 0-48-24 0L184 72zm0 160l-24 0 0 48 24 0 304 0 24 0 0-48-24 0-304 0zm0 160l-24 0 0 48 24 0 304 0 24 0 0-48-24 0-304 0zM96 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zM64 384a32 32 0 1 0 0 64 32 32 0 1 0 0-64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="loader"
+         class="svg-inline--fa fa-loader "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-loader"
+    >
+      <path fill="currentColor"
+            d="M280 24l0-24L232 0l0 24 0 80 0 24 48 0 0-24 0-80zm0 384l0-24-48 0 0 24 0 80 0 24 48 0 0-24 0-80zM0 232l0 48 24 0 80 0 24 0 0-48-24 0-80 0L0 232zm408 0l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-80 0zM454 92L420 58l-17 17-56.6 56.6-17 17 33.9 33.9 17-17L437 108.9l17-17zM165.5 380.4l17-17-33.9-33.9-17 17L75 403.1 58 420 92 454l17-17 56.6-56.6zM92 58L58 92l17 17 56.6 56.6 17 17 33.9-33.9-17-17L108.9 75 92 58zM380.5 346.5l-17-17-33.9 33.9 17 17L403.1 437l17 17L454 420l-17-17-56.6-56.6z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="lock-keyhole"
+         class="svg-inline--fa fa-lock-keyhole "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-lock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c44.2 0 80 35.8 80 80l0 64-160 0 0-64c0-44.2 35.8-80 80-80zM96 128l0 64-48 0L0 192l0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-224 0-48-48 0-48 0 0-64C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240l352 0 0 224L48 464l0-224zm200 80l0-24-48 0 0 24 0 64 0 24 48 0 0-24 0-64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="location-dot"
+         class="svg-inline--fa fa-location-dot "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-location-dot"
+    >
+      <path fill="currentColor"
+            d="M336 192c0-79.5-64.5-144-144-144S48 112.5 48 192c0 16.3 7.7 42 24.7 75.4c16.4 32.2 38.8 66.4 62.1 98.3c20.3 27.9 40.7 53.3 57.2 73.1c16.5-19.8 36.9-45.2 57.2-73.1c23.2-31.9 45.6-66.2 62.1-98.3C328.3 234 336 208.3 336 192zm48 0c0 83.1-105.6 219-160.2 283.6C204.8 498.1 192 512 192 512s-12.8-13.9-31.8-36.4C105.6 411 0 275.1 0 192C0 86 86 0 192 0S384 86 384 192zm-160 0a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm-112 0a80 80 0 1 1 160 0 80 80 0 1 1 -160 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="magnifying-glass"
+         class="svg-inline--fa fa-magnifying-glass "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-magnifying-glass"
+    >
+      <path fill="currentColor"
+            d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1l124 124 17 17L478.1 512l-17-17-124-124z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="message"
+         class="svg-inline--fa fa-message "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-message"
+    >
+      <path fill="currentColor"
+            d="M208 480l-48 32 0-48 0-9.7 0-38.3-48 0-64 0L0 416l0-48L0 48 0 0 48 0 464 0l48 0 0 48 0 320 0 48-48 0-160 0-96 64zm0-57.7l69.4-46.2 12.1-8.1 14.5 0 160 0 0-320L48 48l0 320 112 0 48 0 0 48 0 6.3z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="message-exclamation"
+         class="svg-inline--fa fa-message-exclamation "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-message-exclamation"
+    >
+      <path fill="currentColor"
+            d="M160 512l48-32 96-64 160 0 48 0 0-48 0-320 0-48L464 0 48 0 0 0 0 48 0 368l0 48 48 0 64 0 48 0 0 38.3 0 9.7 0 48zM277.4 376.1L208 422.3l0-6.3 0-48-48 0L48 368 48 48l416 0 0 320-160 0-14.5 0-12.1 8.1zM280 80l-48 0 0 24 0 112 0 24 48 0 0-24 0-112 0-24zM232 272l0 48 48 0 0-48-48 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="message-check"
+         class="svg-inline--fa fa-message-check "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-message-check"
+    >
+      <path fill="currentColor"
+            d="M160 512l48-32 96-64 160 0 48 0 0-48 0-320 0-48L464 0 48 0 0 0 0 48 0 368l0 48 48 0 64 0 48 0 0 38.3 0 9.7 0 48zM277.4 376.1L208 422.3l0-6.3 0-48-48 0L48 368 48 48l416 0 0 320-160 0-14.5 0-12.1 8.1zM369 153l17-17L352 102.1l-17 17-111 111-47-47-17-17L126.1 200l17 17 64 64 17 17 17-17L369 153z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="message-dots"
+         class="svg-inline--fa fa-message-dots "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-message-dots"
+    >
+      <path fill="currentColor"
+            d="M160 512l48-32 96-64 160 0 48 0 0-48 0-320 0-48L464 0 48 0 0 0 0 48 0 368l0 48 48 0 64 0 48 0 0 38.3 0 9.7 0 48zM277.4 376.1L208 422.3l0-6.3 0-48-48 0L48 368 48 48l416 0 0 320-160 0-14.5 0-12.1 8.1zM144 240a32 32 0 1 0 0-64 32 32 0 1 0 0 64zm144-32a32 32 0 1 0 -64 0 32 32 0 1 0 64 0zm80 32a32 32 0 1 0 0-64 32 32 0 1 0 0 64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="minus"
+         class="svg-inline--fa fa-minus "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-minus"
+    >
+      <path fill="currentColor"
+            d="M432 280l-24 0L40 280l-24 0 0-48 24 0 368 0 24 0 0 48z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="moon"
+         class="svg-inline--fa fa-moon "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-moon"
+    >
+      <path fill="currentColor"
+            d="M287.6 41.2c-20.2-6-41.5-9.2-63.6-9.2c-10.6 0-21 .7-31.1 2.1C83.9 49.3 0 142.9 0 256C0 379.7 100.3 480 224 480c28.3 0 55.3-5.2 80.2-14.8c10.7-4.1 21.1-9 31-14.7c17.9-10.3 34.3-22.9 48.6-37.6c-15.5 4.1-31.8 6.2-48.6 6.2c-12.6 0-25-1.2-36.9-3.6c-88.1-17.3-154.6-95.1-154.6-188.4c0-58.9 26.4-111.6 68.1-146.8c4-3.4 8.1-6.6 12.3-9.6c18.9-13.6 40.4-23.7 63.6-29.7zM126.4 109.5c-19.6 34.8-30.7 74.9-30.7 117.7c0 86.2 45.4 161.9 113.6 204.2C118.9 423.9 48 348.2 48 256c0-61.1 31.1-114.9 78.4-146.5z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="object-group"
+         class="svg-inline--fa fa-object-group "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-object-group"
+    >
+      <path fill="currentColor"
+            d="M32 128l16 0 0 256-16 0 0 64 0 32 32 0 64 0 0-16 320 0 0 16 64 0 32 0 0-32 0-64-16 0 0-256 16 0 0-64 0-32-32 0-64 0 0 16L128 48l0-16L64 32 32 32l0 32 0 64zM96 416L96 96l384 0 0 320L96 416zm32-288l0 160 192 0 0-160-192 0zM256 320l0 64 192 0 0-160-96 0 0 64 0 32-32 0-64 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="paste"
+         class="svg-inline--fa fa-paste "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-paste"
+    >
+      <path fill="currentColor"
+            d="M80 96l0 48 80 0 0-16 0-32 32 0 64 0 16 0 48 0 0-48-48 0-56.6 0C211.6 20.9 188.2 0 160 0s-51.6 20.9-55.4 48L48 48 0 48 0 96 0 400l0 48 48 0 112 0 0-48L48 400 48 96l32 0zm64-40a16 16 0 1 1 32 0 16 16 0 1 1 -32 0zM464 464l-224 0 0-288 156.1 0L464 243.9 464 464zm48-240l-96-96-176 0-48 0 0 48 0 288 0 48 48 0 224 0 48 0 0-48 0-240z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="pen-to-square"
+         class="svg-inline--fa fa-pen-to-square "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-pen-to-square"
+    >
+      <path fill="currentColor"
+            d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="plus"
+         class="svg-inline--fa fa-plus "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-plus"
+    >
+      <path fill="currentColor"
+            d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="power-off"
+         class="svg-inline--fa fa-power-off "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-power-off"
+    >
+      <path fill="currentColor"
+            d="M280 24l0-24L232 0l0 24 0 240 0 24 48 0 0-24 0-240zM56 262c0-63.4 30.7-119.7 78.2-154.7L105.8 68.7C46.5 112.3 8 182.7 8 262C8 394.6 115.5 502 248 502s240-107.5 240-240c0-79.3-38.5-149.7-97.8-193.3l-28.5 38.6c47.5 35 78.2 91.2 78.2 154.7c0 106-86 192-192 192S56 368 56 262z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="print"
+         class="svg-inline--fa fa-print "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-print"
+    >
+      <path fill="currentColor"
+            d="M112 160l0-112 252.1 0L400 83.9l0 76.1 48 0 0-96L384 0 112 0 64 0l0 48 0 112 48 0zM384 368l0 96-256 0 0-96 256 0zM128 320l-48 0 0 32-32 0 0-112 416 0 0 112-32 0 0-32-48 0-256 0zm304 80l32 0 48 0 0-48 0-112 0-48-48 0L48 192 0 192l0 48L0 352l0 48 48 0 32 0 0 64 0 48 48 0 256 0 48 0 0-48 0-64z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="rocket"
+         class="svg-inline--fa fa-rocket "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-rocket"
+    >
+      <path fill="currentColor"
+            d="M224 391.8c-25.3 11-42.6 17.9-42.6 17.9l-80.8-80.8s6.9-16.5 17.9-41L0 287.6 80 128l119.9 0c2.5-4 4.9-7.7 7.3-11.3C296.6-15.1 433.7-7.9 502.7 9.3c17.2 68.9 24.5 206-107.4 295.4c-3.6 2.4-7.3 4.9-11.3 7.3L384 432 224 512l0-120.2zm-31.4-38.8c13.8-5.9 31.3-13.5 50.4-22.2c45-20.5 95.1-45.3 125.3-65.8C460 202.9 470.2 113 461.7 50.3C399 41.8 309.1 52 247 143.7C226.4 174 201.1 224 180.2 268.6c-8.8 18.7-16.5 35.9-22.5 49.5l35 35zM368 104a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="scalpel"
+         class="svg-inline--fa fa-scalpel "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-scalpel"
+    >
+      <path fill="currentColor"
+            d="M459.1 83.6c3.2-3.6 4.9-8.3 4.9-13.1c0-10.4-7.9-19-18.2-19.8c-6.2-.5-12.3 1.9-16.5 6.6L266.9 240l55.3 0L459.1 83.6zm36.1 31.6L344 288l-119.8 0L160 288l42.7-48L393.5 25.3C407.7 9.4 428.5 1 449.8 2.8C485 5.7 512 35.2 512 70.5c0 16.4-6 32.4-16.8 44.7zM176 320l112 0C288 496 0 512 0 512L176 320z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="shapes"
+         class="svg-inline--fa fa-shapes "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-shapes"
+    >
+      <path fill="currentColor"
+            d="M160 224l55.3 0 145.4 0 55.3 0-27.4-48L315.6 48.4 288 0 260.4 48.4 187.4 176 160 224zM288 96.7L333.3 176l-90.6 0L288 96.7zM128 304a80 80 0 1 1 0 160 80 80 0 1 1 0-160zm0 208a128 128 0 1 0 0-256 128 128 0 1 0 0 256zM464 320l0 128-128 0 0-128 128 0zM336 272l-48 0 0 48 0 128 0 48 48 0 128 0 48 0 0-48 0-128 0-48-48 0-128 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="sidebar-flip"
+         class="svg-inline--fa fa-sidebar-flip "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-sidebar-flip"
+    >
+      <path fill="currentColor"
+            d="M288 80l0 352L48 432 48 80l240 0zM512 32l-48 0L48 32 0 32 0 80 0 432l0 48 48 0 416 0 48 0 0-48 0-352 0-48zM448 96l0 48-96 0 0-48 96 0zm-96 96l96 0 0 48-96 0 0-48zm96 96l0 48-96 0 0-48 96 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-right-to-bracket"
+         class="svg-inline--fa fa-arrow-right-to-bracket "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-sign-in"
+    >
+      <path fill="currentColor"
+            d="M344 80l120 0 0 352-120 0-24 0 0 48 24 0 144 0 24 0 0-24 0-400 0-24-24 0L344 32l-24 0 0 48 24 0zm1 193l17-17-17-17L217 111l-17-17L166.1 128l17 17 87 87L24 232 0 232l0 48 24 0 246.1 0-87 87-17 17L200 417.9l17-17L345 273z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="square-poll-horizontal"
+         class="svg-inline--fa fa-square-poll-horizontal "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-square-poll-horizontal"
+    >
+      <path fill="currentColor"
+            d="M48 80l0 352 352 0 0-352L48 80zM0 32l48 0 352 0 48 0 0 48 0 352 0 48-48 0L48 480 0 480l0-48L0 80 0 32zM256 184L96 184l0-48 160 0 0 48zm96 48l0 48L96 280l0-48 256 0zM192 376l-96 0 0-48 96 0 0 48z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="stars"
+         class="svg-inline--fa fa-stars "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-stars"
+    >
+      <path fill="currentColor"
+            d="M356 60l60 20-60 20-20 60-20-60L256 80l60-20L336 0l20 60zM464 208l48 16-48 16-16 48-16-48-48-16 48-16 16-48 16 48zm-243.8-9.8l33 66.9 73.8 10.7 59.8 8.7-43.3 42.2-53.4 52.1 12.6 73.5L313 512l-53.5-28.1-66-34.7-66 34.7L73.9 512l10.2-59.6 12.6-73.5L43.3 326.8 0 284.6l59.8-8.7 73.8-10.7 33-66.9L193.5 144l26.8 54.2zm26.1 114.4l-25-3.6-11.2-22.6-16.7-33.9-16.7 33.9L165.6 309l-25 3.6-37.4 5.4 27.1 26.4 18.1 17.6L144 387l-6.4 37.3 33.5-17.6 22.3-11.7 22.3 11.7 33.5 17.6L242.9 387l-4.3-24.9 18.1-17.6 27.1-26.4-37.4-5.4z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="sun-bright"
+         class="svg-inline--fa fa-sun-bright "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-sun-bright"
+    >
+      <path fill="currentColor"
+            d="M280 24l0 64 0 24-48 0 0-24 0-64 0-24 48 0 0 24zm157 84.9l-45.3 45.3-17 17-33.9-33.9 17-17L403.1 75l17-17L454 92l-17 17zM108.9 75l45.3 45.3 17 17-33.9 33.9-17-17L75 108.9 58 92 92 58l17 17zM24 232l64 0 24 0 0 48-24 0-64 0L0 280l0-48 24 0zm400 0l64 0 24 0 0 48-24 0-64 0-24 0 0-48 24 0zM154.2 391.8L108.9 437 92 454 58 420l17-17 45.3-45.3 17-17 33.9 33.9-17 17zm237.6-33.9L437 403.1l17 17L420 454l-17-17-45.3-45.3-17-17 33.9-33.9 17 17zM280 424l0 64 0 24-48 0 0-24 0-64 0-24 48 0 0 24zm40-168a64 64 0 1 0 -128 0 64 64 0 1 0 128 0zm-176 0a112 112 0 1 1 224 0 112 112 0 1 1 -224 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="table-cells"
+         class="svg-inline--fa fa-table-cells "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-table-cells"
+    >
+      <path fill="currentColor"
+            d="M360 80l0 88 104 0 0-88L360 80zm-48 0L200 80l0 88 112 0 0-88zM152 80L48 80l0 88 104 0 0-88zM48 216l0 80 104 0 0-80L48 216zm0 128l0 88 104 0 0-88L48 344zm152 88l112 0 0-88-112 0 0 88zm160 0l104 0 0-88-104 0 0 88zM464 296l0-80-104 0 0 80 104 0zM0 32l48 0 416 0 48 0 0 48 0 352 0 48-48 0L48 480 0 480l0-48L0 80 0 32zM200 296l112 0 0-80-112 0 0 80z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="text"
+         class="svg-inline--fa fa-text "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-text"
+    >
+      <path fill="currentColor"
+            d="M0 32l24 0 400 0 24 0 0 24 0 72 0 24-48 0 0-24 0-48L248 80l0 352 48 0 24 0 0 48-24 0-144 0-24 0 0-48 24 0 48 0 0-352L48 80l0 48 0 24L0 152l0-24L0 56 0 32z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ticket"
+         class="svg-inline--fa fa-ticket "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 576 512"
+         data-testid="icon-ticket"
+    >
+      <path fill="currentColor"
+            d="M0 64l0 48 0 48 0 48c26.5 0 48 21.5 48 48s-21.5 48-48 48l0 48 0 48 0 48 48 0 480 0 48 0 0-48 0-48 0-48c-26.5 0-48-21.5-48-48s21.5-48 48-48l0-48 0-48 0-48-48 0L48 64 0 64zM96 256c0-35.5-19.3-66.6-48-83.2L48 112l480 0 0 60.8c-28.7 16.6-48 47.6-48 83.2s19.3 66.6 48 83.2l0 60.8L48 400l0-60.8c28.7-16.6 48-47.6 48-83.2zm80-48l224 0 0 96-224 0 0-96zm-48-48l0 48 0 96 0 48 48 0 224 0 48 0 0-48 0-96 0-48-48 0-224 0-48 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="trash-can"
+         class="svg-inline--fa fa-trash-can "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-trash-can"
+    >
+      <path fill="currentColor"
+            d="M160 0L147.2 0 140 10.7 93.8 80 80 80 32 80 0 80l0 48 32 0 0 336 0 48 48 0 288 0 48 0 0-48 0-336 32 0 0-48-32 0-48 0-13.8 0L308 10.7 300.8 0 288 0 160 0zM296.5 80l-145 0 21.3-32 102.3 0 21.3 32zM80 464l0-336 288 0 0 336L80 464zm80-272l0-16-32 0 0 16 0 208 0 16 32 0 0-16 0-208zm80 0l0-16-32 0 0 16 0 208 0 16 32 0 0-16 0-208zm80 0l0-16-32 0 0 16 0 208 0 16 32 0 0-16 0-208z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="triangle-exclamation"
+         class="svg-inline--fa fa-triangle-exclamation "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-triangle-exclamation"
+    >
+      <path fill="currentColor"
+            d="M27.4 432L0 480l55.3 0 401.4 0 55.3 0-27.4-48L283.6 80.4 256 32 228.4 80.4 27.4 432zm401.9 0L82.7 432 256 128.7 429.3 432zM232 296l0 24 48 0 0-24 0-88-48 0 0 88zm48 104l0-48-48 0 0 48 48 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="underline"
+         class="svg-inline--fa fa-underline "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-underline"
+    >
+      <path fill="currentColor"
+            d="M16 32l24 0 96 0 24 0 0 48-24 0-24 0 0 144c0 61.9 50.1 112 112 112s112-50.1 112-112l0-144-24 0-24 0 0-48 24 0 96 0 24 0 0 48-24 0-24 0 0 144c0 88.4-71.6 160-160 160s-160-71.6-160-160L64 80 40 80 16 80l0-48zM0 432l24 0 400 0 24 0 0 48-24 0L24 480 0 480l0-48z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="unlock-keyhole"
+         class="svg-inline--fa fa-unlock-keyhole "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-unlock-keyhole"
+    >
+      <path fill="currentColor"
+            d="M224 48c-44.2 0-80 35.8-80 80l0 64 256 0 48 0 0 48 0 224 0 48-48 0L48 512 0 512l0-48L0 240l0-48 48 0 48 0 0-64C96 57.3 153.3 0 224 0c57 0 105.2 37.2 121.8 88.6l-45.7 14.8C289.8 71.2 259.6 48 224 48zM48 240l0 224 352 0 0-224L48 240zM256 376l-64 0-24 0 0-48 24 0 64 0 24 0 0 48-24 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="user"
+         class="svg-inline--fa fa-user "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-user"
+    >
+      <path fill="currentColor"
+            d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="user-pen"
+         class="svg-inline--fa fa-user-pen "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-user-pen"
+    >
+      <path fill="currentColor"
+            d="M224 208a80 80 0 1 0 0-160 80 80 0 1 0 0 160zM99.5 352L65 464l259.4 0-6.9 48L50.2 512 0 512l14.8-48L64 304l160 0 160 0 14.2 46.2-38.4 38.4L348.5 352 99.5 352zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zm473 95.8l71 71-41.3 41.3-71-71L569 223.8zm-63.9 63.9l71 71L434.9 500 352 511.9 363.9 429 505.1 287.8z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="users"
+         class="svg-inline--fa fa-users "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-users"
+    >
+      <path fill="currentColor"
+            d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="xmark"
+         class="svg-inline--fa fa-xmark "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-xmark"
+    >
+      <path fill="currentColor"
+            d="M345 137l17-17L328 86.1l-17 17-119 119L73 103l-17-17L22.1 120l17 17 119 119L39 375l-17 17L56 425.9l17-17 119-119L311 409l17 17L361.9 392l-17-17-119-119L345 137z"
+      >
+      </path>
+    </svg>
+  </div>
+</div>
+`;
+
 exports[`Formpipe/Icon Clickable play-test 1`] = `
 <svg aria-hidden="true"
      focusable="false"
