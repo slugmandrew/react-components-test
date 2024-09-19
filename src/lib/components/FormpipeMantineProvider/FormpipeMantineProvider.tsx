@@ -14,22 +14,28 @@ import {
   Select,
   Textarea,
   TextInput,
+  Notification,
+  Progress,
 } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
 import "@mantine/core/styles.css"
 import "@mantine/dates/styles.css"
+import "@mantine/notifications/styles.css"
 import actionIconClasses from "./ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
 import inputClasses from "./Input.module.css"
 import datePickerClasses from "./DatePicker.module.css"
 import segmentedControlClasses from "./SegmentedControl.module.css"
 import selectClasses from "./Select.module.css"
+import notificationClasses from "./Notification.module.css"
+import progressClasses from "./Progress.module.css"
 import "../../../global/global.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
 import { Icon } from "../Icon/Icon"
+import { Notifications } from "@mantine/notifications"
 
 // set up our icons globally
 library.add(icons)
@@ -196,6 +202,21 @@ const formpipeTheme: MantineThemeOverride = {
         checkIconPosition: "right",
       },
     }),
+    Notification: Notification.extend({
+      classNames: notificationClasses,
+      defaultProps: {
+        variant: "info",
+        p: "md",
+        icon: <Icon name="circle-info" />,
+      },
+    }),
+    Progress: Progress.extend({
+      classNames: progressClasses,
+      defaultProps: {
+        radius: "xl",
+        size: "sm",
+      },
+    }),
   },
   // Extra variables for use in CSS
   other: {
@@ -218,12 +239,17 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--pagination-control-size-lg": theme.other.paginationSizes.lg,
     "--pagination-control-size-xl": theme.other.paginationSizes.xl,
   },
-  light: {},
-  dark: {},
+  light: {
+    "--mantine-color-body": theme.colors.gray[0],
+  },
+  dark: {
+    "--mantine-color-body": theme.colors.dark[8],
+  },
 })
 
 export const FormpipeMantineProvider: FC<{ children: ReactNode }> = ({ children }) => (
   <MantineProvider theme={formpipeTheme} cssVariablesResolver={resolver} deduplicateCssVariables={true}>
+    <Notifications position={"top-center"} />
     {children}
   </MantineProvider>
 )

@@ -1,0 +1,16 @@
+.sidePanel {
+  background-color: light-dark(var(--mantine-color-body), var(--mantine-color-body));
+  border: 1px solid var(--app-shell-border-color);
+  top: 64px;
+  right: 0;
+  position: absolute;
+  width: 600px;
+  height: calc(100vh - 63px);
+  z-index: 1000;
+  border-radius: 0;
+}
+
+.header {
+  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
+  border-bottom: 1px solid var(--app-shell-border-color);
+}

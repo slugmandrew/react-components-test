@@ -1892,6 +1892,7 @@ __metadata:
     "@fortawesome/fontawesome-svg-core": "npm:^6.5.2"
     "@fortawesome/react-fontawesome": "npm:^0.2.0"
     "@fortawesome/sharp-regular-svg-icons": "npm:^6.5.2"
+    "@fortawesome/sharp-solid-svg-icons": "npm:^6.5.2"
     "@mantine/code-highlight": "npm:7.12.1"
     "@mantine/core": "npm:7.12.1"
     "@mantine/dates": "npm:7.12.1"
@@ -1933,6 +1934,8 @@ __metadata:
     vite-plugin-svgr: "npm:^4.2.0"
     vite-tsconfig-paths: "npm:4.3.2"
     wait-on: "npm:^7.2.0"
+    wouter: "npm:^3.3.5"
+    zustand: "npm:4.5.5"
   peerDependencies:
     "@fortawesome/fontawesome-pro": ^6.5.2
     "@fortawesome/fontawesome-svg-core": ^6.5.2
@@ -1947,6 +1950,7 @@ __metadata:
     dayjs: ^1.11.12
     react: ^18.3.1
     react-dom: ^18.3.1
+    zustand: 4.5.5
   languageName: unknown
   linkType: soft
 
@@ -1991,6 +1995,15 @@ __metadata:
   dependencies:
     "@fortawesome/fontawesome-common-types": "npm:6.6.0"
   checksum: d547ecebde683a6564487de9aba02fb042eede6ade03be06b6f3dc6d19aceca34071a6015eb758546bebf57d3db6e2a9f620be63d431c8cf8376d954ecde3137
+  languageName: node
+  linkType: hard
+
+"@fortawesome/sharp-solid-svg-icons@npm:^6.5.2":
+  version: 6.6.0
+  resolution: "@fortawesome/sharp-solid-svg-icons@npm:6.6.0::__archiveUrl=https%3A%2F%2Fnpm.fontawesome.com%2F%40fortawesome%2Fsharp-solid-svg-icons%2F-%2F6.6.0%2Fsharp-solid-svg-icons-6.6.0.tgz"
+  dependencies:
+    "@fortawesome/fontawesome-common-types": "npm:6.6.0"
+  checksum: 067ee5966e2ce07c87d2beabdc329ce0e74c47348f169582b4f59a4b0019e5994fe7a37859466ca9b85111ed0f8eb15fe8965578513f6d930634dbc975d86b3e
   languageName: node
   linkType: hard
 
@@ -8599,6 +8612,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"mitt@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "mitt@npm:3.0.1"
+  checksum: 287c70d8e73ffc25624261a4989c783768aed95ecb60900f051d180cf83e311e3e59865bfd6e9d029cdb149dc20ba2f128a805e9429c5c4ce33b1416c65bbd14
+  languageName: node
+  linkType: hard
+
 "mkdirp@npm:^0.5.6":
   version: 0.5.6
   resolution: "mkdirp@npm:0.5.6"
@@ -9801,6 +9821,13 @@ __metadata:
   dependencies:
     "@babel/runtime": "npm:^7.8.4"
   checksum: c4fdcb46d11bbe32605b4b9ed76b21b8d3f241a45153e9dc6f5542fed4c7744fed459f42701f650d5d5956786bf7de57547329d1c05a9df2ed9e367b9d903302
+  languageName: node
+  linkType: hard
+
+"regexparam@npm:^3.0.0":
+  version: 3.0.0
+  resolution: "regexparam@npm:3.0.0"
+  checksum: 80574803cb9f31d1ec7b10ce1db5be629868794ce331c7098fd9725c4c0891347c2fedc18b17de17bda2441da6ef30218b1ad2d481a4081e33ef773de04f9082
   languageName: node
   linkType: hard
 
@@ -11294,6 +11321,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"use-sync-external-store@npm:1.2.2, use-sync-external-store@npm:^1.0.0":
+  version: 1.2.2
+  resolution: "use-sync-external-store@npm:1.2.2"
+  peerDependencies:
+    react: ^16.8.0 || ^17.0.0 || ^18.0.0
+  checksum: 671e9c190aab9a8374a5d468c6ba17f52c38b6fae970110bc196fc1e2b57204149aea9619be49a1bb5207fb6e51d8afd19c3bcb94afe61813fed039821461dc0
+  languageName: node
+  linkType: hard
+
 "util-deprecate@npm:^1.0.1, util-deprecate@npm:^1.0.2":
   version: 1.0.2
   resolution: "util-deprecate@npm:1.0.2"
@@ -11615,6 +11651,19 @@ __metadata:
   languageName: node
   linkType: hard
 
+"wouter@npm:^3.3.5":
+  version: 3.3.5
+  resolution: "wouter@npm:3.3.5"
+  dependencies:
+    mitt: "npm:^3.0.1"
+    regexparam: "npm:^3.0.0"
+    use-sync-external-store: "npm:^1.0.0"
+  peerDependencies:
+    react: ">=16.8.0"
+  checksum: 74e1d1eacefe7f69fb8a1fb2d21ab2d8beb8fb8ec496147b191bf04beaaa6d0c555cb7625c226f1e9c06ecf9b4d09de9ed7176bc70b6ea8fa3d7283bc96f4826
+  languageName: node
+  linkType: hard
+
 "wrap-ansi-cjs@npm:wrap-ansi@^7.0.0, wrap-ansi@npm:^7.0.0":
   version: 7.0.0
   resolution: "wrap-ansi@npm:7.0.0"
@@ -11817,5 +11866,25 @@ __metadata:
   bin:
     z-schema: bin/z-schema
   checksum: 8ac2fa445f5a00e790d1f91a48aeff0ccfc340f84626771853e03f4d97cdc2f5f798cdb2e38418f7815ffc3aac3952c45caabcf077bf4f83fedf0cdef43b885b
+  languageName: node
+  linkType: hard
+
+"zustand@npm:4.5.5":
+  version: 4.5.5
+  resolution: "zustand@npm:4.5.5"
+  dependencies:
+    use-sync-external-store: "npm:1.2.2"
+  peerDependencies:
+    "@types/react": ">=16.8"
+    immer: ">=9.0.6"
+    react: ">=16.8"
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+    immer:
+      optional: true
+    react:
+      optional: true
+  checksum: 481b8210187b69678074a1ca51107654c2379688e90407bfcb7961e0803a259742bfd0d77171c3f07e290896ad55fe9659b3863f30d34cb2572650ead1249f25
   languageName: node
   linkType: hard

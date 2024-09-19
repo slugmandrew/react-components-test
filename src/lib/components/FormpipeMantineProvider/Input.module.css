@@ -10,6 +10,7 @@
 .input {
   border-radius: 3px !important;
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-black)) !important;
+  border-color: light-dark(var(--error-color-light), var(--error-color-dark));
 
   &:focus-within {
     outline: 2px solid light-dark(var(--solid-purple-color), var(--solid-purple-color-dark));
@@ -21,10 +22,10 @@
   }
 
   &[data-error="true"] {
-    color: light-dark(var(--error-text-light), var(--error-text-dark)) !important;
+    color: light-dark(var(--error-color-light), var(--error-color-dark)) !important;
 
     &::placeholder {
-      color: light-dark(var(--error-text-light), var(--error-text-dark));
+      color: light-dark(var(--error-color-light), var(--error-color-dark));
     }
   }
   /* Bits for time picker only */
@@ -44,5 +45,5 @@
 }
 
 .error {
-  color: light-dark(var(--error-text-light), var(--error-text-dark)) !important;
+  color: light-dark(var(--error-color-light), var(--error-color-dark)) !important;
 }

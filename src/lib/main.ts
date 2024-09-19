@@ -1,3 +1,8 @@
+/**
+ * Main entry point for the library. Anything that needs to be exported should be done so here.
+ */
+
+// Components
 export { ActionCard } from "./components/ActionCard/ActionCard"
 export { ActionIcon } from "./components/ActionIcon/ActionIcon"
 export { Button } from "./components/Button/Button"
@@ -7,9 +12,17 @@ export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeTog
 export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"
 export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/FormpipeMantineProvider"
 export { Icon } from "./components/Icon/Icon"
+export { NotificationDrawer } from "./components/NotificationDrawer/NotificationDrawer"
 export { Paper } from "./components/Paper/Paper"
+export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { StatCard } from "./components/StatCard/StatCard"
 export { Table } from "./components/Table/Table"
 export { Title } from "./components/Title/Title"
 
+// Hooks
+export { useGlobalStore } from "./hooks/useGlobalStore"
+export { useNotificationStorage } from "./hooks/useNotificationStorage"
+export { useToast } from "./hooks/useToast"
+
+// Types
 export * from "../global/types"

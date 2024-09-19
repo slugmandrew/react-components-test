@@ -1,6 +1,6 @@
 import { AriaAttributes, FC } from "react"
 import { ActionIcon as MantineActionIcon } from "@mantine/core"
-import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "global/types"
+import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 
 function biggerSize(size: FormpipeSize): FormpipeSize {
