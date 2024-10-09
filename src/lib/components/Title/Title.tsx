@@ -21,9 +21,9 @@ type TextSegment = {
 /**
  * Title component with highlighting feature
  * @param children - The title text
+ * @param highlight - The text to highlight
  * @param icon - The iconType to display next to the title
  * @param color - The color of the title highlighted text
- * @param seperator - The index of the word to highlight
  * @param firstMatch - Whether the first word should be highlighted or all matches
  * @param matchCase - Whether the matching should be case sensitive
  * @param subtitle - If the title is a subtitle
