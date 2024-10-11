@@ -399,6 +399,21 @@ export const Selection: Story = {
   },
 }
 
+const TableWithOnClick: FC<TableProps<Person>> = (args) => {
+  const onRowClick = (id: number) => {
+    alert(`Row clicked: ${id}`)
+  }
+  return <Table<Person> {...args} onRowClick={onRowClick} />
+}
+
+export const onClick: Story = {
+  render: (args) => <TableWithOnClick {...args} />, 
+  args: {
+    columns: allColumns,  
+    data: allPeople,  
+  }
+}
+
 type VisibilityProps = Pick<TableProps<Person>, "visibility">
 
 function useVisibilityState(): VisibilityProps {
@@ -457,7 +472,10 @@ const TableWithEverything: FC<TableProps<Person>> = (args) => {
   const { selection } = useSelectionState()
   const { visibility } = useVisibilityState()
   const caption = selection?.state ? `${Object.keys(selection.state).length} rows selected` : "No rows selected"
-  return <Table<Person> {...args} sorting={sorting} pagination={pagination} selection={selection} visibility={visibility} caption={caption} />
+  const onRowClick = (id: number) => {
+    alert(`Row clicked: ${id}`)
+  }
+  return <Table<Person> {...args} sorting={sorting} pagination={pagination} selection={selection} visibility={visibility} caption={caption}  onRowClick={onRowClick} />
 }
 
 export const KitchenSink: Story = {
