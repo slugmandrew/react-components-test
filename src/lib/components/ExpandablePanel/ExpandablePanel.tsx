@@ -74,14 +74,14 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   useClickOutside(() => closePopover(), null, [popoverControl, popoverDropdown])
 
   /** Handle updating of isOpen state from external source */
-  useEffect(() => (isOpen ? open() : close()), [isOpen])
+  useEffect(() => (isOpen ? open() : close()), [isOpen, open, close])
 
   /**
    * Handle registered action clicks
    * @param callback - registered callback handler of clicked action
    */
   const handleActionClick = (callback: () => void) => {
-    callback && callback()
+    callback?.()
     closePopover()
   }
 
@@ -90,7 +90,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
    * @param event checkbox change event
    */
   const handleSelectChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onCheckboxChange && onCheckboxChange(event.target.checked)
+    onCheckboxChange?.(event.target.checked)
   }
 
   return (
@@ -116,10 +116,11 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
         </Grid.Col>
         {panelCentreContent && <Grid.Col span="content">{panelCentreContent}</Grid.Col>}
         <Grid.Col span="content">
-          <Box className={classes.actionsContainer}>
+          <Box id="paenl-actions" className={classes.actionsContainer}>
             {actions.length > 0 &&
               actions.map((action: PanelAction) => (
                 <ActionIcon
+                  key={action.label}
                   onClick={action.callback}
                   variant="subtle"
                   aria-label={`${title}-${action.label}-panel-action`}
