@@ -1,5 +1,36 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Formpipe/Title CaseInsensitiveDefault smoke-test 1`] = `
+<h1 class="m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  <span style="color: var(--mantine-color-primary-text);">
+    Formpipe
+  </span>
+  <span>
+    , this is
+  </span>
+  <span>
+    formpipe
+  </span>
+</h1>
+`;
+
+exports[`Formpipe/Title CaseSensitive smoke-test 1`] = `
+<h1 class="m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  <span>
+    Formpipe, this is
+  </span>
+  <span style="color: var(--mantine-color-primary-text);">
+    formpipe
+  </span>
+</h1>
+`;
+
 exports[`Formpipe/Title CustomThemeColor smoke-test 1`] = `
 <h1 class="m_0 mantine-Title-root"
     data-order="1"
@@ -8,7 +39,9 @@ exports[`Formpipe/Title CustomThemeColor smoke-test 1`] = `
   <span style="color: var(--mantine-color-blue-text);">
     Formpipe
   </span>
-  Title Example
+  <span>
+    Title Example
+  </span>
 </h1>
 `;
 
@@ -37,20 +70,9 @@ exports[`Formpipe/Title Default smoke-test 1`] = `
   <span style="color: var(--mantine-color-primary-text);">
     Formpipe
   </span>
-  Title Example
-</h1>
-`;
-
-exports[`Formpipe/Title HighlightingIndex smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
-    data-order="1"
-    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
->
-  Formpipe
-  <span style="color: var(--mantine-color-primary-text);">
-    Title
+  <span>
+    Title Example
   </span>
-  Example
 </h1>
 `;
 
@@ -79,7 +101,9 @@ exports[`Formpipe/Title Icon smoke-test 1`] = `
   <span style="color: var(--mantine-color-primary-text);">
     Formpipe
   </span>
-  Title Example
+  <span>
+    Title Example
+  </span>
 </h1>
 `;
 
@@ -91,7 +115,43 @@ exports[`Formpipe/Title LongTitle smoke-test 1`] = `
   <span style="color: var(--mantine-color-primary-text);">
     Formpipe
   </span>
-  Title Example with a really long title to test how the component handles it
+  <span>
+    Title Example with a really long title to test how the component handles it
+  </span>
+</h1>
+`;
+
+exports[`Formpipe/Title MultipleMatchesAll smoke-test 1`] = `
+<h1 class="m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  <span style="color: var(--mantine-color-primary-text);">
+    Formpipe
+  </span>
+  <span>
+    , this is
+  </span>
+  <span style="color: var(--mantine-color-primary-text);">
+    Formpipe
+  </span>
+</h1>
+`;
+
+exports[`Formpipe/Title MultipleMatchesDefault smoke-test 1`] = `
+<h1 class="m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  <span style="color: var(--mantine-color-primary-text);">
+    Formpipe
+  </span>
+  <span>
+    , this is
+  </span>
+  <span>
+    Formpipe
+  </span>
 </h1>
 `;
 
@@ -100,7 +160,9 @@ exports[`Formpipe/Title NoHighlighting smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  Formpipe Title Example
+  <span>
+    Formpipe Title Example
+  </span>
 </h1>
 `;
 
@@ -109,6 +171,8 @@ exports[`Formpipe/Title NoTitle smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
+  <span>
+  </span>
 </h1>
 `;
 
@@ -128,10 +192,15 @@ exports[`Formpipe/Title Quotation smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: var(--mantine-color-primary-text);">
-    "Formpipe
+  <span>
+    "
   </span>
-  Title Example" with quotations
+  <span style="color: var(--mantine-color-primary-text);">
+    Formpipe
+  </span>
+  <span>
+    Title Example" with quotations
+  </span>
 </h1>
 `;
 
@@ -143,7 +212,9 @@ exports[`Formpipe/Title Subtitle smoke-test 1`] = `
   <span style="color: var(--mantine-color-primary-text);">
     Formpipe
   </span>
-  Title Example
+  <span>
+    Title Example
+  </span>
 </h2>
 `;
 
@@ -155,7 +226,9 @@ exports[`Formpipe/Title ThemeColor smoke-test 1`] = `
   <span style="color: var(--mantine-color-secondary-text);">
     Formpipe
   </span>
-  Title Example
+  <span>
+    Title Example
+  </span>
 </h1>
 `;
 
@@ -164,10 +237,14 @@ exports[`Formpipe/Title Welcome smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  Welcome
-  <span style="color: var(--mantine-color-primary-text);">
-    Ben,
+  <span>
+    Welcome
   </span>
-  what would you like to do today?
+  <span style="color: var(--mantine-color-primary-text);">
+    Ben
+  </span>
+  <span>
+    , what would you like to do today?
+  </span>
 </h1>
 `;

@@ -23,14 +23,13 @@ const meta = {
         type: { summary: "FormpipeIcon" },
       },
     },
-    highlightedIndex: {
+    highlight: {
       control: {
-        type: "number",
-        min: 0,
+        type: "text",
       },
-      description: "The index of the word to highlight",
+      description: "Highlighted word within the title",
       table: {
-        type: { summary: "number" },
+        type: { summary: "text" },
         category: "Highlighting",
       },
     },
@@ -44,6 +43,20 @@ const meta = {
     subtitle: {
       control: { type: "boolean" },
       description: "If the component should display as a subtitle",
+      table: {
+        type: { summary: "boolean" },
+      },
+    },
+    firstMatch: {
+      control: { type: "boolean" },
+      description: "Only match the first instance of the highlighted word",
+      table: {
+        type: { summary: "boolean" },
+      },
+    },
+    matchCase: {
+      control: { type: "boolean" },
+      description: "Match the case of the highlighted word",
       table: {
         type: { summary: "boolean" },
       },
@@ -62,24 +75,14 @@ export const Default: Story = {
   args: {
     children: "Formpipe Title Example",
     icon: "arrow-up",
-    highlightedIndex: 0,
     color: "primary",
     subtitle: false,
+    highlight: "Formpipe",
   },
 }
 
 /**
- *  Highlighting can be moved to any word in the title by setting the index to the word's position starting from 0
- */
-export const HighlightingIndex: Story = {
-  args: {
-    children: "Formpipe Title Example",
-    highlightedIndex: 1,
-  },
-}
-
-/**
- *  Highlighting can be removed by setting the index to `undefined`
+ *  Highlighting can be removed by setting the highlight to `undefined`
  */
 export const NoHighlighting: Story = {
   args: {
@@ -93,8 +96,8 @@ export const NoHighlighting: Story = {
 export const ThemeColor: Story = {
   args: {
     children: "Formpipe Title Example",
-    highlightedIndex: 0,
     color: "secondary",
+    highlight: "Formpipe",
   },
 }
 
@@ -104,8 +107,8 @@ export const ThemeColor: Story = {
 export const CustomThemeColor: Story = {
   args: {
     children: "Formpipe Title Example",
-    highlightedIndex: 0,
     color: "blue",
+    highlight: "Formpipe",
   },
 }
 
@@ -116,7 +119,8 @@ export const Icon: Story = {
   args: {
     children: "Formpipe Title Example",
     icon: "arrow-right",
-    highlightedIndex: 0,
+    highlight: "Formpipe",
+
   },
 }
 
@@ -126,8 +130,8 @@ export const Icon: Story = {
 export const Subtitle: Story = {
   args: {
     children: "Formpipe Title Example",
-    highlightedIndex: 0,
     subtitle: true,
+    highlight: "Formpipe",
   },
 }
 
@@ -146,7 +150,7 @@ export const NoTitle: Story = {
 export const OneWord: Story = {
   args: {
     children: "Formpipe",
-    highlightedIndex: 0,
+    highlight: "Formpipe",
   },
 }
 
@@ -156,7 +160,7 @@ export const OneWord: Story = {
 export const LongTitle: Story = {
   args: {
     children: "Formpipe Title Example with a really long title to test how the component handles it",
-    highlightedIndex: 0,
+    highlight: "Formpipe",
   },
 }
 
@@ -166,7 +170,7 @@ export const LongTitle: Story = {
 export const Quotation: Story = {
   args: {
     children: `"Formpipe Title Example" with quotations`,
-    highlightedIndex: 0,
+    highlight: "Formpipe",
   },
 }
 
@@ -176,6 +180,47 @@ export const Quotation: Story = {
 export const Welcome: Story = {
   args: {
     children: `Welcome Ben, what would you like to do today?`,
-    highlightedIndex: 1,
+    highlight: "Ben",
+  },
+}
+
+/**
+ *  When the title has multiple matches, only the first will be highlighted by default
+ */
+export const MultipleMatchesDefault = {
+  args: {
+    children: `Formpipe, this is Formpipe`,
+    highlight: "Formpipe",
+  },
+}
+
+/**
+ *  When the title has multiple matches, you can specify global highlighting
+ */
+export const MultipleMatchesAll = {
+  args: {
+    children: `Formpipe, this is Formpipe`,
+    highlight: "Formpipe",
+    firstMatch: false
+  },
+}
+
+/**
+ *  The matching should ignore case
+ */
+export const CaseInsensitiveDefault = {
+  args: {
+    children: `Formpipe, this is formpipe`,
+    highlight: "formpipe",
+  },
+}
+/**
+ *  The matching should ignore case
+ */
+export const CaseSensitive = {
+  args: {
+    children: `Formpipe, this is formpipe`,
+    highlight: "formpipe",
+    matchCase: true
   },
 }
