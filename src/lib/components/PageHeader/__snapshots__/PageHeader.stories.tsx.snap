@@ -14,10 +14,9 @@ exports[`Formpipe/PageHeader NewSearch smoke-test 1`] = `
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >
-        <span style="color: var(--mantine-color-primary-text);">
-          New
+        <span>
+          New search
         </span>
-        search
       </h2>
       <div class="m_3 mantine-Divider-root"
            data-orientation="vertical"
@@ -91,10 +90,9 @@ exports[`Formpipe/PageHeader UploadFiles smoke-test 1`] = `
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >
-        <span style="color: var(--mantine-color-primary-text);">
-          Upload
+        <span>
+          Upload files
         </span>
-        files
       </h2>
     </div>
   </div>
@@ -118,10 +116,9 @@ exports[`Formpipe/PageHeader UploadFiles8 smoke-test 1`] = `
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >
-        <span style="color: var(--mantine-color-primary-text);">
-          Upload
+        <span>
+          Upload files (8)
         </span>
-        files (8)
       </h2>
     </div>
     <div class="m_1 mantine-Group-root"
@@ -245,11 +242,9 @@ exports[`Formpipe/PageHeader Welcome smoke-test 1`] = `
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >
-        Welcome
-        <span style="color: var(--mantine-color-primary-text);">
-          Ben,
+        <span>
+          Welcome Ben, what would you like to do today?
         </span>
-        what would you like to do today?
       </h2>
     </div>
     <div class="m_1 mantine-Group-root"

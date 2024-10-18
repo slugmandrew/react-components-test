@@ -5,51 +5,60 @@ import { Icon } from "../Icon/Icon"
 
 export type TitleProps = {
   children: string
+  highlight?: string 
   icon?: FormpipeIcon
-  highlightedIndex?: number
   color?: FormpipeColor
+  firstMatch?: boolean
+  matchCase?: boolean
   subtitle?: boolean
+}
+
+type TextSegment = {
+  text?: string
+  highlight: boolean
 }
 
 /**
  * Title component with highlighting feature
  * @param children - The title text
+ * @param highlight - The text to highlight
  * @param icon - The iconType to display next to the title
  * @param color - The color of the title highlighted text
- * @param highlightedIndex - The index of the word to highlight
+ * @param firstMatch - Whether the first word should be highlighted or all matches
+ * @param matchCase - Whether the matching should be case sensitive
  * @param subtitle - If the title is a subtitle
  */
-export const Title: FC<TitleProps> = ({ children, icon, color = "primary", highlightedIndex, subtitle = false }) => {
+function splitTitle(title: string, firstMatch: boolean, matchCase: boolean, color: FormpipeColor, highlight?: string) {
+  let matched: boolean = false
+  if (highlight === undefined) return (<span>{title}</span>);
+  const regex = new RegExp(`(${highlight})`, `${firstMatch ? "g": ""}${matchCase ? "": "i"}`);
+  return title.split(regex)
+    .filter(x => x.length > 0)
+    .map((x, i) => {
+      if (regex.test(x) && !matched) {
+        matched = firstMatch;
+        return (<span key={'title' + i} style={{ color: `var(--mantine-color-${color}-text)` }}>{x}</span>)
+      }
+      return (<span key={'title' + i}>{x}</span>)
+    }); 
+}
+export const Title: FC<TitleProps> = ({ children, icon, color = "primary", highlight, firstMatch = true, matchCase = false,subtitle = false }) => {
+
   // If an icon is provided, build the icon component
   const iconComponent = icon ? (
     <span style={{ marginRight: subtitle ? 10 : 15 }}>
       <Icon name={icon} size={"2xs"} />
     </span>
-  ) : null
-
-  // If highlighted index is provided as null, no highlighting is done
-  if (highlightedIndex === undefined) {
-    return (
-      <MantineTitle order={subtitle ? 2 : 1}>
-        {iconComponent}
-        {children}
-      </MantineTitle>
-    )
-  }
+  ) : null;
 
   // Split the title into words
-  const words = children.split(" ")
-  // get words before and after the highlighted word
-  const before = words.slice(0, highlightedIndex)
-  const highlighted = words[highlightedIndex]
-  const after = words.slice(highlightedIndex + 1)
+  const sections = splitTitle(children,  firstMatch, matchCase, color, highlight)
+
 
   return (
     <MantineTitle order={subtitle ? 2 : 1}>
       {iconComponent}
-      {before.length > 0 && `${before.join(" ")} `}
-      <span style={{ color: `var(--mantine-color-${color}-text)` }}>{highlighted}</span>
-      {after.length > 0 && ` ${after.join(" ")}`}
+      {sections}
     </MantineTitle>
   )
 }
