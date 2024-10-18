@@ -9,13 +9,6 @@
     color: light-dark(var(--mantine-color-dark-1), var(--mantine-color-dark-9));
 }
 
-.actionsContainer {
-    display: flex;
-    flex-direction: row;
-    justify-content: flex-end;
-    gap: var(--mantine-spacing-sm);
-}
-
 .actionIcon,
 .actionIconText {
     color: light-dark(var(--mantine-color-dark-9), var(--mantine-color-dark-1));
