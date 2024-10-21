@@ -5,7 +5,7 @@ import { Icon } from "../Icon/Icon"
 
 export type TitleProps = {
   children: string
-  highlight?: string 
+  highlight?: string
   icon?: FormpipeIcon
   color?: FormpipeColor
   firstMatch?: boolean
@@ -40,7 +40,7 @@ function splitTitle(title: string, firstMatch: boolean, matchCase: boolean, colo
         return (<span key={'title' + i} style={{ color: `var(--mantine-color-${color}-text)` }}>{x}</span>)
       }
       return (<span key={'title' + i}>{x}</span>)
-    }); 
+    });
 }
 export const Title: FC<TitleProps> = ({ children, icon, color = "primary", highlight, firstMatch = true, matchCase = false,subtitle = false }) => {
 

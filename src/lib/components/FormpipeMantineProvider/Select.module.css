@@ -4,19 +4,18 @@
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
   font-weight: 600;
   font-size: var(--mantine-font-size-sm);
-
-  border: light-dark(1px solid var(--outline-color-light), 1px solid var(--outline-color-dark)) !important;
   border-radius: var(--mantine-radius-sm);
-  background-color: light-dark(transparent, transparent);
 
-  &:hover {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
-  }
+  composes: outline from "../../../global/forms.module.css";
 }
 
 .section {
   &[data-position="right"] {
-    color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
+    color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+
+    svg {
+      color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
+    }
   }
 }
 
@@ -32,16 +31,7 @@
 }
 
 .option {
-  composes: animate from "../../../global/animation.module.css";
-  font-size: var(--mantine-font-size-sm) !important;
-  padding: 0.5rem 1rem;
-
-  &[data-checked] {
-    font-weight: 700;
-    svg {
-      opacity: 1;
-    }
-  }
+  composes: option from "../../../global/forms.module.css";
 }
 
 .pill {

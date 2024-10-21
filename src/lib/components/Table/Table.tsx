@@ -1,4 +1,4 @@
-import React, { CSSProperties, FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
+import React, { FC, ReactElement, useEffect, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -343,6 +343,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
             <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
             <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
             <Select
+              variant={"outline"}
               size={"xs"}
               value={`Page ${pageIndex + 1}`}
               onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}

@@ -71,6 +71,11 @@ export type FormpipeIcon = keyof typeof icons
 export type FormpipeNotificationVariant = "info" | "error" | "success"
 
 /**
+ * FormpipeInputVariant is a simple representation of an input variant. This adds a new "outline" variant.
+ */
+export type FormpipeInputVariant = "default" | "outline" | "filled" | "unstyled"
+
+/**
  * FormpipeNotification is a simple representation of a notification.
  */
 export type FormpipeNotification = {
