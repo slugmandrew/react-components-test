@@ -1,6 +1,15 @@
 import React, { FC, useState } from "react"
 import { Meta, StoryFn, StoryObj } from "@storybook/react"
-import { ColumnDef, createColumnHelper, GroupColumnDef, PaginationState, RowSelectionState, SortingState, Updater } from "@tanstack/react-table"
+import {
+  ColumnDef,
+  ColumnPinningState,
+  createColumnHelper,
+  GroupColumnDef,
+  PaginationState,
+  RowSelectionState,
+  SortingState,
+  Updater,
+} from "@tanstack/react-table"
 import { Checkbox, Flex } from "@mantine/core"
 import { Table, TableProps } from "lib/components/Table/Table"
 import { allPeople, Person, somePeople, spacingControl } from "storybook/mixins"
@@ -152,7 +161,7 @@ const meta = {
   },
   decorators: [
     (Story: StoryFn) => (
-      <Flex h={600} w={1400}>
+      <Flex h={600} w={1000}>
         <Story />
       </Flex>
     ),
@@ -407,10 +416,10 @@ const TableWithOnClick: FC<TableProps<Person>> = (args) => {
 }
 
 export const onClick: Story = {
-  render: (args) => <TableWithOnClick {...args} />, 
+  render: (args) => <TableWithOnClick {...args} />,
   args: {
-    columns: allColumns,  
-    data: allPeople,  
+    columns: allColumns,
+    data: allPeople,
   }
 }
 
@@ -434,6 +443,31 @@ const TableWithVisibility: FC<TableProps<Person>> = (args) => {
 
 export const Visibility: Story = {
   render: (args) => <TableWithVisibility {...args} />,
+  args: {
+    columns: allColumns,
+    data: allPeople,
+  },
+}
+
+type PinningProps = Pick<TableProps<Person>, "pinning">
+
+function usePinningState(): PinningProps {
+  const [state, setState] = useState<ColumnPinningState>({ left: ["id"], right: [] })
+  const setPinningState = (updater: Updater<ColumnPinningState>) => {
+    const newPinning = typeof updater === "function" ? updater(state) : updater
+    console.debug("Setting row pinning from", state, "to", newPinning)
+    setState(newPinning)
+  }
+  return { pinning: { state, setPinningState } }
+}
+
+const TableWithPinning: FC<TableProps<Person>> = (args) => {
+  const { pinning } = usePinningState()
+  return <Table<Person> {...args} pinning={pinning} />
+}
+
+export const Pinning: Story = {
+  render: (args) => <TableWithPinning {...args} />,
   args: {
     columns: allColumns,
     data: allPeople,
@@ -471,11 +505,12 @@ const TableWithEverything: FC<TableProps<Person>> = (args) => {
   const { pagination } = usePaginationStateAllData({ pageIndex: 0, pageSize: 5 })
   const { selection } = useSelectionState()
   const { visibility } = useVisibilityState()
+  const { pinning } = usePinningState()
   const caption = selection?.state ? `${Object.keys(selection.state).length} rows selected` : "No rows selected"
   const onRowClick = (id: number) => {
     alert(`Row clicked: ${id}`)
   }
-  return <Table<Person> {...args} sorting={sorting} pagination={pagination} selection={selection} visibility={visibility} caption={caption}  onRowClick={onRowClick} />
+  return <Table<Person> {...args} sorting={sorting} pagination={pagination} selection={selection} visibility={visibility} pinning={pinning} caption={caption}  onRowClick={onRowClick} />
 }
 
 export const KitchenSink: Story = {
@@ -483,6 +518,7 @@ export const KitchenSink: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
+    enableColumnResizing: true,
   },
 }
 
@@ -490,6 +526,7 @@ export const ColumnSpan: Story = {
   args: {
     columns: nestedColumns,
     data: allPeople,
+    autoColumnWidth: false,
   },
 }
 

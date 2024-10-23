@@ -333,7 +333,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
           <span class="c_2 m_10 mantine-Button-label">
@@ -358,7 +358,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
           <span class="c_2 m_10 mantine-Button-label">
@@ -383,7 +383,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
           <span class="c_2 m_10 mantine-Button-label">
@@ -408,7 +408,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
           <span class="c_2 m_10 mantine-Button-label">
@@ -433,7 +433,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
           <span class="c_2 m_10 mantine-Button-label">
@@ -458,7 +458,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
           <span class="c_2 m_10 mantine-Button-label">
@@ -483,7 +483,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
           <span class="c_2 m_10 mantine-Button-label">

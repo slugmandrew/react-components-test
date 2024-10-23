@@ -14,7 +14,7 @@ exports[`Mantine/NumberInput Default play-test 1`] = `
          data-with-right-section="true"
          style="--input-right-section-width: var(--ni-right-section-width-sm);"
     >
-      <input class="c_1 m_4 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_1 c_2 c_3 m_4 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              aria-invalid="false"
              id="mantine-1"
@@ -23,7 +23,7 @@ exports[`Mantine/NumberInput Default play-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_2 m_5 mantine-Input-section mantine-NumberInput-section"
+           class="c_4 m_5 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_6 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_7 mantine-NumberInput-control m_8 mantine-UnstyledButton-root"
@@ -86,7 +86,7 @@ exports[`Mantine/NumberInput Disabled smoke-test 1`] = `
          data-with-right-section="true"
          style="--input-right-section-width: var(--ni-right-section-width-sm); --input-right-section-pointer-events: none;"
     >
-      <input class="c_1 m_4 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_1 c_2 c_3 m_4 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              data-disabled="true"
              disabled
@@ -97,7 +97,7 @@ exports[`Mantine/NumberInput Disabled smoke-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_2 m_5 mantine-Input-section mantine-NumberInput-section"
+           class="c_4 m_5 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_6 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_7 mantine-NumberInput-control m_8 mantine-UnstyledButton-root"
@@ -158,7 +158,7 @@ exports[`Mantine/NumberInput Error smoke-test 1`] = `
          data-with-right-section="true"
          style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2); --input-right-section-width: var(--ni-right-section-width-sm);"
     >
-      <input class="c_0 m_3 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_0 c_1 c_2 m_3 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              data-error="true"
              placeholder="Test placeholder..."
@@ -170,7 +170,7 @@ exports[`Mantine/NumberInput Error smoke-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_1 m_4 mantine-Input-section mantine-NumberInput-section"
+           class="c_3 m_4 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_5 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_6 mantine-NumberInput-control m_7 mantine-UnstyledButton-root"
@@ -214,7 +214,7 @@ exports[`Mantine/NumberInput Error smoke-test 1`] = `
         </div>
       </div>
     </div>
-    <p class="c_2 m_8 mantine-InputWrapper-error mantine-NumberInput-error"
+    <p class="m_8 mantine-InputWrapper-error mantine-NumberInput-error"
        id="mantine-1"
     >
       This is a test error message
@@ -231,7 +231,7 @@ exports[`Mantine/NumberInput Placeholder smoke-test 1`] = `
          data-with-right-section="true"
          style="--input-right-section-width: var(--ni-right-section-width-sm);"
     >
-      <input class="c_0 m_3 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_0 c_1 c_2 m_3 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -241,7 +241,7 @@ exports[`Mantine/NumberInput Placeholder smoke-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_1 m_4 mantine-Input-section mantine-NumberInput-section"
+           class="c_3 m_4 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_5 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_6 mantine-NumberInput-control m_7 mantine-UnstyledButton-root"
@@ -264,6 +264,84 @@ exports[`Mantine/NumberInput Placeholder smoke-test 1`] = `
             </svg>
           </button>
           <button class="mantine-focus-auto m_6 mantine-NumberInput-control m_7 mantine-UnstyledButton-root"
+                  data-direction="down"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+          >
+            <svg viewbox="0 0 15 15"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width: var(--ni-chevron-size); height: var(--ni-chevron-size);"
+            >
+              <path d="M3.13523 6.15803C3.3241 5.95657 3.64052 5.94637 3.84197 6.13523L7.5 9.56464L11.158 6.13523C11.3595 5.94637 11.6759 5.95657 11.8648 6.15803C12.0536 6.35949 12.0434 6.67591 11.842 6.86477L7.84197 10.6148C7.64964 10.7951 7.35036 10.7951 7.15803 10.6148L3.15803 6.86477C2.95657 6.67591 2.94637 6.35949 3.13523 6.15803Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+              >
+              </path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Mantine/NumberInput Required smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 m_1 mantine-InputWrapper-root mantine-NumberInput-root">
+    <label class="c_0 m_2 mantine-InputWrapper-label mantine-NumberInput-label"
+           data-required="true"
+           for="mantine-1"
+           id="mantine-0"
+    >
+      Formpipe Number Input
+      <span class="m_3 mantine-InputWrapper-required mantine-NumberInput-required"
+            aria-hidden="true"
+      >
+        *
+      </span>
+    </label>
+    <div class="m_4 mantine-Input-wrapper mantine-NumberInput-wrapper"
+         data-variant="default"
+         data-with-right-section="true"
+         style="--input-right-section-width: var(--ni-right-section-width-sm);"
+    >
+      <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-NumberInput-input"
+             data-variant="default"
+             required
+             aria-invalid="false"
+             id="mantine-1"
+             type="text"
+             value
+             inputmode="numeric"
+      >
+      <div data-position="right"
+           class="c_4 m_6 mantine-Input-section mantine-NumberInput-section"
+      >
+        <div class="m_7 mantine-NumberInput-controls">
+          <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
+                  data-direction="up"
+                  type="button"
+                  tabindex="-1"
+                  aria-hidden="true"
+          >
+            <svg viewbox="0 0 15 15"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width: var(--ni-chevron-size); height: var(--ni-chevron-size); transform: rotate(180deg);"
+            >
+              <path d="M3.13523 6.15803C3.3241 5.95657 3.64052 5.94637 3.84197 6.13523L7.5 9.56464L11.158 6.13523C11.3595 5.94637 11.6759 5.95657 11.8648 6.15803C12.0536 6.35949 12.0434 6.67591 11.842 6.86477L7.84197 10.6148C7.64964 10.7951 7.35036 10.7951 7.15803 10.6148L3.15803 6.86477C2.95657 6.67591 2.94637 6.35949 3.13523 6.15803Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+              >
+              </path>
+            </svg>
+          </button>
+          <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
                   data-direction="down"
                   type="button"
                   tabindex="-1"
@@ -302,7 +380,7 @@ exports[`Mantine/NumberInput WithDescription smoke-test 1`] = `
          data-with-right-section="true"
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-width: var(--ni-right-section-width-sm);"
     >
-      <input class="c_1 m_4 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_1 c_2 c_3 m_4 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -313,7 +391,7 @@ exports[`Mantine/NumberInput WithDescription smoke-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_2 m_5 mantine-Input-section mantine-NumberInput-section"
+           class="c_4 m_5 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_6 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_7 mantine-NumberInput-control m_8 mantine-UnstyledButton-root"
@@ -375,7 +453,7 @@ exports[`Mantine/NumberInput WithLabel smoke-test 1`] = `
          data-with-right-section="true"
          style="--input-right-section-width: var(--ni-right-section-width-sm);"
     >
-      <input class="c_1 m_4 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_1 c_2 c_3 m_4 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -385,7 +463,7 @@ exports[`Mantine/NumberInput WithLabel smoke-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_2 m_5 mantine-Input-section mantine-NumberInput-section"
+           class="c_4 m_5 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_6 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_7 mantine-NumberInput-control m_8 mantine-UnstyledButton-root"
@@ -452,7 +530,7 @@ exports[`Mantine/NumberInput WithLabelAndDescription smoke-test 1`] = `
          data-with-right-section="true"
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-width: var(--ni-right-section-width-sm);"
     >
-      <input class="c_2 m_5 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_2 c_3 c_4 m_5 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -463,7 +541,7 @@ exports[`Mantine/NumberInput WithLabelAndDescription smoke-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_3 m_6 mantine-Input-section mantine-NumberInput-section"
+           class="c_5 m_6 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_7 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
@@ -533,7 +611,7 @@ exports[`Mantine/NumberInput WithLabelAndDescriptionAndError smoke-test 1`] = `
          data-with-right-section="true"
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-margin-bottom: calc(var(--mantine-spacing-xs) / 2); --input-right-section-width: var(--ni-right-section-width-sm);"
     >
-      <input class="c_2 m_5 mantine-Input-input mantine-NumberInput-input"
+      <input class="c_2 c_3 c_4 m_5 mantine-Input-input mantine-NumberInput-input"
              data-variant="default"
              data-error="true"
              placeholder="Test placeholder..."
@@ -545,7 +623,7 @@ exports[`Mantine/NumberInput WithLabelAndDescriptionAndError smoke-test 1`] = `
              inputmode="numeric"
       >
       <div data-position="right"
-           class="c_3 m_6 mantine-Input-section mantine-NumberInput-section"
+           class="c_5 m_6 mantine-Input-section mantine-NumberInput-section"
       >
         <div class="m_7 mantine-NumberInput-controls">
           <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
@@ -589,7 +667,7 @@ exports[`Mantine/NumberInput WithLabelAndDescriptionAndError smoke-test 1`] = `
         </div>
       </div>
     </div>
-    <p class="c_4 m_10 mantine-InputWrapper-error mantine-NumberInput-error"
+    <p class="m_10 mantine-InputWrapper-error mantine-NumberInput-error"
        id="mantine-3"
     >
       This is a test error message

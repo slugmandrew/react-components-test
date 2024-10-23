@@ -34,7 +34,7 @@ exports[`Mantine/DatePickerInput Default smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-dates-input="true"
               type="button"
@@ -91,7 +91,7 @@ exports[`Mantine/DatePickerInput Disabled smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-disabled="true"
               data-dates-input="true"
@@ -144,7 +144,7 @@ exports[`Mantine/DatePickerInput Error smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_1 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_1 c_2 c_3 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-error="true"
               data-dates-input="true"
@@ -163,7 +163,7 @@ exports[`Mantine/DatePickerInput Error smoke-test 1`] = `
         </span>
       </button>
     </div>
-    <p class="c_2 m_6 mantine-InputWrapper-error mantine-DatePickerInput-error"
+    <p class="m_6 mantine-InputWrapper-error mantine-DatePickerInput-error"
        id="mantine-1"
     >
       This is a test error message
@@ -203,7 +203,7 @@ exports[`Mantine/DatePickerInput Placeholder smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_1 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_1 c_2 c_3 m_3 m_4 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-dates-input="true"
               type="button"
@@ -258,7 +258,7 @@ exports[`Mantine/DatePickerInput WithDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-dates-input="true"
               type="button"
@@ -315,7 +315,7 @@ exports[`Mantine/DatePickerInput WithLabel smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-dates-input="true"
               type="button"
@@ -376,7 +376,7 @@ exports[`Mantine/DatePickerInput WithLabelAndDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_3 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_3 c_4 c_5 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-dates-input="true"
               type="button"
@@ -441,7 +441,7 @@ exports[`Mantine/DatePickerInput WithLabelAndDescriptionAndError smoke-test 1`] 
           </path>
         </svg>
       </div>
-      <button class="c_3 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
+      <button class="c_3 c_4 c_5 m_5 m_6 mantine-Input-input mantine-DatePickerInput-input"
               data-variant="default"
               data-error="true"
               data-dates-input="true"
@@ -460,7 +460,7 @@ exports[`Mantine/DatePickerInput WithLabelAndDescriptionAndError smoke-test 1`] 
         </span>
       </button>
     </div>
-    <p class="c_4 m_8 mantine-InputWrapper-error mantine-DatePickerInput-error"
+    <p class="m_8 mantine-InputWrapper-error mantine-DatePickerInput-error"
        id="mantine-3"
     >
       This is a test error message

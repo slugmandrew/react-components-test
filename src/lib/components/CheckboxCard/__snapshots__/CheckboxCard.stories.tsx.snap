@@ -16,7 +16,7 @@ exports[`Formpipe/CheckboxCard Checked smoke-test 1`] = `
          data-size="sm"
          data-label-position="right"
          data-checked="true"
-         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
     >
       <div class="m_5 mantine-Checkbox-body">
         <div class="m_6 mantine-Checkbox-inner"
@@ -74,7 +74,7 @@ exports[`Formpipe/CheckboxCard Default smoke-test 1`] = `
     <div class="c_2 c_2 m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
          data-size="sm"
          data-label-position="right"
-         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
     >
       <div class="m_5 mantine-Checkbox-body">
         <div class="m_6 mantine-Checkbox-inner"
@@ -133,7 +133,7 @@ exports[`Formpipe/CheckboxCard Disabled smoke-test 1`] = `
     <div class="c_2 c_2 m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
          data-size="sm"
          data-label-position="right"
-         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
     >
       <div class="m_5 mantine-Checkbox-body">
         <div class="m_6 mantine-Checkbox-inner"
@@ -193,7 +193,7 @@ exports[`Formpipe/CheckboxCard DocumentSearch smoke-test 1`] = `
     <div class="c_2 c_2 m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
          data-size="sm"
          data-label-position="right"
-         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
     >
       <div class="m_5 mantine-Checkbox-body">
         <div class="m_6 mantine-Checkbox-inner"
@@ -250,7 +250,7 @@ exports[`Formpipe/CheckboxCard WithDescription smoke-test 1`] = `
     <div class="c_2 c_2 m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
          data-size="sm"
          data-label-position="right"
-         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
     >
       <div class="m_5 mantine-Checkbox-body">
         <div class="m_6 mantine-Checkbox-inner"
@@ -311,7 +311,7 @@ exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
       <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
            data-size="sm"
            data-label-position="right"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
       >
         <div class="m_6 mantine-Checkbox-body">
           <div class="m_7 mantine-Checkbox-inner"

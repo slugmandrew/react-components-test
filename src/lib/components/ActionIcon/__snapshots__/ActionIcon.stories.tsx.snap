@@ -5,7 +5,7 @@ exports[`Formpipe/ActionIcon Default smoke-test 1`] = `
         data-variant="outline"
         data-size="lg"
         type="button"
-        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -32,7 +32,7 @@ exports[`Formpipe/ActionIcon ExtraLarge smoke-test 1`] = `
         data-variant="outline"
         data-size="xl"
         type="button"
-        style="--ai-size: var(--ai-size-xl); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-xl); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -59,7 +59,7 @@ exports[`Formpipe/ActionIcon ExtraSmall smoke-test 1`] = `
         data-variant="outline"
         data-size="xs"
         type="button"
-        style="--ai-size: var(--ai-size-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -86,7 +86,7 @@ exports[`Formpipe/ActionIcon Filled smoke-test 1`] = `
         data-variant="filled"
         data-size="lg"
         type="button"
-        style="--ai-size: var(--ai-size-lg); --ai-bg: var(--mantine-color-primary-filled); --ai-hover: var(--mantine-color-primary-filled-hover); --ai-color: var(--mantine-color-white); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: var(--mantine-color-secondary-filled); --ai-hover: var(--mantine-color-secondary-filled-hover); --ai-color: var(--mantine-color-white); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -115,7 +115,7 @@ exports[`Formpipe/ActionIcon FilledDisabled smoke-test 1`] = `
         data-disabled="true"
         type="button"
         disabled
-        style="--ai-size: var(--ai-size-lg); --ai-bg: var(--mantine-color-primary-filled); --ai-hover: var(--mantine-color-primary-filled-hover); --ai-color: var(--mantine-color-white); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: var(--mantine-color-secondary-filled); --ai-hover: var(--mantine-color-secondary-filled-hover); --ai-color: var(--mantine-color-white); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -142,7 +142,7 @@ exports[`Formpipe/ActionIcon Large smoke-test 1`] = `
         data-variant="outline"
         data-size="lg"
         type="button"
-        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -169,7 +169,7 @@ exports[`Formpipe/ActionIcon Medium smoke-test 1`] = `
         data-variant="outline"
         data-size="md"
         type="button"
-        style="--ai-size: var(--ai-size-md); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-md); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -196,7 +196,7 @@ exports[`Formpipe/ActionIcon Outline smoke-test 1`] = `
         data-variant="outline"
         data-size="lg"
         type="button"
-        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -225,7 +225,7 @@ exports[`Formpipe/ActionIcon OutlineDisabled smoke-test 1`] = `
         data-disabled="true"
         type="button"
         disabled
-        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -252,7 +252,7 @@ exports[`Formpipe/ActionIcon Small smoke-test 1`] = `
         data-variant="outline"
         data-size="sm"
         type="button"
-        style="--ai-size: var(--ai-size-sm); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-outline-hover); --ai-color: var(--mantine-color-primary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+        style="--ai-size: var(--ai-size-sm); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -279,7 +279,7 @@ exports[`Formpipe/ActionIcon Subtle smoke-test 1`] = `
         data-variant="subtle"
         data-size="lg"
         type="button"
-        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"
@@ -308,7 +308,7 @@ exports[`Formpipe/ActionIcon SubtleDisabled smoke-test 1`] = `
         data-disabled="true"
         type="button"
         disabled
-        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-ActionIcon-icon">
     <svg aria-hidden="true"

@@ -32,7 +32,7 @@ exports[`Mantine/TimeInput Default smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_2 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              step="60"
              type="time"
@@ -77,7 +77,7 @@ exports[`Mantine/TimeInput Disabled smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_2 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              data-disabled="true"
              step="60"
@@ -121,7 +121,7 @@ exports[`Mantine/TimeInput Error smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_1 m_3 m_4 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_1 c_2 c_3 m_3 m_4 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              data-error="true"
              placeholder="Test placeholder..."
@@ -132,7 +132,7 @@ exports[`Mantine/TimeInput Error smoke-test 1`] = `
              id="mantine-0"
       >
     </div>
-    <p class="c_2 m_5 mantine-InputWrapper-error mantine-TimeInput-error"
+    <p class="m_5 mantine-InputWrapper-error mantine-TimeInput-error"
        id="mantine-1"
     >
       This is a test error message
@@ -167,7 +167,7 @@ exports[`Mantine/TimeInput Placeholder smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_1 m_3 m_4 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_1 c_2 c_3 m_3 m_4 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              step="60"
@@ -212,7 +212,7 @@ exports[`Mantine/TimeInput WithDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_2 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              step="60"
              type="time"
@@ -257,7 +257,7 @@ exports[`Mantine/TimeInput WithLabel smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_2 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_2 c_3 c_4 m_4 m_5 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              step="60"
              type="time"
@@ -307,7 +307,7 @@ exports[`Mantine/TimeInput WithLabelAndDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_3 m_5 m_6 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_3 c_4 c_5 m_5 m_6 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              step="60"
              type="time"
@@ -361,7 +361,7 @@ exports[`Mantine/TimeInput WithLabelAndDescriptionAndError smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <input class="c_3 m_5 m_6 mantine-Input-input mantine-TimeInput-input"
+      <input class="c_3 c_4 c_5 m_5 m_6 mantine-Input-input mantine-TimeInput-input"
              data-variant="default"
              data-error="true"
              step="60"
@@ -371,7 +371,7 @@ exports[`Mantine/TimeInput WithLabelAndDescriptionAndError smoke-test 1`] = `
              id="mantine-2"
       >
     </div>
-    <p class="c_4 m_7 mantine-InputWrapper-error mantine-TimeInput-error"
+    <p class="m_7 mantine-InputWrapper-error mantine-TimeInput-error"
        id="mantine-3"
     >
       This is a test error message

@@ -17,7 +17,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
            data-with-right-section="true"
            style="--input-right-section-width: var(--ni-right-section-width-sm);"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-NumberInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-NumberInput-input"
                data-variant="default"
                data-path="id"
                aria-invalid="false"
@@ -27,7 +27,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
                inputmode="numeric"
         >
         <div data-position="right"
-             class="c_2 m_6 mantine-Input-section mantine-NumberInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-NumberInput-section"
         >
           <div class="m_7 mantine-NumberInput-controls">
             <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
@@ -82,7 +82,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="name"
                aria-invalid="false"
@@ -106,7 +106,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
            style="--input-left-section-pointer-events: none;"
       >
         <div data-position="left"
-             class="c_2 m_6 mantine-Input-section mantine-DatePickerInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-DatePickerInput-section"
         >
           <svg aria-hidden="true"
                focusable="false"
@@ -124,7 +124,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
             </path>
           </svg>
         </div>
-        <button class="c_1 m_10 m_5 mantine-Input-input mantine-DatePickerInput-input"
+        <button class="c_1 c_2 c_3 m_10 m_5 mantine-Input-input mantine-DatePickerInput-input"
                 data-variant="default"
                 data-dates-input="true"
                 type="button"
@@ -138,7 +138,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
           July 11, 1985
         </button>
         <div data-position="right"
-             class="c_2 m_6 mantine-Input-section mantine-DatePickerInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-DatePickerInput-section"
         >
           <button class="mantine-focus-auto mantine-active m_11 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
                   data-variant="transparent"
@@ -175,7 +175,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="country"
                aria-invalid="false"
@@ -196,7 +196,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
            data-with-right-section="true"
            style="--input-right-section-width: var(--ni-right-section-width-sm);"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-NumberInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-NumberInput-input"
                data-variant="default"
                data-path="favouriteNumber"
                aria-invalid="false"
@@ -206,7 +206,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
                inputmode="numeric"
         >
         <div data-position="right"
-             class="c_2 m_6 mantine-Input-section mantine-NumberInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-NumberInput-section"
         >
           <div class="m_7 mantine-NumberInput-controls">
             <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
@@ -261,7 +261,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="email"
                aria-invalid="false"
@@ -280,7 +280,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="bio"
                aria-invalid="false"
@@ -289,7 +289,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
         >
       </div>
     </div>
-    <button class="mantine-focus-auto c_3 c_4 m_12 mantine-CheckboxCard-card m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_5 c_2 m_12 mantine-CheckboxCard-card m_9 mantine-UnstyledButton-root"
             data-with-border="true"
             data-checked="true"
             type="button"
@@ -300,17 +300,17 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
       <div class="m_13 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
       >
-        <div class="c_5 c_5 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
+        <div class="c_6 c_6 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
              data-size="sm"
              data-label-position="right"
              data-checked="true"
-             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
         >
           <div class="m_16 mantine-Checkbox-body">
             <div class="m_17 mantine-Checkbox-inner"
                  data-label-position="right"
             >
-              <input class="mantine-focus-auto c_6 m_18 mantine-Checkbox-input"
+              <input class="mantine-focus-auto c_7 m_18 mantine-Checkbox-input"
                      id="mantine-14"
                      type="checkbox"
                      checked
@@ -319,7 +319,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
                    focusable="false"
                    data-prefix="fasr"
                    data-icon="check"
-                   class="svg-inline--fa fa-check c_7 m_19 mantine-Checkbox-icon"
+                   class="svg-inline--fa fa-check c_8 m_19 mantine-Checkbox-icon"
                    role="img"
                    xmlns="http://www.w3.org/2000/svg"
                    viewbox="0 0 448 512"
@@ -337,26 +337,26 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
         </div>
         <div>
           <label for="Available?-CheckboxCard"
-                 class="c_8"
+                 class="c_9"
           >
             Available?
           </label>
-          <p class="mantine-focus-auto c_9 m_21 mantine-Text-root">
+          <p class="mantine-focus-auto c_10 m_21 mantine-Text-root">
           </p>
         </div>
       </div>
     </button>
-    <div class="c_5 c_5 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
+    <div class="c_6 c_6 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
          data-size="sm"
          data-label-position="right"
          data-checked="true"
-         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
     >
       <div class="m_16 mantine-Checkbox-body">
         <div class="m_17 mantine-Checkbox-inner"
              data-label-position="right"
         >
-          <input class="mantine-focus-auto c_6 m_18 mantine-Checkbox-input"
+          <input class="mantine-focus-auto c_7 m_18 mantine-Checkbox-input"
                  id="mantine-15"
                  data-path="available"
                  type="checkbox"
@@ -366,7 +366,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
                focusable="false"
                data-prefix="fasr"
                data-icon="check"
-               class="svg-inline--fa fa-check c_7 m_19 mantine-Checkbox-icon"
+               class="svg-inline--fa fa-check c_8 m_19 mantine-Checkbox-icon"
                role="img"
                xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 448 512"
@@ -390,26 +390,26 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
     <div class="m_13 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <button class="mantine-focus-auto mantine-active c_10 c_4 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_11 c_2 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_24 mantine-Button-inner">
-          <span class="c_11 m_25 mantine-Button-label">
+          <span class="c_12 m_25 mantine-Button-label">
             Submit
           </span>
         </span>
       </button>
-      <button class="mantine-focus-auto mantine-active c_10 c_4 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_11 c_2 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
               data-variant="outline"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
       >
         <span class="m_24 mantine-Button-inner">
-          <span class="c_11 m_25 mantine-Button-label">
+          <span class="c_12 m_25 mantine-Button-label">
             Reset
           </span>
         </span>
@@ -420,7 +420,7 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
            data-variant="default"
            data-multiline="true"
       >
-        <textarea class="m_5 mantine-Input-input mantine-JsonInput-input"
+        <textarea class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-JsonInput-input"
                   data-variant="default"
                   rows="10"
                   autocomplete="off"
@@ -452,7 +452,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
            data-with-right-section="true"
            style="--input-right-section-width: var(--ni-right-section-width-sm);"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-NumberInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-NumberInput-input"
                data-variant="default"
                data-path="id"
                aria-invalid="false"
@@ -462,7 +462,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
                inputmode="numeric"
         >
         <div data-position="right"
-             class="c_2 m_6 mantine-Input-section mantine-NumberInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-NumberInput-section"
         >
           <div class="m_7 mantine-NumberInput-controls">
             <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
@@ -517,7 +517,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="name"
                aria-invalid="false"
@@ -541,7 +541,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
            style="--input-left-section-pointer-events: none;"
       >
         <div data-position="left"
-             class="c_2 m_6 mantine-Input-section mantine-DatePickerInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-DatePickerInput-section"
         >
           <svg aria-hidden="true"
                focusable="false"
@@ -559,7 +559,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
             </path>
           </svg>
         </div>
-        <button class="c_1 m_10 m_5 mantine-Input-input mantine-DatePickerInput-input"
+        <button class="c_1 c_2 c_3 m_10 m_5 mantine-Input-input mantine-DatePickerInput-input"
                 data-variant="default"
                 data-dates-input="true"
                 type="button"
@@ -573,7 +573,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
           July 11, 1985
         </button>
         <div data-position="right"
-             class="c_2 m_6 mantine-Input-section mantine-DatePickerInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-DatePickerInput-section"
         >
           <button class="mantine-focus-auto mantine-active m_11 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
                   data-variant="transparent"
@@ -610,7 +610,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="country"
                aria-invalid="false"
@@ -631,7 +631,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
            data-with-right-section="true"
            style="--input-right-section-width: var(--ni-right-section-width-sm);"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-NumberInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-NumberInput-input"
                data-variant="default"
                data-path="favouriteNumber"
                aria-invalid="false"
@@ -641,7 +641,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
                inputmode="numeric"
         >
         <div data-position="right"
-             class="c_2 m_6 mantine-Input-section mantine-NumberInput-section"
+             class="c_4 m_6 mantine-Input-section mantine-NumberInput-section"
         >
           <div class="m_7 mantine-NumberInput-controls">
             <button class="mantine-focus-auto m_8 mantine-NumberInput-control m_9 mantine-UnstyledButton-root"
@@ -696,7 +696,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="email"
                aria-invalid="false"
@@ -715,7 +715,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
       <div class="m_4 mantine-Input-wrapper mantine-TextInput-wrapper"
            data-variant="default"
       >
-        <input class="c_1 m_5 mantine-Input-input mantine-TextInput-input"
+        <input class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-TextInput-input"
                data-variant="default"
                data-path="bio"
                aria-invalid="false"
@@ -724,7 +724,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
         >
       </div>
     </div>
-    <button class="mantine-focus-auto c_3 c_4 m_12 mantine-CheckboxCard-card m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_5 c_2 m_12 mantine-CheckboxCard-card m_9 mantine-UnstyledButton-root"
             data-with-border="true"
             type="button"
             role="checkbox"
@@ -734,16 +734,16 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
       <div class="m_13 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
       >
-        <div class="c_5 c_5 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
+        <div class="c_6 c_6 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
              data-size="sm"
              data-label-position="right"
-             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
         >
           <div class="m_16 mantine-Checkbox-body">
             <div class="m_17 mantine-Checkbox-inner"
                  data-label-position="right"
             >
-              <input class="mantine-focus-auto c_6 m_18 mantine-Checkbox-input"
+              <input class="mantine-focus-auto c_7 m_18 mantine-Checkbox-input"
                      id="mantine-14"
                      type="checkbox"
                      checked
@@ -752,7 +752,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
                    focusable="false"
                    data-prefix="fasr"
                    data-icon="check"
-                   class="svg-inline--fa fa-check c_7 m_19 mantine-Checkbox-icon"
+                   class="svg-inline--fa fa-check c_8 m_19 mantine-Checkbox-icon"
                    role="img"
                    xmlns="http://www.w3.org/2000/svg"
                    viewbox="0 0 448 512"
@@ -770,25 +770,25 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
         </div>
         <div>
           <label for="Available?-CheckboxCard"
-                 class="c_8"
+                 class="c_9"
           >
             Available?
           </label>
-          <p class="mantine-focus-auto c_9 m_21 mantine-Text-root">
+          <p class="mantine-focus-auto c_10 m_21 mantine-Text-root">
           </p>
         </div>
       </div>
     </button>
-    <div class="c_5 c_5 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
+    <div class="c_6 c_6 m_14 mantine-Checkbox-root m_15 mantine-Checkbox-root"
          data-size="sm"
          data-label-position="right"
-         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+         style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
     >
       <div class="m_16 mantine-Checkbox-body">
         <div class="m_17 mantine-Checkbox-inner"
              data-label-position="right"
         >
-          <input class="mantine-focus-auto c_6 m_18 mantine-Checkbox-input"
+          <input class="mantine-focus-auto c_7 m_18 mantine-Checkbox-input"
                  id="mantine-15"
                  data-path="available"
                  type="checkbox"
@@ -798,7 +798,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
                focusable="false"
                data-prefix="fasr"
                data-icon="check"
-               class="svg-inline--fa fa-check c_7 m_19 mantine-Checkbox-icon"
+               class="svg-inline--fa fa-check c_8 m_19 mantine-Checkbox-icon"
                role="img"
                xmlns="http://www.w3.org/2000/svg"
                viewbox="0 0 448 512"
@@ -822,26 +822,26 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
     <div class="m_13 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <button class="mantine-focus-auto mantine-active c_10 c_4 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_11 c_2 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-primary-filled); --button-hover: var(--mantine-color-primary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_24 mantine-Button-inner">
-          <span class="c_11 m_25 mantine-Button-label">
+          <span class="c_12 m_25 mantine-Button-label">
             Submit
           </span>
         </span>
       </button>
-      <button class="mantine-focus-auto mantine-active c_10 c_4 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_11 c_2 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
               data-variant="outline"
               data-size="md"
               type="button"
-              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
       >
         <span class="m_24 mantine-Button-inner">
-          <span class="c_11 m_25 mantine-Button-label">
+          <span class="c_12 m_25 mantine-Button-label">
             Reset
           </span>
         </span>
@@ -852,7 +852,7 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
            data-variant="default"
            data-multiline="true"
       >
-        <textarea class="m_5 mantine-Input-input mantine-JsonInput-input"
+        <textarea class="c_1 c_2 c_3 m_5 mantine-Input-input mantine-JsonInput-input"
                   data-variant="default"
                   rows="10"
                   autocomplete="off"

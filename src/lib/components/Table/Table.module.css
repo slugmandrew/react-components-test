@@ -1,4 +1,5 @@
 table {
+  --light: var(--mantine-color-gray-0);
   --lighter: var(--mantine-color-gray-1);
   --lightest: var(--mantine-color-gray-0);
 
@@ -20,23 +21,18 @@ table {
   position: relative;
   background-color: light-dark(var(--lighter), var(--darker));
 
-  div {
-    &[data-truncation="true"] {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    &[data-truncation="false"] {
-      width: max-content !important;
-      overflow: hidden;
-      white-space: nowrap;
-    }
+  div,
+  div div {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
 .tr {
-  background-color: light-dark(--light, black);
+  td {
+    background-color: light-dark(white, black);
+  }
 
   &:hover {
     background-color: light-dark(var(--lightest), var(--darker));
@@ -50,17 +46,9 @@ table {
   white-space: nowrap;
 
   div {
-    &[data-truncation="true"] {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    &[data-truncation="false"] {
-      min-width: max-content !important;
-      overflow: hidden;
-      white-space: nowrap;
-    }
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
@@ -72,7 +60,6 @@ table {
 
 .resizer {
   position: absolute;
-  display: inline-block;
   right: 0;
   top: 0;
   height: 100%;
