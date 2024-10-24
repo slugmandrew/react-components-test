@@ -14,6 +14,7 @@ export default defineConfig({
       name: "FormpipeComponents",
       formats: ["es", "cjs"],
     },
+    cssCodeSplit: true,
     outDir: "dist",
     rollupOptions: {
       // Mark peer dependencies as external to ensure they are not included in the bundle
@@ -47,7 +48,7 @@ export default defineConfig({
       ),
       output: {
         // name things appropriately
-        assetFileNames: "assets/[name][extname]",
+        assetFileNames: "lib/components/[name]/[name][extname]",
         entryFileNames: "[name].[format].js",
       },
     },
