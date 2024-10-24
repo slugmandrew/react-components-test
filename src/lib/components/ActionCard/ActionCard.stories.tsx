@@ -92,10 +92,27 @@ export const RegularCard: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
+    const card = canvas.getByTestId(`ActionCard-${args.text}`)
+
+    console.log("card", card)
+
+    expect(card).toBeTruthy()
+
     // check the title exists
-    const text = canvas.getByText("Invoice Search")
-    expect(text).toBeInTheDocument()
-    // click it
+    const text = canvas.getByText(args.text)
+    expect(text).toBeVisible()
+
+    // hover the card
+    // check the secondary text exists
+    const secondarySection = canvas.getByTestId(`ActionCard-${args.text}-Secondary-Section`)
+    console.log("secondarySection", secondarySection)
+    const secondaryText = canvas.getByText("More Info")
+    console.log("secondaryText", secondaryText)
+    await userEvent.hover(card)
+    expect(secondaryText).toBeVisible()
+    expect(secondarySection).toBeVisible()
+
+    // click the text
     await userEvent.click(text)
     // check the action was called
     expect(args.action).toHaveBeenCalled()
@@ -118,9 +135,12 @@ export const FeaturedCard: Story = {
     ...RegularCard.args,
     icon: "plus",
     featured: true,
+    text: RegularCard.args?.text + " (Featured)",
   },
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
 }
+
+export const SimpleStory = () => <ActionCard text="Simple Card" icon="arrow-right" />
 
 // A card that is disabled will have a gray background and gray text
 export const DisabledCard: Story = {
@@ -233,6 +253,11 @@ export const MinimalContent: Story = {
     text: "Create new search",
     icon: "arrow-right",
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    // check the title exists
+    const text = canvas.getByRole("")
+  },
 }
 
 // A nice way to get a view on how the cards look together
@@ -247,4 +272,21 @@ const GridExample = () => (
   </Group>
 )
 
-export const CardGrid = () => <GridExample />
+export const CardGrid: Story = {
+  render: () => <GridExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    // ensure we can select a single card from the list using test id
+    const card = await canvas.findByTestId("ActionCard-Invoice Search")
+    expect(card).toBeVisible()
+
+    // Find the secondary action icon by testId
+    const secondaryActionIcon = await within(card).findByTestId("icon-pen-to-square")
+
+    // Simulate hovering over the secondary action icon
+    await userEvent.hover(card)
+
+    // Check visibility post-hover
+    expect(secondaryActionIcon).toBeVisible()
+  },
+}

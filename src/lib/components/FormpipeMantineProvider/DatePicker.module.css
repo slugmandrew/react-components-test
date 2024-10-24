@@ -15,7 +15,7 @@
 
 .day {
   &[data-selected="true"] {
-    background-color: light-dark(var(--solid-purple-color), var(--solid-purple-color-dark)) !important;
+    background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
     color: light-dark(var(--mantine-color-white), var(--mantine-color-white)) !important;
   }
 

@@ -120,7 +120,6 @@ export const Icon: Story = {
     children: "Formpipe Title Example",
     icon: "arrow-right",
     highlight: "Formpipe",
-
   },
 }
 
@@ -201,7 +200,7 @@ export const MultipleMatchesAll = {
   args: {
     children: `Formpipe, this is Formpipe`,
     highlight: "Formpipe",
-    firstMatch: false
+    firstMatch: false,
   },
 }
 
@@ -221,6 +220,6 @@ export const CaseSensitive = {
   args: {
     children: `Formpipe, this is formpipe`,
     highlight: "formpipe",
-    matchCase: true
+    matchCase: true,
   },
 }

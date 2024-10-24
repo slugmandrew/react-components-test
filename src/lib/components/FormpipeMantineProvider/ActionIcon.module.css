@@ -2,7 +2,7 @@
   composes: animate from "../../../global/animation.module.css";
 
   &[data-variant="filled"] {
-    background-color: var(--solid-purple-color);
+    background-color: var(--solid-purple-color-light);
 
     &:hover,
     &[data-selected="true"] {
@@ -11,7 +11,7 @@
 
     &[data-disabled="true"] {
       background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
-      color: var(--disabled-color);
+      color: var(--disabled-color-light);
     }
   }
 
@@ -27,7 +27,7 @@
 
     &[data-disabled="true"] {
       background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
-      color: var(--disabled-color);
+      color: var(--disabled-color-light);
       border: none;
     }
   }
@@ -43,7 +43,7 @@
 
     &[data-disabled="true"] {
       background-color: light-dark(transparent, transparent);
-      color: var(--disabled-color);
+      color: var(--disabled-color-light);
     }
   }
 }

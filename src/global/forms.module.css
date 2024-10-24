@@ -10,7 +10,7 @@
     }
 
     &:focus-within {
-      outline: 2px solid light-dark(var(--solid-purple-color), var(--solid-purple-color-dark));
+      outline: 2px solid light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
       border-color: transparent !important;
       background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
     }

@@ -36,11 +36,11 @@
 .disabled {
   cursor: not-allowed;
   background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
-  color: var(--disabled-color);
+  color: light-dark(var(--disabled-color-light), var(--disabled-color-dark));
 }
 
 .featured {
-  background-color: var(--solid-purple-color);
+  background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
   color: var(--mantine-color-white);
 
   &:hover {

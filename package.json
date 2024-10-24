@@ -24,7 +24,6 @@
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
     "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
     "./Table.css": "./dist/lib/components/Table/Table.css"
-
   },
   "files": [
     "dist/*"

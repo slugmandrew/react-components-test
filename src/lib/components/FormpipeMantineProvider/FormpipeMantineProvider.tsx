@@ -215,12 +215,14 @@ const formpipeTheme: MantineThemeOverride = {
 const resolver: CSSVariablesResolver = (theme) => ({
   variables: {},
   light: {
+    "--mantine-color-text": "#222",
     "--mantine-color-body": theme.colors.gray[0],
     "--mantine-color-error": theme.colors.red[8],
     "--mantine-color-success": theme.colors.green[8],
     "--input-asterisk-color": theme.colors.secondary[8],
   },
   dark: {
+    "--mantine-color-text": "#fff",
     "--mantine-color-body": theme.colors.dark[8],
     "--mantine-color-error": theme.colors.red[6],
     "--mantine-color-success": theme.colors.green[6],

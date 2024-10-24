@@ -9,7 +9,7 @@
   border-color: light-dark(var(--outline-color-light), var(--outline-color-dark)) !important;
 
   &:disabled {
-    border-color: var(--disabled-color) !important;
+    border-color: var(--disabled-color-light) !important;
   }
 }
 

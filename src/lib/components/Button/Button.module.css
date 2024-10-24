@@ -4,7 +4,7 @@
   /* Main button variants, which are deliberately restrictive */
 
   &[data-variant="filled"] {
-    background-color: var(--solid-purple-color);
+    background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
 
     &:hover {
       background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark));
@@ -12,7 +12,7 @@
 
     &[data-disabled="true"] {
       background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
-      color: var(--disabled-color);
+      color: light-dark(var(--disabled-color-light), var(--disabled-color-dark));
     }
   }
 
@@ -27,8 +27,12 @@
 
     &[data-disabled="true"] {
       background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
-      color: var(--disabled-color);
+      color: var(--disabled-color-light);
       border: none;
+
+      &:hover {
+        color: unset;
+      }
     }
   }
 
@@ -43,7 +47,7 @@
 
     &[data-disabled="true"] {
       background-color: light-dark(transparent, transparent);
-      color: var(--disabled-color);
+      color: var(--disabled-color-light);
     }
   }
 }

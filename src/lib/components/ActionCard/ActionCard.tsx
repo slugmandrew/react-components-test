@@ -32,31 +32,30 @@ export const ActionCard: FC<ActionCardProps> = ({
   secondaryToolTip,
   featured = false,
   disabled = false,
-}) => {
-  return (
-    <Card
-      w={"22rem"}
-      h={"8rem"}
-      p={"md"}
-      shadow={"xs"}
-      radius={"sm"}
-      className={classes.card}
-      classNames={{
-        root: disabled ? classes.disabled : featured ? classes.featured : classes.regular,
-      }}
-      onClick={!disabled ? action : undefined}>
-      <Stack h="100%" justify={"space-between"}>
-        <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-          <Title order={3} className={classes.title}>
-            {text}
-          </Title>
-          {icon && <Icon name={icon} />}
-        </Group>
-        {!disabled && (
-          <Group className={classes.secondarySection} justify={"space-between"}>
-            <Text className={classes.secondaryText}>{secondaryText}</Text>
-            {secondaryIcon && (
-              <Tooltip label={secondaryToolTip} disabled={!secondaryToolTip} position="top" withArrow>
+}) => (
+  <Card
+    w={"22rem"}
+    h={"8rem"}
+    p={"md"}
+    shadow={"xs"}
+    radius={"sm"}
+    className={classes.card}
+    classNames={{ root: disabled ? classes.disabled : featured ? classes.featured : classes.regular }}
+    data-testid={`ActionCard-${text}`}
+    onClick={!disabled ? action : undefined}>
+    <Stack h="100%" justify={"space-between"}>
+      <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
+        <Title order={3} className={classes.title}>
+          {text}
+        </Title>
+        {icon && <Icon name={icon} />}
+      </Group>
+      {!disabled && (
+        <Group className={classes.secondarySection} justify={"space-between"} data-testid={`ActionCard-${text}-Secondary-Section`}>
+          <Text className={classes.secondaryText}>{secondaryText}</Text>
+          {secondaryIcon && (
+            <Tooltip label={secondaryToolTip} disabled={!secondaryToolTip} position="top" withArrow>
+              <div>
                 <Icon
                   name={secondaryIcon}
                   onClick={(e) => {
@@ -64,11 +63,11 @@ export const ActionCard: FC<ActionCardProps> = ({
                     secondaryAction && secondaryAction()
                   }}
                 />
-              </Tooltip>
-            )}
-          </Group>
-        )}
-      </Stack>
-    </Card>
-  )
-}
+              </div>
+            </Tooltip>
+          )}
+        </Group>
+      )}
+    </Stack>
+  </Card>
+)

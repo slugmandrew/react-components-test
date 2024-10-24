@@ -19,7 +19,7 @@
 
   &[data-disabled] {
     background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark)) !important;
-    color: var(--disabled-color);
+    color: var(--disabled-color-light);
     border: none;
   }
 
