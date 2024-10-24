@@ -22,7 +22,7 @@ exports[`Formpipe/ExpandablePanel CollapseOnClickAway play-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -103,7 +103,7 @@ exports[`Formpipe/ExpandablePanel Default play-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -186,7 +186,7 @@ exports[`Formpipe/ExpandablePanel Disabled play-test 1`] = `
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
                   disabled
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -267,7 +267,7 @@ exports[`Formpipe/ExpandablePanel ExternallyOpened smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -348,7 +348,7 @@ exports[`Formpipe/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -429,7 +429,7 @@ exports[`Formpipe/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -510,7 +510,7 @@ exports[`Formpipe/ExpandablePanel FixedRemWidth smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -591,7 +591,7 @@ exports[`Formpipe/ExpandablePanel LongTitle smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -672,7 +672,7 @@ exports[`Formpipe/ExpandablePanel NoChildren smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -727,7 +727,7 @@ exports[`Formpipe/ExpandablePanel Selectable smoke-test 1`] = `
         <div class="c_0 c_0 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
              data-label-position="right"
              data-checked="true"
-             style="--checkbox-size: calc(0.875rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.875rem * var(--mantine-scale)); --label-lh: calc(0.875rem * var(--mantine-scale)); padding: calc(0.25rem * var(--mantine-scale));"
+             style="--checkbox-size: calc(0.875rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.875rem * var(--mantine-scale)); --label-lh: calc(0.875rem * var(--mantine-scale)); padding: calc(0.25rem * var(--mantine-scale));"
         >
           <div class="m_7 mantine-Checkbox-body">
             <div class="m_8 mantine-Checkbox-inner"
@@ -775,7 +775,7 @@ exports[`Formpipe/ExpandablePanel Selectable smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_16 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -856,7 +856,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Test Action 1-panel-action"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -880,7 +880,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Test Action 2-panel-action"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -904,7 +904,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Test Action 3-panel-action"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -928,7 +928,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -957,7 +957,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
                     aria-expanded="false"
                     aria-controls="mantine-1"
                     id="mantine-0"
-                    style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                    style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
             >
               <span class="m_9 mantine-ActionIcon-icon">
                 <svg aria-hidden="true"
@@ -1029,7 +1029,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
         <div class="c_0 c_0 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
              data-label-position="right"
              data-checked="true"
-             style="--checkbox-size: calc(0.875rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-primary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.875rem * var(--mantine-scale)); --label-lh: calc(0.875rem * var(--mantine-scale)); padding: calc(0.25rem * var(--mantine-scale));"
+             style="--checkbox-size: calc(0.875rem * var(--mantine-scale)); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: calc(0.875rem * var(--mantine-scale)); --label-lh: calc(0.875rem * var(--mantine-scale)); padding: calc(0.25rem * var(--mantine-scale));"
         >
           <div class="m_7 mantine-Checkbox-body">
             <div class="m_8 mantine-Checkbox-inner"
@@ -1101,7 +1101,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                  data-with-right-section="true"
                  style="--input-right-section-pointer-events: none;"
             >
-              <input class="c_3 c_4 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_3 c_4 c_5 c_6 c_4 c_5 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="default"
                      readonly
                      aria-haspopup="listbox"
@@ -1111,7 +1111,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                      value="AND"
               >
               <div data-position="right"
-                   class="c_5 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_7 c_8 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -1134,16 +1134,16 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
           <input type="hidden"
                  value="AND"
           >
-          <button class="mantine-focus-auto mantine-active c_6 c_4 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_9 c_4 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Button 1-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_20 mantine-Button-inner">
-              <span class="c_7 m_21 mantine-Button-section"
+              <span class="c_10 m_21 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1162,21 +1162,21 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   </path>
                 </svg>
               </span>
-              <span class="c_8 m_22 mantine-Button-label">
+              <span class="c_11 m_22 mantine-Button-label">
                 Button 1
               </span>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_6 c_4 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_9 c_4 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Button 2-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_20 mantine-Button-inner">
-              <span class="c_7 m_21 mantine-Button-section"
+              <span class="c_10 m_21 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1195,7 +1195,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   </path>
                 </svg>
               </span>
-              <span class="c_8 m_22 mantine-Button-label">
+              <span class="c_11 m_22 mantine-Button-label">
                 Button 2
               </span>
             </span>
@@ -1206,11 +1206,11 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
         <div class="m_23 mantine-Flex-root __m__-6"
              style="gap: var(--mantine-spacing-sm); justify-content: flex-end; flex-direction: row;"
         >
-          <button class="mantine-focus-auto mantine-active c_9 c_4 c_10 c_11 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_12 c_4 c_13 c_14 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Test Action 1-panel-action"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1230,11 +1230,11 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_9 c_4 c_10 c_11 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_12 c_4 c_13 c_14 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Test Action 2-panel-action"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1254,11 +1254,11 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_9 c_4 c_10 c_11 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_12 c_4 c_13 c_14 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Test Action 3-panel-action"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1278,11 +1278,11 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_9 c_4 c_11 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_12 c_4 c_14 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_25 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1302,8 +1302,8 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <div class="c_12">
-            <button class="mantine-focus-auto mantine-active c_9 c_4 c_11 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+          <div class="c_15">
+            <button class="mantine-focus-auto mantine-active c_12 c_4 c_14 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
                     aria-label="Formpipe Expandable Panel-panel-popover-action"
@@ -1311,7 +1311,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                     aria-expanded="false"
                     aria-controls="mantine-3"
                     id="mantine-2"
-                    style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                    style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
             >
               <span class="m_25 mantine-ActionIcon-icon">
                 <svg aria-hidden="true"
@@ -1399,7 +1399,7 @@ exports[`Formpipe/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel With An Extremely Long Title To See How The Component Renders-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1485,7 +1485,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                  data-with-right-section="true"
                  style="--input-right-section-pointer-events: none;"
             >
-              <input class="c_0 c_1 m_9 mantine-Input-input mantine-Select-input"
+              <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_9 mantine-Input-input mantine-Select-input"
                      data-variant="default"
                      readonly
                      aria-haspopup="listbox"
@@ -1495,7 +1495,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                      value="AND"
               >
               <div data-position="right"
-                   class="c_2 m_10 mantine-Input-section mantine-Select-section"
+                   class="c_4 c_5 m_10 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -1518,16 +1518,16 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
           <input type="hidden"
                  value="AND"
           >
-          <button class="mantine-focus-auto mantine-active c_3 c_1 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_6 c_1 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Button 1-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-Button-inner">
-              <span class="c_4 m_14 mantine-Button-section"
+              <span class="c_7 m_14 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1546,21 +1546,21 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   </path>
                 </svg>
               </span>
-              <span class="c_5 m_15 mantine-Button-label">
+              <span class="c_8 m_15 mantine-Button-label">
                 Button 1
               </span>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_3 c_1 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_6 c_1 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
                   type="button"
                   aria-label="Formpipe Expandable Panel-Button 2-panel-button"
-                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-primary-outline-hover); --button-color: var(--mantine-color-primary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-primary-outline);"
+                  style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-Button-inner">
-              <span class="c_4 m_14 mantine-Button-section"
+              <span class="c_7 m_14 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1579,7 +1579,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   </path>
                 </svg>
               </span>
-              <span class="c_5 m_15 mantine-Button-label">
+              <span class="c_8 m_15 mantine-Button-label">
                 Button 2
               </span>
             </span>
@@ -1590,11 +1590,11 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
         <div class="m_16 mantine-Flex-root __m__-4"
              style="gap: var(--mantine-spacing-sm); justify-content: flex-end; flex-direction: row;"
         >
-          <button class="mantine-focus-auto mantine-active c_6 c_1 c_7 m_17 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_9 c_1 c_10 m_17 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_18 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1687,7 +1687,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralTextContent smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_11 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1787,7 +1787,7 @@ exports[`Formpipe/ExpandablePanel WithPanelIcon smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -1874,7 +1874,7 @@ exports[`Formpipe/ExpandablePanel WithSubtitle smoke-test 1`] = `
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
-                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-primary-light-hover); --ai-color: var(--mantine-color-primary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
             <span class="m_9 mantine-ActionIcon-icon">
               <svg aria-hidden="true"

@@ -15,7 +15,7 @@ export default {
 export const Welcome: Story = {
   args: {
     title: (
-      <Title highlightedIndex={1} subtitle>
+      <Title highlight={"Ben"} subtitle>
         Welcome Ben, what would you like to do today?
       </Title>
     ),
@@ -33,7 +33,7 @@ export const Welcome: Story = {
 export const UploadFiles: Story = {
   args: {
     title: (
-      <Title highlightedIndex={0} subtitle>
+      <Title highlight={"Upload"} subtitle>
         Upload files
       </Title>
     ),
@@ -44,7 +44,7 @@ export const UploadFiles: Story = {
 export const UploadFiles8: Story = {
   args: {
     title: (
-      <Title highlightedIndex={0} subtitle>
+      <Title highlight={"Upload"} subtitle>
         Upload files (8)
       </Title>
     ),
@@ -68,7 +68,7 @@ export const UploadFiles8: Story = {
 export const NewSearch: Story = {
   args: {
     title: (
-      <Title highlightedIndex={0} subtitle>
+      <Title highlight={"New"} subtitle>
         New search
       </Title>
     ),

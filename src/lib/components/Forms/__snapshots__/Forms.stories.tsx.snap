@@ -648,6 +648,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
                    aria-invalid="false"
                    type="text"
                    value
+                   aria-controls="mantine-39"
             >
           </div>
         </div>
