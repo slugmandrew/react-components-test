@@ -7,7 +7,7 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       aria-role="region"
+       aria-roledescription="region"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
     <div class="m_3 mantine-Group-root"
@@ -34,7 +34,7 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       aria-role="button"
+       aria-roledescription="button"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
     <div class="m_3 mantine-Group-root"
@@ -76,7 +76,7 @@ exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       aria-role="button"
+       aria-roledescription="button"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
     <div class="m_3 mantine-Group-root"

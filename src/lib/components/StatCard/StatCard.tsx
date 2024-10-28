@@ -28,7 +28,7 @@ export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText
     onClick={onClick}
     aria-label={"stat-card"}
     data-clickable={!!onClick}>
-    <Stack h="100%" justify={"space-between"} aria-role={onClick ? "button" : "region"}>
+    <Stack h="100%" justify={"space-between"} aria-roledescription={onClick ? "button" : "region"}>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Title order={2} className={classes.title}>
           {text}
