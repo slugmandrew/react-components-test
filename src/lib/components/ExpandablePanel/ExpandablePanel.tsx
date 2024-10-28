@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
-import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid } from "@mantine/core"
+import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import classes from "./ExpandablePanel.module.css"
 import { FormpipeIcon, FormpipeLength } from "../../../global/types"
@@ -74,14 +74,14 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   useClickOutside(() => closePopover(), null, [popoverControl, popoverDropdown])
 
   /** Handle updating of isOpen state from external source */
-  useEffect(() => (isOpen ? open() : close()), [isOpen])
+  useEffect(() => (isOpen ? open() : close()), [isOpen, open, close])
 
   /**
    * Handle registered action clicks
    * @param callback - registered callback handler of clicked action
    */
   const handleActionClick = (callback: () => void) => {
-    callback && callback()
+    callback?.()
     closePopover()
   }
 
@@ -90,7 +90,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
    * @param event checkbox change event
    */
   const handleSelectChange = (event: ChangeEvent<HTMLInputElement>) => {
-    onCheckboxChange && onCheckboxChange(event.target.checked)
+    onCheckboxChange?.(event.target.checked)
   }
 
   return (
@@ -116,10 +116,11 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
         </Grid.Col>
         {panelCentreContent && <Grid.Col span="content">{panelCentreContent}</Grid.Col>}
         <Grid.Col span="content">
-          <Box className={classes.actionsContainer}>
+          <Flex justify="flex-end" direction="row" gap="sm">
             {actions.length > 0 &&
               actions.map((action: PanelAction) => (
                 <ActionIcon
+                  key={action.label}
                   onClick={action.callback}
                   variant="subtle"
                   aria-label={`${title}-${action.label}-panel-action`}
@@ -162,7 +163,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                 </Popover>
               </Box>
             )}
-          </Box>
+          </Flex>
         </Grid.Col>
       </Grid>
 

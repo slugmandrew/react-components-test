@@ -58,6 +58,8 @@ export type TableProps<T> = {
   sorting?: TableSortingProps
   // Selection is optional, but if passed in, it *must* include everything except enableRowSelection
   selection?: TableSelectionProps<T>
+  // onRowClick is optional, to allow opening/redirection with context of the selected row 
+  onRowClick?: (id: T extends { id: infer U } ? U : never) => void
   // Visibility is optional, but if passed in, it *must* include everything
   visibility?: TableVisibilityProps
   // Text shown at the bottom of the table
@@ -99,6 +101,7 @@ export const Table = <T,>({
   pagination,
   sorting,
   selection,
+  onRowClick,
   visibility,
   caption,
   fullWidth = true,
@@ -260,7 +263,14 @@ export const Table = <T,>({
             ) : (
               // Print the table data
               table.getRowModel().rows.map((row, index) => (
-                <MantineTable.Tr key={`${row.id}-${index}`} data-selected={selection && row.getIsSelected()}>
+                <MantineTable.Tr
+                key={`${row.id}-${index}`}
+                onClick={() => {
+                  if (typeof row.original === 'object' && row.original !== null && 'id' in row.original) {
+                    onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
+                  }
+                }}
+                data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => (
                     /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
                     <MantineTable.Td key={`${cell.id}-${index}`} style={{ width: initialRender ? "max-content" : cell.column.getSize() }}>
