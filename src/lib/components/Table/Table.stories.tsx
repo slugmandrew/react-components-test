@@ -12,7 +12,7 @@ import { expect, userEvent, within } from "@storybook/test"
  * Column Setup - WARNING! Changing the column setup may break the stories, due to the deterministic nature of the data generation.
  */
 
-// Why is this the helper if it creates types that literally break the type system? grr.
+// Why is this the helper if it creates types that literally break the type system? grrr.
 const columnHelper = createColumnHelper<Person>()
 
 const allColumns: ColumnDef<Person>[] = [
