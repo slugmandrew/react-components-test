@@ -62,7 +62,7 @@ export type TableProps<T> = {
   onRowClick?: (id: T extends { id: infer U } ? U : never) => void
   // Visibility is optional, but if passed in, it *must* include everything
   visibility?: TableVisibilityProps
-  // Text shown at the bottom of the table
+  // Text shown at the bottom of the table.
   caption?: string
   // whether the table is full-width
   fullWidth?: boolean
