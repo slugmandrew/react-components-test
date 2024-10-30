@@ -248,7 +248,7 @@ const resolver: CSSVariablesResolver = (theme) => ({
 })
 
 export const FormpipeMantineProvider: FC<{ children: ReactNode }> = ({ children }) => (
-  <MantineProvider theme={formpipeTheme} cssVariablesResolver={resolver} deduplicateCssVariables={true}>
+  <MantineProvider defaultColorScheme="auto" theme={formpipeTheme} cssVariablesResolver={resolver} deduplicateCssVariables={true}>
     <Notifications position={"top-center"} />
     {children}
   </MantineProvider>
