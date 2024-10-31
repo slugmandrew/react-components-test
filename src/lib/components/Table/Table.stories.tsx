@@ -420,7 +420,7 @@ export const onClick: Story = {
   args: {
     columns: allColumns,
     data: allPeople,
-  }
+  },
 }
 
 type VisibilityProps = Pick<TableProps<Person>, "visibility">
@@ -510,7 +510,18 @@ const TableWithEverything: FC<TableProps<Person>> = (args) => {
   const onRowClick = (id: number) => {
     alert(`Row clicked: ${id}`)
   }
-  return <Table<Person> {...args} sorting={sorting} pagination={pagination} selection={selection} visibility={visibility} pinning={pinning} caption={caption}  onRowClick={onRowClick} />
+  return (
+    <Table<Person>
+      {...args}
+      sorting={sorting}
+      pagination={pagination}
+      selection={selection}
+      visibility={visibility}
+      pinning={pinning}
+      caption={caption}
+      onRowClick={onRowClick}
+    />
+  )
 }
 
 export const KitchenSink: Story = {

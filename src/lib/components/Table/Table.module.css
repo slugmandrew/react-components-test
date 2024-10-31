@@ -34,7 +34,7 @@ table {
     background-color: light-dark(white, black);
   }
 
-  &:hover {
+  &:hover td {
     background-color: light-dark(var(--lightest), var(--darker));
   }
 

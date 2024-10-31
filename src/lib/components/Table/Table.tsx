@@ -93,6 +93,7 @@ export type TableProps<T> = {
  * @param pagination - The pagination state and updater.
  * @param sorting - The sorting state and updater. Sorting can be automatic or manual, so ensure the manualSorting prop is set accordingly.
  * @param selection - The selection state and updater. If setting selection, ensure a column to allow selection is included in the columns prop.
+ * @param onRowClick - A function to call when a row is clicked. The function should take the ID of the item T as an argument.
  * @param visibility - The visibility state and updater. This allows columns to be hidden or shown.
  * @param pinning - The pinning state and updater. This allows columns to be pinned to the left or right.
  * @param caption - The text to display at the bottom of the table
@@ -332,13 +333,13 @@ export const Table = <T,>({
               // Print the table data
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
-                key={`${row.id}-${index}`}
-                onClick={() => {
-                  if (typeof row.original === 'object' && row.original !== null && 'id' in row.original) {
-                    onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
-                  }
-                }}
-                data-selected={selection && row.getIsSelected()}>
+                  key={`${row.id}-${index}`}
+                  onClick={() => {
+                    if (typeof row.original === "object" && row.original !== null && "id" in row.original) {
+                      onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
+                    }
+                  }}
+                  data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => {
                     const { column, id } = cell
                     const contentCellStyles = getCellStyles(column, initialRender)
@@ -451,6 +452,7 @@ type ColumnVisibilityProps<T> = {
  */
 export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
   <Flex justify={"flex-end"}>
+    {/* Oh Menu, why do you refuse to serve me well? You'll get your just desserts. */}
     <Menu id={"column-visibility-menu"} closeOnItemClick={false} position={"bottom-start"}>
       <Menu.Target>
         <Button variant={"outline"} size={"xs"}>
