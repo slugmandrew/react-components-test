@@ -14,6 +14,7 @@ import {
   Progress,
   SegmentedControl,
   Select,
+  Tabs,
 } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
@@ -29,6 +30,7 @@ import segmentedControlClasses from "./SegmentedControl.module.css"
 import selectClasses from "./Select.module.css"
 import notificationClasses from "./Notification.module.css"
 import progressClasses from "./Progress.module.css"
+import tabsClasses from "./Tabs.module.css"
 import "../../../global/global.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
@@ -105,30 +107,9 @@ const formpipeTheme: MantineThemeOverride = {
         },
       },
     }),
-    Tabs: {
-      defaultProps: {
-        color: "secondary.8",
-      },
-      styles: {
-        tab: {
-          fontFamily: "var(--mantine-font-family)",
-          fontSize: "1.2rem",
-          lineHeight: "1.5",
-          fontWeight: 700,
-          paddingLeft: "1.8rem",
-          paddingRight: "1.8rem",
-          borderBottomWidth: "2px",
-        },
-        // How to deal with tabs that are too wide for the container?
-        // list: {
-        //   flexWrap: "nowrap",
-        //   overflow: "hidden",
-        // },
-        panel: {
-          paddingTop: "1.8rem",
-        },
-      },
-    },
+    Tabs: Tabs.extend({
+      classNames: tabsClasses,
+    }),
     SegmentedControl: SegmentedControl.extend({
       classNames: segmentedControlClasses,
       defaultProps: {

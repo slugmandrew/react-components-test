@@ -5,7 +5,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
      data-variant="default"
      data-orientation="horizontal"
      id="mantine-0"
-     style="--tabs-radius: var(--mantine-radius-default); --tabs-color: var(--mantine-color-secondary-8); --tabs-text-color: var(--mantine-color-white);"
+     style="--tabs-radius: var(--mantine-radius-default); --tabs-color: var(--mantine-color-secondary-filled); --tabs-text-color: var(--mantine-color-white);"
 >
   <div class="m_1 m_2 mantine-Tabs-list"
        data-variant="default"
@@ -13,7 +13,7 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
        role="tablist"
        aria-orientation="horizontal"
   >
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-active="true"
             data-orientation="horizontal"
@@ -23,13 +23,12 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="true"
             tabindex="0"
             aria-controls="mantine-8"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Basic details
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-orientation="horizontal"
             type="button"
@@ -38,13 +37,12 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-9"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Document definitions
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-orientation="horizontal"
             type="button"
@@ -53,13 +51,12 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-10"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Query
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-orientation="horizontal"
             type="button"
@@ -68,13 +65,12 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-11"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Settings
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-orientation="horizontal"
             type="button"
@@ -83,13 +79,12 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-12"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Results
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-orientation="horizontal"
             type="button"
@@ -98,13 +93,12 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-13"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Editable keys
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-orientation="horizontal"
             type="button"
@@ -113,73 +107,250 @@ exports[`Mantine/Tabs Default smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-14"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Access
       </span>
     </button>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-8"
        aria-labelledby="mantine-1"
-       style="padding-top: 1.8rem;"
   >
     Content for Basic Details
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-9"
        aria-labelledby="mantine-2"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     Content for Document Definitions
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-10"
        aria-labelledby="mantine-3"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     Content for Query
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-11"
        aria-labelledby="mantine-4"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     Content for Settings
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-12"
        aria-labelledby="mantine-5"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     Content for Results
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-13"
        aria-labelledby="mantine-6"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     Content for Editable Keys
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-14"
        aria-labelledby="mantine-7"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
+  >
+    Content for Access
+  </div>
+</div>
+`;
+
+exports[`Mantine/Tabs Growing smoke-test 1`] = `
+<div class="m_0 mantine-Tabs-root"
+     data-variant="default"
+     data-orientation="horizontal"
+     id="mantine-0"
+     style="--tabs-radius: var(--mantine-radius-default); --tabs-color: var(--mantine-color-secondary-filled); --tabs-text-color: var(--mantine-color-white);"
+>
+  <div class="m_1 m_2 mantine-Tabs-list"
+       data-variant="default"
+       data-grow="true"
+       data-orientation="horizontal"
+       role="tablist"
+       aria-orientation="horizontal"
+  >
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+            data-variant="default"
+            data-active="true"
+            data-orientation="horizontal"
+            type="button"
+            role="tab"
+            id="mantine-1"
+            aria-selected="true"
+            tabindex="0"
+            aria-controls="mantine-8"
+    >
+      <span class="mantine-Tabs-tabLabel">
+        Basic details
+      </span>
+    </button>
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+            data-variant="default"
+            data-orientation="horizontal"
+            type="button"
+            role="tab"
+            id="mantine-2"
+            aria-selected="false"
+            tabindex="-1"
+            aria-controls="mantine-9"
+    >
+      <span class="mantine-Tabs-tabLabel">
+        Document definitions
+      </span>
+    </button>
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+            data-variant="default"
+            data-orientation="horizontal"
+            type="button"
+            role="tab"
+            id="mantine-3"
+            aria-selected="false"
+            tabindex="-1"
+            aria-controls="mantine-10"
+    >
+      <span class="mantine-Tabs-tabLabel">
+        Query
+      </span>
+    </button>
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+            data-variant="default"
+            data-orientation="horizontal"
+            type="button"
+            role="tab"
+            id="mantine-4"
+            aria-selected="false"
+            tabindex="-1"
+            aria-controls="mantine-11"
+    >
+      <span class="mantine-Tabs-tabLabel">
+        Settings
+      </span>
+    </button>
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+            data-variant="default"
+            data-orientation="horizontal"
+            type="button"
+            role="tab"
+            id="mantine-5"
+            aria-selected="false"
+            tabindex="-1"
+            aria-controls="mantine-12"
+    >
+      <span class="mantine-Tabs-tabLabel">
+        Results
+      </span>
+    </button>
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+            data-variant="default"
+            data-orientation="horizontal"
+            type="button"
+            role="tab"
+            id="mantine-6"
+            aria-selected="false"
+            tabindex="-1"
+            aria-controls="mantine-13"
+    >
+      <span class="mantine-Tabs-tabLabel">
+        Editable keys
+      </span>
+    </button>
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+            data-variant="default"
+            data-orientation="horizontal"
+            type="button"
+            role="tab"
+            id="mantine-7"
+            aria-selected="false"
+            tabindex="-1"
+            aria-controls="mantine-14"
+    >
+      <span class="mantine-Tabs-tabLabel">
+        Access
+      </span>
+    </button>
+  </div>
+  <div class="c_1 m_6 mantine-Tabs-panel"
+       data-orientation="horizontal"
+       role="tabpanel"
+       id="mantine-8"
+       aria-labelledby="mantine-1"
+  >
+    Content for Basic Details
+  </div>
+  <div class="c_1 m_6 mantine-Tabs-panel"
+       data-orientation="horizontal"
+       role="tabpanel"
+       id="mantine-9"
+       aria-labelledby="mantine-2"
+       style="display: none;"
+  >
+    Content for Document Definitions
+  </div>
+  <div class="c_1 m_6 mantine-Tabs-panel"
+       data-orientation="horizontal"
+       role="tabpanel"
+       id="mantine-10"
+       aria-labelledby="mantine-3"
+       style="display: none;"
+  >
+    Content for Query
+  </div>
+  <div class="c_1 m_6 mantine-Tabs-panel"
+       data-orientation="horizontal"
+       role="tabpanel"
+       id="mantine-11"
+       aria-labelledby="mantine-4"
+       style="display: none;"
+  >
+    Content for Settings
+  </div>
+  <div class="c_1 m_6 mantine-Tabs-panel"
+       data-orientation="horizontal"
+       role="tabpanel"
+       id="mantine-12"
+       aria-labelledby="mantine-5"
+       style="display: none;"
+  >
+    Content for Results
+  </div>
+  <div class="c_1 m_6 mantine-Tabs-panel"
+       data-orientation="horizontal"
+       role="tabpanel"
+       id="mantine-13"
+       aria-labelledby="mantine-6"
+       style="display: none;"
+  >
+    Content for Editable Keys
+  </div>
+  <div class="c_1 m_6 mantine-Tabs-panel"
+       data-orientation="horizontal"
+       role="tabpanel"
+       id="mantine-14"
+       aria-labelledby="mantine-7"
+       style="display: none;"
   >
     Content for Access
   </div>
@@ -191,7 +362,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
      data-variant="default"
      data-orientation="horizontal"
      id="mantine-0"
-     style="--tabs-radius: var(--mantine-radius-default); --tabs-color: var(--mantine-color-secondary-8); --tabs-text-color: var(--mantine-color-white);"
+     style="--tabs-radius: var(--mantine-radius-default); --tabs-color: var(--mantine-color-secondary-filled); --tabs-text-color: var(--mantine-color-white);"
 >
   <div class="m_1 m_2 mantine-Tabs-list"
        data-variant="default"
@@ -199,7 +370,7 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
        role="tablist"
        aria-orientation="horizontal"
   >
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-active="true"
             data-orientation="horizontal"
@@ -209,13 +380,12 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="true"
             tabindex="0"
             aria-controls="mantine-8"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Basic details
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-disabled="true"
             data-orientation="horizontal"
@@ -226,13 +396,12 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-9"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Document definitions
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-disabled="true"
             data-orientation="horizontal"
@@ -243,13 +412,12 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-10"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Query
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-disabled="true"
             data-orientation="horizontal"
@@ -260,13 +428,12 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-11"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Settings
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-disabled="true"
             data-orientation="horizontal"
@@ -277,13 +444,12 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-12"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Results
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-disabled="true"
             data-orientation="horizontal"
@@ -294,13 +460,12 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-13"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Editable keys
       </span>
     </button>
-    <button class="mantine-focus-auto m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto c_0 m_3 m_4 mantine-Tabs-tab m_5 mantine-UnstyledButton-root"
             data-variant="default"
             data-disabled="true"
             data-orientation="horizontal"
@@ -311,182 +476,180 @@ exports[`Mantine/Tabs Wizard smoke-test 1`] = `
             aria-selected="false"
             tabindex="-1"
             aria-controls="mantine-14"
-            style="font-family: var(--mantine-font-family); font-size: 1.2rem; line-height: 1.5; font-weight: 700; padding-left: 1.8rem; padding-right: 1.8rem; border-bottom-width: 2px;"
     >
       <span class="mantine-Tabs-tabLabel">
         Access
       </span>
     </button>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-8"
        aria-labelledby="mantine-1"
-       style="padding-top: 1.8rem;"
   >
     <div class="m_7 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Basic Details
-      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_2 c_3 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_2 m_10 mantine-Button-label">
+          <span class="c_4 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
       </button>
     </div>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-9"
        aria-labelledby="mantine-2"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     <div class="m_7 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Document Definitions
-      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_2 c_3 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_2 m_10 mantine-Button-label">
+          <span class="c_4 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
       </button>
     </div>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-10"
        aria-labelledby="mantine-3"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     <div class="m_7 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Query
-      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_2 c_3 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_2 m_10 mantine-Button-label">
+          <span class="c_4 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
       </button>
     </div>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-11"
        aria-labelledby="mantine-4"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     <div class="m_7 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Settings
-      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_2 c_3 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_2 m_10 mantine-Button-label">
+          <span class="c_4 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
       </button>
     </div>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-12"
        aria-labelledby="mantine-5"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     <div class="m_7 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Results
-      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_2 c_3 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_2 m_10 mantine-Button-label">
+          <span class="c_4 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
       </button>
     </div>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-13"
        aria-labelledby="mantine-6"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     <div class="m_7 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Editable Keys
-      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_2 c_3 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_2 m_10 mantine-Button-label">
+          <span class="c_4 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>
       </button>
     </div>
   </div>
-  <div class="m_6 mantine-Tabs-panel"
+  <div class="c_1 m_6 mantine-Tabs-panel"
        data-orientation="horizontal"
        role="tabpanel"
        id="mantine-14"
        aria-labelledby="mantine-7"
-       style="padding-top: 1.8rem; display: none;"
+       style="display: none;"
   >
     <div class="m_7 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-md); --stack-align: flex-start; --stack-justify: flex-start;"
     >
       Content for Access
-      <button class="mantine-focus-auto mantine-active c_0 c_1 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_2 c_3 m_8 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_9 mantine-Button-inner">
-          <span class="c_2 m_10 mantine-Button-label">
+          <span class="c_4 m_10 mantine-Button-label">
             Next Tab
           </span>
         </span>

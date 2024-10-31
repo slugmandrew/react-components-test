@@ -1,0 +1,23 @@
+.tab {
+  font-family: var(--mantine-font-family);
+  font-size: 1.2rem;
+  line-height: 1.5;
+  font-weight: 700;
+  padding: 0.4rem 1.8rem 0 1.8rem;
+  border-bottom-width: 2px;
+
+  &:hover {
+    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+  }
+}
+
+.panel {
+  padding-top: 1.8rem;
+}
+
+/* We can do this to make tabs scroll, but perhaps better to just stack them? */
+/*.list {*/
+/*  width: 100%;*/
+/*  flex-wrap: nowrap;*/
+/*  overflow-x: auto;*/
+/*}*/
