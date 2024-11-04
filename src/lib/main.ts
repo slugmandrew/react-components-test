@@ -20,6 +20,7 @@ export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { StatCard } from "./components/StatCard/StatCard"
 export { Table } from "./components/Table/Table"
 export { Title } from "./components/Title/Title"
+export { AppShell } from "./components/AppShell/AppShell"
 
 // Hooks
 export { useGlobalStore } from "./hooks/useGlobalStore"

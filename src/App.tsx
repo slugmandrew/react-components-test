@@ -1,6 +1,6 @@
 import { AppShell, NavLink, Stack } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
-import { Header } from "Header"
+import { Header } from "lib/components/Header/Header"
 import { Link, useLocation } from "wouter"
 import { Routes } from "routes"
 import { Router } from "Router"
@@ -23,7 +23,7 @@ function App() {
       }}
       padding="md">
       <AppShell.Header className={classes.header}>
-        <Header opened={opened} toggle={toggle} />
+        <Header title={"Formpipe.shared-components"} opened={opened} toggle={toggle} />
       </AppShell.Header>
       <AppShell.Navbar>
         <Stack h={"100%"} justify={"space-between"}>
