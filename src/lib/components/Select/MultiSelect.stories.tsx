@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { FC, useState } from "react"
 import { Button } from "../Button/Button"
 import { ActionIcon } from "lib/components/ActionIcon/ActionIcon"
-import { Flex, Group, MultiSelect, MultiSelectProps } from "@mantine/core"
+import { Group, MultiSelect, MultiSelectProps, Stack } from "@mantine/core"
 import { sizeControl } from "storybook/mixins"
 import { FormpipeSize } from "global/types"
 
@@ -25,9 +25,9 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <Flex w={500}>
+      <Stack w={300}>
         <Story />
-      </Flex>
+      </Stack>
     ),
   ],
 } satisfies Meta<typeof MultiSelect>
@@ -44,7 +44,15 @@ export const Default: Story = {
   render: (args) => <SelectWithState {...args} />,
   args: {
     data: groupedData,
-    value: ["Page 1"],
+  },
+}
+
+export const Clearable: Story = {
+  render: (args) => <SelectWithState {...args} />,
+  args: {
+    data: groupedData,
+    rightSection: null,
+    clearable: true,
   },
 }
 
@@ -67,7 +75,7 @@ export const AlongsideButton: Story = {
   },
 }
 
-export const GroupedOptions: Story = {
+export const GroupedOptdions: Story = {
   render: (args) => <SelectWithState {...args} />,
   args: {
     data: groupedData,

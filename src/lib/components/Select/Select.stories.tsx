@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { FC, useState } from "react"
 import { Button } from "../Button/Button"
 import { ActionIcon } from "lib/components/ActionIcon/ActionIcon"
-import { Group, Select, SelectProps } from "@mantine/core"
+import { Group, Select, SelectProps, Stack } from "@mantine/core"
 import { sizeControl } from "storybook/mixins"
 import { FormpipeSize } from "global/types"
 
@@ -21,11 +21,17 @@ const meta = {
   },
   args: {
     data: pageData,
-    value: "Page 1",
   },
   argTypes: {
     size: sizeControl,
   },
+  decorators: [
+    (Story) => (
+      <Stack w={300}>
+        <Story />
+      </Stack>
+    ),
+  ],
 } satisfies Meta<typeof Select>
 
 export default meta
@@ -40,7 +46,16 @@ export const Default: Story = {
   render: (args) => <SelectWithState {...args} />,
   args: {
     data: pageData,
+  },
+}
+
+export const Clearable: Story = {
+  render: (args) => <SelectWithState {...args} />,
+  args: {
+    data: pageData,
     value: "Page 1",
+    rightSection: null,
+    clearable: true,
   },
 }
 

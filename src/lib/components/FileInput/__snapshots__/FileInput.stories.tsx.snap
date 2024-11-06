@@ -34,7 +34,7 @@ exports[`Mantine/FileInput Default smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -87,7 +87,7 @@ exports[`Mantine/FileInput Disabled smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               data-disabled="true"
               type="button"
@@ -139,7 +139,7 @@ exports[`Mantine/FileInput Error smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_1 m_3 mantine-Input-input mantine-FileInput-input"
+      <button class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               data-error="true"
               type="button"
@@ -152,7 +152,7 @@ exports[`Mantine/FileInput Error smoke-test 1`] = `
         </span>
       </button>
     </div>
-    <p class="c_2 m_5 mantine-InputWrapper-error mantine-FileInput-error"
+    <p class="m_5 mantine-InputWrapper-error mantine-FileInput-error"
        id="mantine-1"
     >
       This is a test error message
@@ -192,7 +192,7 @@ exports[`Mantine/FileInput Placeholder smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_1 m_3 mantine-Input-input mantine-FileInput-input"
+      <button class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -244,7 +244,7 @@ exports[`Mantine/FileInput WithDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -297,7 +297,7 @@ exports[`Mantine/FileInput WithLabel smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -355,7 +355,7 @@ exports[`Mantine/FileInput WithLabelAndDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_3 m_5 mantine-Input-input mantine-FileInput-input"
+      <button class="c_3 c_4 c_5 m_5 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -417,7 +417,7 @@ exports[`Mantine/FileInput WithLabelAndDescriptionAndError smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_3 m_5 mantine-Input-input mantine-FileInput-input"
+      <button class="c_3 c_4 c_5 m_5 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               data-error="true"
               type="button"
@@ -430,7 +430,7 @@ exports[`Mantine/FileInput WithLabelAndDescriptionAndError smoke-test 1`] = `
         </span>
       </button>
     </div>
-    <p class="c_4 m_7 mantine-InputWrapper-error mantine-FileInput-error"
+    <p class="m_7 mantine-InputWrapper-error mantine-FileInput-error"
        id="mantine-3"
     >
       This is a test error message

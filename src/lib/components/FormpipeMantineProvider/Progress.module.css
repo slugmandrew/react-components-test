@@ -1,7 +1,7 @@
 .root {
   &[data-variant="info"] {
     .section {
-      --progress-section-color: light-dark(var(--solid-purple-color), var(--solid-purple-color-dark)) !important;
+      --progress-section-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
     }
   }
 

@@ -92,10 +92,17 @@ export const RegularCard: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
+    const card = canvas.getByTestId(`ActionCard-${args.text}`)
+
+    console.log("card", card)
+
+    expect(card).toBeTruthy()
+
     // check the title exists
-    const text = canvas.getByText("Invoice Search")
-    expect(text).toBeInTheDocument()
-    // click it
+    const text = canvas.getByText(args.text)
+    expect(text).toBeVisible()
+
+    // click the text
     await userEvent.click(text)
     // check the action was called
     expect(args.action).toHaveBeenCalled()
@@ -118,6 +125,7 @@ export const FeaturedCard: Story = {
     ...RegularCard.args,
     icon: "plus",
     featured: true,
+    text: RegularCard.args?.text + " (Featured)",
   },
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
 }

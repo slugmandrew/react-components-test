@@ -32,7 +32,7 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
     }
 
     return (
-      <Checkbox.Card className={classes.root} checked={isChecked} onClick={() => handleChange(!isChecked)} disabled={disabled} data-disabled={disabled}>
+      <Checkbox.Card className={classes.root} checked={isChecked} onClick={() => handleChange(!isChecked)} disabled={disabled}>
         <Group wrap="nowrap" align="center">
           <Checkbox
             ref={ref}

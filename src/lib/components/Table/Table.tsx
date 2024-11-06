@@ -1,7 +1,8 @@
-import React, { CSSProperties, FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
+import React, { CSSProperties, FC, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
+  ColumnPinningState,
   flexRender,
   getCoreRowModel,
   getPaginationRowModel,
@@ -21,31 +22,35 @@ import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 
-type TablePaginationProps = {
+export type TablePaginationProps = {
   state: PaginationState
   setPaginationState: (updater: Updater<PaginationState>) => void
   fullResultCount?: number
   manualPagination: boolean
 }
 
-type TableSortingProps = {
+export type TableSortingProps = {
   state: SortingState
   setSortingState: (updater: Updater<SortingState>) => void
   manualSorting: boolean
   enableMultiSort?: boolean
 }
 
-type TableSelectionProps<T> = {
+export type TableSelectionProps<T> = {
   state: RowSelectionState
   setRowSelectionState: (updater: Updater<RowSelectionState>) => void
   selectionColumn: ColumnDef<T>
-  enableRowSelection: true
   enableMultiRowSelection?: boolean
 }
 
-type TableVisibilityProps = {
+export type TableVisibilityProps = {
   state: VisibilityState
   setVisibilityState: (updater: Updater<VisibilityState>) => void
+}
+
+export type TablePinningProps = {
+  state: ColumnPinningState
+  setPinningState: (updater: Updater<ColumnPinningState>) => void
 }
 
 export type TableProps<T> = {
@@ -56,12 +61,14 @@ export type TableProps<T> = {
   pagination?: TablePaginationProps
   // Sorting is optional, but if passed in, it *must* include everything except manualSorting
   sorting?: TableSortingProps
-  // Selection is optional, but if passed in, it *must* include everything except enableRowSelection
+  // Selection is optional, but if passed in, it *must* include everything except enableMultiRowSelection
   selection?: TableSelectionProps<T>
-  // onRowClick is optional, to allow opening/redirection with context of the selected row 
+  // onRowClick is optional, to allow opening/redirection with context of the selected row
   onRowClick?: (id: T extends { id: infer U } ? U : never) => void
   // Visibility is optional, but if passed in, it *must* include everything
   visibility?: TableVisibilityProps
+  // Pinning is optional, but if passed in, it *must* include everything
+  pinning?: TablePinningProps
   // Text shown at the bottom of the table.
   caption?: string
   // whether the table is full-width
@@ -73,7 +80,7 @@ export type TableProps<T> = {
   // A subset of Mantine's table props, to allow different visual styles
   verticalSpacing?: FormpipeSpacing
   horizontalSpacing?: FormpipeSpacing
-  stickyHeader: boolean
+  stickyHeader?: boolean
 }
 
 /**
@@ -86,7 +93,9 @@ export type TableProps<T> = {
  * @param pagination - The pagination state and updater.
  * @param sorting - The sorting state and updater. Sorting can be automatic or manual, so ensure the manualSorting prop is set accordingly.
  * @param selection - The selection state and updater. If setting selection, ensure a column to allow selection is included in the columns prop.
+ * @param onRowClick - A function to call when a row is clicked. The function should take the ID of the item T as an argument.
  * @param visibility - The visibility state and updater. This allows columns to be hidden or shown.
+ * @param pinning - The pinning state and updater. This allows columns to be pinned to the left or right.
  * @param caption - The text to display at the bottom of the table
  * @param fullWidth - Whether the table should take up all available horizontal space. Defaults to true.
  * @param enableColumnResizing - Whether the table should allow resizing of columns. Defaults to false.
@@ -103,6 +112,7 @@ export const Table = <T,>({
   selection,
   onRowClick,
   visibility,
+  pinning,
   caption,
   fullWidth = true,
   enableColumnResizing = false,
@@ -132,6 +142,7 @@ export const Table = <T,>({
       sorting: sorting?.state,
       rowSelection: selection?.state,
       columnVisibility: visibility?.state,
+      columnPinning: pinning?.state ?? { left: [], right: [] },
       columnSizing: columnWidths,
     },
     // pagination
@@ -146,12 +157,14 @@ export const Table = <T,>({
     onColumnVisibilityChange: visibility?.setVisibilityState,
     // selection
     onRowSelectionChange: selection?.setRowSelectionState,
-    enableRowSelection: selection?.enableRowSelection,
+    enableRowSelection: selection !== undefined,
     enableMultiRowSelection: selection?.enableMultiRowSelection,
     // resizing
     enableColumnResizing: enableColumnResizing,
-    columnResizeMode: "onChange",
+    columnResizeMode: "onEnd",
     onColumnSizingChange: setColumnWidths,
+    // pinning
+    onColumnPinningChange: pinning?.setPinningState,
   })
 
   const tableRef = useRef<HTMLTableElement>(null)
@@ -186,8 +199,66 @@ export const Table = <T,>({
     setInitialRender(false)
   }, [])
 
-  // Every cell has 16px padding on either side, and we need to compensate for this when setting the width of the internal divs.
-  const cellPadding = 32
+  // Every cell has some padding on either side, and we need to compensate for this when setting the width of the internal divs.
+  // This is quality code and there's no way you can convince me otherwise.
+  // prettier-ignore
+  const cellPadding =
+    horizontalSpacing === "xs" ? 8 :
+    horizontalSpacing === "sm" ? 16 :
+    horizontalSpacing === "md" ? 32 :
+    horizontalSpacing === "lg" ? 64 :
+    horizontalSpacing === "xl" ? 128 : 256
+
+  /**
+   * Method to set the styles on each table cell. Takes care of pinning and also sets the width of the cell, which is different on first render.
+   */
+  const getCellStyles = useCallback((column: Column<T>, initialRender: boolean): CSSProperties => {
+    const isPinned = column.getIsPinned()
+    const isLastLeftPinnedColumn = isPinned === "left" && column.getIsLastColumn("left")
+    const isFirstRightPinnedColumn = isPinned === "right" && column.getIsFirstColumn("right")
+
+    return {
+      boxShadow: isLastLeftPinnedColumn ? "-4px 0 4px -4px gray inset" : isFirstRightPinnedColumn ? "4px 0 4px -4px gray inset" : undefined,
+      left: isPinned === "left" ? `${column.getStart("left")}px` : undefined,
+      right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
+      position: isPinned ? "sticky" : "relative",
+      /* On the initial render, we want to set max-content on the cell, and after that we just render the exact size */
+      width: initialRender ? "max-content" : column.getSize(),
+      zIndex: isPinned ? 1 : 0,
+    }
+  }, [])
+
+  /**
+   * Method to set the styles on the cell's internal div, which needs an explicit size set so the ellipsis works.
+   */
+  const getInternalDivStyles = useCallback((column: Column<T>, initialRender: boolean): CSSProperties => {
+    return {
+      width: initialRender ? "max-content" : column.getSize() - cellPadding,
+    }
+  }, [])
+
+  // This stuff is useful for debugging any attempt at memoization, so leaving it here for now.
+  // const theColumns = table
+  //   .getHeaderGroups()
+  //   .map((headerGroup) => headerGroup.headers)
+  //   .map((headers) => headers.map((header) => header.column))
+  //
+  // const theFirstRow = table
+  //   .getRowModel()
+  //   .rows[0].getVisibleCells()
+  //   .map((cell) => cell.column)
+  //
+  // for (let i = 0; i < theColumns.length; i++) {
+  //   // compare header with cell below
+  //   for (let j = 0; j < theColumns[i].length; j++) {
+  //     console.log("theColumns[i, j]", theColumns[i][j])
+  //     const column = theColumns[i][j]
+  //     const cell = theFirstRow[j]
+  //     console.log("column", column)
+  //     console.log("cell", cell)
+  //     console.log(Object.is(column, cell))
+  //   }
+  // }
 
   return (
     <Stack w={fullWidth ? "100%" : undefined} gap={"md"}>
@@ -209,46 +280,44 @@ export const Table = <T,>({
           <MantineTable.Thead>
             {table.getHeaderGroups().map((headerGroup, index) => (
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
-                {headerGroup.headers.map((header, index) => (
-                  <MantineTable.Th
-                    key={`${header.id}-${index}`}
-                    colSpan={header.colSpan}
-                    /* On the initial render, we want to set max-content on the header, and after that we just render the exact size */
-                    style={{ width: initialRender ? "max-content" : header.getSize() }}
-                    data-name={header.id}>
-                    <>
-                      {/* If sorting has been passed in, we render a sortable column */}
-                      {sorting ? (
-                        <div
-                          onClick={header.column.getToggleSortingHandler()}
-                          style={{ width: initialRender ? "max-content" : header.getSize() - cellPadding }}
-                          data-truncation={true}>
-                          <Group>
-                            {flexRender(header.column.columnDef.header, header.getContext())}
+                {headerGroup.headers.map((header, index) => {
+                  const { column, id } = header
+                  const headerCellStyles = getCellStyles(column, initialRender)
+                  const internalDivStyles = getInternalDivStyles(column, initialRender)
+                  return (
+                    <MantineTable.Th key={`${id}-${index}`} colSpan={header.colSpan} style={headerCellStyles} data-name={id}>
+                      <>
+                        {/* If sorting has been passed in, we render a sortable column */}
+                        {sorting ? (
+                          <Group wrap={"nowrap"}>
+                            <div onClick={header.column.getToggleSortingHandler()} style={internalDivStyles}>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                            </div>
                             {{
                               asc: <Icon name={"arrow-up"} />,
                               desc: <Icon name={"arrow-down"} />,
                             }[header.column.getIsSorted() as string] ?? null}
                           </Group>
-                        </div>
-                      ) : (
-                        // Otherwise, we just render the header
-                        <div style={{ width: initialRender ? "max-content" : header.getSize() - cellPadding }} data-truncation={true}>
-                          {flexRender(header.column.columnDef.header, header.getContext())}
-                        </div>
-                      )}
-                      {enableColumnResizing && (
-                        <div
-                          className={classes.resizer}
-                          data-resizing={header.column.getIsResizing()}
-                          onMouseDown={header.getResizeHandler()}
-                          onTouchStart={header.getResizeHandler()}
-                          onDoubleClick={() => header.column.resetSize()}
-                        />
-                      )}
-                    </>
-                  </MantineTable.Th>
-                ))}
+                        ) : (
+                          // Otherwise, we just render the header
+                          <div style={internalDivStyles}>{flexRender(header.column.columnDef.header, header.getContext())}</div>
+                        )}
+                        {enableColumnResizing && (
+                          <div
+                            className={classes.resizer}
+                            data-resizing={header.column.getIsResizing()}
+                            onMouseDown={header.getResizeHandler()}
+                            onTouchStart={header.getResizeHandler()}
+                            onDoubleClick={() => header.column.resetSize()}
+                            style={{
+                              transform: header.column.getIsResizing() ? `translateX(${table.getState().columnSizingInfo.deltaOffset ?? 0}px)` : "",
+                            }}
+                          />
+                        )}
+                      </>
+                    </MantineTable.Th>
+                  )
+                })}
               </MantineTable.Tr>
             ))}
           </MantineTable.Thead>
@@ -264,21 +333,24 @@ export const Table = <T,>({
               // Print the table data
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
-                key={`${row.id}-${index}`}
-                onClick={() => {
-                  if (typeof row.original === 'object' && row.original !== null && 'id' in row.original) {
-                    onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
-                  }
-                }}
-                data-selected={selection && row.getIsSelected()}>
-                  {row.getVisibleCells().map((cell, index) => (
-                    /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
-                    <MantineTable.Td key={`${cell.id}-${index}`} style={{ width: initialRender ? "max-content" : cell.column.getSize() }}>
-                      <div style={{ width: initialRender ? "max-content" : cell.column.getSize() - cellPadding }} data-truncation={true}>
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </div>
-                    </MantineTable.Td>
-                  ))}
+                  key={`${row.id}-${index}`}
+                  onClick={() => {
+                    if (typeof row.original === "object" && row.original !== null && "id" in row.original) {
+                      onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
+                    }
+                  }}
+                  data-selected={selection && row.getIsSelected()}>
+                  {row.getVisibleCells().map((cell, index) => {
+                    const { column, id } = cell
+                    const contentCellStyles = getCellStyles(column, initialRender)
+                    const internalDivStyles = getInternalDivStyles(column, initialRender)
+                    return (
+                      /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
+                      <MantineTable.Td key={`${id}-${index}`} style={contentCellStyles}>
+                        <div style={internalDivStyles}>{flexRender(column.columnDef.cell, cell.getContext())}</div>
+                      </MantineTable.Td>
+                    )
+                  })}
                 </MantineTable.Tr>
               ))
             )}
@@ -343,6 +415,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
             <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
             <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
             <Select
+              variant={"outline"}
               size={"xs"}
               value={`Page ${pageIndex + 1}`}
               onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
@@ -379,6 +452,7 @@ type ColumnVisibilityProps<T> = {
  */
 export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
   <Flex justify={"flex-end"}>
+    {/* Oh Menu, why do you refuse to serve me well? You'll get your just desserts. */}
     <Menu id={"column-visibility-menu"} closeOnItemClick={false} position={"bottom-start"}>
       <Menu.Target>
         <Button variant={"outline"} size={"xs"}>

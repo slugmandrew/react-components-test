@@ -14,7 +14,16 @@
       "require": "./dist/lib/main.cjs.js",
       "types": "./dist/lib/main.d.ts"
     },
-    "./style.css": "./dist/assets/style.css"
+    "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
+    "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
+    "./Button.css": "./dist/lib/components/Button/Button.css",
+    "./CheckboxCard.css": "./dist/lib/components/CheckboxCard/CheckboxCard.css",
+    "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
+    "./ExpandablePanel.css": "./dist/lib/components/ExpandablePanel/ExpandablePanel.css",
+    "./NotificationDrawer.css": "./dist/lib/components/NotificationDrawer/NotificationDrawer.css",
+    "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
+    "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
+    "./Table.css": "./dist/lib/components/Table/Table.css"
   },
   "files": [
     "dist/*"

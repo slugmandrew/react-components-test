@@ -1,6 +1,6 @@
 .root {
   &[data-variant="info"] {
-    --icon-color: light-dark(var(--solid-purple-color), var(--solid-purple-color-dark));
+    --icon-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
   }
 
   &[data-variant="success"] {

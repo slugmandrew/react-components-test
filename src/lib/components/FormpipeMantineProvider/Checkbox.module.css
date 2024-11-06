@@ -1,12 +1,6 @@
 .root {
+  /* For some unknown reason, setting this in the variable resolver does not work. */
   --checkbox-icon-color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
-
-  /* We can do something like this if using sm checkboxes everywhere causes some kind of issue. */
-  /*--checkbox-size-xs: rem(12px);*/
-  /*--checkbox-size-sm: rem(14px);*/
-  /*--checkbox-size-md: rem(18px);*/
-  /*--checkbox-size-lg: rem(24px);*/
-  /*--checkbox-size-xl: rem(32px);*/
 }
 
 .input {
@@ -15,9 +9,7 @@
   border-color: light-dark(var(--outline-color-light), var(--outline-color-dark)) !important;
 
   &:disabled {
-    /*background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));*/
-    border-color: var(--disabled-color) !important;
-    /*border: none;*/
+    border-color: var(--disabled-color-light) !important;
   }
 }
 

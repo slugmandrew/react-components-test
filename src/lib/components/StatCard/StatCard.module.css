@@ -1,6 +1,6 @@
 .title {
   font-size: 3.2rem;
-  color: light-dark(var(--solid-purple-color), var(--solid-purple-color-dark));
+  color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
   line-height: 1;
 }
 

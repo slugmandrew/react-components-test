@@ -42,6 +42,20 @@ export const FilledDisabled: Story = {
   },
 }
 
+export const FilledDisabledFalse: Story = {
+  args: {
+    variant: "filled",
+    disabled: false,
+  },
+}
+
+export const FilledLoading: Story = {
+  args: {
+    variant: "filled",
+    loading: true,
+  },
+}
+
 export const Outline: Story = {
   args: {
     variant: "outline",
@@ -55,6 +69,13 @@ export const OutlineDisabled: Story = {
   },
 }
 
+export const OutlineLoading: Story = {
+  args: {
+    variant: "outline",
+    loading: true,
+  },
+}
+
 export const Subtle: Story = {
   args: {
     variant: "subtle",
@@ -64,6 +85,13 @@ export const SubtleDisabled: Story = {
   args: {
     variant: "subtle",
     disabled: true,
+  },
+}
+
+export const SubtleLoading: Story = {
+  args: {
+    variant: "subtle",
+    loading: true,
   },
 }
 

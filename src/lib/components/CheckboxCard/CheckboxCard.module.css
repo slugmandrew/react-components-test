@@ -5,9 +5,11 @@
   min-width: 20rem;
   padding: var(--mantine-spacing-lg);
 
+  border-color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));
+
   &[data-checked] {
-    border-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
-    background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
+    border-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
+    background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-6));
     box-shadow: var(--mantine-shadow-xs);
 
     &:hover {
@@ -15,9 +17,9 @@
     }
   }
 
-  &[data-disabled] {
+  &[disabled] {
     background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark)) !important;
-    color: var(--disabled-color);
+    color: light-dark(var(--disabled-color-light), var(--disabled-color-dark));
     border: none;
   }
 
