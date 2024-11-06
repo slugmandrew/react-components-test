@@ -404,26 +404,26 @@ exports[`Examples/React Hook Form Default smoke-test 1`] = `
     <div class="m_13 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
     >
-      <button class="mantine-focus-auto mantine-active c_11 c_2 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_11 c_2 c_12 c_13 c_14 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
               data-variant="filled"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
       >
         <span class="m_24 mantine-Button-inner">
-          <span class="c_12 m_25 mantine-Button-label">
+          <span class="c_15 m_25 mantine-Button-label">
             Submit
           </span>
         </span>
       </button>
-      <button class="mantine-focus-auto mantine-active c_11 c_2 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
+      <button class="mantine-focus-auto mantine-active c_11 c_2 c_12 c_13 c_14 m_23 mantine-Button-root m_9 mantine-UnstyledButton-root"
               data-variant="outline"
               data-size="md"
               type="button"
               style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
       >
         <span class="m_24 mantine-Button-inner">
-          <span class="c_12 m_25 mantine-Button-label">
+          <span class="c_15 m_25 mantine-Button-label">
             Reset
           </span>
         </span>

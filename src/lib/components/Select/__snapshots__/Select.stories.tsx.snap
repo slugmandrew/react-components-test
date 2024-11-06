@@ -51,19 +51,19 @@ exports[`Mantine/Select AlongsideButton smoke-test 1`] = `
     <input type="hidden"
            value="Page 1"
     >
-    <button class="mantine-focus-auto mantine-active c_6 c_1 m_6 mantine-Button-root m_7 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_6 c_1 c_7 c_8 c_9 m_6 mantine-Button-root m_7 mantine-UnstyledButton-root"
             data-variant="outline"
             data-size="xs"
             type="button"
             style="--button-height: var(--button-height-xs); --button-padding-x: var(--button-padding-x-xs); --button-fz: var(--mantine-font-size-xs); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
     >
       <span class="m_8 mantine-Button-inner">
-        <span class="c_7 m_9 mantine-Button-label">
+        <span class="c_10 m_9 mantine-Button-label">
           Button of same size
         </span>
       </span>
     </button>
-    <button class="mantine-focus-auto mantine-active c_8 c_1 m_10 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_11 c_1 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
             data-variant="outline"
             data-size="input-xs"
             type="button"

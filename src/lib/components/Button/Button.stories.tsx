@@ -42,6 +42,13 @@ export const FilledDisabled: Story = {
   },
 }
 
+export const FilledDisabledFalse: Story = {
+  args: {
+    variant: "filled",
+    disabled: false,
+  },
+}
+
 export const FilledLoading: Story = {
   args: {
     variant: "filled",

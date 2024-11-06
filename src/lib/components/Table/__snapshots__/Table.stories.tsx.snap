@@ -19502,7 +19502,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
         <div class="m_9 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_9 c_10 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -19527,7 +19527,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_9 c_10 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -19563,7 +19563,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_11 c_10 c_12 c_13 c_10 c_12 m_24 mantine-Input-input mantine-Select-input"
+              <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      width="100"
                      aria-label="Select page"
@@ -19576,7 +19576,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                      aria-controls="mantine-7"
               >
               <div data-position="right"
-                   class="c_14 c_15 m_25 mantine-Input-section mantine-Select-section"
+                   class="c_17 c_18 m_25 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -19599,7 +19599,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
           <input type="hidden"
                  value="Page 1"
           >
-          <button class="mantine-focus-auto mantine-active c_9 c_10 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -19624,7 +19624,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_9 c_10 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -19663,7 +19663,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
       <div class="m_0 mantine-Flex-root __m__-1"
            style="justify-content: flex-end;"
       >
-        <button class="mantine-focus-auto mantine-active c_16 c_10 m_27 mantine-Button-root m_20 mantine-UnstyledButton-root"
+        <button class="mantine-focus-auto mantine-active c_19 c_10 c_11 c_12 c_13 m_27 mantine-Button-root m_20 mantine-UnstyledButton-root"
                 data-variant="outline"
                 data-size="xs"
                 type="button"
@@ -19674,7 +19674,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                 style="--button-height: var(--button-height-xs); --button-padding-x: var(--button-padding-x-xs); --button-fz: var(--mantine-font-size-xs); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
         >
           <span class="m_28 mantine-Button-inner">
-            <span class="c_17 m_29 mantine-Button-label">
+            <span class="c_20 m_29 mantine-Button-label">
               Show / Hide Columns
             </span>
           </span>
@@ -26658,7 +26658,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
         <div class="m_10 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -26683,7 +26683,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -26719,7 +26719,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_6 c_5 c_7 c_8 c_5 c_7 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      width="100"
                      aria-label="Select page"
@@ -26732,7 +26732,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                      aria-controls="mantine-1"
               >
               <div data-position="right"
-                   class="c_9 c_10 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -26755,7 +26755,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
           <input type="hidden"
                  value="Page 1"
           >
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -26780,7 +26780,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -27415,7 +27415,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
         <div class="m_10 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -27440,7 +27440,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -27476,7 +27476,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_6 c_5 c_7 c_8 c_5 c_7 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      width="100"
                      aria-label="Select page"
@@ -27489,7 +27489,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                      aria-controls="mantine-1"
               >
               <div data-position="right"
-                   class="c_9 c_10 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -27512,7 +27512,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
           <input type="hidden"
                  value="Page 1"
           >
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -27537,7 +27537,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
@@ -87684,7 +87684,7 @@ exports[`Formpipe/Table Visibility smoke-test 1`] = `
       <div class="m_0 mantine-Flex-root __m__-1"
            style="justify-content: flex-end;"
       >
-        <button class="mantine-focus-auto mantine-active c_4 c_5 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
+        <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
                 data-variant="outline"
                 data-size="xs"
                 type="button"
@@ -87695,7 +87695,7 @@ exports[`Formpipe/Table Visibility smoke-test 1`] = `
                 style="--button-height: var(--button-height-xs); --button-padding-x: var(--button-padding-x-xs); --button-fz: var(--mantine-font-size-xs); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
         >
           <span class="m_13 mantine-Button-inner">
-            <span class="c_6 m_14 mantine-Button-label">
+            <span class="c_9 m_14 mantine-Button-label">
               Show / Hide Columns
             </span>
           </span>

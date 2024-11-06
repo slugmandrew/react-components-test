@@ -37,9 +37,21 @@ export const Checked: Story = {
   },
 }
 
-export const Disabled: Story = {
+export const DisabledTrue: Story = {
   args: {
     disabled: true,
+  },
+}
+
+export const DisabledUndefined: Story = {
+  args: {
+    disabled: undefined,
+  },
+}
+
+export const DisabledFalse: Story = {
+  args: {
+    disabled: false,
   },
 }
 

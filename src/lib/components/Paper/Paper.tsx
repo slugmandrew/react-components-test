@@ -1,6 +1,7 @@
 import { Paper as MantinePaper } from "@mantine/core"
 import React, { FC, ReactNode } from "react"
 import { FormpipeLength, FormpipeSpacing } from "../../../global/types"
+import classes from "./Paper.module.css"
 
 export type PaperProps = {
   withBorder?: boolean
@@ -16,6 +17,7 @@ export type PaperProps = {
 
 /**
  * Paper component with set shadow and border radius.
+ *
  * Padding can be controlled as well as height, width, and min and max values.
  * A border can be added if needed.
  */
@@ -23,6 +25,7 @@ export const Paper: FC<PaperProps> = ({ withBorder = false, padding = "md", heig
   return (
     <MantinePaper
       // set in stone
+      classNames={classes}
       shadow={"xs"}
       radius={"sm"}
       // set from props

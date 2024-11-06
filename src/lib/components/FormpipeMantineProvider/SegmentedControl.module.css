@@ -39,7 +39,7 @@
 
 .indicator {
   /* Selected button is the standard solid purple */
-  background-color: var(--solid-purple-color-light) !important;
+  background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
 
   /* Customise transition */
   transition-duration: 200ms;

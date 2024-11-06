@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/Button ExtraLarge smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xl"
         data-with-left-section="true"
@@ -10,7 +10,7 @@ exports[`Formpipe/Button ExtraLarge smoke-test 1`] = `
         style="--button-height: var(--button-height-xl); --button-padding-x: var(--button-padding-x-xl); --button-fz: var(--mantine-font-size-xl); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="left"
     >
       <svg aria-hidden="true"
@@ -29,10 +29,10 @@ exports[`Formpipe/Button ExtraLarge smoke-test 1`] = `
         </path>
       </svg>
     </span>
-    <span class="c_3 m_4 mantine-Button-label">
+    <span class="c_6 m_4 mantine-Button-label">
       Formpipe Button
     </span>
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="right"
     >
       <svg aria-hidden="true"
@@ -56,7 +56,7 @@ exports[`Formpipe/Button ExtraLarge smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button ExtraSmall smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xs"
         data-with-left-section="true"
@@ -65,7 +65,7 @@ exports[`Formpipe/Button ExtraSmall smoke-test 1`] = `
         style="--button-height: var(--button-height-xs); --button-padding-x: var(--button-padding-x-xs); --button-fz: var(--mantine-font-size-xs); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="left"
     >
       <svg aria-hidden="true"
@@ -84,10 +84,10 @@ exports[`Formpipe/Button ExtraSmall smoke-test 1`] = `
         </path>
       </svg>
     </span>
-    <span class="c_3 m_4 mantine-Button-label">
+    <span class="c_6 m_4 mantine-Button-label">
       Formpipe Button
     </span>
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="right"
     >
       <svg aria-hidden="true"
@@ -111,14 +111,14 @@ exports[`Formpipe/Button ExtraSmall smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Filled smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-label">
+    <span class="c_5 m_3 mantine-Button-label">
       Formpipe Button
     </span>
   </span>
@@ -126,7 +126,7 @@ exports[`Formpipe/Button Filled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button FilledDisabled smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
         data-disabled="true"
@@ -135,7 +135,22 @@ exports[`Formpipe/Button FilledDisabled smoke-test 1`] = `
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-label">
+    <span class="c_5 m_3 mantine-Button-label">
+      Formpipe Button
+    </span>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Button FilledDisabledFalse smoke-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="filled"
+        data-size="md"
+        type="button"
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+>
+  <span class="m_2 mantine-Button-inner">
+    <span class="c_5 m_3 mantine-Button-label">
       Formpipe Button
     </span>
   </span>
@@ -143,7 +158,7 @@ exports[`Formpipe/Button FilledDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button FilledLoading smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
         data-loading="true"
@@ -161,7 +176,7 @@ exports[`Formpipe/Button FilledLoading smoke-test 1`] = `
     </span>
   </span>
   <span class="m_5 mantine-Button-inner">
-    <span class="c_2 m_6 mantine-Button-label"
+    <span class="c_5 m_6 mantine-Button-label"
           data-loading="true"
     >
       Formpipe Button
@@ -171,7 +186,7 @@ exports[`Formpipe/Button FilledLoading smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Large smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="lg"
         data-with-left-section="true"
@@ -180,7 +195,7 @@ exports[`Formpipe/Button Large smoke-test 1`] = `
         style="--button-height: var(--button-height-lg); --button-padding-x: var(--button-padding-x-lg); --button-fz: var(--mantine-font-size-lg); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="left"
     >
       <svg aria-hidden="true"
@@ -199,10 +214,10 @@ exports[`Formpipe/Button Large smoke-test 1`] = `
         </path>
       </svg>
     </span>
-    <span class="c_3 m_4 mantine-Button-label">
+    <span class="c_6 m_4 mantine-Button-label">
       Formpipe Button
     </span>
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="right"
     >
       <svg aria-hidden="true"
@@ -226,7 +241,7 @@ exports[`Formpipe/Button Large smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button LeftIcon smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         data-with-left-section="true"
@@ -234,7 +249,7 @@ exports[`Formpipe/Button LeftIcon smoke-test 1`] = `
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="left"
     >
       <svg aria-hidden="true"
@@ -253,7 +268,7 @@ exports[`Formpipe/Button LeftIcon smoke-test 1`] = `
         </path>
       </svg>
     </span>
-    <span class="c_3 m_4 mantine-Button-label">
+    <span class="c_6 m_4 mantine-Button-label">
       Formpipe Button
     </span>
   </span>
@@ -261,7 +276,7 @@ exports[`Formpipe/Button LeftIcon smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Medium smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         data-with-left-section="true"
@@ -270,7 +285,7 @@ exports[`Formpipe/Button Medium smoke-test 1`] = `
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="left"
     >
       <svg aria-hidden="true"
@@ -289,10 +304,10 @@ exports[`Formpipe/Button Medium smoke-test 1`] = `
         </path>
       </svg>
     </span>
-    <span class="c_3 m_4 mantine-Button-label">
+    <span class="c_6 m_4 mantine-Button-label">
       Formpipe Button
     </span>
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="right"
     >
       <svg aria-hidden="true"
@@ -316,14 +331,14 @@ exports[`Formpipe/Button Medium smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Outline smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-label">
+    <span class="c_5 m_3 mantine-Button-label">
       Formpipe Button
     </span>
   </span>
@@ -331,7 +346,7 @@ exports[`Formpipe/Button Outline smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button OutlineDisabled smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         data-disabled="true"
@@ -340,7 +355,7 @@ exports[`Formpipe/Button OutlineDisabled smoke-test 1`] = `
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-label">
+    <span class="c_5 m_3 mantine-Button-label">
       Formpipe Button
     </span>
   </span>
@@ -348,7 +363,7 @@ exports[`Formpipe/Button OutlineDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button OutlineLoading smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         data-loading="true"
@@ -366,7 +381,7 @@ exports[`Formpipe/Button OutlineLoading smoke-test 1`] = `
     </span>
   </span>
   <span class="m_5 mantine-Button-inner">
-    <span class="c_2 m_6 mantine-Button-label"
+    <span class="c_5 m_6 mantine-Button-label"
           data-loading="true"
     >
       Formpipe Button
@@ -376,7 +391,7 @@ exports[`Formpipe/Button OutlineLoading smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button RightIcon smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
         data-with-right-section="true"
@@ -384,10 +399,10 @@ exports[`Formpipe/Button RightIcon smoke-test 1`] = `
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-label">
+    <span class="c_5 m_3 mantine-Button-label">
       Formpipe Button
     </span>
-    <span class="c_3 m_4 mantine-Button-section"
+    <span class="c_6 m_4 mantine-Button-section"
           data-position="right"
     >
       <svg aria-hidden="true"
@@ -411,7 +426,7 @@ exports[`Formpipe/Button RightIcon smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Small smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="sm"
         data-with-left-section="true"
@@ -420,7 +435,7 @@ exports[`Formpipe/Button Small smoke-test 1`] = `
         style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="left"
     >
       <svg aria-hidden="true"
@@ -439,10 +454,10 @@ exports[`Formpipe/Button Small smoke-test 1`] = `
         </path>
       </svg>
     </span>
-    <span class="c_3 m_4 mantine-Button-label">
+    <span class="c_6 m_4 mantine-Button-label">
       Formpipe Button
     </span>
-    <span class="c_2 m_3 mantine-Button-section"
+    <span class="c_5 m_3 mantine-Button-section"
           data-position="right"
     >
       <svg aria-hidden="true"
@@ -466,14 +481,14 @@ exports[`Formpipe/Button Small smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Subtle smoke-test 1`] = `
-<button class="mantine-focus-auto mantine-active c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
         type="button"
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-label">
+    <span class="c_5 m_3 mantine-Button-label">
       Formpipe Button
     </span>
   </span>
@@ -481,7 +496,7 @@ exports[`Formpipe/Button Subtle smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button SubtleDisabled smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
         data-disabled="true"
@@ -490,7 +505,7 @@ exports[`Formpipe/Button SubtleDisabled smoke-test 1`] = `
         style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
 >
   <span class="m_2 mantine-Button-inner">
-    <span class="c_2 m_3 mantine-Button-label">
+    <span class="c_5 m_3 mantine-Button-label">
       Formpipe Button
     </span>
   </span>
@@ -498,7 +513,7 @@ exports[`Formpipe/Button SubtleDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button SubtleLoading smoke-test 1`] = `
-<button class="mantine-focus-auto c_0 c_1 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+<button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
         data-loading="true"
@@ -516,7 +531,7 @@ exports[`Formpipe/Button SubtleLoading smoke-test 1`] = `
     </span>
   </span>
   <span class="m_5 mantine-Button-inner">
-    <span class="c_2 m_6 mantine-Button-label"
+    <span class="c_5 m_6 mantine-Button-label"
           data-loading="true"
     >
       Formpipe Button
