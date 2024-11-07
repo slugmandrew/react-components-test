@@ -23,13 +23,13 @@ export type SidebarProps<T> = {
 }
 
 /**
- * A generic Sidebar component that uses Mantine Affix for positioning. Sidebar can either be collapsed or expanded,
- * with sub menu behaviour changing between popover menu or sub menu list, respectively.
+ * AppLayout Sidebar component that uses Mantine Affix for pre-defined positioning. Sidebar can either be
+ * collapsed or expanded, with sub menu behaviour changing between popover menu or sub menu list, respectively.
  *
- * Props are a set of custom arguments to enable the Sidebar to be used with any routing library through the use of
- * generics. The sidebar must be of a particular type of router "Link" component (i.e. Next.js' "Link"), along with
- * being passed the name of the "path" prop of the passed LinkComponent (i.e. React Router's Link uses "to",
- * whereas Next.js' "Link" component uses "href").
+ * Props are a set of custom arguments to enable the Sidebar to be used with any routing library. The sidebar
+ * must be typed to coincide with the router "Link" component used (i.e. Next.js' "Link"), along with
+ * being passed the link component itself and the name of the "path" prop of the passed LinkComponent (i.e. React
+ * Router's Link uses "to", whereas Next.js' "Link" component uses "href").
  *
  * The nav items are passed as an array of type "FormpipeSidebarItem", and include all information for each sidebar
  * link to be rendered, including any sub menu links (*currently limited to only one level of sub menu items*). The
@@ -63,18 +63,19 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
                       onMouseEnter={() => setPopoverOpen(navItem.label)}
                       onMouseLeave={() => setPopoverOpen(undefined)}
                       className={classes.popoverRoot}
+                      style={{ textDecoration: 'none' }}
                     >
                       <ListItem
                         icon={<Flex justify={"center"}><Icon name={navItem.icon} /></Flex>}
                         classNames={{
-                          item:
-                            activePath === navItem.path ?
-                              classes.itemActive : navItem.subItems?.some((item) => item.path === activePath) ?
-                                sidebarExpanded ?
-                                  classes.itemHeader : classes.itemActive : popoverOpen === navItem.label ? classes.itemChildHover : classes.item,
+                          item: classes.item,
                           itemLabel: classes.itemLabel,
-                          itemIcon: activePath === navItem.path || navItem.subItems?.some((item) => item.path === activePath) ? classes.itemIconActive : classes.itemIcon,
-                        }}>
+                          itemIcon: classes.itemIcon,
+                        }}
+                        data-active={activePath === navItem.path || (!sidebarExpanded && navItem.subItems?.some((item) => item.path === activePath))}
+                        data-submenuheader={sidebarExpanded && navItem.subItems?.some((item) => item.path === activePath)}
+                        data-submenuhovered={popoverOpen === navItem.label}
+                      >
                         {sidebarExpanded ? navItem.label : null}
                       </ListItem>
                     </LinkComponent>
@@ -84,7 +85,9 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
                     onMouseEnter={() => setPopoverOpen(navItem.label)}
                     onMouseLeave={() => setPopoverOpen(undefined)}
                     left={60}
-                    style={{ padding: "0 0 10px 0", margin: "7px 0 0", marginLeft: sidebarExpanded ? "230px" : "-5px" }}
+                    p={"0 0 10px 0"}
+                    mt={"7px"}
+                    ml={sidebarExpanded ? "230px" : "-5px" }
                   >
                     <Text size={"sm"} fw={700} pt={10} px={20}>{navItem.label}</Text>
                     {navItem.subItems?.length &&
@@ -108,20 +111,26 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
                   </Popover.Dropdown>
                 </Popover>
                 {/** Submenu list items, only rendered when sidebar is expanded */}
-                {navItem.subItems?.length && sidebarExpanded &&
+                {sidebarExpanded && navItem.subItems?.length &&
                   <Collapse
                     in={activePath === navItem.path || navItem.subItems.some((item) => item.path === activePath)}
                     className={classes.subMenu}
                   >
                     {navItem.subItems.map((subItem) =>
-                      <LinkComponent key={subItem.label} {...{ [linkPropName]: subItem.path } as T}>
+                      <LinkComponent
+                        key={subItem.label}
+                        {...{ [linkPropName]: subItem.path } as T}
+                        style={{ textDecoration: 'none' }}
+                      >
                         <ListItem
                           icon={<Flex justify={"center"}><Icon name={subItem.icon} size={"sm"}/></Flex>}
                           classNames={{
-                            item: subItem.path === activePath ? classes.subMenuItemActive : classes.subMenuItem,
+                            item: classes.subMenuItem,
                             itemLabel: classes.itemLabel,
-                            itemIcon: subItem.path === activePath ? classes.itemIconActive : classes.itemIcon,
-                          }}>
+                            itemIcon: classes.itemIcon,
+                          }}
+                          data-active={subItem.path === activePath}
+                        >
                           {subItem.label}
                         </ListItem>
                       </LinkComponent>
