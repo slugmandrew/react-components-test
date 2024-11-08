@@ -127,7 +127,7 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     icon: "user",
     subItems: [
       {
-        label: 'Settings',
+        label: 'Profile Settings',
         icon: "gears",
         path: "/profile/settings"
       },
@@ -149,7 +149,7 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     path: "/invoices",
     subItems: [
       {
-        label: 'Settings',
+        label: 'Invoice Settings',
         icon: "gears",
         path: "/invoices/settings"
       },

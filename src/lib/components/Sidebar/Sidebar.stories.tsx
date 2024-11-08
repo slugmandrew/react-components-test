@@ -1,16 +1,17 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { Link as WouterLink, LinkProps as WouterLinkProps } from "wouter"
+import { expect, userEvent, within } from "@storybook/test"
+import { Box } from "@mantine/core"
 import { Sidebar } from "./Sidebar"
 import { sidebarNavItems } from "../../../storybook/mixins"
+import { MockLink, mockLinkPropName, MockLinkProps, MockRouterProvider, useMockRouter } from "../../../storybook/mocks"
 
 const meta = {
   title: "Formpipe/Sidebar",
   component: Sidebar,
-  tags: ['autodocs'],
   args: {
     items: sidebarNavItems.slice(0, 5),
-    LinkComponent: WouterLink,
-    linkPropName: "to",
+    LinkComponent: MockLink,
+    linkPropName: mockLinkPropName,
     activePath: "/home"
   },
   argTypes: {
@@ -28,31 +29,30 @@ const meta = {
       },
     },
     activePath: {
-      control: { type: "select" },
+      control: false, // Disable control for activePath as it's controlled by the mock router provider
       description: "Active path string, used for indicating the currently active nav item",
-      options: ["Home", "ProfileSettings", "ProfileLogout", "AllUsers", "ManageUsers", "SecurityRoles"],
-      mapping: {
-        Home: "/home",
-        ProfileSettings: "/profile/settings",
-        ProfileLogout: "/logout",
-        AllUsers: "/all-users",
-        ManageUsers: "/manage-users",
-        SecurityRoles: "/security-roles"
-      },
     },
     LinkComponent: {
-      control: false, // Disable control for LinkComponent as it's defined by imported component
+      control: false, // Disable control for LinkComponent as it's defined automatically by the passed component
       description: "Implementation specific component to be used as Link component for nav items, i.e. Next.js Router's \"Link\" component, or React Router's \"Link\" component",
     },
     linkPropName: {
-      control: false, // Disable control for linkNameProp as it's defined by imported LinkComponent
+      control: false, // Disable control for linkNameProp as it's tied to the passed LinkComponent's "path" prop name
       description: "Implementation specific Link component's \"path\" prop name, i.e. Next.js Router's \"Link\" component uses \"href\", whereas, React Router's \"Link\" component uses \"to\"",
     },
   },
-} satisfies Meta<typeof Sidebar<WouterLinkProps>>
+  decorators: [
+    (Story, ctx) =>
+      <Box h={700} w={300} style={{ overflow: "hidden" }}>
+        <MockRouterProvider activePath={ctx.args.activePath}>
+          <Story />
+        </MockRouterProvider>
+      </Box>,
+  ]
+} satisfies Meta<typeof Sidebar<MockLinkProps>>
 
 export default meta
-type Story = StoryObj<typeof Sidebar<WouterLinkProps>>
+type Story = StoryObj<typeof Sidebar<MockLinkProps>>
 
 /**
  * Default
@@ -60,10 +60,40 @@ type Story = StoryObj<typeof Sidebar<WouterLinkProps>>
 export const Default: Story = {
   args: {
     items: sidebarNavItems.slice(0, 5),
-    LinkComponent: WouterLink,
-    linkPropName: "to",
+    LinkComponent: MockLink,
+    linkPropName: mockLinkPropName,
     activePath: "/home"
-  }
+  },
+  decorators: [
+    (Story, ctx) => {
+      const { activePath } = useMockRouter()
+      return <Story args={{ ...ctx.args, activePath }} />
+    }
+  ],
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+
+    /** check that the active link has the correct "active" attribute */
+    const initialActiveLink = canvas.getByTestId(`${args.items[0].label}-menu-item`)
+    expect(initialActiveLink).toHaveAttribute("data-active", "true")
+
+    /** ensure link clicks are updating the active path correctly */
+    const testLink = canvas.getByTestId(`${args.items[3].label}-menu-item`)
+    await userEvent.click(testLink)
+    expect(testLink).toHaveAttribute("data-active", "true")
+
+    /** ensure Sidebar expansion is working */
+    const expandButton = canvas.getByTestId(`icon-arrow-right-from-line`)
+    await userEvent.click(expandButton)
+    args.items.forEach((sidebarNavItem) =>
+      expect(canvas.getByText(sidebarNavItem.label)).toBeVisible()
+    )
+
+    /** in expanded mode, the currently active link should have all sub menu items displayed */
+    args.items[3].subItems?.forEach((sidebarNavSubItem) =>
+      expect(canvas.getByText(sidebarNavSubItem.label)).toBeVisible()
+    )
+  },
 }
 
 /**
@@ -72,8 +102,50 @@ export const Default: Story = {
 export const WithMenuScroll: Story = {
   args: {
     items: sidebarNavItems,
-    LinkComponent: WouterLink,
-    linkPropName: "to",
+    LinkComponent: MockLink,
+    linkPropName: mockLinkPropName,
     activePath: "/home"
-  }
+  },
+  decorators: [
+    (Story, ctx) => {
+      const { activePath } = useMockRouter()
+      return <Story args={{ ...ctx.args, activePath }} />
+    }
+  ]
+}
+
+/**
+ * With Sub Menu
+ */
+export const WithSubMenu: Story = {
+  args: {
+    items: sidebarNavItems,
+    LinkComponent: MockLink,
+    linkPropName: mockLinkPropName,
+    activePath: "/all-users"
+  },
+  decorators: [
+    (Story, ctx) => {
+      const { activePath} = useMockRouter()
+      return <Story args={{ ...ctx.args, activePath }} />
+    }
+  ]
+}
+
+/**
+ * Sub Menu Item Active
+ */
+export const SubMenuItemActive: Story = {
+  args: {
+    items: sidebarNavItems,
+    LinkComponent: MockLink,
+    linkPropName: mockLinkPropName,
+    activePath: "/logout"
+  },
+  decorators: [
+    (Story, ctx) => {
+      const { activePath} = useMockRouter()
+      return <Story args={{ ...ctx.args, activePath }} />
+    }
+  ]
 }
