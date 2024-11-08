@@ -5,6 +5,7 @@
 // Components
 export { ActionCard } from "./components/ActionCard/ActionCard"
 export { ActionIcon } from "./components/ActionIcon/ActionIcon"
+export { AppLayout } from "./components/AppLayout/AppLayout"
 export { Button } from "./components/Button/Button"
 export { Card } from "./components/Card/Card"
 export { CheckboxCard } from "./components/CheckboxCard/CheckboxCard"
@@ -20,7 +21,6 @@ export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { StatCard } from "./components/StatCard/StatCard"
 export { Table } from "./components/Table/Table"
 export { Title } from "./components/Title/Title"
-export { AppShell } from "./components/AppShell/AppShell"
 
 // Hooks
 export { useGlobalStore } from "./hooks/useGlobalStore"
