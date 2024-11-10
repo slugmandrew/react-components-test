@@ -1,6 +1,6 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
-import { Avatar, Group, Text, TextInput } from "@mantine/core"
+import { Avatar, Group, Text, TextInput, Tooltip } from "@mantine/core"
 import { AppLayout } from "lib/components/AppLayout/AppLayout"
 import { PageHeader } from "../PageHeader/PageHeader"
 import { Title } from "../Title/Title"
@@ -19,7 +19,11 @@ import { MockLink, mockLinkPropName, MockLinkProps, MockRouterProvider, useMockR
 const MockHeaderActions: FC = () =>
   <Group gap={20} pr={20}>
     <NotificationDrawer />
-    <ColorSchemeToggle />
+    <Tooltip label={"Theme Mode"}>
+      <div>
+        <ColorSchemeToggle />
+      </div>
+    </Tooltip>
     <ActionIcon variant="subtle" icon="grid-round-2" onClick={() => {}} size="md" />
     <Avatar size="45px" radius="xl" />
     <AccountDrawer />
@@ -35,12 +39,17 @@ const MockFooter: FC = () =>
   </Group>
 
 /** Mock page content */
-const TestPage1: FC = () =>
-  <PageHeader
-    title={<Title highlight={"Test"}>Test Page</Title>}
-    leftSection={<TextInput leftSection={<Icon name={"magnifying-glass"}/>} placeholder={"Search..."}/>}
-    rightSection={<Button>Test Button</Button>}
-  />
+const MockPage: FC = () => {
+  const { activePath}= useMockRouter()
+  const pageTitle = activePath.split('/').pop()?.replace('-', " ") ?? ""
+  return (
+    <PageHeader
+      title={<Title highlight={pageTitle.split(" ")[0] ?? ""}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
+      leftSection={<TextInput leftSection={<Icon name={"magnifying-glass"}/>} placeholder={"Search..."}/>}
+      rightSection={<Button>Test Button</Button>}
+    />
+  )
+}
 
 const meta = {
   title: "Formpipe/AppLayout",
@@ -49,10 +58,10 @@ const meta = {
     layout: "center",
   },
   args: {
-    header: <Header title={"Formpipe.shared-components"} rightSection={<MockHeaderActions />} />,
-    sidebar: <Sidebar<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={"/home"} items={sidebarNavItems} />,
-    footer: <MockFooter />,
-    children: <TestPage1 />
+    header: "MockHeaderActionIcons",
+    sidebar: "MockSidebar",
+    footer: "MockFooter",
+    children: "MockPage"
   },
   argTypes: {
     header: {
@@ -60,8 +69,8 @@ const meta = {
       description: "Header component to be rendered",
       options: ["MockHeaderActionIcons", "MockHeaderSignIn"],
       mapping: {
-        MockHeaderActionIcons: <Header title={"Formpipe.shared-components"} rightSection={<MockHeaderActions />} />,
-        MockHeaderSignIn: <Header title={"Formpipe.shared-components"} rightSection={<MockHeaderSignIn />} />,
+        MockHeaderActionIcons: <Header title={"Formpipe.components"} rightSection={<MockHeaderActions />} />,
+        MockHeaderSignIn: <Header title={"Formpipe.components"} rightSection={<MockHeaderSignIn />} />,
       },
       table: {
         type: { summary: "ReactNode" },
@@ -93,10 +102,10 @@ const meta = {
     },
     children: {
       control: { type: "select" },
-      options: ["None", "TestPage1"],
+      options: ["None", "MockPage"],
       mapping: {
         None: undefined,
-        TestPage1: <TestPage1 />,
+        MockPage: <MockPage />,
       },
       description: "The page content to be displayed within the App Shell",
       table: {
@@ -105,7 +114,7 @@ const meta = {
     },
   },
   decorators: [
-    (Story, ctx) => {
+    (Story) => {
       return (
         <MockRouterProvider activePath={"/home"}>
           <Story />
@@ -126,9 +135,8 @@ export const AllElements: Story = {
     header: "MockHeaderActionIcons",
     sidebar: "MockSidebar",
     footer: "MockFooter",
-    children: "TestPage1"
+    children: "MockPage"
   },
-
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
@@ -145,7 +153,7 @@ export const HeaderOnly: Story = {
     sidebar: "None",
     footer: "None",
     header: "MockHeaderSignIn",
-    children: "TestPage1"
+    children: "MockPage"
   },
   decorators: [
     (Story, ctx) => {
@@ -163,7 +171,7 @@ export const HeaderAndSidebar: Story = {
     sidebar: "MockSidebar",
     footer: "None",
     header: "MockHeaderActionIcons",
-    children: "TestPage1"
+    children: "MockPage"
   },
   decorators: [
     (Story, ctx) => {
@@ -181,7 +189,7 @@ export const HeaderAndFooter: Story = {
     sidebar: "None",
     footer: "MockFooter",
     header: "MockHeaderSignIn",
-    children: "TestPage1"
+    children: "MockPage"
   },
   decorators: [
     (Story, ctx) => {
