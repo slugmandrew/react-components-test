@@ -23,7 +23,9 @@ export const HeaderMobilePopover: FC<HeaderMobilePopoverProps> = ({ rightSection
     <Box hiddenFrom={"sm"}>
       <Popover opened={opened} position={"bottom"}>
         <Popover.Target>
-          <ActionIcon icon={"ellipsis-vertical"} variant={"subtle"} onClick={toggle} />
+          <div>
+            <ActionIcon icon={"ellipsis-vertical"} variant={"subtle"} onClick={toggle} />
+          </div>
         </Popover.Target>
         <Popover.Dropdown>
           {rightSection}

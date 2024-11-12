@@ -9,6 +9,12 @@ import {
   forwardRef,
   ForwardRefExoticComponent
 } from "react"
+import { Avatar, Group, Tooltip } from "@mantine/core"
+import { NotificationDrawer } from "../lib/components/NotificationDrawer/NotificationDrawer"
+import { ColorSchemeToggle } from "../lib/components/ColorSchemeToggle/ColorSchemeToggle"
+import { ActionIcon } from "../lib/components/ActionIcon/ActionIcon"
+import { AccountDrawer } from "../pages/AccountDrawer"
+import { Button } from "../lib/components/Button/Button"
 
 /**
  * Mock router context for simulating updates to the active path on mock link clicks
@@ -40,3 +46,22 @@ export const MockLink: ForwardRefExoticComponent<MockLinkProps> = forwardRef<HTM
   }
   return <a ref={ref} onClick={handleClick}>{children}</a>
 })
+
+/**
+ * Mock action icon buttons for App Layout header
+ */
+export const MockHeaderActions: FC = () =>
+  <Group gap={20} pr={20}>
+    <NotificationDrawer />
+    <Tooltip label={"Theme Mode"}>
+      <div>
+        <ColorSchemeToggle />
+      </div>
+    </Tooltip>
+    <ActionIcon variant="subtle" icon="grid-round-2" onClick={() => {}} size="md" />
+    <Avatar size="45px" radius="xl" />
+    <AccountDrawer />
+  </Group>
+
+/** Mock sign in button for App Layout header */
+export const MockHeaderSignIn: FC = () => <Button leftIcon={"sign-in"}>Sign In</Button>

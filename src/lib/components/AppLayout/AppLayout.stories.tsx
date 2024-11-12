@@ -1,36 +1,22 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
-import { Avatar, Group, Text, TextInput, Tooltip } from "@mantine/core"
+import { Group, Text, TextInput } from "@mantine/core"
 import { AppLayout } from "lib/components/AppLayout/AppLayout"
 import { PageHeader } from "../PageHeader/PageHeader"
 import { Title } from "../Title/Title"
-import { NotificationDrawer } from "../NotificationDrawer/NotificationDrawer"
-import { ColorSchemeToggle } from "../ColorSchemeToggle/ColorSchemeToggle"
-import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Button } from "../Button/Button"
-import { AccountDrawer } from "../../../pages/AccountDrawer"
 import { Icon } from "../Icon/Icon"
 import { Header } from "../Header/Header"
 import { Sidebar } from "../Sidebar/Sidebar"
 import { sidebarNavItems } from "../../../storybook/mixins"
-import { MockLink, mockLinkPropName, MockLinkProps, MockRouterProvider, useMockRouter } from "../../../storybook/mocks"
-
-/** Mock action icon buttons for header */
-const MockHeaderActions: FC = () =>
-  <Group gap={20} pr={20}>
-    <NotificationDrawer />
-    <Tooltip label={"Theme Mode"}>
-      <div>
-        <ColorSchemeToggle />
-      </div>
-    </Tooltip>
-    <ActionIcon variant="subtle" icon="grid-round-2" onClick={() => {}} size="md" />
-    <Avatar size="45px" radius="xl" />
-    <AccountDrawer />
-  </Group>
-
-/** Mock sign in button for header */
-const MockHeaderSignIn: FC = () => <Button>Sign In</Button>
+import {
+  MockHeaderActions, MockHeaderSignIn,
+  MockLink,
+  mockLinkPropName,
+  MockLinkProps,
+  MockRouterProvider,
+  useMockRouter
+} from "../../../storybook/mocks"
 
 /** Mock footer */
 const MockFooter: FC = () =>
@@ -69,8 +55,8 @@ const meta = {
       description: "Header component to be rendered",
       options: ["MockHeaderActionIcons", "MockHeaderSignIn"],
       mapping: {
-        MockHeaderActionIcons: <Header title={"Formpipe.components"} rightSection={<MockHeaderActions />} />,
-        MockHeaderSignIn: <Header title={"Formpipe.components"} rightSection={<MockHeaderSignIn />} />,
+        MockHeaderActionIcons: <Header<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} logoLinkPath={"/home"} title={"Formpipe.components"} rightSection={<MockHeaderActions />} />,
+        MockHeaderSignIn: <Header<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} logoLinkPath={"/home"} title={"Formpipe.components"} rightSection={<MockHeaderSignIn />} />,
       },
       table: {
         type: { summary: "ReactNode" },

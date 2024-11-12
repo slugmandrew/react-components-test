@@ -3,6 +3,7 @@
 import { FC, PropsWithChildren, ReactNode } from "react"
 import { AppShell, Container } from "@mantine/core"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { useDesktopSidebarExpandedStorage } from "../../hooks/useDesktopSidebarExpandedStorage"
 
 /**
  * AppLayout props
@@ -20,15 +21,16 @@ export type AppLayoutProps = {
  * AppLayout component used for rendering the base layout of a Formpipe dashboard/UI.
  */
 export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, children }) => {
-  const [sidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded])
+  const [mobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded])
+  const [desktopSidebarIsExpanded] = useDesktopSidebarExpandedStorage()
 
   return (
     <AppShell
       header={{ height: 65 }}
       navbar={{
-        width: { base: "100%", sm: sidebarExpanded ? 300 : 60 },
+        width: { base: "100%", sm: desktopSidebarIsExpanded ? 300 : 60 },
         breakpoint: "sm",
-        collapsed: { mobile: !sidebarExpanded, desktop: !sidebar },
+        collapsed: { mobile: !mobileSidebarExpanded, desktop: !sidebar },
       }}
       footer={{ height: 45, collapsed: !footer }}
       padding="md"
