@@ -4,7 +4,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
 <div class
      style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
 >
-  <div class="c_0 m_0 mantine-Paper-root"
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
        style="width: 100%;"
   >
     <ul class="m_1 mantine-List-root"
@@ -27,7 +27,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-0"
+                    <div class="m_0 mantine-Flex-root __m__-1"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -63,7 +63,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-1"
+                    <div class="m_0 mantine-Flex-root __m__-2"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -101,7 +101,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-2"
+                      <div class="m_0 mantine-Flex-root __m__-3"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -135,7 +135,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-3"
+                      <div class="m_0 mantine-Flex-root __m__-4"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -171,7 +171,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-4"
+                    <div class="m_0 mantine-Flex-root __m__-5"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -207,7 +207,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-5"
+                    <div class="m_0 mantine-Flex-root __m__-6"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -245,7 +245,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-6"
+                      <div class="m_0 mantine-Flex-root __m__-7"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -282,7 +282,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-7"
+                    <div class="m_0 mantine-Flex-root __m__-8"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -320,7 +320,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-8"
+                      <div class="m_0 mantine-Flex-root __m__-9"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -354,7 +354,7 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-9"
+                      <div class="m_0 mantine-Flex-root __m__-10"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -385,17 +385,17 @@ exports[`Formpipe/Sidebar Default play-test 1`] = `
         </div>
       </div>
     </ul>
-    <div class="m_7 mantine-Flex-root __m__-10 mantine-visible-from-sm"
+    <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-sm"
          style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale)); height: calc(3.75rem * var(--mantine-scale));"
     >
       <div class>
-        <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+        <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                 data-variant="subtle"
                 data-size="lg"
                 type="button"
                 style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
-          <span class="m_10 mantine-ActionIcon-icon">
+          <span class="m_9 mantine-ActionIcon-icon">
             <svg aria-hidden="true"
                  focusable="false"
                  data-prefix="fasr"
@@ -423,7 +423,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
 <div class
      style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
 >
-  <div class="c_0 m_0 mantine-Paper-root"
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
        style="width: 100%;"
   >
     <ul class="m_1 mantine-List-root"
@@ -446,7 +446,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-0"
+                    <div class="m_0 mantine-Flex-root __m__-1"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -482,7 +482,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-1"
+                    <div class="m_0 mantine-Flex-root __m__-2"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -520,7 +520,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-2"
+                      <div class="m_0 mantine-Flex-root __m__-3"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -554,7 +554,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-3"
+                      <div class="m_0 mantine-Flex-root __m__-4"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -590,7 +590,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-4"
+                    <div class="m_0 mantine-Flex-root __m__-5"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -626,7 +626,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-5"
+                    <div class="m_0 mantine-Flex-root __m__-6"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -664,7 +664,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-6"
+                      <div class="m_0 mantine-Flex-root __m__-7"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -701,7 +701,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-7"
+                    <div class="m_0 mantine-Flex-root __m__-8"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -739,7 +739,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-8"
+                      <div class="m_0 mantine-Flex-root __m__-9"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -773,7 +773,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-9"
+                      <div class="m_0 mantine-Flex-root __m__-10"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -809,7 +809,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-10"
+                    <div class="m_0 mantine-Flex-root __m__-11"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -844,7 +844,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-11"
+                    <div class="m_0 mantine-Flex-root __m__-12"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -880,7 +880,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-12"
+                    <div class="m_0 mantine-Flex-root __m__-13"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -918,7 +918,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-13"
+                      <div class="m_0 mantine-Flex-root __m__-14"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -952,7 +952,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-14"
+                      <div class="m_0 mantine-Flex-root __m__-15"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -989,7 +989,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-15"
+                    <div class="m_0 mantine-Flex-root __m__-16"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1027,7 +1027,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-16"
+                      <div class="m_0 mantine-Flex-root __m__-17"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1061,7 +1061,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-17"
+                      <div class="m_0 mantine-Flex-root __m__-18"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1097,7 +1097,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-18"
+                    <div class="m_0 mantine-Flex-root __m__-19"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1133,7 +1133,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-19"
+                    <div class="m_0 mantine-Flex-root __m__-20"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1171,7 +1171,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-20"
+                      <div class="m_0 mantine-Flex-root __m__-21"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1205,7 +1205,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-21"
+                      <div class="m_0 mantine-Flex-root __m__-22"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1242,7 +1242,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-22"
+                    <div class="m_0 mantine-Flex-root __m__-23"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1280,7 +1280,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-23"
+                      <div class="m_0 mantine-Flex-root __m__-24"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1314,7 +1314,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-24"
+                      <div class="m_0 mantine-Flex-root __m__-25"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1351,7 +1351,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-25"
+                    <div class="m_0 mantine-Flex-root __m__-26"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1389,7 +1389,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-26"
+                      <div class="m_0 mantine-Flex-root __m__-27"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1423,7 +1423,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-27"
+                      <div class="m_0 mantine-Flex-root __m__-28"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1454,17 +1454,17 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
         </div>
       </div>
     </ul>
-    <div class="m_7 mantine-Flex-root __m__-28 mantine-visible-from-sm"
+    <div class="m_0 mantine-Flex-root __m__-29 mantine-visible-from-sm"
          style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale)); height: calc(3.75rem * var(--mantine-scale));"
     >
       <div class>
-        <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+        <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                 data-variant="subtle"
                 data-size="lg"
                 type="button"
                 style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
-          <span class="m_10 mantine-ActionIcon-icon">
+          <span class="m_9 mantine-ActionIcon-icon">
             <svg aria-hidden="true"
                  focusable="false"
                  data-prefix="fasr"
@@ -1492,7 +1492,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
 <div class
      style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
 >
-  <div class="c_0 m_0 mantine-Paper-root"
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
        style="width: 100%;"
   >
     <ul class="m_1 mantine-List-root"
@@ -1515,7 +1515,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-0"
+                    <div class="m_0 mantine-Flex-root __m__-1"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1551,7 +1551,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-1"
+                    <div class="m_0 mantine-Flex-root __m__-2"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1589,7 +1589,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-2"
+                      <div class="m_0 mantine-Flex-root __m__-3"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1623,7 +1623,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-3"
+                      <div class="m_0 mantine-Flex-root __m__-4"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1659,7 +1659,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-4"
+                    <div class="m_0 mantine-Flex-root __m__-5"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1695,7 +1695,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-5"
+                    <div class="m_0 mantine-Flex-root __m__-6"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1733,7 +1733,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-6"
+                      <div class="m_0 mantine-Flex-root __m__-7"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1770,7 +1770,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-7"
+                    <div class="m_0 mantine-Flex-root __m__-8"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1808,7 +1808,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-8"
+                      <div class="m_0 mantine-Flex-root __m__-9"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1842,7 +1842,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-9"
+                      <div class="m_0 mantine-Flex-root __m__-10"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -1878,7 +1878,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-10"
+                    <div class="m_0 mantine-Flex-root __m__-11"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1913,7 +1913,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-11"
+                    <div class="m_0 mantine-Flex-root __m__-12"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1949,7 +1949,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-12"
+                    <div class="m_0 mantine-Flex-root __m__-13"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -1987,7 +1987,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-13"
+                      <div class="m_0 mantine-Flex-root __m__-14"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2021,7 +2021,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-14"
+                      <div class="m_0 mantine-Flex-root __m__-15"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2058,7 +2058,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-15"
+                    <div class="m_0 mantine-Flex-root __m__-16"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2096,7 +2096,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-16"
+                      <div class="m_0 mantine-Flex-root __m__-17"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2130,7 +2130,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-17"
+                      <div class="m_0 mantine-Flex-root __m__-18"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2166,7 +2166,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-18"
+                    <div class="m_0 mantine-Flex-root __m__-19"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2202,7 +2202,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-19"
+                    <div class="m_0 mantine-Flex-root __m__-20"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2240,7 +2240,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-20"
+                      <div class="m_0 mantine-Flex-root __m__-21"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2274,7 +2274,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-21"
+                      <div class="m_0 mantine-Flex-root __m__-22"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2311,7 +2311,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-22"
+                    <div class="m_0 mantine-Flex-root __m__-23"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2349,7 +2349,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-23"
+                      <div class="m_0 mantine-Flex-root __m__-24"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2383,7 +2383,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-24"
+                      <div class="m_0 mantine-Flex-root __m__-25"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2420,7 +2420,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-25"
+                    <div class="m_0 mantine-Flex-root __m__-26"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2458,7 +2458,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-26"
+                      <div class="m_0 mantine-Flex-root __m__-27"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2492,7 +2492,7 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-27"
+                      <div class="m_0 mantine-Flex-root __m__-28"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2521,19 +2521,31 @@ exports[`Formpipe/Sidebar WithMenuScroll smoke-test 1`] = `
             </div>
           </div>
         </div>
+        <div data-state="hidden"
+             class="m_7 mantine-ScrollArea-scrollbar"
+             data-orientation="vertical"
+             data-mantine-scrollbar="true"
+             style="position: absolute; --sa-thumb-height: 18px;"
+        >
+          <div data-state="visible"
+               class="m_8 mantine-ScrollArea-thumb"
+               style="width: var(--sa-thumb-width); height: var(--sa-thumb-height); opacity: 0; transform: translate3d(0px, 0px, 0px);"
+          >
+          </div>
+        </div>
       </div>
     </ul>
-    <div class="m_7 mantine-Flex-root __m__-28 mantine-visible-from-sm"
+    <div class="m_0 mantine-Flex-root __m__-29 mantine-visible-from-sm"
          style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale)); height: calc(3.75rem * var(--mantine-scale));"
     >
       <div class>
-        <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+        <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
                 data-variant="subtle"
                 data-size="lg"
                 type="button"
                 style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
-          <span class="m_10 mantine-ActionIcon-icon">
+          <span class="m_11 mantine-ActionIcon-icon">
             <svg aria-hidden="true"
                  focusable="false"
                  data-prefix="fasr"
@@ -2561,7 +2573,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
 <div class
      style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
 >
-  <div class="c_0 m_0 mantine-Paper-root"
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
        style="width: 100%;"
   >
     <ul class="m_1 mantine-List-root"
@@ -2584,7 +2596,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-0"
+                    <div class="m_0 mantine-Flex-root __m__-1"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2620,7 +2632,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-1"
+                    <div class="m_0 mantine-Flex-root __m__-2"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2658,7 +2670,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-2"
+                      <div class="m_0 mantine-Flex-root __m__-3"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2692,7 +2704,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-3"
+                      <div class="m_0 mantine-Flex-root __m__-4"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2728,7 +2740,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-4"
+                    <div class="m_0 mantine-Flex-root __m__-5"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2764,7 +2776,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-5"
+                    <div class="m_0 mantine-Flex-root __m__-6"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2802,7 +2814,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-6"
+                      <div class="m_0 mantine-Flex-root __m__-7"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2839,7 +2851,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-7"
+                    <div class="m_0 mantine-Flex-root __m__-8"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2877,7 +2889,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-8"
+                      <div class="m_0 mantine-Flex-root __m__-9"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2911,7 +2923,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-9"
+                      <div class="m_0 mantine-Flex-root __m__-10"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -2947,7 +2959,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-10"
+                    <div class="m_0 mantine-Flex-root __m__-11"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -2982,7 +2994,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-11"
+                    <div class="m_0 mantine-Flex-root __m__-12"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -3018,7 +3030,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-12"
+                    <div class="m_0 mantine-Flex-root __m__-13"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -3056,7 +3068,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-13"
+                      <div class="m_0 mantine-Flex-root __m__-14"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3090,7 +3102,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-14"
+                      <div class="m_0 mantine-Flex-root __m__-15"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3127,7 +3139,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-15"
+                    <div class="m_0 mantine-Flex-root __m__-16"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -3165,7 +3177,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-16"
+                      <div class="m_0 mantine-Flex-root __m__-17"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3199,7 +3211,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-17"
+                      <div class="m_0 mantine-Flex-root __m__-18"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3235,7 +3247,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-18"
+                    <div class="m_0 mantine-Flex-root __m__-19"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -3271,7 +3283,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-19"
+                    <div class="m_0 mantine-Flex-root __m__-20"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -3309,7 +3321,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-20"
+                      <div class="m_0 mantine-Flex-root __m__-21"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3343,7 +3355,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-21"
+                      <div class="m_0 mantine-Flex-root __m__-22"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3380,7 +3392,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-22"
+                    <div class="m_0 mantine-Flex-root __m__-23"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -3418,7 +3430,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-23"
+                      <div class="m_0 mantine-Flex-root __m__-24"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3452,7 +3464,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-24"
+                      <div class="m_0 mantine-Flex-root __m__-25"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3489,7 +3501,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
               >
                 <div class="m_5 mantine-List-itemWrapper">
                   <span class="c_2 m_6 mantine-List-itemIcon">
-                    <div class="m_7 mantine-Flex-root __m__-25"
+                    <div class="m_0 mantine-Flex-root __m__-26"
                          style="justify-content: center;"
                     >
                       <svg aria-hidden="true"
@@ -3527,7 +3539,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-26"
+                      <div class="m_0 mantine-Flex-root __m__-27"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3561,7 +3573,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 >
                   <div class="m_5 mantine-List-itemWrapper">
                     <span class="c_2 m_6 mantine-List-itemIcon">
-                      <div class="m_7 mantine-Flex-root __m__-27"
+                      <div class="m_0 mantine-Flex-root __m__-28"
                            style="justify-content: center;"
                       >
                         <svg aria-hidden="true"
@@ -3590,9 +3602,16 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
             </div>
           </div>
         </div>
+        <div data-state="hidden"
+             class="m_7 mantine-ScrollArea-scrollbar"
+             data-orientation="vertical"
+             data-mantine-scrollbar="true"
+             style="position: absolute; --sa-thumb-height: 18px;"
+        >
+        </div>
       </div>
     </ul>
-    <div class="m_7 mantine-Flex-root __m__-28 mantine-visible-from-sm"
+    <div class="m_0 mantine-Flex-root __m__-29 mantine-visible-from-sm"
          style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale)); height: calc(3.75rem * var(--mantine-scale));"
     >
       <div class>

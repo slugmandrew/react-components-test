@@ -3,7 +3,6 @@
 import { ComponentType, Fragment, useEffect, useState } from "react"
 import {
   ScrollArea,
-  Paper,
   List,
   ListItem,
   Collapse,
@@ -47,8 +46,8 @@ export type SidebarProps<T> = {
  * active path string is also passed, allowing for the currently active link to be styled accordingly.
  *
  * Two expansion mechanisms are used, one for desktop, that saves the users' expansion preference in local storage,
- * and one for mobile, that uses a global store to control the expansion state. By design, the sidebar will
- * automatically close on mobile when a link is clicked, whereas desktop will remain in its current state.
+ * and one for mobile, that uses the global store hook to control the expansion state. By design, the sidebar will
+ * automatically close on mobile when a link is clicked, whereas desktop will remain in its preference state.
  */
 export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: SidebarProps<T>) => {
   const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
@@ -61,19 +60,15 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
   }, [activePath])
 
   return (
-    <Paper w={mobileSidebarExpanded || desktopSidebarExpanded ? "100%" : 60} className={classes.paper}>
+    <Flex w={mobileSidebarExpanded || desktopSidebarExpanded ? "100%" : 60} className={classes.root}>
       <List style={{ overflow: "hidden" }}>
         <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={mobileSidebarExpanded || desktopSidebarExpanded ? 10 : 5}>
           {items.map((navItem: FormpipeSidebarItem) => (
             <Fragment key={navItem.path}>
               <Popover
-                opened={desktopSidebarExpanded ?
-                popoverOpen === navItem.label &&
-                Boolean(navItem.subItems?.length) &&
-                activePath !== navItem.path &&
-                !navItem.subItems?.some((item) => item.path === activePath) :
-                popoverOpen === navItem.label}
-              position={"right-start"}
+                opened={desktopSidebarExpanded ? popoverOpen === navItem.label && activePath !== navItem.path &&
+                  !navItem.subItems?.some((item) => item.path === activePath) : popoverOpen === navItem.label}
+                position={"right-start"}
               >
                 {/** Popover targets for each menu list item */}
                 <Tooltip
@@ -185,6 +180,6 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
           </div>
         </Tooltip>
       </Flex>
-    </Paper>
+    </Flex>
   )
 }
