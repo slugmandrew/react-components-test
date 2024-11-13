@@ -87,7 +87,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
                   ml={"-30px"}
                 >
                   <Popover.Target>
-                    <LinkComponent {...{ [linkPropName]: navItem.path } as T} style={{ textDecoration: 'none' }}>
+                    <LinkComponent {...{ [linkPropName]: navItem.path ?? navItem.subItems?.[0].path} as T} style={{ textDecoration: 'none' }}>
                       <ListItem
                         icon={<Flex justify={"center"}><Icon name={navItem.icon} /></Flex>}
                         onMouseEnter={() => setPopoverOpen(navItem.label)}

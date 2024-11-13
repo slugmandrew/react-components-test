@@ -93,6 +93,16 @@ export const Default: Story = {
     args.items[3].subItems?.forEach((sidebarNavSubItem) =>
       expect(canvas.getByText(sidebarNavSubItem.label)).toBeVisible()
     )
+
+    /**
+     * when an item is clicked that does not have a path, it's first sub menu item should be activated instead,
+     * with item and sub item active state being updated accordingly
+     */
+    const testNoPathItem = canvas.getByTestId(`${args.items[1].label}-menu-item`)
+    await userEvent.click(testNoPathItem)
+    expect(testNoPathItem).toHaveAttribute("data-active", "false")
+    const testSubMenuItem = canvas.getByTestId(`${args.items[1].subItems?.[0].label}-sub-menu-item`)
+    expect(testSubMenuItem).toHaveAttribute("data-active", "true")
   },
 }
 
