@@ -10,6 +10,7 @@ import { Header } from "../Header/Header"
 import { Sidebar } from "../Sidebar/Sidebar"
 import { sidebarNavItems } from "../../../storybook/mixins"
 import {
+  MockBreadcrumbs,
   MockHeaderActions, MockHeaderSignIn,
   MockLink,
   mockLinkPropName,
@@ -55,7 +56,7 @@ const meta = {
       description: "Header component to be rendered",
       options: ["MockHeaderActionIcons", "MockHeaderSignIn"],
       mapping: {
-        MockHeaderActionIcons: <Header<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} logoLinkPath={"/home"} title={"Formpipe.components"} rightSection={<MockHeaderActions />} />,
+        MockHeaderActionIcons: <Header<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} logoLinkPath={"/home"} title={"Formpipe.components"} leftSection={<MockBreadcrumbs />} rightSection={<MockHeaderActions />} />,
         MockHeaderSignIn: <Header<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} logoLinkPath={"/home"} title={"Formpipe.components"} rightSection={<MockHeaderSignIn />} />,
       },
       table: {

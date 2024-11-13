@@ -1,4 +1,4 @@
-import { ComponentType, FC, ReactNode } from "react"
+import { ComponentType, ReactNode } from "react"
 import { Group, Image, Title, Paper, Box } from "@mantine/core"
 import FormpipeLogo from "../../../public/formpipe-symbol.svg"
 import { HeaderMobilePopover } from "./HeaderMobilePopover"
@@ -7,17 +7,19 @@ import { HeaderBurgerButton } from "./HeaderBurgerButton"
 /**
  * Header props
  * @param title - header title text to be displayed right of logo
- * @param rightSection - component to be rendered on the right hand side of the header
  * @param LinkComponent - component to be used for logo link
  * @param linkPropName - "path" prop name of passed Link component (e.g. Next.js' Link uses "href")
  * @param logoLinkPath - route path that should be navigated to on logo click
+ * @param rightSection - optional component to be rendered on the right hand side of the header
+ * @param leftSection - optional component to be rendered on the left hand side of the header, right of logo & title
  */
 export type HeaderProps<T> = {
   title: string
-  rightSection?: ReactNode
   LinkComponent: ComponentType<T>
   linkPropName: keyof T
   logoLinkPath: string
+  rightSection?: ReactNode
+  leftSection?: ReactNode
 }
 
 /**
@@ -26,7 +28,7 @@ export type HeaderProps<T> = {
  * Similar to Sidebar, a LinkComponent is passed to allow the header logo link to be used with any routing library. See
  * Sidebar for details.
  */
-export const Header = <T,>({ title, rightSection, LinkComponent, linkPropName, logoLinkPath }: HeaderProps<T>) => (
+export const Header = <T,>({ title, LinkComponent, linkPropName, logoLinkPath, rightSection, leftSection }: HeaderProps<T>) => (
   <Paper h="100%" bg={"light-dark(var(--mantine-color-white), var(--mantine-color-dark-9))"}>
     <Group h="100%" px="md" justify={"space-between"} wrap={"nowrap"}>
       <Group gap={5} h={"100%"} wrap={"nowrap"}>
@@ -45,6 +47,11 @@ export const Header = <T,>({ title, rightSection, LinkComponent, linkPropName, l
             <Title order={6}>{title}</Title>
           </Group>
         </LinkComponent>
+        {leftSection &&
+          <Box pl={20} visibleFrom={"md"}>
+            {leftSection}
+          </Box>
+        }
       </Group>
       {rightSection &&
         <>

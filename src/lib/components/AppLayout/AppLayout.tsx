@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, PropsWithChildren, ReactNode } from "react"
-import { AppShell, Container } from "@mantine/core"
+import { AppShell, Box } from "@mantine/core"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { useDesktopSidebarExpandedStorage } from "../../hooks/useDesktopSidebarExpandedStorage"
 
@@ -33,8 +33,7 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
         collapsed: { mobile: !mobileSidebarExpanded, desktop: !sidebar },
       }}
       footer={{ height: 45, collapsed: !footer }}
-      padding="md"
-      bg="light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-8))">
+      padding={{ base: "xs", sm: "md" }}>
       <AppShell.Header>
         {header}
       </AppShell.Header>
@@ -45,9 +44,9 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
         {footer}
       </AppShell.Footer>}
       <AppShell.Main>
-        <Container size={1920} pt={20}>
+        <Box pt={"md"} px={"md"}>
           {children}
-        </Container>
+        </Box>
       </AppShell.Main>
     </AppShell>
   )
