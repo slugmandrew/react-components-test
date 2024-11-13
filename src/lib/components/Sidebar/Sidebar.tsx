@@ -10,10 +10,8 @@ import {
   Flex,
   Popover,
   Text,
-  useMantineTheme,
   Tooltip,
 } from "@mantine/core"
-import { useMediaQuery } from "@mantine/hooks"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
@@ -56,12 +54,10 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
   const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
   const [popoverOpen, setPopoverOpen] = useState<string>()
-  const theme = useMantineTheme()
-  const isDesktop = useMediaQuery(`(min-width: ${theme.breakpoints.sm})`)
 
   /** if there is a change in the active path, i.e. user has clicked a link, close the sidebar on mobile */
   useEffect(() => {
-    if(!isDesktop) setMobileSidebarExpanded(false)
+    setMobileSidebarExpanded(false)
   }, [activePath])
 
   return (
