@@ -76,7 +76,9 @@ const meta = {
     subtitle: "",
     isOpen: false,
     icon: undefined,
+    toggleOpenOnGrid: false,
     actions: [],
+    showActionTooltips: false,
     panelCentreContent: undefined,
     disabled: false,
     width: "100%",
@@ -116,6 +118,13 @@ const meta = {
         type: { summary: "FormpipeIcon" },
       },
     },
+    toggleOpenOnGrid: {
+      control: { type: "boolean" },
+      description: "Toggle open/close panel on grid area click",
+      table: {
+        type: { summary: "boolean" },
+      },
+    },
     actions: {
       control: { type: "select" },
       description: "List of action icons to be displayed on the right hand side of panel",
@@ -126,6 +135,13 @@ const meta = {
       },
       table: {
         type: { summary: "PanelAction[]", detail: `{ label: string, iconType: IconType, callback: () => void }[]` },
+      },
+    },
+    showActionTooltips: {
+      control: { type: "boolean" },
+      description: "Show tooltips for panel actions",
+      table: {
+        type: { summary: "boolean" },
       },
     },
     panelCentreContent: {
@@ -274,6 +290,16 @@ export const WithLongSubtitle: Story = {
 }
 
 /**
+ *  With Grid area on click story
+ */
+export const WithGridAreaOnClick: Story = {
+  args: {
+    title: "Formpipe Expandable Panel With the an OnClick event in the grid area",
+    toggleOpenOnGrid: true,  
+  },
+}
+
+/**
  *  Fixed Pixel Width story
  */
 export const FixedPixelWidth: Story = {
@@ -334,6 +360,7 @@ export const ExternallyOpened: Story = {
 export const WithActions: Story = {
   args: {
     actions: mockActions,
+    showActionTooltips: true
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
