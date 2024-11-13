@@ -36,7 +36,7 @@ function App() {
   const [location] = useLocation()
   return (
     <AppLayout
-      header={<Header title={"Formpipe.components"}/>}
+      header={<Header<LinkProps> LinkComponent={Link} linkPropName={"href"} logoLinkPath={Routes.FormpipeComponents} title={"Formpipe.components"}/>}
       sidebar={<Sidebar<LinkProps> LinkComponent={Link} linkPropName={"href"} activePath={location} items={sidebarItems} />}
     >
       <Router />
