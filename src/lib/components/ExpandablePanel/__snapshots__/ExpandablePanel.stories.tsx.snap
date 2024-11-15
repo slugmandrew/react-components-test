@@ -4,7 +4,9 @@ exports[`Formpipe/ExpandablePanel CollapseOnClickAway play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -85,7 +87,9 @@ exports[`Formpipe/ExpandablePanel Default play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -166,7 +170,9 @@ exports[`Formpipe/ExpandablePanel Disabled play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -249,7 +255,9 @@ exports[`Formpipe/ExpandablePanel ExternallyOpened smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -330,7 +338,9 @@ exports[`Formpipe/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 50%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -411,7 +421,9 @@ exports[`Formpipe/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(18.75rem * var(--mantine-scale));"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -492,7 +504,9 @@ exports[`Formpipe/ExpandablePanel FixedRemWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(30rem * var(--mantine-scale));"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -573,7 +587,9 @@ exports[`Formpipe/ExpandablePanel LongTitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -654,7 +670,9 @@ exports[`Formpipe/ExpandablePanel NoChildren smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -719,7 +737,9 @@ exports[`Formpipe/ExpandablePanel Selectable smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1"
            style="max-width: 35px;"
@@ -838,7 +858,9 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -855,6 +877,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
           <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 c_5 c_6 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
+                  title="Test Action 1"
                   aria-label="Formpipe Expandable Panel-Test Action 1-panel-action"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
@@ -879,6 +902,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
           <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 c_5 c_6 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
+                  title="Test Action 2"
                   aria-label="Formpipe Expandable Panel-Test Action 2-panel-action"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
@@ -903,6 +927,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
           <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 c_5 c_6 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
+                  title="Test Action 3"
                   aria-label="Formpipe Expandable Panel-Test Action 3-panel-action"
                   style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
@@ -1021,7 +1046,9 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1"
            style="max-width: 35px;"
@@ -1371,11 +1398,96 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
 </div>
 `;
 
+exports[`Formpipe/ExpandablePanel WithGridAreaOnClick smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+>
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: pointer;"
+  >
+    <div class="m_3 mantine-Grid-inner">
+      <div class="m_4 mantine-Grid-col __m__-1">
+        <h5 class="m_5 mantine-Title-root"
+            data-order="5"
+            style="--title-fw: var(--mantine-h5-font-weight); --title-lh: var(--mantine-h5-line-height); --title-fz: var(--mantine-h5-font-size);"
+        >
+          Formpipe Expandable Panel With the an OnClick event in the grid area
+        </h5>
+      </div>
+      <div class="m_4 mantine-Grid-col __m__-2">
+        <div class="m_6 mantine-Flex-root __m__-3"
+             style="gap: var(--mantine-spacing-sm); justify-content: flex-end; flex-direction: row;"
+        >
+          <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 c_5 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  type="button"
+                  aria-label="Formpipe Expandable Panel With the an OnClick event in the grid area-panel-button"
+                  style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_9 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="angle-down"
+                   class="svg-inline--fa fa-angle-down fa-sm "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-angle-down"
+              >
+                <path fill="currentColor"
+                      d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class
+       aria-hidden="true"
+       aria-label="Formpipe Expandable Panel With the an OnClick event in the grid area-panel-content"
+       style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
+  >
+    <div class="m_10 mantine-Divider-root"
+         data-orientation="horizontal"
+         role="separator"
+         style="margin-top: calc(1.25rem * var(--mantine-scale));"
+    >
+    </div>
+    <div class
+         style="margin-top: calc(0.625rem * var(--mantine-scale));"
+    >
+      <div class="m_6 mantine-Flex-root __m__-4"
+           style="justify-content: center; flex-direction: column;"
+      >
+        <p class="mantine-focus-auto m_11 mantine-Text-root"
+           data-size="xl"
+           style="--text-fz: var(--mantine-font-size-xl); --text-lh: var(--mantine-line-height-xl);"
+        >
+          Formpipe Expandable Panel Mock Content
+        </p>
+        <p class="mantine-focus-auto m_11 mantine-Text-root"
+           data-size="sm"
+           style="--text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm);"
+        >
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Formpipe/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -1462,7 +1574,9 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -1657,7 +1771,9 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralTextContent smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
@@ -1750,7 +1866,9 @@ exports[`Formpipe/ExpandablePanel WithPanelIcon smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1"
            style="max-width: 35px;"
@@ -1850,7 +1968,9 @@ exports[`Formpipe/ExpandablePanel WithSubtitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
-  <div class="m_2 mantine-Grid-root __m__-0">
+  <div class="m_2 mantine-Grid-root __m__-0"
+       style="cursor: default;"
+  >
     <div class="m_3 mantine-Grid-inner">
       <div class="m_4 mantine-Grid-col __m__-1">
         <h5 class="m_5 mantine-Title-root"
