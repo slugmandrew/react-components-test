@@ -24,7 +24,9 @@ export type ExpandablePanelProps = {
   subtitle?: string
   isOpen?: boolean
   icon?: FormpipeIcon
+  toggleOpenOnGrid?: boolean;
   actions?: PanelAction[]
+  showActionTooltips?: boolean;
   panelCentreContent?: ReactNode
   disabled?: boolean
   width?: FormpipeLength
@@ -41,7 +43,9 @@ export type ExpandablePanelProps = {
  * @param subtitle - panel subtitle
  * @param isOpen - allows parent to set panel open state
  * @param panelIcon - panel main icon to be displayed next to title
+ * @param toggleOpenOnGrid - panel will toggle open state when grid area is clicked
  * @param actions - panel action callbacks to be displayed in panel popover menu
+ * @param showActionTooltips - display action label in  actionIcon tooltips
  * @param panelCentreContent - component to be rendered in centre of panel, next to title
  * @param disabled - panel expansion disabled
  * @param width - desired width of panel, either number or string (i.e. "200px")
@@ -56,7 +60,9 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   subtitle,
   isOpen = false,
   icon,
+  toggleOpenOnGrid = false,
   actions = [],
+  showActionTooltips = false,
   panelCentreContent,
   disabled = false,
   width = "auto",
@@ -95,7 +101,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
 
   return (
     <Card ref={ref} w={width} shadow="md">
-      <Grid grow>
+      <Grid grow onClick={toggleOpenOnGrid ? toggle : undefined} style={{ cursor: toggleOpenOnGrid ? 'pointer' : 'default' }}>
         {showCheckbox && (
           <Grid.Col span="content" style={{ maxWidth: "35px" }}>
             <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
@@ -121,6 +127,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
               actions.map((action: PanelAction) => (
                 <ActionIcon
                   key={action.label}
+                  title={showActionTooltips ? action.label : undefined}
                   onClick={action.callback}
                   variant="subtle"
                   aria-label={`${title}-${action.label}-panel-action`}
@@ -166,7 +173,6 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
           </Flex>
         </Grid.Col>
       </Grid>
-
       <Collapse in={opened} aria-label={`${title}-panel-content`}>
         <Divider mt={20} />
         <Box mt={10}>{children}</Box>

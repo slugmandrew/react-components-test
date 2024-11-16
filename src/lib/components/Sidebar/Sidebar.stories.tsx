@@ -4,6 +4,14 @@ import { Box } from "@mantine/core"
 import { Sidebar } from "./Sidebar"
 import { sidebarNavItems } from "../../../storybook/mixins"
 import { MockLink, mockLinkPropName, MockLinkProps, MockRouterProvider, useMockRouter } from "../../../storybook/mocks"
+import { FormpipeSidebarItem } from "../../../global/types"
+
+/** mock bottom navigation link */
+const mockBottomLinkItem: FormpipeSidebarItem = {
+  label: "System Settings",
+  icon: "gears",
+  path: "/system-settings"
+}
 
 const meta = {
   title: "Formpipe/Sidebar",
@@ -40,6 +48,18 @@ const meta = {
       control: false, // Disable control for linkNameProp as it's tied to the passed LinkComponent's "path" prop name
       description: "Implementation specific Link component's \"path\" prop name, i.e. Next.js Router's \"Link\" component uses \"href\", whereas, React Router's \"Link\" component uses \"to\"",
     },
+    bottomLinkItem: {
+      control: { type: "select" },
+      description: "Bottom link item to be rendered at bottom of sidebar, intended to be used for items such as \"System Settings\"",
+      options: ["None", "MockBottomLinkItem"],
+      mapping: {
+        None: undefined,
+        MockBottomLinkItem: mockBottomLinkItem,
+      },
+      table: {
+        type: { summary: "FormpipeSidebarItem" },
+      },
+    },
   },
   decorators: [
     (Story, ctx) =>
@@ -60,6 +80,25 @@ type Story = StoryObj<typeof Sidebar<MockLinkProps>>
 export const Default: Story = {
   args: {
     items: sidebarNavItems.slice(0, 5),
+    LinkComponent: MockLink,
+    linkPropName: mockLinkPropName,
+    activePath: "/home",
+    bottomLinkItem: mockBottomLinkItem
+  },
+  decorators: [
+    (Story, ctx) => {
+      const { activePath } = useMockRouter()
+      return <Story args={{ ...ctx.args, activePath }} />
+    }
+  ],
+}
+
+/**
+ * With Menu Scroll
+ */
+export const WithMenuScroll: Story = {
+  args: {
+    items: sidebarNavItems,
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
     activePath: "/home"
@@ -103,25 +142,7 @@ export const Default: Story = {
     expect(testNoPathItem).toHaveAttribute("data-active", "false")
     const testSubMenuItem = canvas.getByTestId(`${args.items[1].subItems?.[0].label}-sub-menu-item`)
     expect(testSubMenuItem).toHaveAttribute("data-active", "true")
-  },
-}
-
-/**
- * WithMenuScroll
- */
-export const WithMenuScroll: Story = {
-  args: {
-    items: sidebarNavItems,
-    LinkComponent: MockLink,
-    linkPropName: mockLinkPropName,
-    activePath: "/home"
-  },
-  decorators: [
-    (Story, ctx) => {
-      const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, activePath }} />
-    }
-  ]
+  }
 }
 
 /**
@@ -129,10 +150,28 @@ export const WithMenuScroll: Story = {
  */
 export const WithSubMenu: Story = {
   args: {
-    items: sidebarNavItems,
+    items: sidebarNavItems.slice(0, 5),
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
     activePath: "/all-users"
+  },
+  decorators: [
+    (Story, ctx) => {
+      const { activePath} = useMockRouter()
+      return <Story args={{ ...ctx.args, activePath }} />
+    }
+  ],
+}
+
+/**
+ * Sub Menu Item Active
+ */
+export const SubMenuItemActive: Story = {
+  args: {
+    items: sidebarNavItems.slice(0, 5),
+    LinkComponent: MockLink,
+    linkPropName: mockLinkPropName,
+    activePath: "/logout"
   },
   decorators: [
     (Story, ctx) => {
@@ -143,14 +182,15 @@ export const WithSubMenu: Story = {
 }
 
 /**
- * Sub Menu Item Active
+ * With Bottom Link Item
  */
-export const SubMenuItemActive: Story = {
+export const WithBottomLinkPath: Story = {
   args: {
-    items: sidebarNavItems,
+    items: sidebarNavItems.slice(0, 5),
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
-    activePath: "/logout"
+    activePath: "/logout",
+    bottomLinkItem: mockBottomLinkItem
   },
   decorators: [
     (Story, ctx) => {

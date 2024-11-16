@@ -10,13 +10,16 @@ import {
   Popover,
   Text,
   Tooltip,
+  Divider,
+  Stack,
+  Group,
 } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { useDesktopSidebarExpandedStorage } from "../../hooks/useDesktopSidebarExpandedStorage"
 import { FormpipeSidebarItem } from "../../../global/types"
-import classes from './Sidebar.module.css'
+import classes from "./Sidebar.module.css"
 
 /**
  * Sidebar props
@@ -24,12 +27,14 @@ import classes from './Sidebar.module.css'
  * @prop activePath - Currently active path used for active link indication styling
  * @prop LinkComponent - Generic link component type used, i.e. Next.js' "Link", React Router's "Link", etc
  * @prop linkPropName - Name of the prop that is used as the pathname for passed LinkComponent, i.e. "href", "to", etc
+ * @prop bottomLinkItem - Optional link passed to enable custom button to be displayed at bottom of nav bar, e.g. link to a "System Settings" page
  */
 export type SidebarProps<T> = {
   items: FormpipeSidebarItem[]
   activePath: string
   LinkComponent: ComponentType<T>
   linkPropName: keyof T
+  bottomLinkItem?: FormpipeSidebarItem
 }
 
 /**
@@ -48,8 +53,13 @@ export type SidebarProps<T> = {
  * Two expansion mechanisms are used, one for desktop, that saves the users' expansion preference in local storage,
  * and one for mobile, that uses the global store hook to control the expansion state. By design, the sidebar will
  * automatically close on mobile when a link is clicked, whereas desktop will remain in its preference state.
+ *
+ * An optional bottom navigation link item is available for positioning a link at the bottom of the sidebar close to
+ * the expand/collapse toggle button. It is intended for this to be used for things like "System Settings",
+ * "Preferences", etc. This is of type "FormpipeSidebarItem", but this feature does not support sub menu items. Any
+ * sub menu items that are provided will be ignored.
  */
-export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: SidebarProps<T>) => {
+export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bottomLinkItem }: SidebarProps<T>) => {
   const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
   const [popoverOpen, setPopoverOpen] = useState<string>()
@@ -80,7 +90,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
                   <Popover.Target>
                     <LinkComponent {...{ [linkPropName]: navItem.path ?? navItem.subItems?.[0].path} as T} style={{ textDecoration: 'none' }}>
                       <ListItem
-                        icon={<Flex justify={"center"}><Icon name={navItem.icon} /></Flex>}
+                        icon={navItem.icon ? <Flex justify={"center"}><Icon name={navItem.icon} /></Flex> : null}
                         onMouseEnter={() => setPopoverOpen(navItem.label)}
                         onMouseLeave={() => setPopoverOpen(undefined)}
                         classNames={{
@@ -118,13 +128,14 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
                             {...{ [linkPropName]: subItem.path } as T}
                           >
                             <ListItem
-                              icon={<Flex justify={"center"}><Icon name={subItem.icon} size={"sm"}/></Flex>}
+                              icon={subItem.icon ? <Flex justify={"center"}><Icon name={subItem.icon} size={"sm"}/></Flex> : null}
                               onClick={() => setPopoverOpen(undefined)}
                               classNames={{
                                 item: classes.popoverItem,
                                 itemLabel: classes.subItemLabel,
                                 itemIcon: classes.popoverItemIcon,
                               }}
+                              data-active={subItem.path === activePath}
                               data-testid={`${subItem.label}-popover-menu-item`}
                             >
                               {subItem.label}
@@ -149,7 +160,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
                       style={{ textDecoration: 'none' }}
                     >
                       <ListItem
-                        icon={<Flex justify={"center"}><Icon name={subItem.icon} size={"sm"}/></Flex>}
+                        icon={subItem.icon ? <Flex justify={"center"}><Icon name={subItem.icon} size={"sm"}/></Flex> : null}
                         classNames={{
                           item: classes.subMenuItem,
                           itemLabel: classes.itemLabel,
@@ -168,18 +179,45 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName }: 
           ))}
         </ScrollArea>
       </List>
-      {/** Expand/collapse toggle, only rendered on desktop */}
-      <Flex justify={"flex-end"} p={13} h={60} visibleFrom={"sm"}>
-        <Tooltip label={`Show ${desktopSidebarExpanded ? "less" : "more"} information`} position={"right"}>
-          <div>
-            <ActionIcon
-              icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
-              onClick={() => setDesktopSidebarExpanded(!desktopSidebarExpanded)}
-              variant="subtle"
-            />
-          </div>
-        </Tooltip>
-      </Flex>
+      <Stack gap={0} mt={5}>
+        <Divider mx={desktopSidebarExpanded || mobileSidebarExpanded ? 20 : 7} />
+        <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0} mt={-3}>
+          {/** Optional bottom link item area */}
+          {bottomLinkItem &&
+            <Tooltip label={bottomLinkItem.label} position={"right"} disabled={desktopSidebarExpanded} ml={"-15px"}>
+              <LinkComponent {...{ [linkPropName]: bottomLinkItem.path } as T} style={{ textDecoration: 'none' }}>
+                <List>
+                  <ListItem
+                    icon={bottomLinkItem.icon ? <Flex justify={"center"}><Icon name={bottomLinkItem.icon} size={"sm"}/></Flex> : null}
+                    classNames={{
+                      item: classes.item,
+                      itemLabel: classes.itemLabel,
+                      itemIcon: classes.itemIcon,
+                    }}
+                    w={mobileSidebarExpanded ? "100%" : desktopSidebarExpanded ? "240px" : "65px"}
+                    data-active={bottomLinkItem.path === activePath}
+                    data-testid={`${bottomLinkItem.label}-bottom-link-item`}
+                  >
+                    {desktopSidebarExpanded || mobileSidebarExpanded ? bottomLinkItem.label : null}
+                  </ListItem>
+                </List>
+              </LinkComponent>
+            </Tooltip>
+          }
+          {/** Expand/collapse toggle, only rendered on desktop */}
+          <Flex justify={"flex-end"} p={13} visibleFrom={"sm"}>
+            <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"}>
+              <div>
+                <ActionIcon
+                  icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
+                  onClick={() => setDesktopSidebarExpanded(!desktopSidebarExpanded)}
+                  variant="subtle"
+                />
+              </div>
+            </Tooltip>
+          </Flex>
+        </Group>
+      </Stack>
     </Flex>
   )
 }
