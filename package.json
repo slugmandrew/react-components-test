@@ -21,9 +21,10 @@
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
     "./ExpandablePanel.css": "./dist/lib/components/ExpandablePanel/ExpandablePanel.css",
     "./NotificationDrawer.css": "./dist/lib/components/NotificationDrawer/NotificationDrawer.css",
+    "./Table.css": "./dist/lib/components/Table/Table.css",
+    "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
-    "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
-    "./Table.css": "./dist/lib/components/Table/Table.css"
+    "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css"
   },
   "files": [
     "dist/*"

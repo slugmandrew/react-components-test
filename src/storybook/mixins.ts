@@ -1,4 +1,4 @@
-import { FormpipeLength } from "global/types"
+import { FormpipeLength, FormpipeSidebarItem } from "global/types"
 import { InputType } from "storybook/internal/types"
 import { faker } from "@faker-js/faker"
 
@@ -110,5 +110,168 @@ export const allPeople: Person[] = Array.from({ length: 100 }, (_, i) => ({
 export const somePeople = allPeople.slice(0, 8) // 8 is less than page size of 10
 
 export const onePerson = allPeople[0]
+
+// endregion
+
+// region Sidebar Items
+
+// A mock sidebar menu items array */
+export const sidebarNavItems: FormpipeSidebarItem[] = [
+  {
+    label: "Home",
+    icon: "house-chimney",
+    path: "/home"
+  },
+  {
+    label: "Profile",
+    icon: "user",
+    subItems: [
+      {
+        label: 'Profile Settings',
+        icon: "gears",
+        path: "/profile/settings"
+      },
+      {
+        label: 'Logout',
+        icon: "sign-in",
+        path: "/logout"
+      },
+    ],
+  },
+  {
+    label: "Manage Environments",
+    icon: "globe",
+    path: "/manage-environments",
+  },
+  {
+    label: "Invoices",
+    icon: "file",
+    path: "/invoices",
+    subItems: [
+      {
+        label: 'Invoice Settings',
+        icon: "gears",
+        path: "/invoices/settings"
+      },
+    ],
+  },
+  {
+    label: "All Users",
+    icon: "users",
+    path: "/all-users",
+    subItems: [
+      {
+        label: 'Manage Users',
+        icon: "gears",
+        path: "/manage-users"
+      },
+      {
+        label: 'Security Roles',
+        icon: "lock-keyhole",
+        path: "/security-roles"
+      },
+    ],
+  },
+  {
+    label: "Tickets",
+    icon: "ticket",
+    path: "/tickets",
+  },
+  {
+    label: "Notifications",
+    icon: "bell",
+    path: "/notifications",
+  },
+  {
+    label: "Input Apps",
+    icon: "barcode",
+    path: "/input-apps",
+    subItems: [
+      {
+        label: 'Sub Menu 1',
+        icon: "gears",
+        path: "/input-apps/sub-menu-1"
+      },
+      {
+        label: 'Sub Menu 2',
+        icon: "lock-keyhole",
+        path: "/input-apps/sub-menu-2"
+      },
+    ],
+  },
+  {
+    label: "Messages",
+    icon: "message",
+    path: "/messages",
+    subItems: [
+      {
+        label: 'Sub Menu 1',
+        icon: "gears",
+        path: "/messages/sub-menu-1"
+      },
+      {
+        label: 'Sub Menu 2',
+        icon: "lock-keyhole",
+        path: "/messages/sub-menu-2"
+      },
+    ],
+  },
+  {
+    label: "Search Apps",
+    icon: "magnifying-glass",
+    path: "/search-apps",
+  },
+  {
+    label: "API Keys",
+    icon: "key",
+    path: "/api-keys",
+    subItems: [
+      {
+        label: 'Sub Menu 1',
+        icon: "gears",
+        path: "/api-keys/sub-menu-1"
+      },
+      {
+        label: 'Sub Menu 2',
+        icon: "lock-keyhole",
+        path: "/api-keys/sub-menu-2"
+      },
+    ],
+  },
+  {
+    label: "Reports",
+    icon: "triangle-exclamation",
+    path: "/reports",
+    subItems: [
+      {
+        label: 'Sub Menu 1',
+        icon: "gears",
+        path: "/reports/sub-menu-1"
+      },
+      {
+        label: 'Sub Menu 2',
+        icon: "lock-keyhole",
+        path: "/reports/sub-menu-2"
+      },
+    ],
+  },
+  {
+    label: 'Dashboard',
+    icon: "object-group",
+    path: "/dashboard",
+    subItems: [
+      {
+        label: 'Sub Menu 1',
+        icon: "gears",
+        path: "/dashboard/sub-menu-1"
+      },
+      {
+        label: 'Sub Menu 2',
+        icon: "lock-keyhole",
+        path: "/dashboard/sub-menu-2"
+      },
+    ],
+  },
+];
 
 // endregion

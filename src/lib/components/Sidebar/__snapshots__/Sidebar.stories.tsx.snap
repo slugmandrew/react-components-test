@@ -1,0 +1,1617 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/Sidebar Default smoke-test 1`] = `
+<div class
+     style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
+>
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
+       style="width: calc(3.75rem * var(--mantine-scale));"
+  >
+    <ul class="m_1 mantine-List-root"
+        style="overflow: hidden;"
+    >
+      <div class="m_2 mantine-ScrollArea-root"
+           style="--scrollarea-scrollbar-size: calc(0.3125rem * var(--mantine-scale)); --sa-corner-width: 0px; --sa-corner-height: 0px; height: 100%;"
+      >
+        <div class="m_3 mantine-ScrollArea-viewport"
+             data-scrollbars="y"
+             style="overflow: hidden scroll;"
+        >
+          <div style="min-width: 100%; display: table;">
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="true"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Home-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-1"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="house-chimney"
+                           class="svg-inline--fa fa-house-chimney "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 576 512"
+                           data-testid="icon-house-chimney"
+                      >
+                        <path fill="currentColor"
+                              d="M288 .5l15.5 13.2L464 149.9 464 88l0-24 48 0 0 24 0 96 0 6.6 55.5 47.1-31.1 36.6L512 253.5 512 488l0 24-24 0L88 512l-24 0 0-24 0-234.5L39.5 274.3 8.5 237.7l264-224L288 .5zM112 212.8L112 464l80 0 0-168 0-24 24 0 144 0 24 0 0 24 0 168 80 0 0-251.2L288 63.5 112 212.8zM336 320l-96 0 0 144 96 0 0-144z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Profile-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-2"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="user"
+                           class="svg-inline--fa fa-user "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 448 512"
+                           data-testid="icon-user"
+                      >
+                        <path fill="currentColor"
+                              d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Manage Environments-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-3"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="globe"
+                           class="svg-inline--fa fa-globe "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 512 512"
+                           data-testid="icon-globe"
+                      >
+                        <path fill="currentColor"
+                              d="M197.1 455.5c-54.6-16.1-99.8-54-125.6-103.5l70.7 0c13.4 43.5 34.5 77.9 54.9 103.5zm33.2-35.5c-13.6-18-27.3-40.6-37.5-68.1l126.3 0c-10.2 27.4-23.8 50-37.5 68.1c-8.9 11.8-17.8 21.6-25.7 29.4c-7.9-7.8-16.8-17.6-25.7-29.4zM176 256c0-17.1 1.4-33 4-48l152 0c2.5 15 4 30.9 4 48s-1.4 33-4 48l-152 0c-2.5-15-4-30.9-4-48zm-44.6-48c-2.2 15.1-3.4 31.1-3.4 48s1.2 32.9 3.4 48l-77.8 0c-3.6-15.4-5.6-31.5-5.6-48s1.9-32.6 5.6-48l77.8 0zm61.4-48c10.2-27.4 23.8-50 37.5-68.1c8.9-11.8 17.8-21.6 25.7-29.4c7.9 7.8 16.8 17.6 25.7 29.4c13.6 18 27.3 40.6 37.5 68.1l-126.3 0zm187.8 48l77.8 0c3.6 15.4 5.6 31.5 5.6 48s-1.9 32.6-5.6 48l-77.8 0c2.2-15.1 3.4-31.1 3.4-48s-1.2-32.9-3.4-48zm60-48l-70.7 0c-13.4-43.5-34.5-77.9-54.9-103.5c54.6 16.1 99.8 54 125.6 103.5zm-298.4 0l-70.7 0c25.8-49.6 71.1-87.4 125.6-103.5c-20.4 25.6-41.5 60-54.9 103.5zM314.9 455.5c20.4-25.6 41.5-60 54.9-103.5l70.7 0c-25.8 49.6-71.1 87.4-125.6 103.5zM256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Invoices-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-4"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="file"
+                           class="svg-inline--fa fa-file "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 384 512"
+                           data-testid="icon-file"
+                      >
+                        <path fill="currentColor"
+                              d="M336 464l0-304-112 0 0-112L48 48l0 416 288 0zM48 0L256 0 384 128l0 336 0 48-48 0L48 512 0 512l0-48L0 48 0 0 48 0z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="All Users-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-5"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="users"
+                           class="svg-inline--fa fa-users "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 640 512"
+                           data-testid="icon-users"
+                      >
+                        <path fill="currentColor"
+                              d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                  </span>
+                </div>
+              </li>
+            </a>
+          </div>
+        </div>
+      </div>
+    </ul>
+    <div class="m_7 mantine-Stack-root"
+         style="--stack-gap: 0rem; --stack-align: stretch; --stack-justify: flex-start; margin-top: calc(0.3125rem * var(--mantine-scale));"
+    >
+      <div class="m_8 mantine-Divider-root"
+           data-orientation="horizontal"
+           role="separator"
+           style="margin-inline: calc(0.4375rem * var(--mantine-scale));"
+      >
+      </div>
+      <div class="m_9 mantine-Group-root"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+      >
+        <a>
+          <ul class="m_1 mantine-List-root">
+            <li class="c_1 m_4 mantine-List-item"
+                data-with-icon="true"
+                data-active="false"
+                data-testid="System Settings-bottom-link-item"
+                style="width: calc(4.0625rem * var(--mantine-scale));"
+            >
+              <div class="m_5 mantine-List-itemWrapper">
+                <span class="c_2 m_6 mantine-List-itemIcon">
+                  <div class="m_0 mantine-Flex-root __m__-6"
+                       style="justify-content: center;"
+                  >
+                    <svg aria-hidden="true"
+                         focusable="false"
+                         data-prefix="fasr"
+                         data-icon="gears"
+                         class="svg-inline--fa fa-gears fa-sm "
+                         role="img"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewbox="0 0 640 512"
+                         data-testid="icon-gears"
+                    >
+                      <path fill="currentColor"
+                            d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                      >
+                      </path>
+                    </svg>
+                  </div>
+                </span>
+                <span class="c_3 mantine-List-itemLabel">
+                </span>
+              </div>
+            </li>
+          </ul>
+        </a>
+        <div class="m_0 mantine-Flex-root __m__-7 mantine-visible-from-sm"
+             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+        >
+          <div class>
+            <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
+                    data-variant="subtle"
+                    data-size="lg"
+                    type="button"
+                    style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_12 mantine-ActionIcon-icon">
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="arrow-right-from-line"
+                     class="svg-inline--fa fa-arrow-right-from-line "
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-arrow-right-from-line"
+                >
+                  <path fill="currentColor"
+                        d="M48 88l0-24L0 64 0 88 0 424l0 24 48 0 0-24L48 88zM429.2 273.5L447.8 256l-18.6-17.5-136-128L275.8 94.1l-32.9 35 17.5 16.4L352.3 232 152 232l-24 0 0 48 24 0 200.3 0-91.9 86.5L242.9 383l32.9 35 17.5-16.5 136-128z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
+<div class
+     style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
+>
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
+       style="width: 100%;"
+  >
+    <ul class="m_1 mantine-List-root"
+        style="overflow: hidden;"
+    >
+      <div class="m_2 mantine-ScrollArea-root"
+           style="--scrollarea-scrollbar-size: calc(0.625rem * var(--mantine-scale)); --sa-corner-width: 0px; --sa-corner-height: 0px; height: 100%;"
+      >
+        <div class="m_3 mantine-ScrollArea-viewport"
+             data-scrollbars="y"
+             style="overflow: hidden scroll;"
+        >
+          <div style="min-width: 100%; display: table;">
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-submenuhovered="false"
+                  data-testid="Home-menu-item"
+                  data-active="false"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-1"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="house-chimney"
+                           class="svg-inline--fa fa-house-chimney "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 576 512"
+                           data-testid="icon-house-chimney"
+                      >
+                        <path fill="currentColor"
+                              d="M288 .5l15.5 13.2L464 149.9 464 88l0-24 48 0 0 24 0 96 0 6.6 55.5 47.1-31.1 36.6L512 253.5 512 488l0 24-24 0L88 512l-24 0 0-24 0-234.5L39.5 274.3 8.5 237.7l264-224L288 .5zM112 212.8L112 464l80 0 0-168 0-24 24 0 144 0 24 0 0 24 0 168 80 0 0-251.2L288 63.5 112 212.8zM336 320l-96 0 0 144 96 0 0-144z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Home
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="true"
+                  data-submenuhovered="false"
+                  data-testid="Profile-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-2"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="user"
+                           class="svg-inline--fa fa-user "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 448 512"
+                           data-testid="icon-user"
+                      >
+                        <path fill="currentColor"
+                              d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Profile
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="false"
+                 style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Profile Settings-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-3"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Profile Settings
+                    </span>
+                  </div>
+                </li>
+              </a>
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="true"
+                    data-testid="Logout-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-4"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="arrow-right-to-bracket"
+                             class="svg-inline--fa fa-arrow-right-to-bracket fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 512 512"
+                             data-testid="icon-sign-in"
+                        >
+                          <path fill="currentColor"
+                                d="M344 80l120 0 0 352-120 0-24 0 0 48 24 0 144 0 24 0 0-24 0-400 0-24-24 0L344 32l-24 0 0 48 24 0zm1 193l17-17-17-17L217 111l-17-17L166.1 128l17 17 87 87L24 232 0 232l0 48 24 0 246.1 0-87 87-17 17L200 417.9l17-17L345 273z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Logout
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-submenuhovered="false"
+                  data-testid="Manage Environments-menu-item"
+                  data-active="false"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-5"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="globe"
+                           class="svg-inline--fa fa-globe "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 512 512"
+                           data-testid="icon-globe"
+                      >
+                        <path fill="currentColor"
+                              d="M197.1 455.5c-54.6-16.1-99.8-54-125.6-103.5l70.7 0c13.4 43.5 34.5 77.9 54.9 103.5zm33.2-35.5c-13.6-18-27.3-40.6-37.5-68.1l126.3 0c-10.2 27.4-23.8 50-37.5 68.1c-8.9 11.8-17.8 21.6-25.7 29.4c-7.9-7.8-16.8-17.6-25.7-29.4zM176 256c0-17.1 1.4-33 4-48l152 0c2.5 15 4 30.9 4 48s-1.4 33-4 48l-152 0c-2.5-15-4-30.9-4-48zm-44.6-48c-2.2 15.1-3.4 31.1-3.4 48s1.2 32.9 3.4 48l-77.8 0c-3.6-15.4-5.6-31.5-5.6-48s1.9-32.6 5.6-48l77.8 0zm61.4-48c10.2-27.4 23.8-50 37.5-68.1c8.9-11.8 17.8-21.6 25.7-29.4c7.9 7.8 16.8 17.6 25.7 29.4c13.6 18 27.3 40.6 37.5 68.1l-126.3 0zm187.8 48l77.8 0c3.6 15.4 5.6 31.5 5.6 48s-1.9 32.6-5.6 48l-77.8 0c2.2-15.1 3.4-31.1 3.4-48s-1.2-32.9-3.4-48zm60-48l-70.7 0c-13.4-43.5-34.5-77.9-54.9-103.5c54.6 16.1 99.8 54 125.6 103.5zm-298.4 0l-70.7 0c25.8-49.6 71.1-87.4 125.6-103.5c-20.4 25.6-41.5 60-54.9 103.5zM314.9 455.5c20.4-25.6 41.5-60 54.9-103.5l70.7 0c-25.8 49.6-71.1 87.4-125.6 103.5zM256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Manage Environments
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Invoices-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-6"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="file"
+                           class="svg-inline--fa fa-file "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 384 512"
+                           data-testid="icon-file"
+                      >
+                        <path fill="currentColor"
+                              d="M336 464l0-304-112 0 0-112L48 48l0 416 288 0zM48 0L256 0 384 128l0 336 0 48-48 0L48 512 0 512l0-48L0 48 0 0 48 0z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Invoices
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="true"
+                 style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Invoice Settings-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-7"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Invoice Settings
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="All Users-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-8"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="users"
+                           class="svg-inline--fa fa-users "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 640 512"
+                           data-testid="icon-users"
+                      >
+                        <path fill="currentColor"
+                              d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    All Users
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="true"
+                 style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Manage Users-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-9"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Manage Users
+                    </span>
+                  </div>
+                </li>
+              </a>
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Security Roles-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-10"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="lock-keyhole"
+                             class="svg-inline--fa fa-lock-keyhole fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 448 512"
+                             data-testid="icon-lock-keyhole"
+                        >
+                          <path fill="currentColor"
+                                d="M224 48c44.2 0 80 35.8 80 80l0 64-160 0 0-64c0-44.2 35.8-80 80-80zM96 128l0 64-48 0L0 192l0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-224 0-48-48 0-48 0 0-64C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240l352 0 0 224L48 464l0-224zm200 80l0-24-48 0 0 24 0 64 0 24 48 0 0-24 0-64z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Security Roles
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ul>
+    <div class="m_7 mantine-Stack-root"
+         style="--stack-gap: 0rem; --stack-align: stretch; --stack-justify: flex-start; margin-top: calc(0.3125rem * var(--mantine-scale));"
+    >
+      <div class="m_8 mantine-Divider-root"
+           data-orientation="horizontal"
+           role="separator"
+           style="margin-inline: calc(1.25rem * var(--mantine-scale));"
+      >
+      </div>
+      <div class="m_9 mantine-Group-root"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+      >
+        <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-sm"
+             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+        >
+          <div class>
+            <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
+                    data-variant="subtle"
+                    data-size="lg"
+                    type="button"
+                    style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_12 mantine-ActionIcon-icon">
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="arrow-left-from-line"
+                     class="svg-inline--fa fa-arrow-left-from-line "
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-arrow-left-from-line"
+                >
+                  <path fill="currentColor"
+                        d="M400 88l0-24 48 0 0 24 0 336 0 24-48 0 0-24 0-336zM18.8 273.5L.2 256l18.6-17.5 136-128 17.5-16.4 32.9 35-17.5 16.4L95.7 232 296 232l24 0 0 48-24 0L95.7 280l91.9 86.5L205.1 383l-32.9 35-17.5-16.5-136-128z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
+<div class
+     style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
+>
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
+       style="width: 100%;"
+  >
+    <ul class="m_1 mantine-List-root"
+        style="overflow: hidden;"
+    >
+      <div class="m_2 mantine-ScrollArea-root"
+           style="--scrollarea-scrollbar-size: calc(0.625rem * var(--mantine-scale)); --sa-corner-width: 0px; --sa-corner-height: 0px; height: 100%;"
+      >
+        <div class="m_3 mantine-ScrollArea-viewport"
+             data-scrollbars="y"
+             style="overflow: hidden scroll;"
+        >
+          <div style="min-width: 100%; display: table;">
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-submenuhovered="false"
+                  data-testid="Home-menu-item"
+                  data-active="false"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-1"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="house-chimney"
+                           class="svg-inline--fa fa-house-chimney "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 576 512"
+                           data-testid="icon-house-chimney"
+                      >
+                        <path fill="currentColor"
+                              d="M288 .5l15.5 13.2L464 149.9 464 88l0-24 48 0 0 24 0 96 0 6.6 55.5 47.1-31.1 36.6L512 253.5 512 488l0 24-24 0L88 512l-24 0 0-24 0-234.5L39.5 274.3 8.5 237.7l264-224L288 .5zM112 212.8L112 464l80 0 0-168 0-24 24 0 144 0 24 0 0 24 0 168 80 0 0-251.2L288 63.5 112 212.8zM336 320l-96 0 0 144 96 0 0-144z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Home
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="true"
+                  data-submenuhovered="false"
+                  data-testid="Profile-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-2"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="user"
+                           class="svg-inline--fa fa-user "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 448 512"
+                           data-testid="icon-user"
+                      >
+                        <path fill="currentColor"
+                              d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Profile
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="false"
+                 style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Profile Settings-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-3"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Profile Settings
+                    </span>
+                  </div>
+                </li>
+              </a>
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="true"
+                    data-testid="Logout-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-4"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="arrow-right-to-bracket"
+                             class="svg-inline--fa fa-arrow-right-to-bracket fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 512 512"
+                             data-testid="icon-sign-in"
+                        >
+                          <path fill="currentColor"
+                                d="M344 80l120 0 0 352-120 0-24 0 0 48 24 0 144 0 24 0 0-24 0-400 0-24-24 0L344 32l-24 0 0 48 24 0zm1 193l17-17-17-17L217 111l-17-17L166.1 128l17 17 87 87L24 232 0 232l0 48 24 0 246.1 0-87 87-17 17L200 417.9l17-17L345 273z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Logout
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-submenuhovered="false"
+                  data-testid="Manage Environments-menu-item"
+                  data-active="false"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-5"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="globe"
+                           class="svg-inline--fa fa-globe "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 512 512"
+                           data-testid="icon-globe"
+                      >
+                        <path fill="currentColor"
+                              d="M197.1 455.5c-54.6-16.1-99.8-54-125.6-103.5l70.7 0c13.4 43.5 34.5 77.9 54.9 103.5zm33.2-35.5c-13.6-18-27.3-40.6-37.5-68.1l126.3 0c-10.2 27.4-23.8 50-37.5 68.1c-8.9 11.8-17.8 21.6-25.7 29.4c-7.9-7.8-16.8-17.6-25.7-29.4zM176 256c0-17.1 1.4-33 4-48l152 0c2.5 15 4 30.9 4 48s-1.4 33-4 48l-152 0c-2.5-15-4-30.9-4-48zm-44.6-48c-2.2 15.1-3.4 31.1-3.4 48s1.2 32.9 3.4 48l-77.8 0c-3.6-15.4-5.6-31.5-5.6-48s1.9-32.6 5.6-48l77.8 0zm61.4-48c10.2-27.4 23.8-50 37.5-68.1c8.9-11.8 17.8-21.6 25.7-29.4c7.9 7.8 16.8 17.6 25.7 29.4c13.6 18 27.3 40.6 37.5 68.1l-126.3 0zm187.8 48l77.8 0c3.6 15.4 5.6 31.5 5.6 48s-1.9 32.6-5.6 48l-77.8 0c2.2-15.1 3.4-31.1 3.4-48s-1.2-32.9-3.4-48zm60-48l-70.7 0c-13.4-43.5-34.5-77.9-54.9-103.5c54.6 16.1 99.8 54 125.6 103.5zm-298.4 0l-70.7 0c25.8-49.6 71.1-87.4 125.6-103.5c-20.4 25.6-41.5 60-54.9 103.5zM314.9 455.5c20.4-25.6 41.5-60 54.9-103.5l70.7 0c-25.8 49.6-71.1 87.4-125.6 103.5zM256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Manage Environments
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Invoices-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-6"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="file"
+                           class="svg-inline--fa fa-file "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 384 512"
+                           data-testid="icon-file"
+                      >
+                        <path fill="currentColor"
+                              d="M336 464l0-304-112 0 0-112L48 48l0 416 288 0zM48 0L256 0 384 128l0 336 0 48-48 0L48 512 0 512l0-48L0 48 0 0 48 0z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Invoices
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="true"
+                 style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Invoice Settings-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-7"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Invoice Settings
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="All Users-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-8"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="users"
+                           class="svg-inline--fa fa-users "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 640 512"
+                           data-testid="icon-users"
+                      >
+                        <path fill="currentColor"
+                              d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    All Users
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="true"
+                 style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Manage Users-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-9"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Manage Users
+                    </span>
+                  </div>
+                </li>
+              </a>
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Security Roles-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-10"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="lock-keyhole"
+                             class="svg-inline--fa fa-lock-keyhole fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 448 512"
+                             data-testid="icon-lock-keyhole"
+                        >
+                          <path fill="currentColor"
+                                d="M224 48c44.2 0 80 35.8 80 80l0 64-160 0 0-64c0-44.2 35.8-80 80-80zM96 128l0 64-48 0L0 192l0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-224 0-48-48 0-48 0 0-64C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240l352 0 0 224L48 464l0-224zm200 80l0-24-48 0 0 24 0 64 0 24 48 0 0-24 0-64z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Security Roles
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ul>
+    <div class="m_7 mantine-Stack-root"
+         style="--stack-gap: 0rem; --stack-align: stretch; --stack-justify: flex-start; margin-top: calc(0.3125rem * var(--mantine-scale));"
+    >
+      <div class="m_8 mantine-Divider-root"
+           data-orientation="horizontal"
+           role="separator"
+           style="margin-inline: calc(1.25rem * var(--mantine-scale));"
+      >
+      </div>
+      <div class="m_9 mantine-Group-root"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+      >
+        <a>
+          <ul class="m_1 mantine-List-root">
+            <li class="c_1 m_4 mantine-List-item"
+                data-with-icon="true"
+                data-active="false"
+                data-testid="System Settings-bottom-link-item"
+                style="width: calc(15rem * var(--mantine-scale));"
+            >
+              <div class="m_5 mantine-List-itemWrapper">
+                <span class="c_2 m_6 mantine-List-itemIcon">
+                  <div class="m_0 mantine-Flex-root __m__-11"
+                       style="justify-content: center;"
+                  >
+                    <svg aria-hidden="true"
+                         focusable="false"
+                         data-prefix="fasr"
+                         data-icon="gears"
+                         class="svg-inline--fa fa-gears fa-sm "
+                         role="img"
+                         xmlns="http://www.w3.org/2000/svg"
+                         viewbox="0 0 640 512"
+                         data-testid="icon-gears"
+                    >
+                      <path fill="currentColor"
+                            d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                      >
+                      </path>
+                    </svg>
+                  </div>
+                </span>
+                <span class="c_3 mantine-List-itemLabel">
+                  System Settings
+                </span>
+              </div>
+            </li>
+          </ul>
+        </a>
+        <div class="m_0 mantine-Flex-root __m__-12 mantine-visible-from-sm"
+             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+        >
+          <div class>
+            <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
+                    data-variant="subtle"
+                    data-size="lg"
+                    type="button"
+                    style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_12 mantine-ActionIcon-icon">
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="arrow-left-from-line"
+                     class="svg-inline--fa fa-arrow-left-from-line "
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-arrow-left-from-line"
+                >
+                  <path fill="currentColor"
+                        d="M400 88l0-24 48 0 0 24 0 336 0 24-48 0 0-24 0-336zM18.8 273.5L.2 256l18.6-17.5 136-128 17.5-16.4 32.9 35-17.5 16.4L95.7 232 296 232l24 0 0 48-24 0L95.7 280l91.9 86.5L205.1 383l-32.9 35-17.5-16.5-136-128z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
+<div class
+     style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
+>
+  <div class="c_0 m_0 mantine-Flex-root __m__-0"
+       style="width: 100%;"
+  >
+    <ul class="m_1 mantine-List-root"
+        style="overflow: hidden;"
+    >
+      <div class="m_2 mantine-ScrollArea-root"
+           style="--scrollarea-scrollbar-size: calc(0.625rem * var(--mantine-scale)); --sa-corner-width: 0px; --sa-corner-height: 0px; height: 100%;"
+      >
+        <div class="m_3 mantine-ScrollArea-viewport"
+             data-scrollbars="y"
+             style="overflow: hidden scroll;"
+        >
+          <div style="min-width: 100%; display: table;">
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-submenuhovered="false"
+                  data-testid="Home-menu-item"
+                  data-active="false"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-1"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="house-chimney"
+                           class="svg-inline--fa fa-house-chimney "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 576 512"
+                           data-testid="icon-house-chimney"
+                      >
+                        <path fill="currentColor"
+                              d="M288 .5l15.5 13.2L464 149.9 464 88l0-24 48 0 0 24 0 96 0 6.6 55.5 47.1-31.1 36.6L512 253.5 512 488l0 24-24 0L88 512l-24 0 0-24 0-234.5L39.5 274.3 8.5 237.7l264-224L288 .5zM112 212.8L112 464l80 0 0-168 0-24 24 0 144 0 24 0 0 24 0 168 80 0 0-251.2L288 63.5 112 212.8zM336 320l-96 0 0 144 96 0 0-144z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Home
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Profile-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-2"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="user"
+                           class="svg-inline--fa fa-user "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 448 512"
+                           data-testid="icon-user"
+                      >
+                        <path fill="currentColor"
+                              d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Profile
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="true"
+                 style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Profile Settings-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-3"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Profile Settings
+                    </span>
+                  </div>
+                </li>
+              </a>
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Logout-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-4"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="arrow-right-to-bracket"
+                             class="svg-inline--fa fa-arrow-right-to-bracket fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 512 512"
+                             data-testid="icon-sign-in"
+                        >
+                          <path fill="currentColor"
+                                d="M344 80l120 0 0 352-120 0-24 0 0 48 24 0 144 0 24 0 0-24 0-400 0-24-24 0L344 32l-24 0 0 48 24 0zm1 193l17-17-17-17L217 111l-17-17L166.1 128l17 17 87 87L24 232 0 232l0 48 24 0 246.1 0-87 87-17 17L200 417.9l17-17L345 273z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Logout
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-submenuhovered="false"
+                  data-testid="Manage Environments-menu-item"
+                  data-active="false"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-5"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="globe"
+                           class="svg-inline--fa fa-globe "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 512 512"
+                           data-testid="icon-globe"
+                      >
+                        <path fill="currentColor"
+                              d="M197.1 455.5c-54.6-16.1-99.8-54-125.6-103.5l70.7 0c13.4 43.5 34.5 77.9 54.9 103.5zm33.2-35.5c-13.6-18-27.3-40.6-37.5-68.1l126.3 0c-10.2 27.4-23.8 50-37.5 68.1c-8.9 11.8-17.8 21.6-25.7 29.4c-7.9-7.8-16.8-17.6-25.7-29.4zM176 256c0-17.1 1.4-33 4-48l152 0c2.5 15 4 30.9 4 48s-1.4 33-4 48l-152 0c-2.5-15-4-30.9-4-48zm-44.6-48c-2.2 15.1-3.4 31.1-3.4 48s1.2 32.9 3.4 48l-77.8 0c-3.6-15.4-5.6-31.5-5.6-48s1.9-32.6 5.6-48l77.8 0zm61.4-48c10.2-27.4 23.8-50 37.5-68.1c8.9-11.8 17.8-21.6 25.7-29.4c7.9 7.8 16.8 17.6 25.7 29.4c13.6 18 27.3 40.6 37.5 68.1l-126.3 0zm187.8 48l77.8 0c3.6 15.4 5.6 31.5 5.6 48s-1.9 32.6-5.6 48l-77.8 0c2.2-15.1 3.4-31.1 3.4-48s-1.2-32.9-3.4-48zm60-48l-70.7 0c-13.4-43.5-34.5-77.9-54.9-103.5c54.6 16.1 99.8 54 125.6 103.5zm-298.4 0l-70.7 0c25.8-49.6 71.1-87.4 125.6-103.5c-20.4 25.6-41.5 60-54.9 103.5zM314.9 455.5c20.4-25.6 41.5-60 54.9-103.5l70.7 0c-25.8 49.6-71.1 87.4-125.6 103.5zM256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Manage Environments
+                  </span>
+                </div>
+              </li>
+            </a>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="false"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="Invoices-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-6"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="file"
+                           class="svg-inline--fa fa-file "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 384 512"
+                           data-testid="icon-file"
+                      >
+                        <path fill="currentColor"
+                              d="M336 464l0-304-112 0 0-112L48 48l0 416 288 0zM48 0L256 0 384 128l0 336 0 48-48 0L48 512 0 512l0-48L0 48 0 0 48 0z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    Invoices
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="true"
+                 style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Invoice Settings-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-7"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Invoice Settings
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+            <a>
+              <li class="c_1 m_4 mantine-List-item"
+                  data-with-icon="true"
+                  data-active="true"
+                  data-submenuheader="false"
+                  data-submenuhovered="false"
+                  data-testid="All Users-menu-item"
+              >
+                <div class="m_5 mantine-List-itemWrapper">
+                  <span class="c_2 m_6 mantine-List-itemIcon">
+                    <div class="m_0 mantine-Flex-root __m__-8"
+                         style="justify-content: center;"
+                    >
+                      <svg aria-hidden="true"
+                           focusable="false"
+                           data-prefix="fasr"
+                           data-icon="users"
+                           class="svg-inline--fa fa-users "
+                           role="img"
+                           xmlns="http://www.w3.org/2000/svg"
+                           viewbox="0 0 640 512"
+                           data-testid="icon-users"
+                      >
+                        <path fill="currentColor"
+                              d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
+                        >
+                        </path>
+                      </svg>
+                    </div>
+                  </span>
+                  <span class="c_3 mantine-List-itemLabel">
+                    All Users
+                  </span>
+                </div>
+              </li>
+            </a>
+            <div class
+                 aria-hidden="false"
+                 style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
+            >
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Manage Users-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-9"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="gears"
+                             class="svg-inline--fa fa-gears fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 640 512"
+                             data-testid="icon-gears"
+                        >
+                          <path fill="currentColor"
+                                d="M127.2 12l15 0 51.5 0 15 0L213 26.4l8.3 28.8c8.7 3.9 17 8.6 24.6 14.2L275 62.3l14.6-3.6 7.5 13 25.8 44.6 7.5 13L320 140.2l-20.8 21.6c.5 4.7 .8 9.4 .8 14.2s-.3 9.5-.8 14.2L320 211.8l10.4 10.8-7.5 13-25.8 44.6-7.5 13L275 289.7l-29.1-7.2c-7.6 5.6-15.9 10.4-24.6 14.2L213 325.6 208.8 340l-15 0-51.5 0-15 0L123 325.6l-8.4-28.8c-8.7-3.9-17-8.6-24.6-14.2l-29.1 7.2-14.6 3.6-7.5-13L13.1 235.7l-7.5-13L16 211.8l20.8-21.6c-.5-4.7-.8-9.4-.8-14.2s.3-9.5 .8-14.2L16 140.2 5.6 129.3l7.5-13L38.8 71.7l7.5-13 14.6 3.6 29.1 7.2c7.6-5.6 15.8-10.4 24.6-14.2L123 26.4 127.2 12zm30 40l-6.9 23.8-2.9 9.9-9.8 3.4c-11 3.8-21.1 9.7-29.8 17.2l-7.8 6.8-10-2.5L66 104.7 55.2 123.3l17.2 17.9 7.1 7.4-1.9 10.1C76.6 164.3 76 170.1 76 176s.6 11.7 1.6 17.3l1.9 10.1-7.1 7.4L55.2 228.7 66 247.3 90 241.4l10-2.5 7.8 6.8c8.7 7.5 18.8 13.4 29.8 17.3l9.8 3.4 2.9 9.9 6.9 23.8 21.5 0 6.9-23.8 2.9-9.9 9.8-3.4c11-3.8 21.1-9.7 29.8-17.3l7.8-6.8 10 2.5 24.1 5.9 10.7-18.6-17.1-17.9-7.1-7.4 1.9-10.1c1.1-5.6 1.6-11.3 1.6-17.3s-.6-11.7-1.6-17.3l-1.9-10.1 7.1-7.4 17.1-17.9L270 104.7l-24.1 5.9-10 2.5-7.8-6.8c-8.7-7.5-18.8-13.4-29.8-17.3l-9.8-3.4-2.9-9.9L178.7 52l-21.5 0zM128 176a40 40 0 1 1 80 0 40 40 0 1 1 -80 0zM628 303.2l0 15 0 51.5 0 15L613.6 389l-28.8 8.3c-3.9 8.7-8.6 17-14.2 24.6l7.2 29.1 3.6 14.6-13 7.5-44.6 25.8-13 7.5L499.8 496l-21.6-20.8c-4.7 .5-9.4 .8-14.2 .8s-9.5-.3-14.2-.8L428.2 496l-10.8 10.4-13-7.5-44.6-25.8-13-7.5 3.6-14.6 7.2-29.1c-5.6-7.6-10.4-15.9-14.2-24.6L314.4 389 300 384.8l0-15 0-51.5 0-15 14.4-4.2 28.8-8.4c3.9-8.7 8.6-17 14.2-24.6l-7.2-29.1-3.6-14.6 13-7.5 44.6-25.8 13-7.5L428.2 192l21.6 20.8c4.7-.5 9.4-.8 14.2-.8s9.5 .3 14.2 .8L499.8 192l10.8-10.4 13 7.5 44.6 25.8 13 7.5-3.6 14.6-7.2 29.1c5.6 7.6 10.4 15.8 14.2 24.6l28.8 8.4 14.4 4.2zm-40 30l-23.8-6.9-9.9-2.9-3.4-9.8c-3.8-11-9.7-21.1-17.2-29.8l-6.8-7.8 2.5-10 5.9-24.1-18.6-10.7-17.9 17.2-7.4 7.1-10.1-1.9c-5.6-1.1-11.3-1.6-17.3-1.6s-11.7 .6-17.3 1.6l-10.1 1.9-7.4-7.1-17.9-17.2L392.7 242l5.9 24.1 2.5 10-6.8 7.8c-7.5 8.7-13.4 18.8-17.3 29.8l-3.4 9.8-9.9 2.9L340 333.3l0 21.5 23.8 6.9 9.9 2.9 3.4 9.8c3.8 11 9.7 21.1 17.3 29.8l6.8 7.8-2.5 10L392.7 446l18.6 10.7 17.9-17.1 7.4-7.1 10.1 1.9c5.6 1.1 11.3 1.6 17.3 1.6s11.7-.6 17.3-1.6l10.1-1.9 7.4 7.1 17.9 17.1L535.3 446l-5.9-24.1-2.5-10 6.8-7.8c7.5-8.7 13.4-18.8 17.3-29.8l3.4-9.8 9.9-2.9 23.8-6.9 0-21.5zM464 304a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Manage Users
+                    </span>
+                  </div>
+                </li>
+              </a>
+              <a>
+                <li class="c_4 c_1 m_4 mantine-List-item"
+                    data-with-icon="true"
+                    data-active="false"
+                    data-testid="Security Roles-sub-menu-item"
+                >
+                  <div class="m_5 mantine-List-itemWrapper">
+                    <span class="c_2 m_6 mantine-List-itemIcon">
+                      <div class="m_0 mantine-Flex-root __m__-10"
+                           style="justify-content: center;"
+                      >
+                        <svg aria-hidden="true"
+                             focusable="false"
+                             data-prefix="fasr"
+                             data-icon="lock-keyhole"
+                             class="svg-inline--fa fa-lock-keyhole fa-sm "
+                             role="img"
+                             xmlns="http://www.w3.org/2000/svg"
+                             viewbox="0 0 448 512"
+                             data-testid="icon-lock-keyhole"
+                        >
+                          <path fill="currentColor"
+                                d="M224 48c44.2 0 80 35.8 80 80l0 64-160 0 0-64c0-44.2 35.8-80 80-80zM96 128l0 64-48 0L0 192l0 48L0 464l0 48 48 0 352 0 48 0 0-48 0-224 0-48-48 0-48 0 0-64C352 57.3 294.7 0 224 0S96 57.3 96 128zM48 240l352 0 0 224L48 464l0-224zm200 80l0-24-48 0 0 24 0 64 0 24 48 0 0-24 0-64z"
+                          >
+                          </path>
+                        </svg>
+                      </div>
+                    </span>
+                    <span class="c_3 mantine-List-itemLabel">
+                      Security Roles
+                    </span>
+                  </div>
+                </li>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ul>
+    <div class="m_7 mantine-Stack-root"
+         style="--stack-gap: 0rem; --stack-align: stretch; --stack-justify: flex-start; margin-top: calc(0.3125rem * var(--mantine-scale));"
+    >
+      <div class="m_8 mantine-Divider-root"
+           data-orientation="horizontal"
+           role="separator"
+           style="margin-inline: calc(1.25rem * var(--mantine-scale));"
+      >
+      </div>
+      <div class="m_9 mantine-Group-root"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+      >
+        <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-sm"
+             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+        >
+          <div class>
+            <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
+                    data-variant="subtle"
+                    data-size="lg"
+                    type="button"
+                    style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_12 mantine-ActionIcon-icon">
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="arrow-left-from-line"
+                     class="svg-inline--fa fa-arrow-left-from-line "
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-arrow-left-from-line"
+                >
+                  <path fill="currentColor"
+                        d="M400 88l0-24 48 0 0 24 0 336 0 24-48 0 0-24 0-336zM18.8 273.5L.2 256l18.6-17.5 136-128 17.5-16.4 32.9 35-17.5 16.4L95.7 232 296 232l24 0 0 48-24 0L95.7 280l91.9 86.5L205.1 383l-32.9 35-17.5-16.5-136-128z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

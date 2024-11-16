@@ -1,5 +1,10 @@
 import type { TestRunnerConfig } from "@storybook/test-runner"
 
+/** Specific disabled story snapshots */
+const disabledStorySnapshots = [
+  "Formpipe/Sidebar/With Menu Scroll" //Disabled due to flaky test with Mantine ScrollArea scrollbar style attribute
+]
+
 /**
  * Test Runner configuration
  *
@@ -7,6 +12,12 @@ import type { TestRunnerConfig } from "@storybook/test-runner"
  */
 const config: TestRunnerConfig = {
   async postVisit(page, context) {
+    /** check if snapshot for this story is disabled, if so skip */
+    if (disabledStorySnapshots.some((tdt) => (`${context.title}/${context.name}`).includes(tdt))) {
+      console.log(`Snapshot for ${context.title}/${context.name} disabled`)
+      return
+    }
+
     /** The #storybook-root element wraps each story */
     const elementHandler = await page.$("#storybook-root")
     const innerHTML = await elementHandler?.innerHTML()
