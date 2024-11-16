@@ -127,7 +127,7 @@ export const AllElements: Story = {
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems} /> : null }} />
+      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} /> : null }} />
     }
   ]
 }
@@ -145,7 +145,7 @@ export const HeaderOnly: Story = {
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems} /> : null }} />
+      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} /> : null }} />
     }
   ],
 }
@@ -163,7 +163,7 @@ export const HeaderAndSidebar: Story = {
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems} /> : null }} />
+      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} /> : null }} />
     }
   ],
 }
@@ -181,7 +181,7 @@ export const HeaderAndFooter: Story = {
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems} /> : null }} />
+      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} /> : null }} />
     }
   ],
 }
