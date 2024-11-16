@@ -92,7 +92,7 @@ export type FormpipeNotification = {
  * FormpipeSidebarItem is a simple representation of a sidebar nav link.
  */
 export type FormpipeSidebarItem = {
-  icon: FormpipeIcon
+  icon?: FormpipeIcon
   label: string
   path?: string
   subItems?: FormpipeSidebarItem[]
