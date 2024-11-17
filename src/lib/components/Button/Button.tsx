@@ -1,4 +1,4 @@
-import React, { AriaAttributes, FC, ReactNode } from "react"
+import React, { AriaAttributes, forwardRef, ForwardRefExoticComponent, ReactNode } from "react"
 import { Button as MantineButton } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
@@ -26,7 +26,7 @@ export type ButtonProps = AriaAttributes & {
  *
  * Standard controls such as `size`, `onClick` and `disabled` are also available.
  */
-export const Button: FC<ButtonProps> = ({
+export const Button: ForwardRefExoticComponent<ButtonProps> = forwardRef<HTMLButtonElement, ButtonProps>(({
   variant = "filled",
   size = "md",
   leftIcon,
@@ -39,8 +39,9 @@ export const Button: FC<ButtonProps> = ({
   loading,
   children,
   ...rest
-}) => (
+}, ref) => (
   <MantineButton
+    ref={ref}
     classNames={classes}
     variant={variant}
     size={size}
@@ -55,4 +56,4 @@ export const Button: FC<ButtonProps> = ({
     {...rest}>
     {children}
   </MantineButton>
-)
+))

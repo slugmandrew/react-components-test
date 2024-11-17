@@ -20,20 +20,6 @@
     }
 }
 
-.desktopActions {
-    display: none;
-    @media (min-width: 480px) {
-        display: block;
-    }
-}
-
-.mobileActions {
-    display: none;
-    @media (max-width: 479px) {
-        display: block;
-    }
-}
-
 .actionItem {
     cursor: pointer;
 }

@@ -101,7 +101,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
 
   return (
     <Card ref={ref} w={width} shadow="md">
-      <Grid grow onClick={toggleOpenOnGrid ? toggle : undefined} style={{ cursor: toggleOpenOnGrid ? 'pointer' : 'default' }}>
+      <Grid grow align={"center"} onClick={toggleOpenOnGrid ? toggle : undefined} style={{ cursor: toggleOpenOnGrid ? 'pointer' : 'default' }}>
         {showCheckbox && (
           <Grid.Col span="content" style={{ maxWidth: "35px" }}>
             <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
@@ -125,22 +125,24 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
           <Flex justify="flex-end" direction="row" gap="sm">
             {actions.length > 0 &&
               actions.map((action: PanelAction) => (
-                <ActionIcon
-                  key={action.label}
-                  title={showActionTooltips ? action.label : undefined}
-                  onClick={action.callback}
-                  variant="subtle"
-                  aria-label={`${title}-${action.label}-panel-action`}
-                  disabled={disabled}
-                  className={`${classes.desktopActions} ${classes.actionIcon}`}>
-                  <Icon name={action.icon} size="sm" />
-                </ActionIcon>
+                <Box visibleFrom={"sm"}>
+                  <ActionIcon
+                    key={action.label}
+                    title={showActionTooltips ? action.label : undefined}
+                    onClick={action.callback}
+                    variant="subtle"
+                    aria-label={`${title}-${action.label}-panel-action`}
+                    disabled={disabled}
+                    className={classes.actionIcon}>
+                    <Icon name={action.icon} size="sm" />
+                  </ActionIcon>
+                </Box>
               ))}
             <ActionIcon onClick={toggle} variant="subtle" aria-label={`${title}-panel-button`} disabled={disabled} className={classes.actionIcon}>
               <Icon name={opened ? "angle-up" : "angle-down"} size="sm" />
             </ActionIcon>
             {actions.length > 0 && (
-              <Box className={classes.mobileActions}>
+              <Box hiddenFrom={"sm"}>
                 <Popover opened={popoverOpened} closeOnClickOutside position="bottom" withArrow shadow="md">
                   <Popover.Target ref={setPopoverControl}>
                     <ActionIcon
@@ -152,14 +154,14 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                       <Icon name={"ellipsis-vertical"} size="sm" />
                     </ActionIcon>
                   </Popover.Target>
-                  <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`}>
+                  <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`} hiddenFrom={"sm"}>
                     <List spacing="xs">
                       {actions.map((action) => (
                         <ListItem
                           key={action.label}
                           onClick={() => handleActionClick(action.callback)}
                           className={classes.actionItem}
-                          icon={<Icon name={action.icon} size="sm" />}>
+                          icon={<Flex justify={"center"} miw={20}><Icon name={action.icon} size="sm" /></Flex>}>
                           <Text size="md" className={classes.actionIconText}>
                             {action.label}
                           </Text>
