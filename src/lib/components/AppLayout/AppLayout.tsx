@@ -37,7 +37,12 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
       <AppShell.Header>
         {header}
       </AppShell.Header>
-      {sidebar && <AppShell.Navbar>
+      {/** Desktop sidebar styling */}
+      {sidebar && <AppShell.Navbar visibleFrom={"sm"} style={{ borderRight: "solid 1px light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4))" }}>
+        {sidebar}
+      </AppShell.Navbar>}
+      {/** Mobile sidebar styling */}
+      {sidebar && <AppShell.Navbar hiddenFrom={"sm"} style={{ border: "none" }}>
         {sidebar}
       </AppShell.Navbar>}
       {footer && <AppShell.Footer>

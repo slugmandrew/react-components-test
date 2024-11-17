@@ -15,6 +15,7 @@ import { ColorSchemeToggle } from "../lib/components/ColorSchemeToggle/ColorSche
 import { ActionIcon } from "../lib/components/ActionIcon/ActionIcon"
 import { AccountDrawer } from "../pages/AccountDrawer"
 import { Button } from "../lib/components/Button/Button"
+import { FormpipeSidebarItem } from "../global/types"
 
 /**
  * Mock router context for simulating updates to the active path on mock link clicks
@@ -79,7 +80,14 @@ const items = [
 
 /** Mock breadcrumbs component */
 export const MockBreadcrumbs: FC = () => (
-  <Breadcrumbs separator="→" separatorMargin="md">
+  <Breadcrumbs separator="→" separatorMargin="md" mt={5}>
     {items}
   </Breadcrumbs>
 )
+
+/** mock bottom navigation link */
+export const mockBottomLinkItem: FormpipeSidebarItem = {
+  label: "System Settings",
+  icon: "gears",
+  path: "/system-settings"
+}

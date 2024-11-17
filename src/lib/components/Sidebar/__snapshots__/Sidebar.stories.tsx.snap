@@ -5,7 +5,7 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
      style="overflow: hidden; width: calc(18.75rem * var(--mantine-scale)); height: calc(43.75rem * var(--mantine-scale));"
 >
   <div class="c_0 m_0 mantine-Flex-root __m__-0"
-       style="width: calc(3.75rem * var(--mantine-scale));"
+       style="width: calc(3.6875rem * var(--mantine-scale));"
   >
     <ul class="m_1 mantine-List-root"
         style="overflow: hidden;"
@@ -206,7 +206,7 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
       >
       </div>
       <div class="m_9 mantine-Group-root"
-           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
       >
         <a>
           <ul class="m_1 mantine-List-root">
@@ -214,7 +214,7 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
                 data-with-icon="true"
                 data-active="false"
                 data-testid="System Settings-bottom-link-item"
-                style="width: calc(4.0625rem * var(--mantine-scale));"
+                style="width: calc(4.0625rem * var(--mantine-scale)); height: 100%;"
             >
               <div class="m_5 mantine-List-itemWrapper">
                 <span class="c_2 m_6 mantine-List-itemIcon">
@@ -245,7 +245,7 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
           </ul>
         </a>
         <div class="m_0 mantine-Flex-root __m__-7 mantine-visible-from-sm"
-             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+             style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <div class>
             <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
@@ -675,10 +675,10 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
       >
       </div>
       <div class="m_9 mantine-Group-root"
-           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
       >
         <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-sm"
-             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+             style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <div class>
             <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
@@ -1108,7 +1108,7 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
       >
       </div>
       <div class="m_9 mantine-Group-root"
-           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
       >
         <a>
           <ul class="m_1 mantine-List-root">
@@ -1116,7 +1116,7 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                 data-with-icon="true"
                 data-active="false"
                 data-testid="System Settings-bottom-link-item"
-                style="width: calc(15rem * var(--mantine-scale));"
+                style="width: calc(14.9375rem * var(--mantine-scale)); height: 100%;"
             >
               <div class="m_5 mantine-List-itemWrapper">
                 <span class="c_2 m_6 mantine-List-itemIcon">
@@ -1148,7 +1148,7 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
           </ul>
         </a>
         <div class="m_0 mantine-Flex-root __m__-12 mantine-visible-from-sm"
-             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+             style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <div class>
             <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
@@ -1578,10 +1578,10 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
       >
       </div>
       <div class="m_9 mantine-Group-root"
-           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap; margin-top: calc(-0.1875rem * var(--mantine-scale));"
+           style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
       >
         <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-sm"
-             style="justify-content: flex-end; padding: calc(0.8125rem * var(--mantine-scale));"
+             style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <div class>
             <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"

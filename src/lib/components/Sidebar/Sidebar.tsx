@@ -12,8 +12,9 @@ import {
   Tooltip,
   Divider,
   Stack,
-  Group,
+  Group, useMantineTheme
 } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
@@ -63,14 +64,17 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
   const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
   const [popoverOpen, setPopoverOpen] = useState<string>()
+  const theme = useMantineTheme()
+  const isMobile = useMediaQuery(`(max-width: ${theme.breakpoints.xs})` )
 
-  /** if there is a change in the active path, i.e. user has clicked a link, close the sidebar on mobile */
-  useEffect(() => {
-    setMobileSidebarExpanded(false)
-  }, [activePath])
+  /**
+   * if there is a change in the active path, i.e. user has clicked a link, or device type, close
+   * the sidebar on mobile
+   */
+  useEffect(() => setMobileSidebarExpanded(false), [activePath, isMobile])
 
   return (
-    <Flex w={mobileSidebarExpanded || desktopSidebarExpanded ? "100%" : 60} className={classes.root}>
+    <Flex w={mobileSidebarExpanded || desktopSidebarExpanded ? "100%" : 59} className={classes.root}>
       <List style={{ overflow: "hidden" }}>
         <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={mobileSidebarExpanded || desktopSidebarExpanded ? 10 : 5}>
           {items.map((navItem: FormpipeSidebarItem) => (
@@ -181,7 +185,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
       </List>
       <Stack gap={0} mt={5}>
         <Divider mx={desktopSidebarExpanded || mobileSidebarExpanded ? 20 : 7} />
-        <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0} mt={-3}>
+        <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0}>
           {/** Optional bottom link item area */}
           {bottomLinkItem &&
             <Tooltip label={bottomLinkItem.label} position={"right"} disabled={desktopSidebarExpanded} ml={"-15px"}>
@@ -194,7 +198,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                       itemLabel: classes.itemLabel,
                       itemIcon: classes.itemIcon,
                     }}
-                    w={mobileSidebarExpanded ? "100%" : desktopSidebarExpanded ? "240px" : "65px"}
+                    w={mobileSidebarExpanded ? "100vw" : desktopSidebarExpanded ? "239px" : "65px"}
+                    h={"100%"}
                     data-active={bottomLinkItem.path === activePath}
                     data-testid={`${bottomLinkItem.label}-bottom-link-item`}
                   >
@@ -205,7 +210,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
             </Tooltip>
           }
           {/** Expand/collapse toggle, only rendered on desktop */}
-          <Flex justify={"flex-end"} p={13} visibleFrom={"sm"}>
+          <Flex justify={"flex-end"} py={10} px={13} visibleFrom={"sm"}>
             <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"}>
               <div>
                 <ActionIcon

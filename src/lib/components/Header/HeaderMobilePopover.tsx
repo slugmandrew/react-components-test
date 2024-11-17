@@ -3,7 +3,7 @@
 import { FC, ReactNode } from "react"
 import { Box, Popover } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
-import { useDisclosure } from "@mantine/hooks"
+import { useDisclosure, useClickOutside } from "@mantine/hooks"
 
 /**
  * Header Mobile Popover props
@@ -17,7 +17,8 @@ export type HeaderMobilePopoverProps = {
  * Header Mobile Popover component that renders header's "right section" on small viewports (below "sm")
  */
 export const HeaderMobilePopover: FC<HeaderMobilePopoverProps> = ({ rightSection }) => {
-  const [opened, { toggle }] = useDisclosure(false)
+  const [opened, { toggle, close }] = useDisclosure(false)
+  const ref = useClickOutside(() => close())
 
   return(
     <Box hiddenFrom={"sm"}>
@@ -27,7 +28,7 @@ export const HeaderMobilePopover: FC<HeaderMobilePopoverProps> = ({ rightSection
             <ActionIcon icon={"ellipsis-vertical"} variant={"subtle"} onClick={toggle} />
           </div>
         </Popover.Target>
-        <Popover.Dropdown>
+        <Popover.Dropdown hiddenFrom={"sm"} ref={ref}>
           {rightSection}
         </Popover.Dropdown>
       </Popover>

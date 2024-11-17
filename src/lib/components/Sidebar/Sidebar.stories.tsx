@@ -3,15 +3,14 @@ import { expect, userEvent, within } from "@storybook/test"
 import { Box } from "@mantine/core"
 import { Sidebar } from "./Sidebar"
 import { sidebarNavItems } from "../../../storybook/mixins"
-import { MockLink, mockLinkPropName, MockLinkProps, MockRouterProvider, useMockRouter } from "../../../storybook/mocks"
-import { FormpipeSidebarItem } from "../../../global/types"
-
-/** mock bottom navigation link */
-const mockBottomLinkItem: FormpipeSidebarItem = {
-  label: "System Settings",
-  icon: "gears",
-  path: "/system-settings"
-}
+import {
+  mockBottomLinkItem,
+  MockLink,
+  mockLinkPropName,
+  MockLinkProps,
+  MockRouterProvider,
+  useMockRouter
+} from "../../../storybook/mocks"
 
 const meta = {
   title: "Formpipe/Sidebar",
@@ -20,7 +19,8 @@ const meta = {
     items: sidebarNavItems.slice(0, 5),
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
-    activePath: "/home"
+    activePath: "/home",
+    bottomLinkItem: mockBottomLinkItem
   },
   argTypes: {
     items: {
@@ -34,19 +34,29 @@ const meta = {
       },
       table: {
         type: { summary: "FormpipeSidebarItem[]" },
-      },
+        category: "Customisable",
+      }
     },
     activePath: {
       control: false, // Disable control for activePath as it's controlled by the mock router provider
       description: "Active path string, used for indicating the currently active nav item",
+      table: {
+        category: "Customisable",
+      }
     },
     LinkComponent: {
       control: false, // Disable control for LinkComponent as it's defined automatically by the passed component
       description: "Implementation specific component to be used as Link component for nav items, i.e. Next.js Router's \"Link\" component, or React Router's \"Link\" component",
+      table: {
+        category: "Implementation Specific",
+      }
     },
     linkPropName: {
       control: false, // Disable control for linkNameProp as it's tied to the passed LinkComponent's "path" prop name
       description: "Implementation specific Link component's \"path\" prop name, i.e. Next.js Router's \"Link\" component uses \"href\", whereas, React Router's \"Link\" component uses \"to\"",
+      table: {
+        category: "Implementation Specific",
+      }
     },
     bottomLinkItem: {
       control: { type: "select" },
@@ -58,7 +68,8 @@ const meta = {
       },
       table: {
         type: { summary: "FormpipeSidebarItem" },
-      },
+        category: "Customisable",
+      }
     },
   },
   decorators: [
@@ -101,7 +112,8 @@ export const WithMenuScroll: Story = {
     items: sidebarNavItems,
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
-    activePath: "/home"
+    activePath: "/home",
+    bottomLinkItem: undefined
   },
   decorators: [
     (Story, ctx) => {
@@ -153,7 +165,8 @@ export const WithSubMenu: Story = {
     items: sidebarNavItems.slice(0, 5),
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
-    activePath: "/all-users"
+    activePath: "/all-users",
+    bottomLinkItem: undefined
   },
   decorators: [
     (Story, ctx) => {
@@ -171,7 +184,8 @@ export const SubMenuItemActive: Story = {
     items: sidebarNavItems.slice(0, 5),
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
-    activePath: "/logout"
+    activePath: "/logout",
+    bottomLinkItem: undefined
   },
   decorators: [
     (Story, ctx) => {

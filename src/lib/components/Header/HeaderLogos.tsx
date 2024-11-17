@@ -1,0 +1,43 @@
+"use client"
+
+import { FC, ReactNode } from "react"
+import { Group, Image, useMantineColorScheme } from "@mantine/core"
+import FormpipeLogoLightMode from "../../../public/formpipe-symbol.svg"
+import FormpipeLogoDarkMode from "../../../public/formpipe-symbol-white.svg"
+
+/**
+ * Header Logos props
+ * @param logoLightModeSrc - application logo component to be displayed right of Formpipe "crest" logo in "light mode"
+ * @param logoDarkModeSrc - application logo component to be displayed right of Formpipe "crest" logo in "dark mode"
+ * @param title - a fallback component to display in place of application logo if not provided
+ */
+export type HeaderLogoProps = {
+  logoLightModeSrc?: string
+  logoDarkModeSrc?: string
+  title?: ReactNode
+}
+
+/**
+ * Header Logos component that is used for rendering the Formpipe "crest" logo and either passed application logo
+ * or passed title component
+ */
+export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkModeSrc, title}) => {
+  const { colorScheme } = useMantineColorScheme()
+
+  return (
+    <>
+      {/** Desktop */}
+      <Group gap={5} wrap={"nowrap"} visibleFrom={"sm"} style={{ cursor: "pointer" }}>
+        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} fit={"contain"} />
+        {logoLightModeSrc && colorScheme === "light" ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} /> : colorScheme === "light" ? title : null}
+        {logoDarkModeSrc && colorScheme === "dark" ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} /> : colorScheme === "dark" ? title : null}
+      </Group>
+      {/** Mobile */}
+      <Group gap={5} wrap={"nowrap"} hiddenFrom={"sm"} >
+        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} fit={"contain"} />
+        {logoLightModeSrc && colorScheme === "light" ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} /> : colorScheme === "light" ? title : null}
+        {logoDarkModeSrc && colorScheme === "dark" ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} /> : colorScheme === "dark" ? title : null}
+      </Group>
+    </>
+  )
+}
