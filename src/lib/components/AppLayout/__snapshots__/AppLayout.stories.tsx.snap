@@ -2,6 +2,7 @@
 
 exports[`Formpipe/AppLayout AllElements smoke-test 1`] = `
 <div class="m_0 mantine-AppShell-root"
+     data-resizing="true"
      style="--app-shell-transition-duration: 200ms; --app-shell-transition-timing-function: ease;"
 >
   <header class="m_1 mantine-AppShell-header right-scroll-bar-position"
@@ -484,7 +485,7 @@ exports[`Formpipe/AppLayout AllElements smoke-test 1`] = `
                   data-with-icon="true"
                   data-active="false"
                   data-testid="System Settings-bottom-link-item"
-                  style="width: calc(4.0625rem * var(--mantine-scale)); height: 100%;"
+                  style="width: calc(4.0625rem * var(--mantine-scale));"
               >
                 <div class="m_24 mantine-List-itemWrapper">
                   <span class="c_7 m_25 mantine-List-itemIcon">
@@ -760,7 +761,7 @@ exports[`Formpipe/AppLayout AllElements smoke-test 1`] = `
                   data-with-icon="true"
                   data-active="false"
                   data-testid="System Settings-bottom-link-item"
-                  style="width: calc(4.0625rem * var(--mantine-scale)); height: 100%;"
+                  style="width: calc(4.0625rem * var(--mantine-scale));"
               >
                 <div class="m_24 mantine-List-itemWrapper">
                   <span class="c_7 m_25 mantine-List-itemIcon">
@@ -1617,7 +1618,7 @@ exports[`Formpipe/AppLayout HeaderAndSidebar smoke-test 1`] = `
                   data-with-icon="true"
                   data-active="false"
                   data-testid="System Settings-bottom-link-item"
-                  style="width: calc(4.0625rem * var(--mantine-scale)); height: 100%;"
+                  style="width: calc(4.0625rem * var(--mantine-scale));"
               >
                 <div class="m_24 mantine-List-itemWrapper">
                   <span class="c_7 m_25 mantine-List-itemIcon">
@@ -1893,7 +1894,7 @@ exports[`Formpipe/AppLayout HeaderAndSidebar smoke-test 1`] = `
                   data-with-icon="true"
                   data-active="false"
                   data-testid="System Settings-bottom-link-item"
-                  style="width: calc(4.0625rem * var(--mantine-scale)); height: 100%;"
+                  style="width: calc(4.0625rem * var(--mantine-scale));"
               >
                 <div class="m_24 mantine-List-itemWrapper">
                   <span class="c_7 m_25 mantine-List-itemIcon">

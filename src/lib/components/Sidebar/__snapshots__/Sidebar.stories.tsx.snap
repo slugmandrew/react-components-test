@@ -214,7 +214,7 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
                 data-with-icon="true"
                 data-active="false"
                 data-testid="System Settings-bottom-link-item"
-                style="width: calc(4.0625rem * var(--mantine-scale)); height: 100%;"
+                style="width: calc(4.0625rem * var(--mantine-scale));"
             >
               <div class="m_5 mantine-List-itemWrapper">
                 <span class="c_2 m_6 mantine-List-itemIcon">
@@ -1112,7 +1112,7 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                 data-with-icon="true"
                 data-active="false"
                 data-testid="System Settings-bottom-link-item"
-                style="width: calc(14.9375rem * var(--mantine-scale)); height: 100%;"
+                style="width: calc(14.9375rem * var(--mantine-scale));"
             >
               <div class="m_5 mantine-List-itemWrapper">
                 <span class="c_2 m_6 mantine-List-itemIcon">
