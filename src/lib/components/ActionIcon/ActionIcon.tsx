@@ -1,11 +1,7 @@
-import { AriaAttributes, FC } from "react"
+import { AriaAttributes, forwardRef, ForwardRefExoticComponent } from "react"
 import { ActionIcon as MantineActionIcon } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
-
-function biggerSize(size: FormpipeSize): FormpipeSize {
-  return size === "xs" ? "sm" : size === "sm" ? "md" : size === "md" ? "lg" : "xl"
-}
 
 type ActionIconProps = AriaAttributes & {
   icon: FormpipeIcon
@@ -26,10 +22,10 @@ type ActionIconProps = AriaAttributes & {
  * @param color The color of the icon. Defaults to "secondary"
  * @param variant The variant of the icon. Defaults to "outline"
  */
-export const ActionIcon: FC<ActionIconProps> = ({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, ...rest }) => {
+export const ActionIcon: ForwardRefExoticComponent<ActionIconProps> = forwardRef<HTMLButtonElement, ActionIconProps>(({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, ...rest }, ref) => {
   return (
-    <MantineActionIcon variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
+    <MantineActionIcon ref={ref} variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
       <Icon size={"md"} name={icon} />
     </MantineActionIcon>
   )
-}
+})
