@@ -103,7 +103,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                           itemIcon: classes.itemIcon,
                         }}
                         data-active={activePath === navItem.path || (!desktopSidebarExpanded && !mobileSidebarExpanded && navItem.subItems?.some((item) => item.path === activePath))}
-                        data-submenuheader={desktopSidebarExpanded && navItem.subItems?.some((item) => item.path === activePath)}
+                        data-submenuheader={(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.some((item) => item.path === activePath)}
                         data-submenuhovered={popoverOpen === navItem.label}
                         data-testid={`${navItem.label}-menu-item`}
                       >
