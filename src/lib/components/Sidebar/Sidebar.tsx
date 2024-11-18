@@ -212,13 +212,11 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
           {/** Expand/collapse toggle, only rendered on desktop */}
           <Flex justify={"flex-end"} py={10} px={13} visibleFrom={"sm"}>
             <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"}>
-              <div>
-                <ActionIcon
-                  icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
-                  onClick={() => setDesktopSidebarExpanded(!desktopSidebarExpanded)}
-                  variant="subtle"
-                />
-              </div>
+              <ActionIcon
+                icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
+                onClick={() => setDesktopSidebarExpanded(!desktopSidebarExpanded)}
+                variant="subtle"
+              />
             </Tooltip>
           </Flex>
         </Group>

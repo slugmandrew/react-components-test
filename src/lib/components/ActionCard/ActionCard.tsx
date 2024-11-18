@@ -55,15 +55,13 @@ export const ActionCard: FC<ActionCardProps> = ({
           <Text className={classes.secondaryText}>{secondaryText}</Text>
           {secondaryIcon && (
             <Tooltip label={secondaryToolTip} disabled={!secondaryToolTip} position="top" withArrow>
-              <div>
-                <Icon
-                  name={secondaryIcon}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    secondaryAction && secondaryAction()
-                  }}
-                />
-              </div>
+              <Icon
+                name={secondaryIcon}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  secondaryAction && secondaryAction()
+                }}
+              />
             </Tooltip>
           )}
         </Group>
