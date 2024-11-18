@@ -32,7 +32,7 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/lasernet-online-symbol.jpg"
+                 src="/src/storybook/assets/lasernet-online-symbol.jpg?t=1731945851901"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -44,7 +44,7 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/lasernet-online-symbol.jpg"
+                 src="/src/storybook/assets/lasernet-online-symbol.jpg?t=1731945851901"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -100,9 +100,11 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
           </div>
         </div>
       </div>
-      <div class="mantine-visible-from-sm">
+      <div class="mantine-visible-from-sm"
+           style="padding-right: calc(1.25rem * var(--mantine-scale));"
+      >
         <div class="m_1 mantine-Group-root"
-             style="--group-gap: calc(1.25rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; padding-right: calc(1.25rem * var(--mantine-scale));"
+             style="--group-gap: calc(1.25rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
           <div class="m_11 mantine-Indicator-root"
                style="--indicator-color: var(--mantine-color-primary-6); --indicator-text-color: var(--mantine-color-white); --indicator-size: calc(0.375rem * var(--mantine-scale)); --indicator-top: calc(0.4375rem * var(--mantine-scale)); --indicator-right: calc(0.4375rem * var(--mantine-scale)); --indicator-translate-x: 50%; --indicator-translate-y: -50%;"
@@ -134,33 +136,31 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
               </span>
             </button>
           </div>
-          <div class>
-            <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_12 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    data-size="lg"
-                    type="button"
-                    aria-label="Color Scheme Toggle"
-                    style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-            >
-              <span class="m_13 mantine-ActionIcon-icon">
-                <svg aria-hidden="true"
-                     focusable="false"
-                     data-prefix="fasr"
-                     data-icon="moon"
-                     class="svg-inline--fa fa-moon "
-                     role="img"
-                     xmlns="http://www.w3.org/2000/svg"
-                     viewbox="0 0 384 512"
-                     data-testid="icon-moon"
+          <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_12 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="lg"
+                  type="button"
+                  aria-label="Color Scheme Toggle"
+                  style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="moon"
+                   class="svg-inline--fa fa-moon "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 384 512"
+                   data-testid="icon-moon"
+              >
+                <path fill="currentColor"
+                      d="M287.6 41.2c-20.2-6-41.5-9.2-63.6-9.2c-10.6 0-21 .7-31.1 2.1C83.9 49.3 0 142.9 0 256C0 379.7 100.3 480 224 480c28.3 0 55.3-5.2 80.2-14.8c10.7-4.1 21.1-9 31-14.7c17.9-10.3 34.3-22.9 48.6-37.6c-15.5 4.1-31.8 6.2-48.6 6.2c-12.6 0-25-1.2-36.9-3.6c-88.1-17.3-154.6-95.1-154.6-188.4c0-58.9 26.4-111.6 68.1-146.8c4-3.4 8.1-6.6 12.3-9.6c18.9-13.6 40.4-23.7 63.6-29.7zM126.4 109.5c-19.6 34.8-30.7 74.9-30.7 117.7c0 86.2 45.4 161.9 113.6 204.2C118.9 423.9 48 348.2 48 256c0-61.1 31.1-114.9 78.4-146.5z"
                 >
-                  <path fill="currentColor"
-                        d="M287.6 41.2c-20.2-6-41.5-9.2-63.6-9.2c-10.6 0-21 .7-31.1 2.1C83.9 49.3 0 142.9 0 256C0 379.7 100.3 480 224 480c28.3 0 55.3-5.2 80.2-14.8c10.7-4.1 21.1-9 31-14.7c17.9-10.3 34.3-22.9 48.6-37.6c-15.5 4.1-31.8 6.2-48.6 6.2c-12.6 0-25-1.2-36.9-3.6c-88.1-17.3-154.6-95.1-154.6-188.4c0-58.9 26.4-111.6 68.1-146.8c4-3.4 8.1-6.6 12.3-9.6c18.9-13.6 40.4-23.7 63.6-29.7zM126.4 109.5c-19.6 34.8-30.7 74.9-30.7 117.7c0 86.2 45.4 161.9 113.6 204.2C118.9 423.9 48 348.2 48 256c0-61.1 31.1-114.9 78.4-146.5z"
-                  >
-                  </path>
-                </svg>
-              </span>
-            </button>
-          </div>
+                </path>
+              </svg>
+            </span>
+          </button>
           <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_12 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   data-size="md"
@@ -234,37 +234,34 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
         </div>
       </div>
       <div class="mantine-hidden-from-sm">
-        <div aria-haspopup="dialog"
-             aria-expanded="false"
-             aria-controls="mantine-1"
-             id="mantine-0"
-             class
+        <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_12 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+                data-variant="subtle"
+                data-size="lg"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-1"
+                id="mantine-0"
+                style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
-          <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_12 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
-                  data-variant="subtle"
-                  data-size="lg"
-                  type="button"
-                  style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-          >
-            <span class="m_13 mantine-ActionIcon-icon">
-              <svg aria-hidden="true"
-                   focusable="false"
-                   data-prefix="fasr"
-                   data-icon="ellipsis-vertical"
-                   class="svg-inline--fa fa-ellipsis-vertical "
-                   role="img"
-                   xmlns="http://www.w3.org/2000/svg"
-                   viewbox="0 0 128 512"
-                   data-testid="icon-ellipsis-vertical"
+          <span class="m_13 mantine-ActionIcon-icon">
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="ellipsis-vertical"
+                 class="svg-inline--fa fa-ellipsis-vertical "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 128 512"
+                 data-testid="icon-ellipsis-vertical"
+            >
+              <path fill="currentColor"
+                    d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
               >
-                <path fill="currentColor"
-                      d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
-                >
-                </path>
-              </svg>
-            </span>
-          </button>
-        </div>
+              </path>
+            </svg>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -375,9 +372,11 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
           </div>
         </div>
       </div>
-      <div class="mantine-visible-from-sm">
+      <div class="mantine-visible-from-sm"
+           style="padding-right: calc(1.25rem * var(--mantine-scale));"
+      >
         <div class="m_1 mantine-Group-root"
-             style="--group-gap: calc(1.25rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; padding-right: calc(1.25rem * var(--mantine-scale));"
+             style="--group-gap: calc(1.25rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
           <div class="m_12 mantine-Indicator-root"
                style="--indicator-color: var(--mantine-color-primary-6); --indicator-text-color: var(--mantine-color-white); --indicator-size: calc(0.375rem * var(--mantine-scale)); --indicator-top: calc(0.4375rem * var(--mantine-scale)); --indicator-right: calc(0.4375rem * var(--mantine-scale)); --indicator-translate-x: 50%; --indicator-translate-y: -50%;"
@@ -409,33 +408,31 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
               </span>
             </button>
           </div>
-          <div class>
-            <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_13 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    data-size="lg"
-                    type="button"
-                    aria-label="Color Scheme Toggle"
-                    style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-            >
-              <span class="m_14 mantine-ActionIcon-icon">
-                <svg aria-hidden="true"
-                     focusable="false"
-                     data-prefix="fasr"
-                     data-icon="moon"
-                     class="svg-inline--fa fa-moon "
-                     role="img"
-                     xmlns="http://www.w3.org/2000/svg"
-                     viewbox="0 0 384 512"
-                     data-testid="icon-moon"
+          <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_13 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="lg"
+                  type="button"
+                  aria-label="Color Scheme Toggle"
+                  style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_14 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="moon"
+                   class="svg-inline--fa fa-moon "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 384 512"
+                   data-testid="icon-moon"
+              >
+                <path fill="currentColor"
+                      d="M287.6 41.2c-20.2-6-41.5-9.2-63.6-9.2c-10.6 0-21 .7-31.1 2.1C83.9 49.3 0 142.9 0 256C0 379.7 100.3 480 224 480c28.3 0 55.3-5.2 80.2-14.8c10.7-4.1 21.1-9 31-14.7c17.9-10.3 34.3-22.9 48.6-37.6c-15.5 4.1-31.8 6.2-48.6 6.2c-12.6 0-25-1.2-36.9-3.6c-88.1-17.3-154.6-95.1-154.6-188.4c0-58.9 26.4-111.6 68.1-146.8c4-3.4 8.1-6.6 12.3-9.6c18.9-13.6 40.4-23.7 63.6-29.7zM126.4 109.5c-19.6 34.8-30.7 74.9-30.7 117.7c0 86.2 45.4 161.9 113.6 204.2C118.9 423.9 48 348.2 48 256c0-61.1 31.1-114.9 78.4-146.5z"
                 >
-                  <path fill="currentColor"
-                        d="M287.6 41.2c-20.2-6-41.5-9.2-63.6-9.2c-10.6 0-21 .7-31.1 2.1C83.9 49.3 0 142.9 0 256C0 379.7 100.3 480 224 480c28.3 0 55.3-5.2 80.2-14.8c10.7-4.1 21.1-9 31-14.7c17.9-10.3 34.3-22.9 48.6-37.6c-15.5 4.1-31.8 6.2-48.6 6.2c-12.6 0-25-1.2-36.9-3.6c-88.1-17.3-154.6-95.1-154.6-188.4c0-58.9 26.4-111.6 68.1-146.8c4-3.4 8.1-6.6 12.3-9.6c18.9-13.6 40.4-23.7 63.6-29.7zM126.4 109.5c-19.6 34.8-30.7 74.9-30.7 117.7c0 86.2 45.4 161.9 113.6 204.2C118.9 423.9 48 348.2 48 256c0-61.1 31.1-114.9 78.4-146.5z"
-                  >
-                  </path>
-                </svg>
-              </span>
-            </button>
-          </div>
+                </path>
+              </svg>
+            </span>
+          </button>
           <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_13 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   data-size="md"
@@ -509,37 +506,34 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
         </div>
       </div>
       <div class="mantine-hidden-from-sm">
-        <div aria-haspopup="dialog"
-             aria-expanded="false"
-             aria-controls="mantine-1"
-             id="mantine-0"
-             class
+        <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_13 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+                data-variant="subtle"
+                data-size="lg"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-1"
+                id="mantine-0"
+                style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
-          <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_13 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
-                  data-variant="subtle"
-                  data-size="lg"
-                  type="button"
-                  style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-          >
-            <span class="m_14 mantine-ActionIcon-icon">
-              <svg aria-hidden="true"
-                   focusable="false"
-                   data-prefix="fasr"
-                   data-icon="ellipsis-vertical"
-                   class="svg-inline--fa fa-ellipsis-vertical "
-                   role="img"
-                   xmlns="http://www.w3.org/2000/svg"
-                   viewbox="0 0 128 512"
-                   data-testid="icon-ellipsis-vertical"
+          <span class="m_14 mantine-ActionIcon-icon">
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="ellipsis-vertical"
+                 class="svg-inline--fa fa-ellipsis-vertical "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 128 512"
+                 data-testid="icon-ellipsis-vertical"
+            >
+              <path fill="currentColor"
+                    d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
               >
-                <path fill="currentColor"
-                      d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
-                >
-                </path>
-              </svg>
-            </span>
-          </button>
-        </div>
+              </path>
+            </svg>
+          </span>
+        </button>
       </div>
     </div>
   </div>
@@ -578,7 +572,7 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -590,7 +584,7 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -683,7 +677,7 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -695,15 +689,17 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
         </a>
       </div>
-      <div class="mantine-visible-from-sm">
+      <div class="mantine-visible-from-sm"
+           style="padding-right: calc(1.25rem * var(--mantine-scale));"
+      >
         <div class="m_1 mantine-Group-root"
-             style="--group-gap: calc(1.25rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; padding-right: calc(1.25rem * var(--mantine-scale));"
+             style="--group-gap: calc(1.25rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
           <div class="m_6 mantine-Indicator-root"
                style="--indicator-color: var(--mantine-color-primary-6); --indicator-text-color: var(--mantine-color-white); --indicator-size: calc(0.375rem * var(--mantine-scale)); --indicator-top: calc(0.4375rem * var(--mantine-scale)); --indicator-right: calc(0.4375rem * var(--mantine-scale)); --indicator-translate-x: 50%; --indicator-translate-y: -50%;"
@@ -735,33 +731,31 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
               </span>
             </button>
           </div>
-          <div class>
-            <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_7 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    data-size="lg"
-                    type="button"
-                    aria-label="Color Scheme Toggle"
-                    style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-            >
-              <span class="m_8 mantine-ActionIcon-icon">
-                <svg aria-hidden="true"
-                     focusable="false"
-                     data-prefix="fasr"
-                     data-icon="moon"
-                     class="svg-inline--fa fa-moon "
-                     role="img"
-                     xmlns="http://www.w3.org/2000/svg"
-                     viewbox="0 0 384 512"
-                     data-testid="icon-moon"
+          <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_7 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="lg"
+                  type="button"
+                  aria-label="Color Scheme Toggle"
+                  style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_8 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="moon"
+                   class="svg-inline--fa fa-moon "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 384 512"
+                   data-testid="icon-moon"
+              >
+                <path fill="currentColor"
+                      d="M287.6 41.2c-20.2-6-41.5-9.2-63.6-9.2c-10.6 0-21 .7-31.1 2.1C83.9 49.3 0 142.9 0 256C0 379.7 100.3 480 224 480c28.3 0 55.3-5.2 80.2-14.8c10.7-4.1 21.1-9 31-14.7c17.9-10.3 34.3-22.9 48.6-37.6c-15.5 4.1-31.8 6.2-48.6 6.2c-12.6 0-25-1.2-36.9-3.6c-88.1-17.3-154.6-95.1-154.6-188.4c0-58.9 26.4-111.6 68.1-146.8c4-3.4 8.1-6.6 12.3-9.6c18.9-13.6 40.4-23.7 63.6-29.7zM126.4 109.5c-19.6 34.8-30.7 74.9-30.7 117.7c0 86.2 45.4 161.9 113.6 204.2C118.9 423.9 48 348.2 48 256c0-61.1 31.1-114.9 78.4-146.5z"
                 >
-                  <path fill="currentColor"
-                        d="M287.6 41.2c-20.2-6-41.5-9.2-63.6-9.2c-10.6 0-21 .7-31.1 2.1C83.9 49.3 0 142.9 0 256C0 379.7 100.3 480 224 480c28.3 0 55.3-5.2 80.2-14.8c10.7-4.1 21.1-9 31-14.7c17.9-10.3 34.3-22.9 48.6-37.6c-15.5 4.1-31.8 6.2-48.6 6.2c-12.6 0-25-1.2-36.9-3.6c-88.1-17.3-154.6-95.1-154.6-188.4c0-58.9 26.4-111.6 68.1-146.8c4-3.4 8.1-6.6 12.3-9.6c18.9-13.6 40.4-23.7 63.6-29.7zM126.4 109.5c-19.6 34.8-30.7 74.9-30.7 117.7c0 86.2 45.4 161.9 113.6 204.2C118.9 423.9 48 348.2 48 256c0-61.1 31.1-114.9 78.4-146.5z"
-                  >
-                  </path>
-                </svg>
-              </span>
-            </button>
-          </div>
+                </path>
+              </svg>
+            </span>
+          </button>
           <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_7 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   data-size="md"
@@ -835,37 +829,34 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
         </div>
       </div>
       <div class="mantine-hidden-from-sm">
-        <div aria-haspopup="dialog"
-             aria-expanded="false"
-             aria-controls="mantine-1"
-             id="mantine-0"
-             class
+        <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_7 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+                data-variant="subtle"
+                data-size="lg"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-1"
+                id="mantine-0"
+                style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
-          <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_7 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
-                  data-variant="subtle"
-                  data-size="lg"
-                  type="button"
-                  style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-          >
-            <span class="m_8 mantine-ActionIcon-icon">
-              <svg aria-hidden="true"
-                   focusable="false"
-                   data-prefix="fasr"
-                   data-icon="ellipsis-vertical"
-                   class="svg-inline--fa fa-ellipsis-vertical "
-                   role="img"
-                   xmlns="http://www.w3.org/2000/svg"
-                   viewbox="0 0 128 512"
-                   data-testid="icon-ellipsis-vertical"
+          <span class="m_8 mantine-ActionIcon-icon">
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="ellipsis-vertical"
+                 class="svg-inline--fa fa-ellipsis-vertical "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 128 512"
+                 data-testid="icon-ellipsis-vertical"
+            >
+              <path fill="currentColor"
+                    d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
               >
-                <path fill="currentColor"
-                      d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
-                >
-                </path>
-              </svg>
-            </span>
-          </button>
-        </div>
+              </path>
+            </svg>
+          </span>
+        </button>
       </div>
     </div>
   </div>

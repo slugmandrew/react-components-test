@@ -38,7 +38,6 @@ const meta = {
       }
     },
     activePath: {
-      control: false, // Disable control for activePath as it's controlled by the mock router provider
       description: "Active path string, used for indicating the currently active nav item",
       table: {
         category: "Customisable",

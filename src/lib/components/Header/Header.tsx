@@ -58,7 +58,7 @@ export const Header = <T,>({ logoLightModeSrc, logoDarkModeSrc, LinkComponent, l
       </Group>
       {rightSection &&
         <>
-          <Box visibleFrom={"sm"}>
+          <Box visibleFrom={"sm"} pr={20}>
             {rightSection}
           </Box>
           <HeaderMobilePopover rightSection={rightSection} />

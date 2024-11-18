@@ -81,7 +81,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
             <Fragment key={navItem.path}>
               <Popover
                 opened={desktopSidebarExpanded ? popoverOpen === navItem.label && activePath !== navItem.path &&
-                  !navItem.subItems?.some((item) => item.path === activePath) : popoverOpen === navItem.label}
+                  !navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path))) : popoverOpen === navItem.label}
                 position={"right-start"}
               >
                 {/** Popover targets for each menu list item */}
@@ -102,8 +102,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                           itemLabel: classes.itemLabel,
                           itemIcon: classes.itemIcon,
                         }}
-                        data-active={activePath === navItem.path || (!desktopSidebarExpanded && !mobileSidebarExpanded && navItem.subItems?.some((item) => item.path === activePath))}
-                        data-submenuheader={(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.some((item) => item.path === activePath)}
+                        data-active={activePath === navItem.path || (!desktopSidebarExpanded && !mobileSidebarExpanded && navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path))))}
+                        data-submenuheader={(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))}
                         data-submenuhovered={popoverOpen === navItem.label}
                         data-testid={`${navItem.label}-menu-item`}
                       >
@@ -139,7 +139,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                                 itemLabel: classes.subItemLabel,
                                 itemIcon: classes.popoverItemIcon,
                               }}
-                              data-active={subItem.path === activePath}
+                              data-active={subItem.path === activePath || (subItem.path && activePath.includes(subItem.path))}
                               data-testid={`${subItem.label}-popover-menu-item`}
                             >
                               {subItem.label}
@@ -154,7 +154,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
               {/** Submenu list items, only rendered when sidebar is expanded */}
               {(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.length &&
                 <Collapse
-                  in={activePath === navItem.path || navItem.subItems.some((item) => item.path === activePath)}
+                  in={activePath === navItem.path || navItem.subItems.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))}
                   className={classes.subMenu}
                 >
                   {navItem.subItems.map((subItem) =>
@@ -170,7 +170,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                           itemLabel: classes.itemLabel,
                           itemIcon: classes.itemIcon,
                         }}
-                        data-active={subItem.path === activePath}
+                        data-active={subItem.path === activePath || (subItem.path && activePath.includes(subItem.path))}
                         data-testid={`${subItem.label}-sub-menu-item`}
                       >
                         {subItem.label}

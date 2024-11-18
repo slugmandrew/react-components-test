@@ -9,7 +9,7 @@ import {
   forwardRef,
   ForwardRefExoticComponent
 } from "react"
-import { Anchor, Avatar, Breadcrumbs, Group, Text, Tooltip } from "@mantine/core"
+import { Anchor, Avatar, Breadcrumbs, Group, Text } from "@mantine/core"
 import { NotificationDrawer } from "../lib/components/NotificationDrawer/NotificationDrawer"
 import { ColorSchemeToggle } from "../lib/components/ColorSchemeToggle/ColorSchemeToggle"
 import { ActionIcon } from "../lib/components/ActionIcon/ActionIcon"
@@ -52,13 +52,9 @@ export const MockLink: ForwardRefExoticComponent<MockLinkProps> = forwardRef<HTM
  * Mock action icon buttons for App Layout header
  */
 export const MockHeaderActions: FC = () =>
-  <Group gap={20} pr={20}>
+  <Group gap={20}>
     <NotificationDrawer />
-    <Tooltip label={"Theme Mode"}>
-      <div>
-        <ColorSchemeToggle />
-      </div>
-    </Tooltip>
+    <ColorSchemeToggle />
     <ActionIcon variant="subtle" icon="grid-round-2" onClick={() => {}} size="md" />
     <Avatar size="45px" radius="xl" />
     <AccountDrawer />
