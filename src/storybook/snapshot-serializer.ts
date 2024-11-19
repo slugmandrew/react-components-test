@@ -47,7 +47,7 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
 
   /** Define our src URL path pattern checks */
   const srcUrlChecks: IPatternCheckItem[] = [
-    { match: /([a-zA-Z0-9])/g, matchCount: 0, prefix: "srcPath"} /** catch other file sources that are likely to change on different machines */
+    { match: /[\s\S]*/g, matchCount: 0, prefix: "srcPath"} /** catch any file sources that are likely to change in different environments */
   ]
 
   /** Keep track of ID and class names we've already seen */
