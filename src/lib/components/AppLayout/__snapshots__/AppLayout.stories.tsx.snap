@@ -2,6 +2,7 @@
 
 exports[`Formpipe/AppLayout AllElements smoke-test 1`] = `
 <div class="m_0 mantine-AppShell-root"
+     data-resizing="true"
      style="--app-shell-transition-duration: 200ms; --app-shell-transition-timing-function: ease;"
 >
   <header class="m_1 mantine-AppShell-header right-scroll-bar-position"
@@ -32,11 +33,11 @@ exports[`Formpipe/AppLayout AllElements smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>
@@ -44,11 +45,11 @@ exports[`Formpipe/AppLayout AllElements smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>
@@ -948,11 +949,11 @@ exports[`Formpipe/AppLayout HeaderAndFooter smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>
@@ -960,11 +961,11 @@ exports[`Formpipe/AppLayout HeaderAndFooter smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>
@@ -1165,11 +1166,11 @@ exports[`Formpipe/AppLayout HeaderAndSidebar smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>
@@ -1177,11 +1178,11 @@ exports[`Formpipe/AppLayout HeaderAndSidebar smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>
@@ -2066,11 +2067,11 @@ exports[`Formpipe/AppLayout HeaderOnly smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>
@@ -2078,11 +2079,11 @@ exports[`Formpipe/AppLayout HeaderOnly smoke-test 1`] = `
                  style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
             >
               <img class="m_7 mantine-Image-root"
-                   src="/src/public/formpipe-symbol.svg"
+                   src="srcPath_0"
                    style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
               >
               <img class="m_7 mantine-Image-root"
-                   src="/src/storybook/assets/autoform-dm-symbol.svg"
+                   src="srcPath_1"
                    style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
               >
             </div>

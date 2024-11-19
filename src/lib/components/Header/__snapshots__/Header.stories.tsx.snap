@@ -28,11 +28,11 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/lasernet-online-symbol.jpg"
+                 src="srcPath_1"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -40,11 +40,11 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/lasernet-online-symbol.jpg"
+                 src="srcPath_1"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -296,7 +296,7 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <h4 class="m_6 mantine-Title-root"
@@ -310,7 +310,7 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <h4 class="m_6 mantine-Title-root"
@@ -568,11 +568,11 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="srcPath_1"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -580,11 +580,11 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="srcPath_1"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -673,11 +673,11 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="srcPath_1"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -685,11 +685,11 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
           >
             <img class="m_5 mantine-Image-root"
-                 src="/src/public/formpipe-symbol.svg"
+                 src="srcPath_0"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg"
+                 src="srcPath_1"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>

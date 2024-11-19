@@ -5,6 +5,7 @@ const jestSerializerHtml = require("jest-serializer-html")
 interface IPatternCheckItem {
   match: string | RegExp
   matchCount: number
+  prefix?: string
 }
 
 /**
@@ -44,9 +45,15 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
   /** Define our ID name pattern checks */
   const idChecks: IPatternCheckItem[] = [{ match: "mantine-", matchCount: 0 } /** Mantine dynamic ID names */]
 
+  /** Define our src URL path pattern checks */
+  const srcUrlChecks: IPatternCheckItem[] = [
+    { match: /([a-zA-Z0-9])/g, matchCount: 0, prefix: "srcPath"} /** catch other file sources that are likely to change on different machines */
+  ]
+
   /** Keep track of ID and class names we've already seen */
   const classNameMap: Record<string, string> = {}
   const idMap: Record<string, string> = {}
+  const srcUrlMap: Record<string, string> = {}
 
   return (
     removeMantineStyleTags(markup)
@@ -72,6 +79,9 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
       })
       .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
         return `aria-controls="${replaceDynamicNames(idNames, idMap, idChecks)}"`
+      })
+      .replace(/src="([\w-/:.]+)"/g, (match, srcUrls: string) => {
+        return `src="${replaceDynamicNames(srcUrls, srcUrlMap, srcUrlChecks)}"`
       })
   )
 }
@@ -100,7 +110,7 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
           /** Process RegExp comparison */
           const searchPattern = new RegExp(match)
           if (searchPattern.test(name)) {
-            nameMap[name] = `c_${patternChecks[idx].matchCount++}`
+            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}` : `c_${patternChecks[idx].matchCount++}`
             return nameMap[name]
           }
         }
