@@ -48,7 +48,7 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
   /** Define our src URL path pattern checks */
   const srcUrlChecks: IPatternCheckItem[] = [
     { match: "data:", matchCount: 0, prefix: "srcPath" }, /** match data src paths that will change in different environments */
-    { match: /[\s\S]*/g, matchCount: 0, prefix: "srcPath"} /** catch any other file sources that are likely to change in different environments */
+    { match: /[\s\S]*/g, matchCount: 0, prefix: "srcPath"} /** catch any other file sources that are likely to change in different environments, e.g. /src/... */
   ]
 
   /** Keep track of ID and class names we've already seen */
@@ -81,7 +81,7 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
       .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
         return `aria-controls="${replaceDynamicNames(idNames, idMap, idChecks)}"`
       })
-      .replace(/src="([\w-/:.]+)"/g, (match, srcUrls: string) => {
+      .replace(/src="([a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*)"/g, (match, srcUrls: string) => {
         return `src="${replaceDynamicNames(srcUrls, srcUrlMap, srcUrlChecks)}"`
       })
   )
@@ -104,7 +104,7 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
         if (typeof match === "string") {
           /** Process string comparison */
           if (name.startsWith(match)) {
-            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}${patternChecks[idx].matchCount++}` : `${match}${patternChecks[idx].matchCount++}`
+            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}` : `${match}${patternChecks[idx].matchCount++}`
             return nameMap[name]
           }
         } else {
