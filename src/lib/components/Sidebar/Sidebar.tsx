@@ -12,8 +12,9 @@ import {
   Tooltip,
   Divider,
   Stack,
-  Group,
+  Group, useMantineTheme
 } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
@@ -63,28 +64,31 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
   const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
   const [popoverOpen, setPopoverOpen] = useState<string>()
+  const theme = useMantineTheme()
+  const isMobile = useMediaQuery(`(max-width: ${theme.breakpoints.xs})` )
 
-  /** if there is a change in the active path, i.e. user has clicked a link, close the sidebar on mobile */
-  useEffect(() => {
-    setMobileSidebarExpanded(false)
-  }, [activePath])
+  /**
+   * if there is a change in the active path, i.e. user has clicked a link, or device type, close
+   * the sidebar on mobile
+   */
+  useEffect(() => setMobileSidebarExpanded(false), [activePath, isMobile])
 
   return (
-    <Flex w={mobileSidebarExpanded || desktopSidebarExpanded ? "100%" : 60} className={classes.root}>
+    <Flex w={mobileSidebarExpanded || desktopSidebarExpanded ? "100%" : 59} className={classes.root}>
       <List style={{ overflow: "hidden" }}>
         <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={mobileSidebarExpanded || desktopSidebarExpanded ? 10 : 5}>
           {items.map((navItem: FormpipeSidebarItem) => (
             <Fragment key={navItem.path}>
               <Popover
                 opened={desktopSidebarExpanded ? popoverOpen === navItem.label && activePath !== navItem.path &&
-                  !navItem.subItems?.some((item) => item.path === activePath) : popoverOpen === navItem.label}
+                  !navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path))) : popoverOpen === navItem.label}
                 position={"right-start"}
               >
                 {/** Popover targets for each menu list item */}
                 <Tooltip
                   label={navItem.label}
                   position={"right"}
-                  disabled={desktopSidebarExpanded || Boolean(navItem.subItems?.length)}
+                  disabled={isMobile || desktopSidebarExpanded || Boolean(navItem.subItems?.length)}
                   ml={"-30px"}
                 >
                   <Popover.Target>
@@ -98,8 +102,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                           itemLabel: classes.itemLabel,
                           itemIcon: classes.itemIcon,
                         }}
-                        data-active={activePath === navItem.path || (!desktopSidebarExpanded && !mobileSidebarExpanded && navItem.subItems?.some((item) => item.path === activePath))}
-                        data-submenuheader={desktopSidebarExpanded && navItem.subItems?.some((item) => item.path === activePath)}
+                        data-active={activePath === navItem.path || (!desktopSidebarExpanded && !mobileSidebarExpanded && navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path))))}
+                        data-submenuheader={(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))}
                         data-submenuhovered={popoverOpen === navItem.label}
                         data-testid={`${navItem.label}-menu-item`}
                       >
@@ -135,7 +139,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                                 itemLabel: classes.subItemLabel,
                                 itemIcon: classes.popoverItemIcon,
                               }}
-                              data-active={subItem.path === activePath}
+                              data-active={subItem.path === activePath || (subItem.path && activePath.includes(subItem.path))}
                               data-testid={`${subItem.label}-popover-menu-item`}
                             >
                               {subItem.label}
@@ -150,7 +154,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
               {/** Submenu list items, only rendered when sidebar is expanded */}
               {(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.length &&
                 <Collapse
-                  in={activePath === navItem.path || navItem.subItems.some((item) => item.path === activePath)}
+                  in={activePath === navItem.path || navItem.subItems.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))}
                   className={classes.subMenu}
                 >
                   {navItem.subItems.map((subItem) =>
@@ -166,7 +170,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                           itemLabel: classes.itemLabel,
                           itemIcon: classes.itemIcon,
                         }}
-                        data-active={subItem.path === activePath}
+                        data-active={subItem.path === activePath || (subItem.path && activePath.includes(subItem.path))}
                         data-testid={`${subItem.label}-sub-menu-item`}
                       >
                         {subItem.label}
@@ -181,10 +185,10 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
       </List>
       <Stack gap={0} mt={5}>
         <Divider mx={desktopSidebarExpanded || mobileSidebarExpanded ? 20 : 7} />
-        <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0} mt={-3}>
+        <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0}>
           {/** Optional bottom link item area */}
           {bottomLinkItem &&
-            <Tooltip label={bottomLinkItem.label} position={"right"} disabled={desktopSidebarExpanded} ml={"-15px"}>
+            <Tooltip label={bottomLinkItem.label} position={"right"} disabled={isMobile || desktopSidebarExpanded} ml={"-15px"}>
               <LinkComponent {...{ [linkPropName]: bottomLinkItem.path } as T} style={{ textDecoration: 'none' }}>
                 <List>
                   <ListItem
@@ -194,7 +198,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                       itemLabel: classes.itemLabel,
                       itemIcon: classes.itemIcon,
                     }}
-                    w={mobileSidebarExpanded ? "100%" : desktopSidebarExpanded ? "240px" : "65px"}
+                    w={mobileSidebarExpanded ? "100vw" : desktopSidebarExpanded ? "239px" : "65px"}
                     data-active={bottomLinkItem.path === activePath}
                     data-testid={`${bottomLinkItem.label}-bottom-link-item`}
                   >
@@ -205,8 +209,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
             </Tooltip>
           }
           {/** Expand/collapse toggle, only rendered on desktop */}
-          <Flex justify={"flex-end"} p={13} visibleFrom={"sm"}>
-            <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"}>
+          <Flex justify={"flex-end"} py={10} px={13} visibleFrom={"sm"}>
+            <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"} disabled={isMobile}>
               <ActionIcon
                 icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
                 onClick={() => setDesktopSidebarExpanded(!desktopSidebarExpanded)}

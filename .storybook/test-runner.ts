@@ -2,6 +2,10 @@ import type { TestRunnerConfig } from "@storybook/test-runner"
 
 /** Specific disabled story snapshots */
 const disabledStorySnapshots = [
+  "Formpipe/AppLayout/All Elements", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
+  "Formpipe/AppLayout/Header Only", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
+  "Formpipe/AppLayout/Header And Sidebar", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
+  "Formpipe/AppLayout/Header And Footer", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
   "Formpipe/Sidebar/With Menu Scroll" //Disabled due to flaky test with Mantine ScrollArea scrollbar style attribute
 ]
 

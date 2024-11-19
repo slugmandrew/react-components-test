@@ -5,6 +5,7 @@ const jestSerializerHtml = require("jest-serializer-html")
 interface IPatternCheckItem {
   match: string | RegExp
   matchCount: number
+  prefix?: string
 }
 
 /**
@@ -73,6 +74,9 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
       .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
         return `aria-controls="${replaceDynamicNames(idNames, idMap, idChecks)}"`
       })
+      .replace(/src="([a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*)"/g, () => {
+        return `src="snapshotSrcPathPlaceholder"`
+      })
   )
 }
 
@@ -93,14 +97,14 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
         if (typeof match === "string") {
           /** Process string comparison */
           if (name.startsWith(match)) {
-            nameMap[name] = `${match}${patternChecks[idx].matchCount++}`
+            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}` : `${match}${patternChecks[idx].matchCount++}`
             return nameMap[name]
           }
         } else {
           /** Process RegExp comparison */
           const searchPattern = new RegExp(match)
           if (searchPattern.test(name)) {
-            nameMap[name] = `c_${patternChecks[idx].matchCount++}`
+            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}` : `c_${patternChecks[idx].matchCount++}`
             return nameMap[name]
           }
         }

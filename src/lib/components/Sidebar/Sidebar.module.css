@@ -38,7 +38,7 @@
     }
     &[data-active="true"] {
         background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-        border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-7));
+        border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-4));
         font-weight: 700;
     }
 }
@@ -54,7 +54,7 @@
     }
     &[data-active="true"] {
         background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-        border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-7));
+        border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-4));
         font-weight: 700;
     }
 }
@@ -76,12 +76,12 @@
     border-left-style: solid;
     border-left-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
     &:hover {
-        background-color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));
+        background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
         border-left-color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-dark-2));
     }
     &[data-active="true"] {
         background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-        border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-7));
+        border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-4));
         font-weight: 600;
     }
 }
