@@ -45,16 +45,9 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
   /** Define our ID name pattern checks */
   const idChecks: IPatternCheckItem[] = [{ match: "mantine-", matchCount: 0 } /** Mantine dynamic ID names */]
 
-  /** Define our src URL path pattern checks */
-  const srcUrlChecks: IPatternCheckItem[] = [
-    { match: "data:", matchCount: 0, prefix: "srcPath" }, /** match data src paths that will change in different environments */
-    { match: /[\s\S]*/g, matchCount: 0, prefix: "srcPath"} /** catch any other file sources that are likely to change in different environments, e.g. /src/... */
-  ]
-
   /** Keep track of ID and class names we've already seen */
   const classNameMap: Record<string, string> = {}
   const idMap: Record<string, string> = {}
-  const srcUrlMap: Record<string, string> = {}
 
   return (
     removeMantineStyleTags(markup)
@@ -81,8 +74,8 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
       .replace(/aria-controls="([\w-\s]+)"/g, (match, idNames: string) => {
         return `aria-controls="${replaceDynamicNames(idNames, idMap, idChecks)}"`
       })
-      .replace(/src="([a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*)"/g, (match, srcUrls: string) => {
-        return `src="${replaceDynamicNames(srcUrls, srcUrlMap, srcUrlChecks)}"`
+      .replace(/src="([a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]*)"/g, () => {
+        return `src="snapshotSrcPathPlaceholder"`
       })
   )
 }
