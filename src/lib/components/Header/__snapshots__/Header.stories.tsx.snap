@@ -32,7 +32,7 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/lasernet-online-symbol.jpg?t=1731945851901"
+                 src="/src/storybook/assets/lasernet-online-symbol.jpg"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -44,7 +44,7 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/lasernet-online-symbol.jpg?t=1731945851901"
+                 src="/src/storybook/assets/lasernet-online-symbol.jpg"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -572,7 +572,7 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -584,7 +584,7 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -677,7 +677,7 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
@@ -689,7 +689,7 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
-                 src="/src/storybook/assets/autoform-dm-symbol.svg?t=1731945851956"
+                 src="/src/storybook/assets/autoform-dm-symbol.svg"
                  style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>

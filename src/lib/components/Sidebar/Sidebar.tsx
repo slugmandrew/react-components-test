@@ -88,7 +88,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                 <Tooltip
                   label={navItem.label}
                   position={"right"}
-                  disabled={desktopSidebarExpanded || Boolean(navItem.subItems?.length)}
+                  disabled={isMobile || desktopSidebarExpanded || Boolean(navItem.subItems?.length)}
                   ml={"-30px"}
                 >
                   <Popover.Target>
@@ -188,7 +188,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
         <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0}>
           {/** Optional bottom link item area */}
           {bottomLinkItem &&
-            <Tooltip label={bottomLinkItem.label} position={"right"} disabled={desktopSidebarExpanded} ml={"-15px"}>
+            <Tooltip label={bottomLinkItem.label} position={"right"} disabled={isMobile || desktopSidebarExpanded} ml={"-15px"}>
               <LinkComponent {...{ [linkPropName]: bottomLinkItem.path } as T} style={{ textDecoration: 'none' }}>
                 <List>
                   <ListItem
@@ -210,7 +210,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
           }
           {/** Expand/collapse toggle, only rendered on desktop */}
           <Flex justify={"flex-end"} py={10} px={13} visibleFrom={"sm"}>
-            <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"}>
+            <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"} disabled={isMobile}>
               <ActionIcon
                 icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
                 onClick={() => setDesktopSidebarExpanded(!desktopSidebarExpanded)}
