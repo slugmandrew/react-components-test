@@ -47,7 +47,8 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
 
   /** Define our src URL path pattern checks */
   const srcUrlChecks: IPatternCheckItem[] = [
-    { match: /[\s\S]*/g, matchCount: 0, prefix: "srcPath"} /** catch any file sources that are likely to change in different environments */
+    { match: "data:", matchCount: 0, prefix: "srcPath" }, /** match data src paths that will change in different environments */
+    { match: /[\s\S]*/g, matchCount: 0, prefix: "srcPath"} /** catch any other file sources that are likely to change in different environments */
   ]
 
   /** Keep track of ID and class names we've already seen */
@@ -103,7 +104,7 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
         if (typeof match === "string") {
           /** Process string comparison */
           if (name.startsWith(match)) {
-            nameMap[name] = `${match}${patternChecks[idx].matchCount++}`
+            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}${patternChecks[idx].matchCount++}` : `${match}${patternChecks[idx].matchCount++}`
             return nameMap[name]
           }
         } else {
