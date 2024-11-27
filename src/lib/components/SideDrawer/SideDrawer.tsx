@@ -18,7 +18,7 @@ type SideDrawerProps = {
  */
 export const SideDrawer: FC<SideDrawerProps> = ({ header, content, style }) => (
   <Paper className={classes.sidePanel} style={style}>
-    <Box h={65} p={"md"} px={"lg"} className={classes.header}>
+    <Box h={65} className={classes.header}>
       {header}
     </Box>
     {content}
