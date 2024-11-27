@@ -27,7 +27,7 @@ export const NotificationDrawer: FC = () => {
           // Reverse the order to show the latest notifications first
           .reverse()
           .map((notification) => (
-            <CustomNotification {...notification} />
+            <CustomNotification key={`${notification.title}-${notification.timestamp}`} {...notification} />
           ))}
       </Stack>
     ) : (
