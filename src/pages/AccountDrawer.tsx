@@ -27,7 +27,7 @@ export const AccountDrawer: FC = () => {
         {(transitionStyles) => (
           <SideDrawer
             header={
-              <Group justify={"space-between"}>
+              <Group justify={"space-between"} p={"md"} px={"lg"}>
                 <Text pt={5} fz={"md"} fw={700}>
                   Account Info
                 </Text>

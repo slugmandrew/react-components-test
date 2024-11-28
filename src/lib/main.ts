@@ -27,6 +27,7 @@ export { Title } from "./components/Title/Title"
 export { useGlobalStore } from "./hooks/useGlobalStore"
 export { useNotificationStorage } from "./hooks/useNotificationStorage"
 export { useToast } from "./hooks/useToast"
+export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpandedStorage"
 
 // Types
 export * from "../global/types"

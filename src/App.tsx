@@ -1,8 +1,10 @@
 import { Header } from "lib/components/Header/Header"
 import { Link, LinkProps, useLocation } from "wouter"
+import { Group } from "@mantine/core"
 import { Routes } from "routes"
 import { Router } from "Router"
-import { AppLayout, Sidebar, FormpipeSidebarItem } from "lib/main"
+import { AppLayout, Sidebar, FormpipeSidebarItem, NotificationDrawer } from "lib/main"
+import { AccountDrawer } from "./pages/AccountDrawer"
 
 /**
  * Mini app routes
@@ -36,7 +38,18 @@ function App() {
   const [location] = useLocation()
   return (
     <AppLayout
-      header={<Header<LinkProps> LinkComponent={Link} linkPropName={"href"} logoLinkPath={Routes.FormpipeComponents} title={"Formpipe.components"}/>}
+      header={
+        <Header<LinkProps>
+          LinkComponent={Link}
+          linkPropName={"href"}
+          logoLinkPath={Routes.FormpipeComponents}
+          title={"Formpipe.components"}
+          rightSection={
+            <Group>
+              <NotificationDrawer />
+              <AccountDrawer />
+            </Group>}
+          />}
       sidebar={<Sidebar<LinkProps> LinkComponent={Link} linkPropName={"href"} activePath={location} items={sidebarItems} />}
     >
       <Router />
