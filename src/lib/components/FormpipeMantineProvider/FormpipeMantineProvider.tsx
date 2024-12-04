@@ -7,6 +7,7 @@ import {
   FileInput,
   Input,
   InputWrapper,
+  MantineColorScheme,
   MantineProvider,
   MantineThemeOverride,
   MultiSelect,
@@ -211,8 +212,8 @@ const resolver: CSSVariablesResolver = (theme) => ({
   },
 })
 
-export const FormpipeMantineProvider: FC<{ children: ReactNode }> = ({ children }) => (
-  <MantineProvider defaultColorScheme="auto" theme={formpipeTheme} cssVariablesResolver={resolver}>
+export const FormpipeMantineProvider: FC<{ defaultColorScheme?: MantineColorScheme, children: ReactNode }> = ({ defaultColorScheme, children }) => (
+  <MantineProvider defaultColorScheme={defaultColorScheme ?? "auto"} theme={formpipeTheme} cssVariablesResolver={resolver}>
     <Notifications position={"top-center"} />
     {children}
   </MantineProvider>
