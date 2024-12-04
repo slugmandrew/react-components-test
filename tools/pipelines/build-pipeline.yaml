@@ -32,8 +32,11 @@ stages:
         - script: yarn install
           displayName: 'Install dependencies'
 
+        - script: yarn test
+          displayName: 'Run Vitest'
+
         - script:
-            yarn build 
+            yarn build
           displayName: 'Build project'
 
 

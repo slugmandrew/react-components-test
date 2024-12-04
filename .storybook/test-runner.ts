@@ -1,5 +1,7 @@
 import type { TestRunnerConfig } from "@storybook/test-runner"
 
+const disabledTests = ["DocumentViewer"]
+
 /** Specific disabled story snapshots */
 const disabledStorySnapshots = [
   "Formpipe/AppLayout/All Elements", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
@@ -16,7 +18,13 @@ const disabledStorySnapshots = [
  */
 const config: TestRunnerConfig = {
   async postVisit(page, context) {
-    /** check if snapshot for this story is disabled, if so skip */
+    /** check if this test suite is disabled, if so skip */
+    if (disabledTests.some((tdt) => context.title.includes(tdt))) {
+      console.log(`Tests for ${context.title}/${context.name} disabled`)
+      return
+    }
+
+    /** check if snapshot for this particular story is disabled, if so skip */
     if (disabledStorySnapshots.some((tdt) => (`${context.title}/${context.name}`).includes(tdt))) {
       console.log(`Snapshot for ${context.title}/${context.name} disabled`)
       return

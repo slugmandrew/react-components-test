@@ -10,6 +10,7 @@ export { Button } from "./components/Button/Button"
 export { Card } from "./components/Card/Card"
 export { CheckboxCard } from "./components/CheckboxCard/CheckboxCard"
 export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeToggle"
+export { DocumentViewer } from "./components/DocumentViewer/DocumentViewer"
 export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"
 export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/FormpipeMantineProvider"
 export { Header } from "./components/Header/Header"
@@ -31,3 +32,6 @@ export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpan
 
 // Types
 export * from "../global/types"
+
+// Library configuration management
+export * from "../global/config"
