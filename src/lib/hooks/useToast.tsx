@@ -1,8 +1,12 @@
-import { NotificationData, notifications, useNotifications } from "@mantine/notifications"
+import {
+  NotificationData,
+  notifications, notificationsStore, useNotifications
+} from "@mantine/notifications"
 import { Progress, Stack, Text } from "@mantine/core"
 import { FormpipeNotification, FormpipeNotificationVariant } from "../../global/types"
 import { Icon } from "../components/Icon/Icon"
 import { useNotificationStorage } from "./useNotificationStorage"
+
 
 /**
  * Hook to show a basic toast notification at the top of the screen.
@@ -14,6 +18,8 @@ const useToast = () => {
   const notificationsState = useNotifications()
   // Local storage for notifications. We add any non-temporary notifications to this storage so they can be viewed later.
   const [notificationStorage, setNotificationStorage] = useNotificationStorage()
+
+  console.log("Notifications State =", notificationsStore.getState().notifications)
 
   /**
    * Function to show a toast notification.
@@ -33,12 +39,13 @@ const useToast = () => {
     const finalTitle = title ?? variant.charAt(0).toUpperCase() + variant.slice(1)
 
     // Check if a notification with the same ID already exists
-    const notificationCurrentlyShowing = notificationsState.notifications.find((nfn) => nfn.id === id)
+    const notificationCurrentlyShowing = notificationsStore.getState().notifications.find((nfn) => nfn.id === id)
+    // const notificationCurrentlyShowing = notificationsState.notifications.find((nfn) => nfn.id === id) -> Believe this doesn't currently work as it's using stale state to try and locate notifications and on subsequent calls of the hook, notification state hasn't been updated
     const notificationExistsInStorage = notificationStorage.find((nfn) => nfn.id === id)
 
-    // Does the notification need to be updated in the future?
-    // If showing a loading state or the progress bar is not yet at 100%, we won't auto-close because we are going to update at some point
-    const needsUpdateInFuture = loading || (progress && progress !== 100)
+    // console.log("Notifications Array = ", notificationsState.notifications)
+    console.log("Notification Currently Showing", notificationCurrentlyShowing)
+    // console.log("Notification Exists in Storage", notificationExistsInStorage)
 
     const data: FormpipeNotification = {
       id,
@@ -49,6 +56,12 @@ const useToast = () => {
       timestamp,
     }
 
+    // Does the notification need to be updated in the future?
+    // If showing a loading state or the progress bar is not yet at 100%, we won't auto-close because we are going to update at some point
+    const needsUpdateInFuture = loading || (progress && progress !== 100)
+
+    console.log("Needs update in future", needsUpdateInFuture)
+
     /**
      * Add the notification to the stored notifications in local storage, but only if it isn't a temporary state.
      * If a notification with the id already exists, we replace it, otherwise we add it.
@@ -58,7 +71,7 @@ const useToast = () => {
         setNotificationStorage(notificationStorage.map((nfn) => (nfn.id === id ? data : nfn)))
       } else {
         setNotificationStorage([...notificationStorage, data])
-      } // Add
+      }
     }
 
     // Now proceed to showing the notification...
@@ -93,7 +106,8 @@ const useToast = () => {
     }
 
     // Update or show based on presence of existing notification with same ID
-    notificationCurrentlyShowing ? notifications.update(options) : notifications.show(options)
+    notificationCurrentlyShowing ? notifications.update(options) && console.log("Update") : notifications.show(options) && console.log("Show") // This is currently always evaluating to false and running notifications.show as notificationCurrentlyShowing is returning undefined.
+
   }
 
   return { toast }
@@ -105,3 +119,5 @@ function iconName(variant: FormpipeNotificationVariant) {
 }
 
 export { useToast, iconName }
+
+
