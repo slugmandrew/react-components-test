@@ -19,8 +19,6 @@ const useToast = () => {
   // Local storage for notifications. We add any non-temporary notifications to this storage so they can be viewed later.
   const [notificationStorage, setNotificationStorage] = useNotificationStorage()
 
-  console.log("Notifications State =", notificationsStore.getState().notifications)
-
   /**
    * Function to show a toast notification.
    *
@@ -40,12 +38,7 @@ const useToast = () => {
 
     // Check if a notification with the same ID already exists
     const notificationCurrentlyShowing = notificationsStore.getState().notifications.find((nfn) => nfn.id === id)
-    // const notificationCurrentlyShowing = notificationsState.notifications.find((nfn) => nfn.id === id) -> Believe this doesn't currently work as it's using stale state to try and locate notifications and on subsequent calls of the hook, notification state hasn't been updated
     const notificationExistsInStorage = notificationStorage.find((nfn) => nfn.id === id)
-
-    // console.log("Notifications Array = ", notificationsState.notifications)
-    console.log("Notification Currently Showing", notificationCurrentlyShowing)
-    // console.log("Notification Exists in Storage", notificationExistsInStorage)
 
     const data: FormpipeNotification = {
       id,
@@ -59,8 +52,6 @@ const useToast = () => {
     // Does the notification need to be updated in the future?
     // If showing a loading state or the progress bar is not yet at 100%, we won't auto-close because we are going to update at some point
     const needsUpdateInFuture = loading || (progress && progress !== 100)
-
-    console.log("Needs update in future", needsUpdateInFuture)
 
     /**
      * Add the notification to the stored notifications in local storage, but only if it isn't a temporary state.
@@ -106,7 +97,7 @@ const useToast = () => {
     }
 
     // Update or show based on presence of existing notification with same ID
-    notificationCurrentlyShowing ? notifications.update(options) && console.log("Update") : notifications.show(options) && console.log("Show") // This is currently always evaluating to false and running notifications.show as notificationCurrentlyShowing is returning undefined.
+    notificationCurrentlyShowing ? notifications.update(options) : notifications.show(options)
 
   }
 

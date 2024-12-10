@@ -13,28 +13,6 @@ const NotificationsSystem = () => {
 
   const { toast } = useToast()
 
-  function validateFileSim() {
-    toast({
-      id: `test-toast`,
-      variant: "info",
-      message: `Validating file`,
-      title: "Please wait...",
-      loading: true,
-      timestamp: Date.now(),
-    })
-
-    setTimeout(() => {
-      console.log("Set Timeout Triggered")
-      toast({
-        id: `test-toast`,
-        variant: "success",
-        message: `File successfully validated`,
-        title: "Success",
-        timestamp: Date.now(),
-      })
-    }, 3000)
-  }
-
   return (
     <Stack align={"flex-start"}>
       {visible1 && (
@@ -156,18 +134,7 @@ const NotificationsSystem = () => {
           {`Send short message (${category})`}
         </Button>
       </Group>
-      <Button
-        variant={"filled"}
-        onClick={() => validateFileSim()}>
-        Delete Session Sim
-      </Button>
-
-      <Group>
-
-      </Group>
     </Stack>
-
-
   )
 }
 
