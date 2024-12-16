@@ -1,8 +1,12 @@
-import { NotificationData, notifications, useNotifications } from "@mantine/notifications"
+import {
+  NotificationData,
+  notifications, notificationsStore, useNotifications
+} from "@mantine/notifications"
 import { Progress, Stack, Text } from "@mantine/core"
 import { FormpipeNotification, FormpipeNotificationVariant } from "../../global/types"
 import { Icon } from "../components/Icon/Icon"
 import { useNotificationStorage } from "./useNotificationStorage"
+
 
 /**
  * Hook to show a basic toast notification at the top of the screen.
@@ -33,12 +37,8 @@ const useToast = () => {
     const finalTitle = title ?? variant.charAt(0).toUpperCase() + variant.slice(1)
 
     // Check if a notification with the same ID already exists
-    const notificationCurrentlyShowing = notificationsState.notifications.find((nfn) => nfn.id === id)
+    const notificationCurrentlyShowing = notificationsStore.getState().notifications.find((nfn) => nfn.id === id)
     const notificationExistsInStorage = notificationStorage.find((nfn) => nfn.id === id)
-
-    // Does the notification need to be updated in the future?
-    // If showing a loading state or the progress bar is not yet at 100%, we won't auto-close because we are going to update at some point
-    const needsUpdateInFuture = loading || (progress && progress !== 100)
 
     const data: FormpipeNotification = {
       id,
@@ -49,6 +49,10 @@ const useToast = () => {
       timestamp,
     }
 
+    // Does the notification need to be updated in the future?
+    // If showing a loading state or the progress bar is not yet at 100%, we won't auto-close because we are going to update at some point
+    const needsUpdateInFuture = loading || (progress && progress !== 100)
+
     /**
      * Add the notification to the stored notifications in local storage, but only if it isn't a temporary state.
      * If a notification with the id already exists, we replace it, otherwise we add it.
@@ -58,7 +62,7 @@ const useToast = () => {
         setNotificationStorage(notificationStorage.map((nfn) => (nfn.id === id ? data : nfn)))
       } else {
         setNotificationStorage([...notificationStorage, data])
-      } // Add
+      }
     }
 
     // Now proceed to showing the notification...
@@ -94,6 +98,7 @@ const useToast = () => {
 
     // Update or show based on presence of existing notification with same ID
     notificationCurrentlyShowing ? notifications.update(options) : notifications.show(options)
+
   }
 
   return { toast }
@@ -105,3 +110,5 @@ function iconName(variant: FormpipeNotificationVariant) {
 }
 
 export { useToast, iconName }
+
+
