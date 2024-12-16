@@ -878,7 +878,6 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
             <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 c_5 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
-                    title="Test Action 1"
                     aria-label="Formpipe Expandable Panel-Test Action 1-panel-action"
                     style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
             >
@@ -905,7 +904,6 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
             <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 c_5 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
-                    title="Test Action 2"
                     aria-label="Formpipe Expandable Panel-Test Action 2-panel-action"
                     style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
             >
@@ -932,7 +930,6 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
             <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 c_5 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
-                    title="Test Action 3"
                     aria-label="Formpipe Expandable Panel-Test Action 3-panel-action"
                     style="--ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
             >

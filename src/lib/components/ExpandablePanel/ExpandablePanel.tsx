@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
-import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex } from "@mantine/core"
+import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex, Tooltip } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import classes from "./ExpandablePanel.module.css"
 import { FormpipeIcon, FormpipeLength } from "../../../global/types"
@@ -126,16 +126,38 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
             {actions.length > 0 &&
               actions.map((action: PanelAction) => (
                 <Box visibleFrom={"sm"}>
-                  <ActionIcon
-                    key={action.label}
-                    title={showActionTooltips ? action.label : undefined}
-                    onClick={action.callback}
-                    variant="subtle"
-                    aria-label={`${title}-${action.label}-panel-action`}
-                    disabled={disabled}
-                    className={classes.actionIcon}>
-                    <Icon name={action.icon} size="sm" />
-                  </ActionIcon>
+                  {showActionTooltips ? (
+                    <Tooltip label={action.label}>
+                      <ActionIcon
+                        key={action.label}
+                        title={undefined}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          action.callback();
+                        }}
+                        variant="subtle"
+                        aria-label={`${title}-${action.label}-panel-action`}
+                        disabled={disabled}
+                        className={classes.actionIcon}
+                      >
+                        <Icon name={action.icon} size="sm" />
+                      </ActionIcon>
+                    </Tooltip>
+                  ) : (
+                    <ActionIcon
+                      title={undefined}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        action.callback();
+                      }}
+                      variant="subtle"
+                      aria-label={`${title}-${action.label}-panel-action`}
+                      disabled={disabled}
+                      className={classes.actionIcon}
+                    >
+                      <Icon name={action.icon} size="sm" />
+                    </ActionIcon>
+                  )}
                 </Box>
               ))}
             <ActionIcon onClick={toggle} variant="subtle" aria-label={`${title}-panel-button`} disabled={disabled} className={classes.actionIcon}>
