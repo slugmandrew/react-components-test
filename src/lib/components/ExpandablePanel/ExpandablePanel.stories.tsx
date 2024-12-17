@@ -295,7 +295,7 @@ export const WithLongSubtitle: Story = {
 export const WithGridAreaOnClick: Story = {
   args: {
     title: "Formpipe Expandable Panel With the an OnClick event in the grid area",
-    toggleOpenOnGrid: true,  
+    toggleOpenOnGrid: true,
   },
 }
 
@@ -360,7 +360,7 @@ export const ExternallyOpened: Story = {
 export const WithActions: Story = {
   args: {
     actions: mockActions,
-    showActionTooltips: true
+    showActionTooltips: true,
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)

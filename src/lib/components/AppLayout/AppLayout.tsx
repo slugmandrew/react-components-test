@@ -34,20 +34,20 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
       }}
       footer={{ height: 45, collapsed: !footer }}
       padding={{ base: "xs", sm: "md" }}>
-      <AppShell.Header>
-        {header}
-      </AppShell.Header>
+      <AppShell.Header>{header}</AppShell.Header>
       {/** Desktop sidebar styling */}
-      {sidebar && <AppShell.Navbar visibleFrom={"sm"} style={{ borderRight: "solid 1px light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4))" }}>
-        {sidebar}
-      </AppShell.Navbar>}
+      {sidebar && (
+        <AppShell.Navbar visibleFrom={"sm"} style={{ borderRight: "solid 1px light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4))" }}>
+          {sidebar}
+        </AppShell.Navbar>
+      )}
       {/** Mobile sidebar styling */}
-      {sidebar && <AppShell.Navbar hiddenFrom={"sm"} style={{ border: "none" }}>
-        {sidebar}
-      </AppShell.Navbar>}
-      {footer && <AppShell.Footer>
-        {footer}
-      </AppShell.Footer>}
+      {sidebar && (
+        <AppShell.Navbar hiddenFrom={"sm"} style={{ border: "none" }}>
+          {sidebar}
+        </AppShell.Navbar>
+      )}
+      {footer && <AppShell.Footer>{footer}</AppShell.Footer>}
       <AppShell.Main>
         <Box pt={"md"} px={"md"}>
           {children}
@@ -56,4 +56,3 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
     </AppShell>
   )
 }
-

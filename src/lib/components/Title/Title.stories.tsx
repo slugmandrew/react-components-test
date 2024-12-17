@@ -33,13 +33,6 @@ const meta = {
         category: "Highlighting",
       },
     },
-    color: {
-      description: "The color of the highlighted word. Can be set to any color or custom color from the Formpipe theme",
-      table: {
-        type: { summary: `FormpipeColor` },
-        category: "Highlighting",
-      },
-    },
     subtitle: {
       control: { type: "boolean" },
       description: "If the component should display as a subtitle",
@@ -62,6 +55,10 @@ const meta = {
       },
     },
   },
+  args: {
+    children: "Formpipe Title Example",
+    highlight: "Formpipe",
+  },
 } satisfies Meta<typeof Title>
 
 export default meta
@@ -72,13 +69,7 @@ type Story = StoryObj<typeof Title>
  *  Default story
  */
 export const Default: Story = {
-  args: {
-    children: "Formpipe Title Example",
-    icon: "arrow-up",
-    color: "primary",
-    subtitle: false,
-    highlight: "Formpipe",
-  },
+  args: {},
 }
 
 /**
@@ -86,29 +77,7 @@ export const Default: Story = {
  */
 export const NoHighlighting: Story = {
   args: {
-    children: "Formpipe Title Example",
-  },
-}
-
-/**
- *  Color can be set to any color from the theme, default is primary, but here it is set to `secondary`
- */
-export const ThemeColor: Story = {
-  args: {
-    children: "Formpipe Title Example",
-    color: "secondary",
-    highlight: "Formpipe",
-  },
-}
-
-/**
- *  Colors from the theme can be set to any custom color, here it is set to `lightblue`
- */
-export const CustomThemeColor: Story = {
-  args: {
-    children: "Formpipe Title Example",
-    color: "blue",
-    highlight: "Formpipe",
+    highlight: undefined,
   },
 }
 
@@ -117,9 +86,7 @@ export const CustomThemeColor: Story = {
  */
 export const Icon: Story = {
   args: {
-    children: "Formpipe Title Example",
     icon: "arrow-right",
-    highlight: "Formpipe",
   },
 }
 
@@ -128,9 +95,17 @@ export const Icon: Story = {
  */
 export const Subtitle: Story = {
   args: {
-    children: "Formpipe Title Example",
     subtitle: true,
-    highlight: "Formpipe",
+  },
+}
+
+/**
+ *  Subtitle should scale the icon appropriately
+ */
+export const SubtitleWithIcon: Story = {
+  args: {
+    subtitle: true,
+    icon: "arrow-right",
   },
 }
 
@@ -213,6 +188,7 @@ export const CaseInsensitiveDefault = {
     highlight: "formpipe",
   },
 }
+
 /**
  *  The matching should ignore case
  */
@@ -221,5 +197,19 @@ export const CaseSensitive = {
     children: `Formpipe, this is formpipe`,
     highlight: "formpipe",
     matchCase: true,
+  },
+}
+
+export const ByIndex = {
+  args: {
+    children: "This should highlight the third word",
+    highlight: 3,
+  },
+}
+
+export const ByIndexFirst = {
+  args: {
+    children: "This should highlight the first word",
+    highlight: 1,
   },
 }

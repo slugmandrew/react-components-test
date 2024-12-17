@@ -1,6 +1,6 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
-import { Group, Text, TextInput } from "@mantine/core"
+import { Group, List, Stack, Text, TextInput } from "@mantine/core"
 import { AppLayout } from "lib/components/AppLayout/AppLayout"
 import { PageHeader } from "../PageHeader/PageHeader"
 import { Title } from "../Title/Title"
@@ -12,32 +12,72 @@ import { sidebarNavItems } from "../../../storybook/mixins"
 import {
   mockBottomLinkItem,
   MockBreadcrumbs,
-  MockHeaderActions, MockHeaderSignIn,
+  MockHeaderActions,
+  MockHeaderSignIn,
   MockLink,
   mockLinkPropName,
   MockLinkProps,
   MockRouterProvider,
-  useMockRouter
+  useMockRouter,
 } from "../../../storybook/mocks"
 import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
 
 /** Mock footer */
-const MockFooter: FC = () =>
-  <Group h={"100%"} px={40} style={{alignContent: "center"}}>
+const MockFooter: FC = () => (
+  <Group h={"100%"} px={40} style={{ alignContent: "center" }}>
     <Text size={"xs"}>Test footer | software version: X.XX.XX</Text>
   </Group>
+)
 
 /** Mock page content */
 const MockPage: FC = () => {
-  const { activePath}= useMockRouter()
-  const pageTitle = activePath.split('/').pop()?.replace('-', " ") ?? ""
+  const { activePath } = useMockRouter()
+  const pageTitle = activePath.split("/").pop()?.replace("-", " ") ?? ""
   return (
-    <PageHeader
-      title={<Title highlight={pageTitle.split(" ")[0] ?? ""}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
-      leftSection={<TextInput leftSection={<Icon name={"magnifying-glass"}/>} placeholder={"Search..."}/>}
-      rightSection={<Button>Test Button</Button>}
-    />
+    <Stack>
+      <PageHeader
+        title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
+        leftSection={[
+          <TextInput leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />,
+          <Button size={"sm"} variant={"subtle"}>
+            Edit
+          </Button>,
+        ]}
+        rightSection={[
+          <Button size={"sm"} variant={"outline"}>
+            Another Button
+          </Button>,
+          <Button size={"sm"} variant={"outline"}>
+            And Another Button
+          </Button>,
+          <Button size={"sm"}>Main Button</Button>,
+        ]}
+      />
+      <List>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+      </List>
+    </Stack>
   )
 }
 
@@ -51,7 +91,7 @@ const meta = {
     header: "MockHeaderActionIcons",
     sidebar: "MockSidebar",
     footer: "MockFooter",
-    children: "MockPage"
+    children: "MockPage",
   },
   argTypes: {
     header: {
@@ -59,8 +99,27 @@ const meta = {
       description: "Header component to be rendered",
       options: ["MockHeaderActionIcons", "MockHeaderSignIn"],
       mapping: {
-        MockHeaderActionIcons: <Header<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} logoLinkPath={"/home"} logoLightModeSrc={MockLogoLightMode} logoDarkModeSrc={MockLogoDarkMode} leftSection={<MockBreadcrumbs />} rightSection={<MockHeaderActions />} />,
-        MockHeaderSignIn: <Header<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} logoLinkPath={"/home"} logoLightModeSrc={MockLogoLightMode} logoDarkModeSrc={MockLogoDarkMode} rightSection={<MockHeaderSignIn />} />,
+        MockHeaderActionIcons: (
+          <Header<MockLinkProps>
+            LinkComponent={MockLink}
+            linkPropName={mockLinkPropName}
+            logoLinkPath={"/home"}
+            logoLightModeSrc={MockLogoLightMode}
+            logoDarkModeSrc={MockLogoDarkMode}
+            leftSection={<MockBreadcrumbs />}
+            rightSection={<MockHeaderActions />}
+          />
+        ),
+        MockHeaderSignIn: (
+          <Header<MockLinkProps>
+            LinkComponent={MockLink}
+            linkPropName={mockLinkPropName}
+            logoLinkPath={"/home"}
+            logoLightModeSrc={MockLogoLightMode}
+            logoDarkModeSrc={MockLogoDarkMode}
+            rightSection={<MockHeaderSignIn />}
+          />
+        ),
       },
       table: {
         type: { summary: "ReactNode" },
@@ -72,7 +131,15 @@ const meta = {
       options: ["None", "MockSidebar"],
       mapping: {
         None: undefined,
-        MockSidebar: <Sidebar<MockLinkProps> LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={"/home"} items={sidebarNavItems} bottomLinkItem={mockBottomLinkItem} />,
+        MockSidebar: (
+          <Sidebar<MockLinkProps>
+            LinkComponent={MockLink}
+            linkPropName={mockLinkPropName}
+            activePath={"/home"}
+            items={sidebarNavItems}
+            bottomLinkItem={mockBottomLinkItem}
+          />
+        ),
       },
       table: {
         type: { summary: "ReactNode" },
@@ -125,14 +192,29 @@ export const AllElements: Story = {
     header: "MockHeaderActionIcons",
     sidebar: "MockSidebar",
     footer: "MockFooter",
-    children: "MockPage"
+    children: "MockPage",
   },
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} bottomLinkItem={mockBottomLinkItem} /> : null }} />
-    }
-  ]
+      return (
+        <Story
+          args={{
+            ...ctx.args,
+            sidebar: ctx.args.sidebar ? (
+              <Sidebar
+                LinkComponent={MockLink}
+                linkPropName={mockLinkPropName}
+                activePath={activePath}
+                items={sidebarNavItems.slice(0, 5)}
+                bottomLinkItem={mockBottomLinkItem}
+              />
+            ) : null,
+          }}
+        />
+      )
+    },
+  ],
 }
 
 /**
@@ -143,13 +225,22 @@ export const HeaderOnly: Story = {
     sidebar: "None",
     footer: "None",
     header: "MockHeaderSignIn",
-    children: "MockPage"
+    children: "MockPage",
   },
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} /> : null }} />
-    }
+      return (
+        <Story
+          args={{
+            ...ctx.args,
+            sidebar: ctx.args.sidebar ? (
+              <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0, 5)} />
+            ) : null,
+          }}
+        />
+      )
+    },
   ],
 }
 
@@ -161,13 +252,28 @@ export const HeaderAndSidebar: Story = {
     sidebar: "MockSidebar",
     footer: "None",
     header: "MockHeaderActionIcons",
-    children: "MockPage"
+    children: "MockPage",
   },
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} bottomLinkItem={mockBottomLinkItem} /> : null }} />
-    }
+      return (
+        <Story
+          args={{
+            ...ctx.args,
+            sidebar: ctx.args.sidebar ? (
+              <Sidebar
+                LinkComponent={MockLink}
+                linkPropName={mockLinkPropName}
+                activePath={activePath}
+                items={sidebarNavItems.slice(0, 5)}
+                bottomLinkItem={mockBottomLinkItem}
+              />
+            ) : null,
+          }}
+        />
+      )
+    },
   ],
 }
 
@@ -179,12 +285,21 @@ export const HeaderAndFooter: Story = {
     sidebar: "None",
     footer: "MockFooter",
     header: "MockHeaderSignIn",
-    children: "MockPage"
+    children: "MockPage",
   },
   decorators: [
     (Story, ctx) => {
       const { activePath } = useMockRouter()
-      return <Story args={{ ...ctx.args, sidebar: ctx.args.sidebar ? <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0,5)} /> : null }} />
-    }
+      return (
+        <Story
+          args={{
+            ...ctx.args,
+            sidebar: ctx.args.sidebar ? (
+              <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0, 5)} />
+            ) : null,
+          }}
+        />
+      )
+    },
   ],
 }

@@ -1,22 +1,22 @@
-import { MantineColorScheme, Title as MantineTitle, useMantineColorScheme } from "@mantine/core"
+import { Title as MantineTitle } from "@mantine/core"
 import { FC } from "react"
-import { FormpipeColor, FormpipeIcon } from "../../../global/types"
+import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
+import classes from "./Title.module.css"
 
 export type TitleProps = {
   children: string
-  highlight?: string
+  highlight?: string | number
   icon?: FormpipeIcon
-  color?: FormpipeColor
   firstMatch?: boolean
   matchCase?: boolean
   subtitle?: boolean
 }
 
-function splitTitle(colorScheme: MantineColorScheme, title: string, firstMatch: boolean, matchCase: boolean, color: FormpipeColor, highlight?: string) {
-  const num = colorScheme === "dark" ? 4 : 6
-  let matched: boolean = false
-  if (highlight === undefined) return <span>{title}</span>
+const color = "light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3)"
+
+function splitTitleFromWord(title: string, firstMatch: boolean, matchCase: boolean, highlight: string) {
+  let matched = false
   const regex = new RegExp(`(${highlight})`, `${firstMatch ? "g" : ""}${matchCase ? "" : "i"}`)
   return title
     .split(regex)
@@ -25,28 +25,37 @@ function splitTitle(colorScheme: MantineColorScheme, title: string, firstMatch: 
       if (regex.test(x) && !matched) {
         matched = firstMatch
         return (
-          <span key={"title-" + i} style={{ color: `var(--mantine-color-${color}-${num})` }}>
+          <span key={`title-${i}`} style={{ color }}>
             {x}
           </span>
         )
       }
-      return <span key={"title-" + i}>{x}</span>
+      return <span key={`title-${i}`}>{x}</span>
     })
 }
+
+const splitTitleFromIndex = (title: string, highlight: number) =>
+  title.split(" ").map((word, i) =>
+    // I think this is a rare instance where it makes sense to use a 1-based index
+    i + 1 === highlight ? (
+      <span key={`title-${i}`} style={{ color }}>
+        {word}
+      </span>
+    ) : (
+      <span key={`title-${i}`}> {word} </span> // spaces added to separate the words
+    ),
+  )
 
 /**
  * Title component with highlighting feature
  * @param children - The title text
- * @param highlight - The text to highlight
+ * @param highlight - The text to highlight, or the index of a word to highlight
  * @param icon - The iconType to display next to the title
- * @param color - The color of the title highlighted text
  * @param firstMatch - Whether the first word should be highlighted or all matches
- * @param matchCase - Whether the matching should be case sensitive
+ * @param matchCase - Whether the matching should be case-sensitive
  * @param subtitle - If the title is a subtitle
  */
-export const Title: FC<TitleProps> = ({ children, icon, color = "primary", highlight, firstMatch = true, matchCase = false, subtitle = false }) => {
-  const { colorScheme } = useMantineColorScheme()
-
+export const Title: FC<TitleProps> = ({ children, icon, highlight, firstMatch = true, matchCase = false, subtitle = false }) => {
   // If an icon is provided, build the icon component
   const iconComponent = icon ? (
     <span style={{ marginRight: subtitle ? 10 : 15 }}>
@@ -54,13 +63,17 @@ export const Title: FC<TitleProps> = ({ children, icon, color = "primary", highl
     </span>
   ) : null
 
-  // Split the title into words
-  const sections = splitTitle(colorScheme, children, firstMatch, matchCase, color, highlight)
+  // Either just return the children, split the title from the index, or split the title from the word
+  const textComponent = !highlight
+    ? children
+    : typeof highlight === "number"
+      ? splitTitleFromIndex(children, highlight)
+      : splitTitleFromWord(children, firstMatch, matchCase, highlight)
 
   return (
-    <MantineTitle order={subtitle ? 2 : 1}>
+    <MantineTitle classNames={classes} order={subtitle ? 2 : 1}>
       {iconComponent}
-      {sections}
+      {textComponent}
     </MantineTitle>
   )
 }

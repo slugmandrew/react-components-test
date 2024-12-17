@@ -14,6 +14,7 @@ export type ActionCardProps = {
   secondaryToolTip?: string
   featured?: boolean
   disabled?: boolean
+  narrow?: boolean
 }
 
 /**
@@ -32,9 +33,10 @@ export const ActionCard: FC<ActionCardProps> = ({
   secondaryToolTip,
   featured = false,
   disabled = false,
+  narrow = false,
 }) => (
   <Card
-    w={"22rem"}
+    w={narrow ? "18rem" : "22rem"}
     h={"8rem"}
     p={"md"}
     shadow={"xs"}

@@ -1,15 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { Box, Title } from "@mantine/core"
 import { Header } from "./Header"
-import {
-  MockBreadcrumbs,
-  MockHeaderActions,
-  MockHeaderSignIn,
-  MockRouterProvider,
-  MockLink,
-  mockLinkPropName,
-  MockLinkProps,
-} from "../../../storybook/mocks"
+import { MockBreadcrumbs, MockHeaderActions, MockHeaderSignIn, MockRouterProvider, MockLink, mockLinkPropName, MockLinkProps } from "../../../storybook/mocks"
 import DMLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import DMLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
 import PortalLogoLightMode from "../../../storybook/assets/lasernet-online-symbol.jpg"
@@ -22,17 +14,17 @@ const meta = {
     logoDarkModeSrc: DMLogoDarkMode,
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
-    logoLinkPath: "/"
+    logoLinkPath: "/",
   },
   argTypes: {
     logoLightModeSrc: {
       control: { type: "select" },
-      description: "Logo image to be displayed right of Formpipe \"crest\" logo in light mode",
+      description: 'Logo image to be displayed right of Formpipe "crest" logo in light mode',
       options: ["None", "DMLightModeLogo", "PortalLightModeLogo"],
       mapping: {
         None: undefined,
         DMLightModeLogo: DMLogoLightMode,
-        PortalLightModeLogo: PortalLogoLightMode
+        PortalLightModeLogo: PortalLogoLightMode,
       },
       table: {
         type: { summary: "ReactNode" },
@@ -41,11 +33,11 @@ const meta = {
     },
     logoDarkModeSrc: {
       control: { type: "select" },
-      description: "Logo image to be displayed right of Formpipe \"crest\" logo in dark mode",
+      description: 'Logo image to be displayed right of Formpipe "crest" logo in dark mode',
       options: ["None", "DMDarkModeLogo"],
       mapping: {
         None: undefined,
-        DMDarkModeLogo: DMLogoDarkMode
+        DMDarkModeLogo: DMLogoDarkMode,
       },
       table: {
         type: { summary: "ReactNode" },
@@ -54,23 +46,25 @@ const meta = {
     },
     LinkComponent: {
       control: false, // Disable control for LinkComponent as it's defined automatically by the passed component
-      description: "Implementation specific component to be used as Link component for logo link, i.e. Next.js Router's \"Link\" component, or React Router's \"Link\" component",
+      description:
+        'Implementation specific component to be used as Link component for logo link, i.e. Next.js Router\'s "Link" component, or React Router\'s "Link" component',
       table: {
         category: "Implementation Specific",
-      }
+      },
     },
     linkPropName: {
       control: false, // Disable control for linkNameProp as it's tied to the passed LinkComponent's "path" prop name
-      description: "Implementation specific Link component's \"path\" prop name, i.e. Next.js Router's \"Link\" component uses \"href\", whereas, React Router's \"Link\" component uses \"to\"",
+      description:
+        'Implementation specific Link component\'s "path" prop name, i.e. Next.js Router\'s "Link" component uses "href", whereas, React Router\'s "Link" component uses "to"',
       table: {
         category: "Implementation Specific",
-      }
+      },
     },
     logoLinkPath: {
       description: "Route path string to where logo link should navigate to",
       table: {
         category: "Customisable",
-      }
+      },
     },
     title: {
       control: { type: "select" },
@@ -78,12 +72,16 @@ const meta = {
       options: ["None", "MockTitleComponent"],
       mapping: {
         None: undefined,
-        MockTitleComponent: <Title order={4} mt={3}>Lasernet.components</Title>,
+        MockTitleComponent: (
+          <Title order={4} mt={3}>
+            Lasernet.components
+          </Title>
+        ),
       },
       table: {
         type: { summary: "ReactNode" },
         category: "Customisable",
-      }
+      },
     },
     rightSection: {
       control: { type: "select" },
@@ -92,12 +90,12 @@ const meta = {
       mapping: {
         None: undefined,
         MockActions: <MockHeaderActions />,
-        MockSignIn: <MockHeaderSignIn />
+        MockSignIn: <MockHeaderSignIn />,
       },
       table: {
         type: { summary: "ReactNode" },
         category: "Customisable",
-      }
+      },
     },
     leftSection: {
       control: { type: "select" },
@@ -110,17 +108,18 @@ const meta = {
       table: {
         type: { summary: "ReactNode" },
         category: "Customisable",
-      }
+      },
     },
   },
   decorators: [
-    (Story) =>
+    (Story) => (
       <Box h={65} w={"100%"} style={{ overflow: "hidden" }}>
         <MockRouterProvider activePath={"/"}>
           <Story />
         </MockRouterProvider>
       </Box>
-  ]
+    ),
+  ],
 } satisfies Meta<typeof Header<MockLinkProps>>
 
 export default meta
@@ -135,7 +134,7 @@ export const Default: Story = {
     logoDarkModeSrc: "DMDarkModeLogo",
     leftSection: "MockBreadcrumbs",
     rightSection: "MockActions",
-    title: "MockTitleComponent"
+    title: "MockTitleComponent",
   },
 }
 
@@ -161,7 +160,7 @@ export const WithLeftSection: Story = {
     logoDarkModeSrc: "DMDarkModeLogo",
     leftSection: "MockBreadcrumbs",
     rightSection: "None",
-    title: "None"
+    title: "None",
   },
 }
 

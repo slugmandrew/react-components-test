@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { expect, userEvent, within } from "@storybook/test"
 import { Textarea } from "@mantine/core"
 
 const meta = {
@@ -24,6 +23,19 @@ type Story = StoryObj<typeof Textarea>
 export const Default: Story = {
   args: {
     label: "Formpipe Text Area",
+  },
+}
+
+/**
+ *  Autosize allows the textarea to grow as the user types
+ */
+export const Autosize: Story = {
+  args: {
+    label: "Formpipe Text Area",
+    size: "sm",
+    rows: 1,
+    maxRows: 5,
+    autosize: true,
   },
 }
 

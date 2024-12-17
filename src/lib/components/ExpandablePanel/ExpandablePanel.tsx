@@ -24,9 +24,9 @@ export type ExpandablePanelProps = {
   subtitle?: string
   isOpen?: boolean
   icon?: FormpipeIcon
-  toggleOpenOnGrid?: boolean;
+  toggleOpenOnGrid?: boolean
   actions?: PanelAction[]
-  showActionTooltips?: boolean;
+  showActionTooltips?: boolean
   panelCentreContent?: ReactNode
   disabled?: boolean
   width?: FormpipeLength
@@ -101,7 +101,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
 
   return (
     <Card ref={ref} w={width} shadow="md">
-      <Grid grow align={"center"} onClick={toggleOpenOnGrid ? toggle : undefined} style={{ cursor: toggleOpenOnGrid ? 'pointer' : 'default' }}>
+      <Grid grow align={"center"} onClick={toggleOpenOnGrid ? toggle : undefined} style={{ cursor: toggleOpenOnGrid ? "pointer" : "default" }}>
         {showCheckbox && (
           <Grid.Col span="content" style={{ maxWidth: "35px" }}>
             <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
@@ -132,14 +132,13 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                         key={action.label}
                         title={undefined}
                         onClick={(e) => {
-                          e.stopPropagation();
-                          action.callback();
+                          e.stopPropagation()
+                          action.callback()
                         }}
                         variant="subtle"
                         aria-label={`${title}-${action.label}-panel-action`}
                         disabled={disabled}
-                        className={classes.actionIcon}
-                      >
+                        className={classes.actionIcon}>
                         <Icon name={action.icon} size="sm" />
                       </ActionIcon>
                     </Tooltip>
@@ -147,14 +146,13 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                     <ActionIcon
                       title={undefined}
                       onClick={(e) => {
-                        e.stopPropagation();
-                        action.callback();
+                        e.stopPropagation()
+                        action.callback()
                       }}
                       variant="subtle"
                       aria-label={`${title}-${action.label}-panel-action`}
                       disabled={disabled}
-                      className={classes.actionIcon}
-                    >
+                      className={classes.actionIcon}>
                       <Icon name={action.icon} size="sm" />
                     </ActionIcon>
                   )}
@@ -183,7 +181,11 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                           key={action.label}
                           onClick={() => handleActionClick(action.callback)}
                           className={classes.actionItem}
-                          icon={<Flex justify={"center"} miw={20}><Icon name={action.icon} size="sm" /></Flex>}>
+                          icon={
+                            <Flex justify={"center"} miw={20}>
+                              <Icon name={action.icon} size="sm" />
+                            </Flex>
+                          }>
                           <Text size="md" className={classes.actionIconText}>
                             {action.label}
                           </Text>

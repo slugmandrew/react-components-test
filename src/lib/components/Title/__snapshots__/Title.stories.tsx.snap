@@ -1,11 +1,63 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Formpipe/Title CaseInsensitiveDefault smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+exports[`Formpipe/Title ByIndex smoke-test 1`] = `
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: var(--mantine-color-primary-6);">
+  <span>
+    This
+  </span>
+  <span>
+    should
+  </span>
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+    highlight
+  </span>
+  <span>
+    the
+  </span>
+  <span>
+    third
+  </span>
+  <span>
+    word
+  </span>
+</h1>
+`;
+
+exports[`Formpipe/Title ByIndexFirst smoke-test 1`] = `
+<h1 class="c_0 m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+    This
+  </span>
+  <span>
+    should
+  </span>
+  <span>
+    highlight
+  </span>
+  <span>
+    the
+  </span>
+  <span>
+    first
+  </span>
+  <span>
+    word
+  </span>
+</h1>
+`;
+
+exports[`Formpipe/Title CaseInsensitiveDefault smoke-test 1`] = `
+<h1 class="c_0 m_0 mantine-Title-root"
+    data-order="1"
+    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+>
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
@@ -18,56 +70,25 @@ exports[`Formpipe/Title CaseInsensitiveDefault smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Title CaseSensitive smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span>
     Formpipe, this is
   </span>
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     formpipe
   </span>
 </h1>
 `;
 
-exports[`Formpipe/Title CustomThemeColor smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
-    data-order="1"
-    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
->
-  <span style="color: var(--mantine-color-blue-6);">
-    Formpipe
-  </span>
-  <span>
-    Title Example
-  </span>
-</h1>
-`;
-
 exports[`Formpipe/Title Default smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="margin-right: 15px;">
-    <svg aria-hidden="true"
-         focusable="false"
-         data-prefix="fasr"
-         data-icon="arrow-up"
-         class="svg-inline--fa fa-arrow-up fa-2xs "
-         role="img"
-         xmlns="http://www.w3.org/2000/svg"
-         viewbox="0 0 384 512"
-         data-testid="icon-arrow-up"
-    >
-      <path fill="currentColor"
-            d="M209 50.2l-17-17-17 17L21.4 203.8l-17 17 33.9 33.9 17-17L168 125.1 168 456l0 24 48 0 0-24 0-330.8L328.6 237.8l17 17 33.9-33.9-17-17L209 50.2z"
-      >
-      </path>
-    </svg>
-  </span>
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
@@ -77,7 +98,7 @@ exports[`Formpipe/Title Default smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Title Icon smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
@@ -98,7 +119,7 @@ exports[`Formpipe/Title Icon smoke-test 1`] = `
       </path>
     </svg>
   </span>
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
@@ -108,11 +129,11 @@ exports[`Formpipe/Title Icon smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Title LongTitle smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
@@ -122,28 +143,28 @@ exports[`Formpipe/Title LongTitle smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Title MultipleMatchesAll smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
     , this is
   </span>
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
 </h1>
 `;
 
 exports[`Formpipe/Title MultipleMatchesDefault smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
@@ -156,46 +177,42 @@ exports[`Formpipe/Title MultipleMatchesDefault smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Title NoHighlighting smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span>
-    Formpipe Title Example
-  </span>
+  Formpipe Title Example
 </h1>
 `;
 
 exports[`Formpipe/Title NoTitle smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span>
-  </span>
 </h1>
 `;
 
 exports[`Formpipe/Title OneWord smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
 </h1>
 `;
 
 exports[`Formpipe/Title Quotation smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span>
     "
   </span>
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
@@ -205,11 +222,11 @@ exports[`Formpipe/Title Quotation smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Title Subtitle smoke-test 1`] = `
-<h2 class="m_0 mantine-Title-root"
+<h2 class="c_0 m_0 mantine-Title-root"
     data-order="2"
     style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
 >
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
@@ -218,29 +235,46 @@ exports[`Formpipe/Title Subtitle smoke-test 1`] = `
 </h2>
 `;
 
-exports[`Formpipe/Title ThemeColor smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
-    data-order="1"
-    style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+exports[`Formpipe/Title SubtitleWithIcon smoke-test 1`] = `
+<h2 class="c_0 m_0 mantine-Title-root"
+    data-order="2"
+    style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
 >
-  <span style="color: var(--mantine-color-secondary-6);">
+  <span style="margin-right: 10px;">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="arrow-right"
+         class="svg-inline--fa fa-arrow-right fa-2xs "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-arrow-right"
+    >
+      <path fill="currentColor"
+            d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+      >
+      </path>
+    </svg>
+  </span>
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Formpipe
   </span>
   <span>
     Title Example
   </span>
-</h1>
+</h2>
 `;
 
 exports[`Formpipe/Title Welcome smoke-test 1`] = `
-<h1 class="m_0 mantine-Title-root"
+<h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span>
     Welcome
   </span>
-  <span style="color: var(--mantine-color-primary-6);">
+  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
     Ben
   </span>
   <span>

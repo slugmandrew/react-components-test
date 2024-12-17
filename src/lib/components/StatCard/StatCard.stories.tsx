@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { StatCard, StatCardProps } from "./StatCard"
+import { StatCard } from "./StatCard"
 import { expect, fn, userEvent, within } from "@storybook/test"
-import { Group } from "@mantine/core"
 import { iconControl } from "storybook/mixins"
 
 const meta = {
@@ -74,5 +73,13 @@ export const NoAction: Story = {
   args: {
     text: "69%",
     secondaryText: "Tickets answered within 1 hour",
+  },
+}
+
+export const Narrow: Story = {
+  args: {
+    text: "99%",
+    secondaryText: "People that prefer wide cards",
+    narrow: true,
   },
 }

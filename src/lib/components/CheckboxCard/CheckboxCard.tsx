@@ -2,13 +2,15 @@ import { Checkbox, Group, Text } from "@mantine/core"
 import { FC, forwardRef, useEffect, useState } from "react"
 import classes from "./CheckboxCard.module.css"
 
-type CheckboxCardProps = {
+export type CheckboxCardProps = {
   label: string
   description?: string
   checked?: boolean
   defaultChecked?: boolean
   onChange: (value: boolean) => void
   disabled?: boolean
+  modified?: boolean
+  width?: number
 }
 
 /**
@@ -16,7 +18,7 @@ type CheckboxCardProps = {
  * Does not contain indeterminate state, as that is not its purpose.
  */
 export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, CheckboxCardProps>(
-  ({ checked = false, defaultChecked, label, description, disabled, onChange }, ref) => {
+  ({ checked = false, defaultChecked, label, description, disabled, modified, onChange }, ref) => {
     const [isChecked, setIsChecked] = useState(defaultChecked ?? checked)
 
     useEffect(() => {
@@ -32,17 +34,9 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
     }
 
     return (
-      <Checkbox.Card className={classes.root} checked={isChecked} onClick={() => handleChange(!isChecked)} disabled={disabled}>
+      <Checkbox.Card mod={{ modified }} className={classes.root} checked={isChecked} onClick={() => handleChange(!isChecked)} disabled={disabled}>
         <Group wrap="nowrap" align="center">
-          <Checkbox
-            ref={ref}
-            checked={isChecked}
-            onChange={(event) => {
-              console.log("CheckboxCard onChange event:", event)
-              handleChange(event.currentTarget.checked)
-            }}
-            disabled={disabled}
-          />
+          <Checkbox ref={ref} checked={isChecked} onChange={(event) => handleChange(event.currentTarget.checked)} disabled={disabled} />
           <div>
             <label htmlFor={name} className={classes.label}>
               {label}

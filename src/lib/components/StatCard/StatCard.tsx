@@ -9,6 +9,7 @@ export type StatCardProps = {
   icon?: FormpipeIcon
   onClick?: () => void
   secondaryText?: string
+  narrow?: boolean
 }
 
 /**
@@ -16,18 +17,8 @@ export type StatCardProps = {
  *  The primary action is called by clicking the card itself, which can also have an icon that appears in the top right.
  *  The secondary text is displayed below the main text.
  */
-export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText }) => (
-  <Card
-    w={"18rem"}
-    h={"8rem"}
-    p={"md"}
-    shadow={"xs"}
-    radius={"sm"}
-    className={classes.card}
-    classNames={classes}
-    onClick={onClick}
-    aria-label={"stat-card"}
-    data-clickable={!!onClick}>
+export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText, narrow = false }) => (
+  <Card w={narrow ? "18rem" : "22rem"} h={"8rem"} p={"md"} shadow={"xs"} radius={"sm"} onClick={onClick} aria-label={"stat-card"} data-clickable={!!onClick}>
     <Stack h="100%" justify={"space-between"} aria-roledescription={onClick ? "button" : "region"}>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Title order={2} className={classes.title}>
