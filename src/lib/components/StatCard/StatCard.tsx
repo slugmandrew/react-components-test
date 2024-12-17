@@ -18,7 +18,7 @@ export type StatCardProps = {
  */
 export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText }) => (
   <Card
-    w={"22rem"}
+    w={"18rem"}
     h={"8rem"}
     p={"md"}
     shadow={"xs"}
