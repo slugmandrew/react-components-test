@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, ReactNode } from "react"
-import { Group, Image, useMantineColorScheme } from "@mantine/core"
+import { Group, Image, useComputedColorScheme } from "@mantine/core"
 import FormpipeLogoLightMode from "../../../public/formpipe-symbol.svg"
 import FormpipeLogoDarkMode from "../../../public/formpipe-symbol-white.svg"
 
@@ -22,7 +22,7 @@ export type HeaderLogoProps = {
  * or passed title component
  */
 export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkModeSrc, title }) => {
-  const { colorScheme } = useMantineColorScheme()
+  const colorScheme = useComputedColorScheme()
 
   return (
     <>
