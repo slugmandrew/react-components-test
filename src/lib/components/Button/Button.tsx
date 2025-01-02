@@ -26,34 +26,23 @@ export type ButtonProps = AriaAttributes & {
  *
  * Standard controls such as `size`, `onClick` and `disabled` are also available.
  */
-export const Button: ForwardRefExoticComponent<ButtonProps> = forwardRef<HTMLButtonElement, ButtonProps>(({
-  variant = "filled",
-  size = "md",
-  leftIcon,
-  rightIcon,
-  onClick,
-  onMouseEnter,
-  disabled,
-  type = "button",
-  fullWidth,
-  loading,
-  children,
-  ...rest
-}, ref) => (
-  <MantineButton
-    ref={ref}
-    classNames={classes}
-    variant={variant}
-    size={size}
-    type={type}
-    leftSection={leftIcon && <Icon name={leftIcon} />}
-    rightSection={rightIcon && <Icon name={rightIcon} />}
-    onClick={onClick}
-    onMouseEnter={onMouseEnter}
-    disabled={disabled}
-    fullWidth={fullWidth}
-    loading={loading}
-    {...rest}>
-    {children}
-  </MantineButton>
-))
+export const Button: ForwardRefExoticComponent<ButtonProps> = forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ variant = "filled", size = "md", leftIcon, rightIcon, onClick, onMouseEnter, disabled, type = "button", fullWidth, loading, children, ...rest }, ref) => (
+    <MantineButton
+      ref={ref}
+      classNames={classes}
+      variant={variant}
+      size={size}
+      type={type}
+      leftSection={leftIcon && <Icon name={leftIcon} />}
+      rightSection={rightIcon && <Icon name={rightIcon} />}
+      onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      disabled={disabled}
+      fullWidth={fullWidth}
+      loading={loading}
+      {...rest}>
+      {children}
+    </MantineButton>
+  ),
+)

@@ -1,5 +1,37 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Mantine/Textarea Autosize smoke-test 1`] = `
+<div style="width: 300px;">
+  <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root"
+       data-size="sm"
+  >
+    <label class="c_0 m_1 mantine-InputWrapper-label mantine-Textarea-label"
+           data-size="sm"
+           for="mantine-1"
+           id="mantine-0"
+           style="--input-label-size: var(--mantine-font-size-sm);"
+    >
+      Formpipe Text Area
+    </label>
+    <div class="m_2 mantine-Input-wrapper mantine-Textarea-wrapper"
+         data-variant="default"
+         data-size="sm"
+         data-multiline="true"
+         style="--input-height: var(--input-height-sm); --input-fz: var(--mantine-font-size-sm); --input-padding-y: var(--input-padding-y-sm);"
+    >
+      <textarea class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-Textarea-input"
+                data-variant="default"
+                rows="1"
+                aria-invalid="false"
+                id="mantine-1"
+                style="height: 35px !important;"
+      >
+      </textarea>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`Mantine/Textarea Default smoke-test 1`] = `
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-Textarea-root">

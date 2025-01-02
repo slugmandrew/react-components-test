@@ -39,31 +39,39 @@ export type HeaderProps<T> = {
  * a title component - this would result in the light logo source being rendered in light mode and the title
  * fallback component being rendered in dark mode).
  */
-export const Header = <T,>({ logoLightModeSrc, logoDarkModeSrc, LinkComponent, linkPropName, logoLinkPath, title, rightSection, leftSection }: HeaderProps<T>) => (
+export const Header = <T,>({
+  logoLightModeSrc,
+  logoDarkModeSrc,
+  LinkComponent,
+  linkPropName,
+  logoLinkPath,
+  title,
+  rightSection,
+  leftSection,
+}: HeaderProps<T>) => (
   <Paper h="100%" bg={"light-dark(var(--mantine-color-white), var(--mantine-color-dark-9))"}>
     <Group h="100%" px="md" justify={"space-between"} wrap={"nowrap"}>
       <Group gap={5} h={"100%"} wrap={"nowrap"}>
         <HeaderBurgerButton />
         <LinkComponent
-          {...{ [linkPropName]: logoLinkPath } as T}
-          style={{ textDecoration: "none", color: "light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1))" }}
-        >
+          {...({ [linkPropName]: logoLinkPath } as T)}
+          style={{ textDecoration: "none", color: "light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1))" }}>
           <HeaderLogos logoLightModeSrc={logoLightModeSrc} logoDarkModeSrc={logoDarkModeSrc} title={title} />
         </LinkComponent>
-        {leftSection &&
+        {leftSection && (
           <Box pl={20} visibleFrom={"md"}>
             {leftSection}
           </Box>
-        }
+        )}
       </Group>
-      {rightSection &&
+      {rightSection && (
         <>
           <Box visibleFrom={"sm"} pr={20}>
             {rightSection}
           </Box>
           <HeaderMobilePopover rightSection={rightSection} />
         </>
-      }
+      )}
     </Group>
   </Paper>
 )

@@ -31,9 +31,9 @@ const meta = {
     onPdfLoadSuccess: {
       control: false,
       description: "PDF load success callback",
-    }
+    },
   },
-  render: (args, { loaded: { data } }) => <DocumentViewer {...args} data={(data ?? args.data) as Blob} />
+  render: (args, { loaded: { data } }) => <DocumentViewer {...args} data={(data ?? args.data) as Blob} />,
 } satisfies Meta<typeof DocumentViewer>
 
 export default meta
@@ -121,7 +121,6 @@ export const HTML: Story = {
   },
 }
 
-
 /**
  *  SVG story
  */
@@ -154,14 +153,14 @@ export const PNG: Story = {
     layout: "centered",
   },
   play: async ({ canvasElement }) => {
-  await performTests(canvasElement, false, false, false, true)
+    await performTests(canvasElement, false, false, false, true)
 
     /** Wait for transforms to finish (ensures consistent snapshot) */
     /** TODO - issue with Image Viewer Transform component results in inconsistent snapshots */
     // const imageViewer = await within(canvasElement).findByAltText("a preview of the document")
     // await expect(imageViewer.parentElement).toBeTruthy()
     // await expect(imageViewer.parentElement).toHaveAttribute("style", "transform: translate(47.5px, 205px) scale(1);")
-  }
+  },
 }
 
 /**
@@ -186,9 +185,8 @@ export const JPG: Story = {
     // const imageViewer = await within(canvasElement).findByAltText("a preview of the document")
     // await expect(imageViewer.parentElement).toBeTruthy()
     // await expect(imageViewer.parentElement).toHaveAttribute("style", "transform: translate(47.5px, 205px) scale(1);")
-  }
+  },
 }
-
 
 /**
  *  JPEG story
@@ -212,7 +210,7 @@ export const JPEG: Story = {
     // const imageViewer = await within(canvasElement).findByAltText("a preview of the document")
     // await expect(imageViewer.parentElement).toBeTruthy()
     // await expect(imageViewer.parentElement).toHaveAttribute("style", "transform: translate(47.5px, 205px) scale(1);")
-  }
+  },
 }
 
 /**
@@ -237,7 +235,7 @@ export const GIF: Story = {
     // const imageViewer = await within(canvasElement).findByAltText("a preview of the document")
     // await expect(imageViewer.parentElement).toBeTruthy()
     // await expect(imageViewer.parentElement).toHaveAttribute("style", "transform: translate(-390.5px, -108px) scale(1);")
-  }
+  },
 }
 
 /**
@@ -262,7 +260,7 @@ export const X_ICON: Story = {
     // const imageViewer = await within(canvasElement).findByAltText("a preview of the document")
     // await expect(imageViewer.parentElement).toBeTruthy()
     // await expect(imageViewer.parentElement).toHaveAttribute("style", "transform: translate(47.5px, 205px) scale(1);")
-  }
+  },
 }
 
 /**
@@ -279,7 +277,7 @@ export const BMP: Story = {
   ],
   play: async ({ canvasElement }) => {
     await performTests(canvasElement, false, true, false, false)
-  }
+  },
 }
 
 /**
@@ -296,7 +294,7 @@ export const TIFF: Story = {
   ],
   play: async ({ canvasElement }) => {
     await performTests(canvasElement, false, true, false, false)
-  }
+  },
 }
 
 /**
@@ -379,7 +377,7 @@ export const NarrowContainerHTML: Story = {
     // const iframe = await within(canvasElement).queryByTitle(`markup-viewer-iframe`)
     // await expect(iframe).toBeTruthy()
     // await expect(iframe).toHaveAttribute("height", "1028")
-  }
+  },
 }
 
 /**
@@ -426,7 +424,7 @@ const performTests = async (
     expect(await canvas.findByTestId("icon-minus", { exact: true })).toBeVisible()
     expect(await canvas.findByTestId("icon-plus", { exact: true })).toBeVisible()
     expect(await canvas.findByTestId("icon-magnifying-glass", { exact: true })).toBeVisible()
-    if(isNarrowContainer) {
+    if (isNarrowContainer) {
       expect(await canvas.queryByText("Original Size", { exact: true })).toBeFalsy()
     } else {
       expect(await canvas.findByText("Original Size", { exact: true })).toBeVisible()

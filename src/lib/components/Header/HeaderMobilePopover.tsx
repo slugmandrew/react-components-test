@@ -20,7 +20,7 @@ export const HeaderMobilePopover: FC<HeaderMobilePopoverProps> = ({ rightSection
   const [opened, { toggle, close }] = useDisclosure(false)
   const ref = useClickOutside(() => close())
 
-  return(
+  return (
     <Box hiddenFrom={"sm"}>
       <Popover opened={opened} position={"bottom"}>
         <Popover.Target>

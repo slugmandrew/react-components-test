@@ -1,12 +1,8 @@
-import {
-  NotificationData,
-  notifications, notificationsStore, useNotifications
-} from "@mantine/notifications"
+import { NotificationData, notifications, notificationsStore, useNotifications } from "@mantine/notifications"
 import { Progress, Stack, Text } from "@mantine/core"
 import { FormpipeNotification, FormpipeNotificationVariant } from "../../global/types"
 import { Icon } from "../components/Icon/Icon"
 import { useNotificationStorage } from "./useNotificationStorage"
-
 
 /**
  * Hook to show a basic toast notification at the top of the screen.
@@ -98,7 +94,6 @@ const useToast = () => {
 
     // Update or show based on presence of existing notification with same ID
     notificationCurrentlyShowing ? notifications.update(options) : notifications.show(options)
-
   }
 
   return { toast }
@@ -110,5 +105,3 @@ function iconName(variant: FormpipeNotificationVariant) {
 }
 
 export { useToast, iconName }
-
-

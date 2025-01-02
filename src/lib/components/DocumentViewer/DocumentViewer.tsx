@@ -74,21 +74,21 @@ const FloatingButtonPanel: FC<PropsWithChildren> = ({ children }) => <Box classN
 /**
  * Image controls component
  */
-const ImageControls: FC<{previewWidth: number}> = ({previewWidth}) => {
+const ImageControls: FC<{ previewWidth: number }> = ({ previewWidth }) => {
   const { zoomIn, zoomOut, resetTransform } = useControls()
   return (
     <FloatingButtonPanel>
       <Button onClick={() => zoomOut(0.2)} rightIcon={"minus"} variant="subtle" size={"xs"} />
-      {previewWidth > 300 &&
+      {previewWidth > 300 && (
         <Button onClick={() => resetTransform()} leftIcon={"magnifying-glass"} variant="subtle" size={"xs"}>
-            <span style={{ color: "var(--mantine-color-dark-9)", fontSize: "12px", fontWeight: 700}}>Original Size</span>
+          <span style={{ color: "var(--mantine-color-dark-9)", fontSize: "12px", fontWeight: 700 }}>Original Size</span>
         </Button>
-      }
-      {previewWidth <= 300 &&
+      )}
+      {previewWidth <= 300 && (
         <Button onClick={() => resetTransform()} variant="subtle" size={"xs"}>
           <Icon name={"magnifying-glass"} size={"sm"} />
         </Button>
-      }
+      )}
       <Button onClick={() => zoomIn(0.2)} leftIcon={"plus"} variant="subtle" size={"xs"} />
     </FloatingButtonPanel>
   )
@@ -208,12 +208,12 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
     onPdfLoadError
       ? onPdfLoadError(error)
       : toast({
-        id: `error-loading-pdf-${Date.now()}`,
-        variant: "error",
-        title: "Error loading PDF",
-        message: "An error occurred while loading the PDF",
-        timestamp: Date.now(),
-      })
+          id: `error-loading-pdf-${Date.now()}`,
+          variant: "error",
+          title: "Error loading PDF",
+          message: "An error occurred while loading the PDF",
+          timestamp: Date.now(),
+        })
   }
 
   // Helper function to convert image ArrayBuffers to object blobs
@@ -263,17 +263,29 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
               </Document>
             </div>
           )}
-          {pageCount > 0 && <FloatingButtonPanel>
-            <Group gap={0} mah={"30px"} align={"center"}>
-              <Button onClick={decrement} rightIcon={"arrow-left"} disabled={pageCount === 1 || pageNumber === 1} variant="subtle" size={"xs"} />
-              {previewWidth > 300 &&
-                <span style={{ color: "var(--mantine-color-dark-9)", height: "30px", fontSize: "12px", fontWeight: 700, lineHeight: "30px", display: "inline-block", width: "100px", textAlign: "center" }}>
-                  Page {pageNumber} of {pageCount}
-                </span>
-              }
-              <Button onClick={increment} leftIcon={"arrow-right"} disabled={pageNumber === pageCount} variant="subtle" size={"xs"} />
-            </Group>
-          </FloatingButtonPanel>}
+          {pageCount > 0 && (
+            <FloatingButtonPanel>
+              <Group gap={0} mah={"30px"} align={"center"}>
+                <Button onClick={decrement} rightIcon={"arrow-left"} disabled={pageCount === 1 || pageNumber === 1} variant="subtle" size={"xs"} />
+                {previewWidth > 300 && (
+                  <span
+                    style={{
+                      color: "var(--mantine-color-dark-9)",
+                      height: "30px",
+                      fontSize: "12px",
+                      fontWeight: 700,
+                      lineHeight: "30px",
+                      display: "inline-block",
+                      width: "100px",
+                      textAlign: "center",
+                    }}>
+                    Page {pageNumber} of {pageCount}
+                  </span>
+                )}
+                <Button onClick={increment} leftIcon={"arrow-right"} disabled={pageNumber === pageCount} variant="subtle" size={"xs"} />
+              </Group>
+            </FloatingButtonPanel>
+          )}
         </Flex>
       )}
       {/** If the file is HTML or SVG */}

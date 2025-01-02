@@ -22,10 +22,12 @@ type ActionIconProps = AriaAttributes & {
  * @param color The color of the icon. Defaults to "secondary"
  * @param variant The variant of the icon. Defaults to "outline"
  */
-export const ActionIcon: ForwardRefExoticComponent<ActionIconProps> = forwardRef<HTMLButtonElement, ActionIconProps>(({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, ...rest }, ref) => {
-  return (
-    <MantineActionIcon ref={ref} variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
-      <Icon size={"md"} name={icon} />
-    </MantineActionIcon>
-  )
-})
+export const ActionIcon: ForwardRefExoticComponent<ActionIconProps> = forwardRef<HTMLButtonElement, ActionIconProps>(
+  ({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, ...rest }, ref) => {
+    return (
+      <MantineActionIcon ref={ref} variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
+        <Icon size={"md"} name={icon} />
+      </MantineActionIcon>
+    )
+  },
+)
