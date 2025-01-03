@@ -1,12 +1,13 @@
 import { FC } from "react"
-import { Tooltip, useMantineColorScheme } from "@mantine/core"
+import { Tooltip, useComputedColorScheme, useMantineColorScheme } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 
 export const ColorSchemeToggle: FC = () => {
-  const { colorScheme, setColorScheme } = useMantineColorScheme()
+  const { setColorScheme } = useMantineColorScheme()
+  const colorScheme = useComputedColorScheme()
   const isLight = colorScheme === "light"
   return (
-    <Tooltip label={"Theme Mode"}>
+    <Tooltip label={`Switch to ${isLight ? "Dark" : "Light"} Mode`}>
       <ActionIcon
         variant="subtle"
         aria-label="Color Scheme Toggle"
