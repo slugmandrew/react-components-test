@@ -1,5 +1,5 @@
 import React, { FC, useState } from "react"
-import { Meta, StoryFn, StoryObj } from "@storybook/react"
+import { Meta, StoryContext, StoryFn, StoryObj } from "@storybook/react"
 import {
   ColumnDef,
   ColumnPinningState,
@@ -160,11 +160,15 @@ const meta = {
     },
   },
   decorators: [
-    (Story: StoryFn) => (
-      <Flex h={600} w={1000}>
+    (Story: StoryFn, context: StoryContext) => {
+      return context.args?.fullWidth ? (
         <Story />
-      </Flex>
-    ),
+      ) : (
+        <Flex h={600} w={1000}>
+          <Story />
+        </Flex>
+      );
+    }
   ],
 } satisfies Meta<typeof Table<Person>>
 
@@ -482,6 +486,24 @@ export const StickyHeader: Story = {
   },
 }
 
+export const FullWidth: Story = {
+  args: {
+    columns: allColumns,
+    data: allPeople,
+    fullWidth: true,
+    horizontalSpacing: "sm",
+    stickyHeader: true,
+    autoColumnWidth: true
+  },
+  decorators: [
+    (Story: StoryFn) => (
+      <Flex h={600} w={"100%"}>
+        <Story />
+      </Flex>
+    )
+  ]
+  
+}
 export const NotFullWidth: Story = {
   args: {
     columns: allColumns,

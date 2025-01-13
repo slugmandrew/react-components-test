@@ -36,5 +36,6 @@ const config: StorybookConfig = {
   docs: {
     defaultName: "Documentation",
   },
+  logLevel: 'none',
 }
 export default config

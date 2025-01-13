@@ -1,4 +1,4 @@
-import React, { CSSProperties, FC, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { CSSProperties, FC, ReactElement, useCallback, useEffect, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -199,15 +199,18 @@ export const Table = <T,>({
     setInitialRender(false)
   }, [])
 
+  // Magic number, but the autoColumn Width doesn't seem to take borders into account.
+  // This means that when a table is full width even when it fits completly into the container, it still scrolls horizontally by n*Borderwidth pixels
+  const rowBorder = 3
   // Every cell has some padding on either side, and we need to compensate for this when setting the width of the internal divs.
   // This is quality code and there's no way you can convince me otherwise.
   // prettier-ignore
   const cellPadding =
-    horizontalSpacing === "xs" ? 8 :
+    horizontalSpacing === "xs" ? 8  :
     horizontalSpacing === "sm" ? 16 :
     horizontalSpacing === "md" ? 32 :
     horizontalSpacing === "lg" ? 64 :
-    horizontalSpacing === "xl" ? 128 : 256
+    horizontalSpacing === "xl" ? 128 : 256 
 
   /**
    * Method to set the styles on each table cell. Takes care of pinning and also sets the width of the cell, which is different on first render.
@@ -233,7 +236,7 @@ export const Table = <T,>({
    */
   const getInternalDivStyles = useCallback((column: Column<T>, initialRender: boolean): CSSProperties => {
     return {
-      width: initialRender ? "max-content" : column.getSize() - cellPadding,
+      width: initialRender ? "max-content" : column.getSize() - (cellPadding + (autoColumnWidth ? rowBorder: 0)),
     }
   }, [])
 
@@ -396,6 +399,7 @@ type TableControlsProps = {
  */
 export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount = 0 }) => {
   const pageCount = fullResultCount ? Math.ceil(fullResultCount / pageSize) : 0
+  const startItem = pageIndex * pageSize + 1;
 
   const selectValues = Array.from({ length: pageCount }, (_, i) => `Page ${i + 1}`)
 
@@ -410,7 +414,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
   return (
     <Group align={"center"} justify={"space-between"}>
       <Group justify={"flex-start"} gap={"sm"}>
-        {pageCount && (
+        {pageCount != 0 && (
           <>
             <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
             <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
@@ -431,7 +435,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
       <Text>
         Showing{" "}
         <Text span fw={700}>
-          {Math.min(pageSize, fullResultCount)} of {fullResultCount}{" "}
+          {startItem}{"-"}{Math.min(startItem + pageSize - 1, fullResultCount)} of {fullResultCount}{" "}
         </Text>{" "}
         results
       </Text>
