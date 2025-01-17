@@ -228,6 +228,7 @@ export const Table = <T,>({
       /* On the initial render, we want to set max-content on the cell, and after that we just render the exact size */
       width: initialRender ? "max-content" : column.getSize(),
       zIndex: isPinned ? 1 : 0,
+      cursor: onRowClick ? "pointer" : "default"
     }
   }, [])
 
