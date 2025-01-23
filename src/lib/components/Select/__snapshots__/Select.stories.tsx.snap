@@ -16,7 +16,7 @@ exports[`Mantine/Select AlongsideButton smoke-test 1`] = `
            data-size="xs"
            data-pointer="true"
            data-with-right-section="true"
-           style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
+           style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: all;"
       >
         <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_4 mantine-Input-input mantine-Select-input"
                data-variant="default"
@@ -99,7 +99,6 @@ exports[`Mantine/Select Clearable smoke-test 1`] = `
     <div class="m_2 mantine-Input-wrapper mantine-Select-wrapper"
          data-variant="default"
          data-pointer="true"
-         data-with-right-section="true"
          style="--input-right-section-pointer-events: all;"
     >
       <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-Select-input"
@@ -114,7 +113,7 @@ exports[`Mantine/Select Clearable smoke-test 1`] = `
       <div data-position="right"
            class="c_4 c_5 m_4 mantine-Input-section mantine-Select-section"
       >
-        <button class="mantine-focus-auto mantine-active m_5 mantine-CloseButton-root m_6 mantine-UnstyledButton-root"
+        <button class="mantine-focus-auto mantine-active m_5 mantine-InputClearButton-root m_6 mantine-UnstyledButton-root"
                 data-variant="transparent"
                 data-size="sm"
                 type="button"
@@ -153,7 +152,7 @@ exports[`Mantine/Select Default smoke-test 1`] = `
          data-variant="default"
          data-pointer="true"
          data-with-right-section="true"
-         style="--input-right-section-pointer-events: none;"
+         style="--input-right-section-pointer-events: all;"
     >
       <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-Select-input"
              data-variant="default"
@@ -200,7 +199,7 @@ exports[`Mantine/Select GroupedOptions smoke-test 1`] = `
          data-variant="default"
          data-pointer="true"
          data-with-right-section="true"
-         style="--input-right-section-pointer-events: none;"
+         style="--input-right-section-pointer-events: all;"
     >
       <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-Select-input"
              data-variant="default"

@@ -12,7 +12,6 @@ exports[`Mantine/DateTimePicker Default smoke-test 1`] = `
     <div class="m_2 mantine-Input-wrapper mantine-DateTimePicker-wrapper"
          data-variant="default"
          data-multiline="true"
-         data-with-right-section="true"
          data-with-left-section="true"
          style="--input-left-section-pointer-events: none;"
     >
@@ -50,7 +49,7 @@ exports[`Mantine/DateTimePicker Default smoke-test 1`] = `
       <div data-position="right"
            class="c_1 m_3 mantine-Input-section mantine-DateTimePicker-section"
       >
-        <button class="mantine-focus-auto mantine-active m_6 mantine-CloseButton-root m_7 mantine-UnstyledButton-root"
+        <button class="mantine-focus-auto mantine-active m_6 mantine-InputClearButton-root m_7 mantine-UnstyledButton-root"
                 data-variant="transparent"
                 data-size="sm"
                 type="button"

@@ -8,7 +8,7 @@ exports[`Mantine/SegmentedControl Default smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 61.125px; height: 40.7969px;"
         data-initialized="true"
   >
   </span>
@@ -76,7 +76,7 @@ exports[`Mantine/SegmentedControl Disabled smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 61.125px; height: 40.7969px;"
         data-initialized="true"
   >
   </span>
@@ -148,7 +148,7 @@ exports[`Mantine/SegmentedControl ExtraLarge smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-xl); --sc-font-size: var(--mantine-font-size-xl);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 80.9062px; height: 57px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 80.9062px; height: 57px;"
         data-initialized="true"
   >
   </span>
@@ -215,7 +215,7 @@ exports[`Mantine/SegmentedControl ExtraSmall smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-xs); --sc-font-size: var(--mantine-font-size-xs);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 37.3438px; height: 26.5938px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 37.3438px; height: 26.5938px;"
         data-initialized="true"
   >
   </span>
@@ -283,7 +283,7 @@ exports[`Mantine/SegmentedControl FullWidth smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 405.328px; height: 40.7969px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 405.328px; height: 40.7969px;"
         data-initialized="true"
   >
   </span>
@@ -350,7 +350,7 @@ exports[`Mantine/SegmentedControl Large smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-lg); --sc-font-size: var(--mantine-font-size-lg);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 69.0156px; height: 47.8906px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 69.0156px; height: 47.8906px;"
         data-initialized="true"
   >
   </span>
@@ -417,7 +417,7 @@ exports[`Mantine/SegmentedControl Medium smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 61.125px; height: 40.7969px;"
         data-initialized="true"
   >
   </span>
@@ -484,7 +484,7 @@ exports[`Mantine/SegmentedControl PartlyDisabled smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 61.125px; height: 40.7969px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 61.125px; height: 40.7969px;"
         data-initialized="true"
   >
   </span>
@@ -555,7 +555,7 @@ exports[`Mantine/SegmentedControl Small smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-sm); --sc-font-size: var(--mantine-font-size-sm);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 49.2344px; height: 33.6875px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 49.2344px; height: 33.6875px;"
         data-initialized="true"
   >
   </span>
@@ -623,7 +623,7 @@ exports[`Mantine/SegmentedControl Vertical smoke-test 1`] = `
      style="--sc-shadow: var(--mantine-shadow-xs); --sc-padding: var(--sc-padding-md); --sc-font-size: var(--mantine-font-size-md);"
 >
   <span class="c_1 m_1 mantine-SegmentedControl-indicator m_2 mantine-FloatingIndicator-root"
-        style="--transition-duration: var(--sc-transition-duration); transform: translateY(0px) translateX(0px); width: 72.9688px; height: 40.7969px;"
+        style="--transition-duration: var(--sc-transition-duration); transform: translateY(-1px) translateX(-1px); width: 72.9688px; height: 40.7969px;"
         data-initialized="true"
   >
   </span>

@@ -1129,7 +1129,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                  data-variant="default"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-right-section-pointer-events: none;"
+                 style="--input-right-section-pointer-events: all;"
             >
               <input class="c_3 c_4 c_5 c_6 c_4 c_5 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="default"
@@ -1606,7 +1606,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                  data-variant="default"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-right-section-pointer-events: none;"
+                 style="--input-right-section-pointer-events: all;"
             >
               <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_9 mantine-Input-input mantine-Select-input"
                      data-variant="default"

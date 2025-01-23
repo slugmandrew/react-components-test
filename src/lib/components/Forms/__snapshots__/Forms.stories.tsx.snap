@@ -559,7 +559,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
                 aria-invalid="false"
                 id="mantine-20"
         >
-          <span class="m_27 mantine-InputPlaceholder-placeholder">
+          <span class="m_27 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
             Select file
           </span>
         </button>
@@ -582,7 +582,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
            data-variant="outline"
            data-pointer="true"
            data-with-right-section="true"
-           style="--input-right-section-pointer-events: none;"
+           style="--input-right-section-pointer-events: all;"
       >
         <input class="c_3 c_4 c_5 c_10 c_4 c_5 m_15 mantine-Input-input mantine-Select-input"
                data-variant="outline"
@@ -631,8 +631,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
            data-variant="outline"
            data-pointer="true"
            data-multiline="true"
-           data-with-right-section="true"
-           style="--input-right-section-pointer-events: none;"
+           style="--input-right-section-pointer-events: all;"
       >
         <div class="c_3 c_4 c_5 c_10 c_4 c_5 m_15 mantine-Input-input mantine-MultiSelect-input"
              data-variant="outline"
@@ -648,7 +647,6 @@ exports[`Examples/Forms Default smoke-test 1`] = `
                    aria-invalid="false"
                    type="text"
                    value
-                   aria-controls="mantine-39"
             >
           </div>
         </div>

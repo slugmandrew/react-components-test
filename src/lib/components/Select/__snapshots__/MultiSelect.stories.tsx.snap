@@ -17,7 +17,7 @@ exports[`Mantine/MultiSelect AlongsideButton smoke-test 1`] = `
            data-pointer="true"
            data-multiline="true"
            data-with-right-section="true"
-           style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-padding-y: var(--input-padding-y-xs); --input-right-section-pointer-events: none;"
+           style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-padding-y: var(--input-padding-y-xs); --input-right-section-pointer-events: all;"
       >
         <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_4 mantine-Input-input mantine-MultiSelect-input"
              data-variant="default"
@@ -112,8 +112,7 @@ exports[`Mantine/MultiSelect Clearable smoke-test 1`] = `
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
-         data-with-right-section="true"
-         style="--input-right-section-pointer-events: none;"
+         style="--input-right-section-pointer-events: all;"
     >
       <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-MultiSelect-input"
            data-variant="default"
@@ -167,7 +166,7 @@ exports[`Mantine/MultiSelect Default smoke-test 1`] = `
          data-pointer="true"
          data-multiline="true"
          data-with-right-section="true"
-         style="--input-right-section-pointer-events: none;"
+         style="--input-right-section-pointer-events: all;"
     >
       <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-MultiSelect-input"
            data-variant="default"
@@ -183,7 +182,6 @@ exports[`Mantine/MultiSelect Default smoke-test 1`] = `
                  aria-invalid="false"
                  type="text"
                  value
-                 aria-controls="mantine-1"
           >
         </div>
       </div>
@@ -224,7 +222,7 @@ exports[`Mantine/MultiSelect GroupedOptdions smoke-test 1`] = `
          data-pointer="true"
          data-multiline="true"
          data-with-right-section="true"
-         style="--input-right-section-pointer-events: none;"
+         style="--input-right-section-pointer-events: all;"
     >
       <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-MultiSelect-input"
            data-variant="default"

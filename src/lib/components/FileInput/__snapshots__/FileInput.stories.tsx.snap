@@ -40,7 +40,7 @@ exports[`Mantine/FileInput Default smoke-test 1`] = `
               aria-invalid="false"
               id="mantine-1"
       >
-        <span class="m_5 mantine-InputPlaceholder-placeholder">
+        <span class="m_5 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Select file
         </span>
       </button>
@@ -95,7 +95,7 @@ exports[`Mantine/FileInput Disabled smoke-test 1`] = `
               aria-invalid="false"
               id="mantine-1"
       >
-        <span class="m_5 mantine-InputPlaceholder-placeholder">
+        <span class="m_5 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Select file
         </span>
       </button>
@@ -147,7 +147,7 @@ exports[`Mantine/FileInput Error smoke-test 1`] = `
               aria-describedby="mantine-1"
               id="mantine-0"
       >
-        <span class="m_4 mantine-InputPlaceholder-placeholder">
+        <span class="m_4 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Test placeholder...
         </span>
       </button>
@@ -198,7 +198,7 @@ exports[`Mantine/FileInput Placeholder smoke-test 1`] = `
               aria-invalid="false"
               id="mantine-0"
       >
-        <span class="m_4 mantine-InputPlaceholder-placeholder">
+        <span class="m_4 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Test placeholder...
         </span>
       </button>
@@ -251,7 +251,7 @@ exports[`Mantine/FileInput WithDescription smoke-test 1`] = `
               aria-describedby="mantine-0"
               id="mantine-1"
       >
-        <span class="m_5 mantine-InputPlaceholder-placeholder">
+        <span class="m_5 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Test placeholder...
         </span>
       </button>
@@ -303,7 +303,7 @@ exports[`Mantine/FileInput WithLabel smoke-test 1`] = `
               aria-invalid="false"
               id="mantine-1"
       >
-        <span class="m_5 mantine-InputPlaceholder-placeholder">
+        <span class="m_5 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Test placeholder...
         </span>
       </button>
@@ -362,7 +362,7 @@ exports[`Mantine/FileInput WithLabelAndDescription smoke-test 1`] = `
               aria-describedby="mantine-1"
               id="mantine-2"
       >
-        <span class="m_6 mantine-InputPlaceholder-placeholder">
+        <span class="m_6 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Test placeholder...
         </span>
       </button>
@@ -425,7 +425,7 @@ exports[`Mantine/FileInput WithLabelAndDescriptionAndError smoke-test 1`] = `
               aria-describedby="mantine-3 mantine-1"
               id="mantine-2"
       >
-        <span class="m_6 mantine-InputPlaceholder-placeholder">
+        <span class="m_6 mantine-InputPlaceholder-placeholder mantine-FileInput-placeholder">
           Test placeholder...
         </span>
       </button>

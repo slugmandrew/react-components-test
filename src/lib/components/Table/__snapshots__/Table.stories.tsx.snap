@@ -25770,7 +25770,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: all;"
             >
               <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
@@ -25782,7 +25782,6 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                      aria-invalid="false"
                      id="mantine-6"
                      value="Page 1"
-                     aria-controls="mantine-7"
               >
               <div data-position="right"
                    class="c_17 c_18 m_25 mantine-Input-section mantine-Select-section"
@@ -32926,7 +32925,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: all;"
             >
               <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
@@ -32938,7 +32937,6 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                      aria-invalid="false"
                      id="mantine-0"
                      value="Page 1"
-                     aria-controls="mantine-1"
               >
               <div data-position="right"
                    class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
@@ -33683,7 +33681,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: all;"
             >
               <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
@@ -33695,7 +33693,6 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                      aria-invalid="false"
                      id="mantine-0"
                      value="Page 1"
-                     aria-controls="mantine-1"
               >
               <div data-position="right"
                    class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
