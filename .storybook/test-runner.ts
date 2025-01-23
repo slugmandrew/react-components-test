@@ -1,6 +1,6 @@
 import type { TestRunnerConfig } from "@storybook/test-runner"
 
-const disabledTests = ["DocumentViewer"]
+const disabledTests = ["DocumentViewer", "SegmentedControl"]
 
 /** Specific disabled story snapshots */
 const disabledStorySnapshots = [

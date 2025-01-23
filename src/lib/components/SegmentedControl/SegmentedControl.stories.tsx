@@ -46,11 +46,11 @@ export const FullWidth: Story = {
   },
 }
 
-export const Disabled: Story = {
-  args: {
-    disabled: true,
-  },
-}
+ export const Disabled: Story = {
+   args: {
+     disabled: true,
+   },
+ }
 
 export const PartlyDisabled: Story = {
   args: {

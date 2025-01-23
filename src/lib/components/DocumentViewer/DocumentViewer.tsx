@@ -159,7 +159,7 @@ export const MarkupViewer: FC<{ blob: Blob; contentType: string; previewWidth: s
  * Document Viewer component used for rendering document/image files of various types.
  *
  * Note: It is expected that a **local** copy of the **pdf "worker" file** required by react-pdf is
- * located at: **"/static/js/pdf.worker.min.js"**, in the consuming project. If this is not the location of
+ * located at: **"/static/js/pdf.worker.min.mjs"**, in the consuming project. If this is not the location of
  * the worker source file, then the **"pdfWorkerSrcPath"** parameter must be overridden in the global library
  * configuration with the correct source path location.
  */

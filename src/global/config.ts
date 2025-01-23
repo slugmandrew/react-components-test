@@ -17,7 +17,7 @@ export type ConfigProps = {
  * Default library configuration
  */
 export const defaultConfig: ConfigProps = {
-  pdfWorkerSrcPath: "/static/js/pdf.worker.min.js",
+  pdfWorkerSrcPath: "/static/js/pdf.worker.min.mjs",
 }
 
 /**
