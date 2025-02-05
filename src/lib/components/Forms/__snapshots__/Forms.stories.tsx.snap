@@ -906,6 +906,7 @@ exports[`Examples/Forms Default smoke-test 1`] = `
     <button class="mantine-focus-auto c_17 c_4 m_36 mantine-CheckboxCard-card m_19 mantine-UnstyledButton-root"
             data-with-border="true"
             type="button"
+            aria-label="Checkbox Card-CheckboxCard"
             role="checkbox"
             aria-checked="false"
             style="--card-radius: var(--mantine-radius-default);"

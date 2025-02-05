@@ -34,9 +34,15 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
     }
 
     return (
-      <Checkbox.Card mod={{ modified }} className={classes.root} checked={isChecked} onClick={() => handleChange(!isChecked)} disabled={disabled}>
+      <Checkbox.Card
+        mod={{ modified }}
+        className={classes.root}
+        checked={isChecked}
+        onClick={() => handleChange(!isChecked)}
+        disabled={disabled}
+        aria-label={name}>
         <Group wrap="nowrap" align="center">
-          <Checkbox ref={ref} checked={isChecked} onChange={(event) => handleChange(event.currentTarget.checked)} disabled={disabled} />
+          <Checkbox ref={ref} checked={isChecked} onChange={() => handleChange(!isChecked)} disabled={disabled} onClick={() => handleChange(!isChecked)} />
           <div>
             <label htmlFor={name} className={classes.label}>
               {label}
