@@ -29,11 +29,30 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
+<<<<<<< HEAD
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
+=======
+>>>>>>> a5b4e2e (added width param to header logo image component to fix missing log in Firefox)
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
           <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
@@ -41,7 +60,11 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
         </a>
@@ -239,7 +262,30 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+<<<<<<< HEAD
+            >
+            <h4 class="m_6 mantine-Title-root"
+                data-order="4"
+                style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size); margin-top: calc(0.1875rem * var(--mantine-scale));"
+            >
+              Lasernet.components
+            </h4>
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+=======
+>>>>>>> a5b4e2e (added width param to header logo image component to fix missing log in Firefox)
+            >
+            <h4 class="m_6 mantine-Title-root"
+                data-order="4"
+                style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size); margin-top: calc(0.1875rem * var(--mantine-scale));"
+            >
+              Lasernet.components
+            </h4>
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
             >
             <h4 class="m_6 mantine-Title-root"
                 data-order="4"
@@ -253,8 +299,14 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
             >
+            <h4 class="m_6 mantine-Title-root"
+                data-order="4"
+                style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size); margin-top: calc(0.1875rem * var(--mantine-scale));"
+            >
+              Lasernet.components
+            </h4>
           </div>
         </a>
         <div class="mantine-visible-from-md"
@@ -451,11 +503,30 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
+<<<<<<< HEAD
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
+=======
+>>>>>>> a5b4e2e (added width param to header logo image component to fix missing log in Firefox)
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
           <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
@@ -463,7 +534,11 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
         </a>
@@ -552,11 +627,30 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
             >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: 0rem; height: calc(1.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
+<<<<<<< HEAD
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
+=======
+>>>>>>> a5b4e2e (added width param to header logo image component to fix missing log in Firefox)
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
           <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
@@ -564,7 +658,11 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
           >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); height: calc(3.125rem * var(--mantine-scale));"
+                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
+            >
+            <img class="m_5 mantine-Image-root"
+                 src="snapshotSrcPathPlaceholder"
+                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
           </div>
         </a>

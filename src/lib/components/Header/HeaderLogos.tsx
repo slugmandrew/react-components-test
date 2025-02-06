@@ -28,13 +28,67 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkMod
     <>
       {/** Desktop */}
       <Group gap={5} wrap={"nowrap"} visibleFrom={"sm"} style={{ cursor: "pointer" }}>
-        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} fit={"contain"} />
-        {logoLightModeSrc && colorScheme === "light" ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} /> : colorScheme === "light" ? title : null}
-        {logoDarkModeSrc && colorScheme === "dark" ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} /> : colorScheme === "dark" ? title : null}
+        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
+        {logoLightModeSrc && colorScheme === "light" ? (
+          <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} />
+        ) : colorScheme === "light" ? (
+          title
+        ) : null}
+        {logoDarkModeSrc && colorScheme === "dark" ? (
+          <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} />
+        ) : colorScheme === "dark" ? (
+          title
+        ) : null}
+<<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7ec3b33 (changed hardcoded widths to use auto)
+        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
+        {logoLightModeSrc && colorScheme === "light" ? (
+          <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} />
+        ) : colorScheme === "light" ? (
+          title
+        ) : null}
+        {logoDarkModeSrc && colorScheme === "dark" ? (
+          <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} />
+        ) : colorScheme === "dark" ? (
+          title
+        ) : null}
+<<<<<<< HEAD
+=======
+>>>>>>> a5b4e2e (added width param to header logo image component to fix missing log in Firefox)
+=======
+>>>>>>> 7ec3b33 (changed hardcoded widths to use auto)
       </Group>
       {/** Mobile */}
       <Group gap={5} wrap={"nowrap"} hiddenFrom={"sm"}>
-        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} fit={"contain"} />
+        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
+        {logoLightModeSrc && colorScheme === "light" ? (
+<<<<<<< HEAD
+<<<<<<< HEAD
+          <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} />
+=======
+          <Image p={0} src={logoLightModeSrc} fit={"contain"} w={"auto"} h={18} />
+>>>>>>> a5b4e2e (added width param to header logo image component to fix missing log in Firefox)
+=======
+          <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} />
+>>>>>>> 7ec3b33 (changed hardcoded widths to use auto)
+        ) : colorScheme === "light" ? (
+          title
+        ) : null}
+        {logoDarkModeSrc && colorScheme === "dark" ? (
+<<<<<<< HEAD
+<<<<<<< HEAD
+          <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} />
+=======
+          <Image p={0} src={logoDarkModeSrc} fit={"contain"} w={"auto"} h={18} />
+>>>>>>> a5b4e2e (added width param to header logo image component to fix missing log in Firefox)
+=======
+          <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} />
+>>>>>>> 7ec3b33 (changed hardcoded widths to use auto)
+        ) : colorScheme === "dark" ? (
+          title
+        ) : null}
       </Group>
     </>
   )
