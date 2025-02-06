@@ -5,8 +5,7 @@ import DOMPurify from "dompurify"
 import { Box, Flex, Group } from "@mantine/core"
 import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
-import { useToast } from "../../hooks/useToast"
-import { config } from "../../../global/config"
+import { useToast } from "../../hooks/useToast"          
 import { readFileAsText } from "../../../utils/files"
 import classes from "./DocumentViewer.module.css"
 
@@ -171,7 +170,8 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
    * source path location from the default shared-components library configuration
    * @see https://github.com/wojtekmaj/react-pdf/blob/v5.2.0/README.md#standard-browserify-and-others (ES6 module reference breaks Jest)
    */
-  pdfjs.GlobalWorkerOptions.workerSrc = config.getConfig().pdfWorkerSrcPath
+  console.log("Shared components config overrides applied")
+  pdfjs.GlobalWorkerOptions.workerSrc = "/static/js/pdf.worker.min.mjs"
 
   // PDF Controls
   const [pageCount, setPageCount] = useState<number>(0)
