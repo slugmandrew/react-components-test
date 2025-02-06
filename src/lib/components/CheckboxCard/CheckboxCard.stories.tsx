@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/CheckboxCard"
-import { Flex } from "@mantine/core"
+import { Flex, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
 
@@ -33,7 +33,12 @@ type Story = StoryObj<typeof meta>
 
 const CheckboxCardWithState: FC<CheckboxCardProps> = (args) => {
   const [checked, setChecked] = useState(args.checked)
-  return <CheckboxCard {...args} checked={checked} onChange={setChecked} modified={args.modified ?? checked !== args.checked} />
+  return (
+    <Stack>
+      <CheckboxCard {...args} checked={checked} onChange={setChecked} modified={args.modified ?? checked !== args.checked} />
+      {checked ? "Checked" : "Unchecked"}
+    </Stack>
+  )
 }
 
 export const Default: Story = {}
