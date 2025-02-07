@@ -1,6 +1,14 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/CheckboxCard Checked smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -76,6 +84,14 @@ exports[`Formpipe/CheckboxCard Checked smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard Default smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -148,6 +164,14 @@ exports[`Formpipe/CheckboxCard Default smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard DisabledFalse smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -220,6 +244,14 @@ exports[`Formpipe/CheckboxCard DisabledFalse smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard DisabledTrue smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -296,6 +328,14 @@ exports[`Formpipe/CheckboxCard DisabledTrue smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard DisabledUndefined smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -368,6 +408,14 @@ exports[`Formpipe/CheckboxCard DisabledUndefined smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard ExternalChecked smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -443,6 +491,14 @@ exports[`Formpipe/CheckboxCard ExternalChecked smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard ExternalCheckedWithCustomIcon smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -518,6 +574,14 @@ exports[`Formpipe/CheckboxCard ExternalCheckedWithCustomIcon smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard InsideGroup smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Group-root"
      style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; width: calc(61rem * var(--mantine-scale));"
 >
@@ -637,6 +701,14 @@ exports[`Formpipe/CheckboxCard InsideGroup smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard InsideStack smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(20rem * var(--mantine-scale));"
 >
@@ -761,6 +833,14 @@ exports[`Formpipe/CheckboxCard InsideStack smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard InsideStackWide smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(50rem * var(--mantine-scale));"
 >
@@ -885,6 +965,14 @@ exports[`Formpipe/CheckboxCard InsideStackWide smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard ModifiedFalse smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -961,6 +1049,14 @@ exports[`Formpipe/CheckboxCard ModifiedFalse smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard ModifiedTrue smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -1038,6 +1134,14 @@ exports[`Formpipe/CheckboxCard ModifiedTrue smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard ModifiedUndefined smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -1114,6 +1218,14 @@ exports[`Formpipe/CheckboxCard ModifiedUndefined smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard Unchecked smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -1186,6 +1298,14 @@ exports[`Formpipe/CheckboxCard Unchecked smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard WithDescription smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
@@ -1259,6 +1379,14 @@ exports[`Formpipe/CheckboxCard WithDescription smoke-test 1`] = `
 `;
 
 exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >

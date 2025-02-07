@@ -1,6 +1,14 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class="m_0 mantine-SimpleGrid-root __m__-0">
   <div class>
     <svg aria-hidden="true"
@@ -2148,6 +2156,14 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Icon Clickable play-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"
@@ -2166,6 +2182,14 @@ exports[`Formpipe/Icon Clickable play-test 1`] = `
 `;
 
 exports[`Formpipe/Icon Default smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"
@@ -2184,6 +2208,14 @@ exports[`Formpipe/Icon Default smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Icon Large smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"
@@ -2202,6 +2234,14 @@ exports[`Formpipe/Icon Large smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Icon Small smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <svg aria-hidden="true"
      focusable="false"
      data-prefix="fasr"

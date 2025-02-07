@@ -1,6 +1,14 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/Header Default smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class
      style="overflow: hidden; width: 100%; height: calc(4.0625rem * var(--mantine-scale));"
 >
@@ -211,6 +219,14 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class
      style="overflow: hidden; width: 100%; height: calc(4.0625rem * var(--mantine-scale));"
 >
@@ -423,6 +439,14 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class
      style="overflow: hidden; width: 100%; height: calc(4.0625rem * var(--mantine-scale));"
 >
@@ -524,6 +548,14 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div class
      style="overflow: hidden; width: 100%; height: calc(4.0625rem * var(--mantine-scale));"
 >

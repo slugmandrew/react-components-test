@@ -1,6 +1,14 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Mantine/TimeInput Default smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-TimeInput-label"
@@ -45,6 +53,14 @@ exports[`Mantine/TimeInput Default smoke-test 1`] = `
 `;
 
 exports[`Mantine/TimeInput Disabled smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-TimeInput-label"
@@ -92,6 +108,14 @@ exports[`Mantine/TimeInput Disabled smoke-test 1`] = `
 `;
 
 exports[`Mantine/TimeInput Error smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root"
        data-error="true"
@@ -142,6 +166,14 @@ exports[`Mantine/TimeInput Error smoke-test 1`] = `
 `;
 
 exports[`Mantine/TimeInput Placeholder smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root">
     <div class="m_1 mantine-Input-wrapper mantine-TimeInput-wrapper"
@@ -181,6 +213,14 @@ exports[`Mantine/TimeInput Placeholder smoke-test 1`] = `
 `;
 
 exports[`Mantine/TimeInput WithDescription smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root">
     <p class="c_0 m_1 mantine-InputWrapper-description mantine-TimeInput-description"
@@ -226,6 +266,14 @@ exports[`Mantine/TimeInput WithDescription smoke-test 1`] = `
 `;
 
 exports[`Mantine/TimeInput WithLabel smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-TimeInput-label"
@@ -270,6 +318,14 @@ exports[`Mantine/TimeInput WithLabel smoke-test 1`] = `
 `;
 
 exports[`Mantine/TimeInput WithLabelAndDescription smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-TimeInput-label"
@@ -321,6 +377,14 @@ exports[`Mantine/TimeInput WithLabelAndDescription smoke-test 1`] = `
 `;
 
 exports[`Mantine/TimeInput WithLabelAndDescriptionAndError smoke-test 1`] = `
+<script data-mantine-script="true">
+  try {
+  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
+  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
+  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
+} catch (e) {}
+</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TimeInput-root"
        data-error="true"
