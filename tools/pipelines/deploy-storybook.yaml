@@ -1,0 +1,25 @@
+trigger:
+  branches:
+    include:
+      - master  # Runs pipeline when merging to master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+stages:
+  - stage: deploy_storybook
+    displayName: Deploy Storybook
+    jobs:
+      - job: build_and_deploy
+        displayName: Build & Deploy Storybook via Azure
+        steps:
+          - checkout: self
+
+          - task: AzureStaticWebApp@0
+            displayName: 'Build & Deploy Storybook'
+            inputs:
+              app_build_command: 'yarn build-storybook'
+              output_location: 'storybook-static'
+              skip_app_build: false
+              is_static_export: true
+              azure_static_web_apps_api_token: $(STORYBOOK_DEPLOYMENT_TOKEN)
