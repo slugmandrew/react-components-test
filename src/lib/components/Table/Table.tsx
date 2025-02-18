@@ -420,6 +420,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
             <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
             <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
             <Select
+              rightSectionPointerEvents="none"
               variant={"outline"}
               size={"xs"}
               value={`Page ${pageIndex + 1}`}

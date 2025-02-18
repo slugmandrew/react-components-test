@@ -25770,7 +25770,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: all;"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
               <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
@@ -32925,7 +32925,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: all;"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
               <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
@@ -33681,7 +33681,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
-                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: all;"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
               <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
