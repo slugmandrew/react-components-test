@@ -1064,7 +1064,6 @@ __metadata:
     "@fortawesome/fontawesome-svg-core": "npm:6.6.0"
     "@fortawesome/react-fontawesome": "npm:0.2.2"
     "@fortawesome/sharp-regular-svg-icons": "npm:6.6.0"
-    "@fortawesome/sharp-solid-svg-icons": "npm:6.6.0"
     "@mantine/code-highlight": "npm:7.16.0"
     "@mantine/core": "npm:7.16.0"
     "@mantine/dates": "npm:7.16.0"
@@ -1117,10 +1116,6 @@ __metadata:
     wouter: "npm:^3.3.5"
     zustand: "npm:4.5.5"
   peerDependencies:
-    "@fortawesome/fontawesome-pro": 6.6.0
-    "@fortawesome/fontawesome-svg-core": 6.6.0
-    "@fortawesome/react-fontawesome": 0.2.2
-    "@fortawesome/sharp-regular-svg-icons": 6.6.0
     "@mantine/code-highlight": 7.16.0
     "@mantine/core": 7.16.0
     "@mantine/dates": 7.16.0
@@ -1175,15 +1170,6 @@ __metadata:
   dependencies:
     "@fortawesome/fontawesome-common-types": "npm:6.6.0"
   checksum: d547ecebde683a6564487de9aba02fb042eede6ade03be06b6f3dc6d19aceca34071a6015eb758546bebf57d3db6e2a9f620be63d431c8cf8376d954ecde3137
-  languageName: node
-  linkType: hard
-
-"@fortawesome/sharp-solid-svg-icons@npm:6.6.0":
-  version: 6.6.0
-  resolution: "@fortawesome/sharp-solid-svg-icons@npm:6.6.0::__archiveUrl=https%3A%2F%2Fnpm.fontawesome.com%2F%40fortawesome%2Fsharp-solid-svg-icons%2F-%2F6.6.0%2Fsharp-solid-svg-icons-6.6.0.tgz"
-  dependencies:
-    "@fortawesome/fontawesome-common-types": "npm:6.6.0"
-  checksum: 067ee5966e2ce07c87d2beabdc329ce0e74c47348f169582b4f59a4b0019e5994fe7a37859466ca9b85111ed0f8eb15fe8965578513f6d930634dbc975d86b3e
   languageName: node
   linkType: hard
 
