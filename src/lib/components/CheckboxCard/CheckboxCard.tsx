@@ -35,6 +35,7 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
 
     return (
       <Checkbox.Card
+        h={"100%"}
         mod={{ modified }}
         className={classes.root}
         checked={isChecked}
