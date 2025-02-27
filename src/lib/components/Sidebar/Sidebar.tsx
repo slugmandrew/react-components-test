@@ -211,7 +211,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                       itemIcon: classes.itemIcon,
                     }}
                     w={mobileSidebarExpanded ? "100vw" : desktopSidebarExpanded ? "239px" : "65px"}
-                    data-active={bottomLinkItem.path === activePath}
+                    data-active={bottomLinkItem.path && activePath.includes(bottomLinkItem.path)}
                     data-testid={`${bottomLinkItem.label}-bottom-link-item`}>
                     {desktopSidebarExpanded || mobileSidebarExpanded ? bottomLinkItem.label : null}
                   </ListItem>

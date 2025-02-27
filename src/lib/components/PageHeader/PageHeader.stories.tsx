@@ -3,6 +3,7 @@ import { Meta, StoryObj } from "@storybook/react"
 import { Title } from "lib/components/Title/Title"
 import { Button } from "lib/components/Button/Button"
 import { fn } from "@storybook/test"
+import { TextInput } from "@mantine/core"
 
 type Story = StoryObj<typeof PageHeader>
 
@@ -16,7 +17,7 @@ export const Welcome: Story = {
     title: <Title highlight={"Ben"}>Welcome Ben, what would you like to do today?</Title>,
     description: "To get started use the options below.",
     rightSection: [
-      <Button size={"sm"} variant={"filled"} leftIcon={"plus"} onClick={fn()}>
+      <Button variant={"filled"} leftIcon={"plus"} onClick={fn()}>
         Upload
       </Button>,
     ],
@@ -35,13 +36,13 @@ export const UploadFiles8: Story = {
     title: <Title highlight={"Upload"}>Upload files (8)</Title>,
     description: "To get started use the options below.",
     rightSection: [
-      <Button size={"sm"} variant={"outline"} leftIcon={"plus"} onClick={fn()}>
+      <Button variant={"outline"} leftIcon={"plus"} onClick={fn()}>
         Add more
       </Button>,
-      <Button size={"sm"} variant={"outline"} leftIcon={"trash-can"} onClick={fn()}>
+      <Button variant={"outline"} leftIcon={"trash-can"} onClick={fn()}>
         Delete
       </Button>,
-      <Button size={"sm"} variant={"filled"} leftIcon={"arrow-up-from-bracket"} onClick={fn()}>
+      <Button variant={"filled"} leftIcon={"arrow-up-from-bracket"} onClick={fn()}>
         Upload files (8)
       </Button>,
     ],
@@ -52,16 +53,39 @@ export const NewSearch: Story = {
   args: {
     title: <Title highlight={"New"}>New search</Title>,
     leftSection: [
-      <Button size={"sm"} variant={"subtle"} onClick={fn()}>
+      <Button variant={"subtle"} onClick={fn()}>
         Edit name
       </Button>,
     ],
     rightSection: [
-      <Button size={"sm"} variant={"subtle"} onClick={fn()}>
+      <Button variant={"subtle"} onClick={fn()}>
         Cancel
       </Button>,
-      <Button size={"sm"} variant={"filled"} disabled onClick={fn()}>
+      <Button variant={"filled"} disabled onClick={fn()}>
         Create search
+      </Button>,
+    ],
+  },
+}
+
+export const ComplexPage: Story = {
+  args: {
+    title: <Title highlight={1}>Complex Page</Title>,
+    leftSection: [<TextInput placeholder={"Search"} />],
+    rightSection: [
+      <Button variant={"subtle"} onClick={fn()}>
+        Cancel
+      </Button>,
+      <Button variant={"filled"} disabled onClick={fn()}>
+        Create search
+      </Button>,
+    ],
+    hiddenSection: [
+      <Button variant={"outline"} onClick={fn()} leftIcon={"scalpel"}>
+        Advanced Feature
+      </Button>,
+      <Button variant={"outline"} onClick={fn()}>
+        Something rarely used but still important
       </Button>,
     ],
   },

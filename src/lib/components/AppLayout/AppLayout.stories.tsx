@@ -1,6 +1,6 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
-import { Group, List, Stack, Text, TextInput } from "@mantine/core"
+import { Group, List, Stack, Text, TextInput, Title as MantineTitle, UnstyledButton } from "@mantine/core"
 import { AppLayout } from "lib/components/AppLayout/AppLayout"
 import { PageHeader } from "../PageHeader/PageHeader"
 import { Title } from "../Title/Title"
@@ -22,6 +22,8 @@ import {
 } from "../../../storybook/mocks"
 import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
+import { SideDrawer } from "lib/main"
+import { useSideDrawer } from "lib/hooks/useSideDrawer"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -29,6 +31,23 @@ const MockFooter: FC = () => (
     <Text size={"xs"}>Test footer | software version: X.XX.XX</Text>
   </Group>
 )
+
+const ButtonWithSideDrawer: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("example")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer Button
+      </Button>
+      <SideDrawer title={"Side Drawer"} opened={opened} close={close}>
+        <Stack gap={"md"}>
+          <Text>Side Drawer Content</Text>
+          <UnstyledButton>Button</UnstyledButton>
+        </Stack>
+      </SideDrawer>
+    </>
+  )
+}
 
 /** Mock page content */
 const MockPage: FC = () => {
@@ -38,23 +57,41 @@ const MockPage: FC = () => {
     <Stack>
       <PageHeader
         title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
-        leftSection={[
-          <TextInput leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />,
-          <Button size={"sm"} variant={"subtle"}>
-            Edit
-          </Button>,
-        ]}
-        rightSection={[
-          <Button size={"sm"} variant={"outline"}>
-            Another Button
-          </Button>,
-          <Button size={"sm"} variant={"outline"}>
-            And Another Button
-          </Button>,
-          <Button size={"sm"}>Main Button</Button>,
-        ]}
+        leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />, ,]}
+        rightSection={[<ButtonWithSideDrawer />, <Button>Main Button</Button>]}
+        hiddenSection={[<Button variant={"subtle"}>And Another Button</Button>, <Button variant={"subtle"}>And Yet Another Button</Button>]}
       />
       <List>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
+        <List.Item>Content goes here</List.Item>
         <List.Item>Content goes here</List.Item>
         <List.Item>Content goes here</List.Item>
         <List.Item>Content goes here</List.Item>
@@ -104,10 +141,9 @@ const meta = {
             LinkComponent={MockLink}
             linkPropName={mockLinkPropName}
             logoLinkPath={"/home"}
-            logoLightModeSrc={MockLogoLightMode}
-            logoDarkModeSrc={MockLogoDarkMode}
+            title={<MantineTitle order={5}>Lasernet.archive</MantineTitle>}
             leftSection={<MockBreadcrumbs />}
-            rightSection={<MockHeaderActions />}
+            rightSection={MockHeaderActions}
           />
         ),
         MockHeaderSignIn: (
@@ -117,7 +153,7 @@ const meta = {
             logoLinkPath={"/home"}
             logoLightModeSrc={MockLogoLightMode}
             logoDarkModeSrc={MockLogoDarkMode}
-            rightSection={<MockHeaderSignIn />}
+            rightSection={MockHeaderSignIn}
           />
         ),
       },

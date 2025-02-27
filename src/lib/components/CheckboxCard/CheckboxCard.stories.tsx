@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/CheckboxCard"
-import { Flex, Stack } from "@mantine/core"
+import { Group, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
 
@@ -20,6 +20,7 @@ const meta = {
   },
   argTypes: {
     checked: { control: "boolean" },
+    modified: { control: "boolean" },
     label: { control: "text" },
     description: { control: "text" },
     disabled: { control: "boolean" },
@@ -35,8 +36,17 @@ const CheckboxCardWithState: FC<CheckboxCardProps> = (args) => {
   const [checked, setChecked] = useState(args.checked)
   return (
     <Stack>
-      <CheckboxCard {...args} checked={checked} onChange={setChecked} modified={args.modified ?? checked !== args.checked} />
-      {checked ? "Checked" : "Unchecked"}
+      <Group>
+        <CheckboxCard
+          {...args}
+          checked={checked}
+          externalChecked={args.externalChecked}
+          onChange={setChecked}
+          modified={args.modified ?? checked !== args.checked}
+        />
+      </Group>
+      <p>Checked? {checked ? "Yes" : "No"}</p>
+      <p>ExternalChecked? {args.externalChecked ? "Yes" : "No"}</p>
     </Stack>
   )
 }
@@ -85,13 +95,6 @@ export const WithLongDescription: Story = {
     label: "Formpipe Checkbox Card",
     description: "Formpipe Checkbox Card description example text and some more text to make it longer",
   },
-  decorators: [
-    (Story) => (
-      <Flex w={400}>
-        <Story />
-      </Flex>
-    ),
-  ],
 }
 
 export const ModifiedTrue: Story = {
@@ -101,13 +104,6 @@ export const ModifiedTrue: Story = {
     description: "This shows how a card can look when it's been modified, but not yet saved.",
     modified: true,
   },
-  decorators: [
-    (Story) => (
-      <Flex w={400}>
-        <Story />
-      </Flex>
-    ),
-  ],
 }
 
 export const ModifiedUndefined: Story = {
@@ -117,13 +113,6 @@ export const ModifiedUndefined: Story = {
     description: "This shows how a card can look when it's been modified, but not yet saved.",
     modified: undefined,
   },
-  decorators: [
-    (Story) => (
-      <Flex w={400}>
-        <Story />
-      </Flex>
-    ),
-  ],
 }
 
 export const ModifiedFalse: Story = {
@@ -133,11 +122,41 @@ export const ModifiedFalse: Story = {
     description: "This shows how a card can look when it's been modified, but not yet saved.",
     modified: false,
   },
-  decorators: [
-    (Story) => (
-      <Flex w={400}>
-        <Story />
-      </Flex>
-    ),
-  ],
+}
+
+export const ExternalChecked: Story = {
+  args: {
+    checked: false,
+    externalChecked: true,
+    label: "Formpipe Checkbox Card",
+    description: "Formpipe Checkbox Card description example text",
+  },
+}
+
+export const ExternalCheckedWithCustomIcon: Story = {
+  args: {
+    checked: false,
+    externalChecked: true,
+    externalCheckedIcon: "users",
+    label: "Formpipe Checkbox Card",
+    description: "Formpipe Checkbox Card description example text",
+  },
+}
+
+export const InsideGroup = () => {
+  return (
+    <Group w={"66rem"}>
+      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    </Group>
+  )
+}
+
+export const InsideStack = () => {
+  return (
+    <Stack w={600}>
+      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    </Stack>
+  )
 }

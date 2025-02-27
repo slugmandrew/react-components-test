@@ -20,8 +20,8 @@ type GlobalStore = {
   setCurrentUser: (userInfo: UserInfo) => void
   sidebarExpanded: boolean
   setSidebarExpanded: (expanded: boolean) => void
-  activeSidePanel: string
-  setActiveSidePanel: (panel: string) => void
+  activeSidePanel: string | undefined
+  setActiveSidePanel: (panel: string | undefined) => void
 }
 
 export const useGlobalStore = create<GlobalStore>((set) => ({
@@ -32,6 +32,9 @@ export const useGlobalStore = create<GlobalStore>((set) => ({
   sidebarExpanded: false,
   setSidebarExpanded: (expanded: boolean) => set(() => ({ sidebarExpanded: expanded })),
   // Side Panel
-  activeSidePanel: "none",
-  setActiveSidePanel: (panel: string) => set(() => ({ activeSidePanel: panel })),
+  activeSidePanel: undefined,
+  setActiveSidePanel: (panel: string | undefined) => {
+    console.log("Setting active side panel to:", panel)
+    set(() => ({ activeSidePanel: panel }))
+  },
 }))

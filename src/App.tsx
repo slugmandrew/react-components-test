@@ -1,9 +1,8 @@
 import { Header } from "lib/components/Header/Header"
 import { Link, LinkProps, useLocation } from "wouter"
-import { Group } from "@mantine/core"
 import { Routes } from "routes"
 import { Router } from "Router"
-import { AppLayout, Sidebar, FormpipeSidebarItem, NotificationDrawer } from "lib/main"
+import { ActionIcon, AppLayout, ColorSchemeToggle, FormpipeSidebarItem, NotificationDrawer, Sidebar } from "lib/main"
 import { AccountDrawer } from "./pages/AccountDrawer"
 
 /**
@@ -13,12 +12,12 @@ const sidebarItems: FormpipeSidebarItem[] = [
   {
     label: "Formpipe Components",
     path: Routes.FormpipeComponents,
-    icon: "shapes"
+    icon: "shapes",
   },
   {
     label: "Mantine Components",
     path: Routes.MantineComponents,
-    icon: "boxes-stacked"
+    icon: "boxes-stacked",
   },
   {
     label: "Notifications System",
@@ -27,8 +26,8 @@ const sidebarItems: FormpipeSidebarItem[] = [
   },
   {
     label: "System Settings",
-    icon: "gears"
-  }
+    icon: "gears",
+  },
 ]
 
 /**
@@ -44,14 +43,15 @@ function App() {
           linkPropName={"href"}
           logoLinkPath={Routes.FormpipeComponents}
           title={"Formpipe.components"}
-          rightSection={
-            <Group>
-              <NotificationDrawer />
-              <AccountDrawer />
-            </Group>}
-          />}
-      sidebar={<Sidebar<LinkProps> LinkComponent={Link} linkPropName={"href"} activePath={location} items={sidebarItems} />}
-    >
+          rightSection={[
+            <ColorSchemeToggle />,
+            <NotificationDrawer />,
+            <ActionIcon variant="subtle" icon="grid-round-2" onClick={() => {}} size="lg" />,
+            <AccountDrawer />,
+          ]}
+        />
+      }
+      sidebar={<Sidebar<LinkProps> LinkComponent={Link} linkPropName={"href"} activePath={location} items={sidebarItems} />}>
       <Router />
     </AppLayout>
   )
