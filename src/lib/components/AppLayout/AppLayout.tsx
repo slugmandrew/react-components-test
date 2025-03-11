@@ -26,7 +26,7 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
 
   return (
     <AppShell
-      header={{ height: { base: 45, sm: 65 } }}
+      header={{ height: { base: 45, xs: 65 } }}
       navbar={{
         width: { base: "100%", sm: desktopSidebarIsExpanded ? 300 : 60 },
         breakpoint: "sm",

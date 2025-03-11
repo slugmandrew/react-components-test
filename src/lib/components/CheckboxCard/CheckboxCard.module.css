@@ -1,14 +1,15 @@
 .root {
   composes: animate from "../../../global/animation.module.css";
-
   min-height: 5rem;
-  min-width: 20rem;
-  max-width: 40rem;
   padding: var(--mantine-spacing-lg);
-  flex-grow: 1;
+  flex-grow: 0;
   flex-basis: 30rem;
 
+  /* In stacked mode, card should take full width of a reasonably sized container */
   &[data-stacked] {
+    flex-grow: 1;
+    min-width: 20rem;
+    max-width: 50rem;
     flex-basis: auto;
   }
 

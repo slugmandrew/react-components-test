@@ -32871,6 +32871,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                   data-size="input-xs"
                   type="button"
                   aria-label="Go to first page"
+                  aria-describedby=":r42t:"
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-ActionIcon-icon">

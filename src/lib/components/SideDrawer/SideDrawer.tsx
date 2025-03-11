@@ -1,8 +1,8 @@
+import React, { FC, ReactNode } from "react"
 import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
-import React, { FC, ReactNode } from "react"
-import { useIsMobile } from "lib/hooks/useIsMobile"
-import { useLockBodyScroll } from "lib/hooks/useLockBodyScroll"
+import { useIsMobile } from "../../hooks/useIsMobile"
+import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 
 type SideDrawerProps = {
   title: string
@@ -32,8 +32,8 @@ export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMoun
     <Affix position={{ top: 0, right: 0 }}>
       <Transition mounted={opened} transition="slide-left" duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
-          <Paper className={classes.sidePanel} style={transitionStyles} mod={{ mobile: isMobile }}>
-            <Box h={65} className={classes.header}>
+          <Paper className={classes.sidePanel} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
+            <Box h={65} className={classes.header} data-testid={"side-drawer-header"}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 <Text pt={5} fz={"md"} fw={700}>
                   {title}
@@ -45,7 +45,9 @@ export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMoun
                 </Group>
               </Group>
             </Box>
-            <Stack p={isMobile ? "md" : "lg"}>{children}</Stack>
+            <Stack p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+              {children}
+            </Stack>
           </Paper>
         )}
       </Transition>

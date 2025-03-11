@@ -1,10 +1,10 @@
 import { useMediaQuery } from "@mantine/hooks"
+import { useMantineTheme } from "@mantine/core"
 
 /**
  * Hook to determine if the current screen size is mobile.
- *
- * Centralised so we can change the screen width for mobile in one place.
  */
 export const useIsMobile = () => {
-  return useMediaQuery("(max-width: 768px)")
+  const theme = useMantineTheme()
+  return useMediaQuery(`(max-width: ${theme.breakpoints.xs})`)
 }

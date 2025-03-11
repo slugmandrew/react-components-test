@@ -1,13 +1,14 @@
 "use client"
 
 import { ComponentType, Fragment, useEffect, useState } from "react"
-import { ScrollArea, List, ListItem, Collapse, Flex, Popover, Text, Tooltip, Divider, Stack, Group, useMantineTheme } from "@mantine/core"
-import { useMediaQuery } from "@mantine/hooks"
+import { Collapse, Divider, Flex, Group, List, ListItem, Popover, ScrollArea, Stack, Text, Tooltip, useMantineTheme } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { useDesktopSidebarExpandedStorage } from "../../hooks/useDesktopSidebarExpandedStorage"
 import { FormpipeSidebarItem } from "../../../global/types"
+import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
+import { useIsMobile } from "../../hooks/useIsMobile"
 import classes from "./Sidebar.module.css"
 
 /**
@@ -53,7 +54,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
   const [popoverOpen, setPopoverOpen] = useState<string>()
   const theme = useMantineTheme()
-  const isMobile = useMediaQuery(`(max-width: ${theme.breakpoints.xs})`)
+  const isMobile = useIsMobile()
+  useLockBodyScroll(mobileSidebarExpanded)
 
   /**
    * if there is a change in the active path, i.e. user has clicked a link, or device type, close
@@ -160,7 +162,11 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
               {/** Submenu list items, only rendered when sidebar is expanded */}
               {(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.length && (
                 <Collapse
-                  in={activePath === navItem.path || navItem.subItems.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))}
+                  in={
+                    isMobile ||
+                    activePath === navItem.path ||
+                    navItem.subItems.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))
+                  }
                   className={classes.subMenu}>
                   {navItem.subItems.map((subItem) => (
                     <LinkComponent key={subItem.path} {...({ [linkPropName]: subItem.path } as T)} style={{ textDecoration: "none" }}>

@@ -2,7 +2,7 @@ import { ComponentType, ReactNode } from "react"
 import { Box, Group, Paper } from "@mantine/core"
 import { HeaderBurgerButton } from "./HeaderBurgerButton"
 import { HeaderLogos } from "./HeaderLogos"
-import { useIsMobile } from "lib/hooks/useIsMobile"
+import { useIsMobile } from "../../hooks/useIsMobile"
 
 /**
  * Header props

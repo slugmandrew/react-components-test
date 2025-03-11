@@ -1,8 +1,10 @@
-import { ActionIcon, Card, Title, useGlobalStore } from "lib/main"
 import { FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
-import { Affix, Box, Divider, Flex, Group, Popover, Stack, Text, TitleProps, Transition } from "@mantine/core"
+import { Affix, Box, Card, Divider, Flex, Group, Popover, Stack, Text, TitleProps, Transition } from "@mantine/core"
 import { useWindowScroll } from "@mantine/hooks"
-import { useIsMobile } from "lib/hooks/useIsMobile"
+import { useIsMobile } from "../../hooks/useIsMobile"
+import { Title } from "../Title/Title"
+import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
 
 type PageHeaderProps = {
   // The title of the page, which must be a Formpipe Title component
@@ -34,8 +36,7 @@ export const PageHeader: FC<PageHeaderProps> = ({ description, ...rest }) => {
 
 const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, hiddenSection }) => {
   const [scroll, scrollTo] = useWindowScroll()
-
-  const { activeSidePanel } = useGlobalStore()
+  const { sidebarExpanded, activeSidePanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
   const prevScrollY = useRef(scroll.y)
   const [isScrollingUp, setIsScrollingUp] = useState(false)
@@ -48,6 +49,8 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, h
     }
     prevScrollY.current = scroll.y
   }, [scroll.y])
+
+  const mounted = (atTopOfPage || isScrollingUp) && !activeSidePanel && !sidebarExpanded
 
   return (
     <Stack gap={"xs"}>
@@ -69,10 +72,10 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, h
 
       {leftSection && <Stack>{leftSection}</Stack>}
       <Affix position={{ bottom: 0, right: 0 }} w={"100%"}>
-        <Transition transition="slide-up" mounted={(atTopOfPage || isScrollingUp) && !activeSidePanel} keepMounted>
+        <Transition transition="slide-up" mounted={mounted} keepMounted>
           {(transitionStyles) => (
             <Box style={transitionStyles}>
-              <Card width={"100%"}>
+              <Card w={"100%"} radius={0}>
                 <Flex gap={"sm"} direction={"column-reverse"}>
                   {rightSection}
                 </Flex>
