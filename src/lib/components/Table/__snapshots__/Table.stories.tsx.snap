@@ -25711,11 +25711,13 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
         <div class="m_9 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
+                  data-disabled="true"
                   type="button"
                   aria-label="Go to first page"
+                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_21 mantine-ActionIcon-icon">
@@ -25736,11 +25738,13 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
+                  data-disabled="true"
                   type="button"
                   aria-label="Go to previous page"
+                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_21 mantine-ActionIcon-icon">
@@ -32866,12 +32870,14 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
         <div class="m_10 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
                   aria-label="Go to first page"
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+                  data-disabled="true"
+                  disabled
           >
             <span class="m_13 mantine-ActionIcon-icon">
               <svg aria-hidden="true"
@@ -32891,11 +32897,13 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
                   type="button"
                   aria-label="Go to previous page"
+                  data-disabled="true"
+                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-ActionIcon-icon">
@@ -33622,11 +33630,13 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
         <div class="m_10 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
+                  data-disabled="true"
                   type="button"
                   aria-label="Go to first page"
+                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-ActionIcon-icon">
@@ -33647,11 +33657,13 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
+                  data-disabled="true"
                   type="button"
                   aria-label="Go to previous page"
+                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-ActionIcon-icon">
@@ -33680,16 +33692,19 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                  data-variant="outline"
                  data-size="xs"
                  data-pointer="true"
+                 data-disabled="true"
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
               <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
+                     data-disabled="true"
                      width="100"
                      aria-label="Select page"
                      readonly
                      aria-haspopup="listbox"
                      autocomplete="off"
+                     disabled
                      aria-invalid="false"
                      id="mantine-0"
                      value="Page 1"
@@ -33716,13 +33731,16 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
             </div>
           </div>
           <input type="hidden"
+                 disabled
                  value="Page 1"
           >
-          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
+                  data-disabled="true"
                   type="button"
                   aria-label="Go to next page"
+                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-ActionIcon-icon">
@@ -33743,11 +33761,13 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
+                  data-disabled="true"
                   type="button"
                   aria-label="Go to last page"
+                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-ActionIcon-icon">

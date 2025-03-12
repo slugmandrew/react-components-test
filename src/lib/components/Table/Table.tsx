@@ -402,6 +402,9 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
   const pageCount = fullResultCount ? Math.ceil(fullResultCount / pageSize) : 0
   const startItem = pageIndex * pageSize + 1;
 
+  const firstPage = pageIndex === 0
+  const lastPage = pageIndex === pageCount - 1
+
   const selectValues = Array.from({ length: pageCount }, (_, i) => `Page ${i + 1}`)
 
   const pagination = usePagination({
@@ -417,8 +420,8 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
       <Group justify={"flex-start"} gap={"sm"}>
         {pageCount != 0 && (
           <>
-            <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} />
-            <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} />
+            <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} disabled={firstPage}/>
+            <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} disabled={firstPage}/>
             <Select
               rightSectionPointerEvents="none"
               variant={"outline"}
@@ -428,9 +431,10 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
               data={selectValues}
               width={100}
               aria-label={"Select page"}
+              disabled={firstPage && lastPage}
             />
-            <ActionIcon matchFormSize icon={"arrow-right"} size={"xs"} variant={"outline"} onClick={pagination.next} aria-label={"Go to next page"} />
-            <ActionIcon matchFormSize icon={"arrow-right-to-line"} size={"xs"} variant={"outline"} onClick={pagination.last} aria-label={"Go to last page"} />
+            <ActionIcon matchFormSize icon={"arrow-right"} size={"xs"} variant={"outline"} onClick={pagination.next} aria-label={"Go to next page"} disabled={lastPage}/>
+            <ActionIcon matchFormSize icon={"arrow-right-to-line"} size={"xs"} variant={"outline"} onClick={pagination.last} aria-label={"Go to last page"} disabled={lastPage}/>
           </>
         )}
       </Group>
