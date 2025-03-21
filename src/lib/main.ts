@@ -28,7 +28,9 @@ export { useGlobalStore } from "./hooks/useGlobalStore"
 export { useNotificationStorage } from "./hooks/useNotificationStorage"
 export { useToast } from "./hooks/useToast"
 export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpandedStorage"
+export { useSideDrawer } from "./hooks/useSideDrawer"
+export { useLockBodyScroll } from "./hooks/useLockBodyScroll"
+export { useIsMobile } from "./hooks/useIsMobile"
 
 // Types
 export * from "../global/types"
-

@@ -15,9 +15,9 @@
   padding-top: 1.8rem;
 }
 
-/* We can do this to make tabs scroll, but perhaps better to just stack them? */
-/*.list {*/
-/*  width: 100%;*/
-/*  flex-wrap: nowrap;*/
-/*  overflow-x: auto;*/
-/*}*/
+/* Make tabs scroll, it's better than stacking them, and is the the worst of the tab-based evils */
+.list {
+  width: 100%;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}

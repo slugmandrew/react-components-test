@@ -7,6 +7,8 @@ import { themes } from "@storybook/theming"
 import { FormpipeMantineProvider } from "../src/lib/components/FormpipeMantineProvider/FormpipeMantineProvider"
 import { addons } from "@storybook/preview-api"
 import { DocsContainer, DocsContainerProps } from "@storybook/blocks"
+import { INITIAL_VIEWPORTS } from "@storybook/addon-viewport"
+
 /**
  * Storybook rendering configuration file.
  *
@@ -37,6 +39,36 @@ const preview: Preview = {
     controls: {
       matchers: {
         date: /Date$/i,
+      },
+    },
+    viewport: {
+      viewports: {
+        iphonex: INITIAL_VIEWPORTS.iphonex,
+        iphonexr: INITIAL_VIEWPORTS.iphonexr,
+        pixel: INITIAL_VIEWPORTS.pixel,
+        pixelxl: INITIAL_VIEWPORTS.pixelxl,
+        ipad: INITIAL_VIEWPORTS.ipad,
+        smallLaptop: {
+          name: "Small Laptop",
+          styles: {
+            width: "1366px",
+            height: "768px",
+          },
+        },
+        mediumLaptop: {
+          name: "Medium Laptop",
+          styles: {
+            width: "1600px",
+            height: "900px",
+          },
+        },
+        largeLaptop: {
+          name: "Large Laptop",
+          styles: {
+            width: "1920px",
+            height: "1080px",
+          },
+        },
       },
     },
     backgrounds: {

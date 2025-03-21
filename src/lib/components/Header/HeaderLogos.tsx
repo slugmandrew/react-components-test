@@ -35,8 +35,6 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkMod
       {/** Mobile */}
       <Group gap={5} wrap={"nowrap"} hiddenFrom={"sm"}>
         <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} fit={"contain"} />
-        {logoLightModeSrc && colorScheme === "light" ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} /> : colorScheme === "light" ? title : null}
-        {logoDarkModeSrc && colorScheme === "dark" ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} /> : colorScheme === "dark" ? title : null}
       </Group>
     </>
   )

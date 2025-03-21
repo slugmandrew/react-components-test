@@ -1,16 +1,29 @@
 .sidePanel {
   background-color: light-dark(var(--mantine-color-body), var(--mantine-color-body));
-  border: 1px solid var(--app-shell-border-color);
+  border: 1px solid var(--mantine-color-gray-3);
+  border-right: none;
   top: 64px;
   right: 0;
-  position: absolute;
   width: 600px;
+  position: fixed;
   height: calc(100vh - 63px);
-  z-index: 1000;
+  z-index: 999;
   border-radius: 0;
+  overflow-y: auto;
+
+  /* Header is smaller on mobile */
+  &[data-mobile="true"] {
+    top: 44px;
+    height: calc(100vh - 43px);
+    width: 95vw;
+  }
 }
 
 .header {
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
-  border-bottom: 1px solid var(--app-shell-border-color);
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+
+  position: sticky;
+  top: 0;
+  z-index: 998;
 }

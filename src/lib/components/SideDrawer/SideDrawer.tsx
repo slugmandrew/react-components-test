@@ -1,26 +1,56 @@
-import { Box, Paper } from "@mantine/core"
+import React, { FC, ReactNode } from "react"
+import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
-import React, { CSSProperties, FC, ReactNode } from "react"
+import { useIsMobile } from "../../hooks/useIsMobile"
+import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 
 type SideDrawerProps = {
-  header: ReactNode
-  content: ReactNode
-  style: CSSProperties
+  title: string
+  opened: boolean
+  close: () => void
+  keepMounted?: boolean
+  headerContent?: ReactNode
+  children: ReactNode
 }
 
 /**
  * A side drawer component that can be used to display content in a side panel.
  *
- * @param header The header content of the side drawer.
- * @param content The main content of the side drawer.
- * @param style The style of the side drawer. Can be used to pass in the transition styles from the parent Transition component.
- * @see NotificationDrawer and AccountDrawer for examples.
+ * @param title The title of the side drawer.
+ * @param opened Whether the side drawer is open or closed.
+ * @param close The function to call when the side drawer is closed.
+ * @param keepMounted Whether the side drawer should be kept mounted when closed.
+ * @param headerContent The header content of the side drawer, usually a button of some kind.
+ * @param children The main content of the side drawer. A <Stack> component is recommended.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({ header, content, style }) => (
-  <Paper className={classes.sidePanel} style={style}>
-    <Box h={65} className={classes.header}>
-      {header}
-    </Box>
-    {content}
-  </Paper>
-)
+export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMounted, headerContent, children }) => {
+  const isMobile = useIsMobile()
+  // prevent double scrollbars when the side drawer is open
+  useLockBodyScroll(opened)
+
+  return (
+    <Affix position={{ top: 0, right: 0 }}>
+      <Transition mounted={opened} transition="slide-left" duration={250} timingFunction="ease" keepMounted={keepMounted}>
+        {(transitionStyles) => (
+          <Paper className={classes.sidePanel} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
+            <Box h={65} className={classes.header} data-testid={"side-drawer-header"}>
+              <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
+                <Text pt={5} fz={"md"} fw={700}>
+                  {title}
+                </Text>
+                <Group>
+                  {headerContent}
+                  {headerContent && <Divider orientation={"vertical"} />}
+                  <CloseButton size={"md"} onClick={close} />
+                </Group>
+              </Group>
+            </Box>
+            <Stack p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+              {children}
+            </Stack>
+          </Paper>
+        )}
+      </Transition>
+    </Affix>
+  )
+}

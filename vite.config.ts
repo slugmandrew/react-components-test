@@ -29,15 +29,10 @@ export default defineConfig({
         "@mantine/form",
         "@mantine/hooks",
         "@mantine/notifications",
-        // FontAwesome
-        "@fortawesome/react-fontawesome",
-        "@fortawesome/fontawesome-pro",
-        "@fortawesome/fontawesome-svg-core",
-        "@fortawesome/sharp-regular-svg-icons",
       ],
       // Generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(
-        glob.sync("src/lib/**/*.{ts,tsx}", { ignore: ["**/*.stories.*", "**/DocumentViewer.*"] }).map((file) => [
+        glob.sync("src/lib/**/*.{ts,tsx}", { ignore: ["**/*.stories.*"] }).map((file) => [
           // The name of the entry point
           // src/lib/nested/foo.ts becomes nested/foo
           relative("src", file.slice(0, file.length - extname(file).length)),

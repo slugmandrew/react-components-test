@@ -89,8 +89,8 @@ const meta = {
       options: ["None", "MockActions", "MockSignIn"],
       mapping: {
         None: undefined,
-        MockActions: <MockHeaderActions />,
-        MockSignIn: <MockHeaderSignIn />,
+        MockActions: MockHeaderActions,
+        MockSignIn: MockHeaderSignIn,
       },
       table: {
         type: { summary: "ReactNode" },
@@ -133,7 +133,7 @@ export const Default: Story = {
     logoLightModeSrc: "PortalLightModeLogo",
     logoDarkModeSrc: "DMDarkModeLogo",
     leftSection: "MockBreadcrumbs",
-    rightSection: "MockActions",
+    rightSection: MockHeaderActions,
     title: "MockTitleComponent",
   },
 }
@@ -146,7 +146,7 @@ export const WithRightSection: Story = {
     logoLightModeSrc: "DMLightModeLogo",
     logoDarkModeSrc: "DMDarkModeLogo",
     leftSection: "None",
-    rightSection: "MockActions",
+    rightSection: MockHeaderActions,
     title: "None",
   },
 }
@@ -159,7 +159,6 @@ export const WithLeftSection: Story = {
     logoLightModeSrc: "DMLightModeLogo",
     logoDarkModeSrc: "DMDarkModeLogo",
     leftSection: "MockBreadcrumbs",
-    rightSection: "None",
     title: "None",
   },
 }
@@ -172,7 +171,7 @@ export const FallbackTitleComponent: Story = {
     logoLightModeSrc: "None",
     logoDarkModeSrc: "None",
     leftSection: "MockBreadcrumbs",
-    rightSection: "MockActions",
+    rightSection: MockHeaderActions,
     title: "MockTitleComponent",
   },
 }

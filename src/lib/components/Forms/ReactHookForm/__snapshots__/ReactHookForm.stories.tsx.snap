@@ -333,6 +333,7 @@ exports[`Examples/React Hook Form Default smoke-test 1`] = `
             <input class="mantine-focus-auto c_7 m_19 mantine-Checkbox-input"
                    id="mantine-16"
                    type="checkbox"
+                   value="true"
                    checked
             >
             <svg aria-hidden="true"

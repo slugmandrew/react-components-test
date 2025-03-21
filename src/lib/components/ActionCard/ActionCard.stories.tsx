@@ -25,6 +25,13 @@ const meta = {
         category: "Primary Action",
       },
     },
+    tooltip: {
+      control: "text",
+      description: "The tooltip for the primary action",
+      table: {
+        category: "Primary Action",
+      },
+    },
     icon: {
       description: "The icon to display next to the title",
       table: {
@@ -70,6 +77,13 @@ const meta = {
     disabled: {
       control: "boolean",
       description: "Whether the card is disabled",
+      table: {
+        category: "Toggles",
+      },
+    },
+    modified: {
+      control: "boolean",
+      description: "Whether the card represents a thing in a modified state",
       table: {
         category: "Toggles",
       },
@@ -126,6 +140,16 @@ export const FeaturedCard: Story = {
     icon: "plus",
     featured: true,
     text: RegularCard.args?.text + " (Featured)",
+  },
+  play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
+}
+
+// a card that is modified will have a purple glow around it
+export const ModifiedCard: Story = {
+  args: {
+    ...RegularCard.args,
+    text: RegularCard.args?.text + " (Modified)",
+    modified: true,
   },
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
 }

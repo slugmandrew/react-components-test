@@ -1,48 +1,89 @@
 import { Checkbox, Group, Text } from "@mantine/core"
 import { FC, forwardRef, useEffect, useState } from "react"
 import classes from "./CheckboxCard.module.css"
+import { Icon } from "../Icon/Icon"
+import { FormpipeIcon } from "global/types"
 
 export type CheckboxCardProps = {
   label: string
   description?: string
   checked?: boolean
+  externalChecked?: boolean
+  externalCheckedIcon?: FormpipeIcon
+  value?: string
   defaultChecked?: boolean
-  onChange: (value: boolean) => void
+  onChange?: (value: boolean) => void
   disabled?: boolean
   modified?: boolean
   width?: number
+  stacked?: boolean
 }
 
 /**
  * CheckboxCard component that performs a simple toggle action.
- * Does not contain indeterminate state, as that is not its purpose.
+ *
+ * Now *does* contain an indeterminate state!
+ *
+ * @param label The label to display next to the checkbox.
+ * @param description The description to display below the label.
+ * @param checked Whether the checkbox is checked or not. Use this in controlled mode.
+ * @param externalChecked Whether the checkbox is 'forced on' by some external state.
+ * @param externalCheckedIcon The icon to display when the checkbox is externally checked.
+ *
+ *
+ *
  */
+
 export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, CheckboxCardProps>(
-  ({ checked = false, defaultChecked, label, description, disabled, modified, onChange }, ref) => {
+  (
+    {
+      checked = false,
+      externalChecked = false,
+      externalCheckedIcon = "minus",
+      defaultChecked,
+      value,
+      label,
+      description,
+      disabled,
+      modified,
+      stacked,
+      onChange,
+    },
+    ref,
+  ) => {
     const [isChecked, setIsChecked] = useState(defaultChecked ?? checked)
 
     useEffect(() => {
       setIsChecked(checked)
     }, [checked])
 
-    // name to link the label to the checkbox
+    // Unique name to link the label to the checkbox
     const name = `${label}-CheckboxCard`
 
     const handleChange = (value: boolean) => {
       setIsChecked(value)
-      onChange(value)
+      onChange && onChange(value)
     }
 
     return (
       <Checkbox.Card
-        mod={{ modified }}
+        mod={{ modified, stacked }}
         className={classes.root}
-        checked={isChecked}
+        checked={isChecked || externalChecked}
+        value={value}
         onClick={() => handleChange(!isChecked)}
         disabled={disabled}
         aria-label={name}>
         <Group wrap="nowrap" align="center">
-          <Checkbox ref={ref} checked={isChecked} onChange={() => handleChange(!isChecked)} disabled={disabled} onClick={() => handleChange(!isChecked)} />
+          <Checkbox
+            value={value}
+            indeterminate={externalChecked}
+            icon={({ indeterminate, ...others }) => <Icon {...others} name={checked ? "check" : indeterminate ? externalCheckedIcon : "check"} />}
+            ref={ref}
+            checked={isChecked}
+            onChange={() => handleChange(!isChecked)}
+            disabled={disabled}
+          />
           <div>
             <label htmlFor={name} className={classes.label}>
               {label}

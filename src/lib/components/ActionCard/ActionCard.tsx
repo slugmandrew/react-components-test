@@ -8,12 +8,14 @@ export type ActionCardProps = {
   text: string
   icon?: FormpipeIcon
   action?: () => void
+  tooltip?: string
   secondaryText?: string
   secondaryIcon?: FormpipeIcon
   secondaryAction?: () => void
   secondaryToolTip?: string
   featured?: boolean
   disabled?: boolean
+  modified?: boolean
   narrow?: boolean
 }
 
@@ -27,15 +29,18 @@ export const ActionCard: FC<ActionCardProps> = ({
   text,
   icon,
   action,
+  tooltip,
   secondaryText,
   secondaryIcon,
   secondaryAction,
   secondaryToolTip,
   featured = false,
   disabled = false,
+  modified = false,
   narrow = false,
 }) => (
   <Card
+    mod={{ modified }}
     w={narrow ? "18rem" : "22rem"}
     h={"8rem"}
     p={"md"}
@@ -50,7 +55,11 @@ export const ActionCard: FC<ActionCardProps> = ({
         <Title order={3} className={classes.title}>
           {text}
         </Title>
-        {icon && <Icon name={icon} />}
+        {icon && (
+          <Tooltip label={tooltip} disabled={!tooltip} withArrow>
+            <Icon name={icon} />
+          </Tooltip>
+        )}
       </Group>
       {!disabled && (
         <Group className={classes.secondarySection} justify={"space-between"} data-testid={`ActionCard-${text}-Secondary-Section`}>

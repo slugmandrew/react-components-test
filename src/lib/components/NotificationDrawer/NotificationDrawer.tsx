@@ -1,26 +1,23 @@
 import React, { FC } from "react"
-import { Card, Center, CloseButton, Group, Indicator, ScrollArea, Stack, Text, Title, Tooltip, Transition } from "@mantine/core"
+import { Card, Center, CloseButton, Group, Indicator, Stack, Text, Title } from "@mantine/core"
 import { FormpipeNotification } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Button } from "../Button/Button"
 import classes from "./NotificationDrawer.module.css"
 import { SideDrawer } from "../SideDrawer/SideDrawer"
-import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { iconName } from "../../hooks/useToast"
 import { useNotificationStorage } from "../../hooks/useNotificationStorage"
+import { useSideDrawer } from "../../hooks/useSideDrawer"
 
 export const NotificationDrawer: FC = () => {
-  const { activeSidePanel, setActiveSidePanel } = useGlobalStore()
-  const opened = activeSidePanel === "notification"
-  const toggle = () => setActiveSidePanel(opened ? "none" : "notification")
-  const close = () => setActiveSidePanel("none")
+  const { opened, toggle, close } = useSideDrawer("notifications")
 
   const [storedNotifications, setStoredNotifications] = useNotificationStorage()
 
   const panelContent =
     storedNotifications.length > 0 ? (
-      <Stack gap={"xs"} px={"lg"}>
+      <Stack>
         {storedNotifications
           // Filter out any temporary states
           .filter((value) => !value.loading && !value.progress)
@@ -39,39 +36,22 @@ export const NotificationDrawer: FC = () => {
     )
   return (
     <>
-      <Tooltip label={"Notifications"}>
-        <Indicator size={6} offset={7} position="top-end" color="primary.6" disabled={storedNotifications.length === 0}>
-          <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} />
-        </Indicator>
-      </Tooltip>
-      <Transition mounted={opened} transition="slide-left" duration={200} timingFunction="ease">
-        {(transitionStyles) => (
-          <SideDrawer
-            header={
-              <Group justify={"space-between"} p={"md"} px={"lg"}>
-                <Text pt={5} fz={"md"} fw={700}>
-                  Notifications
-                </Text>
-                <CloseButton size={"md"} onClick={close} />
-              </Group>
-            }
-            content={
-              <>
-                <Group h={65} p={"md"} px={"lg"} justify={"space-between"}>
-                  <Title order={6} pt={5} fz={"sm"} fw={700}>
-                    LATEST
-                  </Title>
-                  <Button leftIcon={"envelope-open"} variant="outline" onClick={() => setStoredNotifications([])} size={"xs"}>
-                    Mark all as read
-                  </Button>
-                </Group>
-                <ScrollArea className={classes.scrollable}>{panelContent}</ScrollArea>
-              </>
-            }
-            style={{ ...transitionStyles }}
-          />
-        )}
-      </Transition>
+      <Indicator size={6} offset={7} position="top-end" color="primary.6" disabled={storedNotifications.length === 0}>
+        <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} tooltip={"Notifications"} />
+      </Indicator>
+      <SideDrawer title={"Notifications"} opened={opened} close={close}>
+        <Stack>
+          <Group justify={"space-between"}>
+            <Title order={6} pt={5} fz={"sm"} fw={700}>
+              LATEST
+            </Title>
+            <Button leftIcon={"envelope-open"} variant="outline" onClick={() => setStoredNotifications([])} size={"xs"}>
+              Mark all as read
+            </Button>
+          </Group>
+          {panelContent}
+        </Stack>
+      </SideDrawer>
     </>
   )
 }

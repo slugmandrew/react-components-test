@@ -1,6 +1,6 @@
 import type { TestRunnerConfig } from "@storybook/test-runner"
 
-const disabledTests = ["DocumentViewer", "SegmentedControl"]
+const disabledTests = ["SegmentedControl"]
 
 /** Specific disabled story snapshots */
 const disabledStorySnapshots = [
@@ -8,7 +8,7 @@ const disabledStorySnapshots = [
   "Formpipe/AppLayout/Header Only", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
   "Formpipe/AppLayout/Header And Sidebar", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
   "Formpipe/AppLayout/Header And Footer", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
-  "Formpipe/Sidebar/With Menu Scroll" //Disabled due to flaky test with Mantine ScrollArea scrollbar style attribute
+  "Formpipe/Sidebar/With Menu Scroll", //Disabled due to flaky test with Mantine ScrollArea scrollbar style attribute
 ]
 
 /**
@@ -25,7 +25,7 @@ const config: TestRunnerConfig = {
     }
 
     /** check if snapshot for this particular story is disabled, if so skip */
-    if (disabledStorySnapshots.some((tdt) => (`${context.title}/${context.name}`).includes(tdt))) {
+    if (disabledStorySnapshots.some((tdt) => `${context.title}/${context.name}`.includes(tdt))) {
       console.log(`Snapshot for ${context.title}/${context.name} disabled`)
       return
     }

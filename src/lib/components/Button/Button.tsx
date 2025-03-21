@@ -16,6 +16,7 @@ export type ButtonProps = AriaAttributes & {
   type?: "button" | "submit" | "reset"
   fullWidth?: boolean
   loading?: boolean
+  adaptive?: boolean
 }
 
 /**

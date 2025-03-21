@@ -4,354 +4,32 @@ exports[`Formpipe/CheckboxCard Checked smoke-test 1`] = `
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
-  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
-          data-with-border="true"
-          data-checked="true"
-          type="button"
-          aria-label="Formpipe Checkbox Card-CheckboxCard"
-          role="checkbox"
-          aria-checked="true"
-          style="--card-radius: var(--mantine-radius-default);"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
-    >
-      <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
-           data-size="sm"
-           data-label-position="right"
-           data-checked="true"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
-      >
-        <div class="m_6 mantine-Checkbox-body">
-          <div class="m_7 mantine-Checkbox-inner"
-               data-label-position="right"
-          >
-            <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
-                   id="mantine-0"
-                   type="checkbox"
-                   checked
-            >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="check"
-                 class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-check"
-            >
-              <path fill="currentColor"
-                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
-              >
-              </path>
-            </svg>
-          </div>
-          <div class="m_10 mantine-Checkbox-labelWrapper">
-          </div>
-        </div>
-      </div>
-      <div>
-        <label for="Formpipe Checkbox Card-CheckboxCard"
-               class="c_5"
-        >
-          Formpipe Checkbox Card
-        </label>
-        <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
-        </p>
-      </div>
-    </div>
-  </button>
-  Checked
-</div>
-`;
-
-exports[`Formpipe/CheckboxCard Default smoke-test 1`] = `
-<div class="m_0 mantine-Stack-root"
-     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
->
-  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
-          data-with-border="true"
-          type="button"
-          aria-label="Formpipe Checkbox Card-CheckboxCard"
-          role="checkbox"
-          aria-checked="false"
-          style="--card-radius: var(--mantine-radius-default);"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
-    >
-      <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
-           data-size="sm"
-           data-label-position="right"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
-      >
-        <div class="m_6 mantine-Checkbox-body">
-          <div class="m_7 mantine-Checkbox-inner"
-               data-label-position="right"
-          >
-            <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
-                   id="mantine-0"
-                   type="checkbox"
-            >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="check"
-                 class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-check"
-            >
-              <path fill="currentColor"
-                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
-              >
-              </path>
-            </svg>
-          </div>
-          <div class="m_10 mantine-Checkbox-labelWrapper">
-          </div>
-        </div>
-      </div>
-      <div>
-        <label for="Formpipe Checkbox Card-CheckboxCard"
-               class="c_5"
-        >
-          Formpipe Checkbox Card
-        </label>
-        <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
-        </p>
-      </div>
-    </div>
-  </button>
-  Unchecked
-</div>
-`;
-
-exports[`Formpipe/CheckboxCard DisabledFalse smoke-test 1`] = `
-<div class="m_0 mantine-Stack-root"
-     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
->
-  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
-          data-with-border="true"
-          type="button"
-          aria-label="Formpipe Checkbox Card-CheckboxCard"
-          role="checkbox"
-          aria-checked="false"
-          style="--card-radius: var(--mantine-radius-default);"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
-    >
-      <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
-           data-size="sm"
-           data-label-position="right"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
-      >
-        <div class="m_6 mantine-Checkbox-body">
-          <div class="m_7 mantine-Checkbox-inner"
-               data-label-position="right"
-          >
-            <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
-                   id="mantine-0"
-                   type="checkbox"
-            >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="check"
-                 class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-check"
-            >
-              <path fill="currentColor"
-                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
-              >
-              </path>
-            </svg>
-          </div>
-          <div class="m_10 mantine-Checkbox-labelWrapper">
-          </div>
-        </div>
-      </div>
-      <div>
-        <label for="Formpipe Checkbox Card-CheckboxCard"
-               class="c_5"
-        >
-          Formpipe Checkbox Card
-        </label>
-        <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
-        </p>
-      </div>
-    </div>
-  </button>
-  Unchecked
-</div>
-`;
-
-exports[`Formpipe/CheckboxCard DisabledTrue smoke-test 1`] = `
-<div class="m_0 mantine-Stack-root"
-     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
->
-  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
-          data-with-border="true"
-          type="button"
-          disabled
-          aria-label="Formpipe Checkbox Card-CheckboxCard"
-          role="checkbox"
-          aria-checked="false"
-          style="--card-radius: var(--mantine-radius-default);"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
-    >
-      <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
-           data-size="sm"
-           data-label-position="right"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
-      >
-        <div class="m_6 mantine-Checkbox-body">
-          <div class="m_7 mantine-Checkbox-inner"
-               data-label-position="right"
-          >
-            <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
-                   id="mantine-0"
-                   disabled
-                   type="checkbox"
-            >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="check"
-                 class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-check"
-            >
-              <path fill="currentColor"
-                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
-              >
-              </path>
-            </svg>
-          </div>
-          <div class="m_10 mantine-Checkbox-labelWrapper"
-               data-disabled="true"
-          >
-          </div>
-        </div>
-      </div>
-      <div>
-        <label for="Formpipe Checkbox Card-CheckboxCard"
-               class="c_5"
-        >
-          Formpipe Checkbox Card
-        </label>
-        <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
-        </p>
-      </div>
-    </div>
-  </button>
-  Unchecked
-</div>
-`;
-
-exports[`Formpipe/CheckboxCard DisabledUndefined smoke-test 1`] = `
-<div class="m_0 mantine-Stack-root"
-     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
->
-  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
-          data-with-border="true"
-          type="button"
-          aria-label="Formpipe Checkbox Card-CheckboxCard"
-          role="checkbox"
-          aria-checked="false"
-          style="--card-radius: var(--mantine-radius-default);"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
-    >
-      <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
-           data-size="sm"
-           data-label-position="right"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
-      >
-        <div class="m_6 mantine-Checkbox-body">
-          <div class="m_7 mantine-Checkbox-inner"
-               data-label-position="right"
-          >
-            <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
-                   id="mantine-0"
-                   type="checkbox"
-            >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="check"
-                 class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-check"
-            >
-              <path fill="currentColor"
-                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
-              >
-              </path>
-            </svg>
-          </div>
-          <div class="m_10 mantine-Checkbox-labelWrapper">
-          </div>
-        </div>
-      </div>
-      <div>
-        <label for="Formpipe Checkbox Card-CheckboxCard"
-               class="c_5"
-        >
-          Formpipe Checkbox Card
-        </label>
-        <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
-        </p>
-      </div>
-    </div>
-  </button>
-  Unchecked
-</div>
-`;
-
-exports[`Formpipe/CheckboxCard ModifiedFalse smoke-test 1`] = `
-<div class="m_0 mantine-Flex-root __m__-0"
-     style="width: calc(25rem * var(--mantine-scale));"
->
-  <div class="m_1 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
   >
     <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
             data-with-border="true"
             data-checked="true"
             type="button"
-            aria-label="Document Search-CheckboxCard"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
             role="checkbox"
             aria-checked="true"
             style="--card-radius: var(--mantine-radius-default);"
     >
-      <div class="m_4 mantine-Group-root"
+      <div class="m_1 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
       >
-        <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
              data-size="sm"
              data-label-position="right"
              data-checked="true"
              style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
         >
-          <div class="m_7 mantine-Checkbox-body">
-            <div class="m_8 mantine-Checkbox-inner"
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
                  data-label-position="right"
             >
-              <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
                      id="mantine-0"
                      type="checkbox"
                      checked
@@ -360,7 +38,7 @@ exports[`Formpipe/CheckboxCard ModifiedFalse smoke-test 1`] = `
                    focusable="false"
                    data-prefix="fasr"
                    data-icon="check"
-                   class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
                    role="img"
                    xmlns="http://www.w3.org/2000/svg"
                    viewbox="0 0 448 512"
@@ -372,7 +50,891 @@ exports[`Formpipe/CheckboxCard ModifiedFalse smoke-test 1`] = `
                 </path>
               </svg>
             </div>
-            <div class="m_11 mantine-Checkbox-labelWrapper">
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? Yes
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard Default smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            type="button"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="false"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     id="mantine-0"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard DisabledFalse smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            type="button"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="false"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     id="mantine-0"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard DisabledTrue smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            type="button"
+            disabled
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="false"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     id="mantine-0"
+                     disabled
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper"
+                 data-disabled="true"
+            >
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard DisabledUndefined smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            type="button"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="false"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     id="mantine-0"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard ExternalChecked smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            data-checked="true"
+            type="button"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="true"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     data-indeterminate="true"
+                     id="mantine-0"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="minus"
+                   class="svg-inline--fa fa-minus c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-minus"
+              >
+                <path fill="currentColor"
+                      d="M432 280l-24 0L40 280l-24 0 0-48 24 0 368 0 24 0 0 48z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+            Formpipe Checkbox Card description example text
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? Yes
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard ExternalCheckedWithCustomIcon smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            data-checked="true"
+            type="button"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="true"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     data-indeterminate="true"
+                     id="mantine-0"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="users"
+                   class="svg-inline--fa fa-users c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 640 512"
+                   data-testid="icon-users"
+              >
+                <path fill="currentColor"
+                      d="M144 160A80 80 0 1 0 144 0a80 80 0 1 0 0 160zm368 0A80 80 0 1 0 512 0a80 80 0 1 0 0 160zM48 192L0 320l235.3 0c-26.6-23.5-43.3-57.8-43.3-96c0-11 1.4-21.8 4-32L48 192zM640 320L592 192l-148 0c2.6 10.2 4 21 4 32c0 38.2-16.8 72.5-43.3 96L640 320zM320 176a48 48 0 1 1 0 96 48 48 0 1 1 0-96zm0 144a96 96 0 1 0 0-192 96 96 0 1 0 0 192zM211.7 400l216.6 0 19.2 64-255 0 19.2-64zM464 352l-288 0L142.4 464 128 512l50.1 0 283.8 0 50.1 0-14.4-48L464 352z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+            Formpipe Checkbox Card description example text
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? Yes
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard InsideGroup smoke-test 1`] = `
+<div class="m_0 mantine-Group-root"
+     style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; width: calc(61rem * var(--mantine-scale));"
+>
+  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
+          data-with-border="true"
+          type="button"
+          aria-label="Formpipe Checkbox Card-CheckboxCard"
+          role="checkbox"
+          aria-checked="false"
+          style="--card-radius: var(--mantine-radius-default);"
+  >
+    <div class="m_0 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+    >
+      <div class="c_2 c_2 m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
+           data-size="sm"
+           data-label-position="right"
+           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+      >
+        <div class="m_5 mantine-Checkbox-body">
+          <div class="m_6 mantine-Checkbox-inner"
+               data-label-position="right"
+          >
+            <input class="mantine-focus-auto c_3 m_7 mantine-Checkbox-input"
+                   id="mantine-0"
+                   type="checkbox"
+            >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="check"
+                 class="svg-inline--fa fa-check c_4 m_8 mantine-Checkbox-icon"
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-check"
+            >
+              <path fill="currentColor"
+                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+              >
+              </path>
+            </svg>
+          </div>
+          <div class="m_9 mantine-Checkbox-labelWrapper">
+          </div>
+        </div>
+      </div>
+      <div>
+        <label for="Formpipe Checkbox Card-CheckboxCard"
+               class="c_5"
+        >
+          Formpipe Checkbox Card
+        </label>
+        <p class="mantine-focus-auto c_6 m_10 mantine-Text-root">
+          Formpipe Checkbox Card description example text
+        </p>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
+          data-with-border="true"
+          type="button"
+          aria-label="Formpipe Checkbox Card-CheckboxCard"
+          role="checkbox"
+          aria-checked="false"
+          style="--card-radius: var(--mantine-radius-default);"
+  >
+    <div class="m_0 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+    >
+      <div class="c_2 c_2 m_3 mantine-Checkbox-root m_4 mantine-Checkbox-root"
+           data-size="sm"
+           data-label-position="right"
+           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+      >
+        <div class="m_5 mantine-Checkbox-body">
+          <div class="m_6 mantine-Checkbox-inner"
+               data-label-position="right"
+          >
+            <input class="mantine-focus-auto c_3 m_7 mantine-Checkbox-input"
+                   id="mantine-1"
+                   type="checkbox"
+            >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="check"
+                 class="svg-inline--fa fa-check c_4 m_8 mantine-Checkbox-icon"
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-check"
+            >
+              <path fill="currentColor"
+                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+              >
+              </path>
+            </svg>
+          </div>
+          <div class="m_9 mantine-Checkbox-labelWrapper">
+          </div>
+        </div>
+      </div>
+      <div>
+        <label for="Formpipe Checkbox Card-CheckboxCard"
+               class="c_5"
+        >
+          Formpipe Checkbox Card
+        </label>
+        <p class="mantine-focus-auto c_6 m_10 mantine-Text-root">
+          Formpipe Checkbox Card description example text
+        </p>
+      </div>
+    </div>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard InsideStack smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(20rem * var(--mantine-scale));"
+>
+  <div class="m_1 mantine-Center-root">
+    20rem wide - narrows to fit
+  </div>
+  <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+          data-with-border="true"
+          data-stacked="true"
+          type="button"
+          aria-label="Formpipe Checkbox Card-CheckboxCard"
+          role="checkbox"
+          aria-checked="false"
+          style="--card-radius: var(--mantine-radius-default);"
+  >
+    <div class="m_4 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+    >
+      <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+           data-size="sm"
+           data-label-position="right"
+           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+      >
+        <div class="m_7 mantine-Checkbox-body">
+          <div class="m_8 mantine-Checkbox-inner"
+               data-label-position="right"
+          >
+            <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+                   id="mantine-0"
+                   type="checkbox"
+            >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="check"
+                 class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-check"
+            >
+              <path fill="currentColor"
+                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+              >
+              </path>
+            </svg>
+          </div>
+          <div class="m_11 mantine-Checkbox-labelWrapper">
+          </div>
+        </div>
+      </div>
+      <div>
+        <label for="Formpipe Checkbox Card-CheckboxCard"
+               class="c_5"
+        >
+          Formpipe Checkbox Card
+        </label>
+        <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          Formpipe Checkbox Card description example text
+        </p>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+          data-with-border="true"
+          data-stacked="true"
+          type="button"
+          aria-label="Formpipe Checkbox Card-CheckboxCard"
+          role="checkbox"
+          aria-checked="false"
+          style="--card-radius: var(--mantine-radius-default);"
+  >
+    <div class="m_4 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+    >
+      <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+           data-size="sm"
+           data-label-position="right"
+           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+      >
+        <div class="m_7 mantine-Checkbox-body">
+          <div class="m_8 mantine-Checkbox-inner"
+               data-label-position="right"
+          >
+            <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+                   id="mantine-1"
+                   type="checkbox"
+            >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="check"
+                 class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-check"
+            >
+              <path fill="currentColor"
+                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+              >
+              </path>
+            </svg>
+          </div>
+          <div class="m_11 mantine-Checkbox-labelWrapper">
+          </div>
+        </div>
+      </div>
+      <div>
+        <label for="Formpipe Checkbox Card-CheckboxCard"
+               class="c_5"
+        >
+          Formpipe Checkbox Card
+        </label>
+        <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          Formpipe Checkbox Card description example text
+        </p>
+      </div>
+    </div>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard InsideStackWide smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(50rem * var(--mantine-scale));"
+>
+  <div class="m_1 mantine-Center-root">
+    50rem wide - expands to fit
+  </div>
+  <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+          data-with-border="true"
+          data-stacked="true"
+          type="button"
+          aria-label="Formpipe Checkbox Card-CheckboxCard"
+          role="checkbox"
+          aria-checked="false"
+          style="--card-radius: var(--mantine-radius-default);"
+  >
+    <div class="m_4 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+    >
+      <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+           data-size="sm"
+           data-label-position="right"
+           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+      >
+        <div class="m_7 mantine-Checkbox-body">
+          <div class="m_8 mantine-Checkbox-inner"
+               data-label-position="right"
+          >
+            <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+                   id="mantine-0"
+                   type="checkbox"
+            >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="check"
+                 class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-check"
+            >
+              <path fill="currentColor"
+                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+              >
+              </path>
+            </svg>
+          </div>
+          <div class="m_11 mantine-Checkbox-labelWrapper">
+          </div>
+        </div>
+      </div>
+      <div>
+        <label for="Formpipe Checkbox Card-CheckboxCard"
+               class="c_5"
+        >
+          Formpipe Checkbox Card
+        </label>
+        <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          Formpipe Checkbox Card description example text
+        </p>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+          data-with-border="true"
+          data-stacked="true"
+          type="button"
+          aria-label="Formpipe Checkbox Card-CheckboxCard"
+          role="checkbox"
+          aria-checked="false"
+          style="--card-radius: var(--mantine-radius-default);"
+  >
+    <div class="m_4 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+    >
+      <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+           data-size="sm"
+           data-label-position="right"
+           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+      >
+        <div class="m_7 mantine-Checkbox-body">
+          <div class="m_8 mantine-Checkbox-inner"
+               data-label-position="right"
+          >
+            <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+                   id="mantine-1"
+                   type="checkbox"
+            >
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="check"
+                 class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-check"
+            >
+              <path fill="currentColor"
+                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+              >
+              </path>
+            </svg>
+          </div>
+          <div class="m_11 mantine-Checkbox-labelWrapper">
+          </div>
+        </div>
+      </div>
+      <div>
+        <label for="Formpipe Checkbox Card-CheckboxCard"
+               class="c_5"
+        >
+          Formpipe Checkbox Card
+        </label>
+        <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          Formpipe Checkbox Card description example text
+        </p>
+      </div>
+    </div>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard ModifiedFalse smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            data-checked="true"
+            type="button"
+            aria-label="Document Search-CheckboxCard"
+            role="checkbox"
+            aria-checked="true"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             data-checked="true"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     id="mantine-0"
+                     type="checkbox"
+                     checked
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
             </div>
           </div>
         </div>
@@ -382,23 +944,28 @@ exports[`Formpipe/CheckboxCard ModifiedFalse smoke-test 1`] = `
           >
             Document Search
           </label>
-          <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
             This shows how a card can look when it's been modified, but not yet saved.
           </p>
         </div>
       </div>
     </button>
-    Checked
   </div>
+  <p>
+    Checked? Yes
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
 </div>
 `;
 
 exports[`Formpipe/CheckboxCard ModifiedTrue smoke-test 1`] = `
-<div class="m_0 mantine-Flex-root __m__-0"
-     style="width: calc(25rem * var(--mantine-scale));"
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
-  <div class="m_1 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
   >
     <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
             data-with-border="true"
@@ -410,20 +977,20 @@ exports[`Formpipe/CheckboxCard ModifiedTrue smoke-test 1`] = `
             aria-checked="true"
             style="--card-radius: var(--mantine-radius-default);"
     >
-      <div class="m_4 mantine-Group-root"
+      <div class="m_1 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
       >
-        <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
              data-size="sm"
              data-label-position="right"
              data-checked="true"
              style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
         >
-          <div class="m_7 mantine-Checkbox-body">
-            <div class="m_8 mantine-Checkbox-inner"
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
                  data-label-position="right"
             >
-              <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
                      id="mantine-0"
                      type="checkbox"
                      checked
@@ -432,7 +999,7 @@ exports[`Formpipe/CheckboxCard ModifiedTrue smoke-test 1`] = `
                    focusable="false"
                    data-prefix="fasr"
                    data-icon="check"
-                   class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
                    role="img"
                    xmlns="http://www.w3.org/2000/svg"
                    viewbox="0 0 448 512"
@@ -444,7 +1011,7 @@ exports[`Formpipe/CheckboxCard ModifiedTrue smoke-test 1`] = `
                 </path>
               </svg>
             </div>
-            <div class="m_11 mantine-Checkbox-labelWrapper">
+            <div class="m_10 mantine-Checkbox-labelWrapper">
             </div>
           </div>
         </div>
@@ -454,23 +1021,28 @@ exports[`Formpipe/CheckboxCard ModifiedTrue smoke-test 1`] = `
           >
             Document Search
           </label>
-          <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
             This shows how a card can look when it's been modified, but not yet saved.
           </p>
         </div>
       </div>
     </button>
-    Checked
   </div>
+  <p>
+    Checked? Yes
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
 </div>
 `;
 
 exports[`Formpipe/CheckboxCard ModifiedUndefined smoke-test 1`] = `
-<div class="m_0 mantine-Flex-root __m__-0"
-     style="width: calc(25rem * var(--mantine-scale));"
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
-  <div class="m_1 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
   >
     <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
             data-with-border="true"
@@ -481,20 +1053,20 @@ exports[`Formpipe/CheckboxCard ModifiedUndefined smoke-test 1`] = `
             aria-checked="true"
             style="--card-radius: var(--mantine-radius-default);"
     >
-      <div class="m_4 mantine-Group-root"
+      <div class="m_1 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
       >
-        <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
              data-size="sm"
              data-label-position="right"
              data-checked="true"
              style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
         >
-          <div class="m_7 mantine-Checkbox-body">
-            <div class="m_8 mantine-Checkbox-inner"
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
                  data-label-position="right"
             >
-              <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
                      id="mantine-0"
                      type="checkbox"
                      checked
@@ -503,7 +1075,7 @@ exports[`Formpipe/CheckboxCard ModifiedUndefined smoke-test 1`] = `
                    focusable="false"
                    data-prefix="fasr"
                    data-icon="check"
-                   class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
                    role="img"
                    xmlns="http://www.w3.org/2000/svg"
                    viewbox="0 0 448 512"
@@ -515,7 +1087,7 @@ exports[`Formpipe/CheckboxCard ModifiedUndefined smoke-test 1`] = `
                 </path>
               </svg>
             </div>
-            <div class="m_11 mantine-Checkbox-labelWrapper">
+            <div class="m_10 mantine-Checkbox-labelWrapper">
             </div>
           </div>
         </div>
@@ -525,14 +1097,19 @@ exports[`Formpipe/CheckboxCard ModifiedUndefined smoke-test 1`] = `
           >
             Document Search
           </label>
-          <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
             This shows how a card can look when it's been modified, but not yet saved.
           </p>
         </div>
       </div>
     </button>
-    Checked
   </div>
+  <p>
+    Checked? Yes
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
 </div>
 `;
 
@@ -540,135 +1117,8 @@ exports[`Formpipe/CheckboxCard Unchecked smoke-test 1`] = `
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
-  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
-          data-with-border="true"
-          type="button"
-          aria-label="Formpipe Checkbox Card-CheckboxCard"
-          role="checkbox"
-          aria-checked="false"
-          style="--card-radius: var(--mantine-radius-default);"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
-    >
-      <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
-           data-size="sm"
-           data-label-position="right"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
-      >
-        <div class="m_6 mantine-Checkbox-body">
-          <div class="m_7 mantine-Checkbox-inner"
-               data-label-position="right"
-          >
-            <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
-                   id="mantine-0"
-                   type="checkbox"
-            >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="check"
-                 class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-check"
-            >
-              <path fill="currentColor"
-                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
-              >
-              </path>
-            </svg>
-          </div>
-          <div class="m_10 mantine-Checkbox-labelWrapper">
-          </div>
-        </div>
-      </div>
-      <div>
-        <label for="Formpipe Checkbox Card-CheckboxCard"
-               class="c_5"
-        >
-          Formpipe Checkbox Card
-        </label>
-        <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
-        </p>
-      </div>
-    </div>
-  </button>
-  Unchecked
-</div>
-`;
-
-exports[`Formpipe/CheckboxCard WithDescription smoke-test 1`] = `
-<div class="m_0 mantine-Stack-root"
-     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
->
-  <button class="mantine-focus-auto c_0 c_1 m_1 mantine-CheckboxCard-card m_2 mantine-UnstyledButton-root"
-          data-with-border="true"
-          type="button"
-          aria-label="Formpipe Checkbox Card-CheckboxCard"
-          role="checkbox"
-          aria-checked="false"
-          style="--card-radius: var(--mantine-radius-default);"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
-    >
-      <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
-           data-size="sm"
-           data-label-position="right"
-           style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
-      >
-        <div class="m_6 mantine-Checkbox-body">
-          <div class="m_7 mantine-Checkbox-inner"
-               data-label-position="right"
-          >
-            <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
-                   id="mantine-0"
-                   type="checkbox"
-            >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="check"
-                 class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-check"
-            >
-              <path fill="currentColor"
-                    d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
-              >
-              </path>
-            </svg>
-          </div>
-          <div class="m_10 mantine-Checkbox-labelWrapper">
-          </div>
-        </div>
-      </div>
-      <div>
-        <label for="Formpipe Checkbox Card-CheckboxCard"
-               class="c_5"
-        >
-          Formpipe Checkbox Card
-        </label>
-        <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
-          Formpipe Checkbox Card description example text
-        </p>
-      </div>
-    </div>
-  </button>
-  Unchecked
-</div>
-`;
-
-exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
-<div class="m_0 mantine-Flex-root __m__-0"
-     style="width: calc(25rem * var(--mantine-scale));"
->
-  <div class="m_1 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
   >
     <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
             data-with-border="true"
@@ -678,19 +1128,19 @@ exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
             aria-checked="false"
             style="--card-radius: var(--mantine-radius-default);"
     >
-      <div class="m_4 mantine-Group-root"
+      <div class="m_1 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
       >
-        <div class="c_2 c_2 m_5 mantine-Checkbox-root m_6 mantine-Checkbox-root"
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
              data-size="sm"
              data-label-position="right"
              style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
         >
-          <div class="m_7 mantine-Checkbox-body">
-            <div class="m_8 mantine-Checkbox-inner"
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
                  data-label-position="right"
             >
-              <input class="mantine-focus-auto c_3 m_9 mantine-Checkbox-input"
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
                      id="mantine-0"
                      type="checkbox"
               >
@@ -698,7 +1148,7 @@ exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
                    focusable="false"
                    data-prefix="fasr"
                    data-icon="check"
-                   class="svg-inline--fa fa-check c_4 m_10 mantine-Checkbox-icon"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
                    role="img"
                    xmlns="http://www.w3.org/2000/svg"
                    viewbox="0 0 448 512"
@@ -710,7 +1160,7 @@ exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
                 </path>
               </svg>
             </div>
-            <div class="m_11 mantine-Checkbox-labelWrapper">
+            <div class="m_10 mantine-Checkbox-labelWrapper">
             </div>
           </div>
         </div>
@@ -720,13 +1170,163 @@ exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
           >
             Formpipe Checkbox Card
           </label>
-          <p class="mantine-focus-auto c_6 m_12 mantine-Text-root">
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard WithDescription smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            type="button"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="false"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     id="mantine-0"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
+            Formpipe Checkbox Card description example text
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
+</div>
+`;
+
+exports[`Formpipe/CheckboxCard WithLongDescription smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+  >
+    <button class="mantine-focus-auto c_0 c_1 m_2 mantine-CheckboxCard-card m_3 mantine-UnstyledButton-root"
+            data-with-border="true"
+            type="button"
+            aria-label="Formpipe Checkbox Card-CheckboxCard"
+            role="checkbox"
+            aria-checked="false"
+            style="--card-radius: var(--mantine-radius-default);"
+    >
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+      >
+        <div class="c_2 c_2 m_4 mantine-Checkbox-root m_5 mantine-Checkbox-root"
+             data-size="sm"
+             data-label-position="right"
+             style="--checkbox-size: var(--checkbox-size-sm); --checkbox-color: var(--mantine-color-secondary-filled); --checkbox-icon-color: var(--mantine-color-white); --label-fz: var(--mantine-font-size-sm); --label-lh: var(--label-lh-sm);"
+        >
+          <div class="m_6 mantine-Checkbox-body">
+            <div class="m_7 mantine-Checkbox-inner"
+                 data-label-position="right"
+            >
+              <input class="mantine-focus-auto c_3 m_8 mantine-Checkbox-input"
+                     id="mantine-0"
+                     type="checkbox"
+              >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="check"
+                   class="svg-inline--fa fa-check c_4 m_9 mantine-Checkbox-icon"
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-check"
+              >
+                <path fill="currentColor"
+                      d="M448 130L431 147 177.5 399.2l-16.9 16.9-16.9-16.9L17 273.1 0 256.2l33.9-34 17 16.9L160.6 348.3 397.1 112.9l17-16.9L448 130z"
+                >
+                </path>
+              </svg>
+            </div>
+            <div class="m_10 mantine-Checkbox-labelWrapper">
+            </div>
+          </div>
+        </div>
+        <div>
+          <label for="Formpipe Checkbox Card-CheckboxCard"
+                 class="c_5"
+          >
+            Formpipe Checkbox Card
+          </label>
+          <p class="mantine-focus-auto c_6 m_11 mantine-Text-root">
             Formpipe Checkbox Card description example text and some more text to make it longer
           </p>
         </div>
       </div>
     </button>
-    Unchecked
   </div>
+  <p>
+    Checked? No
+  </p>
+  <p>
+    ExternalChecked? No
+  </p>
 </div>
 `;

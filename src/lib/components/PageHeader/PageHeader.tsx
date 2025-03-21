@@ -1,7 +1,10 @@
-import { Button, Icon, Title } from "lib/main"
-import { FC, ReactElement, ReactNode } from "react"
-import { ActionIcon, Affix, Divider, Drawer, Group, Stack, Text, TitleProps } from "@mantine/core"
-import { useDisclosure } from "@mantine/hooks"
+import { FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
+import { Affix, Box, Card, Divider, Flex, Group, Popover, Stack, Text, TitleProps, Transition } from "@mantine/core"
+import { useWindowScroll } from "@mantine/hooks"
+import { useIsMobile } from "../../hooks/useIsMobile"
+import { Title } from "../Title/Title"
+import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
 
 type PageHeaderProps = {
   // The title of the page, which must be a Formpipe Title component
@@ -9,64 +12,107 @@ type PageHeaderProps = {
   description?: string
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
+  hiddenSection?: ReactNode[]
 }
 
 /**
  * PageHeader is a component that simplifies the creation of a page header, taking care of the layout and styling.
- * It is composed of a title, an optional description, and two optional sections on the left and right which are used for actions and buttons.
+ * It is composed of a title, an optional description, and two optional sections
+ * on the left and right which are used for actions and buttons.
+ *
+ * On mobile viewports the right section is affixed to the bottom of the page and is only visible when the user
+ * scrolls to the top of the page, or scrolls back up.
  */
-export const PageHeader: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection }) => {
-  const [isOpen, { open, close }] = useDisclosure()
+export const PageHeader: FC<PageHeaderProps> = ({ description, ...rest }) => {
+  const isMobile = useIsMobile()
 
   return (
     <Stack>
-      <Group justify={"space-between"}>
-        <Group>
-          {title}
-          {leftSection && (
-            <Group visibleFrom={"sm"}>
-              <Divider orientation="vertical" />
-              {leftSection}
-            </Group>
-          )}
-        </Group>
-        <Group visibleFrom={"sm"}>{rightSection}</Group>
-      </Group>
+      {isMobile ? <MobileLayout {...rest} /> : <DesktopLayout {...rest} />}
       {description && <Text>{description}</Text>}
-      {(leftSection || rightSection) && (
-        <>
-          <Affix position={{ bottom: 10, right: 10 }} hiddenFrom={"sm"}>
-            <ActionIcon size={"xl"} variant={"filled"} onClick={open} radius={"xl"}>
-              <Icon size={"md"} name={"angle-up"} />
-            </ActionIcon>
-          </Affix>
-          <Drawer
-            size={"50%"}
-            position={"bottom"}
-            padding={"md"}
-            opened={isOpen}
-            onClose={close}
-            keepMounted={true}
-            withCloseButton={false}
-            styles={{ content: { borderTop: "1px solid var(--mantine-color-gray-3)" } }}
-            overlayProps={{ backgroundOpacity: 0 }}>
-            <Stack>
-              {leftSection && leftSection}
-              {rightSection && rightSection}
-            </Stack>
-          </Drawer>
-        </>
-      )}
     </Stack>
   )
 }
 
-const CustomGroup: FC = () => {
+const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, hiddenSection }) => {
+  const [scroll, scrollTo] = useWindowScroll()
+  const { sidebarExpanded, activeSidePanel } = useGlobalStore()
+  const atTopOfPage = scroll.y === 0
+  const prevScrollY = useRef(scroll.y)
+  const [isScrollingUp, setIsScrollingUp] = useState(false)
+
+  useEffect(() => {
+    if (scroll.y < prevScrollY.current) {
+      setIsScrollingUp(true)
+    } else {
+      setIsScrollingUp(false)
+    }
+    prevScrollY.current = scroll.y
+  }, [scroll.y])
+
+  const mounted = (atTopOfPage || isScrollingUp) && !activeSidePanel && !sidebarExpanded
+
   return (
-    <Group>
-      <Button size={"sm"} variant={"filled"} leftIcon={"plus"}>
-        Upload
-      </Button>
+    <Stack gap={"xs"}>
+      <Group justify={"space-between"} align={"flex-start"}>
+        {title}
+        {hiddenSection && (
+          <Popover position="bottom" offset={0}>
+            <Popover.Target>
+              <ActionIcon variant={"subtle"} size={"xs"} matchFormSize icon={"ellipsis-vertical"} />
+            </Popover.Target>
+            <Popover.Dropdown p={"sm"} w={"calc(100% - 10px)"}>
+              <Stack p={0} gap={"sm"}>
+                {hiddenSection}
+              </Stack>
+            </Popover.Dropdown>
+          </Popover>
+        )}
+      </Group>
+
+      {leftSection && <Stack>{leftSection}</Stack>}
+      <Affix position={{ bottom: 0, right: 0 }} w={"100%"}>
+        <Transition transition="slide-up" mounted={mounted} keepMounted>
+          {(transitionStyles) => (
+            <Box style={transitionStyles}>
+              <Card w={"100%"} radius={0}>
+                <Flex gap={"sm"} direction={"column-reverse"}>
+                  {rightSection}
+                </Flex>
+              </Card>
+            </Box>
+          )}
+        </Transition>
+      </Affix>
+    </Stack>
+  )
+}
+
+const DesktopLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, hiddenSection }) => {
+  return (
+    <Group justify={"space-between"} align={"flex-start"}>
+      <Flex direction={"row"} gap={"sm"}>
+        {title}
+        {leftSection && (
+          <Group justify={"stretch"}>
+            <Divider orientation="vertical" />
+            {leftSection}
+          </Group>
+        )}
+      </Flex>
+      <Group>
+        {rightSection}
+        {hiddenSection && (
+          <Popover position="bottom-end" width={"fit-content"}>
+            <Popover.Target>
+              <ActionIcon variant={"subtle"} size={"md"} matchFormSize icon={"ellipsis-vertical"} />
+            </Popover.Target>
+            <Popover.Dropdown p={"sm"}>
+              <Stack gap={"xs"}>{hiddenSection}</Stack>
+            </Popover.Dropdown>
+          </Popover>
+        )}
+      </Group>
     </Group>
   )
 }
