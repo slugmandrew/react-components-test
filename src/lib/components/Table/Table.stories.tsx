@@ -12,7 +12,7 @@ import {
 } from "@tanstack/react-table"
 import { Checkbox, Flex } from "@mantine/core"
 import { Table, TableProps } from "lib/components/Table/Table"
-import { allPeople, Person, somePeople, spacingControl } from "storybook/mixins"
+import { allPeople, Person, somePeople, spacingControl, unknownPeople } from "storybook/mixins"
 import { expect, userEvent, within } from "@storybook/test"
 
 // region Column Setup
@@ -167,8 +167,8 @@ const meta = {
         <Flex h={600} w={1000}>
           <Story />
         </Flex>
-      );
-    }
+      )
+    },
   ],
 } satisfies Meta<typeof Table<Person>>
 
@@ -377,6 +377,38 @@ export const PaginationSmallDataSet: Story = {
   },
 }
 
+// A bit more duplication, but lesser of three evils
+// Here instead of returning fullResultCount within the pagination, we return current/nextPage, simulating not knowing how many pages/results there are and getting some metaData back from a response
+const usePaginationStateUnknownData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
+  const [state, setState] = useState(initialState)
+  const setPaginationState = (updater: Updater<PaginationState>) => {
+    const newPagination = typeof updater === "function" ? updater(state) : updater
+    console.debug("Setting table pagination from", state, "to", newPagination)
+    setState(newPagination)
+  }
+
+  // calculate totalPages here purely to determine if nextPage should be undefined. This would be returned from API in a real example
+  const totalPages = Math.ceil(unknownPeople.length / 10)
+  const currentPage = state.pageIndex + 1
+  const nextPage = currentPage < totalPages ? currentPage + 1 : undefined
+
+  return { pagination: { state, setPaginationState, manualPagination: false, metaData: { currentPage: currentPage, nextPage: nextPage } } }
+}
+
+const TableWithPaginationUnknownData: FC<TableProps<Person>> = (args) => {
+  const { pagination } = usePaginationStateUnknownData({ pageIndex: 0, pageSize: 10 })
+  console.debug("pagination", pagination?.metaData)
+  return <Table<Person> {...args} pagination={pagination} />
+}
+
+export const PaginationUnknownDataSet: Story = {
+  render: (args) => <TableWithPaginationUnknownData {...args} />,
+  args: {
+    columns: allColumns,
+    data: unknownPeople,
+  },
+}
+
 type SelectionProps = Pick<TableProps<Person>, "selection">
 
 const selectionColumn: ColumnDef<Person> = {
@@ -493,16 +525,15 @@ export const FullWidth: Story = {
     fullWidth: true,
     horizontalSpacing: "sm",
     stickyHeader: true,
-    autoColumnWidth: true
+    autoColumnWidth: true,
   },
   decorators: [
     (Story: StoryFn) => (
       <Flex h={600} w={"100%"}>
         <Story />
       </Flex>
-    )
-  ]
-  
+    ),
+  ],
 }
 export const NotFullWidth: Story = {
   args: {

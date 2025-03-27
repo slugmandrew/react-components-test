@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactElement, useCallback, useEffect, useRef, useState } from "react"
+import { CSSProperties, FC, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -27,6 +27,10 @@ export type TablePaginationProps = {
   setPaginationState: (updater: Updater<PaginationState>) => void
   fullResultCount?: number
   manualPagination: boolean
+  metaData?: {
+    currentPage: number
+    nextPage?: number | undefined
+  }
 }
 
 export type TableSortingProps = {
@@ -210,7 +214,7 @@ export const Table = <T,>({
     horizontalSpacing === "sm" ? 16 :
     horizontalSpacing === "md" ? 32 :
     horizontalSpacing === "lg" ? 64 :
-    horizontalSpacing === "xl" ? 128 : 256 
+    horizontalSpacing === "xl" ? 128 : 256
 
   /**
    * Method to set the styles on each table cell. Takes care of pinning and also sets the width of the cell, which is different on first render.
@@ -370,6 +374,7 @@ export const Table = <T,>({
             pageIndex={table.getState().pagination.pageIndex}
             setPageIndex={table.setPageIndex}
             fullResultCount={pagination.fullResultCount}
+            metaData={pagination.metaData}
           />
         ) : (
           <Space /> // If no pagination, we need to keep the visibility button on the right
@@ -386,6 +391,12 @@ type TableControlsProps = {
   pageIndex: number
   setPageIndex: (index: number) => void
   fullResultCount?: number
+  metaData?: MetaData
+}
+
+type MetaData = {
+  currentPage: number
+  nextPage?: number | undefined
 }
 
 /**
@@ -396,16 +407,29 @@ type TableControlsProps = {
  * @param pageSize - The number of items per page
  * @param pageIndex - The current page index
  * @param setPageIndex - The function to set the page index
- * @param fullResultCount - The total number of results. If omitted, the total will not be shown.
+ * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
+ * @param metaData - The metadata from an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
  */
-export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount = 0 }) => {
-  const pageCount = fullResultCount ? Math.ceil(fullResultCount / pageSize) : 0
-  const startItem = pageIndex * pageSize + 1;
 
+export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount, metaData }) => {
+  const [highestPageNum, setHighestPageNum] = useState<number>(1)
+
+  const knownPages = useMemo(() => {
+    return metaData?.nextPage ?? metaData?.currentPage ?? 1
+  }, [metaData])
+
+  if (metaData?.nextPage && metaData.nextPage > highestPageNum) {
+    setHighestPageNum(metaData.nextPage)
+  }
+
+  const pageCount = fullResultCount ? Math.ceil(fullResultCount / pageSize) : knownPages
+  const startItem = pageIndex * pageSize + 1
   const firstPage = pageIndex === 0
   const lastPage = pageIndex === pageCount - 1
 
-  const selectValues = Array.from({ length: pageCount }, (_, i) => `Page ${i + 1}`)
+  const selectValues = fullResultCount
+    ? Array.from({ length: pageCount }, (_, i) => `Page ${i + 1}`)
+    : Array.from({ length: highestPageNum }, (_, i) => `Page ${i + 1}`)
 
   const pagination = usePagination({
     total: pageCount,
@@ -418,10 +442,27 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
   return (
     <Group align={"center"} justify={"space-between"}>
       <Group justify={"flex-start"} gap={"sm"}>
-        {pageCount != 0 && (
+        {pageCount !== 1 && (
           <>
-            <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} disabled={firstPage}/>
-            <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} disabled={firstPage}/>
+            <ActionIcon
+              matchFormSize
+              icon={"arrow-left-to-line"}
+              size={"xs"}
+              variant={"outline"}
+              onClick={pagination.first}
+              aria-label={"Go to first page"}
+              disabled={firstPage}
+            />
+            <ActionIcon
+              matchFormSize
+              icon={"arrow-left"}
+              size={"xs"}
+              variant={"outline"}
+              onClick={pagination.previous}
+              aria-label={"Go to previous page"}
+              disabled={firstPage}
+            />
+
             <Select
               rightSectionPointerEvents="none"
               variant={"outline"}
@@ -433,18 +474,38 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
               aria-label={"Select page"}
               disabled={firstPage && lastPage}
             />
-            <ActionIcon matchFormSize icon={"arrow-right"} size={"xs"} variant={"outline"} onClick={pagination.next} aria-label={"Go to next page"} disabled={lastPage}/>
-            <ActionIcon matchFormSize icon={"arrow-right-to-line"} size={"xs"} variant={"outline"} onClick={pagination.last} aria-label={"Go to last page"} disabled={lastPage}/>
+
+            <ActionIcon
+              matchFormSize
+              icon={"arrow-right"}
+              size={"xs"}
+              variant={"outline"}
+              onClick={pagination.next}
+              aria-label={"Go to next page"}
+              disabled={lastPage}
+            />
+
+            <ActionIcon
+              matchFormSize
+              icon={"arrow-right-to-line"}
+              size={"xs"}
+              variant={"outline"}
+              onClick={pagination.last}
+              aria-label={"Go to last page"}
+              disabled={lastPage || !fullResultCount}
+            />
           </>
         )}
       </Group>
-      <Text>
-        Showing{" "}
-        <Text span fw={700}>
-          {startItem}{"-"}{Math.min(startItem + pageSize - 1, fullResultCount)} of {fullResultCount}{" "}
-        </Text>{" "}
-        results
-      </Text>
+      {fullResultCount ? (
+        <Text>
+          Showing{" "}
+          <Text span fw={700}>
+            {`${startItem}-${Math.min(startItem + pageSize - 1, fullResultCount)} of ${fullResultCount}`}
+          </Text>
+          results
+        </Text>
+      ) : null}
     </Group>
   )
 }
