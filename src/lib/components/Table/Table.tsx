@@ -14,7 +14,7 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
+import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text, TextInput } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
@@ -27,10 +27,12 @@ export type TablePaginationProps = {
   setPaginationState: (updater: Updater<PaginationState>) => void
   fullResultCount?: number
   manualPagination: boolean
-  metaData?: {
-    currentPage: number
-    nextPage?: number | undefined
-  }
+  metaData?: MetaData
+}
+
+type MetaData = {
+  currentPage: number
+  nextPage?: number | undefined
 }
 
 export type TableSortingProps = {
@@ -232,7 +234,7 @@ export const Table = <T,>({
       /* On the initial render, we want to set max-content on the cell, and after that we just render the exact size */
       width: initialRender ? "max-content" : column.getSize(),
       zIndex: isPinned ? 1 : 0,
-      cursor: onRowClick ? "pointer" : "default"
+      cursor: onRowClick ? "pointer" : "default",
     }
   }, [])
 
@@ -241,7 +243,7 @@ export const Table = <T,>({
    */
   const getInternalDivStyles = useCallback((column: Column<T>, initialRender: boolean): CSSProperties => {
     return {
-      width: initialRender ? "max-content" : column.getSize() - (cellPadding + (autoColumnWidth ? rowBorder: 0)),
+      width: initialRender ? "max-content" : column.getSize() - (cellPadding + (autoColumnWidth ? rowBorder : 0)),
     }
   }, [])
 
@@ -394,11 +396,6 @@ type TableControlsProps = {
   metaData?: MetaData
 }
 
-type MetaData = {
-  currentPage: number
-  nextPage?: number | undefined
-}
-
 /**
  * A component that displays the table controls for a Table component.
  *
@@ -412,24 +409,16 @@ type MetaData = {
  */
 
 export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount, metaData }) => {
-  const [highestPageNum, setHighestPageNum] = useState<number>(1)
-
   const knownPages = useMemo(() => {
     return metaData?.nextPage ?? metaData?.currentPage ?? 1
   }, [metaData])
-
-  if (metaData?.nextPage && metaData.nextPage > highestPageNum) {
-    setHighestPageNum(metaData.nextPage)
-  }
 
   const pageCount = fullResultCount ? Math.ceil(fullResultCount / pageSize) : knownPages
   const startItem = pageIndex * pageSize + 1
   const firstPage = pageIndex === 0
   const lastPage = pageIndex === pageCount - 1
 
-  const selectValues = fullResultCount
-    ? Array.from({ length: pageCount }, (_, i) => `Page ${i + 1}`)
-    : Array.from({ length: highestPageNum }, (_, i) => `Page ${i + 1}`)
+  const selectValues = Array.from({ length: pageCount }, (_, i) => `Page ${i + 1}`)
 
   const pagination = usePagination({
     total: pageCount,
@@ -463,17 +452,19 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
               disabled={firstPage}
             />
 
-            <Select
-              rightSectionPointerEvents="none"
-              variant={"outline"}
-              size={"xs"}
-              value={`Page ${pageIndex + 1}`}
-              onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
-              data={selectValues}
-              width={100}
-              aria-label={"Select page"}
-              disabled={firstPage && lastPage}
-            />
+            {fullResultCount && (
+              <Select
+                rightSectionPointerEvents="none"
+                variant={"outline"}
+                size={"xs"}
+                value={`Page ${pageIndex + 1}`}
+                onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
+                data={selectValues}
+                width={100}
+                aria-label={"Select page"}
+                disabled={firstPage && lastPage}
+              />
+            )}
 
             <ActionIcon
               matchFormSize
@@ -485,15 +476,19 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
               disabled={lastPage}
             />
 
-            <ActionIcon
-              matchFormSize
-              icon={"arrow-right-to-line"}
-              size={"xs"}
-              variant={"outline"}
-              onClick={pagination.last}
-              aria-label={"Go to last page"}
-              disabled={lastPage || !fullResultCount}
-            />
+            {fullResultCount && (
+              <ActionIcon
+                matchFormSize
+                icon={"arrow-right-to-line"}
+                size={"xs"}
+                variant={"outline"}
+                onClick={pagination.last}
+                aria-label={"Go to last page"}
+                disabled={lastPage}
+              />
+            )}
+
+            {!fullResultCount && <Text fw={700}>{`Page ${metaData?.currentPage}`}</Text>}
           </>
         )}
       </Group>

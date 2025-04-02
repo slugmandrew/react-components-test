@@ -33631,6 +33631,738 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
         <div class="m_10 mantine-Group-root"
              style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
+        </div>
+        <p class="mantine-focus-auto m_11 mantine-Text-root">
+          Showing
+          <span class="mantine-focus-auto m_11 mantine-Text-root"
+                style="font-weight: 700;"
+          >
+            1-8 of 8
+          </span>
+          results
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Formpipe/Table PaginationUnknownDataSet smoke-test 1`] = `
+<div class="m_0 mantine-Flex-root __m__-0"
+     style="width: calc(62.5rem * var(--mantine-scale)); height: calc(37.5rem * var(--mantine-scale));"
+>
+  <div class="m_1 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: 100%;"
+  >
+    <div class="m_2 mantine-TableScrollContainer-scrollContainer"
+         style="--table-min-width: 100%; --table-overflow: auto;"
+    >
+      <div class="m_3 mantine-TableScrollContainer-scrollContainerInner">
+        <table class="m_4 mantine-Table-table"
+               data-with-table-border="true"
+               style="--table-caption-side: bottom; --table-horizontal-spacing: var(--mantine-spacing-md); --table-vertical-spacing: var(--mantine-spacing-sm); --table-highlight-on-hover-color: var(--mantine-color-gray-0);"
+        >
+          <thead class="c_0 m_5 mantine-Table-thead">
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <th class="c_2 m_7 mantine-Table-th"
+                  data-with-column-border="true"
+                  colspan="1"
+                  data-name="id"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  ID
+                </div>
+              </th>
+              <th class="c_2 m_7 mantine-Table-th"
+                  data-with-column-border="true"
+                  colspan="1"
+                  data-name="name"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Name
+                </div>
+              </th>
+              <th class="c_2 m_7 mantine-Table-th"
+                  data-with-column-border="true"
+                  colspan="1"
+                  data-name="dob"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Date of Birth
+                </div>
+              </th>
+              <th class="c_2 m_7 mantine-Table-th"
+                  data-with-column-border="true"
+                  colspan="1"
+                  data-name="country"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Country
+                </div>
+              </th>
+              <th class="c_2 m_7 mantine-Table-th"
+                  data-with-column-border="true"
+                  colspan="1"
+                  data-name="favouriteNumber"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  Favourite Number
+                </div>
+              </th>
+              <th class="c_2 m_7 mantine-Table-th"
+                  data-with-column-border="true"
+                  colspan="1"
+                  data-name="email"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Email
+                </div>
+              </th>
+              <th class="c_2 m_7 mantine-Table-th"
+                  data-with-column-border="true"
+                  colspan="1"
+                  data-name="bio"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  Bio
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="c_3 m_8 mantine-Table-tbody">
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  1
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Tommie Bogisich-Hills
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Sat, 11 Jul 1959 17:24:05 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Austria
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  56
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Emelia_Shanahan@yahoo.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  patriot, patriot, philosopher
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  2
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Gertrude Bernier
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Sat, 25 Feb 1995 05:29:29 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Belarus
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  55
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Lilly_OKon@yahoo.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  activist, artist, dreamer 🐃
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  3
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Charlene Purdy
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Thu, 13 Aug 1992 21:01:01 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Nigeria
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  87
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Henderson6@yahoo.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  traveler
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  4
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Shelley Krajcik
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Mon, 14 Sep 1942 19:45:18 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Myanmar
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  40
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Luna_Stokes@hotmail.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  kimono fan  🍸
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  5
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Mr. Dustin Bergnaum
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Thu, 10 Mar 1994 02:29:27 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Zimbabwe
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  40
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Ottis.Kling17@yahoo.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  berry junkie, founder 🎨
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  6
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Antoinette Kirlin
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Sun, 14 Jun 1959 01:46:36 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Cambodia
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  1
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Laurie.Corwin66@yahoo.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  entrepreneur, entrepreneur, student 🚪
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  7
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Raymond Corwin
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Tue, 24 Dec 1985 00:40:52 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Switzerland
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  1
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Reina_Hermiston49@hotmail.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  foodie
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  8
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Pauline Harvey
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Tue, 25 Oct 1955 12:46:34 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Guyana
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  40
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Dolly.Zulauf@yahoo.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  bifocals fan  👷🏿
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  9
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Dr. Fred Beahan
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Tue, 18 Jan 1944 10:53:40 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Senegal
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  9
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Berneice_Armstrong43@yahoo.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  singer, writer, leader
+                </div>
+              </td>
+            </tr>
+            <tr class="c_1 m_6 mantine-Table-tr"
+                data-with-row-border="true"
+                data-hover="true"
+            >
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 60px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 28px;">
+                  10
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Dr. Max Stoltenberg PhD
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 200px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 168px;">
+                  Sat, 13 Jan 1945 02:40:57 GMT
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 150px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 118px;">
+                  Cayman Islands
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 100px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 68px;">
+                  42
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 225px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 193px;">
+                  Seth_Leffler58@gmail.com
+                </div>
+              </td>
+              <td class="m_9 mantine-Table-td"
+                  data-with-column-border="true"
+                  style="position: relative; width: 250px; z-index: 0; cursor: default;"
+              >
+                <div style="width: 218px;">
+                  cross-stitch devotee, teacher 🇳🇴
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+    >
+      <div class="m_10 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+      >
+        <div class="m_10 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+        >
           <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
@@ -33685,63 +34417,11 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <div class="m_14 mantine-InputWrapper-root mantine-Select-root"
-               data-variant="outline"
-               data-size="xs"
-          >
-            <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
-                 data-variant="outline"
-                 data-size="xs"
-                 data-pointer="true"
-                 data-disabled="true"
-                 data-with-right-section="true"
-                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
-            >
-              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
-                     data-variant="outline"
-                     data-disabled="true"
-                     width="100"
-                     aria-label="Select page"
-                     readonly
-                     aria-haspopup="listbox"
-                     autocomplete="off"
-                     disabled
-                     aria-invalid="false"
-                     id="mantine-0"
-                     value="Page 1"
-              >
-              <div data-position="right"
-                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
-              >
-                <svg aria-hidden="true"
-                     focusable="false"
-                     data-prefix="fasr"
-                     data-icon="angle-down"
-                     class="svg-inline--fa fa-angle-down "
-                     role="img"
-                     xmlns="http://www.w3.org/2000/svg"
-                     viewbox="0 0 448 512"
-                     data-testid="icon-angle-down"
-                >
-                  <path fill="currentColor"
-                        d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
-                  >
-                  </path>
-                </svg>
-              </div>
-            </div>
-          </div>
-          <input type="hidden"
-                 disabled
-                 value="Page 1"
-          >
-          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="input-xs"
-                  data-disabled="true"
                   type="button"
                   aria-label="Go to next page"
-                  disabled
                   style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-ActionIcon-icon">
@@ -33762,43 +34442,12 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
               </svg>
             </span>
           </button>
-          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                  data-variant="outline"
-                  data-size="input-xs"
-                  data-disabled="true"
-                  type="button"
-                  aria-label="Go to last page"
-                  disabled
-                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          <p class="mantine-focus-auto m_14 mantine-Text-root"
+             style="font-weight: 700;"
           >
-            <span class="m_13 mantine-ActionIcon-icon">
-              <svg aria-hidden="true"
-                   focusable="false"
-                   data-prefix="fasr"
-                   data-icon="arrow-right-to-line"
-                   class="svg-inline--fa fa-arrow-right-to-line "
-                   role="img"
-                   xmlns="http://www.w3.org/2000/svg"
-                   viewbox="0 0 448 512"
-                   data-testid="icon-arrow-right-to-line"
-              >
-                <path fill="currentColor"
-                      d="M448 88l0-24-48 0 0 24 0 336 0 24 48 0 0-24 0-336zM312.4 273.5L331 256l-18.6-17.5-136-128L159 94.1l-32.9 35 17.5 16.4L235.5 232 152 232 24 232 0 232l0 48 24 0 128 0 83.5 0-91.9 86.5L126.1 383l32.9 35 17.5-16.4 136-128z"
-                >
-                </path>
-              </svg>
-            </span>
-          </button>
+            Page 1
+          </p>
         </div>
-        <p class="mantine-focus-auto m_18 mantine-Text-root">
-          Showing
-          <span class="mantine-focus-auto m_18 mantine-Text-root"
-                style="font-weight: 700;"
-          >
-            1-8 of 8
-          </span>
-          results
-        </p>
       </div>
     </div>
   </div>
