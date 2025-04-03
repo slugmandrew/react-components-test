@@ -34443,7 +34443,7 @@ exports[`Formpipe/Table PaginationUnknownDataSet smoke-test 1`] = `
             </span>
           </button>
           <p class="mantine-focus-auto m_14 mantine-Text-root"
-             style="font-weight: 700;"
+             style="font-size: calc(0.875rem * var(--mantine-scale)); font-weight: 700;"
           >
             Page 1
           </p>

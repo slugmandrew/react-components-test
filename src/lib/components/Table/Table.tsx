@@ -488,19 +488,19 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
               />
             )}
 
-            {!fullResultCount && <Text fw={700}>{`Page ${metaData?.currentPage}`}</Text>}
+            {!fullResultCount && <Text fz={14} fw={700}>{`Page ${metaData?.currentPage}`}</Text>}
           </>
         )}
       </Group>
-      {fullResultCount ? (
+      {fullResultCount && (
         <Text>
           Showing{" "}
           <Text span fw={700}>
             {`${startItem}-${Math.min(startItem + pageSize - 1, fullResultCount)} of ${fullResultCount}`}
-          </Text>
+          </Text>{" "}
           results
         </Text>
-      ) : null}
+      )}
     </Group>
   )
 }
