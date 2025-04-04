@@ -392,12 +392,12 @@ const usePaginationStateUnknownData: (initialState: PaginationState) => Paginati
   const currentPage = state.pageIndex + 1
   const nextPage = currentPage < totalPages ? currentPage + 1 : undefined
 
-  return { pagination: { state, setPaginationState, manualPagination: false, metaData: { currentPage: currentPage, nextPage: nextPage } } }
+  return { pagination: { state, setPaginationState, manualPagination: false, nextPage: nextPage } }
 }
 
 const TableWithPaginationUnknownData: FC<TableProps<Person>> = (args) => {
   const { pagination } = usePaginationStateUnknownData({ pageIndex: 0, pageSize: 10 })
-  console.debug("pagination", pagination?.metaData)
+  console.debug("pagination", pagination?.nextPage)
   return <Table<Person> {...args} pagination={pagination} />
 }
 

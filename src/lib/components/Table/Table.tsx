@@ -27,12 +27,7 @@ export type TablePaginationProps = {
   setPaginationState: (updater: Updater<PaginationState>) => void
   fullResultCount?: number
   manualPagination: boolean
-  metaData?: MetaData
-}
-
-type MetaData = {
-  currentPage: number
-  nextPage?: number | undefined
+  nextPage?: number
 }
 
 export type TableSortingProps = {
@@ -376,7 +371,7 @@ export const Table = <T,>({
             pageIndex={table.getState().pagination.pageIndex}
             setPageIndex={table.setPageIndex}
             fullResultCount={pagination.fullResultCount}
-            metaData={pagination.metaData}
+            nextPage={pagination.nextPage}
           />
         ) : (
           <Space /> // If no pagination, we need to keep the visibility button on the right
@@ -393,7 +388,7 @@ type TableControlsProps = {
   pageIndex: number
   setPageIndex: (index: number) => void
   fullResultCount?: number
-  metaData?: MetaData
+  nextPage?: number
 }
 
 /**
@@ -405,15 +400,16 @@ type TableControlsProps = {
  * @param pageIndex - The current page index
  * @param setPageIndex - The function to set the page index
  * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
- * @param metaData - The metadata from an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
+ * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
  */
 
-export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount, metaData }) => {
-  const knownPages = useMemo(() => {
-    return metaData?.nextPage ?? metaData?.currentPage ?? 1
-  }, [metaData])
+export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount, nextPage }) => {
+  const currentPage = pageIndex + 1
 
-  const pageCount = fullResultCount ? Math.ceil(fullResultCount / pageSize) : knownPages
+  const pageCount: number = useMemo(() => {
+    return fullResultCount ? Math.ceil(fullResultCount / pageSize) : nextPage ? nextPage : currentPage
+  }, [fullResultCount, pageSize, pageIndex])
+
   const startItem = pageIndex * pageSize + 1
   const firstPage = pageIndex === 0
   const lastPage = pageIndex === pageCount - 1
@@ -422,7 +418,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
 
   const pagination = usePagination({
     total: pageCount,
-    page: pageIndex + 1,
+    page: currentPage,
     onChange: (page: number) => {
       setPageIndex(page - 1)
     },
@@ -457,7 +453,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
                 rightSectionPointerEvents="none"
                 variant={"outline"}
                 size={"xs"}
-                value={`Page ${pageIndex + 1}`}
+                value={`Page ${currentPage}`}
                 onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
                 data={selectValues}
                 width={100}
@@ -488,7 +484,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
               />
             )}
 
-            {!fullResultCount && <Text fz={14} fw={700}>{`Page ${metaData?.currentPage}`}</Text>}
+            {!fullResultCount && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
           </>
         )}
       </Group>
