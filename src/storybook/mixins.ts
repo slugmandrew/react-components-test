@@ -96,20 +96,25 @@ export type Person = {
 faker.seed(123)
 
 // Generate some fake data
-export const allPeople: Person[] = Array.from({ length: 100 }, (_, i) => ({
-  id: i + 1,
-  name: faker.person.fullName(),
-  dob: faker.date.birthdate({ mode: "age", refDate: "2023-01-01T00:00:00.000Z" }), // sets a ref date to ensure consistency
-  country: faker.location.country(),
-  favouriteNumber: faker.number.int({ min: 1, max: 100 }),
-  email: faker.internet.email(),
-  bio: faker.person.bio(),
-  available: true,
-}))
+const generatePeople = (length: number): Person[] =>
+  Array.from({ length }, (_, i) => ({
+    id: i + 1,
+    name: faker.person.fullName(),
+    dob: faker.date.birthdate({ mode: "age", refDate: "2023-01-01T00:00:00.000Z" }), // sets a ref date to ensure consistency
+    country: faker.location.country(),
+    favouriteNumber: faker.number.int({ min: 1, max: 100 }),
+    email: faker.internet.email(),
+    bio: faker.person.bio(),
+    available: true,
+  }))
 
+export const allPeople: Person[] = generatePeople(100)
+export const unknownPeople: Person[] = generatePeople(Math.ceil(Math.random() * 100))
 export const somePeople = allPeople.slice(0, 8) // 8 is less than page size of 10
-
 export const onePerson = allPeople[0]
+
+// Useful for testing/debugging unknown data amounts, assuming a page size of 10.
+// console.debug(`Length of data = ${unknownPeople.length}. Pages of data expected = ${Math.ceil(unknownPeople.length / 10)}`)
 
 // endregion
 
@@ -120,21 +125,21 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
   {
     label: "Home",
     icon: "house-chimney",
-    path: "/home"
+    path: "/home",
   },
   {
     label: "Profile",
     icon: "user",
     subItems: [
       {
-        label: 'Profile Settings',
+        label: "Profile Settings",
         icon: "gears",
-        path: "/profile/settings"
+        path: "/profile/settings",
       },
       {
-        label: 'Logout',
+        label: "Logout",
         icon: "sign-in",
-        path: "/logout"
+        path: "/logout",
       },
     ],
   },
@@ -149,9 +154,9 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     path: "/invoices",
     subItems: [
       {
-        label: 'Invoice Settings',
+        label: "Invoice Settings",
         icon: "gears",
-        path: "/invoices/settings"
+        path: "/invoices/settings",
       },
     ],
   },
@@ -161,14 +166,14 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     path: "/all-users",
     subItems: [
       {
-        label: 'Manage Users',
+        label: "Manage Users",
         icon: "gears",
-        path: "/manage-users"
+        path: "/manage-users",
       },
       {
-        label: 'Security Roles',
+        label: "Security Roles",
         icon: "lock-keyhole",
-        path: "/security-roles"
+        path: "/security-roles",
       },
     ],
   },
@@ -188,14 +193,14 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     path: "/input-apps",
     subItems: [
       {
-        label: 'Sub Menu 1',
+        label: "Sub Menu 1",
         icon: "gears",
-        path: "/input-apps/sub-menu-1"
+        path: "/input-apps/sub-menu-1",
       },
       {
-        label: 'Sub Menu 2',
+        label: "Sub Menu 2",
         icon: "lock-keyhole",
-        path: "/input-apps/sub-menu-2"
+        path: "/input-apps/sub-menu-2",
       },
     ],
   },
@@ -205,14 +210,14 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     path: "/messages",
     subItems: [
       {
-        label: 'Sub Menu 1',
+        label: "Sub Menu 1",
         icon: "gears",
-        path: "/messages/sub-menu-1"
+        path: "/messages/sub-menu-1",
       },
       {
-        label: 'Sub Menu 2',
+        label: "Sub Menu 2",
         icon: "lock-keyhole",
-        path: "/messages/sub-menu-2"
+        path: "/messages/sub-menu-2",
       },
     ],
   },
@@ -227,14 +232,14 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     path: "/api-keys",
     subItems: [
       {
-        label: 'Sub Menu 1',
+        label: "Sub Menu 1",
         icon: "gears",
-        path: "/api-keys/sub-menu-1"
+        path: "/api-keys/sub-menu-1",
       },
       {
-        label: 'Sub Menu 2',
+        label: "Sub Menu 2",
         icon: "lock-keyhole",
-        path: "/api-keys/sub-menu-2"
+        path: "/api-keys/sub-menu-2",
       },
     ],
   },
@@ -244,34 +249,34 @@ export const sidebarNavItems: FormpipeSidebarItem[] = [
     path: "/reports",
     subItems: [
       {
-        label: 'Sub Menu 1',
+        label: "Sub Menu 1",
         icon: "gears",
-        path: "/reports/sub-menu-1"
+        path: "/reports/sub-menu-1",
       },
       {
-        label: 'Sub Menu 2',
+        label: "Sub Menu 2",
         icon: "lock-keyhole",
-        path: "/reports/sub-menu-2"
+        path: "/reports/sub-menu-2",
       },
     ],
   },
   {
-    label: 'Dashboard',
+    label: "Dashboard",
     icon: "object-group",
     path: "/dashboard",
     subItems: [
       {
-        label: 'Sub Menu 1',
+        label: "Sub Menu 1",
         icon: "gears",
-        path: "/dashboard/sub-menu-1"
+        path: "/dashboard/sub-menu-1",
       },
       {
-        label: 'Sub Menu 2',
+        label: "Sub Menu 2",
         icon: "lock-keyhole",
-        path: "/dashboard/sub-menu-2"
+        path: "/dashboard/sub-menu-2",
       },
     ],
   },
-];
+]
 
 // endregion

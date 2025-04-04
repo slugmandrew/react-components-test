@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactElement, useCallback, useEffect, useRef, useState } from "react"
+import { CSSProperties, FC, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -14,7 +14,7 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text } from "@mantine/core"
+import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text, TextInput } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
@@ -27,6 +27,7 @@ export type TablePaginationProps = {
   setPaginationState: (updater: Updater<PaginationState>) => void
   fullResultCount?: number
   manualPagination: boolean
+  nextPage?: number
 }
 
 export type TableSortingProps = {
@@ -210,7 +211,7 @@ export const Table = <T,>({
     horizontalSpacing === "sm" ? 16 :
     horizontalSpacing === "md" ? 32 :
     horizontalSpacing === "lg" ? 64 :
-    horizontalSpacing === "xl" ? 128 : 256 
+    horizontalSpacing === "xl" ? 128 : 256
 
   /**
    * Method to set the styles on each table cell. Takes care of pinning and also sets the width of the cell, which is different on first render.
@@ -228,7 +229,7 @@ export const Table = <T,>({
       /* On the initial render, we want to set max-content on the cell, and after that we just render the exact size */
       width: initialRender ? "max-content" : column.getSize(),
       zIndex: isPinned ? 1 : 0,
-      cursor: onRowClick ? "pointer" : "default"
+      cursor: onRowClick ? "pointer" : "default",
     }
   }, [])
 
@@ -237,7 +238,7 @@ export const Table = <T,>({
    */
   const getInternalDivStyles = useCallback((column: Column<T>, initialRender: boolean): CSSProperties => {
     return {
-      width: initialRender ? "max-content" : column.getSize() - (cellPadding + (autoColumnWidth ? rowBorder: 0)),
+      width: initialRender ? "max-content" : column.getSize() - (cellPadding + (autoColumnWidth ? rowBorder : 0)),
     }
   }, [])
 
@@ -370,6 +371,7 @@ export const Table = <T,>({
             pageIndex={table.getState().pagination.pageIndex}
             setPageIndex={table.setPageIndex}
             fullResultCount={pagination.fullResultCount}
+            nextPage={pagination.nextPage}
           />
         ) : (
           <Space /> // If no pagination, we need to keep the visibility button on the right
@@ -386,6 +388,7 @@ type TableControlsProps = {
   pageIndex: number
   setPageIndex: (index: number) => void
   fullResultCount?: number
+  nextPage?: number
 }
 
 /**
@@ -396,12 +399,18 @@ type TableControlsProps = {
  * @param pageSize - The number of items per page
  * @param pageIndex - The current page index
  * @param setPageIndex - The function to set the page index
- * @param fullResultCount - The total number of results. If omitted, the total will not be shown.
+ * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
+ * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
  */
-export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount = 0 }) => {
-  const pageCount = fullResultCount ? Math.ceil(fullResultCount / pageSize) : 0
-  const startItem = pageIndex * pageSize + 1;
 
+export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount, nextPage }) => {
+  const currentPage = pageIndex + 1
+
+  const pageCount: number = useMemo(() => {
+    return fullResultCount ? Math.ceil(fullResultCount / pageSize) : nextPage ? nextPage : currentPage
+  }, [fullResultCount, pageSize, pageIndex])
+
+  const startItem = pageIndex * pageSize + 1
   const firstPage = pageIndex === 0
   const lastPage = pageIndex === pageCount - 1
 
@@ -409,7 +418,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
 
   const pagination = usePagination({
     total: pageCount,
-    page: pageIndex + 1,
+    page: currentPage,
     onChange: (page: number) => {
       setPageIndex(page - 1)
     },
@@ -418,33 +427,76 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
   return (
     <Group align={"center"} justify={"space-between"}>
       <Group justify={"flex-start"} gap={"sm"}>
-        {pageCount != 0 && (
+        {pageCount !== 1 && (
           <>
-            <ActionIcon matchFormSize icon={"arrow-left-to-line"} size={"xs"} variant={"outline"} onClick={pagination.first} aria-label={"Go to first page"} disabled={firstPage}/>
-            <ActionIcon matchFormSize icon={"arrow-left"} size={"xs"} variant={"outline"} onClick={pagination.previous} aria-label={"Go to previous page"} disabled={firstPage}/>
-            <Select
-              rightSectionPointerEvents="none"
-              variant={"outline"}
+            <ActionIcon
+              matchFormSize
+              icon={"arrow-left-to-line"}
               size={"xs"}
-              value={`Page ${pageIndex + 1}`}
-              onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
-              data={selectValues}
-              width={100}
-              aria-label={"Select page"}
-              disabled={firstPage && lastPage}
+              variant={"outline"}
+              onClick={pagination.first}
+              aria-label={"Go to first page"}
+              disabled={firstPage}
             />
-            <ActionIcon matchFormSize icon={"arrow-right"} size={"xs"} variant={"outline"} onClick={pagination.next} aria-label={"Go to next page"} disabled={lastPage}/>
-            <ActionIcon matchFormSize icon={"arrow-right-to-line"} size={"xs"} variant={"outline"} onClick={pagination.last} aria-label={"Go to last page"} disabled={lastPage}/>
+            <ActionIcon
+              matchFormSize
+              icon={"arrow-left"}
+              size={"xs"}
+              variant={"outline"}
+              onClick={pagination.previous}
+              aria-label={"Go to previous page"}
+              disabled={firstPage}
+            />
+
+            {fullResultCount && (
+              <Select
+                rightSectionPointerEvents="none"
+                variant={"outline"}
+                size={"xs"}
+                value={`Page ${currentPage}`}
+                onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
+                data={selectValues}
+                width={100}
+                aria-label={"Select page"}
+                disabled={firstPage && lastPage}
+              />
+            )}
+
+            <ActionIcon
+              matchFormSize
+              icon={"arrow-right"}
+              size={"xs"}
+              variant={"outline"}
+              onClick={pagination.next}
+              aria-label={"Go to next page"}
+              disabled={lastPage}
+            />
+
+            {fullResultCount && (
+              <ActionIcon
+                matchFormSize
+                icon={"arrow-right-to-line"}
+                size={"xs"}
+                variant={"outline"}
+                onClick={pagination.last}
+                aria-label={"Go to last page"}
+                disabled={lastPage}
+              />
+            )}
+
+            {!fullResultCount && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
           </>
         )}
       </Group>
-      <Text>
-        Showing{" "}
-        <Text span fw={700}>
-          {startItem}{"-"}{Math.min(startItem + pageSize - 1, fullResultCount)} of {fullResultCount}{" "}
-        </Text>{" "}
-        results
-      </Text>
+      {fullResultCount && (
+        <Text>
+          Showing{" "}
+          <Text span fw={700}>
+            {`${startItem}-${Math.min(startItem + pageSize - 1, fullResultCount)} of ${fullResultCount}`}
+          </Text>{" "}
+          results
+        </Text>
+      )}
     </Group>
   )
 }
