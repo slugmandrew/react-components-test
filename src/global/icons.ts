@@ -124,6 +124,9 @@ import {
   faUser,
   faUserPen,
   faUsers,
+  faWindowMaximize,
+  faWindowMinimize,
+  faWindowRestore,
   faXmark,
 } from "@fortawesome/sharp-regular-svg-icons"
 
@@ -261,5 +264,8 @@ export const icons = {
   "user": faUser,
   "user-pen": faUserPen,
   "users": faUsers,
+  "window-minimize": faWindowMinimize,
+  "window-maximize": faWindowMaximize,
+  "window-restore": faWindowRestore,
   "xmark": faXmark,
 } as const
