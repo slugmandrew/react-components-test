@@ -1,14 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Group-root"
      style="--group-gap: var(--mantine-spacing-lg); --group-align: center; --group-justify: left; --group-wrap: wrap;"
 >
@@ -305,14 +297,6 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Disabled Search"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -350,14 +334,6 @@ exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Invoice Search (Featured)"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -419,14 +395,6 @@ exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -487,14 +455,6 @@ exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Runnable Search, not editable"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -555,14 +515,6 @@ exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Create new search"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -607,14 +559,6 @@ exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard ModifiedCard play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-modified="true"
      data-testid="ActionCard-Invoice Search (Modified)"
@@ -677,14 +621,6 @@ exports[`Formpipe/ActionCard ModifiedCard play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard NoPrimaryAction play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Editable Search"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -731,14 +667,6 @@ exports[`Formpipe/ActionCard NoPrimaryAction play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Runnable Search"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -784,14 +712,6 @@ exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Invoice Search"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -853,14 +773,6 @@ exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
 `;
 
 exports[`Formpipe/ActionCard TruncatedText play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
      data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"

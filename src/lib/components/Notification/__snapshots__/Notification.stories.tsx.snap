@@ -1,14 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Mantine/Notification Default smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -69,14 +61,6 @@ exports[`Mantine/Notification Default smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification Error smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -137,14 +121,6 @@ exports[`Mantine/Notification Error smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification ErrorLoading smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -192,14 +168,6 @@ exports[`Mantine/Notification ErrorLoading smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification Info smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -260,14 +228,6 @@ exports[`Mantine/Notification Info smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification InfoLoading smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -315,14 +275,6 @@ exports[`Mantine/Notification InfoLoading smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification LongText smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -383,14 +335,6 @@ exports[`Mantine/Notification LongText smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification MultipleLines smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -464,14 +408,6 @@ exports[`Mantine/Notification MultipleLines smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification ProgressError smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -556,14 +492,6 @@ exports[`Mantine/Notification ProgressError smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification ProgressInfo smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -648,14 +576,6 @@ exports[`Mantine/Notification ProgressInfo smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification ProgressSuccess smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -740,14 +660,6 @@ exports[`Mantine/Notification ProgressSuccess smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification Success smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >
@@ -808,14 +720,6 @@ exports[`Mantine/Notification Success smoke-test 1`] = `
 `;
 
 exports[`Mantine/Notification SuccessLoading smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Flex-root __m__-0"
      style="width: calc(25rem * var(--mantine-scale));"
 >

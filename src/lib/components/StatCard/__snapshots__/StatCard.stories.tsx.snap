@@ -1,14 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="stat-card"
      data-clickable="false"
@@ -36,14 +28,6 @@ exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
 `;
 
 exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="stat-card"
      data-clickable="false"
@@ -71,14 +55,6 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
 `;
 
 exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="stat-card"
      data-clickable="true"
@@ -121,14 +97,6 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
 `;
 
 exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="stat-card"
      data-clickable="true"

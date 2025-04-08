@@ -1,14 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/ExpandablePanel CollapseOnClickAway play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -92,14 +84,6 @@ exports[`Formpipe/ExpandablePanel CollapseOnClickAway play-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel Default play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -183,14 +167,6 @@ exports[`Formpipe/ExpandablePanel Default play-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel Disabled play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -276,14 +252,6 @@ exports[`Formpipe/ExpandablePanel Disabled play-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel ExternallyOpened smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -367,14 +335,6 @@ exports[`Formpipe/ExpandablePanel ExternallyOpened smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 50%;"
 >
@@ -458,14 +418,6 @@ exports[`Formpipe/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(18.75rem * var(--mantine-scale));"
 >
@@ -549,14 +501,6 @@ exports[`Formpipe/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel FixedRemWidth smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: calc(30rem * var(--mantine-scale));"
 >
@@ -640,14 +584,6 @@ exports[`Formpipe/ExpandablePanel FixedRemWidth smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel LongTitle smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -731,14 +667,6 @@ exports[`Formpipe/ExpandablePanel LongTitle smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel NoChildren smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -806,14 +734,6 @@ exports[`Formpipe/ExpandablePanel NoChildren smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel Selectable smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -935,14 +855,6 @@ exports[`Formpipe/ExpandablePanel Selectable smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -1134,14 +1046,6 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -1504,14 +1408,6 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel WithGridAreaOnClick smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -1595,14 +1491,6 @@ exports[`Formpipe/ExpandablePanel WithGridAreaOnClick smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -1692,14 +1580,6 @@ exports[`Formpipe/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -1897,14 +1777,6 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
 `;
 
 exports[`Formpipe/ExpandablePanel WithPanelCentralTextContent smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -2000,14 +1872,6 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralTextContent smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel WithPanelIcon smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
@@ -2110,14 +1974,6 @@ exports[`Formpipe/ExpandablePanel WithPanelIcon smoke-test 1`] = `
 `;
 
 exports[`Formpipe/ExpandablePanel WithSubtitle smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
      style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >

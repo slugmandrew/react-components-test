@@ -1,14 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/Button ExtraLarge smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xl"
@@ -64,14 +56,6 @@ exports[`Formpipe/Button ExtraLarge smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button ExtraSmall smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="xs"
@@ -127,14 +111,6 @@ exports[`Formpipe/Button ExtraSmall smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Filled smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
@@ -150,14 +126,6 @@ exports[`Formpipe/Button Filled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button FilledDisabled smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
@@ -175,14 +143,6 @@ exports[`Formpipe/Button FilledDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button FilledDisabledFalse smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
@@ -198,14 +158,6 @@ exports[`Formpipe/Button FilledDisabledFalse smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button FilledLoading smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="filled"
         data-size="md"
@@ -234,14 +186,6 @@ exports[`Formpipe/Button FilledLoading smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Large smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="lg"
@@ -297,14 +241,6 @@ exports[`Formpipe/Button Large smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button LeftIcon smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -340,14 +276,6 @@ exports[`Formpipe/Button LeftIcon smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Medium smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -403,14 +331,6 @@ exports[`Formpipe/Button Medium smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Outline smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -426,14 +346,6 @@ exports[`Formpipe/Button Outline smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button OutlineDisabled smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -451,14 +363,6 @@ exports[`Formpipe/Button OutlineDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button OutlineLoading smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -487,14 +391,6 @@ exports[`Formpipe/Button OutlineLoading smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button RightIcon smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="md"
@@ -530,14 +426,6 @@ exports[`Formpipe/Button RightIcon smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Small smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="outline"
         data-size="sm"
@@ -593,14 +481,6 @@ exports[`Formpipe/Button Small smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button Subtle smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
@@ -616,14 +496,6 @@ exports[`Formpipe/Button Subtle smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button SubtleDisabled smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"
@@ -641,14 +513,6 @@ exports[`Formpipe/Button SubtleDisabled smoke-test 1`] = `
 `;
 
 exports[`Formpipe/Button SubtleLoading smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <button class="mantine-focus-auto c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
         data-variant="subtle"
         data-size="md"

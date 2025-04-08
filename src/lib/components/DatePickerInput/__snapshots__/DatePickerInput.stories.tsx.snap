@@ -1,14 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Mantine/DatePickerInput Default smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
@@ -65,14 +57,6 @@ exports[`Mantine/DatePickerInput Default smoke-test 1`] = `
 `;
 
 exports[`Mantine/DatePickerInput Disabled smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
@@ -130,14 +114,6 @@ exports[`Mantine/DatePickerInput Disabled smoke-test 1`] = `
 `;
 
 exports[`Mantine/DatePickerInput Error smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root"
        data-error="true"
@@ -200,14 +176,6 @@ exports[`Mantine/DatePickerInput Error smoke-test 1`] = `
 `;
 
 exports[`Mantine/DatePickerInput Placeholder smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
     <div class="m_1 mantine-Input-wrapper mantine-DatePickerInput-wrapper"
@@ -258,14 +226,6 @@ exports[`Mantine/DatePickerInput Placeholder smoke-test 1`] = `
 `;
 
 exports[`Mantine/DatePickerInput WithDescription smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
     <p class="c_0 m_1 mantine-InputWrapper-description mantine-DatePickerInput-description"
@@ -322,14 +282,6 @@ exports[`Mantine/DatePickerInput WithDescription smoke-test 1`] = `
 `;
 
 exports[`Mantine/DatePickerInput WithLabel smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
@@ -386,14 +338,6 @@ exports[`Mantine/DatePickerInput WithLabel smoke-test 1`] = `
 `;
 
 exports[`Mantine/DatePickerInput WithLabelAndDescription smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root">
     <label class="c_0 m_1 mantine-InputWrapper-label mantine-DatePickerInput-label"
@@ -456,14 +400,6 @@ exports[`Mantine/DatePickerInput WithLabelAndDescription smoke-test 1`] = `
 `;
 
 exports[`Mantine/DatePickerInput WithLabelAndDescriptionAndError smoke-test 1`] = `
-<script data-mantine-script="true">
-  try {
-  var _colorScheme = window.localStorage.getItem("mantine-color-scheme-value");
-  var colorScheme = _colorScheme === "light" || _colorScheme === "dark" || _colorScheme === "auto" ? _colorScheme : "auto";
-  var computedColorScheme = colorScheme !== "auto" ? colorScheme : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  document.documentElement.setAttribute("data-mantine-color-scheme", computedColorScheme);
-} catch (e) {}
-</script>
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-DatePickerInput-root"
        data-error="true"
