@@ -408,7 +408,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
 
   const pageCount: number = useMemo(() => {
     return fullResultCount ? Math.ceil(fullResultCount / pageSize) : nextPage ? nextPage : currentPage
-  }, [fullResultCount, pageSize, pageIndex])
+  }, [fullResultCount, pageSize, pageIndex, nextPage, currentPage])
 
   const startItem = pageIndex * pageSize + 1
   const firstPage = pageIndex === 0
