@@ -3,6 +3,7 @@ import {
   ActionIcon,
   Checkbox,
   CheckboxGroup,
+  ColorSchemeScript,
   CSSVariablesResolver,
   FileInput,
   Input,
@@ -213,8 +214,11 @@ const resolver: CSSVariablesResolver = (theme) => ({
 })
 
 export const FormpipeMantineProvider: FC<{ defaultColorScheme?: MantineColorScheme; children: ReactNode }> = ({ defaultColorScheme, children }) => (
-  <MantineProvider defaultColorScheme={defaultColorScheme ?? "auto"} theme={formpipeTheme} cssVariablesResolver={resolver}>
-    <Notifications position={"top-center"} />
-    {children}
-  </MantineProvider>
+  <>
+    <ColorSchemeScript defaultColorScheme={defaultColorScheme ?? "auto"} />
+    <MantineProvider defaultColorScheme={defaultColorScheme ?? "auto"} theme={formpipeTheme} cssVariablesResolver={resolver}>
+      <Notifications position={"top-center"} />
+      {children}
+    </MantineProvider>
+  </>
 )

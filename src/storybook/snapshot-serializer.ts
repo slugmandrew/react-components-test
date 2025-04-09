@@ -50,7 +50,7 @@ const replaceDynamicIDsAndClassNames = (markup: string): string => {
   const idMap: Record<string, string> = {}
 
   return (
-    removeMantineStyleTags(markup)
+    removeMantineTags(markup)
       /** Cycle through classes and replace matching patterns */
       .replace(/class="([\w-\s]+)"/g, (match, classNames: string) => {
         return `class="${replaceDynamicNames(classNames, classNameMap, classNameChecks)}"`
@@ -97,14 +97,18 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
         if (typeof match === "string") {
           /** Process string comparison */
           if (name.startsWith(match)) {
-            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}` : `${match}${patternChecks[idx].matchCount++}`
+            nameMap[name] = patternChecks[idx].prefix
+              ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}`
+              : `${match}${patternChecks[idx].matchCount++}`
             return nameMap[name]
           }
         } else {
           /** Process RegExp comparison */
           const searchPattern = new RegExp(match)
           if (searchPattern.test(name)) {
-            nameMap[name] = patternChecks[idx].prefix ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}` : `c_${patternChecks[idx].matchCount++}`
+            nameMap[name] = patternChecks[idx].prefix
+              ? `${patternChecks[idx].prefix}_${patternChecks[idx].matchCount++}`
+              : `c_${patternChecks[idx].matchCount++}`
             return nameMap[name]
           }
         }
@@ -117,12 +121,17 @@ const replaceDynamicNames = (names: string, nameMap: Record<string, string>, pat
 /**
  * Helper for removing all Mantine <style> tags from passed markup
  */
-const removeMantineStyleTags = (markup: string) => {
+const removeMantineTags = (markup: string) => {
   let strippedMarkup = markup
   while (strippedMarkup.includes("<style data-mantine-styles")) {
     const mantineStart = strippedMarkup.indexOf("<style data-mantine-styles")
     const mantineEnd = strippedMarkup.indexOf("</style>", mantineStart)
     strippedMarkup = strippedMarkup.substring(0, mantineStart) + strippedMarkup.substring(mantineEnd + "</style>".length)
+  }
+  while (strippedMarkup.includes("script data-mantine-script")) {
+    const mantineStart = strippedMarkup.indexOf("<script data-mantine-script")
+    const mantineEnd = strippedMarkup.indexOf("</script>", mantineStart)
+    strippedMarkup = strippedMarkup.substring(0, mantineStart) + strippedMarkup.substring(mantineEnd + "</script>".length)
   }
   return strippedMarkup
 }
