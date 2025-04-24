@@ -1,4 +1,7 @@
-.sidePanel {
+.drawer {
+  display: flex;
+  flex-direction: column;
+
   background-color: light-dark(var(--mantine-color-body), var(--mantine-color-body));
   border: 1px solid var(--mantine-color-gray-3);
   border-right: none;
@@ -9,7 +12,6 @@
   height: calc(100vh - 63px);
   z-index: 999;
   border-radius: 0;
-  overflow-y: auto;
 
   /* Header is smaller on mobile */
   &[data-mobile="true"] {
@@ -25,5 +27,18 @@
 
   position: sticky;
   top: 0;
+  z-index: 998;
+}
+
+.body {
+  overflow-y: scroll;
+}
+
+.footer {
+  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
+  border-top: 1px solid var(--mantine-color-gray-3);
+
+  position: sticky;
+  bottom: 0;
   z-index: 998;
 }

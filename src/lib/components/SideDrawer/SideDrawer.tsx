@@ -10,6 +10,7 @@ type SideDrawerProps = {
   close: () => void
   keepMounted?: boolean
   headerContent?: ReactNode
+  footerContent?: ReactNode
   children: ReactNode
 }
 
@@ -21,9 +22,10 @@ type SideDrawerProps = {
  * @param close The function to call when the side drawer is closed.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  * @param headerContent The header content of the side drawer, usually a button of some kind.
+ * @param footerContent The footer content of the side drawer, can be anything.
  * @param children The main content of the side drawer. A <Stack> component is recommended.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMounted, headerContent, children }) => {
+export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMounted, headerContent, footerContent, children }) => {
   const isMobile = useIsMobile()
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
@@ -32,8 +34,8 @@ export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMoun
     <Affix position={{ top: 0, right: 0 }}>
       <Transition mounted={opened} transition="slide-left" duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
-          <Paper className={classes.sidePanel} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
-            <Box h={65} className={classes.header} data-testid={"side-drawer-header"}>
+          <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
+            <Box className={classes.header} data-testid={"side-drawer-header"}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 <Text pt={5} fz={"md"} fw={700}>
                   {title}
@@ -45,9 +47,14 @@ export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMoun
                 </Group>
               </Group>
             </Box>
-            <Stack p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+            <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
               {children}
-            </Stack>
+            </Box>
+            {footerContent && (
+              <Box p={"md"} px={isMobile ? "md" : "lg"} className={classes.footer} data-testid={"side-drawer-footer"}>
+                <Group>{footerContent}</Group>
+              </Box>
+            )}
           </Paper>
         )}
       </Transition>

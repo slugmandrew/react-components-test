@@ -32,18 +32,50 @@ const MockFooter: FC = () => (
   </Group>
 )
 
-const ButtonWithSideDrawer: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("example")
+const DrawerContent = () => (
+  <Stack gap={"md"}>
+    {Array.from({ length: 20 }, (_, i) => (
+      <Text>Side Drawer Content {i + 1}</Text>
+    ))}
+  </Stack>
+)
+
+const SideDrawerSimpleButton: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("simple")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Drawer Button
       </Button>
       <SideDrawer title={"Side Drawer"} opened={opened} close={close}>
-        <Stack gap={"md"}>
-          <Text>Side Drawer Content</Text>
-          <UnstyledButton>Button</UnstyledButton>
-        </Stack>
+        <DrawerContent />
+      </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerWithFooterButton: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("with-footer")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer Button
+      </Button>
+      <SideDrawer
+        title={"Side Drawer"}
+        opened={opened}
+        close={close}
+        footerContent={
+          <Group grow w={"100%"}>
+            <Button variant={"outline"} onClick={close}>
+              Reset
+            </Button>
+            <Button variant={"filled"} onClick={close}>
+              Close
+            </Button>
+          </Group>
+        }>
+        <DrawerContent />
       </SideDrawer>
     </>
   )
@@ -58,61 +90,13 @@ const MockPage: FC = () => {
       <PageHeader
         title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
         leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />, ,]}
-        rightSection={[<ButtonWithSideDrawer />, <Button>Main Button</Button>]}
+        rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
         hiddenSection={[<Button variant={"subtle"}>And Another Button</Button>, <Button variant={"subtle"}>And Yet Another Button</Button>]}
       />
       <List>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
+        {Array.from({ length: 50 }, (_, i) => (
+          <List.Item>Glorious Content {i + 1}</List.Item>
+        ))}
       </List>
     </Stack>
   )
@@ -141,7 +125,7 @@ const meta = {
             LinkComponent={MockLink}
             linkPropName={mockLinkPropName}
             logoLinkPath={"/home"}
-            title={<MantineTitle order={5}>Lasernet.archive</MantineTitle>}
+            title={<MantineTitle order={3}>Keep</MantineTitle>}
             leftSection={<MockBreadcrumbs />}
             rightSection={MockHeaderActions}
           />
@@ -230,27 +214,6 @@ export const AllElements: Story = {
     footer: "MockFooter",
     children: "MockPage",
   },
-  decorators: [
-    (Story, ctx) => {
-      const { activePath } = useMockRouter()
-      return (
-        <Story
-          args={{
-            ...ctx.args,
-            sidebar: ctx.args.sidebar ? (
-              <Sidebar
-                LinkComponent={MockLink}
-                linkPropName={mockLinkPropName}
-                activePath={activePath}
-                items={sidebarNavItems.slice(0, 5)}
-                bottomLinkItem={mockBottomLinkItem}
-              />
-            ) : null,
-          }}
-        />
-      )
-    },
-  ],
 }
 
 /**
@@ -263,21 +226,6 @@ export const HeaderOnly: Story = {
     header: "MockHeaderSignIn",
     children: "MockPage",
   },
-  decorators: [
-    (Story, ctx) => {
-      const { activePath } = useMockRouter()
-      return (
-        <Story
-          args={{
-            ...ctx.args,
-            sidebar: ctx.args.sidebar ? (
-              <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0, 5)} />
-            ) : null,
-          }}
-        />
-      )
-    },
-  ],
 }
 
 /**
@@ -323,19 +271,22 @@ export const HeaderAndFooter: Story = {
     header: "MockHeaderSignIn",
     children: "MockPage",
   },
-  decorators: [
-    (Story, ctx) => {
-      const { activePath } = useMockRouter()
-      return (
-        <Story
-          args={{
-            ...ctx.args,
-            sidebar: ctx.args.sidebar ? (
-              <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0, 5)} />
-            ) : null,
-          }}
-        />
-      )
-    },
-  ],
+}
+
+export const SideDrawerSimple: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerSimpleButton />,
+  },
+}
+
+export const SideDrawerWithFooter: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerWithFooterButton />,
+  },
 }
