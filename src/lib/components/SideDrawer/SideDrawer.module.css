@@ -19,6 +19,13 @@
     height: calc(100vh - 43px);
     width: 95vw;
   }
+
+  &[data-align="left"] {
+    right: auto;
+    left: 0;
+    border-right: 1px solid var(--mantine-color-gray-3);
+    border-left: none;
+  }
 }
 
 .header {

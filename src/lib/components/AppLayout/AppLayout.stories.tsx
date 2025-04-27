@@ -34,7 +34,7 @@ const MockFooter: FC = () => (
 
 const DrawerContent = () => (
   <Stack gap={"md"}>
-    {Array.from({ length: 20 }, (_, i) => (
+    {Array.from({ length: 25 }, (_, i) => (
       <Text>Side Drawer Content {i + 1}</Text>
     ))}
   </Stack>
@@ -59,7 +59,7 @@ const SideDrawerWithFooterButton: FC = () => {
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
-        Drawer Button
+        Drawer On Right
       </Button>
       <SideDrawer
         title={"Side Drawer"}
@@ -75,6 +75,20 @@ const SideDrawerWithFooterButton: FC = () => {
             </Button>
           </Group>
         }>
+        <DrawerContent />
+      </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerOnLeftButton: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("left")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer On Left
+      </Button>
+      <SideDrawer title={"Side Drawer"} opened={opened} close={close} align={"left"}>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -288,5 +302,19 @@ export const SideDrawerWithFooter: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: <SideDrawerWithFooterButton />,
+  },
+}
+
+export const SideDrawerOnLeft: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Group>
+        <SideDrawerOnLeftButton />
+        <SideDrawerWithFooterButton />
+      </Group>
+    ),
   },
 }

@@ -11,6 +11,7 @@ type SideDrawerProps = {
   keepMounted?: boolean
   headerContent?: ReactNode
   footerContent?: ReactNode
+  align?: "left" | "right"
   children: ReactNode
 }
 
@@ -23,18 +24,19 @@ type SideDrawerProps = {
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  * @param headerContent The header content of the side drawer, usually a button of some kind.
  * @param footerContent The footer content of the side drawer, can be anything.
+ * @param align The side the drawer should open from. Can be "left" or "right". Defaults to "right".
  * @param children The main content of the side drawer. A <Stack> component is recommended.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMounted, headerContent, footerContent, children }) => {
+export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMounted, headerContent, footerContent, align = "right", children }) => {
   const isMobile = useIsMobile()
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
   return (
     <Affix position={{ top: 0, right: 0 }}>
-      <Transition mounted={opened} transition="slide-left" duration={250} timingFunction="ease" keepMounted={keepMounted}>
+      <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
-          <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
+          <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={"side-drawer"}>
             <Box className={classes.header} data-testid={"side-drawer-header"}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 <Text pt={5} fz={"md"} fw={700}>
