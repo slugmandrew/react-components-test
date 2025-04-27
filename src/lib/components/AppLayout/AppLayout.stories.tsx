@@ -81,6 +81,35 @@ const SideDrawerWithFooterButton: FC = () => {
   )
 }
 
+const SideDrawerWithSubtleHeaderAndFooterButton: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("with-subtle-header-footer")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer With Subtle Header And Footer
+      </Button>
+      <SideDrawer
+        title={"Side Drawer"}
+        opened={opened}
+        close={close}
+        subtleHeader
+        subtleFooter
+        footerContent={
+          <Group grow w={"100%"}>
+            <Button variant={"outline"} onClick={close}>
+              Reset
+            </Button>
+            <Button variant={"filled"} onClick={close}>
+              Close
+            </Button>
+          </Group>
+        }>
+        <DrawerContent />
+      </SideDrawer>
+    </>
+  )
+}
+
 const SideDrawerOnLeftButton: FC = () => {
   const { opened, toggle, close } = useSideDrawer("left")
   return (
@@ -316,5 +345,14 @@ export const SideDrawerOnLeft: Story = {
         <SideDrawerWithFooterButton />
       </Group>
     ),
+  },
+}
+
+export const SideDrawerWithSubtle: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerWithSubtleHeaderAndFooterButton />,
   },
 }

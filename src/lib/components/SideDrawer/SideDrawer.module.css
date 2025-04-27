@@ -35,6 +35,11 @@
   position: sticky;
   top: 0;
   z-index: 998;
+
+  &[data-subtle="true"] {
+    background: transparent;
+    border-bottom: none;
+  }
 }
 
 .body {
@@ -48,4 +53,9 @@
   position: sticky;
   bottom: 0;
   z-index: 998;
+
+  &[data-subtle="true"] {
+    background-color: transparent;
+    border-top: none;
+  }
 }
