@@ -1,0 +1,56 @@
+.drawer {
+  display: flex;
+  flex-direction: column;
+  background-color: light-dark(var(--mantine-color-body), var(--mantine-color-body));
+  border: 1px solid var(--mantine-color-gray-3);
+  border-right: none;
+  top: 64px;
+  width: 600px;
+  position: fixed;
+  height: calc(100vh - 63px);
+  border-radius: 0;
+
+  /* Header is smaller on mobile */
+  &[data-mobile="true"] {
+    top: 44px;
+    height: calc(100vh - 43px);
+    width: 95vw;
+  }
+}
+
+.floatingButton {
+  cursor: pointer;
+  position: fixed;
+  top: 200px;
+}
+
+.mainDrawer {
+  composes: drawer;
+  right: 0;
+}
+
+.secondaryDrawer {
+  composes: drawer;
+  right: 600px;
+}
+
+.header {
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+
+  position: sticky;
+  top: 0;
+  z-index: 998;
+}
+
+.body {
+  overflow-y: auto;
+}
+
+.footer {
+  background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
+  border-top: 1px solid var(--mantine-color-gray-3);
+
+  position: sticky;
+  bottom: 0;
+  z-index: 998;
+}

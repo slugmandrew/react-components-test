@@ -8,7 +8,9 @@ import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { Header } from "../Header/Header"
 import { Sidebar } from "../Sidebar/Sidebar"
+import { SideDrawerTabbed } from "../SideDrawerTabbed/SideDrawerTabbed"
 import { sidebarNavItems } from "../../../storybook/mixins"
+import { SideDrawer } from "../SideDrawer/SideDrawer"
 import {
   mockBottomLinkItem,
   MockBreadcrumbs,
@@ -22,7 +24,6 @@ import {
 } from "../../../storybook/mocks"
 import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
-import { SideDrawer } from "lib/main"
 import { useSideDrawer } from "lib/hooks/useSideDrawer"
 
 /** Mock footer */
@@ -120,6 +121,26 @@ const SideDrawerOnLeftButton: FC = () => {
       <SideDrawer title={"Side Drawer"} opened={opened} close={close} align={"left"}>
         <DrawerContent />
       </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerTabbedButton: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("tabbed")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer Tabbed
+      </Button>
+      <SideDrawerTabbed
+        opened={opened}
+        close={close}
+        tabs={[
+          { id: "tab1", title: "Tab 1", content: <Text>Tab 1 Content</Text> },
+          { id: "tab2", title: "Tab 2", content: <Text>Tab 2 Content</Text> },
+          { id: "tab3", title: "Tab 3", content: <Text>Tab 3 Content</Text> },
+        ]}
+      />
     </>
   )
 }
@@ -354,5 +375,14 @@ export const SideDrawerWithSubtle: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: <SideDrawerWithSubtleHeaderAndFooterButton />,
+  },
+}
+
+export const SideDrawerWithTabs: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerTabbedButton />,
   },
 }
