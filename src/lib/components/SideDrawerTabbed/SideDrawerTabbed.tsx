@@ -24,7 +24,7 @@ export type SideDrawerTabbedProps = {
 /**
  * A side drawer component that can be used to display content in a panel, with an expandable content area.
  *
- * The content is always shown
+ * The content is always shown on the main panel, but the first tab can be shifted across to the secondary panel as required.
  *
  * @param opened Whether the side drawer is open or closed.
  * @param close The function to call when the side drawer is closed.
