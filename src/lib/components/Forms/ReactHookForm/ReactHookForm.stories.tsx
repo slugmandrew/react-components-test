@@ -49,7 +49,11 @@ const RHF = () => {
       <Controller control={control} name={"favouriteNumber"} render={({ field }) => <NumberInput label={"Favourite Number"} {...field} />} />
       <TextInput label={"Email"} {...register("email", { pattern: { value: /^\S+@\S+$/, message: "Email must be valid" } })} error={errors.email?.message} />
       <TextInput label={"Bio"} {...register("bio")} />
-      <Controller control={control} name={"available"} render={({ field }) => <CheckboxCard checked={field.value} label={"Available?"} {...field} />} />
+      <Controller
+        control={control}
+        name={"available"}
+        render={({ field }) => <CheckboxCard {...field} value={"available"} stacked checked={field.value} label={"Available?"} />}
+      />
       <Controller
         control={control}
         name={"available"}

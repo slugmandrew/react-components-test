@@ -1,5 +1,5 @@
 import React, { FC } from "react"
-import { Card, Center, CloseButton, Group, Indicator, Stack, Text, Title } from "@mantine/core"
+import { Card, Center, CloseButton, Group, Indicator, Stack, Text, Title, useMantineColorScheme } from "@mantine/core"
 import { FormpipeNotification } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
@@ -12,8 +12,9 @@ import { useSideDrawer } from "../../hooks/useSideDrawer"
 
 export const NotificationDrawer: FC = () => {
   const { opened, toggle, close } = useSideDrawer("notifications")
-
   const [storedNotifications, setStoredNotifications] = useNotificationStorage()
+
+  const color = "light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark))"
 
   const panelContent =
     storedNotifications.length > 0 ? (
@@ -36,7 +37,7 @@ export const NotificationDrawer: FC = () => {
     )
   return (
     <>
-      <Indicator size={6} offset={7} position="top-end" color="primary.6" disabled={storedNotifications.length === 0}>
+      <Indicator size={6} offset={7} position="top-end" color={color} disabled={storedNotifications.length === 0}>
         <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} tooltip={"Notifications"} />
       </Indicator>
       <SideDrawer title={"Notifications"} opened={opened} close={close}>

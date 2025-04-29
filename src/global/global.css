@@ -1,4 +1,5 @@
 /* This file sets global CSS and makes CSS variables globally available */
+/* Names are suffixed with -light and -dark to indicate which color scheme they should be used in */
 
 :root {
   /* Styles scrollbars globally */
@@ -44,6 +45,10 @@
   /* Colours for outline borders */
   --outline-color-light: var(--mantine-color-secondary-8);
   --outline-color-dark: var(--mantine-color-secondary-4);
+
+  /* Lighter purple colour - The 'true' Formpipe purple! */
+  --formpipe-purple-light: var(--mantine-color-primary-6);
+  --formpipe-purple-dark: var(--mantine-color-primary-4);
 
   /* Colours for error states */
   --error-color-light: var(--mantine-color-red-8);

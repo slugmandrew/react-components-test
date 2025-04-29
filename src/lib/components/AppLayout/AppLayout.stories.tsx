@@ -66,16 +66,18 @@ const SideDrawerWithFooterButton: FC = () => {
         title={"Side Drawer"}
         opened={opened}
         close={close}
-        footerContent={
-          <Group grow w={"100%"}>
-            <Button variant={"outline"} onClick={close}>
-              Reset
-            </Button>
-            <Button variant={"filled"} onClick={close}>
-              Close
-            </Button>
-          </Group>
-        }>
+        footer={{
+          content: (
+            <Group grow w={"100%"}>
+              <Button variant={"outline"} onClick={close}>
+                Reset
+              </Button>
+              <Button variant={"filled"} onClick={close}>
+                Close
+              </Button>
+            </Group>
+          ),
+        }}>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -94,17 +96,19 @@ const SideDrawerWithSubtleHeaderAndFooterButton: FC = () => {
         opened={opened}
         close={close}
         subtleHeader
-        subtleFooter
-        footerContent={
-          <Group grow w={"100%"}>
-            <Button variant={"outline"} onClick={close}>
-              Reset
-            </Button>
-            <Button variant={"filled"} onClick={close}>
-              Close
-            </Button>
-          </Group>
-        }>
+        footer={{
+          content: (
+            <Group grow w={"100%"}>
+              <Button variant={"outline"} onClick={close}>
+                Reset
+              </Button>
+              <Button variant={"filled"} onClick={close}>
+                Close
+              </Button>
+            </Group>
+          ),
+          subtle: true,
+        }}>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -135,12 +139,25 @@ const SideDrawerTabbedButton: FC = () => {
       <SideDrawerTabbed
         opened={opened}
         close={close}
+        expandable
         tabs={[
-          { id: "tab1", title: "Tab 1", content: <Text>Tab 1 Content</Text> },
-          { id: "tab2", title: "Tab 2", content: <Text>Tab 2 Content</Text> },
+          {
+            id: "tab1",
+            title: "Tab 1 Title",
+            content: <Text>Tab 1 Content</Text>,
+            footer: {
+              content: (
+                <Group grow w={"100%"}>
+                  <Text>Tab 1 Footer</Text>
+                </Group>
+              ),
+              subtle: true,
+            },
+          },
+          { id: "tab2", title: "Tab 2 Title", content: <Text>Tab 2 Content</Text> },
           {
             id: "tab3",
-            title: "Tab 3",
+            title: "Tab 3 Longer Title",
             content: (
               <Stack>
                 {Array.from({ length: 25 }, (_, i) => (
@@ -148,7 +165,64 @@ const SideDrawerTabbedButton: FC = () => {
                 ))}
               </Stack>
             ),
+            footer: {
+              content: (
+                <Group grow w={"100%"}>
+                  <Button variant={"outline"} onClick={close}>
+                    Reset
+                  </Button>
+                  <Button variant={"filled"} onClick={close}>
+                    Close
+                  </Button>
+                </Group>
+              ),
+              subtle: false,
+            },
           },
+        ]}
+      />
+    </>
+  )
+}
+
+const ManageDrawerButton: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("manage")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Manage Drawer
+      </Button>
+      <SideDrawerTabbed
+        opened={opened}
+        close={close}
+        expandable
+        tabs={[
+          { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },
+          { id: "tab2", title: "Metadata", content: <Text>Metadata Content</Text> },
+          { id: "tab3", title: "JobInfos", content: <Text>JobInfos Content</Text> },
+          { id: "tab4", title: "Attachments", content: <Text>Attachments Content</Text> },
+        ]}
+      />
+    </>
+  )
+}
+
+const KeepDrawerButton: FC = () => {
+  const { opened, toggle, close } = useSideDrawer("keep")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Keep Drawer
+      </Button>
+      <SideDrawerTabbed
+        opened={opened}
+        close={close}
+        expandable
+        tabs={[
+          { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },
+          { id: "tab2", title: "Key Data", content: <Text>Key Data Content</Text> },
+          { id: "tab3", title: "Line Items", content: <Text>Line Items Content</Text> },
+          { id: "tab4", title: "Notes", content: <Text>Notes Content</Text> },
         ]}
       />
     </>
@@ -394,5 +468,22 @@ export const SideDrawerWithTabs: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: <SideDrawerTabbedButton />,
+  },
+}
+
+export const SideDrawersForProducts: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <Text>Do all the required tabs fit?</Text>
+        <Group>
+          <KeepDrawerButton />
+          <ManageDrawerButton />
+        </Group>
+      </Stack>
+    ),
   },
 }

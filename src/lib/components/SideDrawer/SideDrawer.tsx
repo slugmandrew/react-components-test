@@ -3,16 +3,17 @@ import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, Text, Transition
 import classes from "./SideDrawer.module.css"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
+import { SideDrawerSection } from "global/types"
 
 type SideDrawerProps = {
   title: string
   opened: boolean
   close: () => void
   keepMounted?: boolean
+  // We don't use SideDrawerSection as we always want to render a header because it includes the close button and title
   headerContent?: ReactNode
-  footerContent?: ReactNode
   subtleHeader?: boolean
-  subtleFooter?: boolean
+  footer?: SideDrawerSection
   align?: "left" | "right"
   children: ReactNode
 }
@@ -24,25 +25,12 @@ type SideDrawerProps = {
  * @param opened Whether the side drawer is open or closed.
  * @param close The function to call when the side drawer is closed.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
- * @param headerContent The header content of the side drawer, usually a button of some kind.
- * @param footerContent The footer content of the side drawer, can be anything.
- * @param subtleHeader Whether the header should be gray, with no borders. Defaults to false.
- * @param subtleFooter Whether the footer should be gray, with no borders. Defaults to false.
+ * @param header The header content of the side drawer, usually a button of some kind. Also takes a `subtle` prop to make the header gray, with no borders.
+ * @param footer The footer content of the side drawer, can be anything. Also takes a `subtle` prop to make the footer gray, with no borders.
  * @param align The side the drawer should open from. Can be "left" or "right". Defaults to "right".
  * @param children The main content of the side drawer. A <Stack> component is recommended.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({
-  title,
-  opened,
-  close,
-  keepMounted,
-  headerContent,
-  footerContent,
-  subtleHeader = false,
-  subtleFooter = false,
-  align = "right",
-  children,
-}) => {
+export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMounted, headerContent, subtleHeader, footer, align = "right", children }) => {
   const isMobile = useIsMobile()
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
@@ -67,9 +55,9 @@ export const SideDrawer: FC<SideDrawerProps> = ({
             <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
               {children}
             </Box>
-            {footerContent && (
-              <Box p={"md"} px={isMobile ? "md" : "lg"} className={classes.footer} data-testid={"side-drawer-footer"} mod={{ subtle: subtleFooter }}>
-                <Group>{footerContent}</Group>
+            {footer && (
+              <Box p={"md"} px={isMobile ? "md" : "lg"} className={classes.footer} data-testid={"side-drawer-footer"} mod={{ subtle: footer?.subtle }}>
+                {footer?.content}
               </Box>
             )}
           </Paper>

@@ -311,6 +311,7 @@ exports[`Examples/React Hook Form Default smoke-test 1`] = `
   <button class="mantine-focus-auto c_5 c_2 m_13 mantine-CheckboxCard-card m_10 mantine-UnstyledButton-root"
           data-with-border="true"
           data-checked="true"
+          data-stacked="true"
           type="button"
           aria-label="Available?-CheckboxCard"
           role="checkbox"
@@ -333,7 +334,7 @@ exports[`Examples/React Hook Form Default smoke-test 1`] = `
             <input class="mantine-focus-auto c_7 m_19 mantine-Checkbox-input"
                    id="mantine-16"
                    type="checkbox"
-                   value="true"
+                   value="available"
                    checked
             >
             <svg aria-hidden="true"

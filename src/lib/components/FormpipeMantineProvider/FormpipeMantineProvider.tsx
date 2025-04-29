@@ -195,9 +195,6 @@ const formpipeTheme: MantineThemeOverride = {
     }),
     CloseButton: CloseButton.extend({
       classNames: closeButtonClasses,
-      defaultProps: {
-        icon: <Icon size={"lg"} name="xmark" />,
-      },
     }),
   },
 }

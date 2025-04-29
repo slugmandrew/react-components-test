@@ -1,4 +1,5 @@
 import { icons } from "./icons"
+import { ReactNode } from "react"
 
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
@@ -96,4 +97,12 @@ export type FormpipeSidebarItem = {
   label: string
   path?: string
   subItems?: FormpipeSidebarItem[]
+}
+
+/**
+ * SideDrawerSection represents a header or footer in a side drawer.
+ */
+export type SideDrawerSection = {
+  content: ReactNode
+  subtle?: boolean
 }

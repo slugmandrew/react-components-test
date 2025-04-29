@@ -4,29 +4,35 @@ import classes from "./SideDrawerTabbed.module.css"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { Icon } from "../Icon/Icon"
+import { SideDrawerSection } from "global/types"
 
 export type SideDrawerTab = {
   id: string
   title: string
   content: ReactNode
+  footer?: SideDrawerSection
 }
 
-type SideDrawerTabbedProps = {
+export type SideDrawerTabbedProps = {
   opened: boolean
   close: () => void
-  keepMounted?: boolean
   tabs: SideDrawerTab[]
+  expandable?: boolean
+  keepMounted?: boolean
 }
 
 /**
  * A side drawer component that can be used to display content in a panel, with an expandable content area.
  *
- * @param title The title of the side drawer.
+ * The content is always shown
+ *
  * @param opened Whether the side drawer is open or closed.
  * @param close The function to call when the side drawer is closed.
+ * @param tabs The tabs to display in the side drawer.
+ * @param expandable Whether the side drawer should be expandable. Defaults to false.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  */
-export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, keepMounted, tabs }) => {
+export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tabs, expandable, keepMounted }) => {
   const isMobile = useIsMobile()
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
@@ -77,12 +83,13 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, kee
           {(transitionStyles) => {
             // Sometimes we slice off the first tab
             const currentTabs = tabs.slice(expanded ? 1 : 0)
+            const visibleTab = currentTabs.find((tab) => tab.id === activeTab)
             return (
               <>
                 <Paper className={classes.mainDrawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
-                    <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
-                      <Group gap={0} pt={"md"}>
+                    <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
+                      <Group gap={0} className={classes.tabList}>
                         {currentTabs.map((tab) => (
                           <UnstyledButton key={tab.id} onClick={() => setActiveTab(tab.id)} className={classes.tab} mod={{ selected: activeTab === tab.id }}>
                             {tab.title}
@@ -93,12 +100,23 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, kee
                     </Group>
                   </Box>
                   <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
-                    {currentTabs.find((tab) => tab.id === activeTab)?.content}
+                    {visibleTab?.content}
                   </Box>
+                  {visibleTab?.footer && (
+                    <Box
+                      p={"md"}
+                      px={isMobile ? "md" : "lg"}
+                      className={classes.footer}
+                      data-testid={"side-drawer-footer"}
+                      mod={{ subtle: visibleTab.footer.subtle }}>
+                      {visibleTab.footer?.content}
+                    </Box>
+                  )}
                 </Paper>
                 {/* Floating Button */}
                 <ThemeIcon
                   style={{
+                    visibility: expandable && !isMobile ? "visible" : "hidden",
                     // position based on readiness and panel expansion
                     right: !opened ? 0 : !buttonReady ? 0 : buttonExpanded ? 1182 : 582,
                     // fade out as we close the panel
@@ -122,22 +140,36 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, kee
       {/* Secondary Panel */}
       <Affix zIndex={9}>
         <Transition mounted={opened && expanded} {...animationProps} keepMounted={keepMounted}>
-          {(transitionStyles) => (
-            <Paper className={classes.secondaryDrawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
-              <Box className={classes.header} data-testid={"side-drawer-header"}>
-                <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
-                  <Group gap={0} pt={"md"}>
-                    <UnstyledButton disabled key={tabs[0].id} className={classes.tab} mod={{ selected: true }}>
-                      {tabs[0].title}
-                    </UnstyledButton>
+          {(transitionStyles) => {
+            // This panel only ever shows the first tab in the list. COuld be made more flexible later if desired, but K.I.S.S for now.
+            const firstTab = tabs[0]
+            return (
+              <Paper className={classes.secondaryDrawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
+                <Box className={classes.header} data-testid={"side-drawer-header"}>
+                  <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
+                    <Group gap={0} pt={"md"}>
+                      <UnstyledButton disabled key={firstTab.id} className={classes.tab} mod={{ selected: true }}>
+                        {firstTab.title}
+                      </UnstyledButton>
+                    </Group>
                   </Group>
-                </Group>
-              </Box>
-              <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
-                {tabs[0].content}
-              </Box>
-            </Paper>
-          )}
+                </Box>
+                <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+                  {firstTab.content}
+                </Box>
+                {firstTab.footer && (
+                  <Box
+                    p={"md"}
+                    px={isMobile ? "md" : "lg"}
+                    className={classes.footer}
+                    data-testid={"side-drawer-footer"}
+                    mod={{ subtle: firstTab.footer.subtle }}>
+                    {firstTab.footer?.content}
+                  </Box>
+                )}
+              </Paper>
+            )
+          }}
         </Transition>
       </Affix>
     </>
