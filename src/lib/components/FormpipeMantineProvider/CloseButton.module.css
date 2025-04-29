@@ -1,0 +1,6 @@
+.root {
+  background: transparent;
+  &:hover {
+    background: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+  }
+}

@@ -9,7 +9,6 @@ export type SideDrawerTab = {
   id: string
   title: string
   content: ReactNode
-  canPopOut?: boolean
 }
 
 type SideDrawerTabbedProps = {
@@ -82,44 +81,39 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, kee
               <>
                 <Paper className={classes.mainDrawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
-                    <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
-                      <Group>
+                    <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
+                      <Group gap={0} pt={"md"}>
                         {currentTabs.map((tab) => (
-                          <UnstyledButton key={tab.id} onClick={() => setActiveTab(tab.id)}>
+                          <UnstyledButton key={tab.id} onClick={() => setActiveTab(tab.id)} className={classes.tab} mod={{ selected: activeTab === tab.id }}>
                             {tab.title}
                           </UnstyledButton>
                         ))}
                       </Group>
-                      <CloseButton size={"md"} onClick={close} />
+                      <CloseButton variant={"subtle"} onClick={close} />
                     </Group>
                   </Box>
                   <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
                     {currentTabs.find((tab) => tab.id === activeTab)?.content}
                   </Box>
                 </Paper>
-                {/* Floating Button - HOW TO MAKE THIS SLIDE OUT WITH THE PANEL? */}
-                <Tooltip label={expanded ? "Collapse" : "Expand"} position={"left"} openDelay={500}>
-                  <ThemeIcon
-                    style={{
-                      // position based on readyness and panel expansion
-                      right: !opened ? 0 : !buttonReady ? 0 : buttonExpanded ? 1182 : 582,
-                      // fade out as we close the panel
-                      opacity: opened && buttonReady ? 1 : 0,
-                      // nice animation that slides and rotates the button
-                      transition: "right 250ms ease, transform 300ms ease, opacity 250ms ease",
-                      transform: buttonExpanded ? "rotate(-180deg)" : "rotate(0deg)",
-                    }}
-                    radius="xl"
-                    size="lg"
-                    onClick={expand}
-                    className={classes.floatingButton}
-                    mod={{ expanded }}
-                    variant={"filled"}
-                    bg={"secondary.0"}
-                    c={"dark"}>
-                    <Icon name={"arrow-left-from-line"} />
-                  </ThemeIcon>
-                </Tooltip>
+                {/* Floating Button */}
+                <ThemeIcon
+                  style={{
+                    // position based on readiness and panel expansion
+                    right: !opened ? 0 : !buttonReady ? 0 : buttonExpanded ? 1182 : 582,
+                    // fade out as we close the panel
+                    opacity: opened && buttonReady ? 1 : 0,
+                    // nice animation that slides and rotates the button
+                    transition: "right 250ms ease, transform 300ms ease, opacity 250ms ease",
+                    transform: buttonExpanded ? "rotate(-180deg)" : "rotate(0deg)",
+                  }}
+                  radius="xl"
+                  size="lg"
+                  onClick={expand}
+                  className={classes.floatingButton}
+                  mod={{ expanded }}>
+                  <Icon name={"arrow-left-from-line"} />
+                </ThemeIcon>
               </>
             )
           }}
@@ -131,9 +125,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, kee
           {(transitionStyles) => (
             <Paper className={classes.secondaryDrawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
               <Box className={classes.header} data-testid={"side-drawer-header"}>
-                <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
-                  <Group>
-                    <UnstyledButton disabled key={tabs[0].id}>
+                <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
+                  <Group gap={0} pt={"md"}>
+                    <UnstyledButton disabled key={tabs[0].id} className={classes.tab} mod={{ selected: true }}>
                       {tabs[0].title}
                     </UnstyledButton>
                   </Group>

@@ -138,7 +138,17 @@ const SideDrawerTabbedButton: FC = () => {
         tabs={[
           { id: "tab1", title: "Tab 1", content: <Text>Tab 1 Content</Text> },
           { id: "tab2", title: "Tab 2", content: <Text>Tab 2 Content</Text> },
-          { id: "tab3", title: "Tab 3", content: <Text>Tab 3 Content</Text> },
+          {
+            id: "tab3",
+            title: "Tab 3",
+            content: (
+              <Stack>
+                {Array.from({ length: 25 }, (_, i) => (
+                  <Text>Teb 3 Content Content {i + 1}</Text>
+                ))}
+              </Stack>
+            ),
+          },
         ]}
       />
     </>
