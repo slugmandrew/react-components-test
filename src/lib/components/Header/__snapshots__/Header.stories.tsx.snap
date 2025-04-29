@@ -35,14 +35,6 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                  src="snapshotSrcPathPlaceholder"
                  style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
-            <img class="m_5 mantine-Image-root"
-                 src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
-            >
-            <img class="m_5 mantine-Image-root"
-                 src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
-            >
           </div>
           <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
@@ -249,16 +241,6 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
           <div class="m_1 mantine-Group-root mantine-visible-from-sm"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
-            <img class="m_5 mantine-Image-root"
-                 src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
-            >
-            <h4 class="m_6 mantine-Title-root"
-                data-order="4"
-                style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size); margin-top: calc(0.1875rem * var(--mantine-scale));"
-            >
-              Lasernet.components
-            </h4>
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
@@ -485,14 +467,6 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
                  src="snapshotSrcPathPlaceholder"
                  style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
             >
-            <img class="m_5 mantine-Image-root"
-                 src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
-            >
-            <img class="m_5 mantine-Image-root"
-                 src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
-            >
           </div>
           <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
@@ -590,14 +564,6 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
           <div class="m_1 mantine-Group-root mantine-visible-from-sm"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
-            <img class="m_5 mantine-Image-root"
-                 src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
-            >
-            <img class="m_5 mantine-Image-root"
-                 src="snapshotSrcPathPlaceholder"
-                 style="--image-object-fit: contain; padding: 0rem; width: auto; height: calc(1.125rem * var(--mantine-scale));"
-            >
             <img class="m_5 mantine-Image-root"
                  src="snapshotSrcPathPlaceholder"
                  style="--image-object-fit: contain; padding: var(--mantine-spacing-sm); width: auto; height: calc(3.125rem * var(--mantine-scale));"
