@@ -83,6 +83,15 @@ const formpipeTheme: MantineThemeOverride = {
   white: "#fff",
   black: "#222",
   cursorType: "pointer",
+  breakpoints: {
+    // Must match postcss.config.cjs!
+    xs: "36em", // 576px
+    sm: "48em", // 768px
+    md: "62em", // 992px
+    lg: "75em", // 1200px
+    xl: "88em", // 1408px
+    xxl: "112.5em", // 1800px
+  },
 
   // Customise components globally
   components: {

@@ -10,6 +10,10 @@
   height: calc(100vh - 63px);
   border-radius: 0;
 
+  @media (min-width: $mantine-breakpoint-xxl) {
+    width: 800px;
+  }
+
   /* Header is smaller on mobile */
   &[data-mobile="true"] {
     top: 44px;
@@ -26,6 +30,10 @@
 .secondaryDrawer {
   composes: drawer;
   right: 600px;
+
+  @media (min-width: $mantine-breakpoint-xxl) {
+    right: 800px;
+  }
 }
 
 .header {
@@ -124,7 +132,7 @@
 .floatingButton {
   cursor: pointer;
   position: fixed;
-  top: 200px;
+  top: 161px;
 
   background: var(--mantine-color-body);
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white));

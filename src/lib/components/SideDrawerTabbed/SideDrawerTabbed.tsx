@@ -1,10 +1,12 @@
-import React, { FC, ReactNode, useEffect, useState } from "react"
-import { Affix, Box, CloseButton, Group, Paper, ThemeIcon, Tooltip, Transition, UnstyledButton } from "@mantine/core"
+import React, { FC, ReactNode, useCallback, useEffect, useState } from "react"
+import { Affix, Box, CloseButton, Group, Paper, ThemeIcon, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { Icon } from "../Icon/Icon"
 import { SideDrawerSection } from "global/types"
+import { useIsWidescreen } from "lib/hooks/useIsWidescreen"
+import { useIsTablet } from "lib/hooks/useIsTablet"
 
 export type SideDrawerTab = {
   id: string
@@ -34,6 +36,18 @@ export type SideDrawerTabbedProps = {
  */
 export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tabs, expandable, keepMounted }) => {
   const isMobile = useIsMobile()
+  const isTablet = useIsTablet()
+  const isWide = useIsWidescreen()
+
+  console.log("isMobile", isMobile)
+  console.log("isTablet", isTablet)
+  console.log("isWide", isWide)
+
+  const isButtonVisible = useCallback(() => {
+    const shouldBeExpandable = expandable && !(isMobile || isTablet)
+    return shouldBeExpandable
+  }, [isMobile, isTablet])
+
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
@@ -74,6 +88,11 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tab
   }
 
   const animationProps = { transition: "slide-left", duration: 250, timingFunction: "ease" } as const
+
+  // Here we manually control the floating button position, as it needs to live outside both panels
+  const panelWidth = isWide ? 800 : 600 // panels are wider on HD screens
+  const offset = 18 // button offset is always the same
+  const buttonRight = panelWidth * (buttonExpanded ? 2 : 1) - offset
 
   return (
     <>
@@ -116,9 +135,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tab
                 {/* Floating Button */}
                 <ThemeIcon
                   style={{
-                    visibility: expandable && !isMobile ? "visible" : "hidden",
+                    visibility: isButtonVisible() ? "visible" : "hidden",
                     // position based on readiness and panel expansion
-                    right: !opened ? 0 : !buttonReady ? 0 : buttonExpanded ? 1182 : 582,
+                    right: !opened ? 0 : !buttonReady ? 0 : buttonRight,
                     // fade out as we close the panel
                     opacity: opened && buttonReady ? 1 : 0,
                     // nice animation that slides and rotates the button
