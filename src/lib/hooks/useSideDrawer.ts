@@ -27,6 +27,10 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
   const opened = activePanel === name || store.pinnedPanel[region] === name
   const pinned = store.pinnedPanel[region] === name
 
+  const open = () => {
+    setActivePanel(name)
+  }
+
   const toggle = () => {
     if (opened && !pinned) {
       setActivePanel(undefined)
@@ -52,6 +56,7 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
   return {
     opened,
     pinned,
+    open,
     toggle,
     close,
     pin,
