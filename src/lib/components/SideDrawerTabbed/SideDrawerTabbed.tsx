@@ -3,7 +3,7 @@ import { Affix, Box, CloseButton, Group, Paper, ThemeIcon, Transition, UnstyledB
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsTablet } from "../../hooks/useIsTablet"
 import { useIsWidescreen } from "../../hooks/useIsWidescreen"
-import { SideDrawerSection, SideDrawerType } from "../../../global/types"
+import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
@@ -19,7 +19,7 @@ export type SideDrawerTab = {
 
 export type SideDrawerTabbedProps = {
   name: string
-  type: SideDrawerType
+  type: SideDrawerLocation
   tabs: SideDrawerTab[]
   expandable?: boolean
   pinnable?: boolean

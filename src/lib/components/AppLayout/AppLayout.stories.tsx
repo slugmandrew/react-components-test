@@ -48,7 +48,7 @@ const SideDrawerSimpleButton: FC = () => {
       <Button variant={"outline"} onClick={toggle}>
         Drawer Button
       </Button>
-      <SideDrawer name={"simple"} type={"right"} title={"Side Drawer"}>
+      <SideDrawer name={"simple"} location={"right"} title={"Side Drawer"}>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -64,7 +64,7 @@ const SideDrawerWithFooterButton: FC = () => {
       </Button>
       <SideDrawer
         name={"with-footer"}
-        type={"right"}
+        location={"right"}
         title={"Side Drawer"}
         pinnable
         footer={{
@@ -94,7 +94,7 @@ const SideDrawerWithSubtleHeaderAndFooterButton: FC = () => {
       </Button>
       <SideDrawer
         name={"with-subtle-header-footer"}
-        type={"right"}
+        location={"right"}
         title={"Side Drawer"}
         subtleHeader
         footer={{
@@ -123,7 +123,7 @@ const SideDrawerOnLeftButton: FC = () => {
       <Button variant={"outline"} onClick={toggle}>
         Drawer On Left
       </Button>
-      <SideDrawer name={"left"} type={"left"} title={"Side Drawer"} align={"left"} pinnable>
+      <SideDrawer name={"left"} location={"left"} title={"Side Drawer"} align={"left"} pinnable>
         <DrawerContent />
       </SideDrawer>
     </>

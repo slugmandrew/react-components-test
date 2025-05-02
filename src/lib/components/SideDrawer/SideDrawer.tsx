@@ -1,7 +1,7 @@
 import React, { FC, ReactNode } from "react"
 import { Affix, Box, CloseButton, Divider, Group, Paper, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
-import { SideDrawerSection, SideDrawerType } from "../../../global/types"
+import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
@@ -9,7 +9,7 @@ import { ActionIcon } from "../ActionIcon/ActionIcon"
 
 type SideDrawerProps = {
   name: string
-  type: SideDrawerType
+  location?: SideDrawerLocation
   title: string
   keepMounted?: boolean
   // We don't use SideDrawerSection as we always want to render a header because it includes the close button and title
@@ -37,7 +37,7 @@ type SideDrawerProps = {
  */
 export const SideDrawer: FC<SideDrawerProps> = ({
   name,
-  type,
+  location = "right",
   title,
   keepMounted,
   headerContent,
@@ -50,13 +50,13 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   const isMobile = useIsMobile()
 
   // Register the drawer with the global store
-  const { opened, close, pinned, pin, unpin } = useSideDrawer(name, type)
+  const { opened, close, pinned, pin, unpin } = useSideDrawer(name, location)
 
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
   return (
-    <Affix position={{ top: 0, right: 0 }} zIndex={type === "header" ? 101 : 100}>
+    <Affix position={{ top: 0, right: 0 }} zIndex={location === "header" ? 101 : 100}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
           <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={"side-drawer"}>

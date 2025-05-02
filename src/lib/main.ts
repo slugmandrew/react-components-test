@@ -32,6 +32,8 @@ export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpan
 export { useSideDrawer } from "./hooks/useSideDrawer"
 export { useLockBodyScroll } from "./hooks/useLockBodyScroll"
 export { useIsMobile } from "./hooks/useIsMobile"
+export { useIsTablet } from "./hooks/useIsTablet"
+export { useIsWidescreen } from "./hooks/useIsWidescreen"
 
 // Types
 export * from "../global/types"

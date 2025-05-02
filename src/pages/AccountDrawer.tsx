@@ -18,7 +18,7 @@ export const AccountDrawer: FC = () => {
       <ActionIcon variant="subtle" aria-label="Account Drawer" icon={"user"} onClick={toggle} data-selected={opened} tooltip={"Account"} />
       <SideDrawer
         name={"account"}
-        type={"header"}
+        location={"header"}
         title={"Account Info"}
         headerContent={
           <Button size={"xs"} onClick={signOut}>

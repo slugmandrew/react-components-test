@@ -40,7 +40,7 @@ export const NotificationDrawer: FC = () => {
       <Indicator size={6} offset={7} position="top-end" color={color} disabled={storedNotifications.length === 0}>
         <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} tooltip={"Notifications"} />
       </Indicator>
-      <SideDrawer name={"notifications"} type={"header"} title={"Notifications"}>
+      <SideDrawer name={"notifications"} location={"header"} title={"Notifications"}>
         <Stack>
           <Group justify={"space-between"}>
             <Title order={6} pt={5} fz={"sm"} fw={700}>

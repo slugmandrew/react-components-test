@@ -108,6 +108,6 @@ export type SideDrawerSection = {
 }
 
 /**
- * SideDrawerType allows drawers in different regions to be managed separately.
+ * SideDrawerLocation allows drawers in different regions to be managed separately.
  */
-export type SideDrawerType = "header" | "left" | "right"
+export type SideDrawerLocation = "header" | "left" | "right"
