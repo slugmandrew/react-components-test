@@ -3,12 +3,13 @@ import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, Text, Transition
 import classes from "./SideDrawer.module.css"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
-import { SideDrawerSection } from "global/types"
+import { SideDrawerSection, SideDrawerType } from "global/types"
+import { useSideDrawer } from "lib/hooks/useSideDrawer"
 
 type SideDrawerProps = {
+  name: string
+  type: SideDrawerType
   title: string
-  opened: boolean
-  close: () => void
   keepMounted?: boolean
   // We don't use SideDrawerSection as we always want to render a header because it includes the close button and title
   headerContent?: ReactNode
@@ -23,20 +24,24 @@ type SideDrawerProps = {
  *
  * @param title The title of the side drawer.
  * @param opened Whether the side drawer is open or closed.
- * @param close The function to call when the side drawer is closed.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
- * @param header The header content of the side drawer, usually a button of some kind. Also takes a `subtle` prop to make the header gray, with no borders.
+ * @param headerContent The header content of the side drawer, usually a button of some kind.
+ * @param subtleHeader Whether the header should be subtle (gray background, no borders).
  * @param footer The footer content of the side drawer, can be anything. Also takes a `subtle` prop to make the footer gray, with no borders.
  * @param align The side the drawer should open from. Can be "left" or "right". Defaults to "right".
  * @param children The main content of the side drawer. A <Stack> component is recommended.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({ title, opened, close, keepMounted, headerContent, subtleHeader, footer, align = "right", children }) => {
+export const SideDrawer: FC<SideDrawerProps> = ({ name, type, title, keepMounted, headerContent, subtleHeader, footer, align = "right", children }) => {
   const isMobile = useIsMobile()
+
+  // Register the drawer with the global store
+  const { opened, close } = useSideDrawer(name, type)
+
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
   return (
-    <Affix position={{ top: 0, right: 0 }}>
+    <Affix position={{ top: 0, right: 0 }} zIndex={type === "header" ? 101 : 100}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
           <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={"side-drawer"}>

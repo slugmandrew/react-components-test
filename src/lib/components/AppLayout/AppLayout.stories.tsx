@@ -36,19 +36,19 @@ const MockFooter: FC = () => (
 const DrawerContent = () => (
   <Stack gap={"md"}>
     {Array.from({ length: 25 }, (_, i) => (
-      <Text>Side Drawer Content {i + 1}</Text>
+      <Text ff={"monospace"}>Side Drawer Content {i + 1}</Text>
     ))}
   </Stack>
 )
 
 const SideDrawerSimpleButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("simple")
+  const { toggle } = useSideDrawer("simple", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Drawer Button
       </Button>
-      <SideDrawer title={"Side Drawer"} opened={opened} close={close}>
+      <SideDrawer name={"simple"} type={"right"} title={"Side Drawer"}>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -56,16 +56,16 @@ const SideDrawerSimpleButton: FC = () => {
 }
 
 const SideDrawerWithFooterButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("with-footer")
+  const { toggle, close } = useSideDrawer("with-footer", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Drawer On Right
       </Button>
       <SideDrawer
+        name={"with-footer"}
+        type={"right"}
         title={"Side Drawer"}
-        opened={opened}
-        close={close}
         footer={{
           content: (
             <Group grow w={"100%"}>
@@ -85,16 +85,16 @@ const SideDrawerWithFooterButton: FC = () => {
 }
 
 const SideDrawerWithSubtleHeaderAndFooterButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("with-subtle-header-footer")
+  const { toggle, close } = useSideDrawer("with-subtle-header-footer", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Drawer With Subtle Header And Footer
       </Button>
       <SideDrawer
+        name={"with-subtle-header-footer"}
+        type={"right"}
         title={"Side Drawer"}
-        opened={opened}
-        close={close}
         subtleHeader
         footer={{
           content: (
@@ -116,13 +116,13 @@ const SideDrawerWithSubtleHeaderAndFooterButton: FC = () => {
 }
 
 const SideDrawerOnLeftButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("left")
+  const { toggle } = useSideDrawer("left", "left")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Drawer On Left
       </Button>
-      <SideDrawer title={"Side Drawer"} opened={opened} close={close} align={"left"}>
+      <SideDrawer name={"left"} type={"left"} title={"Side Drawer"} align={"left"}>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -130,7 +130,7 @@ const SideDrawerOnLeftButton: FC = () => {
 }
 
 const SideDrawerTabbedButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("tabbed")
+  const { opened, toggle, close } = useSideDrawer("tabbed", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
@@ -186,7 +186,7 @@ const SideDrawerTabbedButton: FC = () => {
 }
 
 const ManageDrawerButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("manage")
+  const { opened, toggle, close } = useSideDrawer("manage", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
@@ -208,7 +208,7 @@ const ManageDrawerButton: FC = () => {
 }
 
 const KeepDrawerButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("keep")
+  const { opened, toggle, close } = useSideDrawer("keep", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>

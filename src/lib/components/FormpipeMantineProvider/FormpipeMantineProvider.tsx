@@ -21,6 +21,7 @@ import {
 } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
+import "@fontsource/dm-mono"
 import "@mantine/core/styles.css"
 import "@mantine/dates/styles.css"
 import "@mantine/notifications/styles.css"
@@ -68,6 +69,7 @@ const formpipeTheme: MantineThemeOverride = {
   headings: {
     fontFamily: "Lexend Variable, Arial, sans-serif",
   },
+  fontFamilyMonospace: "DM Mono, Consolas, monospace",
   fontSmoothing: true,
   autoContrast: true, // automatically makes text black for lighter colours
   luminanceThreshold: 0.4, // threshold for the above behaviour

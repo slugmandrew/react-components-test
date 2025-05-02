@@ -106,3 +106,5 @@ export type SideDrawerSection = {
   content: ReactNode
   subtle?: boolean
 }
+
+export type SideDrawerType = "header" | "left" | "right"

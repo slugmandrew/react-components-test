@@ -11,7 +11,7 @@ import { useNotificationStorage } from "../../hooks/useNotificationStorage"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
 
 export const NotificationDrawer: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("notifications")
+  const { opened, toggle } = useSideDrawer("notifications", "header")
   const [storedNotifications, setStoredNotifications] = useNotificationStorage()
 
   const color = "light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark))"
@@ -40,7 +40,7 @@ export const NotificationDrawer: FC = () => {
       <Indicator size={6} offset={7} position="top-end" color={color} disabled={storedNotifications.length === 0}>
         <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} tooltip={"Notifications"} />
       </Indicator>
-      <SideDrawer title={"Notifications"} opened={opened} close={close}>
+      <SideDrawer name={"notifications"} type={"header"} title={"Notifications"}>
         <Stack>
           <Group justify={"space-between"}>
             <Title order={6} pt={5} fz={"sm"} fw={700}>
