@@ -1,4 +1,5 @@
 import { create } from "zustand"
+import { CanCloseFn, SideDrawerType } from "global/types"
 
 type UserInfo = {
   name: string
@@ -26,6 +27,8 @@ type GlobalStore = {
   setActiveLeftPanel: (panel: string | undefined) => void
   activeRightPanel: string | undefined
   setActiveRightPanel: (panel: string | undefined) => void
+  pinnedPanel: Record<SideDrawerType, string | undefined>
+  setPinnedPanel: (region: SideDrawerType, name: string | undefined) => void
 }
 
 export const useGlobalStore = create<GlobalStore>((set) => ({
@@ -53,4 +56,12 @@ export const useGlobalStore = create<GlobalStore>((set) => ({
     console.log("Setting active right panel to:", panel)
     set(() => ({ activeRightPanel: panel }))
   },
+
+  pinnedPanel: {
+    header: undefined,
+    left: undefined,
+    right: undefined,
+  },
+
+  setPinnedPanel: (region, name) => set((state) => ({ pinnedPanel: { ...state.pinnedPanel, [region]: name } })),
 }))

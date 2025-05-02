@@ -1,5 +1,5 @@
 import { useGlobalStore } from "./useGlobalStore"
-import { SideDrawerType } from "global/types"
+import { CanCloseFn, SideDrawerType } from "global/types"
 
 /**
  * Convenience hook for using the global store to manage side panels.
@@ -24,9 +24,37 @@ export const useSideDrawer = (name: string, region: SideDrawerType) => {
     right: store.setActiveRightPanel,
   }[region]
 
-  const opened = activePanel === name
-  const toggle = () => setActivePanel(opened ? undefined : name)
-  const close = () => setActivePanel(undefined)
+  const opened = activePanel === name || store.pinnedPanel[region] === name
+  const pinned = store.pinnedPanel[region] === name
 
-  return { opened, toggle, close }
+  const toggle = async () => {
+    if (opened && !pinned) {
+      setActivePanel(undefined)
+    } else {
+      setActivePanel(name)
+    }
+  }
+
+  const close = async () => {
+    if (!pinned) {
+      setActivePanel(undefined)
+    }
+  }
+
+  const pin = () => store.setPinnedPanel(region, name)
+
+  const unpin = () => {
+    if (store.pinnedPanel[region] === name) {
+      store.setPinnedPanel(region, undefined)
+    }
+  }
+
+  return {
+    opened,
+    pinned,
+    toggle,
+    close,
+    pin,
+    unpin,
+  }
 }

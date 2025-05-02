@@ -66,6 +66,7 @@ const SideDrawerWithFooterButton: FC = () => {
         name={"with-footer"}
         type={"right"}
         title={"Side Drawer"}
+        pinnable
         footer={{
           content: (
             <Group grow w={"100%"}>
@@ -122,7 +123,7 @@ const SideDrawerOnLeftButton: FC = () => {
       <Button variant={"outline"} onClick={toggle}>
         Drawer On Left
       </Button>
-      <SideDrawer name={"left"} type={"left"} title={"Side Drawer"} align={"left"}>
+      <SideDrawer name={"left"} type={"left"} title={"Side Drawer"} align={"left"} pinnable>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -130,16 +131,17 @@ const SideDrawerOnLeftButton: FC = () => {
 }
 
 const SideDrawerTabbedButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("tabbed", "right")
+  const { toggle, close } = useSideDrawer("tabbed", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
-        Drawer Tabbed
+        Side Drawer Tabbed
       </Button>
       <SideDrawerTabbed
-        opened={opened}
-        close={close}
+        name={"tabbed"}
+        type={"right"}
         expandable
+        pinnable
         tabs={[
           {
             id: "tab1",
@@ -186,15 +188,15 @@ const SideDrawerTabbedButton: FC = () => {
 }
 
 const ManageDrawerButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("manage", "right")
+  const { toggle } = useSideDrawer("manage", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Manage Drawer
       </Button>
       <SideDrawerTabbed
-        opened={opened}
-        close={close}
+        name={"manage"}
+        type={"right"}
         expandable
         tabs={[
           { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },
@@ -208,15 +210,15 @@ const ManageDrawerButton: FC = () => {
 }
 
 const KeepDrawerButton: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("keep", "right")
+  const { toggle } = useSideDrawer("keep", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Keep Drawer
       </Button>
       <SideDrawerTabbed
-        opened={opened}
-        close={close}
+        name={"keep"}
+        type={"right"}
         expandable
         tabs={[
           { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },

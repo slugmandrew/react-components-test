@@ -1,10 +1,11 @@
 import React, { FC, ReactNode } from "react"
-import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, Text, Transition } from "@mantine/core"
+import { Affix, Box, CloseButton, Divider, Group, Paper, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
+import { SideDrawerSection, SideDrawerType } from "global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
-import { SideDrawerSection, SideDrawerType } from "global/types"
-import { useSideDrawer } from "lib/hooks/useSideDrawer"
+import { useSideDrawer } from "../../hooks/useSideDrawer"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
 
 type SideDrawerProps = {
   name: string
@@ -16,26 +17,40 @@ type SideDrawerProps = {
   subtleHeader?: boolean
   footer?: SideDrawerSection
   align?: "left" | "right"
+  pinnable?: boolean
   children: ReactNode
 }
 
 /**
  * A side drawer component that can be used to display content in a side panel.
  *
+ * @param name The name of the side drawer. This is used to register the drawer with the global store.
+ * @param type The type of the side drawer. This is used to register the drawer with the global store.
  * @param title The title of the side drawer.
- * @param opened Whether the side drawer is open or closed.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  * @param headerContent The header content of the side drawer, usually a button of some kind.
  * @param subtleHeader Whether the header should be subtle (gray background, no borders).
  * @param footer The footer content of the side drawer, can be anything. Also takes a `subtle` prop to make the footer gray, with no borders.
  * @param align The side the drawer should open from. Can be "left" or "right". Defaults to "right".
+ * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param children The main content of the side drawer. A <Stack> component is recommended.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({ name, type, title, keepMounted, headerContent, subtleHeader, footer, align = "right", children }) => {
+export const SideDrawer: FC<SideDrawerProps> = ({
+  name,
+  type,
+  title,
+  keepMounted,
+  headerContent,
+  subtleHeader,
+  footer,
+  align = "right",
+  pinnable,
+  children,
+}) => {
   const isMobile = useIsMobile()
 
   // Register the drawer with the global store
-  const { opened, close } = useSideDrawer(name, type)
+  const { opened, close, pinned, pin, unpin } = useSideDrawer(name, type)
 
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
@@ -53,6 +68,15 @@ export const SideDrawer: FC<SideDrawerProps> = ({ name, type, title, keepMounted
                 <Group>
                   {headerContent}
                   {headerContent && <Divider orientation={"vertical"} />}
+                  {pinnable && (
+                    <ActionIcon
+                      tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
+                      icon={pinned ? "thumbtack-slash" : "thumbtack"}
+                      size={"md"}
+                      variant={pinned ? "filled" : "subtle"}
+                      onClick={() => (pinned ? unpin() : pin())}
+                    />
+                  )}
                   <CloseButton size={"md"} onClick={close} />
                 </Group>
               </Group>

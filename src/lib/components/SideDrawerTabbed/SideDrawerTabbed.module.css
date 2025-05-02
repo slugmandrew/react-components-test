@@ -15,21 +15,29 @@
   }
 
   /* Header is smaller on mobile */
-  &[data-mobile="true"] {
+  @media (max-width: $mantine-breakpoint-xs) {
     top: 44px;
     height: calc(100vh - 43px);
-    width: 95vw;
+    width: 100vw;
   }
 }
 
 .mainDrawer {
   composes: drawer;
   right: 0;
+
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+
+  &[data-expanded="true"] {
+    box-shadow: none;
+  }
 }
 
 .secondaryDrawer {
   composes: drawer;
   right: 600px;
+
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
 
   @media (min-width: $mantine-breakpoint-xxl) {
     right: 800px;
@@ -90,6 +98,8 @@
 }
 
 .tab {
+  composes: animate from "../../../global/animation.module.css";
+
   font-family: var(--mantine-font-family), serif;
   line-height: 1.5;
   text-wrap: nowrap;

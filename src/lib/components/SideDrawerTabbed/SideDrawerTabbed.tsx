@@ -1,12 +1,14 @@
 import React, { FC, ReactNode, useCallback, useEffect, useState } from "react"
 import { Affix, Box, CloseButton, Group, Paper, ThemeIcon, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
+import { useIsTablet } from "../../hooks/useIsTablet"
+import { useIsWidescreen } from "../../hooks/useIsWidescreen"
+import { SideDrawerSection, SideDrawerType } from "global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
-import { SideDrawerSection } from "global/types"
-import { useIsWidescreen } from "lib/hooks/useIsWidescreen"
-import { useIsTablet } from "lib/hooks/useIsTablet"
+import { useSideDrawer } from "lib/hooks/useSideDrawer"
 
 export type SideDrawerTab = {
   id: string
@@ -16,10 +18,11 @@ export type SideDrawerTab = {
 }
 
 export type SideDrawerTabbedProps = {
-  opened: boolean
-  close: () => void
+  name: string
+  type: SideDrawerType
   tabs: SideDrawerTab[]
   expandable?: boolean
+  pinnable?: boolean
   keepMounted?: boolean
 }
 
@@ -28,16 +31,20 @@ export type SideDrawerTabbedProps = {
  *
  * The content is always shown on the main panel, but the first tab can be shifted across to the secondary panel as required.
  *
- * @param opened Whether the side drawer is open or closed.
- * @param close The function to call when the side drawer is closed.
+ * @param name The name of the side drawer. This is used to register the drawer with the global store.
+ * @param type The type of the side drawer. This is used to register the drawer with the global store.
  * @param tabs The tabs to display in the side drawer.
  * @param expandable Whether the side drawer should be expandable. Defaults to false.
+ * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  */
-export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tabs, expandable, keepMounted }) => {
+export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, expandable, pinnable, keepMounted }) => {
   const isMobile = useIsMobile()
   const isTablet = useIsTablet()
   const isWide = useIsWidescreen()
+
+  // Register the drawer with the global store
+  const { opened, close, pinned, pin, unpin } = useSideDrawer(name, type)
 
   console.log("isMobile", isMobile)
   console.log("isTablet", isTablet)
@@ -46,7 +53,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tab
   const isButtonVisible = useCallback(() => {
     const shouldBeExpandable = expandable && !(isMobile || isTablet)
     return shouldBeExpandable
-  }, [isMobile, isTablet])
+  }, [expandable, isMobile, isTablet])
 
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
@@ -105,7 +112,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tab
             const visibleTab = currentTabs.find((tab) => tab.id === activeTab)
             return (
               <>
-                <Paper className={classes.mainDrawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
+                <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={"side-drawer"} mod={{ expanded }}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
                     <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
                       <Group gap={0} className={classes.tabList}>
@@ -115,6 +122,15 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tab
                           </UnstyledButton>
                         ))}
                       </Group>
+                      {pinnable && (
+                        <ActionIcon
+                          tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
+                          icon={pinned ? "thumbtack-slash" : "thumbtack"}
+                          size={"md"}
+                          variant={pinned ? "filled" : "subtle"}
+                          onClick={() => (pinned ? unpin() : pin())}
+                        />
+                      )}
                       <CloseButton variant={"subtle"} onClick={close} />
                     </Group>
                   </Box>
@@ -160,10 +176,10 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ opened, close, tab
       <Affix zIndex={9}>
         <Transition mounted={opened && expanded} {...animationProps} keepMounted={keepMounted}>
           {(transitionStyles) => {
-            // This panel only ever shows the first tab in the list. COuld be made more flexible later if desired, but K.I.S.S for now.
+            // This panel only ever shows the first tab in the list. Could be made more flexible later if desired, but K.I.S.S for now.
             const firstTab = tabs[0]
             return (
-              <Paper className={classes.secondaryDrawer} style={transitionStyles} mod={{ mobile: isMobile }} data-testid={"side-drawer"}>
+              <Paper className={classes.secondaryDrawer} style={transitionStyles} data-testid={"side-drawer"}>
                 <Box className={classes.header} data-testid={"side-drawer-header"}>
                   <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
                     <Group gap={0} pt={"md"}>

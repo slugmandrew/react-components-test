@@ -108,3 +108,5 @@ export type SideDrawerSection = {
 }
 
 export type SideDrawerType = "header" | "left" | "right"
+
+export type CanCloseFn = () => boolean | Promise<boolean>
