@@ -107,6 +107,7 @@ export type SideDrawerSection = {
   subtle?: boolean
 }
 
+/**
+ * SideDrawerType allows drawers in different regions to be managed separately.
+ */
 export type SideDrawerType = "header" | "left" | "right"
-
-export type CanCloseFn = () => boolean | Promise<boolean>

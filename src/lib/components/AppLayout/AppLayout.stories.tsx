@@ -163,7 +163,7 @@ const SideDrawerTabbedButton: FC = () => {
             content: (
               <Stack>
                 {Array.from({ length: 25 }, (_, i) => (
-                  <Text>Teb 3 Content Content {i + 1}</Text>
+                  <Text>Tab 3 Content {i + 1}</Text>
                 ))}
               </Stack>
             ),

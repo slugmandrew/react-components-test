@@ -1,5 +1,5 @@
 import { useGlobalStore } from "./useGlobalStore"
-import { CanCloseFn, SideDrawerType } from "global/types"
+import { SideDrawerType } from "../../global/types"
 
 /**
  * Convenience hook for using the global store to manage side panels.

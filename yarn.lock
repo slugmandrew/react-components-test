@@ -1060,13 +1060,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/space-mono@npm:latest":
-  version: 5.2.5
-  resolution: "@fontsource/space-mono@npm:5.2.5"
-  checksum: 1bdd48925fe97a9e703c46a9d749559a0591cf67ce0f339bc43f952a9f63a3da8ca2ea7a80eea0b0a1b90a58b4b8155779264a63a150c965374c937894c3b380
-  languageName: node
-  linkType: hard
-
 "@formpipe/react-components@workspace:.":
   version: 0.0.0-use.local
   resolution: "@formpipe/react-components@workspace:."
@@ -1075,7 +1068,6 @@ __metadata:
     "@fontsource-variable/dm-sans": "npm:5.1.1"
     "@fontsource-variable/lexend": "npm:5.0.20"
     "@fontsource/dm-mono": "npm:latest"
-    "@fontsource/space-mono": "npm:latest"
     "@fortawesome/fontawesome-pro": "npm:6.6.0"
     "@fortawesome/fontawesome-svg-core": "npm:6.6.0"
     "@fortawesome/react-fontawesome": "npm:0.2.2"

@@ -1,7 +1,7 @@
 import React, { FC, ReactNode } from "react"
 import { Affix, Box, CloseButton, Divider, Group, Paper, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
-import { SideDrawerSection, SideDrawerType } from "global/types"
+import { SideDrawerSection, SideDrawerType } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { useSideDrawer } from "../../hooks/useSideDrawer"

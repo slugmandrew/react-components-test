@@ -1,14 +1,14 @@
-import React, { FC, ReactNode, useCallback, useEffect, useState } from "react"
+import React, { FC, ReactNode, useEffect, useMemo, useState } from "react"
 import { Affix, Box, CloseButton, Group, Paper, ThemeIcon, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsTablet } from "../../hooks/useIsTablet"
 import { useIsWidescreen } from "../../hooks/useIsWidescreen"
-import { SideDrawerSection, SideDrawerType } from "global/types"
+import { SideDrawerSection, SideDrawerType } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { useSideDrawer } from "../../hooks/useSideDrawer"
 import { Icon } from "../Icon/Icon"
-import { useSideDrawer } from "lib/hooks/useSideDrawer"
 
 export type SideDrawerTab = {
   id: string
@@ -46,14 +46,16 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, 
   // Register the drawer with the global store
   const { opened, close, pinned, pin, unpin } = useSideDrawer(name, type)
 
-  console.log("isMobile", isMobile)
-  console.log("isTablet", isTablet)
-  console.log("isWide", isWide)
+  const isButtonVisible = useMemo(() => expandable && !(isMobile || isTablet), [expandable, isMobile, isTablet])
 
-  const isButtonVisible = useCallback(() => {
-    const shouldBeExpandable = expandable && !(isMobile || isTablet)
-    return shouldBeExpandable
-  }, [expandable, isMobile, isTablet])
+  // Close the drawer if the screen size changes to mobile or tablet and the drawer is expanded
+  useEffect(() => {
+    if ((isMobile || isTablet) && expanded) {
+      setExpanded(false)
+      setButtonExpanded(false)
+      unpin()
+    }
+  }, [isMobile, isTablet])
 
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
@@ -122,7 +124,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, 
                           </UnstyledButton>
                         ))}
                       </Group>
-                      {pinnable && (
+                      {pinnable && !isMobile && (
                         <ActionIcon
                           tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
                           icon={pinned ? "thumbtack-slash" : "thumbtack"}
@@ -151,7 +153,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, 
                 {/* Floating Button */}
                 <ThemeIcon
                   style={{
-                    visibility: isButtonVisible() ? "visible" : "hidden",
+                    visibility: isButtonVisible ? "visible" : "hidden",
                     // position based on readiness and panel expansion
                     right: !opened ? 0 : !buttonReady ? 0 : buttonRight,
                     // fade out as we close the panel

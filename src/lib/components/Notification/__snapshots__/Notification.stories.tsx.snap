@@ -37,7 +37,7 @@ exports[`Mantine/Notification Default smoke-test 1`] = `
         Notification message
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_6 c_5 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_6 c_6 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -97,7 +97,7 @@ exports[`Mantine/Notification Error smoke-test 1`] = `
         Notification message
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_6 c_5 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_6 c_6 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -144,7 +144,7 @@ exports[`Mantine/Notification ErrorLoading smoke-test 1`] = `
         Notification message
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_8 c_5 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_8 c_6 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -204,7 +204,7 @@ exports[`Mantine/Notification Info smoke-test 1`] = `
         Notification message
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_6 c_5 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_6 c_6 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -251,7 +251,7 @@ exports[`Mantine/Notification InfoLoading smoke-test 1`] = `
         Notification message
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_8 c_5 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_8 c_6 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -311,7 +311,7 @@ exports[`Mantine/Notification LongText smoke-test 1`] = `
         A super long message that you better pay attention to, buddy, or there'll be hell to pay!
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_6 c_5 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_6 c_6 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -384,7 +384,7 @@ exports[`Mantine/Notification MultipleLines smoke-test 1`] = `
         </div>
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_8 c_5 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_8 c_6 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -468,7 +468,7 @@ exports[`Mantine/Notification ProgressError smoke-test 1`] = `
         </div>
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_6 m_10 c_7 m_11 mantine-Notification-closeButton m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_6 c_7 m_10 c_8 m_11 mantine-Notification-closeButton m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -552,7 +552,7 @@ exports[`Mantine/Notification ProgressInfo smoke-test 1`] = `
         </div>
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_6 m_10 c_7 m_11 mantine-Notification-closeButton m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_6 c_7 m_10 c_8 m_11 mantine-Notification-closeButton m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -636,7 +636,7 @@ exports[`Mantine/Notification ProgressSuccess smoke-test 1`] = `
         </div>
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_6 m_10 c_7 m_11 mantine-Notification-closeButton m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_6 c_7 m_10 c_8 m_11 mantine-Notification-closeButton m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -696,7 +696,7 @@ exports[`Mantine/Notification Success smoke-test 1`] = `
         Notification message
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_6 c_5 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_6 c_6 m_7 mantine-Notification-closeButton m_8 mantine-CloseButton-root m_9 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
@@ -743,7 +743,7 @@ exports[`Mantine/Notification SuccessLoading smoke-test 1`] = `
         Notification message
       </div>
     </div>
-    <button class="mantine-focus-auto mantine-active c_4 m_8 c_5 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_4 c_5 m_8 c_6 m_9 mantine-Notification-closeButton m_10 mantine-CloseButton-root m_11 mantine-UnstyledButton-root"
             data-variant="subtle"
             type="button"
             color="gray"
