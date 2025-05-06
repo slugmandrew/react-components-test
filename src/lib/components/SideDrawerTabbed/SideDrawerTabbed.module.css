@@ -104,9 +104,9 @@
 
   /* Desktop view */
   @media (min-width: $mantine-breakpoint-xs) {
-    /* Font and padding smaller than regular tabs so we can fit  */
-    font-size: 1rem;
-    padding: 0.4rem 1rem 0 1rem;
+    font-size: 0.875rem;
+    padding: 0.3rem 0.8rem 0 0.8rem;
+
     border-radius: 4px 4px 0 0;
     border-bottom: 2px solid transparent;
     font-weight: 600;
@@ -117,6 +117,11 @@
 
     &:hover {
       background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+    }
+
+    @media (min-width: $mantine-breakpoint-xxl) {
+      padding: 0.4rem 1rem 0 1rem;
+      font-size: 1rem;
     }
   }
 
