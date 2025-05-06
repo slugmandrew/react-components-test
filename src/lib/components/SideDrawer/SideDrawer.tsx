@@ -16,7 +16,6 @@ type SideDrawerProps = {
   headerContent?: ReactNode
   subtleHeader?: boolean
   footer?: SideDrawerSection
-  align?: "left" | "right"
   pinnable?: boolean
   children: ReactNode
 }
@@ -25,28 +24,16 @@ type SideDrawerProps = {
  * A side drawer component that can be used to display content in a side panel.
  *
  * @param name The name of the side drawer. This is used to register the drawer with the global store.
- * @param type The type of the side drawer. This is used to register the drawer with the global store.
+ * @param location The location of the side drawer. This is used to register the drawer with the global store.
  * @param title The title of the side drawer.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  * @param headerContent The header content of the side drawer, usually a button of some kind.
  * @param subtleHeader Whether the header should be subtle (gray background, no borders).
  * @param footer The footer content of the side drawer, can be anything. Also takes a `subtle` prop to make the footer gray, with no borders.
- * @param align The side the drawer should open from. Can be "left" or "right". Defaults to "right".
  * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param children The main content of the side drawer. A <Stack> component is recommended.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({
-  name,
-  location = "right",
-  title,
-  keepMounted,
-  headerContent,
-  subtleHeader,
-  footer,
-  align = "right",
-  pinnable,
-  children,
-}) => {
+export const SideDrawer: FC<SideDrawerProps> = ({ name, location = "right", title, keepMounted, headerContent, subtleHeader, footer, pinnable, children }) => {
   const isMobile = useIsMobile()
 
   // Register the drawer with the global store
@@ -55,8 +42,12 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
+  const align = location === "header" ? "right" : location
+
+  // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
+  const zIndex = location === "header" ? 111 : 110
   return (
-    <Affix position={{ top: 0, right: 0 }} zIndex={location === "header" ? 101 : 100}>
+    <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
           <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={"side-drawer"}>

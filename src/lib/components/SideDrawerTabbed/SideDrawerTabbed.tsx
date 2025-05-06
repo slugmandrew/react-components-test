@@ -105,8 +105,8 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, 
 
   return (
     <>
-      {/* Main Panel */}
-      <Affix zIndex={10}>
+      {/* Main Panel. z-index is always 110 as the AppShell defaults to 100 / 101 */}
+      <Affix zIndex={110}>
         <Transition mounted={opened} {...animationProps} keepMounted={keepMounted}>
           {(transitionStyles) => {
             // Sometimes we slice off the first tab

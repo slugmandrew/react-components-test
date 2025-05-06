@@ -123,7 +123,7 @@ const SideDrawerOnLeftButton: FC = () => {
       <Button variant={"outline"} onClick={toggle}>
         Drawer On Left
       </Button>
-      <SideDrawer name={"left"} location={"left"} title={"Side Drawer"} align={"left"} pinnable>
+      <SideDrawer name={"left"} location={"left"} title={"Side Drawer"} pinnable>
         <DrawerContent />
       </SideDrawer>
     </>
@@ -198,11 +198,13 @@ const ManageDrawerButton: FC = () => {
         name={"manage"}
         type={"right"}
         expandable
+        pinnable
         tabs={[
           { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },
           { id: "tab2", title: "Metadata", content: <Text>Metadata Content</Text> },
           { id: "tab3", title: "JobInfos", content: <Text>JobInfos Content</Text> },
-          { id: "tab4", title: "Attachments", content: <Text>Attachments Content</Text> },
+          { id: "tab4", title: "Item Lines", content: <Text>Item Lines Content</Text> },
+          { id: "tab5", title: "Attachments", content: <Text>Attachments Content</Text> },
         ]}
       />
     </>
@@ -443,7 +445,7 @@ export const SideDrawerWithFooter: Story = {
 
 export const SideDrawerOnLeft: Story = {
   args: {
-    sidebar: "None",
+    sidebar: "MockSidebar",
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
