@@ -8,6 +8,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   PaginationState,
+  RowData,
   RowSelectionState,
   SortingState,
   Updater,
@@ -368,6 +369,7 @@ export const Table = <T,>({
         {pagination ? (
           <TableControls
             pageSize={table.getState().pagination.pageSize}
+            setPageSize={table.setPageSize}
             pageIndex={table.getState().pagination.pageIndex}
             setPageIndex={table.setPageIndex}
             fullResultCount={pagination.fullResultCount}
@@ -385,6 +387,7 @@ export const Table = <T,>({
 
 type TableControlsProps = {
   pageSize: number
+  setPageSize: (updater: Updater<number>) => void
   pageIndex: number
   setPageIndex: (index: number) => void
   fullResultCount?: number
@@ -397,13 +400,14 @@ type TableControlsProps = {
  * Is rendered when the pagination prop is passed to the Table component.
  *
  * @param pageSize - The number of items per page
+ * @param setPageSize - The function to set the number of items per page
  * @param pageIndex - The current page index
  * @param setPageIndex - The function to set the page index
  * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
  * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
  */
 
-export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount, nextPage }) => {
+export const TableControls: FC<TableControlsProps> = ({ pageSize, setPageSize, pageIndex, setPageIndex, fullResultCount, nextPage }) => {
   const currentPage = pageIndex + 1
 
   const pageCount: number = useMemo(() => {
@@ -425,7 +429,7 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
   })
 
   return (
-    <Group align={"center"} justify={"space-between"}>
+    <Group align={"center"} justify={fullResultCount ? "flex-start" : "space-between"}>
       <Group justify={"flex-start"} gap={"sm"}>
         {pageCount !== 1 && (
           <>
@@ -488,6 +492,18 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
           </>
         )}
       </Group>
+
+      <Select
+        className={classes.pageSizeSelect}
+        rightSectionPointerEvents="none"
+        variant={"outline"}
+        size={"xs"}
+        value={`${pageSize.toString()} per page`}
+        data={["10", "25", "50", "100"]}
+        aria-label={"Select page size"}
+        onChange={(newPageSize) => setPageSize(Number(newPageSize))}
+      />
+
       {fullResultCount && (
         <Text>
           Showing{" "}
