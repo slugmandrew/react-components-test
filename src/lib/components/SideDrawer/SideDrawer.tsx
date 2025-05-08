@@ -45,7 +45,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({ name, location = "right", titl
   const align = location === "header" ? "right" : location
 
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
-  const zIndex = location === "header" ? 111 : 110
+  const zIndex = location === "header" ? 112 : "left" ? 111 : 110
   return (
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>

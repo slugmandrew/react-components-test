@@ -431,6 +431,40 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
     <svg aria-hidden="true"
          focusable="false"
          data-prefix="fasr"
+         data-icon="arrows-left-right-to-line"
+         class="svg-inline--fa fa-arrows-left-right-to-line "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-arrows-left-right-to-line"
+    >
+      <path fill="currentColor"
+            d="M48 64l0 24 0 336 0 24L0 448l0-24L0 88 0 64l48 0zm209.9 88l-17 17-63 63 284.1 0-63-63-17-17L416 118.1l17 17L537 239l17 17-17 17L433 377l-17 17L382.1 360l17-17 63-63-284.1 0 63 63 17 17L224 393.9l-17-17L103 273l-17-17 17-17L207 135l17-17L257.9 152zM640 88l0 336 0 24-48 0 0-24 0-336 0-24 48 0 0 24z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="asterisk"
+         class="svg-inline--fa fa-asterisk "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-asterisk"
+    >
+      <path fill="currentColor"
+            d="M216 32l0 24 0 156.9 131.4-81.3 25.3 40.8L237.6 256l135 83.6-25.3 40.8L216 299.1 216 456l0 24-48 0 0-24 0-156.9L36.6 380.4 11.4 339.6l135-83.6-135-83.6 25.3-40.8L168 212.9 168 56l0-24 48 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
          data-icon="barcode"
          class="svg-inline--fa fa-barcode "
          role="img"
@@ -686,6 +720,23 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
     <svg aria-hidden="true"
          focusable="false"
          data-prefix="fasr"
+         data-icon="circle"
+         class="svg-inline--fa fa-circle "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-circle"
+    >
+      <path fill="currentColor"
+            d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
          data-icon="circle-check"
          class="svg-inline--fa fa-circle-check "
          role="img"
@@ -695,6 +746,23 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
     >
       <path fill="currentColor"
             d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209l17-17L352 158.1l-17 17-111 111-47-47-17-17L126.1 256l17 17 64 64 17 17 17-17L369 209z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="circle-dashed"
+         class="svg-inline--fa fa-circle-dashed "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-circle-dashed"
+    >
+      <path fill="currentColor"
+            d="M1.1 232l48.3 0c4.5-39.5 20.1-75.6 43.6-105.1L58.8 92.7C26.9 131.3 6 179.3 1.1 232zM126.9 92.9c29.6-23.4 65.7-39 105.1-43.6l0-48.3C179.3 6 131.3 26.9 92.7 58.8l34.1 34.1zM280 462.6l0 48.3c52.7-4.9 100.7-25.8 139.3-57.7l-34.1-34.1c-29.6 23.4-65.7 39-105.1 43.6zm139.1-77.5l34.1 34.1c31.9-38.5 52.8-86.6 57.7-139.3l-48.3 0c-4.5 39.5-20.1 75.6-43.6 105.1zM92.7 453.2c38.5 31.9 86.6 52.8 139.3 57.7l0-48.3c-39.5-4.5-75.6-20.1-105.1-43.6L92.7 453.2zM58.8 419.3l34.1-34.1c-23.4-29.6-39-65.7-43.6-105.1L1.1 280C6 332.7 26.9 380.7 58.8 419.3zM419.3 58.8C380.7 26.9 332.7 6 280 1.1l0 48.3c39.5 4.5 75.6 20.1 105.1 43.6l34.1-34.1zm-.2 68.1c23.4 29.6 39 65.7 43.6 105.1l48.3 0c-4.9-52.7-25.8-100.7-57.7-139.3l-34.1 34.1z"
       >
       </path>
     </svg>
@@ -1298,6 +1366,40 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
     <svg aria-hidden="true"
          focusable="false"
          data-prefix="fasr"
+         data-icon="greater-than"
+         class="svg-inline--fa fa-greater-than "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 384 512"
+         data-testid="icon-greater-than"
+    >
+      <path fill="currentColor"
+            d="M0 64.9L370 234.2l14 6.4 0 30.8-14 6.4L0 447.2l0-52.8L302.3 256 0 117.6 0 64.9z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="greater-than-equal"
+         class="svg-inline--fa fa-greater-than-equal "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-greater-than-equal"
+    >
+      <path fill="currentColor"
+            d="M400.4 169.5L32 32.3l0 51.2L323.2 192 32 300.5l0 51.2L400.4 214.5l15.6-5.8 0-33.3-15.6-5.8zM424 432L24 432 0 432l0 48 24 0 400 0 24 0 0-48-24 0z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
          data-icon="grid-round-2"
          class="svg-inline--fa fa-grid-round-2 "
          role="img"
@@ -1774,6 +1876,23 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
     <svg aria-hidden="true"
          focusable="false"
          data-prefix="fasr"
+         data-icon="not-equal"
+         class="svg-inline--fa fa-not-equal "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 448 512"
+         data-testid="icon-not-equal"
+    >
+      <path fill="currentColor"
+            d="M349.5 32l58 0-3.7 5.5L331.4 144l76.6 0 24 0 0 48-24 0-109.2 0-87 128L408 320l24 0 0 48-24 0-228.9 0L102.9 480l-58 0 9.5-14L121 368l-81 0-24 0 0-48 24 0 113.7 0 87-128L40 192l-24 0 0-48 24 0 233.4 0L349.5 32z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
          data-icon="object-group"
          class="svg-inline--fa fa-object-group "
          role="img"
@@ -1970,6 +2089,23 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
     >
       <path fill="currentColor"
             d="M344 80l120 0 0 352-120 0-24 0 0 48 24 0 144 0 24 0 0-24 0-400 0-24-24 0L344 32l-24 0 0 48 24 0zm1 193l17-17-17-17L217 111l-17-17L166.1 128l17 17 87 87L24 232 0 232l0 48 24 0 246.1 0-87 87-17 17L200 417.9l17-17L345 273z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="slash"
+         class="svg-inline--fa fa-slash "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-slash"
+    >
+      <path fill="currentColor"
+            d="M29.4 .1l19 14.7L620.9 459.3l19 14.7-29.4 37.9-19-14.7L19 52.7 0 38 29.4 .1z"
       >
       </path>
     </svg>
