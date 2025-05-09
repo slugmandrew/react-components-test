@@ -16,6 +16,7 @@
     },
     "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
     "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
+    "./AppSwitcher.css": "./dist/lib/components/AppSwitcher/AppSwitcher.css",
     "./Button.css": "./dist/lib/components/Button/Button.css",
     "./CheckboxCard.css": "./dist/lib/components/CheckboxCard/CheckboxCard.css",
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
@@ -24,6 +25,7 @@
     "./Table.css": "./dist/lib/components/Table/Table.css",
     "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
+    "./SideDrawerTabbed.css": "./dist/lib/components/SideDrawerTabbed/SideDrawerTabbed.css",
     "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css"
   },
   "files": [
@@ -35,7 +37,7 @@
     "test": "vitest run",
     "test-storybook": "test-storybook",
     "test-storybook:watch": "test-storybook --watchAll",
-    "test-storybook:update": "test-storybook --watchAll --updateSnapshot",
+    "test-storybook:update": "test-storybook --updateSnapshot",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "playwright-install": "playwright install"
@@ -43,6 +45,7 @@
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.1.1",
     "@fontsource-variable/lexend": "5.0.20",
+    "@fontsource/dm-mono": "latest",
     "@fortawesome/fontawesome-pro": "6.6.0",
     "@fortawesome/fontawesome-svg-core": "6.6.0",
     "@fortawesome/react-fontawesome": "0.2.2",

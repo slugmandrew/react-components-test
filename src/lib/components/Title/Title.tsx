@@ -13,7 +13,7 @@ export type TitleProps = {
   subtitle?: boolean
 }
 
-const color = "light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3)"
+const color = "light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark))"
 
 function splitTitleFromWord(title: string, firstMatch: boolean, matchCase: boolean, highlight: string) {
   let matched = false

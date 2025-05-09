@@ -1,6 +1,6 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
-import { Group, List, Stack, Text, TextInput, Title as MantineTitle, UnstyledButton } from "@mantine/core"
+import { Group, List, Stack, Text, TextInput, Title as MantineTitle } from "@mantine/core"
 import { AppLayout } from "lib/components/AppLayout/AppLayout"
 import { PageHeader } from "../PageHeader/PageHeader"
 import { Title } from "../Title/Title"
@@ -8,7 +8,9 @@ import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { Header } from "../Header/Header"
 import { Sidebar } from "../Sidebar/Sidebar"
+import { SideDrawerTabbed } from "../SideDrawerTabbed/SideDrawerTabbed"
 import { sidebarNavItems } from "../../../storybook/mixins"
+import { SideDrawer } from "../SideDrawer/SideDrawer"
 import {
   mockBottomLinkItem,
   MockBreadcrumbs,
@@ -22,7 +24,6 @@ import {
 } from "../../../storybook/mocks"
 import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
-import { SideDrawer } from "lib/main"
 import { useSideDrawer } from "lib/hooks/useSideDrawer"
 
 /** Mock footer */
@@ -32,19 +33,202 @@ const MockFooter: FC = () => (
   </Group>
 )
 
-const ButtonWithSideDrawer: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("example")
+const DrawerContent = () => (
+  <Stack gap={"md"}>
+    {Array.from({ length: 25 }, (_, i) => (
+      <Text ff={"monospace"}>Side Drawer Content {i + 1}</Text>
+    ))}
+  </Stack>
+)
+
+const SideDrawerSimpleButton: FC = () => {
+  const { toggle } = useSideDrawer("simple", "right")
   return (
     <>
       <Button variant={"outline"} onClick={toggle}>
         Drawer Button
       </Button>
-      <SideDrawer title={"Side Drawer"} opened={opened} close={close}>
-        <Stack gap={"md"}>
-          <Text>Side Drawer Content</Text>
-          <UnstyledButton>Button</UnstyledButton>
-        </Stack>
+      <SideDrawer name={"simple"} location={"right"} title={"Side Drawer"}>
+        <DrawerContent />
       </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerWithFooterButton: FC = () => {
+  const { toggle, close } = useSideDrawer("with-footer", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer On Right
+      </Button>
+      <SideDrawer
+        name={"with-footer"}
+        location={"right"}
+        title={"Side Drawer"}
+        pinnable
+        footer={{
+          content: (
+            <Group grow w={"100%"}>
+              <Button variant={"outline"} onClick={close}>
+                Reset
+              </Button>
+              <Button variant={"filled"} onClick={close}>
+                Close
+              </Button>
+            </Group>
+          ),
+        }}>
+        <DrawerContent />
+      </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerWithSubtleHeaderAndFooterButton: FC = () => {
+  const { toggle, close } = useSideDrawer("with-subtle-header-footer", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer With Subtle Header And Footer
+      </Button>
+      <SideDrawer
+        name={"with-subtle-header-footer"}
+        location={"right"}
+        title={"Side Drawer"}
+        subtleHeader
+        footer={{
+          content: (
+            <Group grow w={"100%"}>
+              <Button variant={"outline"} onClick={close}>
+                Reset
+              </Button>
+              <Button variant={"filled"} onClick={close}>
+                Close
+              </Button>
+            </Group>
+          ),
+          subtle: true,
+        }}>
+        <DrawerContent />
+      </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerOnLeftButton: FC = () => {
+  const { toggle } = useSideDrawer("left", "left")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer On Left
+      </Button>
+      <SideDrawer name={"left"} location={"left"} title={"Side Drawer"} pinnable>
+        <DrawerContent />
+      </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerTabbedButton: FC = () => {
+  const { toggle, close } = useSideDrawer("tabbed", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Side Drawer Tabbed
+      </Button>
+      <SideDrawerTabbed
+        name={"tabbed"}
+        location={"right"}
+        expandable
+        pinnable
+        tabs={[
+          {
+            id: "tab1",
+            title: "Tab 1 Title",
+            content: <Text>Tab 1 Content</Text>,
+            footer: {
+              content: (
+                <Group grow w={"100%"}>
+                  <Text>Tab 1 Footer</Text>
+                </Group>
+              ),
+              subtle: true,
+            },
+          },
+          { id: "tab2", title: "Tab 2 Title", content: <Text>Tab 2 Content</Text> },
+          {
+            id: "tab3",
+            title: "Tab 3 Longer Title",
+            content: (
+              <Stack>
+                {Array.from({ length: 25 }, (_, i) => (
+                  <Text>Tab 3 Content {i + 1}</Text>
+                ))}
+              </Stack>
+            ),
+            footer: {
+              content: (
+                <Group grow w={"100%"}>
+                  <Button variant={"outline"} onClick={close}>
+                    Reset
+                  </Button>
+                  <Button variant={"filled"} onClick={close}>
+                    Close
+                  </Button>
+                </Group>
+              ),
+              subtle: false,
+            },
+          },
+        ]}
+      />
+    </>
+  )
+}
+
+const ManageDrawerButton: FC = () => {
+  const { toggle } = useSideDrawer("manage", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Manage Drawer
+      </Button>
+      <SideDrawerTabbed
+        name={"manage"}
+        location={"right"}
+        expandable
+        pinnable
+        tabs={[
+          { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },
+          { id: "tab2", title: "Metadata", content: <Text>Metadata Content</Text> },
+          { id: "tab3", title: "JobInfos", content: <Text>JobInfos Content</Text> },
+          { id: "tab4", title: "Item Lines", content: <Text>Item Lines Content</Text> },
+          { id: "tab5", title: "Attachments", content: <Text>Attachments Content</Text> },
+        ]}
+      />
+    </>
+  )
+}
+
+const KeepDrawerButton: FC = () => {
+  const { toggle } = useSideDrawer("keep", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Keep Drawer
+      </Button>
+      <SideDrawerTabbed
+        name={"keep"}
+        location={"right"}
+        expandable
+        tabs={[
+          { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },
+          { id: "tab2", title: "Key Data", content: <Text>Key Data Content</Text> },
+          { id: "tab3", title: "Line Items", content: <Text>Line Items Content</Text> },
+          { id: "tab4", title: "Notes", content: <Text>Notes Content</Text> },
+        ]}
+      />
     </>
   )
 }
@@ -58,61 +242,13 @@ const MockPage: FC = () => {
       <PageHeader
         title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
         leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />, ,]}
-        rightSection={[<ButtonWithSideDrawer />, <Button>Main Button</Button>]}
+        rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
         hiddenSection={[<Button variant={"subtle"}>And Another Button</Button>, <Button variant={"subtle"}>And Yet Another Button</Button>]}
       />
       <List>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
-        <List.Item>Content goes here</List.Item>
+        {Array.from({ length: 50 }, (_, i) => (
+          <List.Item>Glorious Content {i + 1}</List.Item>
+        ))}
       </List>
     </Stack>
   )
@@ -141,7 +277,7 @@ const meta = {
             LinkComponent={MockLink}
             linkPropName={mockLinkPropName}
             logoLinkPath={"/home"}
-            title={<MantineTitle order={5}>Lasernet.archive</MantineTitle>}
+            title={<MantineTitle order={3}>Keep</MantineTitle>}
             leftSection={<MockBreadcrumbs />}
             rightSection={MockHeaderActions}
           />
@@ -230,27 +366,6 @@ export const AllElements: Story = {
     footer: "MockFooter",
     children: "MockPage",
   },
-  decorators: [
-    (Story, ctx) => {
-      const { activePath } = useMockRouter()
-      return (
-        <Story
-          args={{
-            ...ctx.args,
-            sidebar: ctx.args.sidebar ? (
-              <Sidebar
-                LinkComponent={MockLink}
-                linkPropName={mockLinkPropName}
-                activePath={activePath}
-                items={sidebarNavItems.slice(0, 5)}
-                bottomLinkItem={mockBottomLinkItem}
-              />
-            ) : null,
-          }}
-        />
-      )
-    },
-  ],
 }
 
 /**
@@ -263,21 +378,6 @@ export const HeaderOnly: Story = {
     header: "MockHeaderSignIn",
     children: "MockPage",
   },
-  decorators: [
-    (Story, ctx) => {
-      const { activePath } = useMockRouter()
-      return (
-        <Story
-          args={{
-            ...ctx.args,
-            sidebar: ctx.args.sidebar ? (
-              <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0, 5)} />
-            ) : null,
-          }}
-        />
-      )
-    },
-  ],
 }
 
 /**
@@ -323,19 +423,71 @@ export const HeaderAndFooter: Story = {
     header: "MockHeaderSignIn",
     children: "MockPage",
   },
-  decorators: [
-    (Story, ctx) => {
-      const { activePath } = useMockRouter()
-      return (
-        <Story
-          args={{
-            ...ctx.args,
-            sidebar: ctx.args.sidebar ? (
-              <Sidebar LinkComponent={MockLink} linkPropName={mockLinkPropName} activePath={activePath} items={sidebarNavItems.slice(0, 5)} />
-            ) : null,
-          }}
-        />
-      )
-    },
-  ],
+}
+
+export const SideDrawerSimple: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerSimpleButton />,
+  },
+}
+
+export const SideDrawerWithFooter: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerWithFooterButton />,
+  },
+}
+
+export const SideDrawerOnLeft: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Group>
+        <SideDrawerOnLeftButton />
+        <SideDrawerWithFooterButton />
+      </Group>
+    ),
+  },
+}
+
+export const SideDrawerWithSubtle: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerWithSubtleHeaderAndFooterButton />,
+  },
+}
+
+export const SideDrawerWithTabs: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerTabbedButton />,
+  },
+}
+
+export const SideDrawersForProducts: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <Text>Do all the required tabs fit?</Text>
+        <Group>
+          <KeepDrawerButton />
+          <ManageDrawerButton />
+        </Group>
+      </Stack>
+    ),
+  },
 }

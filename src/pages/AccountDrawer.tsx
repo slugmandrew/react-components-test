@@ -6,7 +6,7 @@ import { Button } from "../lib/components/Button/Button"
 import { useSideDrawer } from "../lib/hooks/useSideDrawer"
 
 export const AccountDrawer: FC = () => {
-  const { opened, toggle, close } = useSideDrawer("account")
+  const { opened, toggle } = useSideDrawer("account", "header")
 
   function signOut() {
     console.log("Signing out...")
@@ -17,9 +17,9 @@ export const AccountDrawer: FC = () => {
     <>
       <ActionIcon variant="subtle" aria-label="Account Drawer" icon={"user"} onClick={toggle} data-selected={opened} tooltip={"Account"} />
       <SideDrawer
+        name={"account"}
+        location={"header"}
         title={"Account Info"}
-        opened={opened}
-        close={close}
         headerContent={
           <Button size={"xs"} onClick={signOut}>
             Sign out

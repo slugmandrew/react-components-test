@@ -11,7 +11,7 @@ exports[`Formpipe/Title ByIndex smoke-test 1`] = `
   <span>
     should
   </span>
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     highlight
   </span>
   <span>
@@ -31,7 +31,7 @@ exports[`Formpipe/Title ByIndexFirst smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     This
   </span>
   <span>
@@ -57,7 +57,7 @@ exports[`Formpipe/Title CaseInsensitiveDefault smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -77,7 +77,7 @@ exports[`Formpipe/Title CaseSensitive smoke-test 1`] = `
   <span>
     Formpipe, this is
   </span>
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     formpipe
   </span>
 </h1>
@@ -88,7 +88,7 @@ exports[`Formpipe/Title Default smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -119,7 +119,7 @@ exports[`Formpipe/Title Icon smoke-test 1`] = `
       </path>
     </svg>
   </span>
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -133,7 +133,7 @@ exports[`Formpipe/Title LongTitle smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -147,13 +147,13 @@ exports[`Formpipe/Title MultipleMatchesAll smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
     , this is
   </span>
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
 </h1>
@@ -164,7 +164,7 @@ exports[`Formpipe/Title MultipleMatchesDefault smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -198,7 +198,7 @@ exports[`Formpipe/Title OneWord smoke-test 1`] = `
     data-order="1"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
 </h1>
@@ -212,7 +212,7 @@ exports[`Formpipe/Title Quotation smoke-test 1`] = `
   <span>
     "
   </span>
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -226,7 +226,7 @@ exports[`Formpipe/Title Subtitle smoke-test 1`] = `
     data-order="2"
     style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
 >
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -257,7 +257,7 @@ exports[`Formpipe/Title SubtitleWithIcon smoke-test 1`] = `
       </path>
     </svg>
   </span>
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Formpipe
   </span>
   <span>
@@ -274,7 +274,7 @@ exports[`Formpipe/Title Welcome smoke-test 1`] = `
   <span>
     Welcome
   </span>
-  <span style="color: light-dark(var(--mantine-color-primary-6), var(--mantine-color-primary-3);">
+  <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
     Ben
   </span>
   <span>

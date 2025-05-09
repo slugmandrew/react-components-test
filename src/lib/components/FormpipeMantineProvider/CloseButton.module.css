@@ -1,0 +1,8 @@
+.root {
+  composes: animate from "../../../global/animation.module.css";
+
+  background: transparent;
+  &:hover {
+    background: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+  }
+}

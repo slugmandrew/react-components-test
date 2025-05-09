@@ -1,0 +1,215 @@
+import React, { FC, ReactNode, useEffect, useMemo, useState } from "react"
+import { Affix, Box, CloseButton, Group, Paper, ThemeIcon, Transition, UnstyledButton } from "@mantine/core"
+import classes from "./SideDrawerTabbed.module.css"
+import { useIsTablet } from "../../hooks/useIsTablet"
+import { useIsWidescreen } from "../../hooks/useIsWidescreen"
+import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
+import { useIsMobile } from "../../hooks/useIsMobile"
+import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { useSideDrawer } from "../../hooks/useSideDrawer"
+import { Icon } from "../Icon/Icon"
+
+export type SideDrawerTab = {
+  id: string
+  title: string
+  content: ReactNode
+  footer?: SideDrawerSection
+}
+
+export type SideDrawerTabbedProps = {
+  name: string
+  location: SideDrawerLocation
+  tabs: SideDrawerTab[]
+  expandable?: boolean
+  pinnable?: boolean
+  keepMounted?: boolean
+}
+
+/**
+ * A side drawer component that can be used to display content in a panel, with an expandable content area.
+ *
+ * The content is always shown on the main panel, but the first tab can be shifted across to the secondary panel as required.
+ *
+ * @param name The name of the side drawer. This is used to register the drawer with the global store.
+ * @param type The type of the side drawer. This is used to register the drawer with the global store.
+ * @param tabs The tabs to display in the side drawer.
+ * @param expandable Whether the side drawer should be expandable. Defaults to false.
+ * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
+ * @param keepMounted Whether the side drawer should be kept mounted when closed.
+ */
+export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, tabs, expandable, pinnable, keepMounted }) => {
+  const isMobile = useIsMobile()
+  const isTablet = useIsTablet()
+  const isWide = useIsWidescreen()
+
+  // Register the drawer with the global store
+  const { opened, close, pinned, pin, unpin } = useSideDrawer(name, location)
+
+  const isButtonVisible = useMemo(() => expandable && !(isMobile || isTablet), [expandable, isMobile, isTablet])
+
+  // Close the drawer if the screen size changes to mobile or tablet and the drawer is expanded
+  useEffect(() => {
+    if ((isMobile || isTablet) && expanded) {
+      setExpanded(false)
+      setButtonExpanded(false)
+      unpin()
+    }
+  }, [isMobile, isTablet])
+
+  // prevent double scrollbars when the side drawer is open
+  useLockBodyScroll(opened)
+
+  const [activeTab, setActiveTab] = useState(tabs[0].id)
+  const [expanded, setExpanded] = useState(false)
+
+  // Some extra state to manage the button animations:
+  const [buttonExpanded, setButtonExpanded] = useState(false) // Used to add a slight delay to the expand animation
+  const [buttonReady, setButtonReady] = useState(false) // Used to ensure the button slides out when the drawer is opened
+
+  useEffect(() => {
+    if (opened) {
+      // Force a second render so the button CSS animation runs correctly on load
+      setTimeout(() => {
+        setButtonReady(true)
+      }, 0)
+    } else {
+      setButtonReady(false)
+    }
+  }, [opened])
+
+  const expand = () => {
+    setExpanded((current) => {
+      const next = !current
+
+      // Set button move slightly delayed, for a slicker feel
+      setTimeout(() => {
+        setButtonExpanded(next)
+      }, 50)
+
+      return next
+    })
+
+    // On expand, if the first tab is currently selected, select the second tab
+    if (!expanded && activeTab === tabs[0].id) setActiveTab(tabs[1].id)
+    // On collapse, if the first tab is not selected, select it
+    if (expanded && activeTab !== tabs[0].id) setActiveTab(tabs[0].id)
+  }
+
+  const animationProps = { transition: "slide-left", duration: 250, timingFunction: "ease" } as const
+
+  // Here we manually control the floating button position, as it needs to live outside both panels
+  const panelWidth = isWide ? 800 : 600 // panels are wider on HD screens
+  const offset = 18 // button offset is always the same
+  const buttonRight = panelWidth * (buttonExpanded ? 2 : 1) - offset
+
+  return (
+    <>
+      {/* Main Panel. z-index is always 110 as the AppShell defaults to 100 / 101 */}
+      <Affix zIndex={110}>
+        <Transition mounted={opened} {...animationProps} keepMounted={keepMounted}>
+          {(transitionStyles) => {
+            // Sometimes we slice off the first tab
+            const currentTabs = tabs.slice(expanded ? 1 : 0)
+            const visibleTab = currentTabs.find((tab) => tab.id === activeTab)
+            return (
+              <>
+                <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={`side-drawer-${location}`} mod={{ expanded }}>
+                  <Box className={classes.header} data-testid={"side-drawer-header"}>
+                    <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
+                      <Group gap={0} className={classes.tabList}>
+                        {currentTabs.map((tab) => (
+                          <UnstyledButton key={tab.id} onClick={() => setActiveTab(tab.id)} className={classes.tab} mod={{ selected: activeTab === tab.id }}>
+                            {tab.title}
+                          </UnstyledButton>
+                        ))}
+                      </Group>
+                      {pinnable && !isMobile && (
+                        <ActionIcon
+                          tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
+                          icon={pinned ? "thumbtack-slash" : "thumbtack"}
+                          size={"md"}
+                          variant={pinned ? "filled" : "subtle"}
+                          onClick={() => (pinned ? unpin() : pin())}
+                          aria-label={"Pin"}
+                        />
+                      )}
+                      <CloseButton disabled={pinned} variant={"subtle"} onClick={close} aria-label={"Close"} />
+                    </Group>
+                  </Box>
+                  <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+                    {visibleTab?.content}
+                  </Box>
+                  {visibleTab?.footer && (
+                    <Box
+                      p={"md"}
+                      px={isMobile ? "md" : "lg"}
+                      className={classes.footer}
+                      data-testid={"side-drawer-footer"}
+                      mod={{ subtle: visibleTab.footer.subtle }}>
+                      {visibleTab.footer?.content}
+                    </Box>
+                  )}
+                </Paper>
+                {/* Floating Button */}
+                <ThemeIcon
+                  style={{
+                    visibility: isButtonVisible ? "visible" : "hidden",
+                    // position based on readiness and panel expansion
+                    right: !opened ? 0 : !buttonReady ? 0 : buttonRight,
+                    // fade out as we close the panel
+                    opacity: opened && buttonReady ? 1 : 0,
+                    // nice animation that slides and rotates the button
+                    transition: "right 250ms ease, transform 300ms ease, opacity 250ms ease",
+                    transform: buttonExpanded ? "rotate(-180deg)" : "rotate(0deg)",
+                  }}
+                  radius="xl"
+                  size="lg"
+                  onClick={expand}
+                  className={classes.floatingButton}
+                  mod={{ expanded }}>
+                  <Icon name={"arrow-left-from-line"} />
+                </ThemeIcon>
+              </>
+            )
+          }}
+        </Transition>
+      </Affix>
+      {/* Secondary Panel */}
+      <Affix zIndex={9}>
+        <Transition mounted={opened && expanded} {...animationProps} keepMounted={keepMounted}>
+          {(transitionStyles) => {
+            // This panel only ever shows the first tab in the list. Could be made more flexible later if desired, but K.I.S.S for now.
+            const firstTab = tabs[0]
+            return (
+              <Paper className={classes.secondaryDrawer} style={transitionStyles} data-testid={"side-drawer"}>
+                <Box className={classes.header} data-testid={"side-drawer-header"}>
+                  <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
+                    <Group gap={0} pt={"md"}>
+                      <UnstyledButton disabled key={firstTab.id} className={classes.tab} mod={{ selected: true }}>
+                        {firstTab.title}
+                      </UnstyledButton>
+                    </Group>
+                  </Group>
+                </Box>
+                <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+                  {firstTab.content}
+                </Box>
+                {firstTab.footer && (
+                  <Box
+                    p={"md"}
+                    px={isMobile ? "md" : "lg"}
+                    className={classes.footer}
+                    data-testid={"side-drawer-footer"}
+                    mod={{ subtle: firstTab.footer.subtle }}>
+                    {firstTab.footer?.content}
+                  </Box>
+                )}
+              </Paper>
+            )
+          }}
+        </Transition>
+      </Affix>
+    </>
+  )
+}

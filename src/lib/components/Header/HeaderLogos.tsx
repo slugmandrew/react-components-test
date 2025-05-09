@@ -24,47 +24,22 @@ export type HeaderLogoProps = {
 export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkModeSrc, title }) => {
   const colorScheme = useComputedColorScheme()
 
+  const isLightMode = colorScheme === "light"
+  const isDarkMode = !isLightMode
+
   return (
     <>
-      {/** Desktop */}
+      {/* Desktop */}
       <Group gap={5} wrap={"nowrap"} visibleFrom={"sm"} style={{ cursor: "pointer" }}>
-        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
-        {logoLightModeSrc && colorScheme === "light" ? (
-          <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} />
-        ) : colorScheme === "light" ? (
-          title
-        ) : null}
-        {logoDarkModeSrc && colorScheme === "dark" ? (
-          <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} />
-        ) : colorScheme === "dark" ? (
-          title
-        ) : null}
-
-        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
-        {logoLightModeSrc && colorScheme === "light" ? (
-          <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} />
-        ) : colorScheme === "light" ? (
-          title
-        ) : null}
-        {logoDarkModeSrc && colorScheme === "dark" ? (
-          <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} />
-        ) : colorScheme === "dark" ? (
-          title
-        ) : null}
+        <Image p={"sm"} src={isDarkMode ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
+        {logoLightModeSrc && isLightMode ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} /> : isLightMode && title}
+        {logoDarkModeSrc && isDarkMode ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} /> : isDarkMode && title}
       </Group>
-      {/** Mobile */}
+      {/* Mobile */}
       <Group gap={5} wrap={"nowrap"} hiddenFrom={"sm"}>
-        <Image p={"sm"} src={colorScheme === "dark" ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
-        {logoLightModeSrc && colorScheme === "light" ? (
-          <Image p={0} src={logoLightModeSrc} fit={"contain"} w={"auto"} h={18} />
-        ) : colorScheme === "light" ? (
-          title
-        ) : null}
-        {logoDarkModeSrc && colorScheme === "dark" ? (
-          <Image p={0} src={logoDarkModeSrc} fit={"contain"} w={"auto"} h={18} />
-        ) : colorScheme === "dark" ? (
-          title
-        ) : null}
+        <Image p={"sm"} src={isDarkMode ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} />
+        {logoLightModeSrc && isLightMode ? <Image p={0} src={logoLightModeSrc} fit={"contain"} w={"auto"} h={18} /> : isLightMode && title}
+        {logoDarkModeSrc && isDarkMode ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} w={"auto"} h={18} /> : isDarkMode && title}
       </Group>
     </>
   )

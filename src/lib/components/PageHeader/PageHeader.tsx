@@ -35,8 +35,8 @@ export const PageHeader: FC<PageHeaderProps> = ({ description, ...rest }) => {
 }
 
 const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, hiddenSection }) => {
-  const [scroll, scrollTo] = useWindowScroll()
-  const { sidebarExpanded, activeSidePanel } = useGlobalStore()
+  const [scroll] = useWindowScroll()
+  const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
   const prevScrollY = useRef(scroll.y)
   const [isScrollingUp, setIsScrollingUp] = useState(false)
@@ -50,7 +50,9 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, h
     prevScrollY.current = scroll.y
   }, [scroll.y])
 
-  const mounted = (atTopOfPage || isScrollingUp) && !activeSidePanel && !sidebarExpanded
+  const isAnyPanelActive = !!activeLeftPanel || !!activeRightPanel || !!activeHeaderPanel
+
+  const mounted = (atTopOfPage || isScrollingUp) && !isAnyPanelActive && !sidebarExpanded
 
   return (
     <Stack gap={"xs"}>
@@ -72,7 +74,7 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, h
 
       {leftSection && <Stack>{leftSection}</Stack>}
       <Affix position={{ bottom: 0, right: 0 }} w={"100%"}>
-        <Transition transition="slide-up" mounted={mounted} keepMounted>
+        <Transition transition="slide-up" mounted={mounted && !!rightSection} keepMounted>
           {(transitionStyles) => (
             <Box style={transitionStyles}>
               <Card w={"100%"} radius={0}>

@@ -3,6 +3,7 @@ import {
   ActionIcon,
   Checkbox,
   CheckboxGroup,
+  CloseButton,
   ColorSchemeScript,
   CSSVariablesResolver,
   FileInput,
@@ -20,11 +21,13 @@ import {
 } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
+import "@fontsource/dm-mono"
 import "@mantine/core/styles.css"
 import "@mantine/dates/styles.css"
 import "@mantine/notifications/styles.css"
 import actionIconClasses from "./ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
+import closeButtonClasses from "./CloseButton.module.css"
 import inputClasses from "./Input.module.css"
 import inputWrapperClasses from "./InputWrapper.module.css"
 import datePickerClasses from "./DatePicker.module.css"
@@ -66,6 +69,7 @@ const formpipeTheme: MantineThemeOverride = {
   headings: {
     fontFamily: "Lexend Variable, Arial, sans-serif",
   },
+  fontFamilyMonospace: "DM Mono, Consolas, monospace",
   fontSmoothing: true,
   autoContrast: true, // automatically makes text black for lighter colours
   luminanceThreshold: 0.4, // threshold for the above behaviour
@@ -81,6 +85,15 @@ const formpipeTheme: MantineThemeOverride = {
   white: "#fff",
   black: "#222",
   cursorType: "pointer",
+  breakpoints: {
+    // Must match postcss.config.cjs!
+    xs: "36em", // 576px
+    sm: "48em", // 768px
+    md: "62em", // 992px
+    lg: "75em", // 1200px
+    xl: "88em", // 1408px
+    xxl: "112.5em", // 1800px
+  },
 
   // Customise components globally
   components: {
@@ -190,6 +203,9 @@ const formpipeTheme: MantineThemeOverride = {
         radius: "xl",
         size: "sm",
       },
+    }),
+    CloseButton: CloseButton.extend({
+      classNames: closeButtonClasses,
     }),
   },
 }
