@@ -109,7 +109,7 @@ const generatePeople = (length: number): Person[] =>
   }))
 
 export const allPeople: Person[] = generatePeople(100)
-export const unknownPeople: Person[] = generatePeople(Math.ceil(Math.random() * 100))
+export const unknownPeople: Person[] = allPeople.slice(0, Math.random() * 75 + 25) // between 25 and 100
 export const somePeople = allPeople.slice(0, 8) // 8 is less than page size of 10
 export const onePerson = allPeople[0]
 

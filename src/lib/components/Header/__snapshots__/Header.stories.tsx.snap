@@ -162,6 +162,11 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
                 data-variant="subtle"
                 data-size="lg"
                 type="button"
+                aria-label="Application Switcher"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-1"
+                id="mantine-0"
                 style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
           <span class="m_12 mantine-ActionIcon-icon">
@@ -380,6 +385,11 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
                 data-variant="subtle"
                 data-size="lg"
                 type="button"
+                aria-label="Application Switcher"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-1"
+                id="mantine-0"
                 style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
           <span class="m_13 mantine-ActionIcon-icon">
@@ -649,6 +659,11 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
                 data-variant="subtle"
                 data-size="lg"
                 type="button"
+                aria-label="Application Switcher"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="mantine-1"
+                id="mantine-0"
                 style="--ai-size: var(--ai-size-lg); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
         >
           <span class="m_7 mantine-ActionIcon-icon">

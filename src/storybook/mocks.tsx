@@ -2,10 +2,10 @@ import { Context, createContext, FC, PropsWithChildren, useContext, useState, Mo
 import { Anchor, Avatar, Breadcrumbs, Group, Text } from "@mantine/core"
 import { NotificationDrawer } from "../lib/components/NotificationDrawer/NotificationDrawer"
 import { ColorSchemeToggle } from "../lib/components/ColorSchemeToggle/ColorSchemeToggle"
-import { ActionIcon } from "../lib/components/ActionIcon/ActionIcon"
 import { AccountDrawer } from "../pages/AccountDrawer"
 import { Button } from "../lib/components/Button/Button"
 import { FormpipeSidebarItem } from "../global/types"
+import { AppSwitcher } from "../lib/components/AppSwitcher/AppSwitcher"
 
 /**
  * Mock router context for simulating updates to the active path on mock link clicks
@@ -41,12 +41,7 @@ export const MockLink: ForwardRefExoticComponent<MockLinkProps> = forwardRef<HTM
 /**
  * Mock action icon buttons for App Layout header
  */
-export const MockHeaderActions: ReactNode[] = [
-  <ColorSchemeToggle />,
-  <NotificationDrawer />,
-  <ActionIcon variant="subtle" icon="grid-round-2" onClick={() => {}} size="lg" tooltip={"Applications"} />,
-  <AccountDrawer />,
-]
+export const MockHeaderActions: ReactNode[] = [<ColorSchemeToggle />, <NotificationDrawer />, <AppSwitcher />, <AccountDrawer />]
 
 /** Mock sign in button for App Layout header */
 export const MockHeaderSignIn: ReactNode[] = [<Button leftIcon={"sign-in"}>Sign In</Button>]

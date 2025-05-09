@@ -1,6 +1,6 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
-import { Group, List, Stack, Text, TextInput, Title as MantineTitle, UnstyledButton } from "@mantine/core"
+import { Group, List, Stack, Text, TextInput, Title as MantineTitle } from "@mantine/core"
 import { AppLayout } from "lib/components/AppLayout/AppLayout"
 import { PageHeader } from "../PageHeader/PageHeader"
 import { Title } from "../Title/Title"

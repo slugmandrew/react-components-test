@@ -6,6 +6,7 @@
 export { ActionCard } from "./components/ActionCard/ActionCard"
 export { ActionIcon } from "./components/ActionIcon/ActionIcon"
 export { AppLayout } from "./components/AppLayout/AppLayout"
+export { AppSwitcher } from "./components/AppSwitcher/AppSwitcher"
 export { Button } from "./components/Button/Button"
 export { Card } from "./components/Card/Card"
 export { CheckboxCard } from "./components/CheckboxCard/CheckboxCard"

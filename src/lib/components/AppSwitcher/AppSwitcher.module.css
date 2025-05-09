@@ -1,0 +1,57 @@
+.switcherLink {
+  position: relative;
+  width: 100px;
+  height: 90px;
+  font-family: var(--mantine-font-family-headings), sans-serif;
+  font-weight: bold;
+  border-radius: 4px;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    width: 60px;
+    height: 55px;
+  }
+
+  &:hover {
+    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+
+    .switcherIcon {
+      display: block;
+
+      @media (max-width: $mantine-breakpoint-sm) {
+        display: none;
+      }
+    }
+  }
+
+  .switcherIcon {
+    position: absolute;
+    right: 8px;
+    top: 4px;
+    display: none;
+  }
+
+  &[disabled] {
+    background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
+    cursor: not-allowed;
+    filter: grayscale(1);
+    opacity: 0.5;
+  }
+}
+
+.switcherLogo {
+  width: 40px;
+  content: light-dark(url("/formpipe-symbol.svg"), url("/formpipe-symbol-white.svg"));
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    width: 20px;
+  }
+}
+
+.switcherText {
+  font-size: 1rem;
+  font-weight: 600;
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    font-size: 0.75rem;
+  }
+}
