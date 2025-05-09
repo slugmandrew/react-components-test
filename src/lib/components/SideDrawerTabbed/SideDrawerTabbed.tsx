@@ -19,7 +19,7 @@ export type SideDrawerTab = {
 
 export type SideDrawerTabbedProps = {
   name: string
-  type: SideDrawerLocation
+  location: SideDrawerLocation
   tabs: SideDrawerTab[]
   expandable?: boolean
   pinnable?: boolean
@@ -38,13 +38,13 @@ export type SideDrawerTabbedProps = {
  * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  */
-export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, expandable, pinnable, keepMounted }) => {
+export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, tabs, expandable, pinnable, keepMounted }) => {
   const isMobile = useIsMobile()
   const isTablet = useIsTablet()
   const isWide = useIsWidescreen()
 
   // Register the drawer with the global store
-  const { opened, close, pinned, pin, unpin } = useSideDrawer(name, type)
+  const { opened, close, pinned, pin, unpin } = useSideDrawer(name, location)
 
   const isButtonVisible = useMemo(() => expandable && !(isMobile || isTablet), [expandable, isMobile, isTablet])
 
@@ -114,7 +114,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, 
             const visibleTab = currentTabs.find((tab) => tab.id === activeTab)
             return (
               <>
-                <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={"side-drawer"} mod={{ expanded }}>
+                <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={`side-drawer-${location}`} mod={{ expanded }}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
                     <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
                       <Group gap={0} className={classes.tabList}>
@@ -131,9 +131,10 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, type, tabs, 
                           size={"md"}
                           variant={pinned ? "filled" : "subtle"}
                           onClick={() => (pinned ? unpin() : pin())}
+                          aria-label={"Pin"}
                         />
                       )}
-                      <CloseButton variant={"subtle"} onClick={close} />
+                      <CloseButton disabled={pinned} variant={"subtle"} onClick={close} aria-label={"Close"} />
                     </Group>
                   </Box>
                   <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>

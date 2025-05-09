@@ -50,13 +50,13 @@ export const SideDrawer: FC<SideDrawerProps> = ({ name, location = "right", titl
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
-          <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={"side-drawer"}>
+          <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={`side-drawer-${location}`}>
             <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 <Text pt={5} fz={"md"} fw={700}>
                   {title}
                 </Text>
-                <Group>
+                <Group gap={"xs"}>
                   {headerContent}
                   {headerContent && <Divider orientation={"vertical"} />}
                   {pinnable && (
@@ -66,9 +66,10 @@ export const SideDrawer: FC<SideDrawerProps> = ({ name, location = "right", titl
                       size={"md"}
                       variant={pinned ? "filled" : "subtle"}
                       onClick={() => (pinned ? unpin() : pin())}
+                      aria-label={"Pin"}
                     />
                   )}
-                  <CloseButton size={"md"} onClick={close} />
+                  <CloseButton disabled={pinned} size={"md"} onClick={close} aria-label={"Close"} />
                 </Group>
               </Group>
             </Box>

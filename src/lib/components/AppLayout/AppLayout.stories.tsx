@@ -139,7 +139,7 @@ const SideDrawerTabbedButton: FC = () => {
       </Button>
       <SideDrawerTabbed
         name={"tabbed"}
-        type={"right"}
+        location={"right"}
         expandable
         pinnable
         tabs={[
@@ -196,7 +196,7 @@ const ManageDrawerButton: FC = () => {
       </Button>
       <SideDrawerTabbed
         name={"manage"}
-        type={"right"}
+        location={"right"}
         expandable
         pinnable
         tabs={[
@@ -220,7 +220,7 @@ const KeepDrawerButton: FC = () => {
       </Button>
       <SideDrawerTabbed
         name={"keep"}
-        type={"right"}
+        location={"right"}
         expandable
         tabs={[
           { id: "tab1", title: "Preview", content: <Text>Preview Content</Text> },
