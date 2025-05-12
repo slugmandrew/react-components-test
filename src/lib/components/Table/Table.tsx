@@ -363,35 +363,35 @@ export const Table = <T,>({
           </MantineTable.Tbody>
         </MantineTable>
       </MantineTable.ScrollContainer>
-      {/* TODO: Probably merge TableControls with ColumnVisibility to improve rendering */}
-      <Group justify={"space-between"}>
-        {/* If pagination was set, table controls are rendered outside the scrollable area, so they always stay on screen. */}
-        {pagination ? (
-          <TableControls
-            pageSize={table.getState().pagination.pageSize}
-            setPageSize={table.setPageSize}
-            pageIndex={table.getState().pagination.pageIndex}
-            setPageIndex={table.setPageIndex}
-            fullResultCount={pagination.fullResultCount}
-            nextPage={pagination.nextPage}
-          />
-        ) : (
-          <Space /> // If no pagination, we need to keep the visibility button on the right
-        )}
-        {/* If visibility was set, show the column visibility button, slicing off the first column if we have a selection column */}
-        {visibility && <ColumnVisibility columns={selection ? table.getAllLeafColumns().slice(1) : table.getAllLeafColumns()} />}
-      </Group>
+
+      {(pagination || visibility) && (
+        <TableControls
+          pageSize={table.getState().pagination.pageSize}
+          setPageSize={table.setPageSize}
+          pageIndex={table.getState().pagination.pageIndex}
+          setPageIndex={table.setPageIndex}
+          fullResultCount={pagination?.fullResultCount}
+          nextPage={pagination?.nextPage}
+          columns={selection ? table.getAllLeafColumns().slice(1) : table.getAllLeafColumns()}
+          visibility={visibility}
+        />
+      )}
     </Stack>
   )
 }
 
-type TableControlsProps = {
+// TODO: add a controls boolean prop to pass in once visibility has been combined with tablecontrols.
+// TODO: Table controls will show with prop but then within that, tablecontrols / column visibility will show with pagination / visibility accordingly.
+
+type TableControlsProps<T> = {
   pageSize: number
   setPageSize: (updater: Updater<number>) => void
   pageIndex: number
   setPageIndex: (index: number) => void
-  fullResultCount?: number
-  nextPage?: number
+  fullResultCount?: number | undefined
+  nextPage?: number | undefined
+  columns?: Column<T>[] | undefined
+  visibility?: TableVisibilityProps | undefined
 }
 
 /**
@@ -405,9 +405,21 @@ type TableControlsProps = {
  * @param setPageIndex - The function to set the page index
  * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
  * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
+ * @param columns - The table columns to be passed to the Table Visibility controls
+ * @param visibility - The table visibility props
  */
 
-export const TableControls: FC<TableControlsProps> = ({ pageSize, setPageSize, pageIndex, setPageIndex, fullResultCount, nextPage }) => {
+export const TableControls = <T,>({
+  pageSize,
+  setPageSize,
+  pageIndex,
+  setPageIndex,
+  fullResultCount,
+  nextPage,
+  columns,
+  visibility,
+}: TableControlsProps<T>) => {
+  // Pagination controls
   const currentPage = pageIndex + 1
 
   const pageCount: number = useMemo(() => {
@@ -429,80 +441,85 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, setPageSize, p
   })
 
   return (
-    <Group align={"center"} justify={fullResultCount ? "flex-start" : "space-between"}>
-      <Group justify={"flex-start"} gap={"sm"}>
-        {pageCount !== 1 && (
-          <>
-            <ActionIcon
-              matchFormSize
-              icon={"arrow-left-to-line"}
-              size={"xs"}
-              variant={"outline"}
-              onClick={pagination.first}
-              aria-label={"Go to first page"}
-              disabled={firstPage}
-            />
-            <ActionIcon
-              matchFormSize
-              icon={"arrow-left"}
-              size={"xs"}
-              variant={"outline"}
-              onClick={pagination.previous}
-              aria-label={"Go to previous page"}
-              disabled={firstPage}
-            />
+    <Group justify={fullResultCount ? "flex-start" : "space-between"} gap={"sm"}>
+      {/*Pagination Controls*/}
+      {pageCount !== 1 && (
+        <Group justify={"flex-start"} gap={"xs"}>
+          <ActionIcon
+            matchFormSize
+            icon={"arrow-left-to-line"}
+            size={"xs"}
+            variant={"outline"}
+            onClick={pagination.first}
+            aria-label={"Go to first page"}
+            disabled={firstPage}
+          />
+          <ActionIcon
+            matchFormSize
+            icon={"arrow-left"}
+            size={"xs"}
+            variant={"outline"}
+            onClick={pagination.previous}
+            aria-label={"Go to previous page"}
+            disabled={firstPage}
+          />
 
-            {fullResultCount && (
-              <Select
-                rightSectionPointerEvents="none"
-                variant={"outline"}
-                size={"xs"}
-                value={`Page ${currentPage}`}
-                onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
-                data={selectValues}
-                width={100}
-                aria-label={"Select page"}
-                disabled={firstPage && lastPage}
-              />
-            )}
+          {fullResultCount && (
+            <Select
+              rightSectionPointerEvents="none"
+              variant={"outline"}
+              size={"xs"}
+              value={`Page ${currentPage}`}
+              onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
+              data={selectValues}
+              width={100}
+              aria-label={"Select page"}
+              disabled={firstPage && lastPage}
+            />
+          )}
 
+          <ActionIcon
+            matchFormSize
+            icon={"arrow-right"}
+            size={"xs"}
+            variant={"outline"}
+            onClick={pagination.next}
+            aria-label={"Go to next page"}
+            disabled={lastPage}
+          />
+
+          {fullResultCount && (
             <ActionIcon
               matchFormSize
-              icon={"arrow-right"}
+              icon={"arrow-right-to-line"}
               size={"xs"}
               variant={"outline"}
-              onClick={pagination.next}
-              aria-label={"Go to next page"}
+              onClick={pagination.last}
+              aria-label={"Go to last page"}
               disabled={lastPage}
             />
+          )}
 
-            {fullResultCount && (
-              <ActionIcon
-                matchFormSize
-                icon={"arrow-right-to-line"}
-                size={"xs"}
-                variant={"outline"}
-                onClick={pagination.last}
-                aria-label={"Go to last page"}
-                disabled={lastPage}
-              />
-            )}
+          {!fullResultCount && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
+        </Group>
+      )}
 
-            {!fullResultCount && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
-          </>
-        )}
-      </Group>
-
-      <Select
-        className={classes.pageSizeSelect}
-        rightSectionPointerEvents="none"
-        variant={"outline"}
-        size={"xs"}
-        value={`${pageSize.toString()} per page`}
-        data={["10", "25", "50", "100"]}
-        aria-label={"Select page size"}
-        onChange={(newPageSize) => setPageSize(Number(newPageSize))}
-      />
+      {/*Page Size controls*/}
+      {((fullResultCount && fullResultCount > 10) || !fullResultCount) && (
+        <Group gap={"xs"}>
+          <Text fw={700}>Results per page:</Text>
+          <Select
+            className={classes.pageSizeSelect}
+            rightSectionPointerEvents="none"
+            variant={"outline"}
+            size={"xs"}
+            value={pageSize.toString()}
+            data={["10", "25", "50", "100"]}
+            aria-label={"Select page size"}
+            onChange={(newPageSize) => setPageSize(Number(newPageSize))}
+          />
+        </Group>
+      )}
 
       {fullResultCount && (
         <Text>
@@ -513,12 +530,14 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, setPageSize, p
           results
         </Text>
       )}
+      {/*Column Visibility controls*/}
+      {visibility && <ColumnVisibility columns={columns} />}
     </Group>
   )
 }
 
 type ColumnVisibilityProps<T> = {
-  columns: Column<T>[]
+  columns: Column<T>[] | undefined
 }
 
 /**
@@ -529,7 +548,7 @@ type ColumnVisibilityProps<T> = {
  * @param columns All columns in the table. Should be called with getAllLeafColumns() from the useReactTable hook.
  */
 export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
-  <Flex justify={"flex-end"}>
+  <Group justify={"flex-end"}>
     {/* Oh Menu, why do you refuse to serve me well? You'll get your just desserts. */}
     <Menu id={"column-visibility-menu"} closeOnItemClick={false} position={"bottom-start"}>
       <Menu.Target>
@@ -540,7 +559,7 @@ export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
       <Menu.Dropdown>
         <Menu.Label>Columns</Menu.Label>
         <Menu.Divider />
-        {columns.map((column) => (
+        {columns?.map((column) => (
           <Menu.Item
             disabled={!column.getCanHide()}
             key={column.id + "-toggle"}
@@ -551,5 +570,5 @@ export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
         ))}
       </Menu.Dropdown>
     </Menu>
-  </Flex>
+  </Group>
 )

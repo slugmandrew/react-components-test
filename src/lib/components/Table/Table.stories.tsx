@@ -473,8 +473,9 @@ function useVisibilityState(): VisibilityProps {
 
 const TableWithVisibility: FC<TableProps<Person>> = (args) => {
   const { visibility } = useVisibilityState()
+  const { pagination } = usePaginationStateSomeData({ pageIndex: 0, pageSize: 10 })
 
-  return <Table<Person> {...args} visibility={visibility} />
+  return <Table<Person> {...args} visibility={visibility} pagination={pagination} />
 }
 
 export const Visibility: Story = {
