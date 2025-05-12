@@ -15,7 +15,7 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text, TextInput } from "@mantine/core"
+import { Center, Flex, Group, LoadingOverlay, Menu, Select, Space, Stack, Table as MantineTable, Text, TextInput } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
@@ -83,6 +83,7 @@ export type TableProps<T> = {
   verticalSpacing?: FormpipeSpacing
   horizontalSpacing?: FormpipeSpacing
   stickyHeader?: boolean
+  isFetching?: boolean
 }
 
 /**
@@ -105,6 +106,7 @@ export type TableProps<T> = {
  * @param verticalSpacing - The vertical spacing between rows (MantineSpacing). Defaults to "md".
  * @param horizontalSpacing - The horizontal spacing between columns (MantineSpacing). Defaults to "md".
  * @param stickyHeader - Whether the header should be sticky (boolean). Defaults to false.
+ * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
  */
 export const Table = <T,>({
   columns,
@@ -122,6 +124,7 @@ export const Table = <T,>({
   verticalSpacing = "sm",
   horizontalSpacing = "md",
   stickyHeader = false,
+  isFetching = false,
 }: TableProps<T>): ReactElement => {
   // Store the column widths for resizing
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({})
@@ -283,6 +286,7 @@ export const Table = <T,>({
           classNames={classes}>
           {caption && <MantineTable.Caption pos={"sticky"}>{caption}</MantineTable.Caption>}
           {/* header, including sorting functionality */}
+          <LoadingOverlay visible={isFetching} overlayProps={{ blur: 3 }} />
           <MantineTable.Thead>
             {table.getHeaderGroups().map((headerGroup, index) => (
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>

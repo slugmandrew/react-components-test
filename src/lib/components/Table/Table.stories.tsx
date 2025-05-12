@@ -1,4 +1,4 @@
-import React, { FC, useState } from "react"
+import React, { FC, useEffect, useState } from "react"
 import { Meta, StoryContext, StoryFn, StoryObj } from "@storybook/react"
 import {
   ColumnDef,
@@ -403,6 +403,40 @@ const TableWithPaginationUnknownData: FC<TableProps<Person>> = (args) => {
 
 export const PaginationUnknownDataSet: Story = {
   render: (args) => <TableWithPaginationUnknownData {...args} />,
+  args: {
+    columns: allColumns,
+    data: unknownPeople,
+  },
+}
+
+// TODO: Pagination with loading.
+
+const TableWithLoadingPagination: FC<TableProps<Person>> = (args) => {
+  const { pagination } = usePaginationStateUnknownData({ pageIndex: 0, pageSize: 10 })
+  const [isFetching, setIsFetching] = useState<boolean>(false)
+
+  const testLoadData = () => {
+    console.log("Loading data")
+    setIsFetching(true)
+    setTimeout(() => {
+      console.log("Data loaded!")
+      setIsFetching(false)
+    }, 3000)
+  }
+
+  useEffect(() => {
+    const nextPageButton = document.querySelector('[aria-label="Go to next page"]')
+    if (nextPageButton) {
+      nextPageButton.addEventListener("click", () => testLoadData())
+      return () => nextPageButton.removeEventListener("click", () => testLoadData())
+    }
+  }, [])
+
+  return <Table<Person> {...args} pagination={pagination} isFetching={isFetching} />
+}
+
+export const PaginationWithLoading: Story = {
+  render: (args) => <TableWithLoadingPagination {...args} />,
   args: {
     columns: allColumns,
     data: unknownPeople,
