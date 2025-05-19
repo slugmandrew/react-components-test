@@ -18,6 +18,7 @@ type SideDrawerProps = {
   footer?: SideDrawerSection
   pinnable?: boolean
   children: ReactNode
+  onClose?: () => void | undefined
 }
 
 /**
@@ -32,8 +33,20 @@ type SideDrawerProps = {
  * @param footer The footer content of the side drawer, can be anything. Also takes a `subtle` prop to make the footer gray, with no borders.
  * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param children The main content of the side drawer. A <Stack> component is recommended.
+ * @param onClose An optional onClose function for conditional logic.
  */
-export const SideDrawer: FC<SideDrawerProps> = ({ name, location = "right", title, keepMounted, headerContent, subtleHeader, footer, pinnable, children }) => {
+export const SideDrawer: FC<SideDrawerProps> = ({
+  name,
+  location = "right",
+  title,
+  keepMounted,
+  headerContent,
+  subtleHeader,
+  footer,
+  pinnable,
+  children,
+  onClose,
+}) => {
   const isMobile = useIsMobile()
 
   // Register the drawer with the global store
@@ -69,7 +82,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({ name, location = "right", titl
                       aria-label={"Pin"}
                     />
                   )}
-                  <CloseButton disabled={pinned} size={"md"} onClick={close} aria-label={"Close"} />
+                  <CloseButton disabled={pinned} size={"md"} onClick={() => (onClose ? onClose() : close())} aria-label={"Close"} />
                 </Group>
               </Group>
             </Box>
