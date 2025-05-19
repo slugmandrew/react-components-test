@@ -15,7 +15,7 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, LoadingOverlay, Menu, Select, Space, Stack, Table as MantineTable, Text, TextInput } from "@mantine/core"
+import { Center, Flex, Group, Loader, LoadingOverlay, Menu, Overlay, Select, Space, Stack, Table as MantineTable, Text, Tooltip } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
@@ -286,7 +286,6 @@ export const Table = <T,>({
           classNames={classes}>
           {caption && <MantineTable.Caption pos={"sticky"}>{caption}</MantineTable.Caption>}
           {/* header, including sorting functionality */}
-          <LoadingOverlay visible={isFetching} overlayProps={{ blur: 3 }} />
           <MantineTable.Thead>
             {table.getHeaderGroups().map((headerGroup, index) => (
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
@@ -378,6 +377,7 @@ export const Table = <T,>({
           nextPage={pagination?.nextPage}
           columns={selection ? table.getAllLeafColumns().slice(1) : table.getAllLeafColumns()}
           visibility={visibility}
+          isFetching={isFetching}
         />
       )}
     </Stack>
@@ -396,6 +396,7 @@ type TableControlsProps<T> = {
   nextPage?: number | undefined
   columns?: Column<T>[] | undefined
   visibility?: TableVisibilityProps | undefined
+  isFetching?: boolean
 }
 
 /**
@@ -422,6 +423,7 @@ export const TableControls = <T,>({
   nextPage,
   columns,
   visibility,
+  isFetching,
 }: TableControlsProps<T>) => {
   // Pagination controls
   const currentPage = pageIndex + 1
@@ -445,7 +447,7 @@ export const TableControls = <T,>({
   })
 
   return (
-    <Group justify={fullResultCount ? "flex-start" : "space-between"} gap={"sm"}>
+    <Group justify={"space-between"} gap={"sm"}>
       {/*Pagination Controls*/}
       {pageCount !== 1 && (
         <Group justify={"flex-start"} gap={"xs"}>
@@ -504,28 +506,12 @@ export const TableControls = <T,>({
             />
           )}
 
-          {!fullResultCount && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
+          {!fullResultCount && !isFetching && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
+          {isFetching && <Loader size={"xs"} />}
         </Group>
       )}
 
-      {/*Page Size controls*/}
-      {((fullResultCount && fullResultCount > 10) || !fullResultCount) && (
-        <Group gap={"xs"}>
-          <Text fw={700}>Results per page:</Text>
-          <Select
-            className={classes.pageSizeSelect}
-            rightSectionPointerEvents="none"
-            variant={"outline"}
-            size={"xs"}
-            value={pageSize.toString()}
-            data={["10", "25", "50", "100"]}
-            aria-label={"Select page size"}
-            onChange={(newPageSize) => setPageSize(Number(newPageSize))}
-          />
-        </Group>
-      )}
-
-      {fullResultCount && (
+      {fullResultCount && !isFetching && (
         <Text>
           Showing{" "}
           <Text span fw={700}>
@@ -534,6 +520,20 @@ export const TableControls = <T,>({
           results
         </Text>
       )}
+      {/*Page Size controls*/}
+
+      <Tooltip label={"Results per page"}>
+        <Select
+          className={classes.pageSizeSelect}
+          rightSectionPointerEvents="none"
+          size={"xs"}
+          value={pageSize.toString()}
+          data={["10", "25", "50", "100"]}
+          aria-label={"Select page size"}
+          onChange={(newPageSize) => setPageSize(Number(newPageSize))}
+          disabled={isFetching}
+        />
+      </Tooltip>
       {/*Column Visibility controls*/}
       {visibility && <ColumnVisibility columns={columns} />}
     </Group>
@@ -556,9 +556,9 @@ export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
     {/* Oh Menu, why do you refuse to serve me well? You'll get your just desserts. */}
     <Menu id={"column-visibility-menu"} closeOnItemClick={false} position={"bottom-start"}>
       <Menu.Target>
-        <Button variant={"outline"} size={"xs"}>
-          Show / Hide Columns
-        </Button>
+        <Tooltip label={"Show / Hide Columns"}>
+          <ActionIcon icon={"bars-filter"} variant={"subtle"} />
+        </Tooltip>
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>Columns</Menu.Label>
