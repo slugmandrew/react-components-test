@@ -6197,6 +6197,10 @@ exports[`Formpipe/Table Basic play-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -12423,6 +12427,10 @@ exports[`Formpipe/Table ColumnSpan smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -12536,6 +12544,10 @@ exports[`Formpipe/Table ColumnsWithNoData play-test 1`] = `
           </tbody>
         </table>
       </div>
+    </div>
+    <div class="m_11 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
     </div>
   </div>
 </div>
@@ -18744,6 +18756,10 @@ exports[`Formpipe/Table CustomSpacing smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_11 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -24947,6 +24963,10 @@ exports[`Formpipe/Table FullWidth smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -25673,86 +25693,193 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
       </div>
     </div>
     <div class="m_9 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
     >
       <div class="m_9 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+           style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap; flex-grow: 1;"
       >
-        <button class="mantine-focus-auto c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                data-disabled="true"
-                type="button"
-                aria-label="Go to first page"
-                disabled
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+        <div class="m_9 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <span class="m_21 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-left-to-line"
-                 class="svg-inline--fa fa-arrow-left-to-line "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-left-to-line"
-            >
-              <path fill="currentColor"
-                    d="M0 88L0 64l48 0 0 24 0 336 0 24L0 448l0-24L0 88zM135.6 273.5L117 256l18.6-17.5 136-128L289 94.1l32.9 35-17.5 16.4L212.5 232l83.5 0 128 0 24 0 0 48-24 0-128 0-83.5 0 91.9 86.5L321.9 383l-32.9 35-17.5-16.4-136-128z"
+          <button class="mantine-focus-auto c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  data-disabled="true"
+                  type="button"
+                  aria-label="Go to first page"
+                  disabled
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_21 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-left-to-line"
+                   class="svg-inline--fa fa-arrow-left-to-line "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-left-to-line"
               >
-              </path>
-            </svg>
-          </span>
-        </button>
-        <button class="mantine-focus-auto c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                data-disabled="true"
-                type="button"
-                aria-label="Go to previous page"
-                disabled
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_21 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-left"
-                 class="svg-inline--fa fa-arrow-left "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-left"
-            >
-              <path fill="currentColor"
-                    d="M18.2 273l-17-17 17-17L171.8 85.4l17-17 33.9 33.9-17 17L93.1 232 424 232l24 0 0 48-24 0L93.1 280 205.8 392.6l17 17-33.9 33.9-17-17L18.2 273z"
+                <path fill="currentColor"
+                      d="M0 88L0 64l48 0 0 24 0 336 0 24L0 448l0-24L0 88zM135.6 273.5L117 256l18.6-17.5 136-128L289 94.1l32.9 35-17.5 16.4L212.5 232l83.5 0 128 0 24 0 0 48-24 0-128 0-83.5 0 91.9 86.5L321.9 383l-32.9 35-17.5-16.4-136-128z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <button class="mantine-focus-auto c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  data-disabled="true"
+                  type="button"
+                  aria-label="Go to previous page"
+                  disabled
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_21 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-left"
+                   class="svg-inline--fa fa-arrow-left "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-left"
               >
-              </path>
-            </svg>
+                <path fill="currentColor"
+                      d="M18.2 273l-17-17 17-17L171.8 85.4l17-17 33.9 33.9-17 17L93.1 232 424 232l24 0 0 48-24 0L93.1 280 205.8 392.6l17 17-33.9 33.9-17-17L18.2 273z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <div class="m_22 mantine-InputWrapper-root mantine-Select-root"
+               data-variant="outline"
+               data-size="xs"
+          >
+            <div class="m_23 mantine-Input-wrapper mantine-Select-wrapper"
+                 data-variant="outline"
+                 data-size="xs"
+                 data-pointer="true"
+                 data-with-right-section="true"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
+            >
+              <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
+                     data-variant="outline"
+                     width="100"
+                     aria-label="Select page"
+                     readonly
+                     aria-haspopup="listbox"
+                     autocomplete="off"
+                     aria-invalid="false"
+                     id="mantine-6"
+                     value="Page 1"
+              >
+              <div data-position="right"
+                   class="c_17 c_18 m_25 mantine-Input-section mantine-Select-section"
+              >
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="angle-down"
+                     class="svg-inline--fa fa-angle-down "
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-angle-down"
+                >
+                  <path fill="currentColor"
+                        d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                  >
+                  </path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <input type="hidden"
+                 value="Page 1"
+          >
+          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  type="button"
+                  aria-label="Go to next page"
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_21 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-right"
+                   class="svg-inline--fa fa-arrow-right "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-right"
+              >
+                <path fill="currentColor"
+                      d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  type="button"
+                  aria-label="Go to last page"
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_21 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-right-to-line"
+                   class="svg-inline--fa fa-arrow-right-to-line "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-right-to-line"
+              >
+                <path fill="currentColor"
+                      d="M448 88l0-24-48 0 0 24 0 336 0 24 48 0 0-24 0-336zM312.4 273.5L331 256l-18.6-17.5-136-128L159 94.1l-32.9 35 17.5 16.4L235.5 232 152 232 24 232 0 232l0 48 24 0 128 0 83.5 0-91.9 86.5L126.1 383l32.9 35 17.5-16.4 136-128z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <p class="mantine-focus-auto m_26 mantine-Text-root">
+          Showing
+          <span class="mantine-focus-auto m_26 mantine-Text-root"
+                style="font-weight: 700;"
+          >
+            1-5 of 100
           </span>
-        </button>
-        <div class="m_22 mantine-InputWrapper-root mantine-Select-root"
-             data-variant="outline"
+          results
+        </p>
+        <div class="c_19 m_22 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
           <div class="m_23 mantine-Input-wrapper mantine-Select-wrapper"
-               data-variant="outline"
+               data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
             <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
-                   data-variant="outline"
-                   width="100"
-                   aria-label="Select page"
+                   data-variant="default"
+                   aria-label="Select page size"
                    readonly
                    aria-haspopup="listbox"
                    autocomplete="off"
                    aria-invalid="false"
-                   id="mantine-6"
-                   value="Page 1"
+                   id="mantine-7"
+                   value
             >
             <div data-position="right"
                  class="c_17 c_18 m_25 mantine-Input-section mantine-Select-section"
@@ -25776,114 +25903,11 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
           </div>
         </div>
         <input type="hidden"
-               value="Page 1"
+               value="5"
         >
-        <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                type="button"
-                aria-label="Go to next page"
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_21 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-right"
-                 class="svg-inline--fa fa-arrow-right "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-right"
-            >
-              <path fill="currentColor"
-                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-              >
-              </path>
-            </svg>
-          </span>
-        </button>
-        <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                type="button"
-                aria-label="Go to last page"
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_21 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-right-to-line"
-                 class="svg-inline--fa fa-arrow-right-to-line "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-right-to-line"
-            >
-              <path fill="currentColor"
-                    d="M448 88l0-24-48 0 0 24 0 336 0 24 48 0 0-24 0-336zM312.4 273.5L331 256l-18.6-17.5-136-128L159 94.1l-32.9 35 17.5 16.4L235.5 232 152 232 24 232 0 232l0 48 24 0 128 0 83.5 0-91.9 86.5L126.1 383l32.9 35 17.5-16.4 136-128z"
-              >
-              </path>
-            </svg>
-          </span>
-        </button>
       </div>
-      <p class="mantine-focus-auto m_26 mantine-Text-root">
-        Showing
-        <span class="mantine-focus-auto m_26 mantine-Text-root"
-              style="font-weight: 700;"
-        >
-          1-5 of 100
-        </span>
-        results
-      </p>
-      <div class="c_19 m_22 mantine-InputWrapper-root mantine-Select-root"
-           data-size="xs"
-      >
-        <div class="m_23 mantine-Input-wrapper mantine-Select-wrapper"
-             data-variant="default"
-             data-size="xs"
-             data-pointer="true"
-             data-with-right-section="true"
-             style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
-        >
-          <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
-                 data-variant="default"
-                 aria-label="Select page size"
-                 readonly
-                 aria-haspopup="listbox"
-                 autocomplete="off"
-                 aria-invalid="false"
-                 id="mantine-7"
-                 value
-          >
-          <div data-position="right"
-               class="c_17 c_18 m_25 mantine-Input-section mantine-Select-section"
-          >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="angle-down"
-                 class="svg-inline--fa fa-angle-down "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-angle-down"
-            >
-              <path fill="currentColor"
-                    d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
-              >
-              </path>
-            </svg>
-          </div>
-        </div>
-      </div>
-      <input type="hidden"
-             value="5"
-      >
       <div class="m_9 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
       >
         <button class="mantine-focus-auto mantine-active c_9 c_10 c_11 c_12 c_13 m_19 mantine-ActionIcon-root m_20 mantine-UnstyledButton-root"
                 data-variant="subtle"
@@ -25954,6 +25978,10 @@ exports[`Formpipe/Table NoColumnsOrData play-test 1`] = `
           </tbody>
         </table>
       </div>
+    </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
     </div>
   </div>
 </div>
@@ -32156,6 +32184,10 @@ exports[`Formpipe/Table NotFullWidth smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -32868,87 +32900,194 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
       </div>
     </div>
     <div class="m_10 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
     >
       <div class="m_10 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+           style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap; flex-grow: 1;"
       >
-        <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                type="button"
-                aria-label="Go to first page"
-                aria-describedby=":r42k:"
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-                data-disabled="true"
-                disabled
+        <div class="m_10 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <span class="m_13 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-left-to-line"
-                 class="svg-inline--fa fa-arrow-left-to-line "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-left-to-line"
-            >
-              <path fill="currentColor"
-                    d="M0 88L0 64l48 0 0 24 0 336 0 24L0 448l0-24L0 88zM135.6 273.5L117 256l18.6-17.5 136-128L289 94.1l32.9 35-17.5 16.4L212.5 232l83.5 0 128 0 24 0 0 48-24 0-128 0-83.5 0 91.9 86.5L321.9 383l-32.9 35-17.5-16.4-136-128z"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  type="button"
+                  aria-label="Go to first page"
+                  aria-describedby=":r42p:"
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+                  data-disabled="true"
+                  disabled
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-left-to-line"
+                   class="svg-inline--fa fa-arrow-left-to-line "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-left-to-line"
               >
-              </path>
-            </svg>
-          </span>
-        </button>
-        <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                type="button"
-                aria-label="Go to previous page"
-                data-disabled="true"
-                disabled
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_13 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-left"
-                 class="svg-inline--fa fa-arrow-left "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-left"
-            >
-              <path fill="currentColor"
-                    d="M18.2 273l-17-17 17-17L171.8 85.4l17-17 33.9 33.9-17 17L93.1 232 424 232l24 0 0 48-24 0L93.1 280 205.8 392.6l17 17-33.9 33.9-17-17L18.2 273z"
+                <path fill="currentColor"
+                      d="M0 88L0 64l48 0 0 24 0 336 0 24L0 448l0-24L0 88zM135.6 273.5L117 256l18.6-17.5 136-128L289 94.1l32.9 35-17.5 16.4L212.5 232l83.5 0 128 0 24 0 0 48-24 0-128 0-83.5 0 91.9 86.5L321.9 383l-32.9 35-17.5-16.4-136-128z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  type="button"
+                  aria-label="Go to previous page"
+                  data-disabled="true"
+                  disabled
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-left"
+                   class="svg-inline--fa fa-arrow-left "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-left"
               >
-              </path>
-            </svg>
+                <path fill="currentColor"
+                      d="M18.2 273l-17-17 17-17L171.8 85.4l17-17 33.9 33.9-17 17L93.1 232 424 232l24 0 0 48-24 0L93.1 280 205.8 392.6l17 17-33.9 33.9-17-17L18.2 273z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <div class="m_14 mantine-InputWrapper-root mantine-Select-root"
+               data-variant="outline"
+               data-size="xs"
+          >
+            <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+                 data-variant="outline"
+                 data-size="xs"
+                 data-pointer="true"
+                 data-with-right-section="true"
+                 style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
+            >
+              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+                     data-variant="outline"
+                     width="100"
+                     aria-label="Select page"
+                     readonly
+                     aria-haspopup="listbox"
+                     autocomplete="off"
+                     aria-invalid="false"
+                     id="mantine-0"
+                     value="Page 1"
+              >
+              <div data-position="right"
+                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+              >
+                <svg aria-hidden="true"
+                     focusable="false"
+                     data-prefix="fasr"
+                     data-icon="angle-down"
+                     class="svg-inline--fa fa-angle-down "
+                     role="img"
+                     xmlns="http://www.w3.org/2000/svg"
+                     viewbox="0 0 448 512"
+                     data-testid="icon-angle-down"
+                >
+                  <path fill="currentColor"
+                        d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                  >
+                  </path>
+                </svg>
+              </div>
+            </div>
+          </div>
+          <input type="hidden"
+                 value="Page 1"
+          >
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  type="button"
+                  aria-label="Go to next page"
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-right"
+                   class="svg-inline--fa fa-arrow-right "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-right"
+              >
+                <path fill="currentColor"
+                      d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  type="button"
+                  aria-label="Go to last page"
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-right-to-line"
+                   class="svg-inline--fa fa-arrow-right-to-line "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-right-to-line"
+              >
+                <path fill="currentColor"
+                      d="M448 88l0-24-48 0 0 24 0 336 0 24 48 0 0-24 0-336zM312.4 273.5L331 256l-18.6-17.5-136-128L159 94.1l-32.9 35 17.5 16.4L235.5 232 152 232 24 232 0 232l0 48 24 0 128 0 83.5 0-91.9 86.5L126.1 383l32.9 35 17.5-16.4 136-128z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+        </div>
+        <p class="mantine-focus-auto m_18 mantine-Text-root">
+          Showing
+          <span class="mantine-focus-auto m_18 mantine-Text-root"
+                style="font-weight: 700;"
+          >
+            1-10 of 100
           </span>
-        </button>
-        <div class="m_14 mantine-InputWrapper-root mantine-Select-root"
-             data-variant="outline"
+          results
+        </p>
+        <div class="c_14 m_14 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
           <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
-               data-variant="outline"
+               data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
             <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
-                   data-variant="outline"
-                   width="100"
-                   aria-label="Select page"
+                   data-variant="default"
+                   aria-label="Select page size"
                    readonly
                    aria-haspopup="listbox"
                    autocomplete="off"
                    aria-invalid="false"
-                   id="mantine-0"
-                   value="Page 1"
+                   id="mantine-1"
+                   value="10"
             >
             <div data-position="right"
                  class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
@@ -32972,112 +33111,9 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
           </div>
         </div>
         <input type="hidden"
-               value="Page 1"
+               value="10"
         >
-        <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                type="button"
-                aria-label="Go to next page"
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_13 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-right"
-                 class="svg-inline--fa fa-arrow-right "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-right"
-            >
-              <path fill="currentColor"
-                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-              >
-              </path>
-            </svg>
-          </span>
-        </button>
-        <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                type="button"
-                aria-label="Go to last page"
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_13 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-right-to-line"
-                 class="svg-inline--fa fa-arrow-right-to-line "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-right-to-line"
-            >
-              <path fill="currentColor"
-                    d="M448 88l0-24-48 0 0 24 0 336 0 24 48 0 0-24 0-336zM312.4 273.5L331 256l-18.6-17.5-136-128L159 94.1l-32.9 35 17.5 16.4L235.5 232 152 232 24 232 0 232l0 48 24 0 128 0 83.5 0-91.9 86.5L126.1 383l32.9 35 17.5-16.4 136-128z"
-              >
-              </path>
-            </svg>
-          </span>
-        </button>
       </div>
-      <p class="mantine-focus-auto m_18 mantine-Text-root">
-        Showing
-        <span class="mantine-focus-auto m_18 mantine-Text-root"
-              style="font-weight: 700;"
-        >
-          1-10 of 100
-        </span>
-        results
-      </p>
-      <div class="c_14 m_14 mantine-InputWrapper-root mantine-Select-root"
-           data-size="xs"
-      >
-        <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
-             data-variant="default"
-             data-size="xs"
-             data-pointer="true"
-             data-with-right-section="true"
-             style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
-        >
-          <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
-                 data-variant="default"
-                 aria-label="Select page size"
-                 readonly
-                 aria-haspopup="listbox"
-                 autocomplete="off"
-                 aria-invalid="false"
-                 id="mantine-1"
-                 value="10"
-          >
-          <div data-position="right"
-               class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
-          >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="angle-down"
-                 class="svg-inline--fa fa-angle-down "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-angle-down"
-            >
-              <path fill="currentColor"
-                    d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
-              >
-              </path>
-            </svg>
-          </div>
-        </div>
-      </div>
-      <input type="hidden"
-             value="10"
-      >
     </div>
   </div>
 </div>
@@ -33669,61 +33705,65 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
       </div>
     </div>
     <div class="m_10 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto m_11 mantine-Text-root">
-        Showing
-        <span class="mantine-focus-auto m_11 mantine-Text-root"
-              style="font-weight: 700;"
-        >
-          1-8 of 8
-        </span>
-        results
-      </p>
-      <div class="c_4 m_12 mantine-InputWrapper-root mantine-Select-root"
-           data-size="xs"
+      <div class="m_10 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap; flex-grow: 1;"
       >
-        <div class="m_13 mantine-Input-wrapper mantine-Select-wrapper"
-             data-variant="default"
+        <p class="mantine-focus-auto m_11 mantine-Text-root">
+          Showing
+          <span class="mantine-focus-auto m_11 mantine-Text-root"
+                style="font-weight: 700;"
+          >
+            1-8 of 8
+          </span>
+          results
+        </p>
+        <div class="c_4 m_12 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
-             data-pointer="true"
-             data-with-right-section="true"
-             style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
         >
-          <input class="c_5 c_6 c_7 c_8 c_6 c_7 m_14 mantine-Input-input mantine-Select-input"
-                 data-variant="default"
-                 aria-label="Select page size"
-                 readonly
-                 aria-haspopup="listbox"
-                 autocomplete="off"
-                 aria-invalid="false"
-                 id="mantine-0"
-                 value="10"
+          <div class="m_13 mantine-Input-wrapper mantine-Select-wrapper"
+               data-variant="default"
+               data-size="xs"
+               data-pointer="true"
+               data-with-right-section="true"
+               style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-          <div data-position="right"
-               class="c_9 c_10 m_15 mantine-Input-section mantine-Select-section"
-          >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="angle-down"
-                 class="svg-inline--fa fa-angle-down "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-angle-down"
+            <input class="c_5 c_6 c_7 c_8 c_6 c_7 m_14 mantine-Input-input mantine-Select-input"
+                   data-variant="default"
+                   aria-label="Select page size"
+                   readonly
+                   aria-haspopup="listbox"
+                   autocomplete="off"
+                   aria-invalid="false"
+                   id="mantine-0"
+                   value="10"
             >
-              <path fill="currentColor"
-                    d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+            <div data-position="right"
+                 class="c_9 c_10 m_15 mantine-Input-section mantine-Select-section"
+            >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="angle-down"
+                   class="svg-inline--fa fa-angle-down "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-angle-down"
               >
-              </path>
-            </svg>
+                <path fill="currentColor"
+                      d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                >
+                </path>
+              </svg>
+            </div>
           </div>
         </div>
+        <input type="hidden"
+               value="10"
+        >
       </div>
-      <input type="hidden"
-             value="10"
-      >
     </div>
   </div>
 </div>
@@ -34437,140 +34477,144 @@ exports[`Formpipe/Table PaginationUnknownDataSet smoke-test 1`] = `
       </div>
     </div>
     <div class="m_10 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
     >
       <div class="m_10 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+           style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap; flex-grow: 1;"
       >
-        <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                data-disabled="true"
-                type="button"
-                aria-label="Go to first page"
-                disabled
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+        <div class="m_10 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
         >
-          <span class="m_13 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-left-to-line"
-                 class="svg-inline--fa fa-arrow-left-to-line "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-left-to-line"
-            >
-              <path fill="currentColor"
-                    d="M0 88L0 64l48 0 0 24 0 336 0 24L0 448l0-24L0 88zM135.6 273.5L117 256l18.6-17.5 136-128L289 94.1l32.9 35-17.5 16.4L212.5 232l83.5 0 128 0 24 0 0 48-24 0-128 0-83.5 0 91.9 86.5L321.9 383l-32.9 35-17.5-16.4-136-128z"
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  data-disabled="true"
+                  type="button"
+                  aria-label="Go to first page"
+                  disabled
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-left-to-line"
+                   class="svg-inline--fa fa-arrow-left-to-line "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-left-to-line"
               >
-              </path>
-            </svg>
-          </span>
-        </button>
-        <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                data-disabled="true"
-                type="button"
-                aria-label="Go to previous page"
-                disabled
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_13 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-left"
-                 class="svg-inline--fa fa-arrow-left "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-left"
-            >
-              <path fill="currentColor"
-                    d="M18.2 273l-17-17 17-17L171.8 85.4l17-17 33.9 33.9-17 17L93.1 232 424 232l24 0 0 48-24 0L93.1 280 205.8 392.6l17 17-33.9 33.9-17-17L18.2 273z"
+                <path fill="currentColor"
+                      d="M0 88L0 64l48 0 0 24 0 336 0 24L0 448l0-24L0 88zM135.6 273.5L117 256l18.6-17.5 136-128L289 94.1l32.9 35-17.5 16.4L212.5 232l83.5 0 128 0 24 0 0 48-24 0-128 0-83.5 0 91.9 86.5L321.9 383l-32.9 35-17.5-16.4-136-128z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <button class="mantine-focus-auto c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  data-disabled="true"
+                  type="button"
+                  aria-label="Go to previous page"
+                  disabled
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-left"
+                   class="svg-inline--fa fa-arrow-left "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-left"
               >
-              </path>
-            </svg>
-          </span>
-        </button>
-        <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
-                data-variant="outline"
-                data-size="input-xs"
-                type="button"
-                aria-label="Go to next page"
-                style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
-        >
-          <span class="m_13 mantine-ActionIcon-icon">
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="arrow-right"
-                 class="svg-inline--fa fa-arrow-right "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-arrow-right"
-            >
-              <path fill="currentColor"
-                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+                <path fill="currentColor"
+                      d="M18.2 273l-17-17 17-17L171.8 85.4l17-17 33.9 33.9-17 17L93.1 232 424 232l24 0 0 48-24 0L93.1 280 205.8 392.6l17 17-33.9 33.9-17-17L18.2 273z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_11 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+                  data-variant="outline"
+                  data-size="input-xs"
+                  type="button"
+                  aria-label="Go to next page"
+                  style="--ai-size: var(--ai-size-input-xs); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-outline-hover); --ai-color: var(--mantine-color-secondary-outline); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+          >
+            <span class="m_13 mantine-ActionIcon-icon">
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="arrow-right"
+                   class="svg-inline--fa fa-arrow-right "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-arrow-right"
               >
-              </path>
-            </svg>
-          </span>
-        </button>
-        <p class="mantine-focus-auto m_14 mantine-Text-root"
-           style="font-size: calc(0.875rem * var(--mantine-scale)); font-weight: 700;"
-        >
-          Page 1
-        </p>
-      </div>
-      <div class="c_9 m_15 mantine-InputWrapper-root mantine-Select-root"
-           data-size="xs"
-      >
-        <div class="m_16 mantine-Input-wrapper mantine-Select-wrapper"
-             data-variant="default"
+                <path fill="currentColor"
+                      d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+                >
+                </path>
+              </svg>
+            </span>
+          </button>
+          <p class="mantine-focus-auto m_14 mantine-Text-root"
+             style="font-size: calc(0.875rem * var(--mantine-scale)); font-weight: 700;"
+          >
+            Page 1
+          </p>
+        </div>
+        <div class="c_9 m_15 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
-             data-pointer="true"
-             data-with-right-section="true"
-             style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
         >
-          <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_17 mantine-Input-input mantine-Select-input"
-                 data-variant="default"
-                 aria-label="Select page size"
-                 readonly
-                 aria-haspopup="listbox"
-                 autocomplete="off"
-                 aria-invalid="false"
-                 id="mantine-0"
-                 value="10"
+          <div class="m_16 mantine-Input-wrapper mantine-Select-wrapper"
+               data-variant="default"
+               data-size="xs"
+               data-pointer="true"
+               data-with-right-section="true"
+               style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-          <div data-position="right"
-               class="c_13 c_14 m_18 mantine-Input-section mantine-Select-section"
-          >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="angle-down"
-                 class="svg-inline--fa fa-angle-down "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-angle-down"
+            <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_17 mantine-Input-input mantine-Select-input"
+                   data-variant="default"
+                   aria-label="Select page size"
+                   readonly
+                   aria-haspopup="listbox"
+                   autocomplete="off"
+                   aria-invalid="false"
+                   id="mantine-0"
+                   value="10"
             >
-              <path fill="currentColor"
-                    d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+            <div data-position="right"
+                 class="c_13 c_14 m_18 mantine-Input-section mantine-Select-section"
+            >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="angle-down"
+                   class="svg-inline--fa fa-angle-down "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-angle-down"
               >
-              </path>
-            </svg>
+                <path fill="currentColor"
+                      d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                >
+                </path>
+              </svg>
+            </div>
           </div>
         </div>
+        <input type="hidden"
+               value="10"
+        >
       </div>
-      <input type="hidden"
-             value="10"
-      >
     </div>
   </div>
 </div>
@@ -40773,6 +40817,10 @@ exports[`Formpipe/Table Pinning smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -46974,6 +47022,10 @@ exports[`Formpipe/Table ResizingOffAutoWidthOff smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -53174,6 +53226,10 @@ exports[`Formpipe/Table ResizingOffAutoWidthOn smoke-test 1`] = `
           </tbody>
         </table>
       </div>
+    </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
     </div>
   </div>
 </div>
@@ -59404,6 +59460,10 @@ exports[`Formpipe/Table ResizingOnAutoWidthOff smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -65632,6 +65692,10 @@ exports[`Formpipe/Table ResizingOnAutoWidthOn smoke-test 1`] = `
           </tbody>
         </table>
       </div>
+    </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
     </div>
   </div>
 </div>
@@ -75978,6 +76042,10 @@ exports[`Formpipe/Table Selection smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_17 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -82222,6 +82290,10 @@ exports[`Formpipe/Table Sorting play-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_8 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -88425,6 +88497,10 @@ exports[`Formpipe/Table StickyHeader smoke-test 1`] = `
         </table>
       </div>
     </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
+    </div>
   </div>
 </div>
 `;
@@ -89137,63 +89213,67 @@ exports[`Formpipe/Table Visibility smoke-test 1`] = `
       </div>
     </div>
     <div class="m_10 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
     >
-      <p class="mantine-focus-auto m_11 mantine-Text-root">
-        Showing
-        <span class="mantine-focus-auto m_11 mantine-Text-root"
-              style="font-weight: 700;"
-        >
-          1-8 of 8
-        </span>
-        results
-      </p>
-      <div class="c_4 m_12 mantine-InputWrapper-root mantine-Select-root"
-           data-size="xs"
+      <div class="m_10 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-sm); --group-align: center; --group-justify: space-between; --group-wrap: wrap; flex-grow: 1;"
       >
-        <div class="m_13 mantine-Input-wrapper mantine-Select-wrapper"
-             data-variant="default"
+        <p class="mantine-focus-auto m_11 mantine-Text-root">
+          Showing
+          <span class="mantine-focus-auto m_11 mantine-Text-root"
+                style="font-weight: 700;"
+          >
+            1-8 of 8
+          </span>
+          results
+        </p>
+        <div class="c_4 m_12 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
-             data-pointer="true"
-             data-with-right-section="true"
-             style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
         >
-          <input class="c_5 c_6 c_7 c_8 c_6 c_7 m_14 mantine-Input-input mantine-Select-input"
-                 data-variant="default"
-                 aria-label="Select page size"
-                 readonly
-                 aria-haspopup="listbox"
-                 autocomplete="off"
-                 aria-invalid="false"
-                 id="mantine-0"
-                 value="10"
+          <div class="m_13 mantine-Input-wrapper mantine-Select-wrapper"
+               data-variant="default"
+               data-size="xs"
+               data-pointer="true"
+               data-with-right-section="true"
+               style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-          <div data-position="right"
-               class="c_9 c_10 m_15 mantine-Input-section mantine-Select-section"
-          >
-            <svg aria-hidden="true"
-                 focusable="false"
-                 data-prefix="fasr"
-                 data-icon="angle-down"
-                 class="svg-inline--fa fa-angle-down "
-                 role="img"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewbox="0 0 448 512"
-                 data-testid="icon-angle-down"
+            <input class="c_5 c_6 c_7 c_8 c_6 c_7 m_14 mantine-Input-input mantine-Select-input"
+                   data-variant="default"
+                   aria-label="Select page size"
+                   readonly
+                   aria-haspopup="listbox"
+                   autocomplete="off"
+                   aria-invalid="false"
+                   id="mantine-0"
+                   value="10"
             >
-              <path fill="currentColor"
-                    d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+            <div data-position="right"
+                 class="c_9 c_10 m_15 mantine-Input-section mantine-Select-section"
+            >
+              <svg aria-hidden="true"
+                   focusable="false"
+                   data-prefix="fasr"
+                   data-icon="angle-down"
+                   class="svg-inline--fa fa-angle-down "
+                   role="img"
+                   xmlns="http://www.w3.org/2000/svg"
+                   viewbox="0 0 448 512"
+                   data-testid="icon-angle-down"
               >
-              </path>
-            </svg>
+                <path fill="currentColor"
+                      d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                >
+                </path>
+              </svg>
+            </div>
           </div>
         </div>
+        <input type="hidden"
+               value="10"
+        >
       </div>
-      <input type="hidden"
-             value="10"
-      >
       <div class="m_10 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
       >
         <button class="mantine-focus-auto mantine-active c_11 c_6 c_12 c_13 c_14 m_16 mantine-ActionIcon-root m_17 mantine-UnstyledButton-root"
                 data-variant="subtle"
@@ -95421,6 +95501,10 @@ exports[`Formpipe/Table onClick smoke-test 1`] = `
           </tbody>
         </table>
       </div>
+    </div>
+    <div class="m_10 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+    >
     </div>
   </div>
 </div>
