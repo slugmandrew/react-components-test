@@ -84,3 +84,7 @@ table {
     opacity: 1;
   }
 }
+
+.pageSizeSelect {
+  width: 100px
+}

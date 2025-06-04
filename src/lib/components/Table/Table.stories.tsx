@@ -1,4 +1,4 @@
-import React, { FC, useState } from "react"
+import React, { FC, useEffect, useState } from "react"
 import { Meta, StoryContext, StoryFn, StoryObj } from "@storybook/react"
 import {
   ColumnDef,
@@ -377,35 +377,51 @@ export const PaginationSmallDataSet: Story = {
   },
 }
 
+type UsePaginationReturn = {
+  pagination: {
+    state: PaginationState
+    setPaginationState: (updater: Updater<PaginationState>) => void
+    manualPagination: boolean
+    nextPage: number | undefined
+  }
+  pageData: Person[]
+  isFetching: boolean
+}
+
 // A bit more duplication, but lesser of three evils
 // Here instead of returning fullResultCount within the pagination, we return current/nextPage, simulating not knowing how many pages/results there are and getting some metaData back from a response
-const usePaginationStateUnknownData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
-  const [state, setState] = useState(initialState)
+const usePaginationStateUnknownData = (initialState: PaginationState) => {
+  const [state, setState] = useState(() => initialState)
+
   const setPaginationState = (updater: Updater<PaginationState>) => {
-    const newPagination = typeof updater === "function" ? updater(state) : updater
-    console.debug("Setting table pagination from", state, "to", newPagination)
-    setState(newPagination)
+    setState((prev) => {
+      const newPagination = typeof updater === "function" ? updater(prev) : updater
+      console.debug("Setting table pagination from", prev, "to", newPagination)
+      return newPagination
+    })
   }
 
-  // calculate totalPages here purely to determine if nextPage should be undefined. This would be returned from API in a real example
-  const totalPages = Math.ceil(unknownPeople.length / 10)
+  const totalPages = Math.ceil(unknownPeople.length / state.pageSize)
   const currentPage = state.pageIndex + 1
   const nextPage = currentPage < totalPages ? currentPage + 1 : undefined
 
-  return { pagination: { state, setPaginationState, manualPagination: false, nextPage: nextPage } }
+  return {
+    pagination: { state, setPaginationState, manualPagination: false, nextPage },
+  }
 }
 
 const TableWithPaginationUnknownData: FC<TableProps<Person>> = (args) => {
   const { pagination } = usePaginationStateUnknownData({ pageIndex: 0, pageSize: 10 })
   console.debug("pagination", pagination?.nextPage)
-  return <Table<Person> {...args} pagination={pagination} />
+
+  return <Table<Person> {...args} pagination={pagination} data={unknownPeople} />
 }
 
 export const PaginationUnknownDataSet: Story = {
   render: (args) => <TableWithPaginationUnknownData {...args} />,
   args: {
     columns: allColumns,
-    data: unknownPeople,
+    data: [],
   },
 }
 
@@ -473,8 +489,9 @@ function useVisibilityState(): VisibilityProps {
 
 const TableWithVisibility: FC<TableProps<Person>> = (args) => {
   const { visibility } = useVisibilityState()
+  const { pagination } = usePaginationStateSomeData({ pageIndex: 0, pageSize: 10 })
 
-  return <Table<Person> {...args} visibility={visibility} />
+  return <Table<Person> {...args} visibility={visibility} pagination={pagination} />
 }
 
 export const Visibility: Story = {

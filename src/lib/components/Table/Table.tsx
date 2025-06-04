@@ -14,11 +14,10 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Flex, Group, Menu, Select, Space, Stack, Table as MantineTable, Text, TextInput } from "@mantine/core"
+import { Center, Group, Loader, Menu, Select, Stack, Table as MantineTable, Text, Tooltip } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
-import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 
@@ -28,6 +27,7 @@ export type TablePaginationProps = {
   fullResultCount?: number
   manualPagination: boolean
   nextPage?: number
+  showPageSizeControls?: boolean
 }
 
 export type TableSortingProps = {
@@ -82,6 +82,7 @@ export type TableProps<T> = {
   verticalSpacing?: FormpipeSpacing
   horizontalSpacing?: FormpipeSpacing
   stickyHeader?: boolean
+  isFetching?: boolean
 }
 
 /**
@@ -104,6 +105,7 @@ export type TableProps<T> = {
  * @param verticalSpacing - The vertical spacing between rows (MantineSpacing). Defaults to "md".
  * @param horizontalSpacing - The horizontal spacing between columns (MantineSpacing). Defaults to "md".
  * @param stickyHeader - Whether the header should be sticky (boolean). Defaults to false.
+ * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
  */
 export const Table = <T,>({
   columns,
@@ -121,6 +123,7 @@ export const Table = <T,>({
   verticalSpacing = "sm",
   horizontalSpacing = "md",
   stickyHeader = false,
+  isFetching = false,
 }: TableProps<T>): ReactElement => {
   // Store the column widths for resizing
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({})
@@ -362,19 +365,19 @@ export const Table = <T,>({
           </MantineTable.Tbody>
         </MantineTable>
       </MantineTable.ScrollContainer>
-      {/* TODO: Probably merge TableControls with ColumnVisibility to improve rendering */}
-      <Group justify={"space-between"}>
-        {/* If pagination was set, table controls are rendered outside the scrollable area, so they always stay on screen. */}
-        {pagination ? (
-          <TableControls
+
+      <Group justify={"flex-end"}>
+        {pagination && (
+          <PaginationTableControls
             pageSize={table.getState().pagination.pageSize}
+            setPageSize={table.setPageSize}
             pageIndex={table.getState().pagination.pageIndex}
             setPageIndex={table.setPageIndex}
-            fullResultCount={pagination.fullResultCount}
-            nextPage={pagination.nextPage}
+            fullResultCount={pagination?.fullResultCount}
+            nextPage={pagination?.nextPage}
+            isFetching={isFetching}
+            showPageSizeControls={pagination?.showPageSizeControls !== undefined ? pagination?.showPageSizeControls : true}
           />
-        ) : (
-          <Space /> // If no pagination, we need to keep the visibility button on the right
         )}
         {/* If visibility was set, show the column visibility button, slicing off the first column if we have a selection column */}
         {visibility && <ColumnVisibility columns={selection ? table.getAllLeafColumns().slice(1) : table.getAllLeafColumns()} />}
@@ -385,30 +388,46 @@ export const Table = <T,>({
 
 type TableControlsProps = {
   pageSize: number
+  setPageSize: (updater: Updater<number>) => void
   pageIndex: number
   setPageIndex: (index: number) => void
-  fullResultCount?: number
-  nextPage?: number
+  fullResultCount?: number | undefined
+  nextPage?: number | undefined
+  isFetching?: boolean
+  showPageSizeControls?: boolean
 }
 
 /**
- * A component that displays the table controls for a Table component.
+ * A component that displays the pagination controls for a Table component.
  *
  * Is rendered when the pagination prop is passed to the Table component.
  *
  * @param pageSize - The number of items per page
+ * @param setPageSize - The function to set the number of items per page
  * @param pageIndex - The current page index
  * @param setPageIndex - The function to set the page index
  * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
  * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
+ * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
+ * @param showPageSizeControls - Whether the pageSize dropdown should render or not. Defaults to true.
  */
 
-export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, setPageIndex, fullResultCount, nextPage }) => {
+export const PaginationTableControls = ({
+  pageSize,
+  setPageSize,
+  pageIndex,
+  setPageIndex,
+  fullResultCount,
+  nextPage,
+  isFetching,
+  showPageSizeControls,
+}: TableControlsProps) => {
+  // Pagination controls
   const currentPage = pageIndex + 1
 
   const pageCount: number = useMemo(() => {
     return fullResultCount ? Math.ceil(fullResultCount / pageSize) : nextPage ? nextPage : currentPage
-  }, [fullResultCount, pageSize, pageIndex, nextPage, currentPage])
+  }, [fullResultCount, pageSize, nextPage, currentPage])
 
   const startItem = pageIndex * pageSize + 1
   const firstPage = pageIndex === 0
@@ -425,69 +444,70 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
   })
 
   return (
-    <Group align={"center"} justify={"space-between"}>
-      <Group justify={"flex-start"} gap={"sm"}>
-        {pageCount !== 1 && (
-          <>
-            <ActionIcon
-              matchFormSize
-              icon={"arrow-left-to-line"}
-              size={"xs"}
-              variant={"outline"}
-              onClick={pagination.first}
-              aria-label={"Go to first page"}
-              disabled={firstPage}
-            />
-            <ActionIcon
-              matchFormSize
-              icon={"arrow-left"}
-              size={"xs"}
-              variant={"outline"}
-              onClick={pagination.previous}
-              aria-label={"Go to previous page"}
-              disabled={firstPage}
-            />
+    <Group gap={"sm"} justify={"space-between"} style={{ flexGrow: 1 }}>
+      {/*Pagination Controls*/}
+      {pageCount !== 1 && (
+        <Group justify={"flex-start"} gap={"xs"}>
+          <ActionIcon
+            matchFormSize
+            icon={"arrow-left-to-line"}
+            size={"xs"}
+            variant={"outline"}
+            onClick={pagination.first}
+            aria-label={"Go to first page"}
+            disabled={firstPage}
+          />
+          <ActionIcon
+            matchFormSize
+            icon={"arrow-left"}
+            size={"xs"}
+            variant={"outline"}
+            onClick={pagination.previous}
+            aria-label={"Go to previous page"}
+            disabled={firstPage}
+          />
 
-            {fullResultCount && (
-              <Select
-                rightSectionPointerEvents="none"
-                variant={"outline"}
-                size={"xs"}
-                value={`Page ${currentPage}`}
-                onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
-                data={selectValues}
-                width={100}
-                aria-label={"Select page"}
-                disabled={firstPage && lastPage}
-              />
-            )}
+          {fullResultCount && (
+            <Select
+              rightSectionPointerEvents="none"
+              variant={"outline"}
+              size={"xs"}
+              value={`Page ${currentPage}`}
+              onChange={(pageString) => pageString && setPageIndex(Number(pageString.slice(5)) - 1)}
+              data={selectValues}
+              width={100}
+              aria-label={"Select page"}
+              disabled={firstPage && lastPage}
+            />
+          )}
 
+          <ActionIcon
+            matchFormSize
+            icon={"arrow-right"}
+            size={"xs"}
+            variant={"outline"}
+            onClick={pagination.next}
+            aria-label={"Go to next page"}
+            disabled={lastPage}
+          />
+
+          {fullResultCount && (
             <ActionIcon
               matchFormSize
-              icon={"arrow-right"}
+              icon={"arrow-right-to-line"}
               size={"xs"}
               variant={"outline"}
-              onClick={pagination.next}
-              aria-label={"Go to next page"}
+              onClick={pagination.last}
+              aria-label={"Go to last page"}
               disabled={lastPage}
             />
+          )}
 
-            {fullResultCount && (
-              <ActionIcon
-                matchFormSize
-                icon={"arrow-right-to-line"}
-                size={"xs"}
-                variant={"outline"}
-                onClick={pagination.last}
-                aria-label={"Go to last page"}
-                disabled={lastPage}
-              />
-            )}
+          {!fullResultCount && !isFetching && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
+          {isFetching && <Loader size={"xs"} />}
+        </Group>
+      )}
 
-            {!fullResultCount && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
-          </>
-        )}
-      </Group>
       {fullResultCount && (
         <Text>
           Showing{" "}
@@ -497,12 +517,27 @@ export const TableControls: FC<TableControlsProps> = ({ pageSize, pageIndex, set
           results
         </Text>
       )}
+      {/*Page Size controls*/}
+      {showPageSizeControls && (
+        <Tooltip label={"Results per page"}>
+          <Select
+            className={classes.pageSizeSelect}
+            rightSectionPointerEvents="none"
+            size={"xs"}
+            value={pageSize.toString()}
+            data={["10", "25", "50", "100"]}
+            aria-label={"Select page size"}
+            onChange={(newPageSize) => setPageSize(Number(newPageSize))}
+            disabled={isFetching}
+          />
+        </Tooltip>
+      )}
     </Group>
   )
 }
 
 type ColumnVisibilityProps<T> = {
-  columns: Column<T>[]
+  columns: Column<T>[] | undefined
 }
 
 /**
@@ -513,18 +548,18 @@ type ColumnVisibilityProps<T> = {
  * @param columns All columns in the table. Should be called with getAllLeafColumns() from the useReactTable hook.
  */
 export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
-  <Flex justify={"flex-end"}>
+  <Group>
     {/* Oh Menu, why do you refuse to serve me well? You'll get your just desserts. */}
     <Menu id={"column-visibility-menu"} closeOnItemClick={false} position={"bottom-start"}>
       <Menu.Target>
-        <Button variant={"outline"} size={"xs"}>
-          Show / Hide Columns
-        </Button>
+        <Tooltip label={"Show / Hide Columns"}>
+          <ActionIcon icon={"bars-filter"} variant={"subtle"} />
+        </Tooltip>
       </Menu.Target>
       <Menu.Dropdown>
         <Menu.Label>Columns</Menu.Label>
         <Menu.Divider />
-        {columns.map((column) => (
+        {columns?.map((column) => (
           <Menu.Item
             disabled={!column.getCanHide()}
             key={column.id + "-toggle"}
@@ -535,5 +570,5 @@ export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
         ))}
       </Menu.Dropdown>
     </Menu>
-  </Flex>
+  </Group>
 )
