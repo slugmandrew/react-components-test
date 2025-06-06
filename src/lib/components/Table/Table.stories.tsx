@@ -289,14 +289,25 @@ export const Sorting: Story = {
 
 type PaginationProps = Pick<TableProps<Person>, "pagination">
 
-const usePaginationStateAllData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
+const usePaginationStateAllData = (initialState: PaginationState, delaySeconds?: number) => {
   const [state, setState] = useState(initialState)
+  const [isFetching, setIsFetching] = useState(false)
+
   const setPaginationState = (updater: Updater<PaginationState>) => {
-    const newPagination = typeof updater === "function" ? updater(state) : updater
-    console.debug("Setting table pagination from", state, "to", newPagination)
-    setState(newPagination)
+    setIsFetching(true)
+    setTimeout(
+      () => {
+        setState((prev) => {
+          const newPagination = typeof updater === "function" ? updater(prev) : updater
+          console.debug("Setting table pagination from", prev, "to", newPagination)
+          return newPagination
+        })
+        setIsFetching(false)
+      },
+      (delaySeconds ?? 0) * 1000,
+    )
   }
-  return { pagination: { state, setPaginationState, fullResultCount: allPeople.length, manualPagination: false } }
+  return { pagination: { state, setPaginationState, fullResultCount: allPeople.length, manualPagination: false }, isFetching }
 }
 
 const TableWithPaginationAllData: FC<TableProps<Person>> = (args) => {
@@ -353,6 +364,19 @@ export const Pagination: Story = {
   },
 }
 
+const TableWithPaginationAllDataLoading: FC<TableProps<Person>> = (args) => {
+  const { pagination, isFetching } = usePaginationStateAllData({ pageIndex: 0, pageSize: 10 }, 3)
+  return <Table<Person> {...args} isFetching={isFetching} pagination={pagination} />
+}
+
+export const PaginationWithLoading: Story = {
+  render: (args) => <TableWithPaginationAllDataLoading {...args} />,
+  args: {
+    columns: allColumns,
+    data: allPeople,
+  },
+}
+
 // A bit of duplication here but lesser of two evils
 const usePaginationStateSomeData: (initialState: PaginationState) => PaginationProps = (initialState: PaginationState) => {
   const [state, setState] = useState(initialState)
@@ -390,15 +414,20 @@ type UsePaginationReturn = {
 
 // A bit more duplication, but lesser of three evils
 // Here instead of returning fullResultCount within the pagination, we return current/nextPage, simulating not knowing how many pages/results there are and getting some metaData back from a response
-const usePaginationStateUnknownData = (initialState: PaginationState) => {
+const usePaginationStateUnknownData = (initialState: PaginationState, delaySeconds: number) => {
   const [state, setState] = useState(() => initialState)
+  const [isFetching, setIsFetching] = useState(false)
 
   const setPaginationState = (updater: Updater<PaginationState>) => {
-    setState((prev) => {
-      const newPagination = typeof updater === "function" ? updater(prev) : updater
-      console.debug("Setting table pagination from", prev, "to", newPagination)
-      return newPagination
-    })
+    setIsFetching(true)
+    setTimeout(() => {
+      setState((prev) => {
+        const newPagination = typeof updater === "function" ? updater(prev) : updater
+        console.debug("Setting table pagination from", prev, "to", newPagination)
+        return newPagination
+      })
+      setIsFetching(false)
+    }, delaySeconds * 1000)
   }
 
   const totalPages = Math.ceil(unknownPeople.length / state.pageSize)
@@ -407,14 +436,15 @@ const usePaginationStateUnknownData = (initialState: PaginationState) => {
 
   return {
     pagination: { state, setPaginationState, manualPagination: false, nextPage },
+    isFetching,
   }
 }
 
 const TableWithPaginationUnknownData: FC<TableProps<Person>> = (args) => {
-  const { pagination } = usePaginationStateUnknownData({ pageIndex: 0, pageSize: 10 })
+  const { pagination, isFetching } = usePaginationStateUnknownData({ pageIndex: 0, pageSize: 10 }, 0.5)
   console.debug("pagination", pagination?.nextPage)
 
-  return <Table<Person> {...args} pagination={pagination} data={unknownPeople} />
+  return <Table<Person> {...args} isFetching={isFetching} pagination={pagination} data={unknownPeople} />
 }
 
 export const PaginationUnknownDataSet: Story = {

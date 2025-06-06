@@ -455,7 +455,7 @@ export const PaginationTableControls = ({
             variant={"outline"}
             onClick={pagination.first}
             aria-label={"Go to first page"}
-            disabled={firstPage}
+            disabled={firstPage || isFetching}
           />
           <ActionIcon
             matchFormSize
@@ -464,7 +464,7 @@ export const PaginationTableControls = ({
             variant={"outline"}
             onClick={pagination.previous}
             aria-label={"Go to previous page"}
-            disabled={firstPage}
+            disabled={firstPage || isFetching}
           />
 
           {fullResultCount && (
@@ -477,7 +477,7 @@ export const PaginationTableControls = ({
               data={selectValues}
               width={100}
               aria-label={"Select page"}
-              disabled={firstPage && lastPage}
+              disabled={(firstPage && lastPage) || isFetching}
             />
           )}
 
@@ -488,7 +488,7 @@ export const PaginationTableControls = ({
             variant={"outline"}
             onClick={pagination.next}
             aria-label={"Go to next page"}
-            disabled={lastPage}
+            disabled={lastPage || isFetching}
           />
 
           {fullResultCount && (
@@ -499,12 +499,12 @@ export const PaginationTableControls = ({
               variant={"outline"}
               onClick={pagination.last}
               aria-label={"Go to last page"}
-              disabled={lastPage}
+              disabled={lastPage || isFetching}
             />
           )}
 
           {!fullResultCount && !isFetching && <Text fz={14} fw={700}>{`Page ${currentPage}`}</Text>}
-          {isFetching && <Loader size={"xs"} />}
+          <Loader size={"xs"} opacity={isFetching ? 1 : 0} />
         </Group>
       )}
 
