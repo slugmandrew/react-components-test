@@ -1,4 +1,4 @@
-import React, { FC, useEffect, useState } from "react"
+import React, { FC, useState } from "react"
 import { Meta, StoryContext, StoryFn, StoryObj } from "@storybook/react"
 import {
   ColumnDef,
@@ -9,6 +9,7 @@ import {
   RowSelectionState,
   SortingState,
   Updater,
+  VisibilityState,
 } from "@tanstack/react-table"
 import { Checkbox, Flex } from "@mantine/core"
 import { Table, TableProps } from "lib/components/Table/Table"
@@ -30,7 +31,7 @@ const allColumns: ColumnDef<Person>[] = [
   columnHelper.accessor("dob", { header: "Date of Birth", cell: (ctx) => ctx.getValue().toUTCString(), size: 200 }),
   columnHelper.accessor("country", { header: "Country", size: 150 }),
   columnHelper.accessor("favouriteNumber", { header: "Favourite Number", size: 100 }),
-  columnHelper.accessor("email", { header: "Email", size: 225 }),
+  columnHelper.accessor("email", { header: "Email" }),
   columnHelper.accessor("bio", { header: "Bio", size: 250 }),
 ] as ColumnDef<Person>[] // bit of a hack to make TypeScript Happy: https://github.com/TanStack/table/issues/4302
 
@@ -365,7 +366,7 @@ export const Pagination: Story = {
 }
 
 const TableWithPaginationAllDataLoading: FC<TableProps<Person>> = (args) => {
-  const { pagination, isFetching } = usePaginationStateAllData({ pageIndex: 0, pageSize: 10 }, 3)
+  const { pagination, isFetching } = usePaginationStateAllData({ pageIndex: 0, pageSize: 10 }, 0.5)
   return <Table<Person> {...args} isFetching={isFetching} pagination={pagination} />
 }
 
@@ -385,7 +386,7 @@ const usePaginationStateSomeData: (initialState: PaginationState) => PaginationP
     console.debug("Setting table pagination from", state, "to", newPagination)
     setState(newPagination)
   }
-  return { pagination: { state, setPaginationState, fullResultCount: somePeople.length, manualPagination: false } }
+  return { pagination: { state, setPaginationState, fullResultCount: somePeople.length, manualPagination: false, pageSizes: ["5", "10", "15"] } }
 }
 
 const TableWithPaginationSomeData: FC<TableProps<Person>> = (args) => {
@@ -508,8 +509,8 @@ export const onClick: Story = {
 type VisibilityProps = Pick<TableProps<Person>, "visibility">
 
 function useVisibilityState(): VisibilityProps {
-  const [state, setState] = useState({})
-  const setVisibilityState = (updater: Updater<RowSelectionState>) => {
+  const [state, setState] = useState<VisibilityState>({ email: false })
+  const setVisibilityState = (updater: Updater<VisibilityState>) => {
     const newVisibility = typeof updater === "function" ? updater(state) : updater
     console.debug("Setting row visibility from", state, "to", newVisibility)
     setState(newVisibility)
@@ -519,7 +520,7 @@ function useVisibilityState(): VisibilityProps {
 
 const TableWithVisibility: FC<TableProps<Person>> = (args) => {
   const { visibility } = useVisibilityState()
-  const { pagination } = usePaginationStateSomeData({ pageIndex: 0, pageSize: 10 })
+  const { pagination } = usePaginationStateSomeData({ pageIndex: 0, pageSize: 2 })
 
   return <Table<Person> {...args} visibility={visibility} pagination={pagination} />
 }
