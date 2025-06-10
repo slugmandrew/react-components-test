@@ -22,8 +22,8 @@ type IconStackProps = {
  * @param size The size of the icon stack. Defaults to "md".
  * @param children The icons to stack.
  */
-export const IconStack: FC<IconStackProps> = forwardRef<HTMLSpanElement, IconStackProps>(({ size = "md", children }) => (
-  <span className={`fa-${size}`}>
+export const IconStack: FC<IconStackProps> = forwardRef<HTMLSpanElement, IconStackProps>(({ size = "md", children }, ref) => (
+  <span className={`fa-${size}`} ref={ref}>
     <span className={`fa-layers fa-fw`}>{children}</span>
   </span>
 ))

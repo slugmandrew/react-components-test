@@ -1,4 +1,4 @@
-import { CSSProperties, FC, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { CSSProperties, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -28,6 +28,7 @@ export type TablePaginationProps = {
   manualPagination: boolean
   nextPage?: number
   showPageSizeControls?: boolean
+  pageSizes?: string[]
 }
 
 export type TableSortingProps = {
@@ -121,7 +122,7 @@ export const Table = <T,>({
   enableColumnResizing = false,
   autoColumnWidth = false,
   verticalSpacing = "sm",
-  horizontalSpacing = "md",
+  horizontalSpacing = "sm",
   stickyHeader = false,
   isFetching = false,
 }: TableProps<T>): ReactElement => {
@@ -180,7 +181,18 @@ export const Table = <T,>({
    * This ensures that column resizing works correctly, as each column knows its correct width.
    */
   useEffect(() => {
-    if (autoColumnWidth && initialRender) {
+    const columnsWithoutWidths = table
+      .getAllColumns()
+      .filter((col) => {
+        const visibilityState = visibility?.state ?? {}
+        const visible = visibilityState[col.id] ?? true
+        const hasNoWidthEntry = columnWidths[col.id] === undefined
+
+        return visible && hasNoWidthEntry
+      })
+      .map((col) => col.id)
+
+    if (autoColumnWidth && (initialRender || columnsWithoutWidths.length > 0)) {
       // create an object to store the widths of each column as we find them
       const widths: Record<string, number> = {}
       // grab the table from the ref
@@ -192,56 +204,79 @@ export const Table = <T,>({
           const clientWidth = header.offsetWidth
           // name is stored as a data attribute on the header
           const columnName = header.getAttribute("data-name")
-          // set into our internal object
-          widths[columnName!] = clientWidth
+          if (columnsWithoutWidths.includes(columnName!)) {
+            // set into our internal object
+            widths[columnName!] = clientWidth
+          }
         })
         // set the column widths on our component state
-        setColumnWidths(widths)
+        setColumnWidths((current) => ({ ...current, ...widths }))
       }
+      console.debug("Calculated table widths", widths, columnWidths)
     }
     // now we finished, any subsequent renders will not force the columns to fit all of the content
     setInitialRender(false)
-  }, [])
 
-  // Magic number, but the autoColumn Width doesn't seem to take borders into account.
-  // This means that when a table is full width even when it fits completly into the container, it still scrolls horizontally by n*Borderwidth pixels
-  const rowBorder = 3
+    return () => setInitialRender(true)
+  }, [autoColumnWidth, initialRender, visibility?.state])
+
   // Every cell has some padding on either side, and we need to compensate for this when setting the width of the internal divs.
   // This is quality code and there's no way you can convince me otherwise.
   // prettier-ignore
-  const cellPadding =
-    horizontalSpacing === "xs" ? 8  :
-    horizontalSpacing === "sm" ? 16 :
-    horizontalSpacing === "md" ? 32 :
-    horizontalSpacing === "lg" ? 64 :
-    horizontalSpacing === "xl" ? 128 : 256
+  const cellPadding = (spacing: FormpipeSpacing) =>
+    spacing === "xs" ? 8  :
+    spacing === "sm" ? 16 :
+    spacing === "md" ? 32 :
+    spacing === "lg" ? 64 :
+    spacing === "xl" ? 128 : 256
 
   /**
    * Method to set the styles on each table cell. Takes care of pinning and also sets the width of the cell, which is different on first render.
    */
-  const getCellStyles = useCallback((column: Column<T>, initialRender: boolean): CSSProperties => {
-    const isPinned = column.getIsPinned()
-    const isLastLeftPinnedColumn = isPinned === "left" && column.getIsLastColumn("left")
-    const isFirstRightPinnedColumn = isPinned === "right" && column.getIsFirstColumn("right")
+  const getCellStyles = useCallback(
+    (column: Column<T>): CSSProperties => {
+      const isPinned = column.getIsPinned()
+      const isLastLeftPinnedColumn = isPinned === "left" && column.getIsLastColumn("left")
+      const isFirstRightPinnedColumn = isPinned === "right" && column.getIsFirstColumn("right")
 
-    return {
-      boxShadow: isLastLeftPinnedColumn ? "-4px 0 4px -4px gray inset" : isFirstRightPinnedColumn ? "4px 0 4px -4px gray inset" : undefined,
-      left: isPinned === "left" ? `${column.getStart("left")}px` : undefined,
-      right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
-      position: isPinned ? "sticky" : "relative",
-      /* On the initial render, we want to set max-content on the cell, and after that we just render the exact size */
-      width: initialRender ? "max-content" : column.getSize(),
-      zIndex: isPinned ? 1 : 0,
-      cursor: onRowClick ? "pointer" : "default",
-    }
-  }, [])
+      const verticalPadding = cellPadding(verticalSpacing)
+      const horizontalPadding = cellPadding(horizontalSpacing)
+
+      const columnWidth = columnWidths[column.id]
+      let widths = {}
+      if (columnWidth || !autoColumnWidth) {
+        let widthWithPadding = (columnWidth ?? column.columnDef.size) + horizontalPadding
+        widthWithPadding = column.columnDef.maxSize ? Math.min(widthWithPadding, column.columnDef.maxSize) : widthWithPadding
+        widthWithPadding = column.columnDef.minSize ? Math.max(widthWithPadding, column.columnDef.minSize) : widthWithPadding
+        widths = {
+          minWidth: widthWithPadding,
+          maxWidth: widthWithPadding,
+        }
+      }
+
+      const pinnedStart = column.getStart("left")
+
+      return {
+        boxShadow: isLastLeftPinnedColumn ? "-4px 0 4px -4px gray inset" : isFirstRightPinnedColumn ? "4px 0 4px -4px gray inset" : undefined,
+        left: isPinned === "left" ? `${pinnedStart - 1}px` : undefined,
+        right: isPinned === "right" ? `${column.getAfter("right") - 1}px` : undefined,
+        position: isPinned ? "sticky" : "relative",
+        zIndex: isPinned ? 1 : 0,
+        width: "max-content",
+        cursor: onRowClick ? "pointer" : "default",
+        padding: `${verticalPadding}px ${horizontalPadding}px`,
+        ...widths,
+      }
+    },
+    [columnWidths],
+  )
 
   /**
    * Method to set the styles on the cell's internal div, which needs an explicit size set so the ellipsis works.
    */
   const getInternalDivStyles = useCallback((column: Column<T>, initialRender: boolean): CSSProperties => {
     return {
-      width: initialRender ? "max-content" : column.getSize() - (cellPadding + (autoColumnWidth ? rowBorder : 0)),
+      width: initialRender ? "max-content" : "auto",
     }
   }, [])
 
@@ -269,7 +304,7 @@ export const Table = <T,>({
   // }
 
   return (
-    <Stack w={fullWidth ? "100%" : undefined} gap={"md"}>
+    <Stack w={fullWidth ? "100%" : undefined} gap={"md"} maw={"100%"}>
       <MantineTable.ScrollContainer minWidth={"100%"} type={"native"}>
         <MantineTable
           ref={tableRef}
@@ -277,8 +312,6 @@ export const Table = <T,>({
           withColumnBorders={true}
           withRowBorders={true}
           withTableBorder={true}
-          verticalSpacing={verticalSpacing}
-          horizontalSpacing={horizontalSpacing}
           highlightOnHover
           highlightOnHoverColor={"gray.0"}
           captionSide={"bottom"}
@@ -290,7 +323,7 @@ export const Table = <T,>({
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
                 {headerGroup.headers.map((header, index) => {
                   const { column, id } = header
-                  const headerCellStyles = getCellStyles(column, initialRender)
+                  const headerCellStyles = getCellStyles(column)
                   const internalDivStyles = getInternalDivStyles(column, initialRender)
                   return (
                     <MantineTable.Th key={`${id}-${index}`} colSpan={header.colSpan} style={headerCellStyles} data-name={id}>
@@ -350,7 +383,7 @@ export const Table = <T,>({
                   data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => {
                     const { column, id } = cell
-                    const contentCellStyles = getCellStyles(column, initialRender)
+                    const contentCellStyles = getCellStyles(column)
                     const internalDivStyles = getInternalDivStyles(column, initialRender)
                     return (
                       /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
@@ -377,6 +410,7 @@ export const Table = <T,>({
             nextPage={pagination?.nextPage}
             isFetching={isFetching}
             showPageSizeControls={pagination?.showPageSizeControls !== undefined ? pagination?.showPageSizeControls : true}
+            pageSizes={pagination.pageSizes ?? ["10", "25", "50", "100"]}
           />
         )}
         {/* If visibility was set, show the column visibility button, slicing off the first column if we have a selection column */}
@@ -395,6 +429,7 @@ type TableControlsProps = {
   nextPage?: number | undefined
   isFetching?: boolean
   showPageSizeControls?: boolean
+  pageSizes: string[]
 }
 
 /**
@@ -410,6 +445,7 @@ type TableControlsProps = {
  * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
  * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
  * @param showPageSizeControls - Whether the pageSize dropdown should render or not. Defaults to true.
+ * @param pageSizes - The options for the page size dropdown
  */
 
 export const PaginationTableControls = ({
@@ -421,6 +457,7 @@ export const PaginationTableControls = ({
   nextPage,
   isFetching,
   showPageSizeControls,
+  pageSizes,
 }: TableControlsProps) => {
   // Pagination controls
   const currentPage = pageIndex + 1
@@ -443,10 +480,14 @@ export const PaginationTableControls = ({
     },
   })
 
+  const pageSizeOptions = useMemo<string[]>(() => {
+    return Array.from(new Set([...pageSizes, pageSize.toString()]))
+  }, [pageSizes, pageSize])
+
   return (
     <Group gap={"sm"} justify={"space-between"} style={{ flexGrow: 1 }}>
       {/*Pagination Controls*/}
-      {pageCount !== 1 && (
+      {pageCount >= 1 && (
         <Group justify={"flex-start"} gap={"xs"}>
           <ActionIcon
             matchFormSize
@@ -525,10 +566,11 @@ export const PaginationTableControls = ({
             rightSectionPointerEvents="none"
             size={"xs"}
             value={pageSize.toString()}
-            data={["10", "25", "50", "100"]}
+            data={pageSizeOptions}
             aria-label={"Select page size"}
             onChange={(newPageSize) => setPageSize(Number(newPageSize))}
             disabled={isFetching}
+            allowDeselect={false}
           />
         </Tooltip>
       )}

@@ -1,10 +1,11 @@
-import { FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
+import { FC, ReactElement, ReactNode, useEffect, useRef, useState, Fragment } from "react"
 import { Affix, Box, Card, Divider, Flex, Group, Popover, Stack, Text, TitleProps, Transition } from "@mantine/core"
 import { useWindowScroll } from "@mantine/hooks"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { Title } from "../Title/Title"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { wrapNodeList } from "../../../utils/nodes"
 
 type PageHeaderProps = {
   // The title of the page, which must be a Formpipe Title component
@@ -23,18 +24,20 @@ type PageHeaderProps = {
  * On mobile viewports the right section is affixed to the bottom of the page and is only visible when the user
  * scrolls to the top of the page, or scrolls back up.
  */
-export const PageHeader: FC<PageHeaderProps> = ({ description, ...rest }) => {
+export const PageHeader: FC<PageHeaderProps> = (props) => {
   const isMobile = useIsMobile()
 
-  return (
-    <Stack>
-      {isMobile ? <MobileLayout {...rest} /> : <DesktopLayout {...rest} />}
-      {description && <Text>{description}</Text>}
-    </Stack>
-  )
+  const newProps: PageHeaderProps = {
+    ...props,
+    leftSection: wrapNodeList(props.leftSection),
+    rightSection: wrapNodeList(props.rightSection),
+    hiddenSection: wrapNodeList(props.hiddenSection),
+  }
+
+  return isMobile ? <MobileLayout {...newProps} /> : <DesktopLayout {...newProps} />
 }
 
-const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, hiddenSection }) => {
+const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, hiddenSection }) => {
   const [scroll] = useWindowScroll()
   const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
@@ -72,6 +75,8 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, h
         )}
       </Group>
 
+      {description && <Text>{description}</Text>}
+
       {leftSection && <Stack>{leftSection}</Stack>}
       <Affix position={{ bottom: 0, right: 0 }} w={"100%"}>
         <Transition transition="slide-up" mounted={mounted && !!rightSection} keepMounted>
@@ -90,31 +95,35 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, h
   )
 }
 
-const DesktopLayout: FC<PageHeaderProps> = ({ title, leftSection, rightSection, hiddenSection }) => {
+const DesktopLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, hiddenSection }) => {
   return (
-    <Group justify={"space-between"} align={"flex-start"}>
-      <Flex direction={"row"} gap={"sm"}>
-        {title}
-        {leftSection && (
-          <Group justify={"stretch"}>
-            <Divider orientation="vertical" />
-            {leftSection}
-          </Group>
-        )}
-      </Flex>
-      <Group>
-        {rightSection}
-        {hiddenSection && (
-          <Popover position="bottom-end" width={"fit-content"}>
-            <Popover.Target>
-              <ActionIcon variant={"subtle"} size={"md"} matchFormSize icon={"ellipsis-vertical"} />
-            </Popover.Target>
-            <Popover.Dropdown p={"sm"}>
-              <Stack gap={"xs"}>{hiddenSection}</Stack>
-            </Popover.Dropdown>
-          </Popover>
-        )}
+    <Stack>
+      <Group justify={"space-between"} align={"flex-start"}>
+        <Flex direction={"row"} gap={"sm"}>
+          {title}
+          {leftSection && (
+            <Group justify={"stretch"}>
+              <Divider orientation="vertical" />
+              {leftSection}
+            </Group>
+          )}
+        </Flex>
+
+        <Group>
+          {rightSection}
+          {hiddenSection && (
+            <Popover position="bottom-end" width={"fit-content"}>
+              <Popover.Target>
+                <ActionIcon variant={"subtle"} size={"md"} matchFormSize icon={"ellipsis-vertical"} />
+              </Popover.Target>
+              <Popover.Dropdown p={"sm"}>
+                <Stack gap={"xs"}>{hiddenSection}</Stack>
+              </Popover.Dropdown>
+            </Popover>
+          )}
+        </Group>
       </Group>
-    </Group>
+      {description && <Text>{description}</Text>}
+    </Stack>
   )
 }

@@ -3,6 +3,7 @@ import { Box, Group, Paper } from "@mantine/core"
 import { HeaderBurgerButton } from "./HeaderBurgerButton"
 import { HeaderLogos } from "./HeaderLogos"
 import { useIsMobile } from "../../hooks/useIsMobile"
+import { wrapNodeList } from "../../../utils/nodes"
 
 /**
  * Header props
@@ -67,7 +68,7 @@ export const Header = <T,>({
             </Box>
           )}
         </Group>
-        {rightSection && <Group gap={isMobile ? "xs" : "md"}>{rightSection}</Group>}
+        {rightSection && <Group gap={isMobile ? "xs" : "md"}>{wrapNodeList(rightSection)}</Group>}
       </Group>
     </Paper>
   )

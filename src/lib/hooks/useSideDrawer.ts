@@ -1,5 +1,6 @@
 import { useGlobalStore } from "./useGlobalStore"
 import { SideDrawerLocation } from "../../global/types"
+import { useCallback, useMemo } from "react"
 
 /**
  * Convenience hook for using the global store to manage side panels.
@@ -12,46 +13,56 @@ import { SideDrawerLocation } from "../../global/types"
 export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
   const store = useGlobalStore()
 
-  const activePanel = {
-    header: store.activeHeaderPanel,
-    left: store.activeLeftPanel,
-    right: store.activeRightPanel,
-  }[region]
+  const opened = useMemo(() => {
+    const activePanel = {
+      header: store.activeHeaderPanel,
+      left: store.activeLeftPanel,
+      right: store.activeRightPanel,
+    }[region]
 
-  const setActivePanel = {
-    header: store.setActiveHeaderPanel,
-    left: store.setActiveLeftPanel,
-    right: store.setActiveRightPanel,
-  }[region]
+    return activePanel === name || store.pinnedPanel[region] === name
+  }, [region, store.pinnedPanel, store.activeHeaderPanel, store.activeLeftPanel, store.activeRightPanel])
 
-  const opened = activePanel === name || store.pinnedPanel[region] === name
-  const pinned = store.pinnedPanel[region] === name
+  const setActivePanel = useCallback<(panel: string | undefined) => void>(
+    (panel) => {
+      const setter = {
+        header: store.setActiveHeaderPanel,
+        left: store.setActiveLeftPanel,
+        right: store.setActiveRightPanel,
+      }[region]
 
-  const open = () => {
+      setter(panel)
+    },
+    [region, store.setActiveHeaderPanel, store.setActiveLeftPanel, store.setActiveRightPanel],
+  )
+
+  const pinned = useMemo(() => store.pinnedPanel[region] === name, [store.pinnedPanel, name])
+
+  const open = useCallback(() => {
     setActivePanel(name)
-  }
+  }, [setActivePanel])
 
-  const toggle = () => {
+  const toggle = useCallback(() => {
     if (opened && !pinned) {
       setActivePanel(undefined)
     } else {
       setActivePanel(name)
     }
-  }
+  }, [opened, pinned, setActivePanel])
 
-  const close = () => {
+  const close = useCallback(() => {
     if (!pinned) {
       setActivePanel(undefined)
     }
-  }
+  }, [pinned, setActivePanel])
 
-  const pin = () => store.setPinnedPanel(region, name)
+  const pin = useCallback(() => store.setPinnedPanel(region, name), [store.setPinnedPanel, region, name])
 
-  const unpin = () => {
+  const unpin = useCallback(() => {
     if (store.pinnedPanel[region] === name) {
       store.setPinnedPanel(region, undefined)
     }
-  }
+  }, [store.pinnedPanel, store.setPinnedPanel, region, name])
 
   return {
     opened,
