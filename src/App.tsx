@@ -26,6 +26,7 @@ const sidebarItems: FormpipeSidebarItem[] = [
   },
   {
     label: "System Settings",
+    path: "-",
     icon: "gears",
   },
 ]
