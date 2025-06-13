@@ -10,7 +10,7 @@ import { ActionIcon } from "../ActionIcon/ActionIcon"
 type SideDrawerProps = {
   name: string
   location?: SideDrawerLocation
-  title: string
+  title: string | ReactNode
   keepMounted?: boolean
   // We don't use SideDrawerSection as we always want to render a header because it includes the close button and title
   headerContent?: ReactNode
@@ -26,7 +26,7 @@ type SideDrawerProps = {
  *
  * @param name The name of the side drawer. This is used to register the drawer with the global store.
  * @param location The location of the side drawer. This is used to register the drawer with the global store.
- * @param title The title of the side drawer.
+ * @param title The title of the side drawer or a custom ReactNode. This is displayed in the header of the side drawer.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  * @param headerContent The header content of the side drawer, usually a button of some kind.
  * @param subtleHeader Whether the header should be subtle (gray background, no borders).
@@ -52,13 +52,16 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   // Register the drawer with the global store
   const { opened, close, pinned, pin, unpin } = useSideDrawer(name, location)
 
+  // Helper to check if title is a string
+  const isStringTitle = typeof title === "string"
+
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
   const align = location === "header" ? "right" : location
 
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
-  const zIndex = location === "header" ? 112 : "left" ? 111 : 110
+  const zIndex = location === "header" ? 112 : location === "left" ? 111 : 110
   return (
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
@@ -66,9 +69,13 @@ export const SideDrawer: FC<SideDrawerProps> = ({
           <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={`side-drawer-${location}`}>
             <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
-                <Text pt={5} fz={"md"} fw={700}>
-                  {title}
-                </Text>
+                {isStringTitle ? (
+                  <Text pt={5} fz="md" fw={700}>
+                    {title}
+                  </Text>
+                ) : (
+                  title
+                )}
                 <Group gap={"xs"}>
                   {headerContent}
                   {headerContent && <Divider orientation={"vertical"} />}
