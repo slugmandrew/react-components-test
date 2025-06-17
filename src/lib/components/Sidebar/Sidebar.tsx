@@ -68,7 +68,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
       <List style={{ overflow: "hidden" }}>
         <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={mobileSidebarExpanded || desktopSidebarExpanded ? 10 : 5}>
           {items.map((navItem: FormpipeSidebarItem) => (
-            <Fragment key={navItem.path}>
+            <Fragment key={`${navItem.label}_${navItem.path}`}>
               <Popover
                 opened={
                   desktopSidebarExpanded

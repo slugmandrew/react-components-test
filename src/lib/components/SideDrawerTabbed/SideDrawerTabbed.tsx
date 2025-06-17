@@ -1,5 +1,5 @@
-import React, { FC, ReactNode, useEffect, useMemo, useState } from "react"
-import { Affix, Box, CloseButton, Group, Paper, ThemeIcon, Transition, UnstyledButton } from "@mantine/core"
+import React, { FC, ReactNode, useCallback, useEffect, useMemo, useState } from "react"
+import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, ThemeIcon, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsTablet } from "../../hooks/useIsTablet"
 import { useIsWidescreen } from "../../hooks/useIsWidescreen"
@@ -24,6 +24,9 @@ export type SideDrawerTabbedProps = {
   expandable?: boolean
   pinnable?: boolean
   keepMounted?: boolean
+  onTabChange?: (changeTabCallback: () => void) => void
+  onClose?: (closeCallback: () => void) => void
+  mainTabControl?: ReactNode
 }
 
 /**
@@ -32,13 +35,26 @@ export type SideDrawerTabbedProps = {
  * The content is always shown on the main panel, but the first tab can be shifted across to the secondary panel as required.
  *
  * @param name The name of the side drawer. This is used to register the drawer with the global store.
- * @param type The type of the side drawer. This is used to register the drawer with the global store.
+ * @param location The location of the side drawer. This is used to register the drawer with the global store.
  * @param tabs The tabs to display in the side drawer.
  * @param expandable Whether the side drawer should be expandable. Defaults to false.
  * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
+ * @param mainTabControl Optional additional content to show only on the 'main' visible tab (it doesn't show on the expanded tab). Appears above the tab contents.
+ * @param onTabChange Optional callback for when a tab change is requested. If provided, the callback for actioning the tab change is passed as a prop, so must be called `onTabChange:(changeTab) => if(condition) changeTab()`
+ * @param onClose Optional callback for when the side drawer close action is requested. If provided, the callback for actioning the close is passed as a prop, so must be called `onClose:(closeMe) => if(condition) closeMe()`
  */
-export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, tabs, expandable, pinnable, keepMounted }) => {
+export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
+  name,
+  location,
+  tabs,
+  expandable,
+  pinnable,
+  keepMounted,
+  mainTabControl,
+  onTabChange,
+  onClose,
+}) => {
   const isMobile = useIsMobile()
   const isTablet = useIsTablet()
   const isWide = useIsWidescreen()
@@ -66,6 +82,15 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, ta
   // Some extra state to manage the button animations:
   const [buttonExpanded, setButtonExpanded] = useState(false) // Used to add a slight delay to the expand animation
   const [buttonReady, setButtonReady] = useState(false) // Used to ensure the button slides out when the drawer is opened
+
+  const changeTab = useCallback(
+    (newTab: string) => {
+      const callback = () => setActiveTab(newTab)
+      if (onTabChange) onTabChange(callback)
+      else callback()
+    },
+    [setActiveTab, onTabChange],
+  )
 
   useEffect(() => {
     if (opened) {
@@ -103,14 +128,16 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, ta
   const offset = 18 // button offset is always the same
   const buttonRight = panelWidth * (buttonExpanded ? 2 : 1) - offset
 
+  // Sometimes we slice off the first tab
+  const currentTabs = useMemo(() => tabs.slice(expanded ? 1 : 0), [tabs, expanded])
+  const firstTab = useMemo(() => tabs[0], [tabs])
+
   return (
     <>
       {/* Main Panel. z-index is always 110 as the AppShell defaults to 100 / 101 */}
       <Affix zIndex={110}>
         <Transition mounted={opened} {...animationProps} keepMounted={keepMounted}>
           {(transitionStyles) => {
-            // Sometimes we slice off the first tab
-            const currentTabs = tabs.slice(expanded ? 1 : 0)
             const visibleTab = currentTabs.find((tab) => tab.id === activeTab)
             return (
               <>
@@ -119,7 +146,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, ta
                     <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
                       <Group gap={0} className={classes.tabList}>
                         {currentTabs.map((tab) => (
-                          <UnstyledButton key={tab.id} onClick={() => setActiveTab(tab.id)} className={classes.tab} mod={{ selected: activeTab === tab.id }}>
+                          <UnstyledButton key={tab.id} onClick={() => changeTab(tab.id)} className={classes.tab} mod={{ selected: activeTab === tab.id }}>
                             {tab.title}
                           </UnstyledButton>
                         ))}
@@ -134,9 +161,15 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, ta
                           aria-label={"Pin"}
                         />
                       )}
-                      <CloseButton disabled={pinned} variant={"subtle"} onClick={close} aria-label={"Close"} />
+                      <CloseButton disabled={pinned} variant={"subtle"} onClick={onClose ? () => onClose(close) : close} aria-label={"Close"} />
                     </Group>
                   </Box>
+                  {mainTabControl && (
+                    <Stack gap={0}>
+                      <Box>{mainTabControl}</Box>
+                      <Divider m={0} />
+                    </Stack>
+                  )}
                   <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
                     {visibleTab?.content}
                   </Box>
@@ -180,7 +213,6 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({ name, location, ta
         <Transition mounted={opened && expanded} {...animationProps} keepMounted={keepMounted}>
           {(transitionStyles) => {
             // This panel only ever shows the first tab in the list. Could be made more flexible later if desired, but K.I.S.S for now.
-            const firstTab = tabs[0]
             return (
               <Paper className={classes.secondaryDrawer} style={transitionStyles} data-testid={"side-drawer"}>
                 <Box className={classes.header} data-testid={"side-drawer-header"}>

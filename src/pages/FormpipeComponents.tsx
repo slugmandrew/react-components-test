@@ -1,14 +1,46 @@
-import { FC, useState } from "react"
-import { Group } from "@mantine/core"
+import { FC, useEffect, useMemo, useState } from "react"
+import { Divider, Group, Stack } from "@mantine/core"
 import { Title } from "lib/components/Title/Title"
-import { ActionCard, Button, ColorSchemeToggle, Icon } from "lib/main"
+import { ActionCard, ActionIcon, Button, ColorSchemeToggle, Icon, SideDrawerTabbed, useSideDrawer } from "lib/main"
+
+const Tab: FC = () => {
+  console.log("Running tab")
+  return <div>Test content</div>
+}
 
 export const FormpipeComponents: FC = () => {
   const [count, setCount] = useState(0)
+  const { open, toggle } = useSideDrawer("my-side-drawer", "right")
+
+  useEffect(open, [open])
+
+  const tabs = useMemo(
+    () => [
+      { id: "test", title: "Test", content: <Tab /> },
+      { id: "test2", title: "Test2", content: <Tab /> },
+    ],
+    [],
+  )
 
   return (
     <>
       <Title subtitle>ActionCard</Title>
+
+      <SideDrawerTabbed
+        name={"my-side-drawer"}
+        location={"right"}
+        keepMounted
+        expandable
+        pinnable
+        tabs={tabs}
+        mainTabControl={
+          <Group justify={"center"} align={"center"} py={"md"}>
+            <ActionIcon variant={"subtle"} icon={"arrow-left"} />
+            Document 345345 - (1 of 2 selected)
+            <ActionIcon variant={"subtle"} icon={"arrow-right"} />
+          </Group>
+        }
+      />
 
       <Group justify={"space-evenly"}>
         <ActionCard featured text={"Action Card"} icon={"rocket"} action={() => console.log("primary clicked")} />
@@ -45,13 +77,20 @@ export const FormpipeComponents: FC = () => {
       <Title subtitle>TextInput</Title>
       <Title subtitle>Title</Title>
 
-      <Button
-        onClick={() => {
-          console.log("clicked")
-          setCount((count) => count + 1)
-        }}>
-        Click me
-      </Button>
+      <Stack>
+        <div>
+          <Button onClick={toggle}>Toggle Tabbed Side Drawer</Button>
+        </div>
+        <div>
+          <Button
+            onClick={() => {
+              console.log("clicked")
+              setCount((count) => count + 1)
+            }}>
+            Click me
+          </Button>
+        </div>
+      </Stack>
       <div>
         <pre>count is {count}</pre>
         <p>
