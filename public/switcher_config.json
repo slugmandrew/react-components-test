@@ -1,0 +1,4 @@
+{
+  "VITE_LP_MANAGE_URL": "/manage",
+  "VITE_LP_KEEP_URL": "/keep"
+}
