@@ -1,5 +1,5 @@
 import React, { FC, ReactNode, useCallback, useEffect, useMemo, useState } from "react"
-import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, ThemeIcon, Transition, UnstyledButton } from "@mantine/core"
+import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, ThemeIcon, Tooltip, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsTablet } from "../../hooks/useIsTablet"
 import { useIsWidescreen } from "../../hooks/useIsWidescreen"
@@ -141,12 +141,17 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
             const visibleTab = currentTabs.find((tab) => tab.id === activeTab)
             return (
               <>
-                <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={`side-drawer-${location}`} mod={{ expanded }}>
+                <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={`side-drawer-${location}-primary`} mod={{ expanded }}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
                     <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
                       <Group gap={0} className={classes.tabList}>
                         {currentTabs.map((tab) => (
-                          <UnstyledButton key={tab.id} onClick={() => changeTab(tab.id)} className={classes.tab} mod={{ selected: activeTab === tab.id }}>
+                          <UnstyledButton
+                            key={tab.id}
+                            onClick={() => changeTab(tab.id)}
+                            className={classes.tab}
+                            mod={{ selected: activeTab === tab.id }}
+                            aria-label={`${tab.title} Tab`}>
                             {tab.title}
                           </UnstyledButton>
                         ))}
@@ -201,7 +206,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                   onClick={expand}
                   className={classes.floatingButton}
                   mod={{ expanded }}>
-                  <Icon name={"arrow-left-from-line"} />
+                  <Tooltip label={"Expand Panel"}>
+                    <Icon name={"arrow-left-from-line"} aria-label={"expand"} />
+                  </Tooltip>
                 </ThemeIcon>
               </>
             )
@@ -214,7 +221,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
           {(transitionStyles) => {
             // This panel only ever shows the first tab in the list. Could be made more flexible later if desired, but K.I.S.S for now.
             return (
-              <Paper className={classes.secondaryDrawer} style={transitionStyles} data-testid={"side-drawer"}>
+              <Paper className={classes.secondaryDrawer} style={transitionStyles} data-testid={`side-drawer-${location}-secondary`}>
                 <Box className={classes.header} data-testid={"side-drawer-header"}>
                   <Group justify={"space-between"} px={isMobile ? "sm" : "md"}>
                     <Group gap={0} pt={"md"}>
