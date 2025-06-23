@@ -2,12 +2,12 @@
   "links": [
     {
       "name": "Keep",
-      "url": "/test-keep",
+      "url": "/test-keep/",
       "disabled": false
     },
     {
       "name": "Manage",
-      "url": "/test-manage",
+      "url": "/test-manage/",
       "disabled": false
     },
     {
