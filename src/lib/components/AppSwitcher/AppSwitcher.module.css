@@ -50,7 +50,7 @@
 .switcherText {
   font-size: 1rem;
   font-weight: 600 !important;
-  color:rgb(34, 34, 34) !important;
+  color: light-dark(black, white) !important;
   white-space: nowrap;
 
   @media (max-width: $mantine-breakpoint-sm) {
