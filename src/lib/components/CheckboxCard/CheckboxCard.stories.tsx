@@ -41,7 +41,10 @@ const CheckboxCardWithState: FC<CheckboxCardProps> = (args) => {
           {...args}
           checked={checked}
           externalChecked={args.externalChecked}
-          onChange={setChecked}
+          onChange={(newChecked) => {
+            console.debug("Checking checked to", newChecked)
+            setChecked(newChecked)
+          }}
           modified={args.modified ?? checked !== args.checked}
         />
       </Group>
