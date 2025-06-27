@@ -60,9 +60,11 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
     // Unique name to link the label to the checkbox
     const name = `${label}-CheckboxCard`
 
-    const handleChange = (value: boolean) => {
-      setIsChecked(value)
-      onChange && onChange(value)
+    const handleChange = () => {
+      setIsChecked((current) => {
+        onChange && onChange(!current)
+        return !current
+      })
     }
 
     return (
@@ -71,7 +73,7 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
         className={classes.root}
         checked={isChecked || externalChecked}
         value={value}
-        onClick={() => handleChange(!isChecked)}
+        onClick={handleChange}
         disabled={disabled}
         aria-label={name}>
         <Group wrap="nowrap" align="center">
@@ -81,7 +83,10 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
             icon={({ indeterminate, ...others }) => <Icon {...others} name={checked ? "check" : indeterminate ? externalCheckedIcon : "check"} />}
             ref={ref}
             checked={isChecked}
-            onChange={() => handleChange(!isChecked)}
+            onClick={(event) => {
+              event.stopPropagation()
+            }}
+            onChange={handleChange}
             disabled={disabled}
           />
           <div>

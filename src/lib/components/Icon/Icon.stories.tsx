@@ -4,7 +4,7 @@ import { iconControl } from "storybook/mixins"
 import { expect, fn, userEvent, within } from "@storybook/test"
 import { icons } from "global/icons"
 import { FormpipeIcon } from "global/types"
-import { SimpleGrid, Stack, Text, Tooltip } from "@mantine/core"
+import { SimpleGrid, Tooltip } from "@mantine/core"
 
 const meta = {
   title: "Formpipe/Icon",

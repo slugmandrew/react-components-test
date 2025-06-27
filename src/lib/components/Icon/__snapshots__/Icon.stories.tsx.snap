@@ -1485,6 +1485,40 @@ exports[`Formpipe/Icon AllIcons smoke-test 1`] = `
     <svg aria-hidden="true"
          focusable="false"
          data-prefix="fasr"
+         data-icon="filter"
+         class="svg-inline--fa fa-filter "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 512 512"
+         data-testid="icon-filter"
+    >
+      <path fill="currentColor"
+            d="M224 286.4l0 17.6 0 56.9 64 51.2L288 304l0-17.6L299.4 273 462.7 80 49.3 80 212.6 273 224 286.4zM0 80L0 32l48 0 416 0 48 0 0 48 0 16L336 304l0 146.5 0 61.5-48-38.4L176 384l0-80L0 96 0 80z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="filter-slash"
+         class="svg-inline--fa fa-filter-slash "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 640 512"
+         data-testid="icon-filter-slash"
+    >
+      <path fill="currentColor"
+            d="M48.4 14.8L29.4 .1 0 38 19 52.7 591.5 497.2l19 14.7L639.9 474l-19-14.7L408.3 294.2 576 96l0-16 0-48-48 0L112 32 70.5 32 48.4 14.8zm84 65.2l394.3 0L370.3 264.7 132.4 80zM400 411.2l-48-37.8 0 38.8-64-51.2 0-38-48-37.8 0 98.9 112 89.6L400 512l0-61.5 0-39.4z"
+      >
+      </path>
+    </svg>
+  </div>
+  <div class>
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
          data-icon="flag-checkered"
          class="svg-inline--fa fa-flag-checkered "
          role="img"
