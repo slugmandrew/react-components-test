@@ -2,7 +2,7 @@
 
 exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     aria-label="stat-card"
+     aria-label="99% People that prefer wide cards"
      data-clickable="false"
      tabindex="-1"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(18rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -30,7 +30,7 @@ exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
 
 exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     aria-label="stat-card"
+     aria-label="69% Tickets answered within 1 hour"
      data-clickable="false"
      tabindex="-1"
      style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
@@ -58,7 +58,7 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
 
 exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     aria-label="stat-card"
+     aria-label="000 Tickets awaiting feedback"
      data-clickable="true"
      tabindex="0"
      role="button"
@@ -102,7 +102,7 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
 
 exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     aria-label="stat-card"
+     aria-label="000 Tickets open"
      data-clickable="true"
      tabindex="0"
      role="button"

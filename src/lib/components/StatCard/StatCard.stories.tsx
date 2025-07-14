@@ -54,7 +54,7 @@ export const TicketsOpen: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const card = canvas.getByLabelText("stat-card")
+    const card = canvas.getByLabelText(`${args.text} ${args.secondaryText}`)
     await userEvent.click(card)
     expect(args.onClick).toHaveBeenCalled()
   },
