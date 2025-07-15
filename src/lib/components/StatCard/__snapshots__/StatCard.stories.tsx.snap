@@ -1,7 +1,7 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
 exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
-<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="99% People that prefer wide cards"
      data-clickable="false"
      tabindex="-1"
@@ -14,7 +14,7 @@ exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h2 class="c_0 m_4 mantine-Title-root"
+      <h2 class="c_2 m_4 mantine-Title-root"
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >
@@ -29,7 +29,7 @@ exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
 `;
 
 exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
-<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="69% Tickets answered within 1 hour"
      data-clickable="false"
      tabindex="-1"
@@ -42,7 +42,7 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h2 class="c_0 m_4 mantine-Title-root"
+      <h2 class="c_2 m_4 mantine-Title-root"
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >
@@ -57,7 +57,7 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
 `;
 
 exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
-<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="000 Tickets awaiting feedback"
      data-clickable="true"
      tabindex="0"
@@ -71,7 +71,7 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h2 class="c_0 m_4 mantine-Title-root"
+      <h2 class="c_2 m_4 mantine-Title-root"
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >
@@ -101,7 +101,7 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
 `;
 
 exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
-<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+<div class="c_0 c_1 m_0 mantine-Card-root m_1 mantine-Paper-root"
      aria-label="000 Tickets open"
      data-clickable="true"
      tabindex="0"
@@ -115,7 +115,7 @@ exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
     <div class="m_3 mantine-Group-root"
          style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
     >
-      <h2 class="c_0 m_4 mantine-Title-root"
+      <h2 class="c_2 m_4 mantine-Title-root"
           data-order="2"
           style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
       >

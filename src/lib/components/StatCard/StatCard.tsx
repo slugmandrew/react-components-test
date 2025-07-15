@@ -37,6 +37,7 @@ export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText
       onClick={onClick}
       aria-label={`${text} ${secondaryText}`}
       data-clickable={isClickable}
+      className={classes.root}
       tabIndex={isClickable ? 0 : -1}
       onKeyDown={handleKeyDown}
       role={isClickable ? "button" : undefined}>
