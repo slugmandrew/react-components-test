@@ -78,7 +78,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                 )}
                 <Group gap={"xs"}>
                   {headerContent}
-                  {headerContent && <Divider orientation={"vertical"} />}
+                  {headerContent && <Divider orientation={"vertical"} mx={"sm"} />}
                   {pinnable && (
                     <ActionIcon
                       tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
@@ -89,7 +89,14 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                       aria-label={"Pin"}
                     />
                   )}
-                  <CloseButton disabled={pinned} size={"md"} onClick={() => (onClose ? onClose() : close())} aria-label={"Close"} />
+                  <ActionIcon
+                    variant={"subtle"}
+                    icon={"xmark"}
+                    disabled={pinned}
+                    size={"md"}
+                    onClick={() => (onClose ? onClose() : close())}
+                    aria-label={"Close"}
+                  />
                 </Group>
               </Group>
             </Box>

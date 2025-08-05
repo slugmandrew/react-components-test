@@ -166,7 +166,14 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                           aria-label={"Pin"}
                         />
                       )}
-                      <CloseButton disabled={pinned} variant={"subtle"} onClick={onClose ? () => onClose(close) : close} aria-label={"Close"} />
+                      <ActionIcon
+                        disabled={pinned}
+                        variant={"subtle"}
+                        icon={"xmark"}
+                        size={"md"}
+                        onClick={onClose ? () => onClose(close) : close}
+                        aria-label={"Close"}
+                      />
                     </Group>
                   </Box>
                   {mainTabControl && (
