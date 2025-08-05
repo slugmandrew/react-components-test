@@ -18,7 +18,14 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
              style="overflow: hidden scroll;"
         >
           <div style="min-width: 100%; display: table;">
-            <a>
+            <a href="/home"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-5"
+               id="mantine-0"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="true"
@@ -53,7 +60,14 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/profile/settings"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-6"
+               id="mantine-1"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -88,7 +102,14 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/manage-environments"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-7"
+               id="mantine-2"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-submenuheader="false"
@@ -122,7 +143,14 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/invoices"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-8"
+               id="mantine-3"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -157,7 +185,14 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/all-users"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-9"
+               id="mantine-4"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -208,7 +243,10 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
       <div class="m_9 mantine-Group-root"
            style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
       >
-        <a>
+        <a href="/system-settings"
+           class
+           style="text-decoration: none;"
+        >
           <ul class="m_1 mantine-List-root">
             <li class="c_1 m_4 mantine-List-item"
                 data-with-icon="true"
@@ -296,7 +334,14 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
              style="overflow: hidden scroll;"
         >
           <div style="min-width: 100%; display: table;">
-            <a>
+            <a href="/home"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-5"
+               id="mantine-0"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-submenuhovered="false"
@@ -331,7 +376,14 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/profile/settings"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-6"
+               id="mantine-1"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -371,7 +423,9 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                  aria-hidden="false"
                  style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
             >
-              <a>
+              <a href="/profile/settings"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -405,7 +459,9 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                   </div>
                 </li>
               </a>
-              <a>
+              <a href="/logout"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="true"
@@ -440,7 +496,14 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 </li>
               </a>
             </div>
-            <a>
+            <a href="/manage-environments"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-7"
+               id="mantine-2"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-submenuhovered="false"
@@ -475,7 +538,14 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/invoices"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-8"
+               id="mantine-3"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -515,7 +585,9 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                  aria-hidden="true"
                  style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
             >
-              <a>
+              <a href="/invoices/settings"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -550,7 +622,14 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                 </li>
               </a>
             </div>
-            <a>
+            <a href="/all-users"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-9"
+               id="mantine-4"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -590,7 +669,9 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                  aria-hidden="true"
                  style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
             >
-              <a>
+              <a href="/manage-users"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -624,7 +705,9 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
                   </div>
                 </li>
               </a>
-              <a>
+              <a href="/security-roles"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -727,7 +810,14 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
              style="overflow: hidden scroll;"
         >
           <div style="min-width: 100%; display: table;">
-            <a>
+            <a href="/home"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-5"
+               id="mantine-0"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-submenuhovered="false"
@@ -762,7 +852,14 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/profile/settings"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-6"
+               id="mantine-1"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -802,7 +899,9 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                  aria-hidden="false"
                  style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
             >
-              <a>
+              <a href="/profile/settings"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -836,7 +935,9 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                   </div>
                 </li>
               </a>
-              <a>
+              <a href="/logout"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="true"
@@ -871,7 +972,14 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                 </li>
               </a>
             </div>
-            <a>
+            <a href="/manage-environments"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-7"
+               id="mantine-2"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-submenuhovered="false"
@@ -906,7 +1014,14 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/invoices"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-8"
+               id="mantine-3"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -946,7 +1061,9 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                  aria-hidden="true"
                  style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
             >
-              <a>
+              <a href="/invoices/settings"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -981,7 +1098,14 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                 </li>
               </a>
             </div>
-            <a>
+            <a href="/all-users"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-9"
+               id="mantine-4"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -1021,7 +1145,9 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                  aria-hidden="true"
                  style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
             >
-              <a>
+              <a href="/manage-users"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -1055,7 +1181,9 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
                   </div>
                 </li>
               </a>
-              <a>
+              <a href="/security-roles"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -1106,7 +1234,10 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
       <div class="m_9 mantine-Group-root"
            style="--group-gap: 0rem; --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
       >
-        <a>
+        <a href="/system-settings"
+           class
+           style="text-decoration: none;"
+        >
           <ul class="m_1 mantine-List-root">
             <li class="c_1 m_4 mantine-List-item"
                 data-with-icon="true"
@@ -1195,7 +1326,14 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
              style="overflow: hidden scroll;"
         >
           <div style="min-width: 100%; display: table;">
-            <a>
+            <a href="/home"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-5"
+               id="mantine-0"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-submenuhovered="false"
@@ -1230,7 +1368,14 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/profile/settings"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-6"
+               id="mantine-1"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -1270,7 +1415,9 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                  aria-hidden="true"
                  style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
             >
-              <a>
+              <a href="/profile/settings"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -1304,7 +1451,9 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                   </div>
                 </li>
               </a>
-              <a>
+              <a href="/logout"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -1339,7 +1488,14 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 </li>
               </a>
             </div>
-            <a>
+            <a href="/manage-environments"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-7"
+               id="mantine-2"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-submenuhovered="false"
@@ -1374,7 +1530,14 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 </div>
               </li>
             </a>
-            <a>
+            <a href="/invoices"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-8"
+               id="mantine-3"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="false"
@@ -1414,7 +1577,9 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                  aria-hidden="true"
                  style="box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;"
             >
-              <a>
+              <a href="/invoices/settings"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -1449,7 +1614,14 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                 </li>
               </a>
             </div>
-            <a>
+            <a href="/all-users"
+               class
+               aria-haspopup="dialog"
+               aria-expanded="false"
+               aria-controls="mantine-9"
+               id="mantine-4"
+               style="text-decoration: none;"
+            >
               <li class="c_1 m_4 mantine-List-item"
                   data-with-icon="true"
                   data-active="true"
@@ -1489,7 +1661,9 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                  aria-hidden="false"
                  style="box-sizing: border-box; opacity: 1; transition: opacity 200ms;"
             >
-              <a>
+              <a href="/manage-users"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"
@@ -1523,7 +1697,9 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
                   </div>
                 </li>
               </a>
-              <a>
+              <a href="/security-roles"
+                 style="text-decoration: none;"
+              >
                 <li class="c_4 c_1 m_4 mantine-List-item"
                     data-with-icon="true"
                     data-active="false"

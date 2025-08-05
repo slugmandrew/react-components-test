@@ -15,6 +15,7 @@ import { wrapNodeList } from "../../../utils/nodes"
  * @param title - a fallback component to display in place of application logo if not provided
  * @param rightSection - optional component to be rendered on the right hand side of the header
  * @param leftSection - optional component to be rendered on the left hand side of the header, right of logo & title
+ * @param logoAlt - alt text for the application logo (accessibility)
  */
 export type HeaderProps<T> = {
   LinkComponent: ComponentType<T>
@@ -25,6 +26,7 @@ export type HeaderProps<T> = {
   title?: ReactNode
   rightSection?: ReactNode[]
   leftSection?: ReactNode
+  logoAlt?: string
 }
 
 /**
@@ -49,8 +51,11 @@ export const Header = <T,>({
   title,
   rightSection,
   leftSection,
+  logoAlt,
 }: HeaderProps<T>) => {
   const isMobile = useIsMobile()
+
+  const logoAriaLabel = logoAlt || (typeof title === "string" ? title : "Home")
 
   return (
     <Paper h="100%" bg={"light-dark(var(--mantine-color-white), var(--mantine-color-dark-9))"}>
@@ -59,8 +64,9 @@ export const Header = <T,>({
           <HeaderBurgerButton />
           <LinkComponent
             {...({ [linkPropName]: logoLinkPath } as T)}
-            style={{ textDecoration: "none", color: "light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1))" }}>
-            <HeaderLogos logoLightModeSrc={logoLightModeSrc} logoDarkModeSrc={logoDarkModeSrc} title={title} />
+            style={{ textDecoration: "none", color: "light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1))" }}
+            aria-label={logoAriaLabel}>
+            <HeaderLogos logoLightModeSrc={logoLightModeSrc} logoDarkModeSrc={logoDarkModeSrc} title={title} logoAlt={logoAlt} />
           </LinkComponent>
           {leftSection && (
             <Box pl={20} visibleFrom={"md"}>

@@ -15,6 +15,7 @@ const meta = {
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
     logoLinkPath: "/",
+    logoAlt: "Formpipe Logo",
   },
   argTypes: {
     logoLightModeSrc: {
@@ -62,6 +63,12 @@ const meta = {
     },
     logoLinkPath: {
       description: "Route path string to where logo link should navigate to",
+      table: {
+        category: "Customisable",
+      },
+    },
+    logoAlt: {
+      description: "Image alt text for the application logo (accessibility)",
       table: {
         category: "Customisable",
       },
@@ -135,6 +142,7 @@ export const Default: Story = {
     leftSection: "MockBreadcrumbs",
     rightSection: MockHeaderActions,
     title: "MockTitleComponent",
+    logoAlt: "Lasernet.online Logo",
   },
 }
 
@@ -148,6 +156,7 @@ export const WithRightSection: Story = {
     leftSection: "None",
     rightSection: MockHeaderActions,
     title: "None",
+    logoAlt: "Keep Logo",
   },
 }
 
@@ -160,6 +169,7 @@ export const WithLeftSection: Story = {
     logoDarkModeSrc: "DMDarkModeLogo",
     leftSection: "MockBreadcrumbs",
     title: "None",
+    logoAlt: "Keep Logo",
   },
 }
 
@@ -173,5 +183,6 @@ export const FallbackTitleComponent: Story = {
     leftSection: "MockBreadcrumbs",
     rightSection: MockHeaderActions,
     title: "MockTitleComponent",
+    logoAlt: "Fallback Title Logo",
   },
 }
