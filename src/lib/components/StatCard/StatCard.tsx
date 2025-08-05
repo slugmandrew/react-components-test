@@ -29,18 +29,16 @@ export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText
 
   return (
     <Card
+      component={isClickable ? "button" : "div"}
+      type={isClickable ? "button" : undefined}
       w={narrow ? "18rem" : "22rem"}
       h={"8rem"}
       p={"md"}
       shadow={"xs"}
       radius={"sm"}
       onClick={onClick}
-      aria-label={`${text} ${secondaryText}`}
       data-clickable={isClickable}
-      className={classes.root}
-      tabIndex={isClickable ? 0 : -1}
-      onKeyDown={handleKeyDown}
-      role={isClickable ? "button" : undefined}>
+      className={classes.root}>
       <Stack h="100%" justify={"space-between"} aria-roledescription={onClick ? "button" : "region"}>
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
           <Title order={2} className={classes.title}>
