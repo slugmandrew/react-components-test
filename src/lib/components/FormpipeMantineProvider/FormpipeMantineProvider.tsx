@@ -204,9 +204,6 @@ const formpipeTheme: MantineThemeOverride = {
         size: "sm",
       },
     }),
-    CloseButton: CloseButton.extend({
-      classNames: closeButtonClasses,
-    }),
   },
 }
 
