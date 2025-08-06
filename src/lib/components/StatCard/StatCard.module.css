@@ -18,19 +18,3 @@
     cursor: unset;
   }
 }
-
-/* Light mode focus */
-.root[tabindex="0"]:focus,
-.mantine-Card-root[tabindex="0"]:focus {
-  outline: none;
-  outline: 2px solid var(--outline-color-light);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--mantine-color-white);
-}
-
-/* Dark mode focus */
-[data-mantine-color-scheme="dark"] .root[tabindex="0"]:focus,
-[data-mantine-color-scheme="dark"] .mantine-Card-root[tabindex="0"]:focus {
-  outline: 2px solid var(--outline-color-dark);
-  box-shadow: 0 0 0 2px var(--mantine-color-black);
-}
