@@ -18,13 +18,6 @@ export type StatCardProps = {
  *  The secondary text is displayed below the main text.
  */
 export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText, narrow = false }) => {
-  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (onClick && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault()
-      onClick()
-    }
-  }
-
   const isClickable = !!onClick
 
   return (
