@@ -25,6 +25,10 @@ export { SideDrawerTabbed } from "./components/SideDrawerTabbed/SideDrawerTabbed
 export { StatCard } from "./components/StatCard/StatCard"
 export { Table } from "./components/Table/Table"
 export { Title } from "./components/Title/Title"
+// Modals
+export { BaseModal } from "./components/Modals/BaseModal/BaseModal"
+export { ConfirmationModal } from "./components/Modals/Confirmation/ConfirmationModal"
+export { InfoModal } from "./components/Modals/Info/InfoModal"
 
 // Hooks
 export { useGlobalStore } from "./hooks/useGlobalStore"
