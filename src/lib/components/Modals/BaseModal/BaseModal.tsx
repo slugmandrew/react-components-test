@@ -28,22 +28,14 @@ export type BaseModalProps = {
 }
 
 export const BaseModal: FC<BaseModalProps & ComponentProps<typeof Modal>> = ({ title, subtitle, opened, onClose, children, footer, autoSize, ...rest }) => (
-  <Modal
-    centered={true}
-    withCloseButton={true}
-    opened={opened}
-    onClose={onClose}
-    size={autoSize ? "auto" : "md"}
-    title={
+  <Modal centered={true} withCloseButton={false} opened={opened} onClose={onClose} size={autoSize ? "auto" : "md"} {...rest}>
+    <Modal.Header className={classes.modalHeader}>
       <Stack gap={"xs"}>
-        <Modal.Title className={classes.title}>{title}</Modal.Title>
+        <Modal.Title className={classes.modalTitle}>{title}</Modal.Title>
         {subtitle && <Text c="dimmed">{subtitle}</Text>}
       </Stack>
-    }
-    classNames={{
-      header: classes.header,
-    }}
-    {...rest}>
+      <Modal.CloseButton />
+    </Modal.Header>
     <Stack gap={"md"}>
       <Modal.Body>{children}</Modal.Body>
       {/*Modal Footer*/}

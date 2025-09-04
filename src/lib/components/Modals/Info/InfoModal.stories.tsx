@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { InfoModal } from "./InfoModal"
 import { fn } from "@storybook/test"
-import { CopyButton, Stack } from "@mantine/core"
+import { CopyButton } from "@mantine/core"
 import { Button } from "../../Button/Button"
 
+// @ts-ignore
 const meta = {
   component: InfoModal,
   title: "Formpipe/Modals/InfoModal",
@@ -17,7 +18,7 @@ const meta = {
     subtitle: { control: "text" },
     opened: { control: "boolean" },
   },
-  render: (args) => <InfoModal {...args} />,
+  render: (args) => <InfoModal {...args} children={args.children} withinPortal={false} />,
 } satisfies Meta<typeof InfoModal>
 
 export default meta

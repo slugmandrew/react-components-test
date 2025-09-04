@@ -34,7 +34,7 @@ export const ConfirmationModal: FC<ConfirmationModalProps> = ({
   confirmTextOverride = "Confirm",
   ...rest
 }) => {
-  const { children, title } = { ...rest }
+  const { children } = { ...rest }
 
   const footer: ReactElement<ButtonProps>[] = [
     <Button variant={"subtle"} onClick={onCancel}>
@@ -46,7 +46,7 @@ export const ConfirmationModal: FC<ConfirmationModalProps> = ({
   ]
 
   return (
-    <BaseModal {...rest} onClose={onCancel} footer={footer} title={title}>
+    <BaseModal {...rest} onClose={onCancel} footer={footer}>
       {message ? <Text>{message}</Text> : children}
     </BaseModal>
   )

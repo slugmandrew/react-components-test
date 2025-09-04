@@ -17,7 +17,7 @@ const meta = {
     subtitle: { control: "text" },
     opened: { control: "boolean" },
   },
-  render: (args) => <ConfirmationModal {...args} children={args.children} />,
+  render: (args) => <ConfirmationModal {...args} children={args.children} withinPortal={false} />,
 } satisfies Meta<typeof ConfirmationModal>
 
 export default meta
