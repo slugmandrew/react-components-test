@@ -1,5 +1,5 @@
 import { BaseModal, BaseModalProps } from "../BaseModal/BaseModal"
-import { FC, ReactElement } from "react"
+import { FC, ReactElement, ReactNode } from "react"
 import { ButtonProps, Text } from "@mantine/core"
 import { Button } from "../../Button/Button"
 
@@ -16,14 +16,14 @@ import { Button } from "../../Button/Button"
 
  */
 
-type ConfirmationModalProps = Omit<BaseModalProps, "footer" | "onClose"> & {
-  message?: string
-  onConfirm: () => void
-  onCancel: () => void
-  disableConfirm?: boolean
-  loading?: boolean
-  confirmTextOverride?: string
-}
+type ConfirmationModalProps = Omit<BaseModalProps, "footer" | "onClose" | "children"> &
+  ({ message: string; children?: never } | { children: ReactNode; message?: never }) & {
+    onConfirm: () => void
+    onCancel: () => void
+    disableConfirm?: boolean
+    loading?: boolean
+    confirmTextOverride?: string
+  }
 
 export const ConfirmationModal: FC<ConfirmationModalProps> = ({
   message,
@@ -45,9 +45,13 @@ export const ConfirmationModal: FC<ConfirmationModalProps> = ({
     </Button>,
   ]
 
-  return (
+  return message ? (
     <BaseModal {...rest} onClose={onCancel} footer={footer}>
-      {message ? <Text>{message}</Text> : children}
+      <Text>{message}</Text>
+    </BaseModal>
+  ) : (
+    <BaseModal {...rest} onClose={onCancel} footer={footer}>
+      {children}
     </BaseModal>
   )
 }
