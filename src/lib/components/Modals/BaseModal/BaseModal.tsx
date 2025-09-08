@@ -14,7 +14,6 @@ import classes from "./BaseModal.module.css"
  * @param children The main content of the modal.
  * @param footer An optional alternative to the Close button. Use to pass in custom buttons such as Confirm & Cancel.
  * @param autoSize An optional boolean value which determines if the modal width should fit it's content.
- *
  */
 
 export type BaseModalProps = {
@@ -50,9 +49,7 @@ export const BaseModal: FC<BaseModalProps & ComponentProps<typeof Modal>> = ({ t
       <Modal.Body>{children}</Modal.Body>
       {/*Modal Footer*/}
       <Divider />
-      <Group justify={"end"} gap={"xs"}>
-        {footer ? footer : <Button onClick={onClose}>Close</Button>}
-      </Group>
+      <Group justify={"end"}>{footer ? footer : <Button onClick={onClose}>Close</Button>}</Group>
     </Stack>
   </Modal>
 )
