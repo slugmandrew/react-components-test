@@ -68,6 +68,7 @@ export const WithChildren: Story = {
 
 export const WithMessage: Story = {
   args: {
-    title: "",
+    title: "For your information",
+    message: "This is some useful information. Bet you didn't know that.",
   },
 }

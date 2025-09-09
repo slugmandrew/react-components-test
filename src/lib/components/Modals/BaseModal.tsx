@@ -1,6 +1,6 @@
 import { ReactNode, ComponentProps, FC, ReactElement } from "react"
 import { Divider, Group, Modal, Stack, Text, ButtonProps, MantineSize } from "@mantine/core"
-import { Button } from "../../Button/Button"
+import { Button } from "../Button/Button"
 import classes from "./BaseModal.module.css"
 
 /**
@@ -27,20 +27,10 @@ export type BaseModalProps = {
 }
 
 export const BaseModal: FC<BaseModalProps & ComponentProps<typeof Modal>> = ({ title, subtitle, opened, onClose, children, footer, autoSize, ...rest }) => (
-  <Modal
-    centered={true}
-    withCloseButton={false}
-    opened={opened}
-    onClose={onClose}
-    size={autoSize ? "auto" : "md"}
-    {...rest}
-    classNames={{
-      header: classes.modalHeader,
-      title: classes.modalTitle,
-    }}>
-    <Modal.Header>
+  <Modal centered={true} withCloseButton={false} opened={opened} onClose={onClose} size={autoSize ? "auto" : "md"} {...rest}>
+    <Modal.Header className={classes.modalHeader}>
       <Stack gap={"xs"}>
-        <Modal.Title>{title}</Modal.Title>
+        <Modal.Title className={classes.modalTitle}>{title}</Modal.Title>
         {subtitle && <Text c="dimmed">{subtitle}</Text>}
       </Stack>
       <Modal.CloseButton />

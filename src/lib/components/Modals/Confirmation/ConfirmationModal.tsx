@@ -1,4 +1,4 @@
-import { BaseModal, BaseModalProps } from "../BaseModal/BaseModal"
+import { BaseModal, BaseModalProps } from "../BaseModal"
 import { FC, ReactElement, ReactNode } from "react"
 import { ButtonProps, Text } from "@mantine/core"
 import { Button } from "../../Button/Button"
