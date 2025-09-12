@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { ConfirmationModal } from "./ConfirmationModal"
 import { fn } from "@storybook/test"
-import { Button, Group, MultiSelect, Stack, Text, TextInput } from "@mantine/core"
+import { MultiSelect, Stack, TextInput } from "@mantine/core"
 
 const meta = {
   component: ConfirmationModal,
@@ -9,12 +9,11 @@ const meta = {
   args: {
     title: "Confirmation Modal",
     opened: true,
-    onCancel: fn(),
+    onClose: fn(),
     onConfirm: fn(),
   },
   argTypes: {
     title: { control: "text" },
-    subtitle: { control: "text" },
     opened: { control: "boolean" },
   },
   render: (args) => <ConfirmationModal {...args} children={args.children} withinPortal={false} />,
@@ -25,12 +24,6 @@ export default meta
 type Story = StoryObj<typeof ConfirmationModal>
 
 export const Default: Story = {}
-
-export const WithSubtitle: Story = {
-  args: {
-    subtitle: "Confirmation Modal Subtitle",
-  },
-}
 
 const MockForm = () => {
   return (

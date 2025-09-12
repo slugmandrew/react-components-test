@@ -15,7 +15,6 @@ const meta = {
   },
   argTypes: {
     title: { control: "text" },
-    subtitle: { control: "text" },
     opened: { control: "boolean" },
   },
   render: (args) => <InfoModal {...args} children={args.children} withinPortal={false} />,
@@ -26,12 +25,6 @@ export default meta
 type Story = StoryObj<typeof InfoModal>
 
 export const Default: Story = {}
-
-export const WithSubtitle: Story = {
-  args: {
-    subtitle: "Info Modal Subtitle",
-  },
-}
 
 const MockChildren = () => {
   const mockAuditData = `{

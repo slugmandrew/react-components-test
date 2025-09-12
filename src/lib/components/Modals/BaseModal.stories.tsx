@@ -10,7 +10,7 @@ const meta = {
     opened: true,
     onClose: fn(),
   },
-  render: (args) => <BaseModal {...args} children={args.children} withinPortal={false} />,
+  render: (args) => <BaseModal {...args} children={args.children} />,
 } satisfies Meta<typeof BaseModal>
 
 export default meta
