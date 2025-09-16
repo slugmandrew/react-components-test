@@ -27,7 +27,7 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
            aria-label="Lasernet.online Logo"
            style="text-decoration: none; color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));"
         >
-          <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
+          <div class="m_1 mantine-Group-root"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"
@@ -239,7 +239,7 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
            aria-label="Fallback Title Logo"
            style="text-decoration: none; color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));"
         >
-          <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
+          <div class="m_1 mantine-Group-root"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"
@@ -452,7 +452,7 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
            aria-label="Keep Logo"
            style="text-decoration: none; color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));"
         >
-          <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
+          <div class="m_1 mantine-Group-root"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"
@@ -550,7 +550,7 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
            aria-label="Keep Logo"
            style="text-decoration: none; color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));"
         >
-          <div class="m_1 mantine-Group-root mantine-hidden-from-sm"
+          <div class="m_1 mantine-Group-root"
                style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; cursor: pointer;"
           >
             <img class="m_5 mantine-Image-root"

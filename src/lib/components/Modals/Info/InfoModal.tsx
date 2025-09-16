@@ -1,9 +1,11 @@
-import { BaseModal, BaseModalProps } from "../BaseModal"
-import { FC } from "react"
+import { BaseModal, CommonModalProps } from "../BaseModal"
+import { FC, ReactNode } from "react"
 import { Text } from "@mantine/core"
 
-type BasicModalProps = Omit<BaseModalProps, "footer"> & {
+type BasicModalProps = CommonModalProps & {
   message?: string
+  children: ReactNode
+  onClose: () => void
 }
 
 /**
@@ -11,7 +13,7 @@ type BasicModalProps = Omit<BaseModalProps, "footer"> & {
  * Extends all props of the Base Modal except "footer" and adds message prop.
  * @param message An optional string to display a simple message. If present, will display as child of modal in a mantine Text component.
  * @param children The main content of the modal.
- * @param rest Props extended from BaseModalProps. Title, Opened, onClose, Autosize.
+ * @param rest Props extended from CommonModalProps & BaseModalProps. Title, Opened, children, onClose, footer, size.
  */
 
 export const InfoModal: FC<BasicModalProps> = ({ message, children, ...rest }) => {

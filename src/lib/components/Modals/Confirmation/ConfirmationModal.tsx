@@ -1,12 +1,14 @@
-import { BaseModal, BaseModalProps } from "../BaseModal"
-import { FC, ReactElement, ReactNode } from "react"
-import { ButtonProps, Text } from "@mantine/core"
+import { BaseModal, CommonModalProps } from "../BaseModal"
+import { FC, ReactNode } from "react"
+import { Text } from "@mantine/core"
 import { Button } from "../../Button/Button"
 
-type ConfirmationModalProps = Omit<BaseModalProps, "footer" | "children"> &
-  ({ message: string; children?: never } | { children: ReactNode; message?: never }) & {
+type ConfirmationModalProps = CommonModalProps &
+  ({ message?: string; children?: never } | { children: ReactNode; message?: never }) & {
     onConfirm: () => void
+    onCancel: () => void
     disableConfirm?: boolean
+    disableCancel?: boolean
     loading?: boolean
     confirmTextOverride?: string
   }
@@ -21,18 +23,17 @@ type ConfirmationModalProps = Omit<BaseModalProps, "footer" | "children"> &
  * @param loading An optional boolean used to display a loading spinner inside confirm button.
  * @param confirmTextOveride An optional string value to change the text on the confirm button to something more relevant to the children content.
  */
-
 export const ConfirmationModal: FC<ConfirmationModalProps> = ({
   message,
   onConfirm,
-  onClose: onCancel,
+  onCancel,
   disableConfirm = false,
   loading = false,
   confirmTextOverride = "Confirm",
   children,
   ...rest
 }) => {
-  const footer: ReactElement<ButtonProps>[] = [
+  const footer = [
     <Button variant={"subtle"} onClick={onCancel}>
       Cancel
     </Button>,

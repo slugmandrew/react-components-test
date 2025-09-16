@@ -5,6 +5,7 @@ exports[`Formpipe/Modals/ConfirmationModal Default smoke-test 1`] = `
   <div class="m_0 mantine-Modal-root"
        data-size="md"
        data-centered="true"
+       data-testid="Confirmation Modal-modal"
        style="--modal-size: var(--modal-size-md); --modal-y-offset: 5dvh; --mb-z-index: 200;"
   >
     <div class="mantine-Modal-overlay m_1 mantine-Overlay-root"
@@ -18,82 +19,72 @@ exports[`Formpipe/Modals/ConfirmationModal Default smoke-test 1`] = `
                role="dialog"
                tabindex="-1"
                aria-modal="true"
-               aria-describedby="mantine-0"
-               aria-labelledby="mantine-1"
+               aria-describedby="mantine-1"
+               aria-labelledby="mantine-0"
                style="transition-property: opacity, transform; transition-duration: 200ms; transition-timing-function: ease; opacity: 1; transform: translateY(0px);"
       >
-        <div class="m_7 mantine-Modal-body"
-             id="mantine-0"
-        >
-          <header class="m_8 m_9 mantine-Modal-header c_0">
-            <div class="m_10 mantine-Stack-root"
-                 style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start;"
-            >
-              <h2 class="m_11 mantine-Modal-title c_1"
-                  id="mantine-1"
-              >
-                Confirmation Modal
-              </h2>
-            </div>
-            <button class="mantine-focus-auto mantine-active m_12 m_13 mantine-Modal-close m_14 mantine-CloseButton-root m_15 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    type="button"
-            >
-              <svg viewbox="0 0 15 15"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg"
-                   style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
-              >
-                <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
-                      fill="currentColor"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                >
-                </path>
-              </svg>
-            </button>
-          </header>
-          <div class="m_10 mantine-Stack-root"
-               style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+        <header class="m_7 c_0 m_8 mantine-Modal-header">
+          <h2 class="m_9 c_1 mantine-Modal-title"
+              role="heading"
+              id="mantine-0"
           >
-            <div class="m_7 mantine-Modal-body"
-                 id="mantine-0"
+            Confirmation Modal
+          </h2>
+          <button class="mantine-focus-auto mantine-active m_10 m_11 mantine-Modal-close m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  type="button"
+          >
+            <svg viewbox="0 0 15 15"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
             >
-            </div>
-            <div class="m_16 mantine-Divider-root"
-                 data-orientation="horizontal"
-                 role="separator"
-            >
-            </div>
-            <div class="m_17 mantine-Group-root"
-                 style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
-            >
-              <button class="mantine-focus-auto mantine-active c_2 c_3 c_4 c_5 c_6 m_18 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="subtle"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
               >
-                <span class="m_19 mantine-Button-inner">
-                  <span class="c_7 m_20 mantine-Button-label">
-                    Cancel
-                  </span>
-                </span>
-              </button>
-              <button class="mantine-focus-auto mantine-active c_2 c_3 c_4 c_5 c_6 m_18 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="filled"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-              >
-                <span class="m_19 mantine-Button-inner">
-                  <span class="c_7 m_20 mantine-Button-label">
-                    Confirm
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
+              </path>
+            </svg>
+          </button>
+        </header>
+        <div class="m_14 mantine-Modal-body"
+             id="mantine-1"
+        >
+        </div>
+        <div class="c_2 m_15 mantine-Divider-root"
+             data-orientation="horizontal"
+             role="separator"
+        >
+        </div>
+        <div class="c_3 m_16 mantine-Group-root"
+             data-testid="modal-footer"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
+        >
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_17 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_18 mantine-Button-inner">
+              <span class="c_9 m_19 mantine-Button-label">
+                Cancel
+              </span>
+            </span>
+          </button>
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_17 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="filled"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_18 mantine-Button-inner">
+              <span class="c_9 m_19 mantine-Button-label">
+                Confirm
+              </span>
+            </span>
+          </button>
         </div>
       </section>
     </div>
@@ -106,6 +97,7 @@ exports[`Formpipe/Modals/ConfirmationModal WithChildren smoke-test 1`] = `
   <div class="m_0 mantine-Modal-root"
        data-size="md"
        data-centered="true"
+       data-testid="Confirmation Modal-modal"
        style="--modal-size: var(--modal-size-md); --modal-y-offset: 5dvh; --mb-z-index: 200;"
   >
     <div class="mantine-Modal-overlay m_1 mantine-Overlay-root"
@@ -119,207 +111,197 @@ exports[`Formpipe/Modals/ConfirmationModal WithChildren smoke-test 1`] = `
                role="dialog"
                tabindex="-1"
                aria-modal="true"
-               aria-describedby="mantine-0"
-               aria-labelledby="mantine-1"
+               aria-describedby="mantine-1"
+               aria-labelledby="mantine-0"
                style="transition-property: opacity, transform; transition-duration: 200ms; transition-timing-function: ease; opacity: 1; transform: translateY(0px);"
       >
-        <div class="m_7 mantine-Modal-body"
-             id="mantine-0"
+        <header class="m_7 c_0 m_8 mantine-Modal-header">
+          <h2 class="m_9 c_1 mantine-Modal-title"
+              role="heading"
+              id="mantine-0"
+          >
+            Confirmation Modal
+          </h2>
+          <button class="mantine-focus-auto mantine-active m_10 m_11 mantine-Modal-close m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  type="button"
+          >
+            <svg viewbox="0 0 15 15"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
+            >
+              <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+              >
+              </path>
+            </svg>
+          </button>
+        </header>
+        <div class="m_14 mantine-Modal-body"
+             id="mantine-1"
         >
-          <header class="m_8 m_9 mantine-Modal-header c_0">
-            <div class="m_10 mantine-Stack-root"
-                 style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start;"
-            >
-              <h2 class="m_11 mantine-Modal-title c_1"
-                  id="mantine-1"
-              >
-                Confirmation Modal
-              </h2>
-            </div>
-            <button class="mantine-focus-auto mantine-active m_12 m_13 mantine-Modal-close m_14 mantine-CloseButton-root m_15 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    type="button"
-            >
-              <svg viewbox="0 0 15 15"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg"
-                   style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
-              >
-                <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
-                      fill="currentColor"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                >
-                </path>
-              </svg>
-            </button>
-          </header>
-          <div class="m_10 mantine-Stack-root"
+          <div class="m_15 mantine-Stack-root"
                style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
           >
-            <div class="m_7 mantine-Modal-body"
-                 id="mantine-0"
+            <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
+                 data-variant="outline"
             >
-              <div class="m_10 mantine-Stack-root"
-                   style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
+                     data-variant="outline"
+                     for="mantine-4"
+                     id="mantine-2"
               >
-                <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
-                         data-variant="outline"
-                         for="mantine-4"
-                         id="mantine-2"
-                  >
-                    Name
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
-                     data-variant="outline"
-                     id="mantine-3"
-                  >
-                    The name of the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                Name
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
+                 data-variant="outline"
+                 id="mantine-3"
+              >
+                The name of the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                   data-variant="outline"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+              >
+                <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
                        data-variant="outline"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
-                  >
-                    <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
-                           data-variant="outline"
-                           aria-invalid="false"
-                           aria-describedby="mantine-3"
-                           id="mantine-4"
-                    >
-                  </div>
-                </div>
-                <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
-                         data-variant="outline"
-                         for="mantine-7"
-                         id="mantine-5"
-                  >
-                    Label
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
-                     data-variant="outline"
-                     id="mantine-6"
-                  >
-                    The label of the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
-                       data-variant="outline"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
-                  >
-                    <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
-                           data-variant="outline"
-                           aria-invalid="false"
-                           aria-describedby="mantine-6"
-                           id="mantine-7"
-                    >
-                  </div>
-                </div>
-                <div class="m_16 mantine-InputWrapper-root mantine-MultiSelect-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-MultiSelect-label"
-                         data-variant="outline"
-                         for="mantine-10"
-                         id="mantine-8"
-                  >
-                    Definition
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-MultiSelect-description"
-                     data-variant="outline"
-                     id="mantine-9"
-                  >
-                    The definition related to the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-MultiSelect-wrapper"
-                       data-variant="outline"
-                       data-pointer="true"
-                       data-multiline="true"
-                       data-with-right-section="true"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-pointer-events: none;"
-                  >
-                    <div class="c_4 c_5 c_6 c_7 c_5 c_6 m_20 mantine-Input-input mantine-MultiSelect-input"
-                         data-variant="outline"
-                    >
-                      <div class="mantine-MultiSelect-pillsList m_21 mantine-PillGroup-group">
-                        <input class="mantine-MultiSelect-inputField m_22 mantine-PillsInputField-field"
-                               data-pointer="true"
-                               data-type="hidden"
-                               readonly
-                               aria-haspopup="listbox"
-                               autocomplete="off"
-                               id="mantine-10"
-                               aria-invalid="false"
-                               aria-describedby="mantine-9"
-                               type="text"
-                               value
-                        >
-                      </div>
-                    </div>
-                    <div data-position="right"
-                         class="c_8 c_9 m_23 mantine-Input-section mantine-MultiSelect-section"
-                    >
-                      <svg aria-hidden="true"
-                           focusable="false"
-                           data-prefix="fasr"
-                           data-icon="angle-down"
-                           class="svg-inline--fa fa-angle-down "
-                           role="img"
-                           xmlns="http://www.w3.org/2000/svg"
-                           viewbox="0 0 448 512"
-                           data-testid="icon-angle-down"
-                      >
-                        <path fill="currentColor"
-                              d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
-                        >
-                        </path>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <input type="hidden"
-                       value
+                       aria-invalid="false"
+                       aria-describedby="mantine-3"
+                       id="mantine-4"
                 >
               </div>
             </div>
-            <div class="m_24 mantine-Divider-root"
-                 data-orientation="horizontal"
-                 role="separator"
+            <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
+                 data-variant="outline"
             >
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
+                     data-variant="outline"
+                     for="mantine-7"
+                     id="mantine-5"
+              >
+                Label
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
+                 data-variant="outline"
+                 id="mantine-6"
+              >
+                The label of the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                   data-variant="outline"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+              >
+                <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
+                       data-variant="outline"
+                       aria-invalid="false"
+                       aria-describedby="mantine-6"
+                       id="mantine-7"
+                >
+              </div>
             </div>
-            <div class="m_25 mantine-Group-root"
-                 style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
+            <div class="m_16 mantine-InputWrapper-root mantine-MultiSelect-root"
+                 data-variant="outline"
             >
-              <button class="mantine-focus-auto mantine-active c_10 c_5 c_11 c_12 c_13 m_26 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="subtle"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-MultiSelect-label"
+                     data-variant="outline"
+                     for="mantine-10"
+                     id="mantine-8"
               >
-                <span class="m_27 mantine-Button-inner">
-                  <span class="c_14 m_28 mantine-Button-label">
-                    Cancel
-                  </span>
-                </span>
-              </button>
-              <button class="mantine-focus-auto mantine-active c_10 c_5 c_11 c_12 c_13 m_26 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="filled"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                Definition
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-MultiSelect-description"
+                 data-variant="outline"
+                 id="mantine-9"
               >
-                <span class="m_27 mantine-Button-inner">
-                  <span class="c_14 m_28 mantine-Button-label">
-                    Confirm
-                  </span>
-                </span>
-              </button>
+                The definition related to the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-MultiSelect-wrapper"
+                   data-variant="outline"
+                   data-pointer="true"
+                   data-multiline="true"
+                   data-with-right-section="true"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-pointer-events: none;"
+              >
+                <div class="c_4 c_5 c_6 c_7 c_5 c_6 m_20 mantine-Input-input mantine-MultiSelect-input"
+                     data-variant="outline"
+                >
+                  <div class="mantine-MultiSelect-pillsList m_21 mantine-PillGroup-group">
+                    <input class="mantine-MultiSelect-inputField m_22 mantine-PillsInputField-field"
+                           data-pointer="true"
+                           data-type="hidden"
+                           readonly
+                           aria-haspopup="listbox"
+                           autocomplete="off"
+                           id="mantine-10"
+                           aria-invalid="false"
+                           aria-describedby="mantine-9"
+                           type="text"
+                           value
+                    >
+                  </div>
+                </div>
+                <div data-position="right"
+                     class="c_8 c_9 m_23 mantine-Input-section mantine-MultiSelect-section"
+                >
+                  <svg aria-hidden="true"
+                       focusable="false"
+                       data-prefix="fasr"
+                       data-icon="angle-down"
+                       class="svg-inline--fa fa-angle-down "
+                       role="img"
+                       xmlns="http://www.w3.org/2000/svg"
+                       viewbox="0 0 448 512"
+                       data-testid="icon-angle-down"
+                  >
+                    <path fill="currentColor"
+                          d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                    >
+                    </path>
+                  </svg>
+                </div>
+              </div>
             </div>
+            <input type="hidden"
+                   value
+            >
           </div>
+        </div>
+        <div class="c_10 m_24 mantine-Divider-root"
+             data-orientation="horizontal"
+             role="separator"
+        >
+        </div>
+        <div class="c_11 m_25 mantine-Group-root"
+             data-testid="modal-footer"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
+        >
+          <button class="mantine-focus-auto mantine-active c_12 c_5 c_13 c_14 c_15 m_26 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_27 mantine-Button-inner">
+              <span class="c_16 m_28 mantine-Button-label">
+                Cancel
+              </span>
+            </span>
+          </button>
+          <button class="mantine-focus-auto mantine-active c_12 c_5 c_13 c_14 c_15 m_26 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="filled"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_27 mantine-Button-inner">
+              <span class="c_16 m_28 mantine-Button-label">
+                Confirm
+              </span>
+            </span>
+          </button>
         </div>
       </section>
     </div>
@@ -332,6 +314,7 @@ exports[`Formpipe/Modals/ConfirmationModal WithConfirmTextOverride smoke-test 1`
   <div class="m_0 mantine-Modal-root"
        data-size="md"
        data-centered="true"
+       data-testid="Confirmation Modal-modal"
        style="--modal-size: var(--modal-size-md); --modal-y-offset: 5dvh; --mb-z-index: 200;"
   >
     <div class="mantine-Modal-overlay m_1 mantine-Overlay-root"
@@ -345,207 +328,197 @@ exports[`Formpipe/Modals/ConfirmationModal WithConfirmTextOverride smoke-test 1`
                role="dialog"
                tabindex="-1"
                aria-modal="true"
-               aria-describedby="mantine-0"
-               aria-labelledby="mantine-1"
+               aria-describedby="mantine-1"
+               aria-labelledby="mantine-0"
                style="transition-property: opacity, transform; transition-duration: 200ms; transition-timing-function: ease; opacity: 1; transform: translateY(0px);"
       >
-        <div class="m_7 mantine-Modal-body"
-             id="mantine-0"
+        <header class="m_7 c_0 m_8 mantine-Modal-header">
+          <h2 class="m_9 c_1 mantine-Modal-title"
+              role="heading"
+              id="mantine-0"
+          >
+            Confirmation Modal
+          </h2>
+          <button class="mantine-focus-auto mantine-active m_10 m_11 mantine-Modal-close m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  type="button"
+          >
+            <svg viewbox="0 0 15 15"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
+            >
+              <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+              >
+              </path>
+            </svg>
+          </button>
+        </header>
+        <div class="m_14 mantine-Modal-body"
+             id="mantine-1"
         >
-          <header class="m_8 m_9 mantine-Modal-header c_0">
-            <div class="m_10 mantine-Stack-root"
-                 style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start;"
-            >
-              <h2 class="m_11 mantine-Modal-title c_1"
-                  id="mantine-1"
-              >
-                Confirmation Modal
-              </h2>
-            </div>
-            <button class="mantine-focus-auto mantine-active m_12 m_13 mantine-Modal-close m_14 mantine-CloseButton-root m_15 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    type="button"
-            >
-              <svg viewbox="0 0 15 15"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg"
-                   style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
-              >
-                <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
-                      fill="currentColor"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                >
-                </path>
-              </svg>
-            </button>
-          </header>
-          <div class="m_10 mantine-Stack-root"
+          <div class="m_15 mantine-Stack-root"
                style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
           >
-            <div class="m_7 mantine-Modal-body"
-                 id="mantine-0"
+            <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
+                 data-variant="outline"
             >
-              <div class="m_10 mantine-Stack-root"
-                   style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
+                     data-variant="outline"
+                     for="mantine-4"
+                     id="mantine-2"
               >
-                <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
-                         data-variant="outline"
-                         for="mantine-4"
-                         id="mantine-2"
-                  >
-                    Name
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
-                     data-variant="outline"
-                     id="mantine-3"
-                  >
-                    The name of the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                Name
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
+                 data-variant="outline"
+                 id="mantine-3"
+              >
+                The name of the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                   data-variant="outline"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+              >
+                <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
                        data-variant="outline"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
-                  >
-                    <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
-                           data-variant="outline"
-                           aria-invalid="false"
-                           aria-describedby="mantine-3"
-                           id="mantine-4"
-                    >
-                  </div>
-                </div>
-                <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
-                         data-variant="outline"
-                         for="mantine-7"
-                         id="mantine-5"
-                  >
-                    Label
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
-                     data-variant="outline"
-                     id="mantine-6"
-                  >
-                    The label of the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
-                       data-variant="outline"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
-                  >
-                    <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
-                           data-variant="outline"
-                           aria-invalid="false"
-                           aria-describedby="mantine-6"
-                           id="mantine-7"
-                    >
-                  </div>
-                </div>
-                <div class="m_16 mantine-InputWrapper-root mantine-MultiSelect-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-MultiSelect-label"
-                         data-variant="outline"
-                         for="mantine-10"
-                         id="mantine-8"
-                  >
-                    Definition
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-MultiSelect-description"
-                     data-variant="outline"
-                     id="mantine-9"
-                  >
-                    The definition related to the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-MultiSelect-wrapper"
-                       data-variant="outline"
-                       data-pointer="true"
-                       data-multiline="true"
-                       data-with-right-section="true"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-pointer-events: none;"
-                  >
-                    <div class="c_4 c_5 c_6 c_7 c_5 c_6 m_20 mantine-Input-input mantine-MultiSelect-input"
-                         data-variant="outline"
-                    >
-                      <div class="mantine-MultiSelect-pillsList m_21 mantine-PillGroup-group">
-                        <input class="mantine-MultiSelect-inputField m_22 mantine-PillsInputField-field"
-                               data-pointer="true"
-                               data-type="hidden"
-                               readonly
-                               aria-haspopup="listbox"
-                               autocomplete="off"
-                               id="mantine-10"
-                               aria-invalid="false"
-                               aria-describedby="mantine-9"
-                               type="text"
-                               value
-                        >
-                      </div>
-                    </div>
-                    <div data-position="right"
-                         class="c_8 c_9 m_23 mantine-Input-section mantine-MultiSelect-section"
-                    >
-                      <svg aria-hidden="true"
-                           focusable="false"
-                           data-prefix="fasr"
-                           data-icon="angle-down"
-                           class="svg-inline--fa fa-angle-down "
-                           role="img"
-                           xmlns="http://www.w3.org/2000/svg"
-                           viewbox="0 0 448 512"
-                           data-testid="icon-angle-down"
-                      >
-                        <path fill="currentColor"
-                              d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
-                        >
-                        </path>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <input type="hidden"
-                       value
+                       aria-invalid="false"
+                       aria-describedby="mantine-3"
+                       id="mantine-4"
                 >
               </div>
             </div>
-            <div class="m_24 mantine-Divider-root"
-                 data-orientation="horizontal"
-                 role="separator"
+            <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
+                 data-variant="outline"
             >
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
+                     data-variant="outline"
+                     for="mantine-7"
+                     id="mantine-5"
+              >
+                Label
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
+                 data-variant="outline"
+                 id="mantine-6"
+              >
+                The label of the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                   data-variant="outline"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+              >
+                <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
+                       data-variant="outline"
+                       aria-invalid="false"
+                       aria-describedby="mantine-6"
+                       id="mantine-7"
+                >
+              </div>
             </div>
-            <div class="m_25 mantine-Group-root"
-                 style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
+            <div class="m_16 mantine-InputWrapper-root mantine-MultiSelect-root"
+                 data-variant="outline"
             >
-              <button class="mantine-focus-auto mantine-active c_10 c_5 c_11 c_12 c_13 m_26 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="subtle"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-MultiSelect-label"
+                     data-variant="outline"
+                     for="mantine-10"
+                     id="mantine-8"
               >
-                <span class="m_27 mantine-Button-inner">
-                  <span class="c_14 m_28 mantine-Button-label">
-                    Cancel
-                  </span>
-                </span>
-              </button>
-              <button class="mantine-focus-auto mantine-active c_10 c_5 c_11 c_12 c_13 m_26 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="filled"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                Definition
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-MultiSelect-description"
+                 data-variant="outline"
+                 id="mantine-9"
               >
-                <span class="m_27 mantine-Button-inner">
-                  <span class="c_14 m_28 mantine-Button-label">
-                    Proceed
-                  </span>
-                </span>
-              </button>
+                The definition related to the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-MultiSelect-wrapper"
+                   data-variant="outline"
+                   data-pointer="true"
+                   data-multiline="true"
+                   data-with-right-section="true"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-pointer-events: none;"
+              >
+                <div class="c_4 c_5 c_6 c_7 c_5 c_6 m_20 mantine-Input-input mantine-MultiSelect-input"
+                     data-variant="outline"
+                >
+                  <div class="mantine-MultiSelect-pillsList m_21 mantine-PillGroup-group">
+                    <input class="mantine-MultiSelect-inputField m_22 mantine-PillsInputField-field"
+                           data-pointer="true"
+                           data-type="hidden"
+                           readonly
+                           aria-haspopup="listbox"
+                           autocomplete="off"
+                           id="mantine-10"
+                           aria-invalid="false"
+                           aria-describedby="mantine-9"
+                           type="text"
+                           value
+                    >
+                  </div>
+                </div>
+                <div data-position="right"
+                     class="c_8 c_9 m_23 mantine-Input-section mantine-MultiSelect-section"
+                >
+                  <svg aria-hidden="true"
+                       focusable="false"
+                       data-prefix="fasr"
+                       data-icon="angle-down"
+                       class="svg-inline--fa fa-angle-down "
+                       role="img"
+                       xmlns="http://www.w3.org/2000/svg"
+                       viewbox="0 0 448 512"
+                       data-testid="icon-angle-down"
+                  >
+                    <path fill="currentColor"
+                          d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                    >
+                    </path>
+                  </svg>
+                </div>
+              </div>
             </div>
+            <input type="hidden"
+                   value
+            >
           </div>
+        </div>
+        <div class="c_10 m_24 mantine-Divider-root"
+             data-orientation="horizontal"
+             role="separator"
+        >
+        </div>
+        <div class="c_11 m_25 mantine-Group-root"
+             data-testid="modal-footer"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
+        >
+          <button class="mantine-focus-auto mantine-active c_12 c_5 c_13 c_14 c_15 m_26 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_27 mantine-Button-inner">
+              <span class="c_16 m_28 mantine-Button-label">
+                Cancel
+              </span>
+            </span>
+          </button>
+          <button class="mantine-focus-auto mantine-active c_12 c_5 c_13 c_14 c_15 m_26 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="filled"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_27 mantine-Button-inner">
+              <span class="c_16 m_28 mantine-Button-label">
+                Proceed
+              </span>
+            </span>
+          </button>
         </div>
       </section>
     </div>
@@ -558,6 +531,7 @@ exports[`Formpipe/Modals/ConfirmationModal WithLoading smoke-test 1`] = `
   <div class="m_0 mantine-Modal-root"
        data-size="md"
        data-centered="true"
+       data-testid="Confirmation Modal-modal"
        style="--modal-size: var(--modal-size-md); --modal-y-offset: 5dvh; --mb-z-index: 200;"
   >
     <div class="mantine-Modal-overlay m_1 mantine-Overlay-root"
@@ -571,220 +545,210 @@ exports[`Formpipe/Modals/ConfirmationModal WithLoading smoke-test 1`] = `
                role="dialog"
                tabindex="-1"
                aria-modal="true"
-               aria-describedby="mantine-0"
-               aria-labelledby="mantine-1"
+               aria-describedby="mantine-1"
+               aria-labelledby="mantine-0"
                style="transition-property: opacity, transform; transition-duration: 200ms; transition-timing-function: ease; opacity: 1; transform: translateY(0px);"
       >
-        <div class="m_7 mantine-Modal-body"
-             id="mantine-0"
+        <header class="m_7 c_0 m_8 mantine-Modal-header">
+          <h2 class="m_9 c_1 mantine-Modal-title"
+              role="heading"
+              id="mantine-0"
+          >
+            Confirmation Modal
+          </h2>
+          <button class="mantine-focus-auto mantine-active m_10 m_11 mantine-Modal-close m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  type="button"
+          >
+            <svg viewbox="0 0 15 15"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
+            >
+              <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+              >
+              </path>
+            </svg>
+          </button>
+        </header>
+        <div class="m_14 mantine-Modal-body"
+             id="mantine-1"
         >
-          <header class="m_8 m_9 mantine-Modal-header c_0">
-            <div class="m_10 mantine-Stack-root"
-                 style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start;"
-            >
-              <h2 class="m_11 mantine-Modal-title c_1"
-                  id="mantine-1"
-              >
-                Confirmation Modal
-              </h2>
-            </div>
-            <button class="mantine-focus-auto mantine-active m_12 m_13 mantine-Modal-close m_14 mantine-CloseButton-root m_15 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    type="button"
-            >
-              <svg viewbox="0 0 15 15"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg"
-                   style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
-              >
-                <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
-                      fill="currentColor"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                >
-                </path>
-              </svg>
-            </button>
-          </header>
-          <div class="m_10 mantine-Stack-root"
+          <div class="m_15 mantine-Stack-root"
                style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
           >
-            <div class="m_7 mantine-Modal-body"
-                 id="mantine-0"
+            <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
+                 data-variant="outline"
             >
-              <div class="m_10 mantine-Stack-root"
-                   style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
+                     data-variant="outline"
+                     for="mantine-4"
+                     id="mantine-2"
               >
-                <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
-                         data-variant="outline"
-                         for="mantine-4"
-                         id="mantine-2"
-                  >
-                    Name
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
-                     data-variant="outline"
-                     id="mantine-3"
-                  >
-                    The name of the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                Name
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
+                 data-variant="outline"
+                 id="mantine-3"
+              >
+                The name of the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                   data-variant="outline"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+              >
+                <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
                        data-variant="outline"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
-                  >
-                    <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
-                           data-variant="outline"
-                           aria-invalid="false"
-                           aria-describedby="mantine-3"
-                           id="mantine-4"
-                    >
-                  </div>
-                </div>
-                <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
-                         data-variant="outline"
-                         for="mantine-7"
-                         id="mantine-5"
-                  >
-                    Label
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
-                     data-variant="outline"
-                     id="mantine-6"
-                  >
-                    The label of the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
-                       data-variant="outline"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
-                  >
-                    <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
-                           data-variant="outline"
-                           aria-invalid="false"
-                           aria-describedby="mantine-6"
-                           id="mantine-7"
-                    >
-                  </div>
-                </div>
-                <div class="m_16 mantine-InputWrapper-root mantine-MultiSelect-root"
-                     data-variant="outline"
-                >
-                  <label class="c_2 m_17 mantine-InputWrapper-label mantine-MultiSelect-label"
-                         data-variant="outline"
-                         for="mantine-10"
-                         id="mantine-8"
-                  >
-                    Definition
-                  </label>
-                  <p class="c_3 m_18 mantine-InputWrapper-description mantine-MultiSelect-description"
-                     data-variant="outline"
-                     id="mantine-9"
-                  >
-                    The definition related to the thing
-                  </p>
-                  <div class="m_19 mantine-Input-wrapper mantine-MultiSelect-wrapper"
-                       data-variant="outline"
-                       data-pointer="true"
-                       data-multiline="true"
-                       data-with-right-section="true"
-                       style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-pointer-events: none;"
-                  >
-                    <div class="c_4 c_5 c_6 c_7 c_5 c_6 m_20 mantine-Input-input mantine-MultiSelect-input"
-                         data-variant="outline"
-                    >
-                      <div class="mantine-MultiSelect-pillsList m_21 mantine-PillGroup-group">
-                        <input class="mantine-MultiSelect-inputField m_22 mantine-PillsInputField-field"
-                               data-pointer="true"
-                               data-type="hidden"
-                               readonly
-                               aria-haspopup="listbox"
-                               autocomplete="off"
-                               id="mantine-10"
-                               aria-invalid="false"
-                               aria-describedby="mantine-9"
-                               type="text"
-                               value
-                        >
-                      </div>
-                    </div>
-                    <div data-position="right"
-                         class="c_8 c_9 m_23 mantine-Input-section mantine-MultiSelect-section"
-                    >
-                      <svg aria-hidden="true"
-                           focusable="false"
-                           data-prefix="fasr"
-                           data-icon="angle-down"
-                           class="svg-inline--fa fa-angle-down "
-                           role="img"
-                           xmlns="http://www.w3.org/2000/svg"
-                           viewbox="0 0 448 512"
-                           data-testid="icon-angle-down"
-                      >
-                        <path fill="currentColor"
-                              d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
-                        >
-                        </path>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <input type="hidden"
-                       value
+                       aria-invalid="false"
+                       aria-describedby="mantine-3"
+                       id="mantine-4"
                 >
               </div>
             </div>
-            <div class="m_24 mantine-Divider-root"
-                 data-orientation="horizontal"
-                 role="separator"
+            <div class="m_16 mantine-InputWrapper-root mantine-TextInput-root"
+                 data-variant="outline"
             >
-            </div>
-            <div class="m_25 mantine-Group-root"
-                 style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
-            >
-              <button class="mantine-focus-auto mantine-active c_10 c_5 c_11 c_12 c_13 m_26 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="subtle"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-TextInput-label"
+                     data-variant="outline"
+                     for="mantine-7"
+                     id="mantine-5"
               >
-                <span class="m_27 mantine-Button-inner">
-                  <span class="c_14 m_28 mantine-Button-label">
-                    Cancel
-                  </span>
-                </span>
-              </button>
-              <button class="mantine-focus-auto c_10 c_5 c_11 c_12 c_13 m_26 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="filled"
-                      data-size="md"
-                      data-loading="true"
-                      type="button"
-                      disabled
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+                Label
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-TextInput-description"
+                 data-variant="outline"
+                 id="mantine-6"
               >
-                <span class="m_29 mantine-Button-loader"
-                      aria-hidden="true"
-                      style="transition-property: transform, opacity; transition-duration: 150ms; transition-timing-function: ease; transform-origin: center center; opacity: 1; transform: translate(-50%, calc(-50% + calc(0.0625rem * var(--mantine-scale))));"
+                The label of the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-TextInput-wrapper"
+                   data-variant="outline"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
+              >
+                <input class="c_4 c_5 c_6 m_20 mantine-Input-input mantine-TextInput-input"
+                       data-variant="outline"
+                       aria-invalid="false"
+                       aria-describedby="mantine-6"
+                       id="mantine-7"
                 >
-                  <span class="m_30 m_31 mantine-Loader-root"
-                        style="--loader-size: calc(var(--button-height) / 1.8); --loader-color: var(--button-color);"
-                  >
-                  </span>
-                </span>
-                <span class="m_27 mantine-Button-inner">
-                  <span class="c_14 m_28 mantine-Button-label"
-                        data-loading="true"
-                  >
-                    Confirm
-                  </span>
-                </span>
-              </button>
+              </div>
             </div>
+            <div class="m_16 mantine-InputWrapper-root mantine-MultiSelect-root"
+                 data-variant="outline"
+            >
+              <label class="c_2 m_17 mantine-InputWrapper-label mantine-MultiSelect-label"
+                     data-variant="outline"
+                     for="mantine-10"
+                     id="mantine-8"
+              >
+                Definition
+              </label>
+              <p class="c_3 m_18 mantine-InputWrapper-description mantine-MultiSelect-description"
+                 data-variant="outline"
+                 id="mantine-9"
+              >
+                The definition related to the thing
+              </p>
+              <div class="m_19 mantine-Input-wrapper mantine-MultiSelect-wrapper"
+                   data-variant="outline"
+                   data-pointer="true"
+                   data-multiline="true"
+                   data-with-right-section="true"
+                   style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-right-section-pointer-events: none;"
+              >
+                <div class="c_4 c_5 c_6 c_7 c_5 c_6 m_20 mantine-Input-input mantine-MultiSelect-input"
+                     data-variant="outline"
+                >
+                  <div class="mantine-MultiSelect-pillsList m_21 mantine-PillGroup-group">
+                    <input class="mantine-MultiSelect-inputField m_22 mantine-PillsInputField-field"
+                           data-pointer="true"
+                           data-type="hidden"
+                           readonly
+                           aria-haspopup="listbox"
+                           autocomplete="off"
+                           id="mantine-10"
+                           aria-invalid="false"
+                           aria-describedby="mantine-9"
+                           type="text"
+                           value
+                    >
+                  </div>
+                </div>
+                <div data-position="right"
+                     class="c_8 c_9 m_23 mantine-Input-section mantine-MultiSelect-section"
+                >
+                  <svg aria-hidden="true"
+                       focusable="false"
+                       data-prefix="fasr"
+                       data-icon="angle-down"
+                       class="svg-inline--fa fa-angle-down "
+                       role="img"
+                       xmlns="http://www.w3.org/2000/svg"
+                       viewbox="0 0 448 512"
+                       data-testid="icon-angle-down"
+                  >
+                    <path fill="currentColor"
+                          d="M224 385.9l17-17L401 209l17-17L384 158.1l-17 17-143 143L81 175l-17-17L30.1 192l17 17L207 369l17 17z"
+                    >
+                    </path>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <input type="hidden"
+                   value
+            >
           </div>
+        </div>
+        <div class="c_10 m_24 mantine-Divider-root"
+             data-orientation="horizontal"
+             role="separator"
+        >
+        </div>
+        <div class="c_11 m_25 mantine-Group-root"
+             data-testid="modal-footer"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
+        >
+          <button class="mantine-focus-auto mantine-active c_12 c_5 c_13 c_14 c_15 m_26 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_27 mantine-Button-inner">
+              <span class="c_16 m_28 mantine-Button-label">
+                Cancel
+              </span>
+            </span>
+          </button>
+          <button class="mantine-focus-auto c_12 c_5 c_13 c_14 c_15 m_26 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="filled"
+                  data-size="md"
+                  data-loading="true"
+                  type="button"
+                  disabled
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_29 mantine-Button-loader"
+                  aria-hidden="true"
+                  style="transition-property: transform, opacity; transition-duration: 150ms; transition-timing-function: ease; transform-origin: center center; opacity: 1; transform: translate(-50%, calc(-50% + calc(0.0625rem * var(--mantine-scale))));"
+            >
+              <span class="m_30 m_31 mantine-Loader-root"
+                    style="--loader-size: calc(var(--button-height) / 1.8); --loader-color: var(--button-color);"
+              >
+              </span>
+            </span>
+            <span class="m_27 mantine-Button-inner">
+              <span class="c_16 m_28 mantine-Button-label"
+                    data-loading="true"
+              >
+                Confirm
+              </span>
+            </span>
+          </button>
         </div>
       </section>
     </div>
@@ -797,6 +761,7 @@ exports[`Formpipe/Modals/ConfirmationModal WithMessage smoke-test 1`] = `
   <div class="m_0 mantine-Modal-root"
        data-size="md"
        data-centered="true"
+       data-testid="Delete Document Definition-modal"
        style="--modal-size: var(--modal-size-md); --modal-y-offset: 5dvh; --mb-z-index: 200;"
   >
     <div class="mantine-Modal-overlay m_1 mantine-Overlay-root"
@@ -810,191 +775,75 @@ exports[`Formpipe/Modals/ConfirmationModal WithMessage smoke-test 1`] = `
                role="dialog"
                tabindex="-1"
                aria-modal="true"
-               aria-describedby="mantine-0"
-               aria-labelledby="mantine-1"
+               aria-describedby="mantine-1"
+               aria-labelledby="mantine-0"
                style="transition-property: opacity, transform; transition-duration: 200ms; transition-timing-function: ease; opacity: 1; transform: translateY(0px);"
       >
-        <div class="m_7 mantine-Modal-body"
-             id="mantine-0"
-        >
-          <header class="m_8 m_9 mantine-Modal-header c_0">
-            <div class="m_10 mantine-Stack-root"
-                 style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start;"
-            >
-              <h2 class="m_11 mantine-Modal-title c_1"
-                  id="mantine-1"
-              >
-                Delete Document Definition
-              </h2>
-            </div>
-            <button class="mantine-focus-auto mantine-active m_12 m_13 mantine-Modal-close m_14 mantine-CloseButton-root m_15 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    type="button"
-            >
-              <svg viewbox="0 0 15 15"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg"
-                   style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
-              >
-                <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
-                      fill="currentColor"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                >
-                </path>
-              </svg>
-            </button>
-          </header>
-          <div class="m_10 mantine-Stack-root"
-               style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+        <header class="m_7 c_0 m_8 mantine-Modal-header">
+          <h2 class="m_9 c_1 mantine-Modal-title"
+              role="heading"
+              id="mantine-0"
           >
-            <div class="m_7 mantine-Modal-body"
-                 id="mantine-0"
+            Delete Document Definition
+          </h2>
+          <button class="mantine-focus-auto mantine-active m_10 m_11 mantine-Modal-close m_12 mantine-CloseButton-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  type="button"
+          >
+            <svg viewbox="0 0 15 15"
+                 fill="none"
+                 xmlns="http://www.w3.org/2000/svg"
+                 style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
             >
-              <p class="mantine-focus-auto m_16 mantine-Text-root">
-                Are you sure you want to delete 'Test Doc Def 1'?
-              </p>
-            </div>
-            <div class="m_17 mantine-Divider-root"
-                 data-orientation="horizontal"
-                 role="separator"
-            >
-            </div>
-            <div class="m_18 mantine-Group-root"
-                 style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
-            >
-              <button class="mantine-focus-auto mantine-active c_2 c_3 c_4 c_5 c_6 m_19 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="subtle"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+              <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
+                    fill="currentColor"
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
               >
-                <span class="m_20 mantine-Button-inner">
-                  <span class="c_7 m_21 mantine-Button-label">
-                    Cancel
-                  </span>
-                </span>
-              </button>
-              <button class="mantine-focus-auto mantine-active c_2 c_3 c_4 c_5 c_6 m_19 mantine-Button-root m_15 mantine-UnstyledButton-root"
-                      data-variant="filled"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-              >
-                <span class="m_20 mantine-Button-inner">
-                  <span class="c_7 m_21 mantine-Button-label">
-                    Confirm
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
+              </path>
+            </svg>
+          </button>
+        </header>
+        <div class="m_14 mantine-Modal-body"
+             id="mantine-1"
+        >
+          <p class="mantine-focus-auto m_15 mantine-Text-root">
+            Are you sure you want to delete 'Test Doc Def 1'?
+          </p>
         </div>
-      </section>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Formpipe/Modals/ConfirmationModal WithSubtitle smoke-test 1`] = `
-<div>
-  <div class="m_0 mantine-Modal-root"
-       data-size="md"
-       data-centered="true"
-       style="--modal-size: var(--modal-size-md); --modal-y-offset: 5dvh; --mb-z-index: 200;"
-  >
-    <div class="mantine-Modal-overlay m_1 mantine-Overlay-root"
-         data-fixed="true"
-         style="--overlay-z-index: 200; transition-property: opacity; transition-duration: 200ms; transition-timing-function: ease; opacity: 1;"
-    >
-    </div>
-    <div class="m_2 m_3 mantine-Modal-inner">
-      <section class="m_4 m_5 mantine-Modal-content m_6 mantine-Paper-root"
-               data-modal-content="true"
-               role="dialog"
-               tabindex="-1"
-               aria-modal="true"
-               aria-describedby="mantine-0"
-               aria-labelledby="mantine-1"
-               style="transition-property: opacity, transform; transition-duration: 200ms; transition-timing-function: ease; opacity: 1; transform: translateY(0px);"
-      >
-        <div class="m_7 mantine-Modal-body"
-             id="mantine-0"
+        <div class="c_2 m_16 mantine-Divider-root"
+             data-orientation="horizontal"
+             role="separator"
         >
-          <header class="m_8 m_9 mantine-Modal-header c_0">
-            <div class="m_10 mantine-Stack-root"
-                 style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start;"
-            >
-              <h2 class="m_11 mantine-Modal-title c_1"
-                  id="mantine-1"
-              >
-                Confirmation Modal
-              </h2>
-              <p class="mantine-focus-auto m_12 mantine-Text-root"
-                 style="color: var(--mantine-color-dimmed);"
-              >
-                Confirmation Modal Subtitle
-              </p>
-            </div>
-            <button class="mantine-focus-auto mantine-active m_13 m_14 mantine-Modal-close m_15 mantine-CloseButton-root m_16 mantine-UnstyledButton-root"
-                    data-variant="subtle"
-                    type="button"
-            >
-              <svg viewbox="0 0 15 15"
-                   fill="none"
-                   xmlns="http://www.w3.org/2000/svg"
-                   style="width: var(--cb-icon-size, 70%); height: var(--cb-icon-size, 70%);"
-              >
-                <path d="M11.7816 4.03157C12.0062 3.80702 12.0062 3.44295 11.7816 3.2184C11.5571 2.99385 11.193 2.99385 10.9685 3.2184L7.50005 6.68682L4.03164 3.2184C3.80708 2.99385 3.44301 2.99385 3.21846 3.2184C2.99391 3.44295 2.99391 3.80702 3.21846 4.03157L6.68688 7.49999L3.21846 10.9684C2.99391 11.193 2.99391 11.557 3.21846 11.7816C3.44301 12.0061 3.80708 12.0061 4.03164 11.7816L7.50005 8.31316L10.9685 11.7816C11.193 12.0061 11.5571 12.0061 11.7816 11.7816C12.0062 11.557 12.0062 11.193 11.7816 10.9684L8.31322 7.49999L11.7816 4.03157Z"
-                      fill="currentColor"
-                      fill-rule="evenodd"
-                      clip-rule="evenodd"
-                >
-                </path>
-              </svg>
-            </button>
-          </header>
-          <div class="m_10 mantine-Stack-root"
-               style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+        </div>
+        <div class="c_3 m_17 mantine-Group-root"
+             data-testid="modal-footer"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
+        >
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_18 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="subtle"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
           >
-            <div class="m_7 mantine-Modal-body"
-                 id="mantine-0"
-            >
-            </div>
-            <div class="m_17 mantine-Divider-root"
-                 data-orientation="horizontal"
-                 role="separator"
-            >
-            </div>
-            <div class="m_18 mantine-Group-root"
-                 style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: end; --group-wrap: wrap;"
-            >
-              <button class="mantine-focus-auto mantine-active c_2 c_3 c_4 c_5 c_6 m_19 mantine-Button-root m_16 mantine-UnstyledButton-root"
-                      data-variant="subtle"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-              >
-                <span class="m_20 mantine-Button-inner">
-                  <span class="c_7 m_21 mantine-Button-label">
-                    Cancel
-                  </span>
-                </span>
-              </button>
-              <button class="mantine-focus-auto mantine-active c_2 c_3 c_4 c_5 c_6 m_19 mantine-Button-root m_16 mantine-UnstyledButton-root"
-                      data-variant="filled"
-                      data-size="md"
-                      type="button"
-                      style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
-              >
-                <span class="m_20 mantine-Button-inner">
-                  <span class="c_7 m_21 mantine-Button-label">
-                    Confirm
-                  </span>
-                </span>
-              </button>
-            </div>
-          </div>
+            <span class="m_19 mantine-Button-inner">
+              <span class="c_9 m_20 mantine-Button-label">
+                Cancel
+              </span>
+            </span>
+          </button>
+          <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_18 mantine-Button-root m_13 mantine-UnstyledButton-root"
+                  data-variant="filled"
+                  data-size="md"
+                  type="button"
+                  style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+          >
+            <span class="m_19 mantine-Button-inner">
+              <span class="c_9 m_20 mantine-Button-label">
+                Confirm
+              </span>
+            </span>
+          </button>
         </div>
       </section>
     </div>

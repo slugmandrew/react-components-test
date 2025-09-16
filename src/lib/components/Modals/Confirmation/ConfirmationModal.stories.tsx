@@ -9,7 +9,7 @@ const meta = {
   args: {
     title: "Confirmation Modal",
     opened: true,
-    onClose: fn(),
+    onCancel: fn(),
     onConfirm: fn(),
   },
   argTypes: {
