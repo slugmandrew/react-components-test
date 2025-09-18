@@ -54,7 +54,7 @@ export const TicketsOpen: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const card = canvas.getAllByRole("button")[0]
+    const card = canvas.getByRole("button", { name: /tickets open/i })
     await userEvent.click(card)
     expect(args.onClick).toHaveBeenCalled()
   },
