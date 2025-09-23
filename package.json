@@ -15,6 +15,7 @@
       "require": "./dist/lib/main.cjs.js"
     },
     "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
+    "./ActionCardBase.css": "./dist/lib/components/ActionCardBase/ActionCardBase.css",
     "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
     "./AppSwitcher.css": "./dist/lib/components/AppSwitcher/AppSwitcher.css",
     "./BaseModal.css": "./dist/lib/components/BaseModal/BaseModal.css",

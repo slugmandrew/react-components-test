@@ -3,6 +3,7 @@
  */
 
 // Components
+export { ActionCardBase } from "./components/ActionCardBase/ActionCardBase"
 export { ActionCard } from "./components/ActionCard/ActionCard"
 export { ActionIcon } from "./components/ActionIcon/ActionIcon"
 export { AppLayout } from "./components/AppLayout/AppLayout"
