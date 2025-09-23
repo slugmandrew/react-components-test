@@ -1,0 +1,195 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/ActionCardBase DisabledCard smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-disabled="true"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div>
+        Top Section
+      </div>
+    </div>
+    <div class="c_4">
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Formpipe/ActionCardBase FeaturedCard smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-featured="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div>
+        Top Section
+      </div>
+    </div>
+    <div class="c_4">
+      <div>
+        Bottom Section
+      </div>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/ActionCardBase LargeBottomText play-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div>
+        Top Section
+      </div>
+    </div>
+    <div class="c_4">
+      <h1 class="c_5 m_3 mantine-Title-root"
+          data-order="1"
+          style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+      >
+        Bottom Section
+      </h1>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/ActionCardBase LargeTopAndBottomText play-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <h1 class="c_4 m_3 mantine-Title-root"
+          data-order="1"
+          style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+      >
+        Top Section
+      </h1>
+    </div>
+    <div class="c_5">
+      <h1 class="c_4 m_3 mantine-Title-root"
+          data-order="1"
+          style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+      >
+        Bottom Section
+      </h1>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/ActionCardBase LargeTopText play-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <h1 class="c_4 m_3 mantine-Title-root"
+          data-order="1"
+          style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+      >
+        Top Section
+      </h1>
+    </div>
+    <div class="c_5">
+      <div>
+        Bottom Section
+      </div>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/ActionCardBase ModifiedCard smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-modified="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div>
+        Top Section
+      </div>
+    </div>
+    <div class="c_4">
+      <div>
+        Bottom Section
+      </div>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/ActionCardBase MultipleLines play-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div>
+        Top Section
+      </div>
+    </div>
+    <div class="c_4">
+      <div>
+        Bottom Section is really long and goes onto two lines
+      </div>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/ActionCardBase TwoTextSections play-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div>
+        Top Section
+      </div>
+    </div>
+    <div class="c_4">
+      <div>
+        Bottom Section
+      </div>
+    </div>
+  </div>
+</button>
+`;

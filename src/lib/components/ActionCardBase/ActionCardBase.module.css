@@ -1,40 +1,46 @@
-.card {
+.root {
   composes: animate from "../../../global/animation.module.css";
-  cursor: pointer;
+  /* utilise Mantine's built-in focus style class, ensuring consistency: https://mantine.dev/styles/global-styles/#static-classes */
+  composes: mantine-focus-auto from "@mantine/core/styles.css";
 
-  /* Hide the secondary action by default */
-  .secondarySection {
-    display: none;
-  }
+  border: none;
 
-  &:hover {
-    .secondarySection {
-      display: flex;
+  &[data-clickable="true"] {
+    cursor: pointer;
+    &:hover {
+      background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+    }
+
+    /* Take the shadow off when focused, as the focus ring combined with it is too much clutter */
+    &:focus-visible {
+      box-shadow: none;
     }
   }
 
   &[data-modified] {
     box-shadow: 0 0 0.3rem 0 light-dark(var(--mantine-color-secondary-2), var(--mantine-color-secondary-4));
   }
+
+  &[data-featured] {
+    background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+    color: var(--mantine-color-white);
+
+    &:hover {
+      background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark));
+    }
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
+    color: light-dark(var(--disabled-color-light), var(--disabled-color-dark));
+  }
 }
 
-/*
-  Truncate the title if it spans more than 3 lines
-  https://blog.logrocket.com/ways-truncate-text-css/#webkit-line-clamp-multi-line-text-truncation
-*/
-.title {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.secondaryText {
-  width: 90%;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
+.topSection,
+.bottomSection {
+  width: 100%;
+  text-align: start;
 }
 
 .disabled {

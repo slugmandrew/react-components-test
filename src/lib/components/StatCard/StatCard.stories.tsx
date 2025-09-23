@@ -75,11 +75,3 @@ export const NoAction: Story = {
     secondaryText: "Tickets answered within 1 hour",
   },
 }
-
-export const Narrow: Story = {
-  args: {
-    text: "99%",
-    secondaryText: "People that prefer wide cards",
-    narrow: true,
-  },
-}

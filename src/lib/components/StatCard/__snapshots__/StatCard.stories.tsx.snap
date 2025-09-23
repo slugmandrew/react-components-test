@@ -1,59 +1,34 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Formpipe/StatCard Narrow smoke-test 1`] = `
-<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-         aria-labelledby="stat-label-people-that-prefer-wide-cards-:r14: stat-value-99%-:r14:"
-         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(18rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
->
-  <div class="m_2 mantine-Stack-root"
-       aria-roledescription="region"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h2 class="c_3 m_4 mantine-Title-root"
-          data-order="2"
-          id="stat-value-99%-:r14:"
-          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
-      >
-        99%
-      </h2>
-    </div>
-    <p class="mantine-focus-auto c_4 m_5 mantine-Text-root"
-       id="stat-label-people-that-prefer-wide-cards-:r14:"
-    >
-      People that prefer wide cards
-    </p>
-  </div>
-</section>
-`;
-
 exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
 <section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-testid="StatCard-69%"
          aria-labelledby="stat-label-tickets-answered-within-1-hour-:ro: stat-value-69%-:ro:"
          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       aria-roledescription="region"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h2 class="c_3 m_4 mantine-Title-root"
-          data-order="2"
-          id="stat-value-69%-:ro:"
-          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        69%
-      </h2>
+        <h2 class="c_4 m_4 mantine-Title-root"
+            data-order="2"
+            id="stat-value-69%-:ro:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+        >
+          69%
+        </h2>
+      </div>
     </div>
-    <p class="mantine-focus-auto c_4 m_5 mantine-Text-root"
-       id="stat-label-tickets-answered-within-1-hour-:ro:"
-    >
-      Tickets answered within 1 hour
-    </p>
+    <div class="c_5">
+      <p class="mantine-focus-auto m_5 mantine-Text-root"
+         id="stat-label-tickets-answered-within-1-hour-:ro:"
+      >
+        Tickets answered within 1 hour
+      </p>
+    </div>
   </div>
 </section>
 `;
@@ -62,45 +37,48 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
 <button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        data-testid="StatCard-000"
         aria-labelledby="stat-label-tickets-awaiting-feedback-:rc: stat-value-000-:rc:"
-        tabindex="0"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       aria-roledescription="button"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h2 class="c_3 m_4 mantine-Title-root"
-          data-order="2"
-          id="stat-value-000-:rc:"
-          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        000
-      </h2>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right fa-lg "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        <h2 class="c_4 m_4 mantine-Title-root"
+            data-order="2"
+            id="stat-value-000-:rc:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
         >
-        </path>
-      </svg>
+          000
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
-    <p class="mantine-focus-auto c_4 m_5 mantine-Text-root"
-       id="stat-label-tickets-awaiting-feedback-:rc:"
-    >
-      Tickets awaiting feedback
-    </p>
+    <div class="c_5">
+      <p class="mantine-focus-auto m_5 mantine-Text-root"
+         id="stat-label-tickets-awaiting-feedback-:rc:"
+      >
+        Tickets awaiting feedback
+      </p>
+    </div>
   </div>
 </button>
 `;
@@ -109,45 +87,48 @@ exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
 <button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        data-testid="StatCard-000"
         aria-labelledby="stat-label-tickets-open-:r0: stat-value-000-:r0:"
-        tabindex="0"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       aria-roledescription="button"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h2 class="c_3 m_4 mantine-Title-root"
-          data-order="2"
-          id="stat-value-000-:r0:"
-          style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        000
-      </h2>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right fa-lg "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        <h2 class="c_4 m_4 mantine-Title-root"
+            data-order="2"
+            id="stat-value-000-:r0:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
         >
-        </path>
-      </svg>
+          000
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
-    <p class="mantine-focus-auto c_4 m_5 mantine-Text-root"
-       id="stat-label-tickets-open-:r0:"
-    >
-      Tickets open
-    </p>
+    <div class="c_5">
+      <p class="mantine-focus-auto m_5 mantine-Text-root"
+         id="stat-label-tickets-open-:r0:"
+      >
+        Tickets open
+      </p>
+    </div>
   </div>
 </button>
 `;

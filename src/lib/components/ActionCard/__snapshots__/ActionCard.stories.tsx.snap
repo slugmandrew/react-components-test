@@ -4,27 +4,420 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
 <div class="m_0 mantine-Group-root"
      style="--group-gap: var(--mantine-spacing-lg); --group-align: center; --group-justify: left; --group-wrap: wrap;"
 >
-  <div class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
-       data-testid="ActionCard-Invoice Search (Featured)"
-       style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+  <button class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          data-featured="true"
+          type="button"
+          data-testid="ActionCard-Featured Card"
+          aria-labelledby="action-label-featured-card-:r5l:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
   >
     <div class="m_3 mantine-Stack-root"
-         style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
     >
-      <div class="m_0 mantine-Group-root"
+      <div class="c_3">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_4 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-featured-card-:r5l:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Featured Card
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="plus"
+               class="svg-inline--fa fa-plus fa-lg "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-plus"
+          >
+            <path fill="currentColor"
+                  d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_5">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Featured Card-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+        >
+          <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+            More Info
+          </p>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="pen-to-square"
+               class="svg-inline--fa fa-pen-to-square "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+               data-testid="icon-pen-to-square"
+               style="cursor: pointer;"
+          >
+            <path fill="currentColor"
+                  d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r62:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_3">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_4 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r62:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right fa-lg "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_5">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+        >
+          <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+            More Info
+          </p>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="pen-to-square"
+               class="svg-inline--fa fa-pen-to-square "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+               data-testid="icon-pen-to-square"
+               style="cursor: pointer;"
+          >
+            <path fill="currentColor"
+                  d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </button>
+  <section class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
+           data-disabled="true"
+           data-testid="ActionCard-Disabled Search"
+           aria-labelledby="action-label-disabled-search-:r6f:"
+           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_3">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_4 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-disabled-search-:r6f:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Disabled Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right fa-lg "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_5">
+      </div>
+    </div>
+  </section>
+  <section class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
+           data-testid="ActionCard-Editable Search"
+           aria-labelledby="action-label-editable-search-:r6n:"
+           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_3">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_4 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-editable-search-:r6n:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Editable Search
+          </h3>
+        </div>
+      </div>
+      <div class="c_5">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Editable Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+        >
+          <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+            More Info
+          </p>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="pen-to-square"
+               class="svg-inline--fa fa-pen-to-square "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+               data-testid="icon-pen-to-square"
+               style="cursor: pointer;"
+          >
+            <path fill="currentColor"
+                  d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+  <button class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Runnable Search"
+          aria-labelledby="action-label-runnable-search-:r71:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_3">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_4 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-runnable-search-:r71:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Runnable Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right fa-lg "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_5">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Runnable Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+        >
+          <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="c_0 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
+          aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r7b:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_3">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_4 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r7b:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Runnable Search, not editable, and is too big to fit on the card
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right fa-lg "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_5">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+        >
+          <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+            More Info
+          </p>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="pen-to-square"
+               class="svg-inline--fa fa-pen-to-square "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 512 512"
+               data-testid="icon-pen-to-square"
+               style="cursor: pointer;"
+          >
+            <path fill="currentColor"
+                  d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-disabled="true"
+         data-testid="ActionCard-Disabled Search"
+         aria-labelledby="action-label-disabled-search-:r1s:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_3 m_4 mantine-Title-root"
+        <h3 class="c_4 m_4 mantine-Title-root"
             data-order="3"
+            id="action-label-disabled-search-:r1s:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
-          Invoice Search (Featured)
+          Disabled Search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_5">
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-featured="true"
+        type="button"
+        data-testid="ActionCard-Featured Card"
+        aria-labelledby="action-label-featured-card-:rk:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-featured-card-:rk:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Featured Card
         </h3>
         <svg aria-hidden="true"
              focusable="false"
              data-prefix="fasr"
              data-icon="plus"
-             class="svg-inline--fa fa-plus "
+             class="svg-inline--fa fa-plus fa-lg "
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -36,11 +429,13 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="c_4 m_0 mantine-Group-root"
-           data-testid="ActionCard-Invoice Search (Featured)-Secondary-Section"
+    </div>
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Featured Card-Secondary-Section"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
           More Info
         </p>
         <svg aria-hidden="true"
@@ -52,6 +447,8 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 512 512"
              data-testid="icon-pen-to-square"
+             aria-describedby=":rv:"
+             style="cursor: pointer;"
         >
           <path fill="currentColor"
                 d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
@@ -61,193 +458,27 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       </div>
     </div>
   </div>
-  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
-       data-testid="ActionCard-Invoice Search"
-       style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+</button>
+`;
+
+exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
+        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r4h:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Stack-root"
-         style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-    >
-      <div class="m_0 mantine-Group-root"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h3 class="c_3 m_4 mantine-Title-root"
+        <h3 class="c_4 m_4 mantine-Title-root"
             data-order="3"
-            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-        >
-          Invoice Search
-        </h3>
-        <svg aria-hidden="true"
-             focusable="false"
-             data-prefix="fasr"
-             data-icon="arrow-right"
-             class="svg-inline--fa fa-arrow-right "
-             role="img"
-             xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 448 512"
-             data-testid="icon-arrow-right"
-        >
-          <path fill="currentColor"
-                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-          >
-          </path>
-        </svg>
-      </div>
-      <div class="c_4 m_0 mantine-Group-root"
-           data-testid="ActionCard-Invoice Search-Secondary-Section"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-      >
-        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-          More Info
-        </p>
-        <svg aria-hidden="true"
-             focusable="false"
-             data-prefix="fasr"
-             data-icon="pen-to-square"
-             class="svg-inline--fa fa-pen-to-square "
-             role="img"
-             xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 512 512"
-             data-testid="icon-pen-to-square"
-        >
-          <path fill="currentColor"
-                d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
-          >
-          </path>
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div class="c_7 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
-       data-testid="ActionCard-Disabled Search"
-       style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
-  >
-    <div class="m_3 mantine-Stack-root"
-         style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-    >
-      <div class="m_0 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-      >
-        <h3 class="c_3 m_4 mantine-Title-root"
-            data-order="3"
-            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-        >
-          Disabled Search
-        </h3>
-        <svg aria-hidden="true"
-             focusable="false"
-             data-prefix="fasr"
-             data-icon="arrow-right"
-             class="svg-inline--fa fa-arrow-right "
-             role="img"
-             xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 448 512"
-             data-testid="icon-arrow-right"
-        >
-          <path fill="currentColor"
-                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-          >
-          </path>
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
-       data-testid="ActionCard-Editable Search"
-       style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
-  >
-    <div class="m_3 mantine-Stack-root"
-         style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-    >
-      <div class="m_0 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-      >
-        <h3 class="c_3 m_4 mantine-Title-root"
-            data-order="3"
-            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-        >
-          Editable Search
-        </h3>
-      </div>
-      <div class="c_4 m_0 mantine-Group-root"
-           data-testid="ActionCard-Editable Search-Secondary-Section"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-      >
-        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-          More Info
-        </p>
-        <svg aria-hidden="true"
-             focusable="false"
-             data-prefix="fasr"
-             data-icon="pen-to-square"
-             class="svg-inline--fa fa-pen-to-square "
-             role="img"
-             xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 512 512"
-             data-testid="icon-pen-to-square"
-        >
-          <path fill="currentColor"
-                d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
-          >
-          </path>
-        </svg>
-      </div>
-    </div>
-  </div>
-  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
-       data-testid="ActionCard-Runnable Search"
-       style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
-  >
-    <div class="m_3 mantine-Stack-root"
-         style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-    >
-      <div class="m_0 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-      >
-        <h3 class="c_3 m_4 mantine-Title-root"
-            data-order="3"
-            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-        >
-          Runnable Search
-        </h3>
-        <svg aria-hidden="true"
-             focusable="false"
-             data-prefix="fasr"
-             data-icon="arrow-right"
-             class="svg-inline--fa fa-arrow-right "
-             role="img"
-             xmlns="http://www.w3.org/2000/svg"
-             viewbox="0 0 448 512"
-             data-testid="icon-arrow-right"
-        >
-          <path fill="currentColor"
-                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-          >
-          </path>
-        </svg>
-      </div>
-      <div class="c_4 m_0 mantine-Group-root"
-           data-testid="ActionCard-Runnable Search-Secondary-Section"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-      >
-        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-          More Info
-        </p>
-      </div>
-    </div>
-  </div>
-  <div class="c_6 c_1 c_2 m_1 mantine-Card-root m_2 mantine-Paper-root"
-       data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-       style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
-  >
-    <div class="m_3 mantine-Stack-root"
-         style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-    >
-      <div class="m_0 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-      >
-        <h3 class="c_3 m_4 mantine-Title-root"
-            data-order="3"
+            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r4h:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Runnable Search, not editable, and is too big to fit on the card
@@ -256,7 +487,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="arrow-right"
-             class="svg-inline--fa fa-arrow-right "
+             class="svg-inline--fa fa-arrow-right fa-lg "
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -268,11 +499,82 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <div class="c_4 m_0 mantine-Group-root"
+    </div>
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
            data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
            style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+          You can click this card to perform a search, or click the icon to edit the search
+        </p>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="pen-to-square"
+             class="svg-inline--fa fa-pen-to-square "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-pen-to-square"
+             style="cursor: pointer;"
+        >
+          <path fill="currentColor"
+                d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search, not editable"
+        aria-labelledby="action-label-runnable-search,-not-editable-:r3b:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search,-not-editable-:r3b:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Runnable Search, not editable
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search, not editable-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+      >
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
           More Info
         </p>
         <svg aria-hidden="true"
@@ -284,6 +586,7 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 512 512"
              data-testid="icon-pen-to-square"
+             style="cursor: pointer;"
         >
           <path fill="currentColor"
                 d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
@@ -293,541 +596,371 @@ exports[`Formpipe/ActionCard CardGrid smoke-test 1`] = `
       </div>
     </div>
   </div>
-</div>
-`;
-
-exports[`Formpipe/ActionCard DisabledCard play-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Disabled Search"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
->
-  <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-      >
-        Disabled Search
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-        >
-        </path>
-      </svg>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Formpipe/ActionCard FeaturedCard play-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Invoice Search (Featured)"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
->
-  <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-      >
-        Invoice Search (Featured)
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="plus"
-           class="svg-inline--fa fa-plus "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-plus"
-      >
-        <path fill="currentColor"
-              d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
-        >
-        </path>
-      </svg>
-    </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Invoice Search (Featured)-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        More Info
-      </p>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="pen-to-square"
-           class="svg-inline--fa fa-pen-to-square "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 512 512"
-           data-testid="icon-pen-to-square"
-           aria-describedby=":rt:"
-      >
-        <path fill="currentColor"
-              d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
-        >
-        </path>
-      </svg>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Formpipe/ActionCard LongSecondaryText smoke-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
->
-  <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-      >
-        Runnable Search, not editable, and is too big to fit on the card
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-        >
-        </path>
-      </svg>
-    </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        You can click this card to perform a search, or click the icon to edit the search
-      </p>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="pen-to-square"
-           class="svg-inline--fa fa-pen-to-square "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 512 512"
-           data-testid="icon-pen-to-square"
-      >
-        <path fill="currentColor"
-              d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
-        >
-        </path>
-      </svg>
-    </div>
-  </div>
-</div>
-`;
-
-exports[`Formpipe/ActionCard LongText smoke-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Runnable Search, not editable"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
->
-  <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
-  >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
-      >
-        Runnable Search, not editable
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
-        >
-        </path>
-      </svg>
-    </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Runnable Search, not editable-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        More Info
-      </p>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="pen-to-square"
-           class="svg-inline--fa fa-pen-to-square "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 512 512"
-           data-testid="icon-pen-to-square"
-      >
-        <path fill="currentColor"
-              d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
-        >
-        </path>
-      </svg>
-    </div>
-  </div>
-</div>
+</button>
 `;
 
 exports[`Formpipe/ActionCard MinimalContent smoke-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Create new search"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-testid="ActionCard-Create new search"
+         aria-labelledby="action-label-create-new-search-:r54:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        Create new search
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-create-new-search-:r54:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
-        </path>
-      </svg>
+          Create new search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Create new search-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-      </p>
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Create new search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+      >
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+        </p>
+      </div>
     </div>
   </div>
-</div>
+</section>
 `;
 
 exports[`Formpipe/ActionCard ModifiedCard play-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-modified="true"
-     data-testid="ActionCard-Invoice Search (Modified)"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-modified="true"
+        type="button"
+        data-testid="ActionCard-Invoice Search (Modified)"
+        aria-labelledby="action-label-invoice-search-(modified)-:r18:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        Invoice Search (Modified)
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-invoice-search-(modified)-:r18:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
-        </path>
-      </svg>
+          Invoice Search (Modified)
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Invoice Search (Modified)-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        More Info
-      </p>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="pen-to-square"
-           class="svg-inline--fa fa-pen-to-square "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 512 512"
-           data-testid="icon-pen-to-square"
-           aria-describedby=":r1g:"
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Invoice Search (Modified)-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <path fill="currentColor"
-              d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+          More Info
+        </p>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="pen-to-square"
+             class="svg-inline--fa fa-pen-to-square "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-pen-to-square"
+             aria-describedby=":r1j:"
+             style="cursor: pointer;"
         >
-        </path>
-      </svg>
+          <path fill="currentColor"
+                d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
   </div>
-</div>
+</button>
 `;
 
 exports[`Formpipe/ActionCard NoPrimaryAction play-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Editable Search"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-testid="ActionCard-Editable Search"
+         aria-labelledby="action-label-editable-search-:r2a:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        Editable Search
-      </h3>
-    </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Editable Search-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        More Info
-      </p>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="pen-to-square"
-           class="svg-inline--fa fa-pen-to-square "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 512 512"
-           data-testid="icon-pen-to-square"
-           aria-describedby=":r2d:"
-      >
-        <path fill="currentColor"
-              d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-editable-search-:r2a:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
-        </path>
-      </svg>
+          Editable Search
+        </h3>
+      </div>
+    </div>
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Editable Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+      >
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+          More Info
+        </p>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="pen-to-square"
+             class="svg-inline--fa fa-pen-to-square "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-pen-to-square"
+             aria-describedby=":r2i:"
+             style="cursor: pointer;"
+        >
+          <path fill="currentColor"
+                d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
   </div>
-</div>
+</section>
 `;
 
 exports[`Formpipe/ActionCard NoSecondaryAction play-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Runnable Search"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search"
+        aria-labelledby="action-label-runnable-search-:r2r:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        Runnable Search
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search-:r2r:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
-        </path>
-      </svg>
+          Runnable Search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Runnable Search-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        More Info
-      </p>
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+      >
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
     </div>
   </div>
-</div>
+</button>
 `;
 
 exports[`Formpipe/ActionCard RegularCard play-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Invoice Search"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Invoice Search"
+        aria-labelledby="action-label-invoice-search-:r0:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        Invoice Search
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-invoice-search-:r0:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
-        </path>
-      </svg>
+          Invoice Search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Invoice Search-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        More Info
-      </p>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="pen-to-square"
-           class="svg-inline--fa fa-pen-to-square "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 512 512"
-           data-testid="icon-pen-to-square"
-           aria-describedby=":ra:"
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Invoice Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <path fill="currentColor"
-              d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+          More Info
+        </p>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="pen-to-square"
+             class="svg-inline--fa fa-pen-to-square "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-pen-to-square"
+             aria-describedby=":rb:"
+             style="cursor: pointer;"
         >
-        </path>
-      </svg>
+          <path fill="currentColor"
+                d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
   </div>
-</div>
+</button>
 `;
 
 exports[`Formpipe/ActionCard TruncatedText play-test 1`] = `
-<div class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
-     data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
+        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r3u:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
-       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="m_3 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
-    >
-      <h3 class="c_3 m_4 mantine-Title-root"
-          data-order="3"
-          style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+    <div class="c_3">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        Runnable Search, not editable, and is too big to fit on the card
-      </h3>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="arrow-right"
-           class="svg-inline--fa fa-arrow-right "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 448 512"
-           data-testid="icon-arrow-right"
-      >
-        <path fill="currentColor"
-              d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+        <h3 class="c_4 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r3u:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
-        </path>
-      </svg>
+          Runnable Search, not editable, and is too big to fit on the card
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right fa-lg "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
-    <div class="c_4 m_3 mantine-Group-root"
-         data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
-    >
-      <p class="mantine-focus-auto c_5 m_5 mantine-Text-root">
-        More Info
-      </p>
-      <svg aria-hidden="true"
-           focusable="false"
-           data-prefix="fasr"
-           data-icon="pen-to-square"
-           class="svg-inline--fa fa-pen-to-square "
-           role="img"
-           xmlns="http://www.w3.org/2000/svg"
-           viewbox="0 0 512 512"
-           data-testid="icon-pen-to-square"
+    <div class="c_5">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
       >
-        <path fill="currentColor"
-              d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+        <p class="mantine-focus-auto c_6 m_5 mantine-Text-root">
+          More Info
+        </p>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="pen-to-square"
+             class="svg-inline--fa fa-pen-to-square "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-pen-to-square"
+             style="cursor: pointer;"
         >
-        </path>
-      </svg>
+          <path fill="currentColor"
+                d="M330 137.9L374.1 182 233.7 322.4l-50.4 6.3 6.3-50.4L330 137.9zM425 199l17-17 36.1-36.1L512 112 478.1 78.1 433.9 33.9 400 0 366.1 33.9 330 70 313 87l-17 17L144 256l-9.9 78.9L128 384l49.1-6.1L256 368 408 216l17-17zm-17-50.9L363.9 104 400 67.9 444.1 112 408 148.1zM24 64L0 64 0 88 0 488l0 24 24 0 400 0 24 0 0-24 0-176 0-24-48 0 0 24 0 152L48 464l0-352 152 0 24 0 0-48-24 0L24 64z"
+          >
+          </path>
+        </svg>
+      </div>
     </div>
   </div>
-</div>
+</button>
 `;

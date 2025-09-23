@@ -1,13 +1,15 @@
-import React, { FC } from "react"
+import React, { FC, useId } from "react"
 import { Card, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
+import { ActionCardBase } from "lib/components/ActionCardBase/ActionCardBase"
+import { kebabCase } from "utils/strings"
 
 export type ActionCardProps = {
   text: string
   icon?: FormpipeIcon
-  action?: () => void
+  onClick?: () => void
   tooltip?: string
   secondaryText?: string
   secondaryIcon?: FormpipeIcon
@@ -16,7 +18,6 @@ export type ActionCardProps = {
   featured?: boolean
   disabled?: boolean
   modified?: boolean
-  narrow?: boolean
 }
 
 /**
@@ -28,7 +29,7 @@ export type ActionCardProps = {
 export const ActionCard: FC<ActionCardProps> = ({
   text,
   icon,
-  action,
+  onClick,
   tooltip,
   secondaryText,
   secondaryIcon,
@@ -37,31 +38,32 @@ export const ActionCard: FC<ActionCardProps> = ({
   featured = false,
   disabled = false,
   modified = false,
-  narrow = false,
-}) => (
-  <Card
-    mod={{ modified }}
-    w={narrow ? "18rem" : "22rem"}
-    h={"8rem"}
-    p={"md"}
-    shadow={"xs"}
-    radius={"sm"}
-    className={classes.card}
-    classNames={{ root: disabled ? classes.disabled : featured ? classes.featured : classes.regular }}
-    data-testid={`ActionCard-${text}`}
-    onClick={!disabled ? action : undefined}>
-    <Stack h="100%" justify={"space-between"}>
-      <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-        <Title order={3} className={classes.title}>
-          {text}
-        </Title>
-        {icon && (
-          <Tooltip label={tooltip} disabled={!tooltip} withArrow>
-            <Icon name={icon} />
-          </Tooltip>
-        )}
-      </Group>
-      {!disabled && (
+}) => {
+  const autoId = useId()
+  // Assign unique ids for the label and value for accessibility
+  const labelId = `action-label-${kebabCase(text)}-${autoId}`
+
+  return (
+    <ActionCardBase
+      disabled={disabled}
+      featured={featured}
+      modified={modified}
+      data-testid={`ActionCard-${text}`}
+      aria-labelledby={labelId}
+      onClick={!disabled ? onClick : undefined}
+      topSection={
+        <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
+          <Title order={3} className={classes.title} id={labelId}>
+            {text}
+          </Title>
+          {icon && (
+            <Tooltip label={tooltip} disabled={!tooltip} withArrow>
+              <Icon size={"lg"} name={icon} />
+            </Tooltip>
+          )}
+        </Group>
+      }
+      bottomSection={
         <Group className={classes.secondarySection} justify={"space-between"} data-testid={`ActionCard-${text}-Secondary-Section`}>
           <Text className={classes.secondaryText}>{secondaryText}</Text>
           {secondaryIcon && (
@@ -76,7 +78,7 @@ export const ActionCard: FC<ActionCardProps> = ({
             </Tooltip>
           )}
         </Group>
-      )}
-    </Stack>
-  </Card>
-)
+      }
+    />
+  )
+}

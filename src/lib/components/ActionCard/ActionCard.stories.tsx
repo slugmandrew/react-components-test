@@ -18,7 +18,7 @@ const meta = {
         category: "Primary Action",
       },
     },
-    action: {
+    onClick: {
       control: false,
       description: "The action to run when the card is clicked",
       table: {
@@ -101,7 +101,7 @@ export const RegularCard: Story = {
     secondaryText: "More Info",
     secondaryIcon: "pen-to-square",
     secondaryToolTip: "Edit this search",
-    action: fn(),
+    onClick: fn(),
     secondaryAction: fn(),
   },
   play: async ({ canvasElement, args }) => {
@@ -119,7 +119,7 @@ export const RegularCard: Story = {
     // click the text
     await userEvent.click(text)
     // check the action was called
-    expect(args.action).toHaveBeenCalled()
+    expect(args.onClick).toHaveBeenCalled()
     // check the secondary action was not called
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon exists
@@ -129,7 +129,7 @@ export const RegularCard: Story = {
     // check the secondary action was called
     expect(args.secondaryAction).toHaveBeenCalledTimes(1)
     // check the primary action was not called again
-    expect(args.action).toHaveBeenCalledTimes(1)
+    expect(args.onClick).toHaveBeenCalledTimes(1)
   },
 }
 
@@ -139,7 +139,7 @@ export const FeaturedCard: Story = {
     ...RegularCard.args,
     icon: "plus",
     featured: true,
-    text: RegularCard.args?.text + " (Featured)",
+    text: "Featured Card",
   },
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
 }
@@ -169,7 +169,7 @@ export const DisabledCard: Story = {
     // click it
     await userEvent.click(text)
     // check both actions were NOT called
-    expect(args.action).not.toHaveBeenCalled()
+    expect(args.onClick).not.toHaveBeenCalled()
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon does not exist
     const secondaryIcon = await canvas.queryByTestId("icon-pen-to-square")
@@ -183,7 +183,7 @@ export const NoPrimaryAction: Story = {
     ...RegularCard.args,
     text: "Editable Search",
     icon: undefined,
-    action: undefined,
+    onClick: undefined,
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
@@ -193,7 +193,7 @@ export const NoPrimaryAction: Story = {
     // click it
     await userEvent.click(text)
     // check the main action is undefined
-    expect(args.action).toBe(undefined)
+    expect(args.onClick).toBe(undefined)
     expect(args.secondaryAction).not.toHaveBeenCalled()
     // check the secondary action icon exists
     const secondaryIcon = await canvas.getByTestId("icon-pen-to-square")
@@ -220,7 +220,7 @@ export const NoSecondaryAction: Story = {
     // click it
     await userEvent.click(text)
     // check the action was called
-    expect(args.action).toHaveBeenCalled()
+    expect(args.onClick).toHaveBeenCalled()
     // check the secondary action was not called
     expect(args.secondaryAction).toBe(undefined)
     // check the secondary action icon does not exist
