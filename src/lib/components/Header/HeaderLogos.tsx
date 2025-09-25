@@ -31,7 +31,7 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkMod
   const isMobile = useIsMobile()
 
   return (
-    <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }} hiddenFrom="sm">
+    <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }}>
       <Image p={"sm"} src={isDarkMode ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} alt="Formpipe crest logo" />
       {logoLightModeSrc && isLightMode ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} alt={logoAlt} /> : isLightMode && title}
       {logoDarkModeSrc && isDarkMode ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} alt={logoAlt} /> : isDarkMode && title}
