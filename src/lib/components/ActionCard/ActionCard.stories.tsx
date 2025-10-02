@@ -1,7 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { ActionCard, ActionCardProps } from "./ActionCard"
 import { expect, fn, userEvent, within } from "@storybook/test"
-import { Group } from "@mantine/core"
+import { Group, Tooltip } from "@mantine/core"
 import { iconControl } from "storybook/mixins"
 
 const meta = {

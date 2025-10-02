@@ -4,7 +4,6 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
 <section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-testid="StatCard-69%"
          aria-labelledby="stat-label-tickets-answered-within-1-hour-:ro: stat-value-69%-:ro:"
-         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -39,7 +38,6 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
         type="button"
         data-testid="StatCard-000"
         aria-labelledby="stat-label-tickets-awaiting-feedback-:rc: stat-value-000-:rc:"
-        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -89,7 +87,6 @@ exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
         type="button"
         data-testid="StatCard-000"
         aria-labelledby="stat-label-tickets-open-:r0: stat-value-000-:r0:"
-        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-md); width: calc(22rem * var(--mantine-scale)); height: calc(8rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"

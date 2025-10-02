@@ -4,6 +4,10 @@
   composes: mantine-focus-auto from "@mantine/core/styles.css";
 
   border: none;
+  height: 8rem;
+  width: 22rem;
+  box-shadow: var(--mantine-shadow-xs);
+  border-radius: var(--mantine-radius-sm);
 
   &[data-clickable="true"] {
     cursor: pointer;

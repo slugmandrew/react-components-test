@@ -2,6 +2,7 @@ import { Meta, StoryObj } from "@storybook/react"
 import { ActionCardBase } from "./ActionCardBase"
 import { fn, within } from "@storybook/test"
 import { Title } from "lib/main"
+import { Tooltip } from "@mantine/core"
 
 const meta = {
   title: "Formpipe/ActionCardBase",
@@ -122,4 +123,29 @@ export const DisabledCard: Story = {
     ...TwoTextSections.args,
     disabled: true,
   },
+}
+
+// A very minimal example with just a text
+export const ClickableWithTooltip: Story = {
+  args: {
+    ...TwoTextSections.args,
+  },
+  render: (args) => (
+    <Tooltip label={"Here is a tooltip with some more information"}>
+      <ActionCardBase {...args} />
+    </Tooltip>
+  ),
+}
+
+// A very minimal example with just a text
+export const NotClickableWithTooltip: Story = {
+  args: {
+    ...TwoTextSections.args,
+    onClick: undefined,
+  },
+  render: (args) => (
+    <Tooltip label={"Here is a tooltip with some more information"}>
+      <ActionCardBase {...args} />
+    </Tooltip>
+  ),
 }
