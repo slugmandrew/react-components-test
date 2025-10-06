@@ -1,15 +1,12 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { ActionCardBase } from "./ActionCardBase"
 import { fn, within } from "@storybook/test"
-import { Title } from "lib/main"
 import { Tooltip } from "@mantine/core"
+import { Title } from "../../Title/Title"
 
 const meta = {
-  title: "Formpipe/ActionCardBase",
+  title: "Formpipe/Cards/ActionCardBase",
   component: ActionCardBase,
-  parameters: {
-    layout: "centered",
-  },
   argTypes: {
     onClick: {
       control: false,

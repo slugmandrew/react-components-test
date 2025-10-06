@@ -3,14 +3,14 @@
  */
 
 // Components
-export { ActionCardBase } from "./components/ActionCardBase/ActionCardBase"
-export { ActionCard } from "./components/ActionCard/ActionCard"
+export { ActionCardBase } from "./components/cards/ActionCardBase/ActionCardBase"
+export { ActionCard } from "./components/cards/ActionCard/ActionCard"
 export { ActionIcon } from "./components/ActionIcon/ActionIcon"
 export { AppLayout } from "./components/AppLayout/AppLayout"
 export { AppSwitcher } from "./components/AppSwitcher/AppSwitcher"
 export { BaseModal } from "./components/Modals/BaseModal"
 export { Button } from "./components/Button/Button"
-export { Card } from "./components/Card/Card"
+export { CardBase } from "lib/components/cards/CardBase/CardBase"
 export { CheckboxCard } from "./components/CheckboxCard/CheckboxCard"
 export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeToggle"
 export { ConfirmationModal } from "./components/Modals/Confirmation/ConfirmationModal"
@@ -26,13 +26,13 @@ export { Paper } from "./components/Paper/Paper"
 export { Sidebar } from "./components/Sidebar/Sidebar"
 export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { SideDrawerTabbed } from "./components/SideDrawerTabbed/SideDrawerTabbed"
-export { StatCard } from "./components/StatCard/StatCard"
+export { StatCard } from "./components/cards/StatCard/StatCard"
 export { Table } from "./components/Table/Table"
 export { Title } from "./components/Title/Title"
+export { UserCard } from "./components/cards/UserCard/UserCard"
 
 // Hooks
 export { useGlobalStore } from "./hooks/useGlobalStore"
-export { useNotificationStorage } from "./hooks/useNotificationStorage"
 export { useToast } from "./hooks/useToast"
 export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpandedStorage"
 export { useSideDrawer } from "./hooks/useSideDrawer"

@@ -1,0 +1,1257 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/Cards/UserCard Admin smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-john-doe-:rp:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="crown"
+             class="svg-inline--fa fa-crown "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 576 512"
+             data-testid="icon-crown"
+        >
+          <path fill="currentColor"
+                d="M309 106c11.4-7 19-19.7 19-34c0-22.1-17.9-40-40-40s-40 17.9-40 40c0 14.4 7.6 27 19 34l-5.8 11.6L214 212.1 192 256l-38.3-30.7L89.1 173.7 72 160c5-6.7 8-15 8-24c0-22.1-17.9-40-40-40S0 113.9 0 136s17.9 40 40 40c.2 0 .5 0 .7 0l4.4 23.9L96 480l384 0 50.9-280.1 4.4-23.9c.2 0 .5 0 .7 0c22.1 0 40-17.9 40-40s-17.9-40-40-40s-40 17.9-40 40c0 9 3 17.3 8 24l-17.1 13.7-64.6 51.7L384 256l-22-43.9-47.2-94.4L309 106zM234.9 277.5L288 171.3l53.1 106.1 26.6 53.1L414 293.5l59.8-47.9L439.9 432l-303.9 0L102.2 245.6 162 293.5l46.4 37.1 26.6-53.1z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:rp:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard Default smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-john-doe-:r0:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:r0:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard Disabled smoke-test 1`] = `
+<section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-disabled="true"
+         aria-labelledby="user-label-john-doe-:r1i:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:r1i:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Formpipe/Cards/UserCard FullNameTooLong smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-this-is-a-really-long-full-name-that-should-be-truncated-:r6r:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-red-light); --avatar-color: var(--mantine-color-red-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            TI
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-this-is-a-really-long-full-name-that-should-be-truncated-:r6r:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            This is a really long full name that should be truncated
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard LongGroupName smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-john-doe-:r30:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:r30:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                a-very-long-group-name-that-is-annoying-to-render
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard LotsOfGroups smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-john-doe-:r3p:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:r3p:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                10 groups
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard Modified smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-modified="true"
+        type="button"
+        aria-labelledby="user-label-john-doe-:r27:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:r27:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard NoFullName smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-john.doe-:r59:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-secondary-light); --avatar-color: var(--mantine-color-secondary-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JO
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john.doe-:r59:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            -
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard NoGroups smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-john-doe-:r4j:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:r4j:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            john.doe
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_7 mantine-ActionIcon-root m_8 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_9 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard UsernameTooLong smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-john-doe-:r62:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-cyan-light); --avatar-color: var(--mantine-color-cyan-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <span class="m_5 mantine-Avatar-placeholder">
+            JD
+          </span>
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-john-doe-:r62:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            this.is.a.really.long.username.that.should.be.truncated
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            John Doe
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/UserCard WithAvatar smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        aria-labelledby="user-label-sexy-lady-:r7k:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_2 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-sm); --stack-align: stretch; --stack-justify: flex-start;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: center; --group-wrap: wrap;"
+      >
+        <div class="m_4 mantine-Avatar-root"
+             style="--avatar-size: calc(6.25rem * var(--mantine-scale)); --avatar-bg: var(--mantine-color-red-light); --avatar-color: var(--mantine-color-red-light-color); --avatar-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+        >
+          <img class="m_5 mantine-Avatar-image"
+               src="snapshotSrcPathPlaceholder"
+          >
+        </div>
+      </div>
+      <div class="m_2 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: flex-start; max-height: calc(5rem * var(--mantine-scale));"
+      >
+        <div class="m_2 mantine-Stack-root"
+             style="--stack-gap: var(--mantine-spacing-sm); --stack-align: center; --stack-justify: flex-start;"
+        >
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             id="user-label-sexy-lady-:r7k:"
+             style="font-size: var(--mantine-font-size-lg); font-weight: bold;"
+          >
+            sexy.lady
+          </p>
+          <p class="mantine-focus-auto c_4 m_6 mantine-Text-root"
+             style="font-size: var(--mantine-font-size-sm);"
+          >
+            Sexy Lady
+          </p>
+          <div class="m_3 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-xs); --group-align: center; --group-justify: center; --group-wrap: wrap; height: calc(4.375rem * var(--mantine-scale));"
+          >
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                administrators
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                users
+              </span>
+            </div>
+            <div class="m_7 mantine-Badge-root"
+                 style="--badge-bg: var(--mantine-color-blue-filled); --badge-color: var(--mantine-color-white); --badge-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+            >
+              <span class="m_8 mantine-Badge-label">
+                developers
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_5 c_1 c_6 c_7 c_8 c_9 m_9 mantine-ActionIcon-root m_10 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_11 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;

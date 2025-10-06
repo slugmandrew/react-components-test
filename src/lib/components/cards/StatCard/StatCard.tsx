@@ -1,10 +1,10 @@
 import React, { FC, useId } from "react"
 import { Group, Text, Title } from "@mantine/core"
 import classes from "./StatCard.module.css"
-import { FormpipeIcon } from "../../../global/types"
-import { Icon } from "../Icon/Icon"
-import { kebabCase } from "../../../utils/strings"
-import { ActionCardBase } from "lib/components/ActionCardBase/ActionCardBase"
+import { FormpipeIcon } from "../../../../global/types"
+import { kebabCase } from "../../../../utils/strings"
+import { ActionCardBase } from "../ActionCardBase/ActionCardBase"
+import { Icon } from "../../Icon/Icon"
 
 export type StatCardProps = {
   text: string
@@ -34,7 +34,7 @@ export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText
           <Title id={valueId} order={2} className={classes.title}>
             {text}
           </Title>
-          {icon && <Icon size={"lg"} name={icon} />}
+          {icon && <Icon name={icon} />}
         </Group>
       }
       bottomSection={<Text id={labelId}>{secondaryText}</Text>}

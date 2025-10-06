@@ -4,11 +4,8 @@ import { expect, fn, userEvent, within } from "@storybook/test"
 import { iconControl } from "storybook/mixins"
 
 const meta = {
-  title: "Formpipe/StatCard",
+  title: "Formpipe/Cards/StatCard",
   component: StatCard,
-  parameters: {
-    layout: "centered",
-  },
   argTypes: {
     text: {
       control: "text",
@@ -67,11 +64,22 @@ export const TicketsAwaitingFeedback: Story = {
     secondaryText: "Tickets awaiting feedback",
     onClick: fn(),
   },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const card = canvas.getByRole("button", { name: /tickets awaiting/i })
+    await userEvent.click(card)
+    expect(args.onClick).toHaveBeenCalled()
+  },
 }
 
 export const NoAction: Story = {
   args: {
     text: "69%",
     secondaryText: "Tickets answered within 1 hour",
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const card = canvas.queryByRole("button")
+    expect(card).toBeNull()
   },
 }

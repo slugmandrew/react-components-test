@@ -1,0 +1,1841 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/Cards/ActionCard CardGrid smoke-test 1`] = `
+<div class="m_0 mantine-Group-root"
+     style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: left; --group-wrap: wrap;"
+>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          data-featured="true"
+          type="button"
+          data-testid="ActionCard-Featured Card"
+          aria-labelledby="action-label-featured-card-:r9c:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-featured-card-:r9c:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Featured Card
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="plus"
+               class="svg-inline--fa fa-plus "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-plus"
+          >
+            <path fill="currentColor"
+                  d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Featured Card-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r9j:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r9j:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-3"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <section class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+           data-disabled="true"
+           data-testid="ActionCard-Disabled Search"
+           aria-labelledby="action-label-disabled-search-:r9u:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-disabled-search-:r9u:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Disabled Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Disabled Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+           data-testid="ActionCard-Editable Search"
+           aria-labelledby="action-label-editable-search-:ra5:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-editable-search-:ra5:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Editable Search
+          </h3>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Editable Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+    <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+            data-variant="default"
+            type="button"
+            aria-label="Secondary Actions"
+            tabindex="0"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="mantine-4"
+            id="mantine-1"
+            style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+    >
+      <span class="m_8 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+             data-testid="icon-ellipsis-vertical"
+        >
+          <path fill="currentColor"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+  </section>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Runnable Search"
+          aria-labelledby="action-label-runnable-search-:rag:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-runnable-search-:rag:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Runnable Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Runnable Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
+          aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:ran:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:ran:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Runnable Search, not editable, and is too big to fit on the card
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/ActionCard DisabledCard play-test 1`] = `
+<section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-disabled="true"
+         data-testid="ActionCard-Disabled Search"
+         aria-labelledby="action-label-disabled-search-:r1t:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-disabled-search-:r1t:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Disabled Search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Disabled Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Formpipe/Cards/ActionCard FeaturedCard smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-featured="true"
+        type="button"
+        data-testid="ActionCard-Featured Card"
+        aria-labelledby="action-label-featured-card-:ro:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-featured-card-:ro:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Featured Card
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="plus"
+             class="svg-inline--fa fa-plus "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-plus"
+        >
+          <path fill="currentColor"
+                d="M248 72l0-24-48 0 0 24 0 160L40 232l-24 0 0 48 24 0 160 0 0 160 0 24 48 0 0-24 0-160 160 0 24 0 0-48-24 0-160 0 0-160z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Featured Card-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
+<div class="m_0 mantine-Group-root"
+     style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r7e:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r7e:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r7p:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r7p:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-6"
+          id="mantine-1"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r84:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r84:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-7"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r8f:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r8f:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-8"
+          id="mantine-3"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r8q:"
+  >
+    <div class="m_3 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_0 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r8q:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_0 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-9"
+          id="mantine-4"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r5g:"
+  >
+    <div class="m_0 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_3 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r5g:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_3 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r5r:"
+  >
+    <div class="m_0 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_3 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r5r:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_3 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-6"
+          id="mantine-1"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r66:"
+  >
+    <div class="m_0 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_3 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r66:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_3 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-7"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r6h:"
+  >
+    <div class="m_0 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_3 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r6h:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_3 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-8"
+          id="mantine-3"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+          data-testid="ActionCard-Invoice Search"
+          aria-labelledby="action-label-invoice-search-:r6s:"
+  >
+    <div class="m_0 mantine-Stack-root"
+         style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+    >
+      <div class="c_4">
+        <div class="m_3 mantine-Group-root"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <h3 class="c_5 m_4 mantine-Title-root"
+              data-order="3"
+              id="action-label-invoice-search-:r6s:"
+              style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+          >
+            Invoice Search
+          </h3>
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="arrow-right"
+               class="svg-inline--fa fa-arrow-right "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 448 512"
+               data-testid="icon-arrow-right"
+          >
+            <path fill="currentColor"
+                  d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+            >
+            </path>
+          </svg>
+        </div>
+      </div>
+      <div class="c_6">
+        <div class="m_3 mantine-Group-root"
+             data-testid="ActionCard-Invoice Search-Secondary-Section"
+             style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+        >
+          <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+            More Info
+          </p>
+        </div>
+      </div>
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-9"
+          id="mantine-4"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/ActionCard LongSecondaryText smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
+        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r4h:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r4h:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Runnable Search, not editable, and is too big to fit on the card
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          You can click this card to perform a search, or click the icon to edit the search
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard LongText smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search, not editable"
+        aria-labelledby="action-label-runnable-search,-not-editable-:r3f:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search,-not-editable-:r3f:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Runnable Search, not editable
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search, not editable-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard MinimalContent smoke-test 1`] = `
+<section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-testid="ActionCard-Create new search"
+         aria-labelledby="action-label-create-new-search-:r52:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-create-new-search-:r52:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Create new search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Create new search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Formpipe/Cards/ActionCard ModifiedCard play-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-modified="true"
+        type="button"
+        data-testid="ActionCard-Invoice Search (Modified)"
+        aria-labelledby="action-label-invoice-search-(modified)-:r15:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-invoice-search-(modified)-:r15:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Invoice Search (Modified)
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Invoice Search (Modified)-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard NoPrimaryAction play-test 1`] = `
+<section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-testid="ActionCard-Editable Search"
+         aria-labelledby="action-label-editable-search-:r2a:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-editable-search-:r2a:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Editable Search
+        </h3>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Editable Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+  <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-1"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</section>
+`;
+
+exports[`Formpipe/Cards/ActionCard NoSecondaryAction play-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search"
+        aria-labelledby="action-label-runnable-search-:r32:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search-:r32:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Runnable Search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard RegularCard play-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Invoice Search"
+        aria-labelledby="action-label-invoice-search-:r0:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-invoice-search-:r0:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Invoice Search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Invoice Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard TruncatedText play-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
+        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r40:"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r40:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Runnable Search, not editable, and is too big to fit on the card
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;

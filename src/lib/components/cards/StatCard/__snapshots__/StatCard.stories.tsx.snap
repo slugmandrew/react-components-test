@@ -1,18 +1,18 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
-<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+exports[`Formpipe/Cards/StatCard NoAction play-test 1`] = `
+<section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-testid="StatCard-69%"
          aria-labelledby="stat-label-tickets-answered-within-1-hour-:ro: stat-value-69%-:ro:"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="c_3">
+    <div class="c_4">
       <div class="m_3 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h2 class="c_4 m_4 mantine-Title-root"
+        <h2 class="c_5 m_4 mantine-Title-root"
             data-order="2"
             id="stat-value-69%-:ro:"
             style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
@@ -21,7 +21,7 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
         </h2>
       </div>
     </div>
-    <div class="c_5">
+    <div class="c_6">
       <p class="mantine-focus-auto m_5 mantine-Text-root"
          id="stat-label-tickets-answered-within-1-hour-:ro:"
       >
@@ -32,8 +32,8 @@ exports[`Formpipe/StatCard NoAction smoke-test 1`] = `
 </section>
 `;
 
-exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
-<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+exports[`Formpipe/Cards/StatCard TicketsAwaitingFeedback play-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
         data-testid="StatCard-000"
@@ -42,11 +42,11 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="c_3">
+    <div class="c_4">
       <div class="m_3 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h2 class="c_4 m_4 mantine-Title-root"
+        <h2 class="c_5 m_4 mantine-Title-root"
             data-order="2"
             id="stat-value-000-:rc:"
             style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
@@ -57,7 +57,7 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="arrow-right"
-             class="svg-inline--fa fa-arrow-right fa-lg "
+             class="svg-inline--fa fa-arrow-right "
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -70,7 +70,7 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
         </svg>
       </div>
     </div>
-    <div class="c_5">
+    <div class="c_6">
       <p class="mantine-focus-auto m_5 mantine-Text-root"
          id="stat-label-tickets-awaiting-feedback-:rc:"
       >
@@ -81,8 +81,8 @@ exports[`Formpipe/StatCard TicketsAwaitingFeedback smoke-test 1`] = `
 </button>
 `;
 
-exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
-<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+exports[`Formpipe/Cards/StatCard TicketsOpen play-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
         data-testid="StatCard-000"
@@ -91,11 +91,11 @@ exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
-    <div class="c_3">
+    <div class="c_4">
       <div class="m_3 mantine-Group-root"
            style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
       >
-        <h2 class="c_4 m_4 mantine-Title-root"
+        <h2 class="c_5 m_4 mantine-Title-root"
             data-order="2"
             id="stat-value-000-:r0:"
             style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
@@ -106,7 +106,7 @@ exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
              focusable="false"
              data-prefix="fasr"
              data-icon="arrow-right"
-             class="svg-inline--fa fa-arrow-right fa-lg "
+             class="svg-inline--fa fa-arrow-right "
              role="img"
              xmlns="http://www.w3.org/2000/svg"
              viewbox="0 0 448 512"
@@ -119,7 +119,7 @@ exports[`Formpipe/StatCard TicketsOpen play-test 1`] = `
         </svg>
       </div>
     </div>
-    <div class="c_5">
+    <div class="c_6">
       <p class="mantine-focus-auto m_5 mantine-Text-root"
          id="stat-label-tickets-open-:r0:"
       >

@@ -1,13 +1,19 @@
 .root {
-  composes: animate from "../../../global/animation.module.css";
+  composes: animate from "../../../../global/animation.module.css";
   /* utilise Mantine's built-in focus style class, ensuring consistency: https://mantine.dev/styles/global-styles/#static-classes */
   composes: mantine-focus-auto from "@mantine/core/styles.css";
 
+  text-align: start;
   border: none;
-  height: 8rem;
-  width: 22rem;
   box-shadow: var(--mantine-shadow-xs);
   border-radius: var(--mantine-radius-sm);
+
+  width: 100%;
+  height: auto;
+  min-width: 0; /* important when inside flex containers */
+
+  /*!* When parent is flex and should let this take the full row on small: *!*/
+  /*flex: 1 1 100%;*/
 
   &[data-clickable="true"] {
     cursor: pointer;
@@ -39,31 +45,37 @@
     background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
     color: light-dark(var(--disabled-color-light), var(--disabled-color-dark));
   }
-}
 
-.topSection,
-.bottomSection {
-  width: 100%;
-  text-align: start;
-}
-
-.disabled {
-  cursor: not-allowed;
-  background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
-  color: light-dark(var(--disabled-color-light), var(--disabled-color-dark));
-}
-
-.featured {
-  background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
-  color: var(--mantine-color-white);
-
-  &:hover {
-    background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark));
+  /* Show the menu icon when **the card** is hovered or focused */
+  &:hover,
+  &:focus {
+    .hoverIcon {
+      opacity: 1;
+    }
   }
-}
 
-.regular {
-  &:hover {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+  .hoverIcon {
+    /* Show the menu icon when **it** is hovered or focused */
+    &:hover,
+    &:focus {
+      opacity: 1;
+    }
+
+    /* Set some styles to override the usual ActionIcon ones */
+    cursor: pointer;
+    background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-gray-7));
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+    border-radius: var(--mantine-radius-xs);
+    border: none;
+    transition: all 250ms ease;
+    opacity: 0;
+    /* Always show the icon on small screens, as there's no hover there */
+    @media (max-width: $mantine-breakpoint-md) {
+      opacity: 1;
+    }
   }
 }

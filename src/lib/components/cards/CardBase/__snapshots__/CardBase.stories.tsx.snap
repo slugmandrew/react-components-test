@@ -1,0 +1,1371 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/Cards/CardBase CustomHeight smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         style="height: calc(10rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: center; height: 100%;"
+  >
+    Some text that is a bit longer, but not massively long
+  </div>
+  <button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-1"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</section>
+`;
+
+exports[`Formpipe/Cards/CardBase CustomWidth smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         style="width: calc(40rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap; width: 100%;"
+  >
+    Some text that is a bit longer, but not massively long
+  </div>
+  <button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-1"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</section>
+`;
+
+exports[`Formpipe/Cards/CardBase Default smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+>
+  The base card starts with width at 100%, which we can override in child cards.
+</button>
+<button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_4 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/CardBase Disabled smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-disabled="true"
+>
+  Disabled cards can't have any actions associated.
+</section>
+`;
+
+exports[`Formpipe/Cards/CardBase ExtraLargePadding smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         style="padding: var(--mantine-spacing-xxl);"
+>
+  This card has extra large padding.
+  <button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-1"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_4 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</section>
+`;
+
+exports[`Formpipe/Cards/CardBase Featured smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-featured="true"
+        type="button"
+>
+  ... unless it's a featured card, as these are just for calls-to-action.
+</button>
+`;
+
+exports[`Formpipe/Cards/CardBase FlexBasis1 smoke-test 1`] = `
+<div class="m_0 mantine-Group-root"
+     data-grow="true"
+     style="--group-child-width: calc(20% - (var(--mantine-spacing-md) - var(--mantine-spacing-md) / 5)); --group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; padding: var(--mantine-spacing-md); border: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-red-filled); width: calc(25rem * var(--mantine-scale));"
+>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    The card will flex between 5 and 15 rem.
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    The card will flex between 5 and 15 rem.
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-6"
+          id="mantine-1"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    The card will flex between 5 and 15 rem.
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-7"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    The card will flex between 5 and 15 rem.
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-8"
+          id="mantine-3"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    The card will flex between 5 and 15 rem.
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-9"
+          id="mantine-4"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/CardBase FlexBasis2 smoke-test 1`] = `
+<div class="m_0 mantine-Group-root"
+     data-grow="true"
+     style="--group-child-width: calc(20% - (var(--mantine-spacing-md) - var(--mantine-spacing-md) / 5)); --group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; padding: var(--mantine-spacing-md); border: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-red-filled); width: calc(31.25rem * var(--mantine-scale));"
+>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-6"
+          id="mantine-1"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-7"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-8"
+          id="mantine-3"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-9"
+          id="mantine-4"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/CardBase FlexBasis3 smoke-test 1`] = `
+<div class="m_0 mantine-Group-root"
+     data-grow="true"
+     style="--group-child-width: calc(20% - (var(--mantine-spacing-md) - var(--mantine-spacing-md) / 5)); --group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; padding: var(--mantine-spacing-md); border: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-red-filled); width: calc(37.5rem * var(--mantine-scale));"
+>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-6"
+          id="mantine-1"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-7"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-8"
+          id="mantine-3"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-9"
+          id="mantine-4"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/CardBase FlexBasis4 smoke-test 1`] = `
+<div class="m_0 mantine-Group-root"
+     data-grow="true"
+     style="--group-child-width: calc(20% - (var(--mantine-spacing-md) - var(--mantine-spacing-md) / 5)); --group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap; padding: var(--mantine-spacing-md); border: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-red-filled); width: 100%;"
+>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-6"
+          id="mantine-1"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-7"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-8"
+          id="mantine-3"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-9"
+          id="mantine-4"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/CardBase FlexBasisSimpleGrid smoke-test 1`] = `
+<div class="m_0 mantine-SimpleGrid-root __m__-0">
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-5"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-6"
+          id="mantine-1"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-7"
+          id="mantine-2"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-8"
+          id="mantine-3"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+  <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
+          data-clickable="true"
+          type="button"
+  >
+    <div>
+      The card will flex between 5 and 15 rem.
+    </div>
+  </button>
+  <button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_3 mantine-ActionIcon-root m_4 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-9"
+          id="mantine-4"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_5 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</div>
+`;
+
+exports[`Formpipe/Cards/CardBase Modified smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-modified="true"
+        type="button"
+>
+  When something is being / has been edited, the modified prop shows a nice glow effect.
+</button>
+<button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_4 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/CardBase NotClickable smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root">
+  Even if it has no main action, it can still have secondary ones.
+  <button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-1"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_4 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</section>
+`;
+
+exports[`Formpipe/Cards/CardBase NoteCard smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         style="padding: var(--mantine-spacing-lg); width: calc(50rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_3 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+        <h4 class="m_4 mantine-Title-root"
+            data-order="4"
+            style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+        >
+          A. NAME
+        </h4>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+      >
+        <p class="mantine-focus-auto m_5 mantine-Text-root">
+          3:44 PM
+        </p>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+             data-testid="icon-ellipsis-vertical"
+        >
+          <path fill="currentColor"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <p class="mantine-focus-auto m_5 mantine-Text-root">
+      Some text that is very long and may wrap onto multiple lines. This is a test of the card component, because the card component needs to be able to handle content of all types and sizes.
+    </p>
+  </div>
+  <button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-1"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_8 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</section>
+`;
+
+exports[`Formpipe/Cards/CardBase SmallPadding smoke-test 1`] = `
+<section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         style="padding: var(--mantine-spacing-sm);"
+>
+  This card has small padding.
+  <button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+          data-variant="default"
+          type="button"
+          aria-label="Secondary Actions"
+          tabindex="0"
+          aria-haspopup="menu"
+          aria-expanded="false"
+          aria-controls="mantine-1"
+          id="mantine-0"
+          style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+  >
+    <span class="m_4 mantine-ActionIcon-icon">
+      <svg aria-hidden="true"
+           focusable="false"
+           data-prefix="fasr"
+           data-icon="ellipsis-vertical"
+           class="svg-inline--fa fa-ellipsis-vertical "
+           role="img"
+           xmlns="http://www.w3.org/2000/svg"
+           viewbox="0 0 128 512"
+           data-testid="icon-ellipsis-vertical"
+      >
+        <path fill="currentColor"
+              d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+        >
+        </path>
+      </svg>
+    </span>
+  </button>
+</section>
+`;
+
+exports[`Formpipe/Cards/CardBase Square smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+>
+  This card has a fixed width and height, because we passed in a custom CSS module, which is merged with the base one.
+</button>
+<button class="mantine-focus-auto mantine-active c_4 c_1 c_5 c_6 c_7 c_8 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_4 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;

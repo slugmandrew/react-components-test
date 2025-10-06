@@ -1,0 +1,23 @@
+.root {
+  @media (min-width: $mantine-breakpoint-xs) {
+    min-width: 20rem;
+    max-width: 20rem;
+  }
+
+  min-height: 20rem;
+  max-height: 20rem;
+
+  &:hover,
+  &:focus {
+    /* Override the standard hover colour */
+    background-color: light-dark(var(--mantine-color-gray-1), var(--hover-bg-dark)) !important;
+  }
+}
+
+.truncate {
+  width: 100%;
+  text-align: center;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
