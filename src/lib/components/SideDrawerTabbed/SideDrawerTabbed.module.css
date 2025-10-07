@@ -15,7 +15,7 @@
   }
 
   /* Header is smaller on mobile */
-  @media (max-width: $mantine-breakpoint-xs) {
+  @media (max-width: $mantine-breakpoint-sm) {
     top: 44px;
     height: calc(100vh - 43px);
     width: 100vw;
@@ -51,7 +51,7 @@
   top: 0;
 
   /* Mobile view */
-  @media (max-width: $mantine-breakpoint-xs) {
+  @media (max-width: $mantine-breakpoint-sm) {
     border-bottom: none;
     padding: var(--mantine-spacing-sm) 0;
   }
@@ -89,7 +89,7 @@
   }
 
   /* Mobile view */
-  @media (max-width: $mantine-breakpoint-xs) {
+  @media (max-width: $mantine-breakpoint-sm) {
     gap: var(--mantine-spacing-xs);
     padding: var(--mantine-spacing-xs) 0;
   }
@@ -103,7 +103,7 @@
   text-wrap: nowrap;
 
   /* Desktop view */
-  @media (min-width: $mantine-breakpoint-xs) {
+  @media (min-width: $mantine-breakpoint-sm) {
     font-size: 0.875rem;
     padding: 0.3rem 0.8rem 0 0.8rem;
 
@@ -126,7 +126,7 @@
   }
 
   /* Mobile view */
-  @media (max-width: $mantine-breakpoint-xs) {
+  @media (max-width: $mantine-breakpoint-sm) {
     font-size: 0.8rem;
     padding: 0.4rem 1.2rem;
     border-radius: 25px;

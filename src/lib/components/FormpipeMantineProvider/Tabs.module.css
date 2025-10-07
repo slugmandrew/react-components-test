@@ -9,7 +9,7 @@
   line-height: 1.5;
   text-wrap: nowrap;
 
-  @media (min-width: $mantine-breakpoint-xs) {
+  @media (min-width: $mantine-breakpoint-sm) {
     font-size: 1.2rem;
     padding: 0.4rem 1.8rem 0 1.8rem;
     border-radius: 4px 4px 0 0;

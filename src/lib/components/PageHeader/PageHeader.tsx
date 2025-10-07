@@ -1,4 +1,4 @@
-import { FC, ReactElement, ReactNode, useEffect, useRef, useState, Fragment } from "react"
+import { FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
 import { Affix, Box, Card, Divider, Flex, Group, Popover, Stack, Text, TitleProps, Transition } from "@mantine/core"
 import { useWindowScroll } from "@mantine/hooks"
 import { useIsMobile } from "../../hooks/useIsMobile"

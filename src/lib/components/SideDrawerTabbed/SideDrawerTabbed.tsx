@@ -1,9 +1,9 @@
 import React, { FC, ReactNode, useCallback, useEffect, useMemo, useState } from "react"
-import { Affix, Box, CloseButton, Divider, Group, Paper, Stack, ThemeIcon, Tooltip, Transition, UnstyledButton } from "@mantine/core"
+import { Affix, Box, Divider, Group, Paper, Stack, ThemeIcon, Tooltip, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsTablet } from "../../hooks/useIsTablet"
 import { useIsWidescreen } from "../../hooks/useIsWidescreen"
-import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
+import { SideDrawerLocation, SideDrawerSection } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
@@ -64,9 +64,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
 
   const isButtonVisible = useMemo(() => expandable && !(isMobile || isTablet), [expandable, isMobile, isTablet])
 
-  // Close the drawer if the screen size changes to mobile or tablet and the drawer is expanded
+  // Close the drawer and unpin if the screen size changes to mobile or tablet
   useEffect(() => {
-    if ((isMobile || isTablet) && expanded) {
+    if (isMobile || isTablet) {
       setExpanded(false)
       setButtonExpanded(false)
       unpin()

@@ -31,6 +31,7 @@
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
     "./SideDrawerTabbed.css": "./dist/lib/components/SideDrawerTabbed/SideDrawerTabbed.css",
     "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
+    "./Title.css": "./dist/lib/components/Title/Title.css",
     "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css"
   },
   "files": [
