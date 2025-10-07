@@ -8,6 +8,7 @@ import { FormpipeMantineProvider } from "../src/lib/components/FormpipeMantinePr
 import { addons } from "@storybook/preview-api"
 import { DocsContainer, DocsContainerProps } from "@storybook/blocks"
 import { INITIAL_VIEWPORTS } from "@storybook/addon-viewport"
+import { IndexEntry } from "storybook/internal/types"
 
 /**
  * Storybook rendering configuration file.
@@ -36,6 +37,12 @@ const channel = addons.getChannel()
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        method: "alphabetical",
+        order: ["Formpipe", "Mantine", "Examples"],
+      },
+    },
     controls: {
       matchers: {
         date: /Date$/i,

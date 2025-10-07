@@ -8,6 +8,7 @@
   "module": "dist/lib/main.es.js",
   "main": "dist/lib/main.cjs.js",
   "types": "dist/lib/main.d.ts",
+  "sideEffects": ["**/*.css"],
   "exports": {
     ".": {
       "types": "./dist/lib/main.d.ts",
@@ -15,12 +16,12 @@
       "require": "./dist/lib/main.cjs.js"
     },
     "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
-    "./ActionCardBase.css": "./dist/lib/components/cards/ActionCardBase/ActionCardBase.css",
-    "./ActionCard.css": "./dist/lib/components/cards/ActionCard/ActionCard.css",
+    "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
     "./AppSwitcher.css": "./dist/lib/components/AppSwitcher/AppSwitcher.css",
+    "./BaseActionCard.css": "./dist/lib/components/BaseActionCard/BaseActionCard.css",
+    "./BaseCard.css": "./dist/lib/components/BaseCard/BaseCard.css",
     "./BaseModal.css": "./dist/lib/components/BaseModal/BaseModal.css",
     "./Button.css": "./dist/lib/components/Button/Button.css",
-    "./CardBase.css": "./dist/lib/components/cards/CardBase/CardBase.css",
     "./CheckboxCard.css": "./dist/lib/components/CheckboxCard/CheckboxCard.css",
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
     "./ExpandablePanel.css": "./dist/lib/components/ExpandablePanel/ExpandablePanel.css",
@@ -29,8 +30,8 @@
     "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
     "./SideDrawerTabbed.css": "./dist/lib/components/SideDrawerTabbed/SideDrawerTabbed.css",
-    "./StatCard.css": "./dist/lib/components/cards/StatCard/StatCard.css",
-    "./UserCard.css": "./dist/lib/components/cards/UserCard/UserCard.css"
+    "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
+    "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css"
   },
   "files": [
     "dist/*"
