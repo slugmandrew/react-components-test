@@ -10,6 +10,7 @@ exports[`Formpipe/Cards/ActionCard CardGrid smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Featured Card"
           aria-labelledby="action-label-featured-card-:r9c:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -59,6 +60,7 @@ exports[`Formpipe/Cards/ActionCard CardGrid smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r9j:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -136,6 +138,7 @@ exports[`Formpipe/Cards/ActionCard CardGrid smoke-test 1`] = `
            data-disabled="true"
            data-testid="ActionCard-Disabled Search"
            aria-labelledby="action-label-disabled-search-:r9u:"
+           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -183,6 +186,7 @@ exports[`Formpipe/Cards/ActionCard CardGrid smoke-test 1`] = `
   <section class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
            data-testid="ActionCard-Editable Search"
            aria-labelledby="action-label-editable-search-:ra5:"
+           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -246,6 +250,7 @@ exports[`Formpipe/Cards/ActionCard CardGrid smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Runnable Search"
           aria-labelledby="action-label-runnable-search-:rag:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -295,6 +300,7 @@ exports[`Formpipe/Cards/ActionCard CardGrid smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
           aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:ran:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -376,6 +382,7 @@ exports[`Formpipe/Cards/ActionCard DisabledCard play-test 1`] = `
          data-disabled="true"
          data-testid="ActionCard-Disabled Search"
          aria-labelledby="action-label-disabled-search-:r1t:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -429,6 +436,7 @@ exports[`Formpipe/Cards/ActionCard FeaturedCard smoke-test 1`] = `
         type="button"
         data-testid="ActionCard-Featured Card"
         aria-labelledby="action-label-featured-card-:ro:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -484,6 +492,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r7e:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -562,6 +571,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r7p:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -640,6 +650,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r84:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -718,6 +729,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r8f:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -796,6 +808,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r8q:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -881,6 +894,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r5g:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -959,6 +973,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r5r:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1037,6 +1052,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r66:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1115,6 +1131,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r6h:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1193,6 +1210,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           type="button"
           data-testid="ActionCard-Invoice Search"
           aria-labelledby="action-label-invoice-search-:r6s:"
+          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
          style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1275,6 +1293,7 @@ exports[`Formpipe/Cards/ActionCard LongSecondaryText smoke-test 1`] = `
         type="button"
         data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
         aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r4h:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1356,6 +1375,7 @@ exports[`Formpipe/Cards/ActionCard LongText smoke-test 1`] = `
         type="button"
         data-testid="ActionCard-Runnable Search, not editable"
         aria-labelledby="action-label-runnable-search,-not-editable-:r3f:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1435,6 +1455,7 @@ exports[`Formpipe/Cards/ActionCard MinimalContent smoke-test 1`] = `
 <section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-testid="ActionCard-Create new search"
          aria-labelledby="action-label-create-new-search-:r52:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1487,6 +1508,7 @@ exports[`Formpipe/Cards/ActionCard ModifiedCard play-test 1`] = `
         type="button"
         data-testid="ActionCard-Invoice Search (Modified)"
         aria-labelledby="action-label-invoice-search-(modified)-:r15:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1566,6 +1588,7 @@ exports[`Formpipe/Cards/ActionCard NoPrimaryAction play-test 1`] = `
 <section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-testid="ActionCard-Editable Search"
          aria-labelledby="action-label-editable-search-:r2a:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1632,6 +1655,7 @@ exports[`Formpipe/Cards/ActionCard NoSecondaryAction play-test 1`] = `
         type="button"
         data-testid="ActionCard-Runnable Search"
         aria-labelledby="action-label-runnable-search-:r32:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1684,6 +1708,7 @@ exports[`Formpipe/Cards/ActionCard RegularCard play-test 1`] = `
         type="button"
         data-testid="ActionCard-Invoice Search"
         aria-labelledby="action-label-invoice-search-:r0:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1765,6 +1790,7 @@ exports[`Formpipe/Cards/ActionCard TruncatedText play-test 1`] = `
         type="button"
         data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
         aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r40:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"

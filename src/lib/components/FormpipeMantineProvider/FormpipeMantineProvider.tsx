@@ -107,6 +107,12 @@ const formpipeTheme: MantineThemeOverride = {
         arrowSize: 8,
       },
     },
+    Card: {
+      defaultProps: {
+        shadow: "xs",
+        radius: "sm",
+      },
+    },
     Checkbox: Checkbox.extend({
       classNames: checkboxClasses,
       defaultProps: {

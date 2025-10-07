@@ -5,6 +5,7 @@ exports[`Formpipe/Cards/UserCard Admin smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-john-doe-:rp:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -125,6 +126,7 @@ exports[`Formpipe/Cards/UserCard Default smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-john-doe-:r0:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -244,6 +246,7 @@ exports[`Formpipe/Cards/UserCard Disabled smoke-test 1`] = `
 <section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-disabled="true"
          aria-labelledby="user-label-john-doe-:r1i:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -335,6 +338,7 @@ exports[`Formpipe/Cards/UserCard FullNameTooLong smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-this-is-a-really-long-full-name-that-should-be-truncated-:r6r:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -455,6 +459,7 @@ exports[`Formpipe/Cards/UserCard LongGroupName smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-john-doe-:r30:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -575,6 +580,7 @@ exports[`Formpipe/Cards/UserCard LotsOfGroups smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-john-doe-:r3p:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -682,6 +688,7 @@ exports[`Formpipe/Cards/UserCard Modified smoke-test 1`] = `
         data-modified="true"
         type="button"
         aria-labelledby="user-label-john-doe-:r27:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -802,6 +809,7 @@ exports[`Formpipe/Cards/UserCard NoFullName smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-john.doe-:r59:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -922,6 +930,7 @@ exports[`Formpipe/Cards/UserCard NoGroups smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-john-doe-:r4j:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1021,6 +1030,7 @@ exports[`Formpipe/Cards/UserCard UsernameTooLong smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-john-doe-:r62:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
@@ -1141,6 +1151,7 @@ exports[`Formpipe/Cards/UserCard WithAvatar smoke-test 1`] = `
         data-clickable="true"
         type="button"
         aria-labelledby="user-label-sexy-lady-:r7k:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
        style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"

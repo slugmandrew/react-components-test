@@ -1,0 +1,114 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Mantine/Card CustomHeight smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); height: calc(10rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: center; height: 100%;"
+  >
+    Some text that is a bit longer, but not massively long
+  </div>
+</div>
+`;
+
+exports[`Mantine/Card CustomWidth smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); width: calc(40rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-end; --group-wrap: wrap; width: 100%;"
+  >
+    Some text that is a bit longer, but not massively long
+  </div>
+</div>
+`;
+
+exports[`Mantine/Card Default smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  Some short text
+</div>
+`;
+
+exports[`Mantine/Card ExtraLargePadding smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-xxl);"
+>
+  Some short text
+</div>
+`;
+
+exports[`Mantine/Card NoteCard smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-lg); width: calc(50rem * var(--mantine-scale));"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="m_3 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: wrap;"
+    >
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+      >
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="user"
+             class="svg-inline--fa fa-user "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-user"
+        >
+          <path fill="currentColor"
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM65 464l318 0L348.5 352 99.5 352 65 464zM64 304l320 0 49.2 160L448 512l-50.2 0L50.2 512 0 512l14.8-48L64 304z"
+          >
+          </path>
+        </svg>
+        <h4 class="m_4 mantine-Title-root"
+            data-order="4"
+            style="--title-fw: var(--mantine-h4-font-weight); --title-lh: var(--mantine-h4-line-height); --title-fz: var(--mantine-h4-font-size);"
+        >
+          A. NAME
+        </h4>
+      </div>
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+      >
+        <p class="mantine-focus-auto m_5 mantine-Text-root">
+          3:44 PM
+        </p>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+             data-testid="icon-ellipsis-vertical"
+        >
+          <path fill="currentColor"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <p class="mantine-focus-auto m_5 mantine-Text-root">
+      Some text that is very long and may wrap onto multiple lines. This is a test of the card component, because the card component needs to be able to handle content of all types and sizes.
+    </p>
+  </div>
+</div>
+`;
+
+exports[`Mantine/Card SmallPadding smoke-test 1`] = `
+<div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); padding: var(--mantine-spacing-sm);"
+>
+  Some short text
+</div>
+`;

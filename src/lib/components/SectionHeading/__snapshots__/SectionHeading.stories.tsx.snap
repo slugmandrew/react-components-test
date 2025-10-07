@@ -1,0 +1,10 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/SectionHeading Default smoke-test 1`] = `
+<p class="mantine-focus-auto m_0 mantine-Text-root"
+   data-size="sm"
+   style="letter-spacing: 0.1rem; text-transform: uppercase; --text-fz: var(--mantine-font-size-sm); --text-lh: var(--mantine-line-height-sm); font-weight: bold;"
+>
+  Some short text
+</p>
+`;
