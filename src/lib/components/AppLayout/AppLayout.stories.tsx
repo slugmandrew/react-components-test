@@ -25,6 +25,14 @@ import {
 import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
 import { useSideDrawer } from "lib/hooks/useSideDrawer"
+import {
+  GridExample3Items,
+  GridExample6Items,
+  SimpleGridExample3Items,
+  SimpleGridExample6Items,
+  SimpleGridExample9Items,
+} from "lib/components/ActionCard/ActionCard.stories"
+import { UserCardGrid } from "lib/components/UserCard/UserCard.stories"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -489,5 +497,67 @@ export const SideDrawersForProducts: Story = {
         </Group>
       </Stack>
     ),
+  },
+}
+
+export const With3Cards: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <GridExample3Items />
+      </Stack>
+    ),
+  },
+}
+
+export const With6Cards: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <GridExample6Items />
+      </Stack>
+    ),
+  },
+}
+
+export const With3CardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SimpleGridExample3Items />,
+  },
+}
+
+export const With6CardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SimpleGridExample6Items />,
+  },
+}
+
+export const With9CardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SimpleGridExample9Items />,
+  },
+}
+
+export const WithUserCardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <UserCardGrid />,
   },
 }

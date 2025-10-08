@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/CheckboxCard"
-import { Center, Group, Stack } from "@mantine/core"
+import { Group, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
+import { CardGrid } from "lib/components/CardGrid/CardGrid"
 
 /**
  * CheckboxCard is showcased here with some simple examples.
@@ -10,9 +11,6 @@ import { FC, useState } from "react"
 const meta = {
   component: CheckboxCard,
   title: "Formpipe/CheckboxCard",
-  parameters: {
-    layout: "centered",
-  },
   args: {
     checked: false,
     label: "Formpipe Checkbox Card",
@@ -146,31 +144,10 @@ export const ExternalCheckedWithCustomIcon: Story = {
   },
 }
 
-export const InsideGroup = () => {
-  return (
-    <Group w={"61rem"}>
-      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    </Group>
-  )
-}
-
-export const InsideStack = () => {
-  return (
-    <Stack w={"20rem"}>
-      <Center>20rem wide - narrows to fit</Center>
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    </Stack>
-  )
-}
-
-export const InsideStackWide = () => {
-  return (
-    <Stack w={"50rem"}>
-      <Center>50rem wide - expands to fit</Center>
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    </Stack>
-  )
-}
+export const InsideCardGrid = () => (
+  <CardGrid>
+    <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+  </CardGrid>
+)

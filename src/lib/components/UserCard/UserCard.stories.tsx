@@ -1,7 +1,9 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { fn } from "@storybook/test"
-import { UserCard } from "./UserCard"
+import { UserCard, UserCardProps } from "./UserCard"
 import wokeGirl from "./../../images/pink-hair-girl.png"
+import { CardGrid } from "lib/components/CardGrid/CardGrid"
+import React from "react"
 
 const meta = {
   title: "Formpipe/Cards/UserCard",
@@ -29,6 +31,13 @@ const meta = {
       },
     },
   },
+  args: {},
+} satisfies Meta<typeof UserCard>
+
+export default meta
+type Story = StoryObj<typeof UserCard>
+
+export const Default: Story = {
   args: {
     username: "john.doe",
     fullName: "John Doe",
@@ -39,41 +48,45 @@ const meta = {
       { icon: "trash-can", label: "Delete", onClick: fn() },
     ],
   },
-} satisfies Meta<typeof UserCard>
-
-export default meta
-type Story = StoryObj<typeof UserCard>
-
-export const Default: Story = {
-  args: {},
 }
 
 export const Admin: Story = {
   args: {
+    ...Default.args,
+    username: "admin",
+    fullName: "Adam Min",
     isAdmin: true,
   },
 }
 
 export const Disabled: Story = {
   args: {
+    ...Default.args,
+    username: "disabled.user",
+    fullName: "Dee Sabled",
     disabled: true,
   },
 }
 
 export const Modified: Story = {
   args: {
+    ...Default.args,
+    username: "modified.user",
+    fullName: "Mo D. Fied",
     modified: true,
   },
 }
 
 export const LongGroupName: Story = {
   args: {
+    ...Default.args,
     groups: ["administrators", "a-very-long-group-name-that-is-annoying-to-render", "users"],
   },
 }
 
 export const LotsOfGroups: Story = {
   args: {
+    ...Default.args,
     groups: [
       "administrators",
       "a-very-long-group-name-that-is-annoying-to-render",
@@ -91,32 +104,52 @@ export const LotsOfGroups: Story = {
 
 export const NoGroups: Story = {
   args: {
+    ...Default.args,
     groups: [],
   },
 }
 
 export const NoFullName: Story = {
   args: {
+    ...Default.args,
     fullName: undefined,
   },
 }
 
 export const UsernameTooLong: Story = {
   args: {
-    username: "this.is.a.really.long.username.that.should.be.truncated",
+    ...Default.args,
+    username: "this.is.a.really.long.username.that.should.be.truncated.because.it.probably.won't.fit.on.a.card.of.a.reasonable.size",
   },
 }
 
 export const FullNameTooLong: Story = {
   args: {
-    fullName: "This is a really long full name that should be truncated",
+    ...Default.args,
+    fullName: "This is a really long full name that should be truncated because it probably won't fit on a card of a reasonable size",
   },
 }
 
 export const WithAvatar: Story = {
   args: {
+    ...Default.args,
     username: "sexy.lady",
     fullName: "Sexy Lady",
     avatarUrl: wokeGirl,
   },
 }
+
+export const UserCardGrid = () => (
+  <CardGrid>
+    <UserCard {...(Default.args as UserCardProps)} />
+    <UserCard {...(Admin.args as UserCardProps)} />
+    <UserCard {...(Disabled.args as UserCardProps)} />
+    <UserCard {...(Modified.args as UserCardProps)} />
+    <UserCard {...(NoFullName.args as UserCardProps)} />
+    <UserCard {...(NoGroups.args as UserCardProps)} />
+    <UserCard {...(LotsOfGroups.args as UserCardProps)} />
+    <UserCard {...(UsernameTooLong.args as UserCardProps)} />
+    <UserCard {...(FullNameTooLong.args as UserCardProps)} />
+    <UserCard {...(WithAvatar.args as UserCardProps)} />
+  </CardGrid>
+)

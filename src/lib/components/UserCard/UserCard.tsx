@@ -14,7 +14,7 @@ export type UserCardProps = Omit<BaseCardProps, "featured"> & {
 }
 
 /**
- * UserCard component that displays user information including username, full name, admin status, groups, and avatar.
+ * UserCard component  is a **flexible card** that displays user information including username, full name, admin status, groups, and avatar.
  * It extends BaseCard and includes features like click handling and secondary actions for delete, clone, etc.
  *
  * @param username The username of the user (required).
@@ -52,10 +52,10 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
               <Text fz={"lg"} fw={"bold"} className={classes.truncate} id={labelId}>
                 {username}
               </Text>
-              <Text fz={"sm"} className={classes.truncate}>
-                {fullName ?? "-"}
+              <Text fz={"sm"} className={classes.truncate} mih={30}>
+                {fullName}
               </Text>
-              <Group gap={"xs"} align={"center"} justify={"center"} h={70}>
+              <Group gap={"xs"} align={"center"} justify={"center"}>
                 {groups.length < 4 ? (
                   groups.map((group) => (
                     <Badge color={"blue"} key={group}>
@@ -63,11 +63,18 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
                     </Badge>
                   ))
                 ) : (
-                  <Tooltip label={`Member of: ${groups.join(", ")}.`} position={"top"} withArrow multiline maw={"18rem"}>
-                    <Badge color={"blue"} key={`${username}-groups-summary`}>
-                      {`${groups.length} groups`}
-                    </Badge>
-                  </Tooltip>
+                  <>
+                    {groups.slice(0, 2).map((group) => (
+                      <Badge color={"blue"} key={group}>
+                        {group}
+                      </Badge>
+                    ))}
+                    <Tooltip label={`${groups.slice(2).join(", ")}.`} position={"top"} withArrow multiline maw={"18rem"}>
+                      <Badge color={"blue"} key={`${username}-groups-summary`}>
+                        {`${groups.slice(2).length} more`}
+                      </Badge>
+                    </Tooltip>
+                  </>
                 )}
               </Group>
             </Stack>

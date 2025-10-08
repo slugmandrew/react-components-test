@@ -4,6 +4,7 @@ import { expect, fn, userEvent, within } from "@storybook/test"
 import { Group, Stack } from "@mantine/core"
 import { iconControl } from "storybook/mixins"
 import React from "react"
+import { CardGrid } from "../CardGrid/CardGrid"
 
 const meta = {
   title: "Formpipe/Cards/ActionCard",
@@ -295,7 +296,16 @@ export const InGroup: Story = {
 }
 
 // A nice way to get a view on how the cards look together
-const GridExample = () => (
+export const GridExample3Items = () => (
+  <Group justify={"left"}>
+    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
+    <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+  </Group>
+)
+
+// A nice way to get a view on how the cards look together
+export const GridExample6Items = () => (
   <Group justify={"left"}>
     <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
@@ -306,4 +316,38 @@ const GridExample = () => (
   </Group>
 )
 
-export const CardGrid = () => <GridExample />
+// A nice way to get a view on how the cards look together
+export const SimpleGridExample3Items = () => (
+  <CardGrid>
+    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
+    <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+  </CardGrid>
+)
+
+// A nice way to get a view on how the cards look together
+export const SimpleGridExample6Items = () => (
+  <CardGrid>
+    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
+    <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+    <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
+    <ActionCard {...(NoSecondaryAction.args as ActionCardProps)} />
+    <ActionCard {...(TruncatedText.args as ActionCardProps)} />
+  </CardGrid>
+)
+
+// A nice way to get a view on how the cards look together
+export const SimpleGridExample9Items = () => (
+  <CardGrid>
+    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
+    <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+    <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
+    <ActionCard {...(NoSecondaryAction.args as ActionCardProps)} />
+    <ActionCard {...(TruncatedText.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
+    <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+    <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
+  </CardGrid>
+)

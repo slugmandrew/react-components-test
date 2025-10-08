@@ -10,5 +10,5 @@ import { useGlobalStore } from "../../hooks/useGlobalStore"
 export const HeaderBurgerButton: FC = () => {
   const [sidebarExpanded, setSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
 
-  return <Burger opened={sidebarExpanded} onClick={() => setSidebarExpanded(!sidebarExpanded)} size="sm" hiddenFrom="sm" />
+  return <Burger opened={sidebarExpanded} onClick={() => setSidebarExpanded(!sidebarExpanded)} size="sm" hiddenFrom="md" />
 }

@@ -35,16 +35,16 @@ export type BaseCardProps = CommonCardProps &
  * BaseCard is designed to be extended by other card components, providing a consistent foundation.
  * It integrates various features at the base level, such as featured, disabled, modified, and a kebab menu.
  * To ensure accessibility, it uses a button element when clickable and a section element when not.
- * The kebab menu is conditionally rendered based on the presence of secondary actions and the card's state.
  *
  * @param onClick Optional. The function to call when the card is clicked. If not provided, the card will not be clickable. Also changes the card to use a button element for accessibility.
  * @param featured Optional. If true, the card will be styled as a featured (purple) card.
  * @param disabled Optional. If true, the card will be styled as disabled and will not be clickable.
  * @param modified Optional. If true, the card will be styled to indicate it has been modified.
- * @param classes - Custom CSS classes to override default styles
- * @param children - The content of the card
- * @param secondaryActions - The actions that go in the kebab menu
- * @param rest - Other BoxProps to pass to the Card component
+ * @param secondaryActions - The actions that go in the kebab menu.
+ * @param classes - Custom CSS classes to override default styles.
+ * @param children - The content of the card.
+ * @param rest - Other BoxProps to pass to the Card component.
+ *
  * @see BaseActionCard
  * @see UserCard
  */

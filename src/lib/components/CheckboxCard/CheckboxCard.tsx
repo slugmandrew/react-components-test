@@ -29,26 +29,16 @@ export type CheckboxCardProps = {
  * @param checked Whether the checkbox is checked or not. Use this in controlled mode.
  * @param externalChecked Whether the checkbox is 'forced on' by some external state.
  * @param externalCheckedIcon The icon to display when the checkbox is externally checked.
- *
- *
- *
+ * @param value The value of the checkbox input.
+ * @param defaultChecked The default checked state of the checkbox. Use this in uncontrolled mode.
+ * @param onChange The function to call when the checkbox is toggled.
+ * @param disabled Whether the checkbox is disabled or not.
+ * @param modified Whether the card is in a modified state.
+ * @param width The width of the card. Defaults to 100%.
  */
-
 export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, CheckboxCardProps>(
   (
-    {
-      checked = false,
-      externalChecked = false,
-      externalCheckedIcon = "minus",
-      defaultChecked,
-      value,
-      label,
-      description,
-      disabled,
-      modified,
-      stacked,
-      onChange,
-    },
+    { checked = false, externalChecked = false, externalCheckedIcon = "minus", defaultChecked, value, label, description, disabled, modified, onChange },
     ref,
   ) => {
     const [isChecked, setIsChecked] = useState(defaultChecked ?? checked)
@@ -69,7 +59,7 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
 
     return (
       <Checkbox.Card
-        mod={{ modified, stacked }}
+        mod={{ modified }}
         className={classes.root}
         checked={isChecked || externalChecked}
         value={value}

@@ -1,11 +1,12 @@
-.root {
+.root.root {
   @media (min-width: $mantine-breakpoint-sm) {
-    min-width: 20rem;
-    max-width: 20rem;
+    flex: 1 0 25rem;
+    min-width: 16rem;
+    max-width: 50rem;
   }
 
-  min-height: 20rem;
-  max-height: 20rem;
+  min-height: 19rem;
+  max-height: 19rem;
 
   &:hover,
   &:focus {

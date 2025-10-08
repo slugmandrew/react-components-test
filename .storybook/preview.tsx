@@ -8,7 +8,6 @@ import { FormpipeMantineProvider } from "../src/lib/components/FormpipeMantinePr
 import { addons } from "@storybook/preview-api"
 import { DocsContainer, DocsContainerProps } from "@storybook/blocks"
 import { INITIAL_VIEWPORTS } from "@storybook/addon-viewport"
-import { IndexEntry } from "storybook/internal/types"
 
 /**
  * Storybook rendering configuration file.
@@ -55,6 +54,9 @@ const preview: Preview = {
         pixel: INITIAL_VIEWPORTS.pixel,
         pixelxl: INITIAL_VIEWPORTS.pixelxl,
         ipad: INITIAL_VIEWPORTS.ipad,
+        ipad10p: INITIAL_VIEWPORTS.ipad10p,
+        ipad11p: INITIAL_VIEWPORTS.ipad11p,
+        ipad12p: INITIAL_VIEWPORTS.ipad12p,
         smallLaptop: {
           name: "Small Laptop",
           styles: {

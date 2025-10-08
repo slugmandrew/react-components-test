@@ -1,7 +1,7 @@
 "use client"
 
 import { ComponentType, Fragment, useEffect, useState } from "react"
-import { Collapse, Divider, Flex, Group, List, ListItem, Popover, ScrollArea, Stack, Text, Tooltip, useMantineTheme } from "@mantine/core"
+import { Collapse, Divider, Flex, Group, List, ListItem, Popover, ScrollArea, Stack, Text, Tooltip } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
@@ -53,7 +53,6 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
   const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
   const [popoverOpen, setPopoverOpen] = useState<string>()
-  const theme = useMantineTheme()
   const isMobile = useIsMobile()
   useLockBodyScroll(mobileSidebarExpanded)
 
@@ -226,7 +225,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
             </Tooltip>
           )}
           {/** Expand/collapse toggle, only rendered on desktop */}
-          <Flex justify={"flex-end"} py={10} px={13} visibleFrom={"sm"}>
+          <Flex justify={"flex-end"} py={10} px={13} visibleFrom={"md"}>
             <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"} disabled={isMobile}>
               <ActionIcon
                 icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
