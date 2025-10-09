@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/CheckboxCard"
-import { Group, Stack } from "@mantine/core"
+import { Center, Group, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
 import { CardGrid } from "lib/components/CardGrid/CardGrid"
@@ -144,10 +144,45 @@ export const ExternalCheckedWithCustomIcon: Story = {
   },
 }
 
+export const InsideGroup = () => {
+  return (
+    <Stack>
+      <Center>60rem wide - overflows page (should use CardGrid) ❌</Center>
+      <Group w={"60rem"}>
+        <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+        <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      </Group>
+    </Stack>
+  )
+}
+
+export const InsideStack = () => {
+  return (
+    <Stack w={"20rem"}>
+      <Center>20rem wide - no height set (should use CardGrid) ❌</Center>
+      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    </Stack>
+  )
+}
+
+export const InsideStackWide = () => {
+  return (
+    <Stack w={"50rem"}>
+      <Center>50rem wide - expands to fit, no height set (should use CardGrid) ❌</Center>
+      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    </Stack>
+  )
+}
+
 export const InsideCardGrid = () => (
-  <CardGrid>
-    <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-  </CardGrid>
+  <Stack>
+    <Center>CardGrid fill space on page and fits cards correctly ✔️</Center>
+    <CardGrid>
+      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    </CardGrid>
+  </Stack>
 )

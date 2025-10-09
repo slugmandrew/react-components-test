@@ -20,6 +20,7 @@ export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/Fo
 export { Header } from "./components/Header/Header"
 export { Icon } from "./components/Icon/Icon"
 export { IconStack } from "./components/IconStack/IconStack"
+export { InfoCard } from "./components/InfoCard/InfoCard"
 export { InfoModal } from "./components/InfoModal/InfoModal"
 export { NotificationDrawer } from "./components/NotificationDrawer/NotificationDrawer"
 export { PageHeader } from "./components/PageHeader/PageHeader"

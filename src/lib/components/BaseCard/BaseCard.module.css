@@ -12,9 +12,6 @@
   height: auto;
   min-width: 0; /* important when inside flex containers */
 
-  /*!* When parent is flex and should let this take the full row on small: *!*/
-  /*flex: 1 1 100%;*/
-
   &[data-clickable="true"] {
     cursor: pointer;
     &:hover {

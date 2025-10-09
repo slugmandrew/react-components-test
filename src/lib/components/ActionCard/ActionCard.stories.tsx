@@ -297,23 +297,23 @@ export const InGroup: Story = {
 
 // A nice way to get a view on how the cards look together
 export const GridExample3Items = () => (
-  <Group justify={"left"}>
+  <CardGrid>
     <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
-  </Group>
+  </CardGrid>
 )
 
 // A nice way to get a view on how the cards look together
 export const GridExample6Items = () => (
-  <Group justify={"left"}>
+  <CardGrid>
     <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
     <ActionCard {...(NoSecondaryAction.args as ActionCardProps)} />
     <ActionCard {...(TruncatedText.args as ActionCardProps)} />
-  </Group>
+  </CardGrid>
 )
 
 // A nice way to get a view on how the cards look together
