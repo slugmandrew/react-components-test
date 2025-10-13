@@ -3,7 +3,7 @@ import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/Che
 import { Center, Group, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
-import { CheckboxCardGroup } from "lib/components/CheckboxCardGrid/CheckboxCardGroup"
+import { CheckboxCardGroup } from "lib/components/CheckboxCardGroup/CheckboxCardGroup"
 
 /**
  * CheckboxCard is showcased here with some simple examples.

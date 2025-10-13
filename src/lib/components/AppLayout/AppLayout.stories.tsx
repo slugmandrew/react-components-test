@@ -35,7 +35,7 @@ import {
 import { UserCardGrid } from "lib/components/UserCard/UserCard.stories"
 import { FormExample } from "lib/components/forms/Forms.stories"
 import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
-import { CheckboxCardGroup } from "lib/components/CheckboxCardGrid/CheckboxCardGroup"
+import { CheckboxCardGroup } from "lib/components/CheckboxCardGroup/CheckboxCardGroup"
 
 /** Mock footer */
 const MockFooter: FC = () => (
