@@ -33,6 +33,9 @@ import {
   SimpleGridExample9Items,
 } from "lib/components/ActionCard/ActionCard.stories"
 import { UserCardGrid } from "lib/components/UserCard/UserCard.stories"
+import { FormExample } from "lib/components/forms/Forms.stories"
+import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
+import { CheckboxCardGroup } from "lib/components/CheckboxCardGrid/CheckboxCardGroup"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -191,6 +194,24 @@ const SideDrawerTabbedButton: FC = () => {
           },
         ]}
       />
+    </>
+  )
+}
+
+const SideDrawerCheckboxCardButton: FC = () => {
+  const { toggle } = useSideDrawer("checkbox-cards", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer With Checkbox Cards
+      </Button>
+      <SideDrawer name={"checkbox-cards"} location={"right"} title={"Side Drawer"} pinnable>
+        <Stack>
+          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+        </Stack>
+      </SideDrawer>
     </>
   )
 }
@@ -483,6 +504,15 @@ export const SideDrawerWithTabs: Story = {
   },
 }
 
+export const SideDrawerWithCheckboxCards: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerCheckboxCardButton />,
+  },
+}
+
 export const SideDrawersForProducts: Story = {
   args: {
     sidebar: "None",
@@ -559,5 +589,27 @@ export const WithUserCardsGrid: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: <UserCardGrid />,
+  },
+}
+
+export const WithFormElements: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <FormExample />
+        <CheckboxCardGroup>
+          <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard
+            label="Formpipe Checkbox Card 2"
+            description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+          />
+          <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+        </CheckboxCardGroup>
+      </Stack>
+    ),
   },
 }

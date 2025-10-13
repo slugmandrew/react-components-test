@@ -3,7 +3,7 @@ import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/Che
 import { Center, Group, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
-import { CardGrid } from "lib/components/CardGrid/CardGrid"
+import { CheckboxCardGroup } from "lib/components/CheckboxCardGrid/CheckboxCardGroup"
 
 /**
  * CheckboxCard is showcased here with some simple examples.
@@ -147,10 +147,15 @@ export const ExternalCheckedWithCustomIcon: Story = {
 export const InsideGroup = () => {
   return (
     <Stack>
-      <Center>60rem wide - overflows page (should use CardGrid) ❌</Center>
-      <Group w={"60rem"}>
-        <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-        <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+      <Center>Group - heights do not match (should use CheckboxCardGroup) ❌</Center>
+      <Group>
+        <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+        <CheckboxCard
+          label="Formpipe Checkbox Card 2"
+          description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+        />
+        <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+        <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
       </Group>
     </Stack>
   )
@@ -158,31 +163,46 @@ export const InsideGroup = () => {
 
 export const InsideStack = () => {
   return (
-    <Stack w={"20rem"}>
-      <Center>20rem wide - no height set (should use CardGrid) ❌</Center>
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    <Stack>
+      <Center>Stack - Cards reach their maximum width at a certain breakpoint (should use `stacked=true`) ❌</Center>
+      <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard
+        label="Formpipe Checkbox Card 2"
+        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+      />
+      <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
     </Stack>
   )
 }
 
 export const InsideStackWide = () => {
   return (
-    <Stack w={"50rem"}>
-      <Center>50rem wide - expands to fit, no height set (should use CardGrid) ❌</Center>
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+    <Stack>
+      <Center>Stack - Using the stacked prop means cards fill the horizontal width (use within Side Drawer, Modal, etc.) ✔️</Center>
+      <CheckboxCard stacked label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard
+        stacked
+        label="Formpipe Checkbox Card 2"
+        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+      />
+      <CheckboxCard stacked label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard stacked label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
     </Stack>
   )
 }
 
-export const InsideCardGrid = () => (
+export const InsideCardGroup = () => (
   <Stack>
-    <Center>CardGrid fill space on page and fits cards correctly ✔️</Center>
-    <CardGrid>
-      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    </CardGrid>
+    <Center>CheckboxCardGroup - Using this ensures height is uniform across rows (use in page content) ✔️</Center>
+    <CheckboxCardGroup>
+      <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard
+        label="Formpipe Checkbox Card 2"
+        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+      />
+      <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+    </CheckboxCardGroup>
   </Stack>
 )

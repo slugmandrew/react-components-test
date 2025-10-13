@@ -9,14 +9,14 @@ exports[`Mantine/FileInput Default smoke-test 1`] = `
     >
       Formpipe File Input
     </label>
-    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
          data-with-left-section="true"
     >
       <div data-position="left"
-           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+           class="c_2 m_3 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -34,7 +34,7 @@ exports[`Mantine/FileInput Default smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_3 c_4 c_5 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -61,7 +61,7 @@ exports[`Mantine/FileInput Disabled smoke-test 1`] = `
     >
       Formpipe File Input
     </label>
-    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-pointer="true"
          data-disabled="true"
@@ -69,7 +69,7 @@ exports[`Mantine/FileInput Disabled smoke-test 1`] = `
          data-with-left-section="true"
     >
       <div data-position="left"
-           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+           class="c_2 m_3 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -87,7 +87,7 @@ exports[`Mantine/FileInput Disabled smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_3 c_4 c_5 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               data-disabled="true"
               type="button"
@@ -112,7 +112,7 @@ exports[`Mantine/FileInput Error smoke-test 1`] = `
   <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root"
        data-error="true"
   >
-    <div class="m_1 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_0 m_1 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-error="true"
          data-pointer="true"
@@ -121,7 +121,7 @@ exports[`Mantine/FileInput Error smoke-test 1`] = `
          style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
     >
       <div data-position="left"
-           class="c_0 m_2 mantine-Input-section mantine-FileInput-section"
+           class="c_1 m_2 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -139,7 +139,7 @@ exports[`Mantine/FileInput Error smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-FileInput-input"
+      <button class="c_2 c_3 c_4 m_3 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               data-error="true"
               type="button"
@@ -167,14 +167,14 @@ exports[`Mantine/FileInput Error smoke-test 1`] = `
 exports[`Mantine/FileInput Placeholder smoke-test 1`] = `
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-FileInput-root">
-    <div class="m_1 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_0 m_1 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
          data-with-left-section="true"
     >
       <div data-position="left"
-           class="c_0 m_2 mantine-Input-section mantine-FileInput-section"
+           class="c_1 m_2 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -192,7 +192,7 @@ exports[`Mantine/FileInput Placeholder smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-FileInput-input"
+      <button class="c_2 c_3 c_4 m_3 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -218,7 +218,7 @@ exports[`Mantine/FileInput WithDescription smoke-test 1`] = `
     >
       This is a test description sentence.
     </p>
-    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
@@ -226,7 +226,7 @@ exports[`Mantine/FileInput WithDescription smoke-test 1`] = `
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
     >
       <div data-position="left"
-           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+           class="c_2 m_3 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -244,7 +244,7 @@ exports[`Mantine/FileInput WithDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_3 c_4 c_5 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -272,14 +272,14 @@ exports[`Mantine/FileInput WithLabel smoke-test 1`] = `
     >
       Formpipe File Input
     </label>
-    <div class="m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
          data-with-left-section="true"
     >
       <div data-position="left"
-           class="c_1 m_3 mantine-Input-section mantine-FileInput-section"
+           class="c_2 m_3 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -297,7 +297,7 @@ exports[`Mantine/FileInput WithLabel smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-FileInput-input"
+      <button class="c_3 c_4 c_5 m_4 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -329,7 +329,7 @@ exports[`Mantine/FileInput WithLabelAndDescription smoke-test 1`] = `
     >
       This is a test description sentence.
     </p>
-    <div class="m_3 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_2 m_3 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
@@ -337,7 +337,7 @@ exports[`Mantine/FileInput WithLabelAndDescription smoke-test 1`] = `
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
     >
       <div data-position="left"
-           class="c_2 m_4 mantine-Input-section mantine-FileInput-section"
+           class="c_3 m_4 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -355,7 +355,7 @@ exports[`Mantine/FileInput WithLabelAndDescription smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_3 c_4 c_5 m_5 mantine-Input-input mantine-FileInput-input"
+      <button class="c_4 c_5 c_6 m_5 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               type="button"
               aria-invalid="false"
@@ -390,7 +390,7 @@ exports[`Mantine/FileInput WithLabelAndDescriptionAndError smoke-test 1`] = `
     >
       This is a test description sentence.
     </p>
-    <div class="m_3 mantine-Input-wrapper mantine-FileInput-wrapper"
+    <div class="c_2 m_3 mantine-Input-wrapper mantine-FileInput-wrapper"
          data-variant="default"
          data-error="true"
          data-pointer="true"
@@ -399,7 +399,7 @@ exports[`Mantine/FileInput WithLabelAndDescriptionAndError smoke-test 1`] = `
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
     >
       <div data-position="left"
-           class="c_2 m_4 mantine-Input-section mantine-FileInput-section"
+           class="c_3 m_4 mantine-Input-section mantine-FileInput-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -417,7 +417,7 @@ exports[`Mantine/FileInput WithLabelAndDescriptionAndError smoke-test 1`] = `
           </path>
         </svg>
       </div>
-      <button class="c_3 c_4 c_5 m_5 mantine-Input-input mantine-FileInput-input"
+      <button class="c_4 c_5 c_6 m_5 mantine-Input-input mantine-FileInput-input"
               data-variant="default"
               data-error="true"
               type="button"
