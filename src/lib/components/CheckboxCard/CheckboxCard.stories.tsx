@@ -144,27 +144,10 @@ export const ExternalCheckedWithCustomIcon: Story = {
   },
 }
 
-export const InsideGroup = () => {
-  return (
-    <Stack>
-      <Center>Group - heights do not match (should use CheckboxCardGroup) ❌</Center>
-      <Group>
-        <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
-        <CheckboxCard
-          label="Formpipe Checkbox Card 2"
-          description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
-        />
-        <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
-        <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
-      </Group>
-    </Stack>
-  )
-}
-
-export const InsideStack = () => {
-  return (
-    <Stack>
-      <Center>Stack - Cards reach their maximum width at a certain breakpoint (should use `stacked=true`) ❌</Center>
+export const InsideGroup = () => (
+  <Stack>
+    <Center>Group - heights do not match (should use CheckboxCardGroup) ❌</Center>
+    <Group>
       <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
       <CheckboxCard
         label="Formpipe Checkbox Card 2"
@@ -172,29 +155,26 @@ export const InsideStack = () => {
       />
       <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
       <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
-    </Stack>
-  )
-}
+    </Group>
+  </Stack>
+)
 
-export const InsideStackWide = () => {
-  return (
-    <Stack>
-      <Center>Stack - Using the stacked prop means cards fill the horizontal width (use within Side Drawer, Modal, etc.) ✔️</Center>
-      <CheckboxCard stacked label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard
-        stacked
-        label="Formpipe Checkbox Card 2"
-        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
-      />
-      <CheckboxCard stacked label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard stacked label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
-    </Stack>
-  )
-}
+export const InsideStack = () => (
+  <Stack>
+    <Center>Stack - Cards reach their maximum width at a certain breakpoint (only use inside drawers, modals etc) ❌</Center>
+    <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard
+      label="Formpipe Checkbox Card 2"
+      description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+    />
+    <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+  </Stack>
+)
 
 export const InsideCardGroup = () => (
   <Stack>
-    <Center>CheckboxCardGroup - Using this ensures height is uniform across rows (use in page content) ✔️</Center>
+    <Center>CheckboxCardGroup - Using this ensures height is uniform across rows, with multiple cards on a single row ✔️</Center>
     <CheckboxCardGroup>
       <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
       <CheckboxCard

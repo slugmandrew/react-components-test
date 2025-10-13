@@ -1,7 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { fn } from "@storybook/test"
 import { UserCard, UserCardProps } from "./UserCard"
-import wokeGirl from "./../../images/pink-hair-girl.png"
+import drPepper from "./../../images/pink-hair-girl.png"
 import { CardGrid } from "lib/components/CardGrid/CardGrid"
 import React from "react"
 
@@ -119,7 +119,7 @@ export const NoFullName: Story = {
 export const UsernameTooLong: Story = {
   args: {
     ...Default.args,
-    username: "this.is.a.really.long.username.that.should.be.truncated.because.it.probably.won't.fit.on.a.card.of.a.reasonable.size",
+    username: "this.is.a.really.long.username.that.should.be.truncated.because.it.probably.wont.fit.on.a.card.of.a.reasonable.size",
   },
 }
 
@@ -133,9 +133,9 @@ export const FullNameTooLong: Story = {
 export const WithAvatar: Story = {
   args: {
     ...Default.args,
-    username: "sexy.lady",
-    fullName: "Sexy Lady",
-    avatarUrl: wokeGirl,
+    username: "dr.pepper",
+    fullName: "Cherry Pepper",
+    avatarUrl: drPepper,
   },
 }
 

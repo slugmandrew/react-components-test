@@ -6,12 +6,7 @@
 
   /* Keep cards the same size as the other form fields (see Input.module.css) */
   @media (min-width: $mantine-breakpoint-sm) {
-    max-width: 30rem;
-  }
-
-  /* Pass the stacked prop to ensure 100% width inside drawers and other small containers */
-  &[data-stacked="true"] {
-    max-width: 100%;
+    max-width: 34rem;
   }
 
   border-color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));

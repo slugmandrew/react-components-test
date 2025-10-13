@@ -296,7 +296,6 @@ exports[`Examples/Mantine Form Controlled smoke-test 1`] = `
   <button class="mantine-focus-auto c_6 c_3 m_13 mantine-CheckboxCard-card m_10 mantine-UnstyledButton-root"
           data-with-border="true"
           data-checked="true"
-          data-stacked="true"
           type="button"
           aria-label="Available?-CheckboxCard"
           role="checkbox"
@@ -735,7 +734,6 @@ exports[`Examples/Mantine Form Uncontrolled smoke-test 1`] = `
   </div>
   <button class="mantine-focus-auto c_6 c_3 m_13 mantine-CheckboxCard-card m_10 mantine-UnstyledButton-root"
           data-with-border="true"
-          data-stacked="true"
           type="button"
           aria-label="Available?-CheckboxCard"
           role="checkbox"

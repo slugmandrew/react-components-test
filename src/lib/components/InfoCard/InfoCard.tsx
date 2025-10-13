@@ -23,7 +23,6 @@ export type InfoCardProps = {
  * @param icon Optional. Icon to render in top right of card
  * @param color Optional. The colour of the primary text.
  * @param tooltipText Optional. Displays longer pieces of information that don't fit within the card. If provided will show tooltip with circle-info icon.
- * @param color Optional. Color of title
  * @param onClick Optional. On click event of card
  */
 export const InfoCard: FC<InfoCardProps> = ({ text, secondaryText, tooltip, icon, color, onClick }) => {
