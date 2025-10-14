@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Mantine/Highlight Default smoke-test 1`] = `
+<p class="mantine-focus-auto m_0 mantine-Text-root mantine-Highlight-root">
+  <span>
+    This is a simple
+  </span>
+  <mark class="m_1 mantine-Mark-root"
+        data-highlight="highlight"
+        style="--mark-bg-dark: var(--mantine-color-primary-5); --mark-bg-light: var(--mantine-color-primary-2);"
+  >
+    highlight
+  </mark>
+  <span>
+    example to
+  </span>
+  <mark class="m_1 mantine-Mark-root"
+        data-highlight="highlight"
+        style="--mark-bg-dark: var(--mantine-color-primary-5); --mark-bg-light: var(--mantine-color-primary-2);"
+  >
+    highlight
+  </mark>
+  <span>
+    how it works.
+  </span>
+</p>
+`;
