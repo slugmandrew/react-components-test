@@ -1,5 +1,5 @@
 import { icons } from "./icons"
-import { ReactNode } from "react"
+import { Dispatch, ReactNode, SetStateAction } from "react"
 
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
@@ -120,3 +120,6 @@ export type FormpipeMenuItem = {
   label: string
   onClick: () => void
 }
+
+export type StateSetter<T> = Dispatch<SetStateAction<T>>
+export type OptionalStateSetter<T> = Dispatch<SetStateAction<T | undefined>>

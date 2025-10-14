@@ -38,10 +38,12 @@ export { Title } from "./components/Title/Title"
 export { UserCard } from "./components/UserCard/UserCard"
 
 // Hooks
+export { useConfirmModal } from "./hooks/useConfirmModal"
 export { useGlobalStore } from "./hooks/useGlobalStore"
 export { useToast } from "./hooks/useToast"
 export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpandedStorage"
 export { useSideDrawer } from "./hooks/useSideDrawer"
+export { useSideDrawerWithDirtyState } from "./hooks/useSideDrawerWithDirtyState"
 export { useLockBodyScroll } from "./hooks/useLockBodyScroll"
 export { useIsMobile } from "./hooks/useIsMobile"
 export { useIsTablet } from "./hooks/useIsTablet"
