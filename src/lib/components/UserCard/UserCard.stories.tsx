@@ -31,7 +31,6 @@ const meta = {
       },
     },
   },
-  args: {},
 } satisfies Meta<typeof UserCard>
 
 export default meta

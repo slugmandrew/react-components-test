@@ -5,11 +5,11 @@ import { BaseCard, BaseCardProps } from "../BaseCard/BaseCard"
 import { Icon } from "../Icon/Icon"
 import { kebabCase } from "../../../utils/strings"
 
-export type UserCardProps = Omit<BaseCardProps, "featured"> & {
+export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
   username: string
   fullName?: string
   isAdmin?: boolean
-  groups: string[]
+  groups?: string[]
   avatarUrl?: string
 }
 
@@ -25,7 +25,7 @@ export type UserCardProps = Omit<BaseCardProps, "featured"> & {
  * @param avatarUrl Optional. The URL of the user's avatar image.
  * @param rest Any other props to pass to the underlying BaseCard component from BaseCard.
  */
-export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups, onClick, avatarUrl, ...rest }) => {
+export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, ...rest }) => {
   const name = fullName ?? username
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
