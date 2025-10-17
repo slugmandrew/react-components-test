@@ -272,7 +272,10 @@ const MockPage: FC = () => {
         title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
         leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />, ,]}
         rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
-        hiddenSection={[<Button variant={"subtle"}>And Another Button</Button>, <Button variant={"subtle"}>And Yet Another Button</Button>]}
+        secondaryActions={[
+          { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
+          { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
+        ]}
       />
       <List>
         {Array.from({ length: 50 }, (_, i) => (

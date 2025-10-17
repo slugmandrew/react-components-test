@@ -1,10 +1,93 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Formpipe/Cards/ActionCard Active smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-active="true"
+        type="button"
+        data-testid="ActionCard-Invoice Search (Active)"
+        aria-labelledby="action-label-invoice-search-(active)-:r23:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-invoice-search-(active)-:r23:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Invoice Search (Active)
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Invoice Search (Active)-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
 exports[`Formpipe/Cards/ActionCard DisabledCard play-test 1`] = `
 <section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-disabled="true"
          data-testid="ActionCard-Disabled Search"
-         aria-labelledby="action-label-disabled-search-:r1t:"
+         aria-labelledby="action-label-disabled-search-:r35:"
          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -16,7 +99,7 @@ exports[`Formpipe/Cards/ActionCard DisabledCard play-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-disabled-search-:r1t:"
+            id="action-label-disabled-search-:r35:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Disabled Search
@@ -58,7 +141,7 @@ exports[`Formpipe/Cards/ActionCard FeaturedCard smoke-test 1`] = `
         data-featured="true"
         type="button"
         data-testid="ActionCard-Featured Card"
-        aria-labelledby="action-label-featured-card-:ro:"
+        aria-labelledby="action-label-featured-card-:rr:"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -70,7 +153,7 @@ exports[`Formpipe/Cards/ActionCard FeaturedCard smoke-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-featured-card-:ro:"
+            id="action-label-featured-card-:rr:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Featured Card
@@ -114,7 +197,7 @@ exports[`Formpipe/Cards/ActionCard GridExample3Items smoke-test 1`] = `
             data-featured="true"
             type="button"
             data-testid="ActionCard-Featured Card"
-            aria-labelledby="action-label-featured-card-:r9d:"
+            aria-labelledby="action-label-featured-card-:rb9:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -126,7 +209,7 @@ exports[`Formpipe/Cards/ActionCard GridExample3Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-featured-card-:r9d:"
+                id="action-label-featured-card-:rb9:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Featured Card
@@ -164,7 +247,7 @@ exports[`Formpipe/Cards/ActionCard GridExample3Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Invoice Search"
-            aria-labelledby="action-label-invoice-search-:r9k:"
+            aria-labelledby="action-label-invoice-search-:rbg:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -176,7 +259,7 @@ exports[`Formpipe/Cards/ActionCard GridExample3Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-invoice-search-:r9k:"
+                id="action-label-invoice-search-:rbg:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Invoice Search
@@ -242,7 +325,7 @@ exports[`Formpipe/Cards/ActionCard GridExample3Items smoke-test 1`] = `
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-disabled="true"
              data-testid="ActionCard-Disabled Search"
-             aria-labelledby="action-label-disabled-search-:r9v:"
+             aria-labelledby="action-label-disabled-search-:rbr:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -254,7 +337,7 @@ exports[`Formpipe/Cards/ActionCard GridExample3Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-disabled-search-:r9v:"
+                id="action-label-disabled-search-:rbr:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Disabled Search
@@ -300,7 +383,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
             data-featured="true"
             type="button"
             data-testid="ActionCard-Featured Card"
-            aria-labelledby="action-label-featured-card-:rae:"
+            aria-labelledby="action-label-featured-card-:rca:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -312,7 +395,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-featured-card-:rae:"
+                id="action-label-featured-card-:rca:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Featured Card
@@ -350,7 +433,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Invoice Search"
-            aria-labelledby="action-label-invoice-search-:ral:"
+            aria-labelledby="action-label-invoice-search-:rch:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -362,7 +445,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-invoice-search-:ral:"
+                id="action-label-invoice-search-:rch:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Invoice Search
@@ -428,7 +511,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-disabled="true"
              data-testid="ActionCard-Disabled Search"
-             aria-labelledby="action-label-disabled-search-:rb0:"
+             aria-labelledby="action-label-disabled-search-:rcs:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -440,7 +523,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-disabled-search-:rb0:"
+                id="action-label-disabled-search-:rcs:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Disabled Search
@@ -476,7 +559,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
     </section>
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-testid="ActionCard-Editable Search"
-             aria-labelledby="action-label-editable-search-:rb7:"
+             aria-labelledby="action-label-editable-search-:rd3:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -488,7 +571,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-editable-search-:rb7:"
+                id="action-label-editable-search-:rd3:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Editable Search
@@ -540,7 +623,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Runnable Search"
-            aria-labelledby="action-label-runnable-search-:rbi:"
+            aria-labelledby="action-label-runnable-search-:rde:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -552,7 +635,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-runnable-search-:rbi:"
+                id="action-label-runnable-search-:rde:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Runnable Search
@@ -590,7 +673,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-            aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rbp:"
+            aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rdl:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -602,7 +685,7 @@ exports[`Formpipe/Cards/ActionCard GridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rbp:"
+                id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rdl:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Runnable Search, not editable, and is too big to fit on the card
@@ -677,7 +760,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r7e:"
+          aria-labelledby="action-label-invoice-search-:r9a:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
@@ -689,7 +772,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r7e:"
+              id="action-label-invoice-search-:r9a:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -756,7 +839,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r7p:"
+          aria-labelledby="action-label-invoice-search-:r9l:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
@@ -768,7 +851,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r7p:"
+              id="action-label-invoice-search-:r9l:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -835,7 +918,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r84:"
+          aria-labelledby="action-label-invoice-search-:ra0:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
@@ -847,7 +930,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r84:"
+              id="action-label-invoice-search-:ra0:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -914,7 +997,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r8f:"
+          aria-labelledby="action-label-invoice-search-:rab:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
@@ -926,7 +1009,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r8f:"
+              id="action-label-invoice-search-:rab:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -993,7 +1076,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r8q:"
+          aria-labelledby="action-label-invoice-search-:ram:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_3 mantine-Stack-root"
@@ -1005,7 +1088,7 @@ exports[`Formpipe/Cards/ActionCard InGroup smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r8q:"
+              id="action-label-invoice-search-:ram:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -1079,7 +1162,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r5g:"
+          aria-labelledby="action-label-invoice-search-:r7c:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
@@ -1091,7 +1174,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r5g:"
+              id="action-label-invoice-search-:r7c:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -1158,7 +1241,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r5r:"
+          aria-labelledby="action-label-invoice-search-:r7n:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
@@ -1170,7 +1253,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r5r:"
+              id="action-label-invoice-search-:r7n:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -1237,7 +1320,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r66:"
+          aria-labelledby="action-label-invoice-search-:r82:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
@@ -1249,7 +1332,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r66:"
+              id="action-label-invoice-search-:r82:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -1316,7 +1399,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r6h:"
+          aria-labelledby="action-label-invoice-search-:r8d:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
@@ -1328,7 +1411,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r6h:"
+              id="action-label-invoice-search-:r8d:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -1395,7 +1478,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
           data-clickable="true"
           type="button"
           data-testid="ActionCard-Invoice Search"
-          aria-labelledby="action-label-invoice-search-:r6s:"
+          aria-labelledby="action-label-invoice-search-:r8o:"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div class="m_0 mantine-Stack-root"
@@ -1407,7 +1490,7 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
         >
           <h3 class="c_5 m_4 mantine-Title-root"
               data-order="3"
-              id="action-label-invoice-search-:r6s:"
+              id="action-label-invoice-search-:r8o:"
               style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
           >
             Invoice Search
@@ -1473,12 +1556,12 @@ exports[`Formpipe/Cards/ActionCard InStack smoke-test 1`] = `
 </div>
 `;
 
-exports[`Formpipe/Cards/ActionCard LongSecondaryText smoke-test 1`] = `
+exports[`Formpipe/Cards/ActionCard LongSecondaryActionText smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
-        data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r4h:"
+        data-testid="ActionCard-Runnable Search"
+        aria-labelledby="action-label-runnable-search-:r4q:"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -1490,7 +1573,89 @@ exports[`Formpipe/Cards/ActionCard LongSecondaryText smoke-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r4h:"
+            id="action-label-runnable-search-:r4q:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Runnable Search
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Runnable Search-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard LongSecondaryText smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
+        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r6d:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r6d:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Runnable Search, not editable, and is too big to fit on the card
@@ -1560,7 +1725,7 @@ exports[`Formpipe/Cards/ActionCard LongText smoke-test 1`] = `
         data-clickable="true"
         type="button"
         data-testid="ActionCard-Runnable Search, not editable"
-        aria-labelledby="action-label-runnable-search,-not-editable-:r3f:"
+        aria-labelledby="action-label-runnable-search,-not-editable-:r5b:"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -1572,7 +1737,7 @@ exports[`Formpipe/Cards/ActionCard LongText smoke-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-runnable-search,-not-editable-:r3f:"
+            id="action-label-runnable-search,-not-editable-:r5b:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Runnable Search, not editable
@@ -1640,7 +1805,7 @@ exports[`Formpipe/Cards/ActionCard LongText smoke-test 1`] = `
 exports[`Formpipe/Cards/ActionCard MinimalContent smoke-test 1`] = `
 <section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-testid="ActionCard-Create new search"
-         aria-labelledby="action-label-create-new-search-:r52:"
+         aria-labelledby="action-label-create-new-search-:r6u:"
          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -1652,7 +1817,7 @@ exports[`Formpipe/Cards/ActionCard MinimalContent smoke-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-create-new-search-:r52:"
+            id="action-label-create-new-search-:r6u:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Create new search
@@ -1687,13 +1852,14 @@ exports[`Formpipe/Cards/ActionCard MinimalContent smoke-test 1`] = `
 </section>
 `;
 
-exports[`Formpipe/Cards/ActionCard ModifiedCard play-test 1`] = `
+exports[`Formpipe/Cards/ActionCard ModifiedAndActive smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         data-modified="true"
+        data-active="true"
         type="button"
-        data-testid="ActionCard-Invoice Search (Modified)"
-        aria-labelledby="action-label-invoice-search-(modified)-:r15:"
+        data-testid="ActionCard-Invoice Search (Both)"
+        aria-labelledby="action-label-invoice-search-(both)-:r2k:"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -1705,7 +1871,527 @@ exports[`Formpipe/Cards/ActionCard ModifiedCard play-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-invoice-search-(modified)-:r15:"
+            id="action-label-invoice-search-(both)-:r2k:"
+            style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+        >
+          Invoice Search (Both)
+        </h3>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="arrow-right"
+             class="svg-inline--fa fa-arrow-right "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-arrow-right"
+        >
+          <path fill="currentColor"
+                d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <div class="m_3 mantine-Group-root"
+           data-testid="ActionCard-Invoice Search (Both)-Secondary-Section"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <p class="mantine-focus-auto c_7 m_5 mantine-Text-root">
+          More Info
+        </p>
+      </div>
+    </div>
+  </div>
+</button>
+<button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_6 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_8 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/ActionCard ModifiedAndActiveGrid smoke-test 1`] = `
+<div class="m_0 mantine-SimpleGrid-container">
+  <div class="m_1 mantine-SimpleGrid-root __m__-0">
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            type="button"
+            data-testid="ActionCard-Invoice Search"
+            aria-labelledby="action-label-invoice-search-:rk2:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h3 class="c_5 m_6 mantine-Title-root"
+                data-order="3"
+                id="action-label-invoice-search-:rk2:"
+                style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+            >
+              Invoice Search
+            </h3>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="arrow-right"
+                 class="svg-inline--fa fa-arrow-right "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-arrow-right"
+            >
+              <path fill="currentColor"
+                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <div class="m_5 mantine-Group-root"
+               data-testid="ActionCard-Invoice Search-Secondary-Section"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <p class="mantine-focus-auto c_7 m_7 mantine-Text-root">
+              More Info
+            </p>
+          </div>
+        </div>
+      </div>
+    </button>
+    <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+            data-variant="default"
+            type="button"
+            aria-label="Secondary Actions"
+            tabindex="0"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="mantine-5"
+            id="mantine-0"
+            style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+    >
+      <span class="m_10 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+             data-testid="icon-ellipsis-vertical"
+        >
+          <path fill="currentColor"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+    <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+             data-disabled="true"
+             data-testid="ActionCard-Disabled Search"
+             aria-labelledby="action-label-disabled-search-:rkd:"
+             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h3 class="c_5 m_6 mantine-Title-root"
+                data-order="3"
+                id="action-label-disabled-search-:rkd:"
+                style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+            >
+              Disabled Search
+            </h3>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="arrow-right"
+                 class="svg-inline--fa fa-arrow-right "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-arrow-right"
+            >
+              <path fill="currentColor"
+                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <div class="m_5 mantine-Group-root"
+               data-testid="ActionCard-Disabled Search-Secondary-Section"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <p class="mantine-focus-auto c_7 m_7 mantine-Text-root">
+              More Info
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            data-modified="true"
+            type="button"
+            data-testid="ActionCard-Invoice Search (Modified)"
+            aria-labelledby="action-label-invoice-search-(modified)-:rkk:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h3 class="c_5 m_6 mantine-Title-root"
+                data-order="3"
+                id="action-label-invoice-search-(modified)-:rkk:"
+                style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+            >
+              Invoice Search (Modified)
+            </h3>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="arrow-right"
+                 class="svg-inline--fa fa-arrow-right "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-arrow-right"
+            >
+              <path fill="currentColor"
+                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <div class="m_5 mantine-Group-root"
+               data-testid="ActionCard-Invoice Search (Modified)-Secondary-Section"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <p class="mantine-focus-auto c_7 m_7 mantine-Text-root">
+              More Info
+            </p>
+          </div>
+        </div>
+      </div>
+    </button>
+    <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+            data-variant="default"
+            type="button"
+            aria-label="Secondary Actions"
+            tabindex="0"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="mantine-6"
+            id="mantine-1"
+            style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+    >
+      <span class="m_10 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+             data-testid="icon-ellipsis-vertical"
+        >
+          <path fill="currentColor"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            data-modified="true"
+            type="button"
+            data-testid="ActionCard-Invoice Search (Modified)"
+            aria-labelledby="action-label-invoice-search-(modified)-:rkv:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h3 class="c_5 m_6 mantine-Title-root"
+                data-order="3"
+                id="action-label-invoice-search-(modified)-:rkv:"
+                style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+            >
+              Invoice Search (Modified)
+            </h3>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="arrow-right"
+                 class="svg-inline--fa fa-arrow-right "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-arrow-right"
+            >
+              <path fill="currentColor"
+                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <div class="m_5 mantine-Group-root"
+               data-testid="ActionCard-Invoice Search (Modified)-Secondary-Section"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <p class="mantine-focus-auto c_7 m_7 mantine-Text-root">
+              More Info
+            </p>
+          </div>
+        </div>
+      </div>
+    </button>
+    <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+            data-variant="default"
+            type="button"
+            aria-label="Secondary Actions"
+            tabindex="0"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="mantine-7"
+            id="mantine-2"
+            style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+    >
+      <span class="m_10 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+             data-testid="icon-ellipsis-vertical"
+        >
+          <path fill="currentColor"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            data-active="true"
+            type="button"
+            data-testid="ActionCard-Invoice Search (Active)"
+            aria-labelledby="action-label-invoice-search-(active)-:rla:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h3 class="c_5 m_6 mantine-Title-root"
+                data-order="3"
+                id="action-label-invoice-search-(active)-:rla:"
+                style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+            >
+              Invoice Search (Active)
+            </h3>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="arrow-right"
+                 class="svg-inline--fa fa-arrow-right "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-arrow-right"
+            >
+              <path fill="currentColor"
+                    d="M429.8 273l17-17-17-17L276.2 85.4l-17-17-33.9 33.9 17 17L354.9 232 24 232 0 232l0 48 24 0 330.9 0L242.2 392.6l-17 17 33.9 33.9 17-17L429.8 273z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <div class="m_5 mantine-Group-root"
+               data-testid="ActionCard-Invoice Search (Active)-Secondary-Section"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <p class="mantine-focus-auto c_7 m_7 mantine-Text-root">
+              More Info
+            </p>
+          </div>
+        </div>
+      </div>
+    </button>
+    <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+            data-variant="default"
+            type="button"
+            aria-label="Secondary Actions"
+            tabindex="0"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="mantine-8"
+            id="mantine-3"
+            style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+    >
+      <span class="m_10 mantine-ActionIcon-icon">
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="ellipsis-vertical"
+             class="svg-inline--fa fa-ellipsis-vertical "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 128 512"
+             data-testid="icon-ellipsis-vertical"
+        >
+          <path fill="currentColor"
+                d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+          >
+          </path>
+        </svg>
+      </span>
+    </button>
+    <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+             data-testid="ActionCard-Editable Search"
+             aria-labelledby="action-label-editable-search-:rll:"
+             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h3 class="c_5 m_6 mantine-Title-root"
+                data-order="3"
+                id="action-label-editable-search-:rll:"
+                style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
+            >
+              Editable Search
+            </h3>
+          </div>
+        </div>
+        <div class="c_6">
+          <div class="m_5 mantine-Group-root"
+               data-testid="ActionCard-Editable Search-Secondary-Section"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <p class="mantine-focus-auto c_7 m_7 mantine-Text-root">
+              More Info
+            </p>
+          </div>
+        </div>
+      </div>
+      <button class="mantine-focus-auto mantine-active c_8 c_1 c_9 c_10 c_11 c_12 m_8 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+              data-variant="default"
+              type="button"
+              aria-label="Secondary Actions"
+              tabindex="0"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="mantine-9"
+              id="mantine-4"
+              style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+      >
+        <span class="m_10 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="ellipsis-vertical"
+               class="svg-inline--fa fa-ellipsis-vertical "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 128 512"
+               data-testid="icon-ellipsis-vertical"
+          >
+            <path fill="currentColor"
+                  d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+    </section>
+  </div>
+</div>
+`;
+
+exports[`Formpipe/Cards/ActionCard ModifiedCard play-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-modified="true"
+        type="button"
+        data-testid="ActionCard-Invoice Search (Modified)"
+        aria-labelledby="action-label-invoice-search-(modified)-:r18:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h3 class="c_5 m_4 mantine-Title-root"
+            data-order="3"
+            id="action-label-invoice-search-(modified)-:r18:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Invoice Search (Modified)
@@ -1773,7 +2459,7 @@ exports[`Formpipe/Cards/ActionCard ModifiedCard play-test 1`] = `
 exports[`Formpipe/Cards/ActionCard NoPrimaryAction play-test 1`] = `
 <section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-testid="ActionCard-Editable Search"
-         aria-labelledby="action-label-editable-search-:r2a:"
+         aria-labelledby="action-label-editable-search-:r3i:"
          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -1785,7 +2471,7 @@ exports[`Formpipe/Cards/ActionCard NoPrimaryAction play-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-editable-search-:r2a:"
+            id="action-label-editable-search-:r3i:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Editable Search
@@ -1840,7 +2526,7 @@ exports[`Formpipe/Cards/ActionCard NoSecondaryAction play-test 1`] = `
         data-clickable="true"
         type="button"
         data-testid="ActionCard-Runnable Search"
-        aria-labelledby="action-label-runnable-search-:r32:"
+        aria-labelledby="action-label-runnable-search-:r4d:"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -1852,7 +2538,7 @@ exports[`Formpipe/Cards/ActionCard NoSecondaryAction play-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-runnable-search-:r32:"
+            id="action-label-runnable-search-:r4d:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Runnable Search
@@ -1978,7 +2664,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample3Items smoke-test 1`] = `
             data-featured="true"
             type="button"
             data-testid="ActionCard-Featured Card"
-            aria-labelledby="action-label-featured-card-:rcc:"
+            aria-labelledby="action-label-featured-card-:re8:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1990,7 +2676,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample3Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-featured-card-:rcc:"
+                id="action-label-featured-card-:re8:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Featured Card
@@ -2028,7 +2714,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample3Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Invoice Search"
-            aria-labelledby="action-label-invoice-search-:rcj:"
+            aria-labelledby="action-label-invoice-search-:ref:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2040,7 +2726,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample3Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-invoice-search-:rcj:"
+                id="action-label-invoice-search-:ref:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Invoice Search
@@ -2106,7 +2792,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample3Items smoke-test 1`] = `
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-disabled="true"
              data-testid="ActionCard-Disabled Search"
-             aria-labelledby="action-label-disabled-search-:rcu:"
+             aria-labelledby="action-label-disabled-search-:req:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2118,7 +2804,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample3Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-disabled-search-:rcu:"
+                id="action-label-disabled-search-:req:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Disabled Search
@@ -2164,7 +2850,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
             data-featured="true"
             type="button"
             data-testid="ActionCard-Featured Card"
-            aria-labelledby="action-label-featured-card-:rdd:"
+            aria-labelledby="action-label-featured-card-:rf9:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2176,7 +2862,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-featured-card-:rdd:"
+                id="action-label-featured-card-:rf9:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Featured Card
@@ -2214,7 +2900,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Invoice Search"
-            aria-labelledby="action-label-invoice-search-:rdk:"
+            aria-labelledby="action-label-invoice-search-:rfg:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2226,7 +2912,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-invoice-search-:rdk:"
+                id="action-label-invoice-search-:rfg:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Invoice Search
@@ -2292,7 +2978,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-disabled="true"
              data-testid="ActionCard-Disabled Search"
-             aria-labelledby="action-label-disabled-search-:rdv:"
+             aria-labelledby="action-label-disabled-search-:rfr:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2304,7 +2990,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-disabled-search-:rdv:"
+                id="action-label-disabled-search-:rfr:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Disabled Search
@@ -2340,7 +3026,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
     </section>
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-testid="ActionCard-Editable Search"
-             aria-labelledby="action-label-editable-search-:re6:"
+             aria-labelledby="action-label-editable-search-:rg2:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2352,7 +3038,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-editable-search-:re6:"
+                id="action-label-editable-search-:rg2:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Editable Search
@@ -2404,7 +3090,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Runnable Search"
-            aria-labelledby="action-label-runnable-search-:reh:"
+            aria-labelledby="action-label-runnable-search-:rgd:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2416,7 +3102,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-runnable-search-:reh:"
+                id="action-label-runnable-search-:rgd:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Runnable Search
@@ -2454,7 +3140,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-            aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:reo:"
+            aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rgk:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2466,7 +3152,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample6Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:reo:"
+                id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rgk:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Runnable Search, not editable, and is too big to fit on the card
@@ -2541,7 +3227,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
             data-featured="true"
             type="button"
             data-testid="ActionCard-Featured Card"
-            aria-labelledby="action-label-featured-card-:rfb:"
+            aria-labelledby="action-label-featured-card-:rh7:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2553,7 +3239,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-featured-card-:rfb:"
+                id="action-label-featured-card-:rh7:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Featured Card
@@ -2591,7 +3277,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Invoice Search"
-            aria-labelledby="action-label-invoice-search-:rfi:"
+            aria-labelledby="action-label-invoice-search-:rhe:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2603,7 +3289,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-invoice-search-:rfi:"
+                id="action-label-invoice-search-:rhe:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Invoice Search
@@ -2669,7 +3355,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-disabled="true"
              data-testid="ActionCard-Disabled Search"
-             aria-labelledby="action-label-disabled-search-:rft:"
+             aria-labelledby="action-label-disabled-search-:rhp:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2681,7 +3367,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-disabled-search-:rft:"
+                id="action-label-disabled-search-:rhp:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Disabled Search
@@ -2717,7 +3403,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
     </section>
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-testid="ActionCard-Editable Search"
-             aria-labelledby="action-label-editable-search-:rg4:"
+             aria-labelledby="action-label-editable-search-:ri0:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2729,7 +3415,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-editable-search-:rg4:"
+                id="action-label-editable-search-:ri0:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Editable Search
@@ -2781,7 +3467,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Runnable Search"
-            aria-labelledby="action-label-runnable-search-:rgf:"
+            aria-labelledby="action-label-runnable-search-:rib:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2793,7 +3479,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-runnable-search-:rgf:"
+                id="action-label-runnable-search-:rib:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Runnable Search
@@ -2831,7 +3517,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-            aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rgm:"
+            aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rii:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2843,7 +3529,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rgm:"
+                id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:rii:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Runnable Search, not editable, and is too big to fit on the card
@@ -2910,7 +3596,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
             data-clickable="true"
             type="button"
             data-testid="ActionCard-Invoice Search"
-            aria-labelledby="action-label-invoice-search-:rh1:"
+            aria-labelledby="action-label-invoice-search-:rit:"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2922,7 +3608,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-invoice-search-:rh1:"
+                id="action-label-invoice-search-:rit:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Invoice Search
@@ -2988,7 +3674,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-disabled="true"
              data-testid="ActionCard-Disabled Search"
-             aria-labelledby="action-label-disabled-search-:rhc:"
+             aria-labelledby="action-label-disabled-search-:rj8:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -3000,7 +3686,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-disabled-search-:rhc:"
+                id="action-label-disabled-search-:rj8:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Disabled Search
@@ -3036,7 +3722,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
     </section>
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-testid="ActionCard-Editable Search"
-             aria-labelledby="action-label-editable-search-:rhj:"
+             aria-labelledby="action-label-editable-search-:rjf:"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -3048,7 +3734,7 @@ exports[`Formpipe/Cards/ActionCard SimpleGridExample9Items smoke-test 1`] = `
           >
             <h3 class="c_5 m_6 mantine-Title-root"
                 data-order="3"
-                id="action-label-editable-search-:rhj:"
+                id="action-label-editable-search-:rjf:"
                 style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
             >
               Editable Search
@@ -3105,7 +3791,7 @@ exports[`Formpipe/Cards/ActionCard TruncatedText play-test 1`] = `
         data-clickable="true"
         type="button"
         data-testid="ActionCard-Runnable Search, not editable, and is too big to fit on the card"
-        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r40:"
+        aria-labelledby="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r5s:"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -3117,7 +3803,7 @@ exports[`Formpipe/Cards/ActionCard TruncatedText play-test 1`] = `
       >
         <h3 class="c_5 m_4 mantine-Title-root"
             data-order="3"
-            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r40:"
+            id="action-label-runnable-search,-not-editable,-and-is-too-big-to-fit-on-the-card-:r5s:"
             style="--title-fw: var(--mantine-h3-font-weight); --title-lh: var(--mantine-h3-line-height); --title-fz: var(--mantine-h3-font-size);"
         >
           Runnable Search, not editable, and is too big to fit on the card

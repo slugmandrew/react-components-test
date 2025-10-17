@@ -1,7 +1,7 @@
 import React, { FC, useId } from "react"
 import { Group, Text, Title } from "@mantine/core"
 import classes from "./ActionCard.module.css"
-import { FormpipeIcon, FormpipeMenuItem } from "../../../global/types"
+import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { kebabCase } from "utils/strings"
 import { CommonCardProps } from "../BaseCard/BaseCard"

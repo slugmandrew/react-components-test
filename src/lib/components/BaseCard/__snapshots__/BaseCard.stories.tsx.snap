@@ -1,5 +1,45 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Formpipe/Cards/BaseCard Active smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-active="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  The active prop shows a different border to indicate selection.
+</button>
+<button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_4 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
 exports[`Formpipe/Cards/BaseCard CustomHeight smoke-test 1`] = `
 <section class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs); height: calc(10rem * var(--mantine-scale));"
@@ -1163,6 +1203,47 @@ exports[`Formpipe/Cards/BaseCard Modified smoke-test 1`] = `
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   When something is being / has been edited, the modified prop shows a nice glow effect.
+</button>
+<button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
+        data-variant="default"
+        type="button"
+        aria-label="Secondary Actions"
+        tabindex="0"
+        aria-haspopup="menu"
+        aria-expanded="false"
+        aria-controls="mantine-1"
+        id="mantine-0"
+        style="--ai-bg: var(--mantine-color-default); --ai-hover: var(--mantine-color-default-hover); --ai-color: var(--mantine-color-default-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-default-border);"
+>
+  <span class="m_4 mantine-ActionIcon-icon">
+    <svg aria-hidden="true"
+         focusable="false"
+         data-prefix="fasr"
+         data-icon="ellipsis-vertical"
+         class="svg-inline--fa fa-ellipsis-vertical "
+         role="img"
+         xmlns="http://www.w3.org/2000/svg"
+         viewbox="0 0 128 512"
+         data-testid="icon-ellipsis-vertical"
+    >
+      <path fill="currentColor"
+            d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+      >
+      </path>
+    </svg>
+  </span>
+</button>
+`;
+
+exports[`Formpipe/Cards/BaseCard ModifiedAndActive smoke-test 1`] = `
+<button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        data-modified="true"
+        data-active="true"
+        type="button"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  The modified and active props can be combined, so active should take precedence.
 </button>
 <button class="mantine-focus-auto mantine-active c_3 c_1 c_4 c_5 c_6 c_7 m_2 mantine-ActionIcon-root m_3 mantine-UnstyledButton-root"
         data-variant="default"

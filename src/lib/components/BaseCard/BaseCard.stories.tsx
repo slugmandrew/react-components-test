@@ -40,6 +40,13 @@ const meta = {
         category: "Toggles",
       },
     },
+    active: {
+      control: "boolean",
+      description: "Whether the card represents a thing in an active state",
+      table: {
+        category: "Toggles",
+      },
+    },
   },
   args: {
     onClick: fn(),
@@ -85,6 +92,21 @@ export const Modified: Story = {
   args: {
     children: "When something is being / has been edited, the modified prop shows a nice glow effect.",
     modified: true,
+  },
+}
+
+export const Active: Story = {
+  args: {
+    children: "The active prop shows a different border to indicate selection.",
+    active: true,
+  },
+}
+
+export const ModifiedAndActive: Story = {
+  args: {
+    children: "The modified and active props can be combined, so active should take precedence.",
+    modified: true,
+    active: true,
   },
 }
 

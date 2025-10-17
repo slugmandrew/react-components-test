@@ -1,5 +1,5 @@
 import React, { forwardRef, ReactNode, useState } from "react"
-import { ActionIcon, BoxProps, Card, Menu, Text } from "@mantine/core"
+import { ActionIcon, BoxProps, Card, Group, Menu, Space, Text } from "@mantine/core"
 import baseClasses from "./BaseCard.module.css"
 import cx from "clsx"
 import { Icon } from "../Icon/Icon"
@@ -22,6 +22,7 @@ export type CommonCardProps = {
   featured?: boolean
   disabled?: boolean
   modified?: boolean
+  active?: boolean
   secondaryActions?: FormpipeMenuItem[]
 }
 
@@ -49,7 +50,7 @@ export type BaseCardProps = CommonCardProps &
  * @see UserCard
  */
 export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
-  ({ onClick, featured = false, disabled = false, modified = false, classes, children, secondaryActions, ...rest }, ref) => {
+  ({ onClick, featured = false, disabled = false, modified = false, active = false, classes, children, secondaryActions, ...rest }, ref) => {
     const clickable = !!onClick && !disabled
     const [opened, setOpened] = useState(false)
 
@@ -59,14 +60,14 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
         // only set type when it's actually a button
         component={clickable ? "button" : "section"}
         type={clickable ? "button" : undefined}
-        mod={{ clickable, modified, featured, disabled }}
+        mod={{ clickable, modified, active, featured, disabled }}
         classNames={mergeClassMaps(baseClasses, classes || {})}
         onClick={!disabled ? onClick : undefined}
         {...rest}>
         {children}
         {/* Kebab Menu */}
         {!(disabled || featured) && secondaryActions && (
-          <Menu shadow="md" width={200} position={"bottom-start"} opened={opened} onChange={setOpened}>
+          <Menu shadow="md" position={"bottom-start"} opened={opened} onChange={setOpened}>
             <Menu.Target>
               <ActionIcon
                 aria-label={"Secondary Actions"}
@@ -83,8 +84,13 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
             <Menu.Dropdown>
               {secondaryActions.map((item, index) => (
                 <Menu.Item
+                  miw={150}
                   key={index}
-                  leftSection={<Icon name={item.icon} />}
+                  leftSection={
+                    <Group w={24} align={"center"} justify={"center"}>
+                      {item.icon ? <Icon name={item.icon} /> : <Space w={12} />}
+                    </Group>
+                  }
                   onClick={(event) => {
                     event.stopPropagation()
                     item.onClick()

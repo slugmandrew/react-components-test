@@ -14,7 +14,8 @@
 
   &[data-clickable="true"] {
     cursor: pointer;
-    &:hover {
+    /* When we're hovering the card, but not the kebab menu */
+    &:hover:not(:has(.hoverIcon:hover)) {
       background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
     }
 
@@ -28,11 +29,16 @@
     box-shadow: 0 0 0.3rem 0 light-dark(var(--mantine-color-secondary-2), var(--mantine-color-secondary-4));
   }
 
+  &[data-active] {
+    box-shadow: 0 0 0.4rem 0 light-dark(var(--mantine-color-secondary-4), var(--mantine-color-secondary-2));
+  }
+
   &[data-featured] {
     background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
     color: var(--mantine-color-white);
 
-    &:hover {
+    /* When we're hovering the card, but not the kebab menu (has to be the same as non-featured style to prevent override) */
+    &:hover:not(:has(.hoverIcon:hover)) {
       background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark));
     }
   }
@@ -52,12 +58,6 @@
   }
 
   .hoverIcon {
-    /* Show the menu icon when **it** is hovered or focused */
-    &:hover,
-    &:focus {
-      opacity: 1;
-    }
-
     /* Set some styles to override the usual ActionIcon ones */
     cursor: pointer;
     background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-gray-7));
@@ -73,6 +73,13 @@
     /* Always show the icon on small screens, as there's no hover there */
     @media (max-width: $mantine-breakpoint-lg) {
       opacity: 1;
+    }
+
+    /* Show the menu icon when **it** is hovered or focused */
+    &:hover,
+    &:focus {
+      opacity: 1;
+      background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-black));
     }
   }
 }

@@ -142,6 +142,23 @@ export const ModifiedCard: Story = {
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
 }
 
+export const Active: Story = {
+  args: {
+    ...RegularCard.args,
+    text: RegularCard.args?.text + " (Active)",
+    active: true,
+  },
+}
+
+export const ModifiedAndActive: Story = {
+  args: {
+    ...RegularCard.args,
+    text: RegularCard.args?.text + " (Both)",
+    modified: true,
+    active: true,
+  },
+}
+
 // A card that is disabled will have a gray background and gray text
 export const DisabledCard: Story = {
   args: {
@@ -224,6 +241,19 @@ export const NoSecondaryAction: Story = {
     // check the secondary actions menu cannot be opened
     const menuButton = canvas.queryByRole("button", { name: "Secondary Actions" })
     expect(menuButton).not.toBeInTheDocument()
+  },
+}
+
+// Secondary actions should be able to exceed the 200px minimum width
+export const LongSecondaryActionText: Story = {
+  args: {
+    ...RegularCard.args,
+    text: "Runnable Search",
+    secondaryActions: [
+      { icon: "pen-to-square", label: "Edit", onClick: fn() },
+      { icon: "copy", label: "Clone this search because you need a new one. Go on, why not?", onClick: fn() },
+      { icon: "trash-can", label: "Delete", onClick: fn() },
+    ],
   },
 }
 
@@ -348,6 +378,18 @@ export const SimpleGridExample9Items = () => (
     <ActionCard {...(TruncatedText.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+    <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
+  </CardGrid>
+)
+
+// A nice way to get a view on how the cards look together
+export const ModifiedAndActiveGrid = () => (
+  <CardGrid>
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
+    <ActionCard {...(DisabledCard.args as ActionCardProps)} />
+    <ActionCard {...(ModifiedCard.args as ActionCardProps)} />
+    <ActionCard {...(ModifiedCard.args as ActionCardProps)} />
+    <ActionCard {...(Active.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
   </CardGrid>
 )
