@@ -6,8 +6,8 @@ import { Title } from "../Title/Title"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { wrapNodeList } from "../../../utils/nodes"
-import { FormpipeMenuItem } from "global/types"
-import { Icon } from "lib/components/Icon/Icon"
+import { FormpipeMenuItem } from "../../../global/types"
+import { Icon } from "../Icon/Icon"
 
 type PageHeaderProps = {
   // The title of the page, which must be a Formpipe Title component
