@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { fn } from "@storybook/test"
-import { Button } from "lib/components/Button/Button"
-import { iconControl, sizeControl, variantControl } from "storybook/mixins"
+import { Button } from "./Button"
+import { iconControl, sizeControl, variantControl } from "../../../storybook/mixins"
 
 const meta = {
   title: "Formpipe/Button",

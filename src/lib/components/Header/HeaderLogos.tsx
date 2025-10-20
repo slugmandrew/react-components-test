@@ -4,7 +4,7 @@ import { FC, ReactNode } from "react"
 import { Group, Image, useComputedColorScheme } from "@mantine/core"
 import FormpipeLogoLightMode from "../../../public/formpipe-symbol.svg"
 import FormpipeLogoDarkMode from "../../../public/formpipe-symbol-white.svg"
-import { useIsMobile } from "lib/hooks/useIsMobile"
+import { useIsMobile } from "../../hooks/useIsMobile"
 
 /**
  * Header Logos props

@@ -1,9 +1,8 @@
-import { Header } from "lib/components/Header/Header"
 import { Link, LinkProps, useLocation } from "wouter"
-import { Routes } from "routes"
-import { Router } from "Router"
-import { ActionIcon, AppLayout, AppSwitcher, ColorSchemeToggle, FormpipeSidebarItem, NotificationDrawer, Sidebar } from "lib/main"
+import { AppLayout, AppSwitcher, ColorSchemeToggle, FormpipeSidebarItem, Header, NotificationDrawer, Sidebar } from "./lib/main"
 import { AccountDrawer } from "./pages/AccountDrawer"
+import { Routes } from "./routes"
+import { Router } from "./Router"
 
 /**
  * Mini app routes

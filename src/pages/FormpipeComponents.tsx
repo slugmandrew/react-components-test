@@ -1,7 +1,7 @@
 import { FC, useEffect, useMemo, useState } from "react"
-import { Divider, Group, Stack } from "@mantine/core"
-import { Title } from "lib/components/Title/Title"
-import { ActionCard, ActionIcon, Button, ColorSchemeToggle, Icon, SideDrawerTabbed, useSideDrawer } from "lib/main"
+import { Group, Stack } from "@mantine/core"
+import { ActionCard, ActionIcon, Button, ColorSchemeToggle, Icon, SideDrawerTabbed, useSideDrawer } from "../lib/main"
+import { Title } from "../lib/components/Title/Title"
 
 const Tab: FC = () => {
   console.log("Running tab")
@@ -47,10 +47,14 @@ export const FormpipeComponents: FC = () => {
         <ActionCard
           text={"Action Card"}
           icon={"rocket"}
-          secondaryIcon={"arrow-down"}
-          secondaryAction={() => console.log("secondary clicked")}
-          secondaryToolTip={"Secondary action"}
-          onClick={() => console.log("clicked")}
+          secondaryActions={[
+            {
+              icon: "arrow-down",
+              label: "Do Something",
+              onClick: () => console.log("Secondary clicked"),
+            },
+          ]}
+          onClick={() => console.log("Primary clicked")}
         />
       </Group>
 

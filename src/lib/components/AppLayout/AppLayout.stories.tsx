@@ -1,7 +1,6 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 import { Group, List, Stack, Text, TextInput, Title as MantineTitle } from "@mantine/core"
-import { AppLayout } from "lib/components/AppLayout/AppLayout"
 import { PageHeader } from "../PageHeader/PageHeader"
 import { Title } from "../Title/Title"
 import { Button } from "../Button/Button"
@@ -24,18 +23,19 @@ import {
 } from "../../../storybook/mocks"
 import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
-import { useSideDrawer } from "lib/hooks/useSideDrawer"
+import { AppLayout } from "./AppLayout"
 import {
   GridExample3Items,
   GridExample6Items,
   SimpleGridExample3Items,
   SimpleGridExample6Items,
   SimpleGridExample9Items,
-} from "lib/components/ActionCard/ActionCard.stories"
-import { UserCardGrid } from "lib/components/UserCard/UserCard.stories"
-import { FormExample } from "lib/components/forms/Forms.stories"
-import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
-import { CheckboxCardGroup } from "lib/components/CheckboxCardGroup/CheckboxCardGroup"
+} from "../ActionCard/ActionCard.stories"
+import { UserCardGrid } from "../UserCard/UserCard.stories"
+import { FormExample } from "../forms/Forms.stories"
+import { CheckboxCardGroup } from "../CheckboxCardGroup/CheckboxCardGroup"
+import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
+import { useSideDrawer } from "../../hooks/useSideDrawer"
 
 /** Mock footer */
 const MockFooter: FC = () => (

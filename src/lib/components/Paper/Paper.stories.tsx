@@ -2,7 +2,7 @@ import React, { ReactNode } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
 import { Paper } from "./Paper"
 import { Flex, Group, Stack, Text } from "@mantine/core"
-import { lengthControl, spacingControl, textOptions } from "storybook/mixins"
+import { lengthControl, spacingControl, textOptions } from "../../../storybook/mixins"
 
 /** Mock child component */
 const MockChild: ReactNode = (

@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { FC, useState } from "react"
 import { Button } from "../Button/Button"
-import { ActionIcon } from "lib/components/ActionIcon/ActionIcon"
 import { Group, Select, SelectProps, Stack } from "@mantine/core"
-import { sizeControl } from "storybook/mixins"
-import { FormpipeSize } from "global/types"
+import { FormpipeSize } from "../../../global/types"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { sizeControl } from "../../../storybook/mixins"
 
 const pageData = ["Page 1", "Page 2", "Page 3"]
 

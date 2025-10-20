@@ -2,7 +2,7 @@ import { Checkbox, Group, Text } from "@mantine/core"
 import { FC, forwardRef, useEffect, useState } from "react"
 import classes from "./CheckboxCard.module.css"
 import { Icon } from "../Icon/Icon"
-import { FormpipeIcon } from "global/types"
+import { FormpipeIcon } from "../../../global/types"
 
 export type CheckboxCardProps = {
   label: string

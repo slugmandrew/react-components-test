@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react"
-import { Card, Highlight, HighlightProps, Stack } from "@mantine/core"
-import { colorControl } from "storybook/mixins"
+import { Highlight } from "@mantine/core"
+import { colorControl } from "../../../storybook/mixins"
 
 /**
  * Highlight is showcased here with some simple examples.

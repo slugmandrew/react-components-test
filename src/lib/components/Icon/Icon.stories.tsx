@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { Icon } from "lib/components/Icon/Icon"
-import { iconControl } from "storybook/mixins"
 import { expect, fn, userEvent, within } from "@storybook/test"
-import { icons } from "global/icons"
-import { FormpipeIcon } from "global/types"
 import { SimpleGrid, Tooltip } from "@mantine/core"
+import { Icon } from "./Icon"
+import { iconControl } from "../../../storybook/mixins"
+import { icons } from "../../../global/icons"
+import { FormpipeIcon } from "../../../global/types"
 
 const meta = {
   title: "Formpipe/Icon",

@@ -2,7 +2,7 @@ import { Meta, StoryObj } from "@storybook/react"
 import { ActionCard, ActionCardProps } from "./ActionCard"
 import { expect, fn, userEvent, within } from "@storybook/test"
 import { Group, Stack } from "@mantine/core"
-import { iconControl } from "storybook/mixins"
+import { iconControl } from "../../../storybook/mixins"
 import React from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
 

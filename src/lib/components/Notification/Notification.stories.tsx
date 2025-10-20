@@ -1,8 +1,8 @@
 import { Flex, Notification, Progress, Stack, Text } from "@mantine/core"
 import type { Meta, StoryObj } from "@storybook/react"
 import React from "react"
-import { Icon } from "lib/components/Icon/Icon"
-import { iconName } from "lib/hooks/useToast"
+import { Icon } from "../Icon/Icon"
+import { iconName } from "../../hooks/useToast"
 
 const meta = {
   component: Notification,

@@ -1,9 +1,9 @@
-import { PageHeader } from "lib/components/PageHeader/PageHeader"
 import { Meta, StoryObj } from "@storybook/react"
-import { Title } from "lib/components/Title/Title"
-import { Button } from "lib/components/Button/Button"
 import { fn } from "@storybook/test"
 import { TextInput } from "@mantine/core"
+import { PageHeader } from "./PageHeader"
+import { Title } from "../Title/Title"
+import { Button } from "../Button/Button"
 
 type Story = StoryObj<typeof PageHeader>
 

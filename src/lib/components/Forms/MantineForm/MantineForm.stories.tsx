@@ -1,15 +1,14 @@
 import { Checkbox, Group, JsonInput, NumberInput, Stack, TextInput, Title } from "@mantine/core"
 import { useForm } from "@mantine/form"
 import { DatePickerInput } from "@mantine/dates"
-import { Button } from "lib/components/Button/Button"
 import React, { FC, useState } from "react"
 import { FormMode, FormValidateInput } from "@mantine/form/lib/types"
-import { onePerson, Person } from "storybook/mixins"
-import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
+import { onePerson, Person } from "../../../../storybook/mixins"
+import { CheckboxCard } from "../../CheckboxCard/CheckboxCard"
+import { Button } from "../../Button/Button"
 
 const meta = {
   title: "Examples/Mantine Form",
-  // component: MantineForm,
   parameters: {
     layout: "centered",
   },

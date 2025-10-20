@@ -12,9 +12,9 @@ import {
   VisibilityState,
 } from "@tanstack/react-table"
 import { Checkbox, Flex } from "@mantine/core"
-import { Table, TableProps } from "lib/components/Table/Table"
-import { allPeople, Person, somePeople, spacingControl, unknownPeople } from "storybook/mixins"
 import { expect, userEvent, within } from "@storybook/test"
+import { allPeople, Person, somePeople, spacingControl, unknownPeople } from "../../../storybook/mixins"
+import { Table, TableProps } from "./Table"
 
 // region Column Setup
 

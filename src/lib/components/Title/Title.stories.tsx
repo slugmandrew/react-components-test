@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { Title } from "./Title"
-import { iconControl } from "storybook/mixins"
+import { iconControl } from "../../../storybook/mixins"
 
 /**
  * Formpipe Paper story meta
