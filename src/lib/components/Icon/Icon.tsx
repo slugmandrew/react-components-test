@@ -25,5 +25,13 @@ export type IconProps = AriaAttributes & {
  * @param transform The transform to apply to the icon. See FontAwesome docs for more info.
  */
 export const Icon: ForwardRefExoticComponent<IconProps> = forwardRef<SVGSVGElement, IconProps>(({ name, size = "md", onClick, ...rest }, ref) => (
-  <FontAwesomeIcon ref={ref} icon={["fasr", name]} size={size === "md" ? undefined : size} onClick={onClick} data-testid={`icon-${name}`} {...rest} />
+  <FontAwesomeIcon
+    ref={ref}
+    icon={["fasr", name]}
+    size={size === "md" ? undefined : size}
+    onClick={onClick}
+    style={{ cursor: onClick ? "pointer" : undefined }}
+    data-testid={`icon-${name}`}
+    {...rest}
+  />
 ))

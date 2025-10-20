@@ -1,4 +1,18 @@
-import { Checkbox, FileInput, Group, JsonInput, MultiSelect, NumberInput, PasswordInput, Radio, Select, SimpleGrid, Textarea, TextInput } from "@mantine/core"
+import {
+  Checkbox,
+  FileInput,
+  Group,
+  JsonInput,
+  MultiSelect,
+  NumberInput,
+  PasswordInput,
+  Radio,
+  Select,
+  SimpleGrid,
+  Stack,
+  Textarea,
+  TextInput,
+} from "@mantine/core"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
 import { Icon } from "lib/components/Icon/Icon"
 import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
@@ -15,8 +29,8 @@ const meta = {
 
 export default meta
 
-export const Default = () => {
-  const [variant, setVariant] = useState<FormpipeInputVariant>("outline")
+export const FormExample = () => {
+  const [variant, setVariant] = useState<FormpipeInputVariant>("default")
   return (
     <div>
       <Radio.Group value={variant} onChange={(val) => setVariant(val as FormpipeInputVariant)} label={"Set Variant"} pb={"lg"}>
@@ -28,7 +42,7 @@ export const Default = () => {
         </Group>
       </Radio.Group>
 
-      <SimpleGrid cols={{ base: 1, sm: 2 }} maw={"50rem"}>
+      <Stack>
         <TextInput
           variant={variant}
           leftSection={<Icon name={"input-text"} />}
@@ -67,7 +81,7 @@ export const Default = () => {
           </Group>
         </Checkbox.Group>
         <CheckboxCard defaultChecked={false} label="Checkbox Card" description="This is a checkbox card" onChange={console.log} />
-      </SimpleGrid>
+      </Stack>
     </div>
   )
 }

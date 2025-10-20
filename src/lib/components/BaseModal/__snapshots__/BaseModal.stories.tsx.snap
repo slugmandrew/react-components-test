@@ -1,0 +1,16 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/Modals/BaseModal Default play-test 1`] = `
+<button class="mantine-focus-auto mantine-active c_0 c_1 c_2 c_3 c_4 m_0 mantine-Button-root m_1 mantine-UnstyledButton-root"
+        data-variant="outline"
+        data-size="md"
+        type="button"
+        style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
+>
+  <span class="m_2 mantine-Button-inner">
+    <span class="c_5 m_3 mantine-Button-label">
+      Base Modal
+    </span>
+  </span>
+</button>
+`;

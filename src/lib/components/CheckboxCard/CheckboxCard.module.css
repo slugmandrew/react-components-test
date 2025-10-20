@@ -2,15 +2,11 @@
   composes: animate from "../../../global/animation.module.css";
   min-height: 5rem;
   padding: var(--mantine-spacing-lg);
-  flex-grow: 0;
-  flex-basis: 30rem;
+  width: 100%;
 
-  /* In stacked mode, card should take full width of a reasonably sized container */
-  &[data-stacked] {
-    flex-grow: 1;
-    min-width: 20rem;
-    max-width: 50rem;
-    flex-basis: auto;
+  /* Keep cards the same size as the other form fields (see Input.module.css) */
+  @media (min-width: $mantine-breakpoint-sm) {
+    max-width: 34rem;
   }
 
   border-color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));

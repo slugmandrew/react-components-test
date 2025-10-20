@@ -1,0 +1,539 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Formpipe/Cards/InfoCard Default smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="InfoCard-INFO CARD"
+        aria-labelledby="info-label-this-is-some-additional-information-:r0: info-value-info-card-:r0:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h2 class="c_5 m_4 mantine-Title-root"
+            data-order="2"
+            id="info-value-info-card-:r0:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+        >
+          INFO CARD
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="circle-info"
+             class="svg-inline--fa fa-circle-info "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-circle-info"
+        >
+          <path fill="currentColor"
+                d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <p class="mantine-focus-auto c_7 m_5 mantine-Text-root"
+         id="info-label-this-is-some-additional-information-:r0:"
+      >
+        This is some additional information
+      </p>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/Cards/InfoCard InfoCardGrid smoke-test 1`] = `
+<div class="m_0 mantine-SimpleGrid-container">
+  <div class="m_1 mantine-SimpleGrid-root __m__-0">
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            type="button"
+            data-testid="InfoCard-INFO CARD"
+            aria-labelledby="info-label-this-is-some-additional-information-:r2s: info-value-info-card-:r2s:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h2 class="c_5 m_6 mantine-Title-root"
+                data-order="2"
+                id="info-value-info-card-:r2s:"
+                style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+            >
+              INFO CARD
+            </h2>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="circle-info"
+                 class="svg-inline--fa fa-circle-info "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 512 512"
+                 data-testid="icon-circle-info"
+            >
+              <path fill="currentColor"
+                    d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <p class="mantine-focus-auto c_7 m_7 mantine-Text-root"
+             id="info-label-this-is-some-additional-information-:r2s:"
+          >
+            This is some additional information
+          </p>
+        </div>
+      </div>
+    </button>
+    <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+             data-testid="InfoCard-INFO CARD"
+             aria-labelledby="info-label-this-is-some-additional-information-:r35: info-value-info-card-:r35:"
+             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h2 class="c_5 m_6 mantine-Title-root"
+                data-order="2"
+                id="info-value-info-card-:r35:"
+                style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+            >
+              INFO CARD
+            </h2>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="circle-info"
+                 class="svg-inline--fa fa-circle-info "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 512 512"
+                 data-testid="icon-circle-info"
+            >
+              <path fill="currentColor"
+                    d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <p class="mantine-focus-auto c_7 m_7 mantine-Text-root"
+             id="info-label-this-is-some-additional-information-:r35:"
+          >
+            This is some additional information
+          </p>
+        </div>
+      </div>
+    </section>
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            type="button"
+            data-testid="InfoCard-This is a very long title that should be truncated with an ellipsis if it exceeds the width of the card"
+            aria-labelledby="info-label-this-is-some-additional-information-that-is-also-quite-long-and-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:r3e: info-value-this-is-a-very-long-title-that-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:r3e:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h2 class="c_5 m_6 mantine-Title-root"
+                data-order="2"
+                id="info-value-this-is-a-very-long-title-that-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:r3e:"
+                style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+            >
+              This is a very long title that should be truncated with an ellipsis if it exceeds the width of the card
+            </h2>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="circle-info"
+                 class="svg-inline--fa fa-circle-info "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 512 512"
+                 data-testid="icon-circle-info"
+            >
+              <path fill="currentColor"
+                    d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <p class="mantine-focus-auto c_7 m_7 mantine-Text-root"
+             id="info-label-this-is-some-additional-information-that-is-also-quite-long-and-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:r3e:"
+          >
+            This is some additional information that is also quite long and should be truncated with an ellipsis if it exceeds the width of the card
+          </p>
+        </div>
+      </div>
+    </button>
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            type="button"
+            data-testid="InfoCard-INFO CARD"
+            aria-labelledby="info-label-this-is-some-additional-information-:r3n: info-value-info-card-:r3n:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h2 class="c_5 m_6 mantine-Title-root"
+                data-order="2"
+                id="info-value-info-card-:r3n:"
+                style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+            >
+              INFO CARD
+            </h2>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="bell"
+                 class="svg-inline--fa fa-bell "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 448 512"
+                 data-testid="icon-bell"
+            >
+              <path fill="currentColor"
+                    d="M256 0L192 0l0 51.2C119 66 64 130.6 64 208l0 88L0 368l0 48 48 0 352 0 48 0 0-48-64-72 0-88c0-77.4-55-142-128-156.8L256 0zm80 314.2l12.1 13.6L383.8 368 64.2 368l35.7-40.1L112 314.2l0-18.2 0-88c0-61.9 50.1-112 112-112s112 50.1 112 112l0 88 0 18.2zM288 448l-64 0-64 0c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <p class="mantine-focus-auto c_7 m_7 mantine-Text-root"
+             id="info-label-this-is-some-additional-information-:r3n:"
+          >
+            This is some additional information
+          </p>
+        </div>
+      </div>
+    </button>
+    <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
+            data-clickable="true"
+            type="button"
+            data-testid="InfoCard-INFO CARD"
+            aria-labelledby="info-label-this-is-some-additional-information-:r40: info-value-info-card-:r40:"
+            style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+    >
+      <div class="m_4 mantine-Stack-root"
+           style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+      >
+        <div class="c_4">
+          <div class="m_5 mantine-Group-root"
+               style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+          >
+            <h2 class="c_5 m_6 mantine-Title-root"
+                data-order="2"
+                id="info-value-info-card-:r40:"
+                style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size); color: var(--mantine-color-green-text);"
+            >
+              INFO CARD
+            </h2>
+            <svg aria-hidden="true"
+                 focusable="false"
+                 data-prefix="fasr"
+                 data-icon="circle-info"
+                 class="svg-inline--fa fa-circle-info "
+                 role="img"
+                 xmlns="http://www.w3.org/2000/svg"
+                 viewbox="0 0 512 512"
+                 data-testid="icon-circle-info"
+            >
+              <path fill="currentColor"
+                    d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+              >
+              </path>
+            </svg>
+          </div>
+        </div>
+        <div class="c_6">
+          <p class="mantine-focus-auto c_7 m_7 mantine-Text-root"
+             id="info-label-this-is-some-additional-information-:r40:"
+          >
+            This is some additional information
+          </p>
+        </div>
+      </div>
+    </button>
+  </div>
+</div>
+`;
+
+exports[`Formpipe/Cards/InfoCard WithCustomColor smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="InfoCard-INFO CARD"
+        aria-labelledby="info-label-this-is-some-additional-information-:r1s: info-value-info-card-:r1s:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h2 class="c_5 m_4 mantine-Title-root"
+            data-order="2"
+            id="info-value-info-card-:r1s:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size); color: var(--mantine-color-green-text);"
+        >
+          INFO CARD
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="circle-info"
+             class="svg-inline--fa fa-circle-info "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-circle-info"
+        >
+          <path fill="currentColor"
+                d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <p class="mantine-focus-auto c_7 m_5 mantine-Text-root"
+         id="info-label-this-is-some-additional-information-:r1s:"
+      >
+        This is some additional information
+      </p>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/Cards/InfoCard WithCustomIcon smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="InfoCard-INFO CARD"
+        aria-labelledby="info-label-this-is-some-additional-information-:r1d: info-value-info-card-:r1d:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h2 class="c_5 m_4 mantine-Title-root"
+            data-order="2"
+            id="info-value-info-card-:r1d:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+        >
+          INFO CARD
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="bell"
+             class="svg-inline--fa fa-bell "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 448 512"
+             data-testid="icon-bell"
+        >
+          <path fill="currentColor"
+                d="M256 0L192 0l0 51.2C119 66 64 130.6 64 208l0 88L0 368l0 48 48 0 352 0 48 0 0-48-64-72 0-88c0-77.4-55-142-128-156.8L256 0zm80 314.2l12.1 13.6L383.8 368 64.2 368l35.7-40.1L112 314.2l0-18.2 0-88c0-61.9 50.1-112 112-112s112 50.1 112 112l0 88 0 18.2zM288 448l-64 0-64 0c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <p class="mantine-focus-auto c_7 m_5 mantine-Text-root"
+         id="info-label-this-is-some-additional-information-:r1d:"
+      >
+        This is some additional information
+      </p>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/Cards/InfoCard WithLongText smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="InfoCard-This is a very long title that should be truncated with an ellipsis if it exceeds the width of the card"
+        aria-labelledby="info-label-this-is-some-additional-information-that-is-also-quite-long-and-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:ru: info-value-this-is-a-very-long-title-that-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:ru:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h2 class="c_5 m_4 mantine-Title-root"
+            data-order="2"
+            id="info-value-this-is-a-very-long-title-that-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:ru:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+        >
+          This is a very long title that should be truncated with an ellipsis if it exceeds the width of the card
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="circle-info"
+             class="svg-inline--fa fa-circle-info "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-circle-info"
+        >
+          <path fill="currentColor"
+                d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <p class="mantine-focus-auto c_7 m_5 mantine-Text-root"
+         id="info-label-this-is-some-additional-information-that-is-also-quite-long-and-should-be-truncated-with-an-ellipsis-if-it-exceeds-the-width-of-the-card-:ru:"
+      >
+        This is some additional information that is also quite long and should be truncated with an ellipsis if it exceeds the width of the card
+      </p>
+    </div>
+  </div>
+</button>
+`;
+
+exports[`Formpipe/Cards/InfoCard WithNoAction smoke-test 1`] = `
+<section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+         data-testid="InfoCard-INFO CARD"
+         aria-labelledby="info-label-this-is-some-additional-information-:rf: info-value-info-card-:rf:"
+         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h2 class="c_5 m_4 mantine-Title-root"
+            data-order="2"
+            id="info-value-info-card-:rf:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+        >
+          INFO CARD
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="circle-info"
+             class="svg-inline--fa fa-circle-info "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-circle-info"
+        >
+          <path fill="currentColor"
+                d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <p class="mantine-focus-auto c_7 m_5 mantine-Text-root"
+         id="info-label-this-is-some-additional-information-:rf:"
+      >
+        This is some additional information
+      </p>
+    </div>
+  </div>
+</section>
+`;
+
+exports[`Formpipe/Cards/InfoCard WithTooltip smoke-test 1`] = `
+<button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
+        data-clickable="true"
+        type="button"
+        data-testid="InfoCard-INFO CARD"
+        aria-labelledby="info-label-this-is-some-additional-information-:r2b: info-value-info-card-:r2b:"
+        style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
+>
+  <div class="m_2 mantine-Stack-root"
+       style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
+  >
+    <div class="c_4">
+      <div class="m_3 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+      >
+        <h2 class="c_5 m_4 mantine-Title-root"
+            data-order="2"
+            id="info-value-info-card-:r2b:"
+            style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
+        >
+          INFO CARD
+        </h2>
+        <svg aria-hidden="true"
+             focusable="false"
+             data-prefix="fasr"
+             data-icon="circle-info"
+             class="svg-inline--fa fa-circle-info "
+             role="img"
+             xmlns="http://www.w3.org/2000/svg"
+             viewbox="0 0 512 512"
+             data-testid="icon-circle-info"
+        >
+          <path fill="currentColor"
+                d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM216 336l-24 0 0 48 24 0 80 0 24 0 0-48-24 0-8 0 0-88 0-24-24 0-48 0-24 0 0 48 24 0 24 0 0 64-24 0zm72-144l0-64-64 0 0 64 64 0z"
+          >
+          </path>
+        </svg>
+      </div>
+    </div>
+    <div class="c_6">
+      <p class="mantine-focus-auto c_7 m_5 mantine-Text-root"
+         id="info-label-this-is-some-additional-information-:r2b:"
+      >
+        This is some additional information
+      </p>
+    </div>
+  </div>
+</button>
+`;

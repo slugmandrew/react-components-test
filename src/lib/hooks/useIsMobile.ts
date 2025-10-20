@@ -6,5 +6,5 @@ import { useMantineTheme } from "@mantine/core"
  */
 export const useIsMobile = () => {
   const theme = useMantineTheme()
-  return useMediaQuery(`(max-width: ${theme.breakpoints.xs})`)
+  return useMediaQuery(`(max-width: ${theme.breakpoints.sm})`)
 }

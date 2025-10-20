@@ -11,14 +11,14 @@ exports[`Mantine/Select AlongsideButton smoke-test 1`] = `
          data-size="xs"
          style="width: calc(12.5rem * var(--mantine-scale));"
     >
-      <div class="m_3 mantine-Input-wrapper mantine-Select-wrapper"
+      <div class="c_0 m_3 mantine-Input-wrapper mantine-Select-wrapper"
            data-variant="default"
            data-size="xs"
            data-pointer="true"
            data-with-right-section="true"
            style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
       >
-        <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_4 mantine-Input-input mantine-Select-input"
+        <input class="c_1 c_2 c_3 c_4 c_2 c_3 m_4 mantine-Input-input mantine-Select-input"
                data-variant="default"
                readonly
                aria-haspopup="listbox"
@@ -28,7 +28,7 @@ exports[`Mantine/Select AlongsideButton smoke-test 1`] = `
                value="Page 1"
         >
         <div data-position="right"
-             class="c_4 c_5 m_5 mantine-Input-section mantine-Select-section"
+             class="c_5 c_6 m_5 mantine-Input-section mantine-Select-section"
         >
           <svg aria-hidden="true"
                focusable="false"
@@ -51,19 +51,19 @@ exports[`Mantine/Select AlongsideButton smoke-test 1`] = `
     <input type="hidden"
            value="Page 1"
     >
-    <button class="mantine-focus-auto mantine-active c_6 c_1 c_7 c_8 c_9 m_6 mantine-Button-root m_7 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_7 c_2 c_8 c_9 c_10 m_6 mantine-Button-root m_7 mantine-UnstyledButton-root"
             data-variant="outline"
             data-size="xs"
             type="button"
             style="--button-height: var(--button-height-xs); --button-padding-x: var(--button-padding-x-xs); --button-fz: var(--mantine-font-size-xs); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
     >
       <span class="m_8 mantine-Button-inner">
-        <span class="c_10 m_9 mantine-Button-label">
+        <span class="c_11 m_9 mantine-Button-label">
           Button of same size
         </span>
       </span>
     </button>
-    <button class="mantine-focus-auto mantine-active c_11 c_1 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_12 c_2 c_8 c_9 c_10 m_10 mantine-ActionIcon-root m_7 mantine-UnstyledButton-root"
             data-variant="outline"
             data-size="input-xs"
             type="button"
@@ -96,12 +96,12 @@ exports[`Mantine/Select Clearable smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_1 mantine-InputWrapper-root mantine-Select-root">
-    <div class="m_2 mantine-Input-wrapper mantine-Select-wrapper"
+    <div class="c_0 m_2 mantine-Input-wrapper mantine-Select-wrapper"
          data-variant="default"
          data-pointer="true"
          style="--input-right-section-pointer-events: all;"
     >
-      <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-Select-input"
+      <input class="c_1 c_2 c_3 c_4 c_2 c_3 m_3 mantine-Input-input mantine-Select-input"
              data-variant="default"
              readonly
              aria-haspopup="listbox"
@@ -111,7 +111,7 @@ exports[`Mantine/Select Clearable smoke-test 1`] = `
              value="Page 1"
       >
       <div data-position="right"
-           class="c_4 c_5 m_4 mantine-Input-section mantine-Select-section"
+           class="c_5 c_6 m_4 mantine-Input-section mantine-Select-section"
       >
         <button class="mantine-focus-auto mantine-active m_5 mantine-InputClearButton-root m_6 mantine-UnstyledButton-root"
                 data-variant="transparent"
@@ -148,13 +148,13 @@ exports[`Mantine/Select Default smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_1 mantine-InputWrapper-root mantine-Select-root">
-    <div class="m_2 mantine-Input-wrapper mantine-Select-wrapper"
+    <div class="c_0 m_2 mantine-Input-wrapper mantine-Select-wrapper"
          data-variant="default"
          data-pointer="true"
          data-with-right-section="true"
          style="--input-right-section-pointer-events: none;"
     >
-      <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-Select-input"
+      <input class="c_1 c_2 c_3 c_4 c_2 c_3 m_3 mantine-Input-input mantine-Select-input"
              data-variant="default"
              readonly
              aria-haspopup="listbox"
@@ -164,7 +164,7 @@ exports[`Mantine/Select Default smoke-test 1`] = `
              value="Page 1"
       >
       <div data-position="right"
-           class="c_4 c_5 m_4 mantine-Input-section mantine-Select-section"
+           class="c_5 c_6 m_4 mantine-Input-section mantine-Select-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -195,13 +195,13 @@ exports[`Mantine/Select GroupedOptions smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_1 mantine-InputWrapper-root mantine-Select-root">
-    <div class="m_2 mantine-Input-wrapper mantine-Select-wrapper"
+    <div class="c_0 m_2 mantine-Input-wrapper mantine-Select-wrapper"
          data-variant="default"
          data-pointer="true"
          data-with-right-section="true"
          style="--input-right-section-pointer-events: none;"
     >
-      <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-Select-input"
+      <input class="c_1 c_2 c_3 c_4 c_2 c_3 m_3 mantine-Input-input mantine-Select-input"
              data-variant="default"
              readonly
              aria-haspopup="listbox"
@@ -211,7 +211,7 @@ exports[`Mantine/Select GroupedOptions smoke-test 1`] = `
              value
       >
       <div data-position="right"
-           class="c_4 c_5 m_4 mantine-Input-section mantine-Select-section"
+           class="c_5 c_6 m_4 mantine-Input-section mantine-Select-section"
       >
         <svg aria-hidden="true"
              focusable="false"

@@ -25,6 +25,17 @@ import {
 import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
 import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
 import { useSideDrawer } from "lib/hooks/useSideDrawer"
+import {
+  GridExample3Items,
+  GridExample6Items,
+  SimpleGridExample3Items,
+  SimpleGridExample6Items,
+  SimpleGridExample9Items,
+} from "lib/components/ActionCard/ActionCard.stories"
+import { UserCardGrid } from "lib/components/UserCard/UserCard.stories"
+import { FormExample } from "lib/components/forms/Forms.stories"
+import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
+import { CheckboxCardGroup } from "lib/components/CheckboxCardGroup/CheckboxCardGroup"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -187,6 +198,24 @@ const SideDrawerTabbedButton: FC = () => {
   )
 }
 
+const SideDrawerCheckboxCardButton: FC = () => {
+  const { toggle } = useSideDrawer("checkbox-cards", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer With Checkbox Cards
+      </Button>
+      <SideDrawer name={"checkbox-cards"} location={"right"} title={"Side Drawer"} pinnable>
+        <Stack>
+          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+        </Stack>
+      </SideDrawer>
+    </>
+  )
+}
+
 const ManageDrawerButton: FC = () => {
   const { toggle } = useSideDrawer("manage", "right")
   return (
@@ -243,7 +272,10 @@ const MockPage: FC = () => {
         title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
         leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />, ,]}
         rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
-        hiddenSection={[<Button variant={"subtle"}>And Another Button</Button>, <Button variant={"subtle"}>And Yet Another Button</Button>]}
+        secondaryActions={[
+          { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
+          { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
+        ]}
       />
       <List>
         {Array.from({ length: 50 }, (_, i) => (
@@ -475,6 +507,15 @@ export const SideDrawerWithTabs: Story = {
   },
 }
 
+export const SideDrawerWithCheckboxCards: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerCheckboxCardButton />,
+  },
+}
+
 export const SideDrawersForProducts: Story = {
   args: {
     sidebar: "None",
@@ -487,6 +528,90 @@ export const SideDrawersForProducts: Story = {
           <KeepDrawerButton />
           <ManageDrawerButton />
         </Group>
+      </Stack>
+    ),
+  },
+}
+
+export const With3Cards: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <GridExample3Items />
+      </Stack>
+    ),
+  },
+}
+
+export const With6Cards: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <GridExample6Items />
+      </Stack>
+    ),
+  },
+}
+
+export const With3CardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SimpleGridExample3Items />,
+  },
+}
+
+export const With6CardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SimpleGridExample6Items />,
+  },
+}
+
+export const With9CardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SimpleGridExample9Items />,
+  },
+}
+
+export const WithUserCardsGrid: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <UserCardGrid />,
+  },
+}
+
+export const WithFormElements: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: (
+      <Stack>
+        <FormExample />
+        <CheckboxCardGroup>
+          <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard
+            label="Formpipe Checkbox Card 2"
+            description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+          />
+          <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+        </CheckboxCardGroup>
       </Stack>
     ),
   },

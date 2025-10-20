@@ -3,6 +3,7 @@ import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/Che
 import { Center, Group, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
+import { CheckboxCardGroup } from "lib/components/CheckboxCardGroup/CheckboxCardGroup"
 
 /**
  * CheckboxCard is showcased here with some simple examples.
@@ -10,9 +11,6 @@ import { FC, useState } from "react"
 const meta = {
   component: CheckboxCard,
   title: "Formpipe/CheckboxCard",
-  parameters: {
-    layout: "centered",
-  },
   args: {
     checked: false,
     label: "Formpipe Checkbox Card",
@@ -146,31 +144,45 @@ export const ExternalCheckedWithCustomIcon: Story = {
   },
 }
 
-export const InsideGroup = () => {
-  return (
-    <Group w={"61rem"}>
-      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+export const InsideGroup = () => (
+  <Stack>
+    <Center>Group - heights do not match (should use CheckboxCardGroup) ❌</Center>
+    <Group>
+      <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard
+        label="Formpipe Checkbox Card 2"
+        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+      />
+      <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
     </Group>
-  )
-}
+  </Stack>
+)
 
-export const InsideStack = () => {
-  return (
-    <Stack w={"20rem"}>
-      <Center>20rem wide - narrows to fit</Center>
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    </Stack>
-  )
-}
+export const InsideStack = () => (
+  <Stack>
+    <Center>Stack - Cards reach their maximum width at a certain breakpoint (only use inside drawers, modals etc) ❌</Center>
+    <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard
+      label="Formpipe Checkbox Card 2"
+      description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+    />
+    <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+  </Stack>
+)
 
-export const InsideStackWide = () => {
-  return (
-    <Stack w={"50rem"}>
-      <Center>50rem wide - expands to fit</Center>
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-    </Stack>
-  )
-}
+export const InsideCardGroup = () => (
+  <Stack>
+    <Center>CheckboxCardGroup - Using this ensures height is uniform across rows, with multiple cards on a single row ✔️</Center>
+    <CheckboxCardGroup>
+      <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard
+        label="Formpipe Checkbox Card 2"
+        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+      />
+      <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+    </CheckboxCardGroup>
+  </Stack>
+)

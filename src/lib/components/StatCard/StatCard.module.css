@@ -4,30 +4,6 @@
   line-height: 1;
 }
 
-.root {
-  composes: animate from "../../../global/animation.module.css";
-  /* utilise Mantine's built-in focus style class, ensuring consistency: https://mantine.dev/styles/global-styles/#static-classes */
-  composes: mantine-focus-auto from "@mantine/core/styles.css";
-
-  cursor: pointer;
-  border: none;
-
-  &[data-clickable="true"] {
-    &:hover {
-      background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
-    }
-
-    /* Take the shadow off when focused, as the focus ring combined with it is too much clutter */
-    &:focus-visible {
-      box-shadow: none;
-    }
-  }
-
-  &[data-clickable="false"] {
-    cursor: unset;
-  }
-}
-
 .secondaryText {
   display: flex;
   justify-content: flex-start;

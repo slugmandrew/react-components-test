@@ -11,7 +11,7 @@ exports[`Mantine/MultiSelect AlongsideButton smoke-test 1`] = `
          data-size="xs"
          style="width: calc(12.5rem * var(--mantine-scale));"
     >
-      <div class="m_3 mantine-Input-wrapper mantine-MultiSelect-wrapper"
+      <div class="c_0 m_3 mantine-Input-wrapper mantine-MultiSelect-wrapper"
            data-variant="default"
            data-size="xs"
            data-pointer="true"
@@ -19,7 +19,7 @@ exports[`Mantine/MultiSelect AlongsideButton smoke-test 1`] = `
            data-with-right-section="true"
            style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-padding-y: var(--input-padding-y-xs); --input-right-section-pointer-events: none;"
       >
-        <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_4 mantine-Input-input mantine-MultiSelect-input"
+        <div class="c_1 c_2 c_3 c_4 c_2 c_3 m_4 mantine-Input-input mantine-MultiSelect-input"
              data-variant="default"
         >
           <div class="mantine-MultiSelect-pillsList m_5 mantine-PillGroup-group"
@@ -40,7 +40,7 @@ exports[`Mantine/MultiSelect AlongsideButton smoke-test 1`] = `
           </div>
         </div>
         <div data-position="right"
-             class="c_4 c_5 m_7 mantine-Input-section mantine-MultiSelect-section"
+             class="c_5 c_6 m_7 mantine-Input-section mantine-MultiSelect-section"
         >
           <svg aria-hidden="true"
                focusable="false"
@@ -63,19 +63,19 @@ exports[`Mantine/MultiSelect AlongsideButton smoke-test 1`] = `
     <input type="hidden"
            value
     >
-    <button class="mantine-focus-auto mantine-active c_6 c_1 c_7 c_8 c_9 m_8 mantine-Button-root m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_7 c_2 c_8 c_9 c_10 m_8 mantine-Button-root m_9 mantine-UnstyledButton-root"
             data-variant="outline"
             data-size="xs"
             type="button"
             style="--button-height: var(--button-height-xs); --button-padding-x: var(--button-padding-x-xs); --button-fz: var(--mantine-font-size-xs); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
     >
       <span class="m_10 mantine-Button-inner">
-        <span class="c_10 m_11 mantine-Button-label">
+        <span class="c_11 m_11 mantine-Button-label">
           Button of same size
         </span>
       </span>
     </button>
-    <button class="mantine-focus-auto mantine-active c_11 c_1 c_7 c_8 c_9 m_12 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+    <button class="mantine-focus-auto mantine-active c_12 c_2 c_8 c_9 c_10 m_12 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
             data-variant="outline"
             data-size="input-xs"
             type="button"
@@ -108,13 +108,13 @@ exports[`Mantine/MultiSelect Clearable smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_1 mantine-InputWrapper-root mantine-MultiSelect-root">
-    <div class="m_2 mantine-Input-wrapper mantine-MultiSelect-wrapper"
+    <div class="c_0 m_2 mantine-Input-wrapper mantine-MultiSelect-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
          style="--input-right-section-pointer-events: none;"
     >
-      <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-MultiSelect-input"
+      <div class="c_1 c_2 c_3 c_4 c_2 c_3 m_3 mantine-Input-input mantine-MultiSelect-input"
            data-variant="default"
       >
         <div class="mantine-MultiSelect-pillsList m_4 mantine-PillGroup-group">
@@ -132,7 +132,7 @@ exports[`Mantine/MultiSelect Clearable smoke-test 1`] = `
         </div>
       </div>
       <div data-position="right"
-           class="c_4 c_5 m_6 mantine-Input-section mantine-MultiSelect-section"
+           class="c_5 c_6 m_6 mantine-Input-section mantine-MultiSelect-section"
       >
         <svg class="m_7 mantine-ComboboxChevron-chevron"
              data-combobox-chevron="true"
@@ -161,14 +161,14 @@ exports[`Mantine/MultiSelect Default smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_1 mantine-InputWrapper-root mantine-MultiSelect-root">
-    <div class="m_2 mantine-Input-wrapper mantine-MultiSelect-wrapper"
+    <div class="c_0 m_2 mantine-Input-wrapper mantine-MultiSelect-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
          data-with-right-section="true"
          style="--input-right-section-pointer-events: none;"
     >
-      <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-MultiSelect-input"
+      <div class="c_1 c_2 c_3 c_4 c_2 c_3 m_3 mantine-Input-input mantine-MultiSelect-input"
            data-variant="default"
       >
         <div class="mantine-MultiSelect-pillsList m_4 mantine-PillGroup-group">
@@ -186,7 +186,7 @@ exports[`Mantine/MultiSelect Default smoke-test 1`] = `
         </div>
       </div>
       <div data-position="right"
-           class="c_4 c_5 m_6 mantine-Input-section mantine-MultiSelect-section"
+           class="c_5 c_6 m_6 mantine-Input-section mantine-MultiSelect-section"
       >
         <svg aria-hidden="true"
              focusable="false"
@@ -217,14 +217,14 @@ exports[`Mantine/MultiSelect GroupedOptdions smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start; width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_1 mantine-InputWrapper-root mantine-MultiSelect-root">
-    <div class="m_2 mantine-Input-wrapper mantine-MultiSelect-wrapper"
+    <div class="c_0 m_2 mantine-Input-wrapper mantine-MultiSelect-wrapper"
          data-variant="default"
          data-pointer="true"
          data-multiline="true"
          data-with-right-section="true"
          style="--input-right-section-pointer-events: none;"
     >
-      <div class="c_0 c_1 c_2 c_3 c_1 c_2 m_3 mantine-Input-input mantine-MultiSelect-input"
+      <div class="c_1 c_2 c_3 c_4 c_2 c_3 m_3 mantine-Input-input mantine-MultiSelect-input"
            data-variant="default"
       >
         <div class="mantine-MultiSelect-pillsList m_4 mantine-PillGroup-group">
@@ -242,7 +242,7 @@ exports[`Mantine/MultiSelect GroupedOptdions smoke-test 1`] = `
         </div>
       </div>
       <div data-position="right"
-           class="c_4 c_5 m_6 mantine-Input-section mantine-MultiSelect-section"
+           class="c_5 c_6 m_6 mantine-Input-section mantine-MultiSelect-section"
       >
         <svg aria-hidden="true"
              focusable="false"

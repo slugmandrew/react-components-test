@@ -23,20 +23,19 @@ export type BaseModalProps = CommonModalProps & {
  * @param onClose An onClose function for conditional logic.
  * @param children The main content of the modal.
  * @param footer An optional alternative to the Close button. Use to pass in custom buttons such as Confirm & Cancel. Ensure type of passed in elements is of type Button and nothing else.
- * @param size Determines the width of the modal. Defaults to "auto"
+ * @param size Determines the width of the modal. Defaults to "md"
  */
-export const BaseModal: FC<BaseModalProps> = ({ title, opened, onClose, children, footer, size = "md", ...rest }) => {
+export const BaseModal: FC<BaseModalProps> = ({ title, opened, onClose, children, footer, size = "md" }) => {
   return (
-    <Modal.Root opened={opened} onClose={onClose} classNames={classes} size={size} {...rest} data-testid={`${title}-modal`} centered>
+    <Modal.Root opened={opened} onClose={onClose} classNames={classes} size={size} data-testid={`${title}-modal`} centered>
       <Modal.Overlay />
       <Modal.Content>
         <Modal.Header>
           <Modal.Title role={"heading"}>{title}</Modal.Title>
-          <Modal.CloseButton />
+          <Modal.CloseButton aria-label="Close modal" />
         </Modal.Header>
         <Modal.Body>{children}</Modal.Body>
         {/*Modal Footer*/}
-        <Divider className={classes.divider} />
         <Group className={classes.footer} justify={"end"} data-testid={"modal-footer"}>
           {footer ? footer : <Button onClick={onClose}>Close</Button>}
         </Group>

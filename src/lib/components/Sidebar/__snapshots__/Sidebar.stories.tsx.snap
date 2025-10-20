@@ -282,7 +282,7 @@ exports[`Formpipe/Sidebar Default smoke-test 1`] = `
             </li>
           </ul>
         </a>
-        <div class="m_0 mantine-Flex-root __m__-7 mantine-visible-from-sm"
+        <div class="m_0 mantine-Flex-root __m__-7 mantine-visible-from-md"
              style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <button class="mantine-focus-auto mantine-active c_4 c_5 c_6 c_7 c_8 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
@@ -758,7 +758,7 @@ exports[`Formpipe/Sidebar SubMenuItemActive smoke-test 1`] = `
       <div class="m_9 mantine-Group-root"
            style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
       >
-        <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-sm"
+        <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-md"
              style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
@@ -1274,7 +1274,7 @@ exports[`Formpipe/Sidebar WithBottomLinkPath smoke-test 1`] = `
             </li>
           </ul>
         </a>
-        <div class="m_0 mantine-Flex-root __m__-12 mantine-visible-from-sm"
+        <div class="m_0 mantine-Flex-root __m__-12 mantine-visible-from-md"
              style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"
@@ -1750,7 +1750,7 @@ exports[`Formpipe/Sidebar WithSubMenu smoke-test 1`] = `
       <div class="m_9 mantine-Group-root"
            style="--group-gap: 0rem; --group-align: center; --group-justify: flex-end; --group-wrap: wrap;"
       >
-        <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-sm"
+        <div class="m_0 mantine-Flex-root __m__-11 mantine-visible-from-md"
              style="justify-content: flex-end; padding-inline: calc(0.8125rem * var(--mantine-scale)); padding-block: calc(0.625rem * var(--mantine-scale));"
         >
           <button class="mantine-focus-auto mantine-active c_5 c_6 c_7 c_8 c_9 m_10 mantine-ActionIcon-root m_11 mantine-UnstyledButton-root"

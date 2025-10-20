@@ -3,9 +3,9 @@ import {
   ActionIcon,
   Checkbox,
   CheckboxGroup,
-  CloseButton,
   ColorSchemeScript,
   CSSVariablesResolver,
+  Highlight,
   FileInput,
   Input,
   InputWrapper,
@@ -27,7 +27,6 @@ import "@mantine/dates/styles.css"
 import "@mantine/notifications/styles.css"
 import actionIconClasses from "./ActionIcon.module.css"
 import checkboxClasses from "./Checkbox.module.css"
-import closeButtonClasses from "./CloseButton.module.css"
 import inputClasses from "./Input.module.css"
 import inputWrapperClasses from "./InputWrapper.module.css"
 import datePickerClasses from "./DatePicker.module.css"
@@ -107,6 +106,12 @@ const formpipeTheme: MantineThemeOverride = {
         arrowSize: 8,
       },
     },
+    Card: {
+      defaultProps: {
+        shadow: "xs",
+        radius: "sm",
+      },
+    },
     Checkbox: Checkbox.extend({
       classNames: checkboxClasses,
       defaultProps: {
@@ -120,6 +125,11 @@ const formpipeTheme: MantineThemeOverride = {
           fontWeight: 700,
           fontFamily: "var(--mantine-font-family-headings)",
         },
+      },
+    }),
+    Highlight: Highlight.extend({
+      defaultProps: {
+        color: "primary",
       },
     }),
     Tabs: Tabs.extend({

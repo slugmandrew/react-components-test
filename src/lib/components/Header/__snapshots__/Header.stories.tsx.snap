@@ -13,7 +13,7 @@ exports[`Formpipe/Header Default smoke-test 1`] = `
       <div class="m_1 mantine-Group-root"
            style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; height: 100%;"
       >
-        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-sm"
+        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-md"
                 data-size="sm"
                 type="button"
                 style="--burger-size: var(--burger-size-sm);"
@@ -225,7 +225,7 @@ exports[`Formpipe/Header FallbackTitleComponent smoke-test 1`] = `
       <div class="m_1 mantine-Group-root"
            style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; height: 100%;"
       >
-        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-sm"
+        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-md"
                 data-size="sm"
                 type="button"
                 style="--burger-size: var(--burger-size-sm);"
@@ -438,7 +438,7 @@ exports[`Formpipe/Header WithLeftSection smoke-test 1`] = `
       <div class="m_1 mantine-Group-root"
            style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; height: 100%;"
       >
-        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-sm"
+        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-md"
                 data-size="sm"
                 type="button"
                 style="--burger-size: var(--burger-size-sm);"
@@ -536,7 +536,7 @@ exports[`Formpipe/Header WithRightSection smoke-test 1`] = `
       <div class="m_1 mantine-Group-root"
            style="--group-gap: calc(0.3125rem * var(--mantine-scale)); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap; height: 100%;"
       >
-        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-sm"
+        <button class="mantine-focus-auto m_2 mantine-Burger-root m_3 mantine-UnstyledButton-root mantine-hidden-from-md"
                 data-size="sm"
                 type="button"
                 style="--burger-size: var(--burger-size-sm);"

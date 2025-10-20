@@ -1,4 +1,4 @@
-import { BaseModal, CommonModalProps } from "../BaseModal"
+import { BaseModal, CommonModalProps } from "../BaseModal/BaseModal"
 import { FC, ReactNode } from "react"
 import { Text } from "@mantine/core"
 

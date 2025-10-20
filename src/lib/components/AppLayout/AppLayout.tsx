@@ -26,24 +26,24 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
 
   return (
     <AppShell
-      header={{ height: { base: 45, xs: 65 } }}
+      header={{ height: { base: 45, md: 65 } }}
       navbar={{
-        width: { base: "100%", sm: desktopSidebarIsExpanded ? 300 : 60 },
-        breakpoint: "sm",
+        width: { base: "100%", md: desktopSidebarIsExpanded ? 300 : 60 },
+        breakpoint: "md",
         collapsed: { mobile: !mobileSidebarExpanded, desktop: !sidebar },
       }}
       footer={{ height: 45, collapsed: !footer }}
-      padding={{ base: "xs", sm: "md" }}>
+      padding={{ base: "xs", md: "md" }}>
       <AppShell.Header>{header}</AppShell.Header>
       {/** Desktop sidebar styling */}
       {sidebar && (
-        <AppShell.Navbar visibleFrom={"sm"} style={{ borderRight: "solid 1px light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4))" }}>
+        <AppShell.Navbar visibleFrom={"md"} style={{ borderRight: "solid 1px light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4))" }}>
           {sidebar}
         </AppShell.Navbar>
       )}
       {/** Mobile sidebar styling */}
       {sidebar && (
-        <AppShell.Navbar hiddenFrom={"sm"} style={{ border: "none" }}>
+        <AppShell.Navbar hiddenFrom={"md"} style={{ border: "none" }}>
           {sidebar}
         </AppShell.Navbar>
       )}

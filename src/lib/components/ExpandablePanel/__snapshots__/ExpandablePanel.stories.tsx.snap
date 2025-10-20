@@ -2,7 +2,7 @@
 
 exports[`Formpipe/ExpandablePanel CollapseOnClickAway play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -85,7 +85,7 @@ exports[`Formpipe/ExpandablePanel CollapseOnClickAway play-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel Default play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -168,7 +168,7 @@ exports[`Formpipe/ExpandablePanel Default play-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel Disabled play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -253,7 +253,7 @@ exports[`Formpipe/ExpandablePanel Disabled play-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel ExternallyOpened smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -336,7 +336,7 @@ exports[`Formpipe/ExpandablePanel ExternallyOpened smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 50%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 50%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -419,7 +419,7 @@ exports[`Formpipe/ExpandablePanel FixedPercentWidth smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: calc(18.75rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: calc(18.75rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -502,7 +502,7 @@ exports[`Formpipe/ExpandablePanel FixedPixelWidth smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel FixedRemWidth smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: calc(30rem * var(--mantine-scale));"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: calc(30rem * var(--mantine-scale));"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -585,7 +585,7 @@ exports[`Formpipe/ExpandablePanel FixedRemWidth smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel LongTitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -668,7 +668,7 @@ exports[`Formpipe/ExpandablePanel LongTitle smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel NoChildren smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -735,7 +735,7 @@ exports[`Formpipe/ExpandablePanel NoChildren smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel Selectable smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -856,7 +856,7 @@ exports[`Formpipe/ExpandablePanel Selectable smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -1047,7 +1047,7 @@ exports[`Formpipe/ExpandablePanel WithActions play-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -1125,13 +1125,13 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
           <div class="m_14 mantine-InputWrapper-root mantine-Select-root"
                style="max-width: calc(6.25rem * var(--mantine-scale));"
           >
-            <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+            <div class="c_3 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                  data-variant="default"
                  data-pointer="true"
                  data-with-right-section="true"
                  style="--input-right-section-pointer-events: none;"
             >
-              <input class="c_3 c_4 c_5 c_6 c_4 c_5 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_4 c_5 c_6 c_7 c_5 c_6 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="default"
                      readonly
                      aria-haspopup="listbox"
@@ -1141,7 +1141,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                      value="AND"
               >
               <div data-position="right"
-                   class="c_7 c_8 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_8 c_9 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -1164,7 +1164,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
           <input type="hidden"
                  value="AND"
           >
-          <button class="mantine-focus-auto mantine-active c_9 c_4 c_10 c_11 c_12 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_10 c_5 c_11 c_12 c_13 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
@@ -1173,7 +1173,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_20 mantine-Button-inner">
-              <span class="c_13 m_21 mantine-Button-section"
+              <span class="c_14 m_21 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1192,12 +1192,12 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   </path>
                 </svg>
               </span>
-              <span class="c_14 m_22 mantine-Button-label">
+              <span class="c_15 m_22 mantine-Button-label">
                 Button 1
               </span>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_9 c_4 c_10 c_11 c_12 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_10 c_5 c_11 c_12 c_13 m_18 mantine-Button-root m_19 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
@@ -1206,7 +1206,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_20 mantine-Button-inner">
-              <span class="c_13 m_21 mantine-Button-section"
+              <span class="c_14 m_21 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1225,7 +1225,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
                   </path>
                 </svg>
               </span>
-              <span class="c_14 m_22 mantine-Button-label">
+              <span class="c_15 m_22 mantine-Button-label">
                 Button 2
               </span>
             </span>
@@ -1237,7 +1237,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
              style="gap: var(--mantine-spacing-sm); justify-content: flex-end; flex-direction: row;"
         >
           <div class="mantine-visible-from-sm">
-            <button class="mantine-focus-auto mantine-active c_15 c_4 c_10 c_11 c_12 c_16 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+            <button class="mantine-focus-auto mantine-active c_16 c_5 c_11 c_12 c_13 c_17 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
                     aria-label="Formpipe Expandable Panel-Test Action 1-panel-action"
@@ -1263,7 +1263,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
             </button>
           </div>
           <div class="mantine-visible-from-sm">
-            <button class="mantine-focus-auto mantine-active c_15 c_4 c_10 c_11 c_12 c_16 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+            <button class="mantine-focus-auto mantine-active c_16 c_5 c_11 c_12 c_13 c_17 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
                     aria-label="Formpipe Expandable Panel-Test Action 2-panel-action"
@@ -1289,7 +1289,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
             </button>
           </div>
           <div class="mantine-visible-from-sm">
-            <button class="mantine-focus-auto mantine-active c_15 c_4 c_10 c_11 c_12 c_16 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+            <button class="mantine-focus-auto mantine-active c_16 c_5 c_11 c_12 c_13 c_17 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
                     aria-label="Formpipe Expandable Panel-Test Action 3-panel-action"
@@ -1314,7 +1314,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
               </span>
             </button>
           </div>
-          <button class="mantine-focus-auto mantine-active c_15 c_4 c_10 c_11 c_12 c_16 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_16 c_5 c_11 c_12 c_13 c_17 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
@@ -1339,7 +1339,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
             </span>
           </button>
           <div class="mantine-hidden-from-sm">
-            <button class="mantine-focus-auto mantine-active c_15 c_4 c_10 c_11 c_12 c_16 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
+            <button class="mantine-focus-auto mantine-active c_16 c_5 c_11 c_12 c_13 c_17 m_24 mantine-ActionIcon-root m_19 mantine-UnstyledButton-root"
                     data-variant="subtle"
                     type="button"
                     aria-label="Formpipe Expandable Panel-panel-popover-action"
@@ -1409,7 +1409,7 @@ exports[`Formpipe/ExpandablePanel WithAllOptions smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel WithGridAreaOnClick smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: pointer;"
@@ -1492,7 +1492,7 @@ exports[`Formpipe/ExpandablePanel WithGridAreaOnClick smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -1581,7 +1581,7 @@ exports[`Formpipe/ExpandablePanel WithLongSubtitle smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -1602,13 +1602,13 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
           <div class="m_7 mantine-InputWrapper-root mantine-Select-root"
                style="max-width: calc(6.25rem * var(--mantine-scale));"
           >
-            <div class="m_8 mantine-Input-wrapper mantine-Select-wrapper"
+            <div class="c_0 m_8 mantine-Input-wrapper mantine-Select-wrapper"
                  data-variant="default"
                  data-pointer="true"
                  data-with-right-section="true"
                  style="--input-right-section-pointer-events: none;"
             >
-              <input class="c_0 c_1 c_2 c_3 c_1 c_2 m_9 mantine-Input-input mantine-Select-input"
+              <input class="c_1 c_2 c_3 c_4 c_2 c_3 m_9 mantine-Input-input mantine-Select-input"
                      data-variant="default"
                      readonly
                      aria-haspopup="listbox"
@@ -1618,7 +1618,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                      value="AND"
               >
               <div data-position="right"
-                   class="c_4 c_5 m_10 mantine-Input-section mantine-Select-section"
+                   class="c_5 c_6 m_10 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -1641,7 +1641,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
           <input type="hidden"
                  value="AND"
           >
-          <button class="mantine-focus-auto mantine-active c_6 c_1 c_7 c_8 c_9 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_7 c_2 c_8 c_9 c_10 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
@@ -1650,7 +1650,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-Button-inner">
-              <span class="c_10 m_14 mantine-Button-section"
+              <span class="c_11 m_14 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1669,12 +1669,12 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   </path>
                 </svg>
               </span>
-              <span class="c_11 m_15 mantine-Button-label">
+              <span class="c_12 m_15 mantine-Button-label">
                 Button 1
               </span>
             </span>
           </button>
-          <button class="mantine-focus-auto mantine-active c_6 c_1 c_7 c_8 c_9 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_7 c_2 c_8 c_9 c_10 m_11 mantine-Button-root m_12 mantine-UnstyledButton-root"
                   data-variant="outline"
                   data-size="sm"
                   data-with-left-section="true"
@@ -1683,7 +1683,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   style="--button-height: var(--button-height-sm); --button-padding-x: var(--button-padding-x-sm); --button-fz: var(--mantine-font-size-sm); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-outline-hover); --button-color: var(--mantine-color-secondary-outline); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid var(--mantine-color-secondary-outline);"
           >
             <span class="m_13 mantine-Button-inner">
-              <span class="c_10 m_14 mantine-Button-section"
+              <span class="c_11 m_14 mantine-Button-section"
                     data-position="left"
               >
                 <svg aria-hidden="true"
@@ -1702,7 +1702,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
                   </path>
                 </svg>
               </span>
-              <span class="c_11 m_15 mantine-Button-label">
+              <span class="c_12 m_15 mantine-Button-label">
                 Button 2
               </span>
             </span>
@@ -1713,7 +1713,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
         <div class="m_16 mantine-Flex-root __m__-4"
              style="gap: var(--mantine-spacing-sm); justify-content: flex-end; flex-direction: row;"
         >
-          <button class="mantine-focus-auto mantine-active c_12 c_1 c_7 c_8 c_9 c_13 m_17 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
+          <button class="mantine-focus-auto mantine-active c_13 c_2 c_8 c_9 c_10 c_14 m_17 mantine-ActionIcon-root m_12 mantine-UnstyledButton-root"
                   data-variant="subtle"
                   type="button"
                   aria-label="Formpipe Expandable Panel-panel-button"
@@ -1778,7 +1778,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralControlsContent smoke-test 1`]
 
 exports[`Formpipe/ExpandablePanel WithPanelCentralTextContent smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -1873,7 +1873,7 @@ exports[`Formpipe/ExpandablePanel WithPanelCentralTextContent smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel WithPanelIcon smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"
@@ -1975,7 +1975,7 @@ exports[`Formpipe/ExpandablePanel WithPanelIcon smoke-test 1`] = `
 
 exports[`Formpipe/ExpandablePanel WithSubtitle smoke-test 1`] = `
 <div class="m_0 mantine-Card-root m_1 mantine-Paper-root"
-     style="--paper-shadow: var(--mantine-shadow-md); width: 100%;"
+     style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-md); width: 100%;"
 >
   <div class="m_2 mantine-Grid-root __m__-0"
        style="--grid-align: center; cursor: default;"

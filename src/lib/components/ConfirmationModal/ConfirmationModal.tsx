@@ -1,7 +1,7 @@
-import { BaseModal, CommonModalProps } from "../BaseModal"
 import { FC, ReactNode } from "react"
 import { Text } from "@mantine/core"
-import { Button } from "../../Button/Button"
+import { Button } from "../Button/Button"
+import { BaseModal, CommonModalProps } from "../BaseModal/BaseModal"
 
 type ConfirmationModalProps = CommonModalProps &
   ({ message?: string; children?: never } | { children: ReactNode; message?: never }) & {

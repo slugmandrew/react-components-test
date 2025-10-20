@@ -4,16 +4,7 @@ const disabledTests = ["SegmentedControl"]
 
 /** Specific disabled story snapshots */
 const disabledStorySnapshots = [
-  "Formpipe/AppLayout/All Elements", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
-  "Formpipe/AppLayout/Header Only", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
-  "Formpipe/AppLayout/Header And Sidebar", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
-  "Formpipe/AppLayout/Header And Footer", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
-  "Formpipe/AppLayout/Side Drawer Simple",
-  "Formpipe/AppLayout/Side Drawer With Footer",
-  "Formpipe/AppLayout/Side Drawer On Left",
-  "Formpipe/AppLayout/Side Drawer With Subtle",
-  "Formpipe/AppLayout/Side Drawer With Tabs",
-  "Formpipe/AppLayout/Side Drawers For Products",
+  "Formpipe/AppLayout", //Disabled due to flaky test with Mantine AppShell "data-resizing" attribute
   "Formpipe/Sidebar/With Menu Scroll", //Disabled due to flaky test with Mantine ScrollArea scrollbar style attribute
 ]
 

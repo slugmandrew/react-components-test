@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { InfoModal } from "./InfoModal"
 import { fn } from "@storybook/test"
 import { CopyButton } from "@mantine/core"
-import { Button } from "../../Button/Button"
+import { Button } from "../Button/Button"
+import { useState } from "react"
 
 // @ts-ignore
 const meta = {
@@ -17,7 +18,24 @@ const meta = {
     title: { control: "text" },
     opened: { control: "boolean" },
   },
-  render: (args) => <InfoModal {...args} children={args.children} withinPortal={false} />,
+  render: (args) => {
+    const [open, setOpen] = useState(false)
+    return (
+      <>
+        <Button onClick={() => setOpen(true)} variant="outline">
+          Info Modal
+        </Button>
+        <InfoModal
+          {...args}
+          opened={open}
+          onClose={() => {
+            args.onClose()
+            setOpen(false)
+          }}
+        />
+      </>
+    )
+  },
 } satisfies Meta<typeof InfoModal>
 
 export default meta

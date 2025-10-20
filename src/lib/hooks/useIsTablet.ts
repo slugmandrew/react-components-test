@@ -6,5 +6,5 @@ import { useMantineTheme } from "@mantine/core"
  */
 export const useIsTablet = () => {
   const theme = useMantineTheme()
-  return useMediaQuery(`(min-width: ${theme.breakpoints.xs}) and (max-width: ${theme.breakpoints.lg})`)
+  return useMediaQuery(`(min-width: ${theme.breakpoints.sm}) and (max-width: ${theme.breakpoints.lg})`)
 }

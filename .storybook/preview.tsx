@@ -36,6 +36,12 @@ const channel = addons.getChannel()
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: {
+        method: "alphabetical",
+        order: ["Formpipe", "Mantine", "Examples"],
+      },
+    },
     controls: {
       matchers: {
         date: /Date$/i,
@@ -48,6 +54,9 @@ const preview: Preview = {
         pixel: INITIAL_VIEWPORTS.pixel,
         pixelxl: INITIAL_VIEWPORTS.pixelxl,
         ipad: INITIAL_VIEWPORTS.ipad,
+        ipad10p: INITIAL_VIEWPORTS.ipad10p,
+        ipad11p: INITIAL_VIEWPORTS.ipad11p,
+        ipad12p: INITIAL_VIEWPORTS.ipad12p,
         smallLaptop: {
           name: "Small Laptop",
           styles: {

@@ -1,24 +1,23 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { Card } from "./Card"
 import React from "react"
-import { Group, Stack, Text, Title } from "@mantine/core"
+import { Card, Group, Stack, Text, Title } from "@mantine/core"
 import { lengthControl, spacingControl, textOptions } from "storybook/mixins"
 import { Icon } from "lib/components/Icon/Icon"
 
 const meta = {
-  title: "Formpipe/Card",
+  title: "Mantine/Card",
   component: Card,
   parameters: {
     layout: "centered",
   },
   argTypes: {
-    padding: spacingControl,
-    height: lengthControl,
-    minHeight: lengthControl,
-    maxHeight: lengthControl,
-    width: lengthControl,
-    minWidth: lengthControl,
-    maxWidth: lengthControl,
+    p: spacingControl,
+    h: lengthControl,
+    mih: lengthControl,
+    mah: lengthControl,
+    w: lengthControl,
+    miw: lengthControl,
+    maw: lengthControl,
     children: {
       options: textOptions,
     },
@@ -35,19 +34,19 @@ export const Default: Story = {}
 
 export const SmallPadding: Story = {
   args: {
-    padding: "sm",
+    p: "sm",
   },
 }
 
 export const ExtraLargePadding: Story = {
   args: {
-    padding: "xxl",
+    p: "xxl",
   },
 }
 
 export const CustomHeight: Story = {
   args: {
-    height: "10rem",
+    h: "10rem",
     children: (
       <Stack h={"100%"} justify={"center"}>
         {textOptions[1]}
@@ -58,7 +57,7 @@ export const CustomHeight: Story = {
 
 export const CustomWidth: Story = {
   args: {
-    width: "40rem",
+    w: "40rem",
     children: (
       <Group w={"100%"} justify={"flex-end"}>
         {textOptions[1]}
@@ -70,8 +69,8 @@ export const CustomWidth: Story = {
 // An example of how we could use the card to build more complex components
 export const NoteCard: Story = {
   args: {
-    padding: "lg",
-    width: "50rem",
+    p: "lg",
+    w: "50rem",
     children: (
       <Stack h="100%" justify={"space-between"}>
         <Group justify={"space-between"}>
@@ -84,7 +83,6 @@ export const NoteCard: Story = {
             <Icon name={"ellipsis-vertical"} />
           </Group>
         </Group>
-
         <Text>{textOptions[2]}</Text>
       </Stack>
     ),

@@ -80,13 +80,10 @@ export const ComplexPage: Story = {
         Create search
       </Button>,
     ],
-    hiddenSection: [
-      <Button variant={"outline"} onClick={fn()} leftIcon={"scalpel"}>
-        Advanced Feature
-      </Button>,
-      <Button variant={"outline"} onClick={fn()}>
-        Something rarely used but still important
-      </Button>,
+    secondaryActions: [
+      { icon: "trash-can", label: "Delete", onClick: fn() },
+      { icon: "info", label: "Information", onClick: fn() },
+      { label: "No Icon", onClick: fn() },
     ],
   },
 }

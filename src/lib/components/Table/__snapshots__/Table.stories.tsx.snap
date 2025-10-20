@@ -25701,14 +25701,14 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                data-variant="outline"
                data-size="xs"
           >
-            <div class="m_23 mantine-Input-wrapper mantine-Select-wrapper"
+            <div class="c_14 m_23 mantine-Input-wrapper mantine-Select-wrapper"
                  data-variant="outline"
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
+              <input class="c_15 c_10 c_16 c_17 c_10 c_16 m_24 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      width="100"
                      aria-label="Select page"
@@ -25720,7 +25720,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                      value="Page 1"
               >
               <div data-position="right"
-                   class="c_17 c_18 m_25 mantine-Input-section mantine-Select-section"
+                   class="c_18 c_19 m_25 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -25803,17 +25803,17 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
           </span>
           results
         </p>
-        <div class="c_19 m_22 mantine-InputWrapper-root mantine-Select-root"
+        <div class="c_20 m_22 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
-          <div class="m_23 mantine-Input-wrapper mantine-Select-wrapper"
+          <div class="c_14 m_23 mantine-Input-wrapper mantine-Select-wrapper"
                data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-            <input class="c_14 c_10 c_15 c_16 c_10 c_15 m_24 mantine-Input-input mantine-Select-input"
+            <input class="c_15 c_10 c_16 c_17 c_10 c_16 m_24 mantine-Input-input mantine-Select-input"
                    data-variant="default"
                    aria-label="Select page size"
                    readonly
@@ -25824,7 +25824,7 @@ exports[`Formpipe/Table KitchenSink smoke-test 1`] = `
                    value="5"
             >
             <div data-position="right"
-                 class="c_17 c_18 m_25 mantine-Input-section mantine-Select-section"
+                 class="c_18 c_19 m_25 mantine-Input-section mantine-Select-section"
             >
               <svg aria-hidden="true"
                    focusable="false"
@@ -32909,14 +32909,14 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                data-variant="outline"
                data-size="xs"
           >
-            <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+            <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                  data-variant="outline"
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      width="100"
                      aria-label="Select page"
@@ -32928,7 +32928,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                      value="Page 1"
               >
               <div data-position="right"
-                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -33011,17 +33011,17 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
           </span>
           results
         </p>
-        <div class="c_14 m_14 mantine-InputWrapper-root mantine-Select-root"
+        <div class="c_15 m_14 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
-          <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+          <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-            <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+            <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                    data-variant="default"
                    aria-label="Select page size"
                    readonly
@@ -33032,7 +33032,7 @@ exports[`Formpipe/Table Pagination play-test 1`] = `
                    value="10"
             >
             <div data-position="right"
-                 class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                 class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
             >
               <svg aria-hidden="true"
                    focusable="false"
@@ -33713,7 +33713,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                data-variant="outline"
                data-size="xs"
           >
-            <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+            <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                  data-variant="outline"
                  data-size="xs"
                  data-pointer="true"
@@ -33721,7 +33721,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      data-disabled="true"
                      width="100"
@@ -33735,7 +33735,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                      value="Page 1"
               >
               <div data-position="right"
-                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -33823,17 +33823,17 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
           </span>
           results
         </p>
-        <div class="c_14 m_14 mantine-InputWrapper-root mantine-Select-root"
+        <div class="c_15 m_14 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
-          <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+          <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-            <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+            <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                    data-variant="default"
                    aria-label="Select page size"
                    readonly
@@ -33844,7 +33844,7 @@ exports[`Formpipe/Table PaginationSmallDataSet smoke-test 1`] = `
                    value="10"
             >
             <div data-position="right"
-                 class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                 class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
             >
               <svg aria-hidden="true"
                    focusable="false"
@@ -34677,14 +34677,14 @@ exports[`Formpipe/Table PaginationUnknownDataSet smoke-test 1`] = `
         <div class="c_9 m_15 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
-          <div class="m_16 mantine-Input-wrapper mantine-Select-wrapper"
+          <div class="c_10 m_16 mantine-Input-wrapper mantine-Select-wrapper"
                data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-            <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_17 mantine-Input-input mantine-Select-input"
+            <input class="c_11 c_5 c_12 c_13 c_5 c_12 m_17 mantine-Input-input mantine-Select-input"
                    data-variant="default"
                    aria-label="Select page size"
                    readonly
@@ -34695,7 +34695,7 @@ exports[`Formpipe/Table PaginationUnknownDataSet smoke-test 1`] = `
                    value="10"
             >
             <div data-position="right"
-                 class="c_13 c_14 m_18 mantine-Input-section mantine-Select-section"
+                 class="c_14 c_15 m_18 mantine-Input-section mantine-Select-section"
             >
               <svg aria-hidden="true"
                    focusable="false"
@@ -35498,14 +35498,14 @@ exports[`Formpipe/Table PaginationWithLoading smoke-test 1`] = `
                data-variant="outline"
                data-size="xs"
           >
-            <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+            <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                  data-variant="outline"
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      width="100"
                      aria-label="Select page"
@@ -35517,7 +35517,7 @@ exports[`Formpipe/Table PaginationWithLoading smoke-test 1`] = `
                      value="Page 1"
               >
               <div data-position="right"
-                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -35600,17 +35600,17 @@ exports[`Formpipe/Table PaginationWithLoading smoke-test 1`] = `
           </span>
           results
         </p>
-        <div class="c_14 m_14 mantine-InputWrapper-root mantine-Select-root"
+        <div class="c_15 m_14 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
-          <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+          <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-            <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+            <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                    data-variant="default"
                    aria-label="Select page size"
                    readonly
@@ -35621,7 +35621,7 @@ exports[`Formpipe/Table PaginationWithLoading smoke-test 1`] = `
                    value="10"
             >
             <div data-position="right"
-                 class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                 class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
             >
               <svg aria-hidden="true"
                    focusable="false"
@@ -89795,14 +89795,14 @@ exports[`Formpipe/Table Visibility smoke-test 1`] = `
                data-variant="outline"
                data-size="xs"
           >
-            <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+            <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                  data-variant="outline"
                  data-size="xs"
                  data-pointer="true"
                  data-with-right-section="true"
                  style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
             >
-              <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+              <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                      data-variant="outline"
                      width="100"
                      aria-label="Select page"
@@ -89814,7 +89814,7 @@ exports[`Formpipe/Table Visibility smoke-test 1`] = `
                      value="Page 1"
               >
               <div data-position="right"
-                   class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                   class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
               >
                 <svg aria-hidden="true"
                      focusable="false"
@@ -89897,17 +89897,17 @@ exports[`Formpipe/Table Visibility smoke-test 1`] = `
           </span>
           results
         </p>
-        <div class="c_14 m_14 mantine-InputWrapper-root mantine-Select-root"
+        <div class="c_15 m_14 mantine-InputWrapper-root mantine-Select-root"
              data-size="xs"
         >
-          <div class="m_15 mantine-Input-wrapper mantine-Select-wrapper"
+          <div class="c_9 m_15 mantine-Input-wrapper mantine-Select-wrapper"
                data-variant="default"
                data-size="xs"
                data-pointer="true"
                data-with-right-section="true"
                style="--input-height: var(--input-height-xs); --input-fz: var(--mantine-font-size-xs); --input-right-section-pointer-events: none;"
           >
-            <input class="c_9 c_5 c_10 c_11 c_5 c_10 m_16 mantine-Input-input mantine-Select-input"
+            <input class="c_10 c_5 c_11 c_12 c_5 c_11 m_16 mantine-Input-input mantine-Select-input"
                    data-variant="default"
                    aria-label="Select page size"
                    readonly
@@ -89918,7 +89918,7 @@ exports[`Formpipe/Table Visibility smoke-test 1`] = `
                    value="2"
             >
             <div data-position="right"
-                 class="c_12 c_13 m_17 mantine-Input-section mantine-Select-section"
+                 class="c_13 c_14 m_17 mantine-Input-section mantine-Select-section"
             >
               <svg aria-hidden="true"
                    focusable="false"

@@ -9,10 +9,10 @@ exports[`Mantine/TextInput Default play-test 1`] = `
     >
       Formpipe Text Input
     </label>
-    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
     >
-      <input class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-TextInput-input"
+      <input class="c_2 c_3 c_4 m_3 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              aria-invalid="false"
              id="mantine-1"
@@ -31,11 +31,11 @@ exports[`Mantine/TextInput Disabled play-test 1`] = `
     >
       Formpipe Text Input
     </label>
-    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
          data-disabled="true"
     >
-      <input class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-TextInput-input"
+      <input class="c_2 c_3 c_4 m_3 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              data-disabled="true"
              disabled
@@ -53,12 +53,12 @@ exports[`Mantine/TextInput Error smoke-test 1`] = `
   <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root"
        data-error="true"
   >
-    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_0 m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
          data-error="true"
          style="--input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
     >
-      <input class="c_0 c_1 c_2 m_2 mantine-Input-input mantine-TextInput-input"
+      <input class="c_1 c_2 c_3 m_2 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              data-error="true"
              placeholder="Test placeholder..."
@@ -79,10 +79,10 @@ exports[`Mantine/TextInput Error smoke-test 1`] = `
 exports[`Mantine/TextInput Placeholder play-test 1`] = `
 <div style="width: 300px;">
   <div class="m_0 mantine-InputWrapper-root mantine-TextInput-root">
-    <div class="m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_0 m_1 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
     >
-      <input class="c_0 c_1 c_2 m_2 mantine-Input-input mantine-TextInput-input"
+      <input class="c_1 c_2 c_3 m_2 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -101,11 +101,11 @@ exports[`Mantine/TextInput WithDescription smoke-test 1`] = `
     >
       This is a test description sentence.
     </p>
-    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
     >
-      <input class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-TextInput-input"
+      <input class="c_2 c_3 c_4 m_3 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -126,10 +126,10 @@ exports[`Mantine/TextInput WithLabel smoke-test 1`] = `
     >
       Formpipe Text Input
     </label>
-    <div class="m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_1 m_2 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
     >
-      <input class="c_1 c_2 c_3 m_3 mantine-Input-input mantine-TextInput-input"
+      <input class="c_2 c_3 c_4 m_3 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -154,11 +154,11 @@ exports[`Mantine/TextInput WithLabelAndDescription smoke-test 1`] = `
     >
       This is a test description sentence.
     </p>
-    <div class="m_3 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_2 m_3 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2);"
     >
-      <input class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-TextInput-input"
+      <input class="c_3 c_4 c_5 m_4 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              placeholder="Test placeholder..."
              aria-invalid="false"
@@ -186,12 +186,12 @@ exports[`Mantine/TextInput WithLabelAndDescriptionAndError smoke-test 1`] = `
     >
       This is a test description sentence.
     </p>
-    <div class="m_3 mantine-Input-wrapper mantine-TextInput-wrapper"
+    <div class="c_2 m_3 mantine-Input-wrapper mantine-TextInput-wrapper"
          data-variant="default"
          data-error="true"
          style="--input-margin-top: calc(var(--mantine-spacing-xs) / 2); --input-margin-bottom: calc(var(--mantine-spacing-xs) / 2);"
     >
-      <input class="c_2 c_3 c_4 m_4 mantine-Input-input mantine-TextInput-input"
+      <input class="c_3 c_4 c_5 m_4 mantine-Input-input mantine-TextInput-input"
              data-variant="default"
              data-error="true"
              placeholder="Test placeholder..."

@@ -43,14 +43,14 @@ export const FormpipeComponents: FC = () => {
       />
 
       <Group justify={"space-evenly"}>
-        <ActionCard featured text={"Action Card"} icon={"rocket"} action={() => console.log("primary clicked")} />
+        <ActionCard featured text={"Action Card"} icon={"rocket"} onClick={() => console.log("primary clicked")} />
         <ActionCard
           text={"Action Card"}
           icon={"rocket"}
           secondaryIcon={"arrow-down"}
           secondaryAction={() => console.log("secondary clicked")}
           secondaryToolTip={"Secondary action"}
-          action={() => console.log("clicked")}
+          onClick={() => console.log("clicked")}
         />
       </Group>
 

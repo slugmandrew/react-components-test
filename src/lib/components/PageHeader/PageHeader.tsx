@@ -1,11 +1,13 @@
-import { FC, ReactElement, ReactNode, useEffect, useRef, useState, Fragment } from "react"
-import { Affix, Box, Card, Divider, Flex, Group, Popover, Stack, Text, TitleProps, Transition } from "@mantine/core"
+import React, { FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
+import { Affix, Box, Card, Divider, Flex, Group, Menu, Space, Stack, Text, TitleProps, Transition } from "@mantine/core"
 import { useWindowScroll } from "@mantine/hooks"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { Title } from "../Title/Title"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { wrapNodeList } from "../../../utils/nodes"
+import { FormpipeMenuItem } from "../../../global/types"
+import { Icon } from "../Icon/Icon"
 
 type PageHeaderProps = {
   // The title of the page, which must be a Formpipe Title component
@@ -13,7 +15,7 @@ type PageHeaderProps = {
   description?: string
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
-  hiddenSection?: ReactNode[]
+  secondaryActions?: FormpipeMenuItem[]
 }
 
 /**
@@ -31,13 +33,12 @@ export const PageHeader: FC<PageHeaderProps> = (props) => {
     ...props,
     leftSection: wrapNodeList(props.leftSection),
     rightSection: wrapNodeList(props.rightSection),
-    hiddenSection: wrapNodeList(props.hiddenSection),
   }
 
   return isMobile ? <MobileLayout {...newProps} /> : <DesktopLayout {...newProps} />
 }
 
-const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, hiddenSection }) => {
+const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, secondaryActions }) => {
   const [scroll] = useWindowScroll()
   const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
@@ -61,18 +62,7 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, ri
     <Stack gap={"xs"}>
       <Group justify={"space-between"} align={"flex-start"}>
         {title}
-        {hiddenSection && (
-          <Popover position="bottom" offset={0}>
-            <Popover.Target>
-              <ActionIcon variant={"subtle"} size={"xs"} matchFormSize icon={"ellipsis-vertical"} />
-            </Popover.Target>
-            <Popover.Dropdown p={"sm"} w={"calc(100% - 10px)"}>
-              <Stack p={0} gap={"sm"}>
-                {hiddenSection}
-              </Stack>
-            </Popover.Dropdown>
-          </Popover>
-        )}
+        {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={true} />}
       </Group>
 
       {description && <Text>{description}</Text>}
@@ -95,7 +85,7 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, ri
   )
 }
 
-const DesktopLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, hiddenSection }) => {
+const DesktopLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, secondaryActions }) => {
   return (
     <Stack>
       <Group justify={"space-between"} align={"flex-start"}>
@@ -111,19 +101,39 @@ const DesktopLayout: FC<PageHeaderProps> = ({ title, description, leftSection, r
 
         <Group>
           {rightSection}
-          {hiddenSection && (
-            <Popover position="bottom-end" width={"fit-content"}>
-              <Popover.Target>
-                <ActionIcon variant={"subtle"} size={"md"} matchFormSize icon={"ellipsis-vertical"} />
-              </Popover.Target>
-              <Popover.Dropdown p={"sm"}>
-                <Stack gap={"xs"}>{hiddenSection}</Stack>
-              </Popover.Dropdown>
-            </Popover>
-          )}
+          {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={false} />}
         </Group>
       </Group>
       {description && <Text>{description}</Text>}
     </Stack>
   )
 }
+
+const SecondaryActionsMenu: FC<{ items: FormpipeMenuItem[]; mobile: boolean }> = ({ items, mobile }) => (
+  <Menu shadow={"md"} position={"bottom-end"}>
+    <Menu.Target>
+      <ActionIcon variant={"subtle"} size={mobile ? "xs" : "md"} matchFormSize icon={"ellipsis-vertical"} />
+    </Menu.Target>
+    <Menu.Dropdown>
+      {items.map((item, index) => (
+        <Menu.Item
+          miw={150}
+          key={index}
+          leftSection={
+            <Group w={16} align={"center"} justify={"center"}>
+              {item.icon ? <Icon name={item.icon} /> : <Space w={12} />}
+            </Group>
+          }
+          onClick={(event) => {
+            event.stopPropagation()
+            item.onClick()
+          }}
+          p={"sm"}>
+          <Text size={"sm"} px={"sm"}>
+            {item.label}
+          </Text>
+        </Menu.Item>
+      ))}
+    </Menu.Dropdown>
+  </Menu>
+)
