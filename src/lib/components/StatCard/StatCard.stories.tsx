@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { StatCard } from "./StatCard"
 import { expect, fn, userEvent, within } from "@storybook/test"
-import { iconControl } from "storybook/mixins"
+import { iconControl } from "../../../storybook/mixins"
 
 const meta = {
   title: "Formpipe/Cards/StatCard",

@@ -1,11 +1,10 @@
 import { ReactNode, useState } from "react"
 import { Story } from "@storybook/blocks"
 import type { Meta, StoryObj } from "@storybook/react"
-import { expect, fn, userEvent, within, screen, waitFor } from "@storybook/test"
+import { expect, fn, screen, userEvent, waitFor, within } from "@storybook/test"
 import { ExpandablePanel, PanelAction } from "./ExpandablePanel"
-import { Select, Flex, Text, Group } from "@mantine/core"
+import { Flex, Group, Select, Text } from "@mantine/core"
 import { Button } from "../Button/Button"
-import { Icon } from "lib/components/Icon/Icon"
 
 /** Mock child component */
 const MockChild: ReactNode = (

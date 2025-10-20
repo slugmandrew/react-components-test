@@ -1,5 +1,5 @@
 import { useLocalStorage } from "@mantine/hooks"
-import { FormpipeNotification } from "global/types"
+import { FormpipeNotification } from "../../global/types"
 
 /**
  * Hook to store notifications in local storage.

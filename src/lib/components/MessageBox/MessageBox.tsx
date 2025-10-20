@@ -1,7 +1,7 @@
 import { FC, ReactNode } from "react"
 import { Alert } from "@mantine/core"
-import { FormpipeIcon, FormpipeVariant } from "global/types"
 import { Icon } from "../Icon/Icon"
+import { FormpipeIcon, FormpipeVariant } from "../../../global/types"
 
 export type MessageBoxProps = {
   title?: string

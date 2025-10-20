@@ -1,6 +1,6 @@
-import { FormpipeLength, FormpipeSidebarItem } from "global/types"
 import { InputType } from "storybook/internal/types"
 import { faker } from "@faker-js/faker"
+import { FormpipeLength, FormpipeSidebarItem } from "../global/types"
 
 // various text options to be used in stories that need text
 export const textOptions = [

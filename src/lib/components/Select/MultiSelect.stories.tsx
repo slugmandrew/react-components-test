@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react"
 import { FC, useState } from "react"
 import { Button } from "../Button/Button"
-import { ActionIcon } from "lib/components/ActionIcon/ActionIcon"
 import { Group, MultiSelect, MultiSelectProps, Stack } from "@mantine/core"
-import { sizeControl } from "storybook/mixins"
-import { FormpipeSize } from "global/types"
+import { sizeControl } from "../../../storybook/mixins"
+import { FormpipeSize } from "../../../global/types"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
 
 const groupedData = [
   { group: "Group 1", items: ["Option 1", "Option 2", "Option 3"] },

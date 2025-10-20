@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { CheckboxCard, CheckboxCardProps } from "lib/components/CheckboxCard/CheckboxCard"
 import { Center, Group, Stack } from "@mantine/core"
 import { fn } from "@storybook/test"
 import { FC, useState } from "react"
-import { CheckboxCardGroup } from "lib/components/CheckboxCardGroup/CheckboxCardGroup"
+import { CheckboxCard, CheckboxCardProps } from "./CheckboxCard"
+import { CheckboxCardGroup } from "../CheckboxCardGroup/CheckboxCardGroup"
 
 /**
  * CheckboxCard is showcased here with some simple examples.

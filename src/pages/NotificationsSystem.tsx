@@ -1,9 +1,9 @@
 import { Group, Notification, SegmentedControl, Stack } from "@mantine/core"
-import { Button } from "lib/components/Button/Button"
 import { useState } from "react"
-import { FormpipeNotificationVariant } from "global/types"
-import { useToast } from "lib/hooks/useToast"
-import { Title } from "lib/components/Title/Title"
+import { FormpipeNotificationVariant } from "../global/types"
+import { useToast } from "../lib/hooks/useToast"
+import { Title } from "../lib/components/Title/Title"
+import { Button } from "../lib/components/Button/Button"
 
 const NotificationsSystem = () => {
   const [category, setCategory] = useState<FormpipeNotificationVariant>("info")

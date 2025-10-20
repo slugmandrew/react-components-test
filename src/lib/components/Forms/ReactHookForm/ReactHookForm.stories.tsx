@@ -1,11 +1,11 @@
 import { Controller, useForm } from "react-hook-form"
 import { Checkbox, Group, JsonInput, NumberInput, Stack, TextInput, Title } from "@mantine/core"
 import { DatePickerInput } from "@mantine/dates"
-import { Button } from "lib/components/Button/Button"
 import React, { useState } from "react"
-import { onePerson, Person } from "storybook/mixins"
 import { WrappedTextInput } from "./WrappedTextInput"
-import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
+import { Person, onePerson } from "../../../../storybook/mixins"
+import { CheckboxCard } from "../../CheckboxCard/CheckboxCard"
+import { Button } from "../../Button/Button"
 
 const meta = {
   title: "Examples/React Hook Form",

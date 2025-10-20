@@ -1,6 +1,6 @@
-import { textOptions } from "storybook/mixins"
 import type { Meta, StoryObj } from "@storybook/react"
-import { SectionHeading } from "lib/components/SectionHeading/SectionHeading"
+import { SectionHeading } from "./SectionHeading"
+import { textOptions } from "../../../storybook/mixins"
 
 const meta = {
   title: "Formpipe/SectionHeading",

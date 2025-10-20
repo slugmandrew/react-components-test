@@ -1,24 +1,10 @@
-import {
-  Checkbox,
-  FileInput,
-  Group,
-  JsonInput,
-  MultiSelect,
-  NumberInput,
-  PasswordInput,
-  Radio,
-  Select,
-  SimpleGrid,
-  Stack,
-  Textarea,
-  TextInput,
-} from "@mantine/core"
+import { Checkbox, FileInput, Group, JsonInput, MultiSelect, NumberInput, PasswordInput, Radio, Select, Stack, Textarea, TextInput } from "@mantine/core"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
-import { Icon } from "lib/components/Icon/Icon"
-import { CheckboxCard } from "lib/components/CheckboxCard/CheckboxCard"
-import { Dropdown } from "lib/components/Dropdown/Dropdown"
 import { useState } from "react"
-import { FormpipeInputVariant } from "global/types"
+import { FormpipeInputVariant } from "../../../global/types"
+import { Icon } from "../Icon/Icon"
+import { Dropdown } from "../Dropdown/Dropdown"
+import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 
 /**
  * Example of how forms look when shown together.

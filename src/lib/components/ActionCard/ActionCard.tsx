@@ -3,9 +3,9 @@ import { Group, Text, Title } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
-import { kebabCase } from "utils/strings"
 import { CommonCardProps } from "../BaseCard/BaseCard"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
+import { kebabCase } from "../../../utils/strings"
 
 export type ActionCardProps = CommonCardProps & {
   text: string

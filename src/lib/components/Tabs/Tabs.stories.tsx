@@ -1,6 +1,6 @@
 import { Stack, Tabs } from "@mantine/core"
 import { FC, useState } from "react"
-import { Button } from "lib/components/Button/Button"
+import { Button } from "../Button/Button"
 
 /**
  * Tabs are showcased here with a simple example and a more complex wizard example.
