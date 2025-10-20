@@ -1,6 +1,6 @@
 {
   "name": "@formpipe/react-components",
-  "version": "0.76.0",
+  "version": "0.77.0",
   "type": "module",
   "description": "Formpipe Shared React Components",
   "license": "UNLICENSED",
@@ -8,7 +8,9 @@
   "module": "dist/lib/main.es.js",
   "main": "dist/lib/main.cjs.js",
   "types": "dist/lib/main.d.ts",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/lib/main.d.ts",
