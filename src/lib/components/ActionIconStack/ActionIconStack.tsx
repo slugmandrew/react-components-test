@@ -1,8 +1,9 @@
 import { AriaAttributes, forwardRef, ForwardRefExoticComponent, ReactElement } from "react"
 import { ActionIcon as MantineActionIcon, Tooltip } from "@mantine/core"
-import { FormpipeSize, FormpipeVariant } from "../../../global/types"
+import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { IconStack } from "../IconStack/IconStack"
+import { Transform } from "@fortawesome/fontawesome-svg-core"
 
 type ActionIconStackProps = AriaAttributes & {
   onClick?: () => void
@@ -11,7 +12,13 @@ type ActionIconStackProps = AriaAttributes & {
   variant?: FormpipeVariant
   disabled?: boolean
   tooltip?: string
-  icons: ReactElement<typeof Icon>[]
+  icons: IconStackProps[]
+}
+
+export type IconStackProps = {
+  icon: FormpipeIcon
+  size?: FormpipeSize
+  transform?: Transform
 }
 
 /**
@@ -31,7 +38,11 @@ export const ActionIconStack: ForwardRefExoticComponent<ActionIconStackProps> = 
     return (
       <Tooltip label={tooltip} disabled={!tooltip}>
         <MantineActionIcon ref={ref} variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
-          <IconStack size={size}>{icons.map((icon) => icon)}</IconStack>
+          <IconStack size={size}>
+            {icons.map((icon, idx) => (
+              <Icon key={idx} name={icon.icon} size={icon.size} transform={icon.transform || {}} />
+            ))}
+          </IconStack>
         </MantineActionIcon>
       </Tooltip>
     )

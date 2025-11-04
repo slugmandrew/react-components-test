@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react"
-import { ActionIconStack } from "./ActionIconStack"
-import { iconControl, sizeControl, variantControl } from "../../../storybook/mixins"
-import { Icon } from "../Icon/Icon"
+import { ActionIconStack, IconStackProps } from "./ActionIconStack"
+import { sizeControl, variantControl, iconsArrayControl, sampleIcons } from "../../../storybook/mixins"
 
 const meta = {
   title: "Formpipe/ActionIconStack",
@@ -10,7 +9,7 @@ const meta = {
     layout: "centered",
   },
   argTypes: {
-    icons: iconControl,
+    icons: iconsArrayControl,
     size: sizeControl,
     variant: variantControl,
   },
@@ -21,20 +20,20 @@ type Story = StoryObj<typeof ActionIconStack>
 
 export const Default: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
   },
 }
 
 export const Filled: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     variant: "filled",
   },
 }
 
 export const FilledDisabled: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     variant: "filled",
     disabled: true,
   },
@@ -42,14 +41,14 @@ export const FilledDisabled: Story = {
 
 export const Outline: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     variant: "outline",
   },
 }
 
 export const OutlineDisabled: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     variant: "outline",
     disabled: true,
   },
@@ -57,14 +56,14 @@ export const OutlineDisabled: Story = {
 
 export const Subtle: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     variant: "subtle",
   },
 }
 
 export const SubtleDisabled: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     variant: "subtle",
     disabled: true,
   },
@@ -76,35 +75,35 @@ export const SubtleDisabled: Story = {
 
 export const ExtraSmall: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     size: "xs",
   },
 }
 
 export const Small: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     size: "sm",
   },
 }
 
 export const Medium: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     size: "md",
   },
 }
 
 export const Large: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     size: "lg",
   },
 }
 
 export const ExtraLarge: Story = {
   args: {
-    icons: [<Icon name={"rocket"} size={"xs"} transform={{ y: -4, x: -7 }} />, <Icon name={"arrow-right"} size={"sm"} transform={{ y: 4, x: 5 }} />],
+    icons: sampleIcons as IconStackProps[],
     size: "xl",
   },
 }
