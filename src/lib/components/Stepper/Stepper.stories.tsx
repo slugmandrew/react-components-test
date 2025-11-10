@@ -14,12 +14,12 @@ const meta = {
 
 function Demo() {
   const [active, setActive] = useState(1)
-  const nextStep = () => setActive((current) => (current < 3 ? current + 1 : current))
+  const nextStep = () => setActive((current) => (current < 5 ? current + 1 : current))
   const prevStep = () => setActive((current) => (current > 0 ? current - 1 : current))
 
   return (
     <>
-      <Stepper active={active} onStepClick={setActive}>
+      <Stepper active={active} onStepClick={setActive} size={"sm"}>
         <Stepper.Step label="First step" description="Create an account">
           Step 1 content: Create an account
         </Stepper.Step>
@@ -28,6 +28,12 @@ function Demo() {
         </Stepper.Step>
         <Stepper.Step label="Final step" description="Get full access">
           Step 3 content: Get full access
+        </Stepper.Step>
+        <Stepper.Step label="Final step" description="Get crazy">
+          Step 4 content: Get crazy
+        </Stepper.Step>
+        <Stepper.Step label="Final step" description="Get secty">
+          Step 5 content: Get secty
         </Stepper.Step>
         <Stepper.Completed>Completed, click back button to get to previous step</Stepper.Completed>
       </Stepper>
