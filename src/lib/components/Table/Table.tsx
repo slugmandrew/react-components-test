@@ -43,6 +43,7 @@ export type TableSelectionProps<T> = {
   setRowSelectionState: (updater: Updater<RowSelectionState>) => void
   selectionColumn: ColumnDef<T>
   enableMultiRowSelection?: boolean
+  enableClickToSelect?: boolean
 }
 
 export type TableVisibilityProps = {
@@ -375,11 +376,17 @@ export const Table = <T,>({
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
                   key={`${row.id}-${index}`}
-                  onClick={() => {
-                    if (typeof row.original === "object" && row.original !== null && "id" in row.original) {
-                      onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
-                    }
-                  }}
+                  onClick={
+                    selection?.enableClickToSelect
+                      ? row.getToggleSelectedHandler()
+                      : onRowClick
+                        ? () => {
+                            if (typeof row.original === "object" && row.original !== null && "id" in row.original) {
+                              onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
+                            }
+                          }
+                        : undefined
+                  }
                   data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => {
                     const { column, id } = cell

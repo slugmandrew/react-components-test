@@ -475,7 +475,7 @@ const useSelectionState: () => SelectionProps = () => {
     console.debug("Setting row selection from", state, "to", newRowSelection)
     setState(newRowSelection)
   }
-  return { selection: { state, setRowSelectionState, selectionColumn, enableRowSelection: true, enableMultiRowSelection: true } }
+  return { selection: { state, setRowSelectionState, selectionColumn, enableRowSelection: true, enableMultiRowSelection: true, enableClickToSelect: true } }
 }
 
 const TableWithSelection: FC<TableProps<Person>> = (args) => {
