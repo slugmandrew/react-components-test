@@ -18,6 +18,7 @@ import {
   SegmentedControl,
   Select,
   Tabs,
+  Stepper,
 } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
 import "@fontsource-variable/lexend"
@@ -41,6 +42,7 @@ import { icons } from "../../../global/icons"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
 import { Icon } from "../Icon/Icon"
 import { Notifications } from "@mantine/notifications"
+import stepperClasses from "./Stepper.module.css"
 
 // set up our icons globally
 library.add(icons)
@@ -213,6 +215,10 @@ const formpipeTheme: MantineThemeOverride = {
         radius: "xl",
         size: "sm",
       },
+    }),
+    Stepper: Stepper.extend({
+      defaultProps: {},
+      classNames: stepperClasses,
     }),
   },
 }
