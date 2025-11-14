@@ -29,7 +29,7 @@ export const iconControl: InputType = {
 // A small sample icons array you can reuse in stories
 export const sampleIcons = [
   { icon: "rocket", size: "xs", transform: { y: -4, x: -7 } },
-  { icon: "arrow-right", size: "sm", transform: { y: 4, x: 5 } },
+  { icon: "crosshairs", size: "xs", transform: { y: 4, x: 6 } },
 ]
 
 // A control for an array of icons (object control lets Storybook edit the array)
