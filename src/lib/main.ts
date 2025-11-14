@@ -5,6 +5,7 @@
 // Components
 export { ActionCard } from "./components/ActionCard/ActionCard"
 export { ActionIcon } from "./components/ActionIcon/ActionIcon"
+export { ActionIconStack } from "./components/ActionIconStack/ActionIconStack"
 export { AppLayout } from "./components/AppLayout/AppLayout"
 export { AppSwitcher } from "./components/AppSwitcher/AppSwitcher"
 export { BaseActionCard } from "./components/BaseActionCard/BaseActionCard"
