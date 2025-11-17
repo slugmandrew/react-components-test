@@ -97,7 +97,7 @@ export const colorControl: InputType = {
 // region Person Data
 
 export type Person = {
-  id: number
+  id: string
   name: string
   dob: Date
   country: string
@@ -113,7 +113,7 @@ faker.seed(123)
 // Generate some fake data
 const generatePeople = (length: number): Person[] =>
   Array.from({ length }, (_, i) => ({
-    id: i + 1,
+    id: (i + 1).toString(),
     name: faker.person.fullName(),
     dob: faker.date.birthdate({ mode: "age", refDate: "2023-01-01T00:00:00.000Z" }), // sets a ref date to ensure consistency
     country: faker.location.country(),
