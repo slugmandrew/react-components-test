@@ -111,7 +111,7 @@ const meta = {
     },
     selection: {
       control: false,
-      description: "The pagination configuration for the table. See the sub-items below for detail about each element.",
+      description: "The selection configuration for the table. See the sub-items below for detail about each element.",
       table: {
         type: {
           summary: "TableSelectionProps<T>",
@@ -475,7 +475,17 @@ const useSelectionState: () => SelectionProps = () => {
     console.debug("Setting row selection from", state, "to", newRowSelection)
     setState(newRowSelection)
   }
-  return { selection: { state, setRowSelectionState, selectionColumn, enableRowSelection: true, enableMultiRowSelection: true, enableClickToSelect: true } }
+  return {
+    selection: {
+      state,
+      setRowSelectionState,
+      selectionColumn,
+      enableRowSelection: true,
+      enableMultiRowSelection: true,
+      enableClickToSelect: true,
+      getRowId: (row: Person) => row.id,
+    },
+  }
 }
 
 const TableWithSelection: FC<TableProps<Person>> = (args) => {
@@ -492,7 +502,7 @@ export const Selection: Story = {
 }
 
 const TableWithOnClick: FC<TableProps<Person>> = (args) => {
-  const onRowClick = (id: number) => {
+  const onRowClick = (id: string) => {
     alert(`Row clicked: ${id}`)
   }
   return <Table<Person> {...args} onRowClick={onRowClick} />
@@ -608,7 +618,7 @@ const TableWithEverything: FC<TableProps<Person>> = (args) => {
   const { visibility } = useVisibilityState()
   const { pinning } = usePinningState()
   const caption = selection?.state ? `${Object.keys(selection.state).length} rows selected` : "No rows selected"
-  const onRowClick = (id: number) => {
+  const onRowClick = (id: string) => {
     alert(`Row clicked: ${id}`)
   }
   return (

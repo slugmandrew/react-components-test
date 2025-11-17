@@ -1,7 +1,8 @@
 import { ReactNode, FC, ReactElement } from "react"
-import { Divider, Group, Modal, ButtonProps, MantineSize } from "@mantine/core"
+import { Group, Modal, ButtonProps, MantineSize } from "@mantine/core"
 import { Button } from "../Button/Button"
 import classes from "./BaseModal.module.css"
+import { wrapNodeList } from "../../../utils/nodes"
 
 export type CommonModalProps = {
   title: string
@@ -37,7 +38,7 @@ export const BaseModal: FC<BaseModalProps> = ({ title, opened, onClose, children
         <Modal.Body>{children}</Modal.Body>
         {/*Modal Footer*/}
         <Group className={classes.footer} justify={"end"} data-testid={"modal-footer"}>
-          {footer ? footer : <Button onClick={onClose}>Close</Button>}
+          {footer ? wrapNodeList(footer) : <Button onClick={onClose}>Close</Button>}
         </Group>
       </Modal.Content>
     </Modal.Root>
