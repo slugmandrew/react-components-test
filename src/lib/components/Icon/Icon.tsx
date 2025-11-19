@@ -1,4 +1,4 @@
-import React, { AriaAttributes, FC, forwardRef, ForwardRefExoticComponent, MouseEventHandler, ReactNode } from "react"
+import React, { AriaAttributes, forwardRef, ForwardRefExoticComponent, MouseEventHandler } from "react"
 import { FormpipeIcon, FormpipeIconSize } from "../../../global/types"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Transform } from "@fortawesome/fontawesome-svg-core"

@@ -183,6 +183,16 @@ export const DisabledCard: Story = {
   },
 }
 
+export const WithTooltip: Story = {
+  args: {
+    ...RegularCard.args,
+    onClick: undefined,
+    text: "Search with Tooltip",
+    icon: "ban",
+    tooltip: "You do not have access to this search",
+  },
+}
+
 // Sometimes there will be no primary action - an app can not be run, but can still be ed for example
 export const NoPrimaryAction: Story = {
   args: {

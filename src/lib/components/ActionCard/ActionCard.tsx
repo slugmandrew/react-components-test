@@ -1,5 +1,5 @@
 import React, { FC, useId } from "react"
-import { Group, Text, Title } from "@mantine/core"
+import { Group, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
@@ -10,6 +10,7 @@ import { kebabCase } from "../../../utils/strings"
 export type ActionCardProps = CommonCardProps & {
   text: string
   icon?: FormpipeIcon
+  tooltip?: string
   secondaryText?: string
 }
 
@@ -21,9 +22,10 @@ export type ActionCardProps = CommonCardProps & {
  *
  * @param text The main text to display in the card.
  * @param icon Optional. The icon to display in the top right of the card.
+ * @param tooltip Optional. The tooltip to display when hovering over the icon.
  * @param secondaryText Optional. The secondary text to display below the main text.
  */
-export const ActionCard: FC<ActionCardProps> = ({ text, icon, secondaryText, ...rest }) => {
+export const ActionCard: FC<ActionCardProps> = ({ text, icon, tooltip, secondaryText, ...rest }) => {
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
   const labelId = `action-label-${kebabCase(text)}-${autoId}`
@@ -38,7 +40,11 @@ export const ActionCard: FC<ActionCardProps> = ({ text, icon, secondaryText, ...
           <Title order={3} className={classes.title} id={labelId}>
             {text}
           </Title>
-          {icon && <Icon name={icon} />}
+          {icon && (
+            <Tooltip label={tooltip} disabled={!tooltip}>
+              <Icon name={icon} />
+            </Tooltip>
+          )}
         </Group>
       }
       bottomSection={
