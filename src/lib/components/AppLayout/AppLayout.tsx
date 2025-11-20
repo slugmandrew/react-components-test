@@ -43,7 +43,8 @@ export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, childre
       )}
       {/** Mobile sidebar styling */}
       {sidebar && (
-        <AppShell.Navbar hiddenFrom={"md"} style={{ border: "none" }}>
+        // Set z-index to be higher than header/page side drawers if in mobile
+        <AppShell.Navbar hiddenFrom={"md"} style={{ border: "none", zIndex: mobileSidebarExpanded ? 113 : 100 }}>
           {sidebar}
         </AppShell.Navbar>
       )}
