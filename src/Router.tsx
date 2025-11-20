@@ -1,8 +1,8 @@
 import { FC } from "react"
 import { Route } from "wouter"
-import { Routes } from "routes"
-import { FormpipeComponents } from "pages/FormpipeComponents"
-import NotificationsSystem from "pages/NotificationsSystem"
+import { Routes } from "./routes"
+import { FormpipeComponents } from "./pages/FormpipeComponents"
+import NotificationsSystem from "./pages/NotificationsSystem"
 
 export const Router: FC = () => {
   return (
