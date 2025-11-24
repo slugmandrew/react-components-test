@@ -71,7 +71,7 @@ export const NewSearch: Story = {
 export const ComplexPage: Story = {
   args: {
     title: <Title highlight={1}>Complex Page</Title>,
-    leftSection: [<TextInput placeholder={"Search"} />],
+    leftSection: [<TextInput placeholder={"Search"} miw={250} />],
     rightSection: [
       <Button variant={"subtle"} onClick={fn()}>
         Cancel
@@ -85,5 +85,17 @@ export const ComplexPage: Story = {
       { icon: "info", label: "Information", onClick: fn() },
       { label: "No Icon", onClick: fn() },
     ],
+  },
+}
+
+export const ReallyLongTitle: Story = {
+  args: {
+    ...ComplexPage.args,
+    title: (
+      <Title highlight={"really"}>
+        This is a really long title that might wrap onto multiple lines depending on the screen size and it's quite annoying but we need to deal
+      </Title>
+    ),
+    description: "This is a description that goes along with the really long title. It provides additional context and information about the page.",
   },
 }

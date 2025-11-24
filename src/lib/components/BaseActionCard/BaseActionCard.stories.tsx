@@ -1,8 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { BaseActionCard } from "./BaseActionCard"
 import { fn, within } from "@storybook/test"
-import { Tooltip } from "@mantine/core"
-import { Title } from "../Title/Title"
+import { Title, Tooltip } from "@mantine/core"
 
 const meta = {
   title: "Formpipe/Cards/BaseActionCard",

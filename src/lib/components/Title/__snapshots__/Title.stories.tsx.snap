@@ -3,6 +3,7 @@
 exports[`Formpipe/Title ByIndex smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="This should highlight the third word"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span>
@@ -29,6 +30,7 @@ exports[`Formpipe/Title ByIndex smoke-test 1`] = `
 exports[`Formpipe/Title ByIndexFirst smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="This should highlight the first word"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -55,6 +57,7 @@ exports[`Formpipe/Title ByIndexFirst smoke-test 1`] = `
 exports[`Formpipe/Title CaseInsensitiveDefault smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe, this is formpipe"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -72,6 +75,7 @@ exports[`Formpipe/Title CaseInsensitiveDefault smoke-test 1`] = `
 exports[`Formpipe/Title CaseSensitive smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe, this is formpipe"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span>
@@ -86,6 +90,7 @@ exports[`Formpipe/Title CaseSensitive smoke-test 1`] = `
 exports[`Formpipe/Title Default smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe Title Example"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -100,6 +105,7 @@ exports[`Formpipe/Title Default smoke-test 1`] = `
 exports[`Formpipe/Title Icon smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe Title Example"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="margin-right: 15px;">
@@ -131,6 +137,7 @@ exports[`Formpipe/Title Icon smoke-test 1`] = `
 exports[`Formpipe/Title LongTitle smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe Title Example with a really long title to test how the component handles it"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -145,6 +152,7 @@ exports[`Formpipe/Title LongTitle smoke-test 1`] = `
 exports[`Formpipe/Title MultipleMatchesAll smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe, this is Formpipe"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -162,6 +170,7 @@ exports[`Formpipe/Title MultipleMatchesAll smoke-test 1`] = `
 exports[`Formpipe/Title MultipleMatchesDefault smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe, this is Formpipe"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -179,6 +188,7 @@ exports[`Formpipe/Title MultipleMatchesDefault smoke-test 1`] = `
 exports[`Formpipe/Title NoHighlighting smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe Title Example"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   Formpipe Title Example
@@ -188,6 +198,7 @@ exports[`Formpipe/Title NoHighlighting smoke-test 1`] = `
 exports[`Formpipe/Title NoTitle smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
 </h1>
@@ -196,6 +207,7 @@ exports[`Formpipe/Title NoTitle smoke-test 1`] = `
 exports[`Formpipe/Title OneWord smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Formpipe"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -207,6 +219,7 @@ exports[`Formpipe/Title OneWord smoke-test 1`] = `
 exports[`Formpipe/Title Quotation smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="&quot;Formpipe Title Example&quot; with quotations"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span>
@@ -224,6 +237,7 @@ exports[`Formpipe/Title Quotation smoke-test 1`] = `
 exports[`Formpipe/Title Subtitle smoke-test 1`] = `
 <h2 class="c_0 m_0 mantine-Title-root"
     data-order="2"
+    title="Formpipe Title Example"
     style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
 >
   <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -238,6 +252,7 @@ exports[`Formpipe/Title Subtitle smoke-test 1`] = `
 exports[`Formpipe/Title SubtitleWithIcon smoke-test 1`] = `
 <h2 class="c_0 m_0 mantine-Title-root"
     data-order="2"
+    title="Formpipe Title Example"
     style="--title-fw: var(--mantine-h2-font-weight); --title-lh: var(--mantine-h2-line-height); --title-fz: var(--mantine-h2-font-size);"
 >
   <span style="margin-right: 10px;">
@@ -269,6 +284,7 @@ exports[`Formpipe/Title SubtitleWithIcon smoke-test 1`] = `
 exports[`Formpipe/Title Welcome smoke-test 1`] = `
 <h1 class="c_0 m_0 mantine-Title-root"
     data-order="1"
+    title="Welcome Ben, what would you like to do today?"
     style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
 >
   <span>

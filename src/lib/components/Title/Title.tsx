@@ -71,7 +71,7 @@ export const Title: FC<TitleProps> = ({ children, icon, highlight, firstMatch = 
       : splitTitleFromWord(children, firstMatch, matchCase, highlight)
 
   return (
-    <MantineTitle classNames={classes} order={subtitle ? 2 : 1}>
+    <MantineTitle classNames={classes} order={subtitle ? 2 : 1} title={children}>
       {iconComponent}
       {textComponent}
     </MantineTitle>
