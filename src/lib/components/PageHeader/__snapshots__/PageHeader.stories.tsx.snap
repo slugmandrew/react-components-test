@@ -5,13 +5,14 @@ exports[`Formpipe/PageHeader ComplexPage smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
   <div class="m_1 mantine-Group-root"
-       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: wrap;"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
   >
     <div class="m_2 mantine-Flex-root __m__-0"
          style="gap: var(--mantine-spacing-sm); flex-direction: row;"
     >
       <h1 class="c_0 m_3 mantine-Title-root"
           data-order="1"
+          title="Complex Page"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
         <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -22,14 +23,16 @@ exports[`Formpipe/PageHeader ComplexPage smoke-test 1`] = `
         </span>
       </h1>
       <div class="m_1 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: stretch; --group-wrap: wrap;"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: stretch; --group-wrap: nowrap;"
       >
         <div class="m_4 mantine-Divider-root"
              data-orientation="vertical"
              role="separator"
         >
         </div>
-        <div class="m_5 mantine-InputWrapper-root mantine-TextInput-root">
+        <div class="m_5 mantine-InputWrapper-root mantine-TextInput-root"
+             style="min-width: calc(15.625rem * var(--mantine-scale));"
+        >
           <div class="c_1 m_6 mantine-Input-wrapper mantine-TextInput-wrapper"
                data-variant="default"
           >
@@ -44,7 +47,7 @@ exports[`Formpipe/PageHeader ComplexPage smoke-test 1`] = `
       </div>
     </div>
     <div class="m_1 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
     >
       <button class="mantine-focus-auto mantine-active c_5 c_3 c_6 c_7 c_8 m_8 mantine-Button-root m_9 mantine-UnstyledButton-root"
               data-variant="subtle"
@@ -110,13 +113,14 @@ exports[`Formpipe/PageHeader NewSearch smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
   <div class="m_1 mantine-Group-root"
-       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: wrap;"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
   >
     <div class="m_2 mantine-Flex-root __m__-0"
          style="gap: var(--mantine-spacing-sm); flex-direction: row;"
     >
       <h1 class="c_0 m_3 mantine-Title-root"
           data-order="1"
+          title="New search"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
         <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -127,7 +131,7 @@ exports[`Formpipe/PageHeader NewSearch smoke-test 1`] = `
         </span>
       </h1>
       <div class="m_1 mantine-Group-root"
-           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: stretch; --group-wrap: wrap;"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: stretch; --group-wrap: nowrap;"
       >
         <div class="m_4 mantine-Divider-root"
              data-orientation="vertical"
@@ -149,7 +153,7 @@ exports[`Formpipe/PageHeader NewSearch smoke-test 1`] = `
       </div>
     </div>
     <div class="m_1 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
     >
       <button class="mantine-focus-auto mantine-active c_1 c_2 c_3 c_4 c_5 m_5 mantine-Button-root m_6 mantine-UnstyledButton-root"
               data-variant="subtle"
@@ -182,18 +186,133 @@ exports[`Formpipe/PageHeader NewSearch smoke-test 1`] = `
 </div>
 `;
 
-exports[`Formpipe/PageHeader UploadFiles smoke-test 1`] = `
+exports[`Formpipe/PageHeader ReallyLongTitle smoke-test 1`] = `
 <div class="m_0 mantine-Stack-root"
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
   <div class="m_1 mantine-Group-root"
-       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: wrap;"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
   >
     <div class="m_2 mantine-Flex-root __m__-0"
          style="gap: var(--mantine-spacing-sm); flex-direction: row;"
     >
       <h1 class="c_0 m_3 mantine-Title-root"
           data-order="1"
+          title="This is a really long title that might wrap onto multiple lines depending on the screen size and it's quite annoying but we need to deal"
+          style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
+      >
+        <span>
+          This is a
+        </span>
+        <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
+          really
+        </span>
+        <span>
+          long title that might wrap onto multiple lines depending on the screen size and it's quite annoying but we need to deal
+        </span>
+      </h1>
+      <div class="m_1 mantine-Group-root"
+           style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: stretch; --group-wrap: nowrap;"
+      >
+        <div class="m_4 mantine-Divider-root"
+             data-orientation="vertical"
+             role="separator"
+        >
+        </div>
+        <div class="m_5 mantine-InputWrapper-root mantine-TextInput-root"
+             style="min-width: calc(15.625rem * var(--mantine-scale));"
+        >
+          <div class="c_1 m_6 mantine-Input-wrapper mantine-TextInput-wrapper"
+               data-variant="default"
+          >
+            <input class="c_2 c_3 c_4 m_7 mantine-Input-input mantine-TextInput-input"
+                   data-variant="default"
+                   placeholder="Search"
+                   aria-invalid="false"
+                   id="mantine-0"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="m_1 mantine-Group-root"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
+    >
+      <button class="mantine-focus-auto mantine-active c_5 c_3 c_6 c_7 c_8 m_8 mantine-Button-root m_9 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              data-size="md"
+              type="button"
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: transparent; --button-hover: var(--mantine-color-secondary-light-hover); --button-color: var(--mantine-color-secondary-light-color); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+      >
+        <span class="m_10 mantine-Button-inner">
+          <span class="c_9 m_11 mantine-Button-label">
+            Cancel
+          </span>
+        </span>
+      </button>
+      <button class="mantine-focus-auto c_5 c_3 c_6 c_7 c_8 m_8 mantine-Button-root m_9 mantine-UnstyledButton-root"
+              data-variant="filled"
+              data-size="md"
+              data-disabled="true"
+              type="button"
+              disabled
+              style="--button-height: var(--button-height-md); --button-padding-x: var(--button-padding-x-md); --button-fz: var(--mantine-font-size-md); --button-bg: var(--mantine-color-secondary-filled); --button-hover: var(--mantine-color-secondary-filled-hover); --button-color: var(--mantine-color-white); --button-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+      >
+        <span class="m_10 mantine-Button-inner">
+          <span class="c_9 m_11 mantine-Button-label">
+            Create search
+          </span>
+        </span>
+      </button>
+      <button class="mantine-focus-auto mantine-active c_10 c_3 c_6 c_7 c_8 m_12 mantine-ActionIcon-root m_9 mantine-UnstyledButton-root"
+              data-variant="subtle"
+              data-size="input-md"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="mantine-2"
+              id="mantine-1"
+              style="--ai-size: var(--ai-size-input-md); --ai-bg: transparent; --ai-hover: var(--mantine-color-secondary-light-hover); --ai-color: var(--mantine-color-secondary-light-color); --ai-bd: calc(0.0625rem * var(--mantine-scale)) solid transparent;"
+      >
+        <span class="m_13 mantine-ActionIcon-icon">
+          <svg aria-hidden="true"
+               focusable="false"
+               data-prefix="fasr"
+               data-icon="ellipsis-vertical"
+               class="svg-inline--fa fa-ellipsis-vertical "
+               role="img"
+               xmlns="http://www.w3.org/2000/svg"
+               viewbox="0 0 128 512"
+               data-testid="icon-ellipsis-vertical"
+          >
+            <path fill="currentColor"
+                  d="M24 56l80 0 0 80-80 0 0-80zm0 160l80 0 0 80-80 0 0-80zm80 160l0 80-80 0 0-80 80 0z"
+            >
+            </path>
+          </svg>
+        </span>
+      </button>
+    </div>
+  </div>
+  <p class="mantine-focus-auto m_14 mantine-Text-root">
+    This is a description that goes along with the really long title. It provides additional context and information about the page.
+  </p>
+</div>
+`;
+
+exports[`Formpipe/PageHeader UploadFiles smoke-test 1`] = `
+<div class="m_0 mantine-Stack-root"
+     style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
+>
+  <div class="m_1 mantine-Group-root"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
+  >
+    <div class="m_2 mantine-Flex-root __m__-0"
+         style="gap: var(--mantine-spacing-sm); flex-direction: row;"
+    >
+      <h1 class="c_0 m_3 mantine-Title-root"
+          data-order="1"
+          title="Upload files"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
         <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -205,7 +324,7 @@ exports[`Formpipe/PageHeader UploadFiles smoke-test 1`] = `
       </h1>
     </div>
     <div class="m_1 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
     >
     </div>
   </div>
@@ -220,13 +339,14 @@ exports[`Formpipe/PageHeader UploadFiles8 smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
   <div class="m_1 mantine-Group-root"
-       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: wrap;"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
   >
     <div class="m_2 mantine-Flex-root __m__-0"
          style="gap: var(--mantine-spacing-sm); flex-direction: row;"
     >
       <h1 class="c_0 m_3 mantine-Title-root"
           data-order="1"
+          title="Upload files (8)"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
         <span style="color: light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark));">
@@ -238,7 +358,7 @@ exports[`Formpipe/PageHeader UploadFiles8 smoke-test 1`] = `
       </h1>
     </div>
     <div class="m_1 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
     >
       <button class="mantine-focus-auto mantine-active c_1 c_2 c_3 c_4 c_5 m_4 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="outline"
@@ -349,13 +469,14 @@ exports[`Formpipe/PageHeader Welcome smoke-test 1`] = `
      style="--stack-gap: var(--mantine-spacing-md); --stack-align: stretch; --stack-justify: flex-start;"
 >
   <div class="m_1 mantine-Group-root"
-       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: wrap;"
+       style="--group-gap: var(--mantine-spacing-md); --group-align: flex-start; --group-justify: space-between; --group-wrap: nowrap;"
   >
     <div class="m_2 mantine-Flex-root __m__-0"
          style="gap: var(--mantine-spacing-sm); flex-direction: row;"
     >
       <h1 class="c_0 m_3 mantine-Title-root"
           data-order="1"
+          title="Welcome Ben, what would you like to do today?"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
         <span>
@@ -370,7 +491,7 @@ exports[`Formpipe/PageHeader Welcome smoke-test 1`] = `
       </h1>
     </div>
     <div class="m_1 mantine-Group-root"
-         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: wrap;"
+         style="--group-gap: var(--mantine-spacing-md); --group-align: center; --group-justify: flex-start; --group-wrap: nowrap;"
     >
       <button class="mantine-focus-auto mantine-active c_1 c_2 c_3 c_4 c_5 m_4 mantine-Button-root m_5 mantine-UnstyledButton-root"
               data-variant="filled"

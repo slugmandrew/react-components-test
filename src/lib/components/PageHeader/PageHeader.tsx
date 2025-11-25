@@ -60,7 +60,7 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, ri
 
   return (
     <Stack gap={"xs"}>
-      <Group justify={"space-between"} align={"flex-start"}>
+      <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         {title}
         {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={true} />}
       </Group>
@@ -88,18 +88,18 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, ri
 const DesktopLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, secondaryActions }) => {
   return (
     <Stack>
-      <Group justify={"space-between"} align={"flex-start"}>
+      <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Flex direction={"row"} gap={"sm"}>
           {title}
           {leftSection && (
-            <Group justify={"stretch"}>
+            <Group justify={"stretch"} wrap={"nowrap"}>
               <Divider orientation="vertical" />
               {leftSection}
             </Group>
           )}
         </Flex>
 
-        <Group>
+        <Group wrap={"nowrap"}>
           {rightSection}
           {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={false} />}
         </Group>

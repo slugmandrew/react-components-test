@@ -84,7 +84,7 @@ exports[`Formpipe/Cards/BaseActionCard LargeBottomText play-test 1`] = `
       </div>
     </div>
     <div class="c_5">
-      <h1 class="c_6 m_3 mantine-Title-root"
+      <h1 class="m_3 mantine-Title-root"
           data-order="1"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
@@ -105,15 +105,15 @@ exports[`Formpipe/Cards/BaseActionCard LargeTopAndBottomText play-test 1`] = `
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
     <div class="c_4">
-      <h1 class="c_5 m_3 mantine-Title-root"
+      <h1 class="m_3 mantine-Title-root"
           data-order="1"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
         Top Section
       </h1>
     </div>
-    <div class="c_6">
-      <h1 class="c_5 m_3 mantine-Title-root"
+    <div class="c_5">
+      <h1 class="m_3 mantine-Title-root"
           data-order="1"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
@@ -134,14 +134,14 @@ exports[`Formpipe/Cards/BaseActionCard LargeTopText play-test 1`] = `
        style="--stack-gap: var(--mantine-spacing-xs); --stack-align: stretch; --stack-justify: space-between; height: 100%;"
   >
     <div class="c_4">
-      <h1 class="c_5 m_3 mantine-Title-root"
+      <h1 class="m_3 mantine-Title-root"
           data-order="1"
           style="--title-fw: var(--mantine-h1-font-weight); --title-lh: var(--mantine-h1-line-height); --title-fz: var(--mantine-h1-font-size);"
       >
         Top Section
       </h1>
     </div>
-    <div class="c_6">
+    <div class="c_5">
       <div>
         Bottom Section
       </div>
