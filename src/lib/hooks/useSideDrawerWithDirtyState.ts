@@ -1,8 +1,9 @@
 import { useSideDrawer } from "./useSideDrawer"
-import { SideDrawerLocation, StateSetter, OptionalStateSetter } from "../../global/types"
+import { SideDrawerLocation } from "../../global/types"
 import { Dispatch, ReactNode, SetStateAction, useCallback, useEffect, useState } from "react"
 import { ChangeRequest, useChangeHandling } from "./useChangeHandling"
-import { useConfirmModal } from "./useConfirmModal"
+import { OptionalStateSetter, StateSetter } from "../../global/types"
+import { useConfirmModal } from "./useModal"
 
 type UseSideDrawerWithDirtyStateReturn<T> = {
   sideDrawerWithDirtyState: {
@@ -13,37 +14,53 @@ type UseSideDrawerWithDirtyStateReturn<T> = {
     isDrawerDirty: boolean
     setIsDrawerDirty: StateSetter<boolean>
   }
-  handleChangeEntity: (entity: T) => void
+  handleChangeEntity: (entity: T, additionalLogic?: () => void) => void
   handleChangeAdditionalState: (additionalState: string | null) => void
   handleChangeRequest: (change: ChangeRequest) => void
-  handleCloseSideDrawer: () => void
+  handleCloseSideDrawer: (isActiveOnDelete?: boolean) => void
   discardChangesModal: ReactNode
 }
 
-type State<T> = {
+export type DrawerState<T> = {
   state: T | undefined
   stateSetter: OptionalStateSetter<T>
+  additionalState?: AdditionalState
 }
 
 type AdditionalState = {
-  additionalState: string | null
-  additionalStateSetter: Dispatch<SetStateAction<string | null>>
+  value: string | null
+  setter: Dispatch<SetStateAction<string | null>>
 }
 
 /**
- * Document what the hook is and what it's for here...
  * @param sideDrawerName - The name of the side drawer. This should be identical to the 'name' prop of the SideDrawer component.
  * @param region - The location of the side drawer, where it belongs in the page.
- * @param state - Define with page state & state setter if handling side drawer behaviour with dirty form state & switching between page entities within the page.
+ * @param state - Define with page state & state setter. Optionally include additionalState if you also need to consider switching between components like Tabs, Segmented Controls etc.
  * @param keyProp - The discriminating key within the page state to compare against in the handleChangeEntity function.
- * @param additionalState - Optional. Define with additional state & state setter if your page usages any additional state, where changing it could blow away form changes within the side drawer. (E.G tabs, segmentedControls etc.).
+ *
+ * @returns An object with the following properties:
+ * - 'sideDrawerWithDirtyState': An object containing properties which control the behaviour of the side drawer:
+ *    - opened - Whether the drawer is open or not.
+ *    - open - Function to open the drawer.
+ *    - close - Function to close the drawer.
+ *    - toggle - Function to toggle the drawer opened/closed.
+ *    - isDrawerDirty - Whether the form inside the drawer is dirty or not.
+ *    - setIsDrawerDirty - Function to set isDrawerDirty.
+ * - handleChangeEntity - The function to be called in page when switching between entities. E.G. In the onClick handler of an ActionCard component to switch between Key Definitions. Requires one param:
+ *    - entity - The entity or data to be the new piece of state. E.G. A Key Definition (Keep) or Security Role (Manage).
+ * - handleChangeAdditionalState - The function to be called in page when switching to a different, local view. E.G In the onClick/onChange handler of a Tab / Segmented Control component. Requires one param:
+ *    - newState - The string value to be the new piece of additional state. E.G The name of a Tab or Segmented Control.
+ * - handleChangeRequest - The callback function or 'change' you want to execute. Call this when navigating away from something in the page such as a Tab, Segmented Control, Action Card etc.
+ *    - NB. This is called inside the 'handleChangeEntity' function and should not be called individually. Only use this if you are not using the 'handleChangeEntity' function and need to define a custom one.
+ * - handleCloseSideDrawer - The function to handle closing of side drawer when internal form is dirty. E.G. in the onClose of the side drawer when clicking the 'X' corner button, or in the 'onCancel' when clicking the cancel button in the footer of the drawer. Takes one optional param:
+ *    - isActiveOnDelete - Pass this boolean as true when calling the close function from a delete handler/function.
+ * - discardChangeModal - The 'Are you sure?' Confirmation Modal to be consumed inside the page. Will render if there is a requestedChange set via the 'handleChangeEntity' function.
  */
 export const useSideDrawerWithDirtyState = <T, K extends keyof T>(
   sideDrawerName: string,
   region: SideDrawerLocation,
-  state?: State<T>,
+  state: DrawerState<T>,
   keyProp?: K | undefined,
-  additionalState?: AdditionalState,
 ): UseSideDrawerWithDirtyStateReturn<T> => {
   const { opened, open, close, toggle } = useSideDrawer(sideDrawerName, region)
   const [isDrawerDirty, setIsDrawerDirty] = useState<boolean>(false)
@@ -53,16 +70,22 @@ export const useSideDrawerWithDirtyState = <T, K extends keyof T>(
   // convenience hook for packaging up the ConfirmationModal nicely
   const { confirm, confirmModal: discardChangesModal } = useConfirmModal()
 
+  // if I initialise a store here and add isDrawerDirty to it, requestedChange & handleChangeRequest, that should enable us to use them with the same obj ref and not have to prop drill what we need to forms that are nested several layers down.
+  // It also then doesn't change the original implementation of useChangeHandling, ensuring it can still be used as a standalone hook.
+
   /**
    * Custom function to handle the changing of currently selected entity in the page. Call this function in the component that contains the mapped entity, E.g.
    *      {keyDefinitions.map((keyDef) => <ActionCard onClick={() => handleChangeEntity(keyDef)} />)}
    * @param entity - The data you want to become the newly selected state in the page
    */
   const handleChangeEntity = useCallback(
-    (entity: T) => {
+    (entity: T, additionalLogic?: () => void) => {
       if (state?.state && keyProp && entity[keyProp] !== state?.state[keyProp]) {
         handleChangeRequest(() => {
           state?.stateSetter(entity)
+          additionalLogic ? additionalLogic() : null
+          // optional additional logic here? Ability to execute this might eliminate the need to return handleChangeRequest and have user define a custom handleChangeEntity func?
+          // That said, passing that additional logic in as a separate param might make things more confusing than just having it flow more naturally/readable in a custom defined func.
           if (!opened) open()
         })
       } else if (!state?.state) {
@@ -84,29 +107,39 @@ export const useSideDrawerWithDirtyState = <T, K extends keyof T>(
    */
   const handleChangeAdditionalState = useCallback(
     (newState: string | null) => {
-      if (newState !== additionalState?.additionalState) {
+      if (newState !== state?.additionalState?.value) {
         handleChangeRequest(() => {
-          additionalState?.additionalStateSetter(newState)
+          state?.additionalState?.setter(newState)
           state?.stateSetter(undefined)
           close()
         })
       }
     },
-    [additionalState, close, handleChangeRequest, state],
+    [close, handleChangeRequest, state],
   )
 
   /**
    * Custom close function to handle closing of side drawer when internal form is dirty in onClose/onCancel function calls.
    */
-  const handleCloseSideDrawer = useCallback(() => {
-    handleChangeRequest(() => {
-      state?.stateSetter(undefined)
-      setIsDrawerDirty(false)
-      close()
-    })
-  }, [close, handleChangeRequest, state])
+  const handleCloseSideDrawer = useCallback(
+    (isActiveOnDelete?: boolean) => {
+      const resetAndClose = () => {
+        state?.stateSetter(undefined)
+        setIsDrawerDirty(false)
+        close()
+      }
+      if (isActiveOnDelete) {
+        resetAndClose()
+      } else {
+        handleChangeRequest(resetAndClose)
+      }
+    },
+    [close, handleChangeRequest, state],
+  )
 
-  // variables/functions for side drawer control & clarity
+  /**
+   * Variables/functions for side drawer control & clarity
+   */
   const sideDrawerWithDirtyState = {
     opened: opened,
     open: open,
@@ -118,10 +151,10 @@ export const useSideDrawerWithDirtyState = <T, K extends keyof T>(
 
   return {
     sideDrawerWithDirtyState,
+    handleChangeEntity,
     handleChangeAdditionalState,
     handleChangeRequest,
     handleCloseSideDrawer,
-    handleChangeEntity,
     discardChangesModal,
   }
 }

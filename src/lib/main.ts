@@ -38,7 +38,7 @@ export { Title } from "./components/Title/Title"
 export { UserCard } from "./components/UserCard/UserCard"
 
 // Hooks
-export { useConfirmModal } from "./hooks/useConfirmModal"
+export { useConfirmModal } from "./hooks/useModal"
 export { useGlobalStore } from "./hooks/useGlobalStore"
 export { useToast } from "./hooks/useToast"
 export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpandedStorage"
