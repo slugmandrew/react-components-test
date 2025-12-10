@@ -9,7 +9,7 @@ export type UseChangeHandlingReturn = {
   cancelChange: () => void
 }
 
-export const useChangeHandling = (isDrawerDirty: boolean): UseChangeHandlingReturn => {
+export const useChangeHandling = (isDirty: boolean): UseChangeHandlingReturn => {
   const [requestedChange, setRequestedChange] = useState<ChangeRequest | null>(null)
 
   /**
@@ -17,13 +17,13 @@ export const useChangeHandling = (isDrawerDirty: boolean): UseChangeHandlingRetu
    */
   const handleChangeRequest = useCallback(
     (change: ChangeRequest) => {
-      if (isDrawerDirty) {
+      if (isDirty) {
         setRequestedChange(() => change)
       } else {
         change()
       }
     },
-    [isDrawerDirty, setRequestedChange],
+    [isDirty, setRequestedChange],
   )
 
   /**

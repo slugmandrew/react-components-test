@@ -149,6 +149,10 @@ export const useSideDrawerWithDirtyState = <T, K extends keyof T>(
     setIsDrawerDirty: setIsDrawerDirty,
   }
 
+  const changeRequest = {
+    handleChangeRequest: handleChangeRequest,
+  }
+
   return {
     sideDrawerWithDirtyState,
     handleChangeEntity,
