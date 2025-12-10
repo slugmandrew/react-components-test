@@ -14,7 +14,7 @@ type UseSideDrawerWithDirtyStateReturn<T> = {
     isDrawerDirty: boolean
     setIsDrawerDirty: StateSetter<boolean>
   }
-  handleChangeEntity: (entity: T, additionalLogic?: () => void) => void
+  handleChangeEntity: (entity: T | undefined, additionalLogic?: () => void) => void
   handleChangeAdditionalState: (additionalState: string | null) => void
   handleChangeRequest: (change: ChangeRequest) => void
   handleCloseSideDrawer: (isActiveOnDelete?: boolean) => void
@@ -48,6 +48,7 @@ type AdditionalState = {
  *    - setIsDrawerDirty - Function to set isDrawerDirty.
  * - handleChangeEntity - The function to be called in page when switching between entities. E.G. In the onClick handler of an ActionCard component to switch between Key Definitions. Requires one param:
  *    - entity - The entity or data to be the new piece of state. E.G. A Key Definition (Keep) or Security Role (Manage).
+ *    - ifUndefined - Additional logic to be executed if entity passed is undefined. (Note to self: naming convention could be better here).
  * - handleChangeAdditionalState - The function to be called in page when switching to a different, local view. E.G In the onClick/onChange handler of a Tab / Segmented Control component. Requires one param:
  *    - newState - The string value to be the new piece of additional state. E.G The name of a Tab or Segmented Control.
  * - handleChangeRequest - The callback function or 'change' you want to execute. Call this when navigating away from something in the page such as a Tab, Segmented Control, Action Card etc.
@@ -79,11 +80,14 @@ export const useSideDrawerWithDirtyState = <T, K extends keyof T>(
    * @param entity - The data you want to become the newly selected state in the page
    */
   const handleChangeEntity = useCallback(
-    (entity: T, additionalLogic?: () => void) => {
-      if (state?.state && keyProp && entity[keyProp] !== state?.state[keyProp]) {
+    (entity: T | undefined, ifUndefined?: () => void) => {
+      if (!entity && ifUndefined) {
+        handleChangeRequest(() => {
+          ifUndefined()
+        })
+      } else if (entity && state?.state && keyProp && entity[keyProp] !== state?.state[keyProp]) {
         handleChangeRequest(() => {
           state?.stateSetter(entity)
-          additionalLogic ? additionalLogic() : null
           // optional additional logic here? Ability to execute this might eliminate the need to return handleChangeRequest and have user define a custom handleChangeEntity func?
           // That said, passing that additional logic in as a separate param might make things more confusing than just having it flow more naturally/readable in a custom defined func.
           if (!opened) open()
