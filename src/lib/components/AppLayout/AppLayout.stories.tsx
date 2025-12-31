@@ -270,7 +270,7 @@ const MockPage: FC = () => {
     <Stack>
       <PageHeader
         title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
-        leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />, ,]}
+        leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />]}
         rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
         secondaryActions={[
           { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
