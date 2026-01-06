@@ -73,23 +73,11 @@ export const useSideDrawerWithDirtyState = <T, A>(
   // convenience hook for packaging up the ConfirmationModal nicely
   const { confirm, confirmModal: discardChangesModal } = useConfirmModal()
 
-  // if I initialise a store here and add isDrawerDirty to it, requestedChange & handleChangeRequest, that should enable us to use them with the same obj ref and not have to prop drill what we need to forms that are nested several layers down.
-  // It also then doesn't change the original implementation of useChangeHandling, ensuring it can still be used as a standalone hook.
-
-  /**
-   * Custom function to handle the changing of currently selected entity in the page. Call this function in the component that contains the mapped entity, E.g.
-   *      {keyDefinitions.map((keyDef) => <ActionCard onClick={() => handleChangeEntity(keyDef)} />)}
-   * @param entity - The data you want to become the newly selected state in the page
-   */
-  // TODO: ifEntityUndefinedCallback param left in here temporarily as a reminder of this implementation path while developing.
-  // TODO: Moving forward without it for now for simplicity
   const handleChangeEntity = useCallback(
-    (entity: T | undefined, changeAssertion: boolean, ifEntityUndefinedCallback?: () => void) => {
+    (entity: T | undefined, changeAssertion: boolean) => {
       if (changeAssertion) {
         handleChangeRequest(() => {
           state?.stateSetter(entity)
-          // TODO: optional additional logic here? Ability to execute this might eliminate the need to return handleChangeRequest and have user define a custom handleChangeEntity func?
-          // That said, passing that additional logic in as a separate param might make things more confusing than just having it flow more naturally/readable in a custom defined func.
           if (!opened) open()
         })
       } else if (!state?.state) {
@@ -102,7 +90,7 @@ export const useSideDrawerWithDirtyState = <T, A>(
 
   useEffect(() => {
     if (requestedChange) {
-      confirm("You have unsaved changes to a key definition. Please either save them or click Confirm to discard them.", confirmChange, cancelChange)
+      confirm("You have unsaved changes. Please save them or click Confirm to discard them.", confirmChange, cancelChange)
     }
   }, [cancelChange, confirm, confirmChange, requestedChange])
 
@@ -151,10 +139,6 @@ export const useSideDrawerWithDirtyState = <T, A>(
     toggle: toggle,
     isDrawerDirty: isDrawerDirty,
     setIsDrawerDirty: setIsDrawerDirty,
-  }
-
-  const changeRequest = {
-    handleChangeRequest: handleChangeRequest,
   }
 
   return {
