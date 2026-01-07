@@ -29,6 +29,8 @@ export default defineConfig({
         "@mantine/form",
         "@mantine/hooks",
         "@mantine/notifications",
+        // Playwright
+        "@playwright/test",
       ],
       // Generate entry points for each component, allowing consumers to import only what they need
       input: Object.fromEntries(
