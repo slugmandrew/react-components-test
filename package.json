@@ -18,9 +18,9 @@
       "require": "./dist/lib/main.cjs.js"
     },
     "./testing": {
-      "types": "./dist/lib/testing/main.d.ts",
-      "import": "./dist/lib/testing/main.es.js",
-      "require": "./dist/lib/testing/main.cjs.js"
+      "types": "./dist/lib/testing.d.ts",
+      "import": "./dist/lib/testing.es.js",
+      "require": "./dist/lib/testing.cjs.js"
     },
     "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
     "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
@@ -54,7 +54,9 @@
     "test-storybook:update": "test-storybook --updateSnapshot",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "playwright-install": "playwright install"
+    "playwright-install": "playwright install",
+    "playwright-test": "playwright test",
+    "playwright-test-ui": "playwright test --ui"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.1.1",
