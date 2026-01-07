@@ -8,9 +8,13 @@ import tsconfigPaths from "vite-tsconfig-paths"
 
 export default defineConfig({
   plugins: [react(), dts({ include: ["src/lib", "src/global"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
+  optimizeDeps: { exclude: ["@playwright/test"] },
   build: {
     lib: {
-      entry: resolve(__dirname, "src/lib/main.ts"),
+      entry: {
+        main: resolve(__dirname, "src/lib/main.ts"),
+        testing: resolve(__dirname, "src/lib/testing.ts"),
+      },
       name: "FormpipeComponents",
       formats: ["es", "cjs"],
     },
