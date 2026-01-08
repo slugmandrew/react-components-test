@@ -21,7 +21,7 @@ export class BaseCardObj extends WrappedLocator {
     await this.root.click()
   }
 
-  public triggerSecondaryAction = async (label: string) => {
+  triggerSecondaryAction = async (label: string) => {
     await this.root.hover()
     await this.SecondaryActions.click({ force: true })
     const menu = this.page.getByRole("menu")

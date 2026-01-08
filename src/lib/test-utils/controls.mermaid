@@ -67,7 +67,7 @@ classDiagram
     class SelectObj {
         +constructor(page: Page, trigger: Locator)
     }
-    class AccordionSelectObj
+    class QueueSelectObj
     class MultiSelectObj {
         -clearButton : Locator
         -pills : Locator
@@ -87,5 +87,5 @@ classDiagram
 %% Selects
     WrappedLocator *-- BaseSelectObj
     BaseSelectObj *-- SelectObj
-    BaseSelectObj *-- AccordionSelectObj
+    BaseSelectObj *-- QueueSelectObj
     BaseSelectObj *-- MultiSelectObj

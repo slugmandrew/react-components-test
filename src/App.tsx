@@ -9,24 +9,28 @@ import { Router } from "./Router"
  */
 const sidebarItems: FormpipeSidebarItem[] = [
   {
-    label: "Formpipe Components",
-    path: Routes.FormpipeComponents,
-    icon: "shapes",
-  },
-  {
-    label: "Mantine Components",
-    path: Routes.MantineComponents,
-    icon: "boxes-stacked",
+    label: "Playwright Showcase",
+    path: Routes.PlaywrightShowcase.Main,
+    icon: "list-ul",
+    subItems: [
+      {
+        label: "ActionCard",
+        path: `${Routes.PlaywrightShowcase.ActionCard}`,
+      },
+      {
+        label: "UserCard",
+        path: `${Routes.PlaywrightShowcase.UserCard}`,
+      },
+      {
+        label: "Modal",
+        path: `${Routes.PlaywrightShowcase.Modal}`,
+      },
+    ],
   },
   {
     label: "Notifications System",
     path: Routes.NotificationsSystem,
     icon: "bell",
-  },
-  {
-    label: "System Settings",
-    path: "-",
-    icon: "gears",
   },
 ]
 
@@ -41,12 +45,24 @@ function App() {
         <Header<LinkProps>
           LinkComponent={Link}
           linkPropName={"href"}
-          logoLinkPath={Routes.FormpipeComponents}
-          title={"Formpipe.components"}
+          logoLinkPath={Routes.Home}
+          title={"Shared Components"}
           rightSection={[<ColorSchemeToggle />, <NotificationDrawer />, <AppSwitcher />, <AccountDrawer />]}
         />
       }
-      sidebar={<Sidebar<LinkProps> LinkComponent={Link} linkPropName={"href"} activePath={location} items={sidebarItems} />}>
+      sidebar={
+        <Sidebar<LinkProps>
+          LinkComponent={Link}
+          linkPropName={"href"}
+          activePath={location}
+          items={sidebarItems}
+          bottomLinkItem={{
+            label: "Settings",
+            path: Routes.Settings,
+            icon: "gear-complex",
+          }}
+        />
+      }>
       <Router />
     </AppLayout>
   )

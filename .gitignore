@@ -21,3 +21,8 @@
 
 # Rollup visualiser output
 stats.html
+
+
+# Playwright test output
+/test-results/
+/playwright-report/
