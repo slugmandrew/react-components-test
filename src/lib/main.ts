@@ -45,7 +45,6 @@ export { useToast } from "./hooks/useToast"
 export { useDesktopSidebarExpandedStorage } from "./hooks/useDesktopSidebarExpandedStorage"
 export { useSideDrawer } from "./hooks/useSideDrawer"
 export { useSideDrawerWithDirtyState } from "./hooks/useSideDrawerWithDirtyState"
-export type { DrawerState } from "./hooks/useSideDrawerWithDirtyState"
 export { useChangeHandling } from "./hooks/useChangeHandling"
 export { useLockBodyScroll } from "./hooks/useLockBodyScroll"
 export { useIsMobile } from "./hooks/useIsMobile"
@@ -54,3 +53,5 @@ export { useIsWidescreen } from "./hooks/useIsWidescreen"
 
 // Types
 export * from "../global/types"
+export type { DrawerState } from "./hooks/useSideDrawerWithDirtyState"
+export type { UseChangeHandlingReturn } from "./hooks/useChangeHandling"
