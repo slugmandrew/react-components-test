@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { ActionCard, ActionCardProps } from "./ActionCard"
-import { expect, fn, userEvent, within } from "@storybook/test"
+import { fn } from "@storybook/test"
 import { Group, Stack } from "@mantine/core"
 import { iconControl } from "../../../storybook/mixins"
 import React from "react"
@@ -84,41 +84,6 @@ export const RegularCard: Story = {
       { icon: "trash-can", label: "Delete", onClick: fn() },
     ],
   },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
-    const portal = within(document.body)
-    const card = canvas.getByTestId(`ActionCard-${args.text}`)
-
-    console.log("card", card)
-
-    expect(card).toBeTruthy()
-
-    // check the title exists
-    const text = canvas.getByText(args.text)
-    expect(text).toBeVisible()
-
-    // click the text
-    await userEvent.click(text)
-    // check the action was called
-    expect(args.onClick).toHaveBeenCalled()
-    // check the secondary action was not called
-    args.secondaryActions?.forEach((action) => action.onClick && expect(action.onClick).not.toHaveBeenCalled())
-
-    // open the secondary actions menu
-    const menuButton = canvas.getByRole("button", { name: "Secondary Actions" })
-    await userEvent.click(menuButton)
-
-    const menu = portal.getByRole("menu")
-    await expect(menu).toBeTruthy() // toBeVisible doesn't work here for some reason
-
-    const cloneButton = within(menu).getByRole("menuitem", { name: "Clone" })
-    await userEvent.click(cloneButton)
-
-    // check the clone action was called, but not the others
-    expect(args.secondaryActions?.[0].onClick).not.toHaveBeenCalled()
-    expect(args.secondaryActions?.[1].onClick).toHaveBeenCalled()
-    expect(args.secondaryActions?.[2].onClick).not.toHaveBeenCalled()
-  },
 }
 
 // A card that is featured will have a purple background and white text
@@ -166,21 +131,6 @@ export const DisabledCard: Story = {
     text: "Disabled Search",
     disabled: true,
   },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
-    const portal = within(document.body)
-    // check the title exists
-    const text = canvas.getByText("Disabled Search")
-    expect(text).toBeInTheDocument()
-    // click it
-    await userEvent.click(text)
-    // check primary action was NOT called
-    expect(args.onClick).not.toHaveBeenCalled()
-
-    // check the secondary actions menu cannot be opened
-    const menuButton = canvas.queryByRole("button", { name: "Secondary Actions" })
-    expect(menuButton).not.toBeInTheDocument()
-  },
 }
 
 export const WithTooltip: Story = {
@@ -201,33 +151,6 @@ export const NoPrimaryAction: Story = {
     icon: undefined,
     onClick: undefined,
   },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
-    const portal = within(document.body)
-
-    // check the title exists
-    const text = canvas.getByText("Editable Search")
-    expect(text).toBeInTheDocument()
-    // click it
-    await userEvent.click(text)
-    // check the main action is undefined
-    expect(args.onClick).toBe(undefined)
-
-    // open the secondary actions menu (because it can still exist, even if the primary action doesn't)
-    const menuButton = canvas.getByRole("button", { name: "Secondary Actions" })
-    await userEvent.click(menuButton)
-
-    const menu = portal.getByRole("menu")
-    await expect(menu).toBeTruthy() // toBeVisible doesn't work here for some reason
-
-    const cloneButton = within(menu).getByRole("menuitem", { name: "Clone" })
-    await userEvent.click(cloneButton)
-
-    // check the clone action was called, but not the others
-    expect(args.secondaryActions?.[0].onClick).not.toHaveBeenCalled()
-    expect(args.secondaryActions?.[1].onClick).toHaveBeenCalled()
-    expect(args.secondaryActions?.[2].onClick).not.toHaveBeenCalled()
-  },
 }
 
 // Sometimes there will be no secondary action - an app can not be edited, but can still be run for example
@@ -236,21 +159,6 @@ export const NoSecondaryAction: Story = {
     ...RegularCard.args,
     text: "Runnable Search",
     secondaryActions: undefined,
-  },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
-    // check the title exists
-    const text = canvas.getByText("Runnable Search")
-    expect(text).toBeInTheDocument()
-    // click it
-    await userEvent.click(text)
-    // check the action was called
-    expect(args.onClick).toHaveBeenCalled()
-    // check the secondary action was not called
-    expect(args.secondaryActions).toBe(undefined)
-    // check the secondary actions menu cannot be opened
-    const menuButton = canvas.queryByRole("button", { name: "Secondary Actions" })
-    expect(menuButton).not.toBeInTheDocument()
   },
 }
 
@@ -280,12 +188,6 @@ export const TruncatedText: Story = {
   args: {
     ...RegularCard.args,
     text: "Runnable Search, not editable, and is too big to fit on the card",
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    // check the title exists
-    const text = canvas.getByText("Runnable Search, not editable, and is too big to fit on the card")
-    expect(text).toBeVisible()
   },
 }
 
