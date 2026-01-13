@@ -12,18 +12,33 @@ export const ActionCardPage: FC = () => {
     <Stack>
       <Title>ActionCard Showcase</Title>
       <CardGrid>
-        <ActionCard text="Action Card 1" secondaryText="This is the first action card." onClick={() => alert("Action Card 1 clicked!")} icon={"star"} />
+        <ActionCard text="Action Card 1" secondaryText="This is the first action card." onClick={() => toast("Action Card 1 clicked!")} icon={"star"} />
         <ActionCard
           text="Action Card 2"
           secondaryText="This is the second action card."
-          onClick={() => alert("Action Card 2 clicked!")}
+          onClick={() => toast("Action Card 2 clicked!")}
           icon={"star"}
           secondaryActions={[
-            { label: "Secondary Action 1", onClick: () => toast("Secondary Action 1 clicked!") },
-            { label: "Secondary Action 2", onClick: () => toast("Secondary Action 2 clicked!") },
+            { icon: "bell", label: "Secondary Action 1", onClick: () => toast("Secondary Action 1 clicked!") },
+            { icon: "bell", label: "Secondary Action 2", onClick: () => toast("Secondary Action 2 clicked!") },
           ]}
         />
-        <ActionCard text="Action Card 3" secondaryText="This is the third action card." onClick={() => alert("Action Card 3 clicked!")} icon={"star"} />
+        <ActionCard
+          text="Action Card 3"
+          secondaryText="This is the third action card."
+          onClick={() => toast("Action Card 3 clicked!")}
+          icon={"star"}
+          disabled
+        />
+        <ActionCard
+          text="Action Card 4"
+          secondaryText="This is the fourth action card."
+          icon={"star"}
+          secondaryActions={[
+            { icon: "bell", label: "Secondary Action 1", onClick: () => toast("Secondary Action 1 clicked!") },
+            { icon: "bell", label: "Secondary Action 2", onClick: () => toast("Secondary Action 2 clicked!") },
+          ]}
+        />
       </CardGrid>
     </Stack>
   )

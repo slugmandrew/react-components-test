@@ -29,14 +29,24 @@ export class BasePageObj {
   async expectToast(message: string) {
     const toast = this.page.getByRole("alert")
     await expect(toast.filter({ hasText: message })).toBeVisible()
+    return toast
   }
 
   /**
-   * Checks for toast with specific message and dismiss it
+   * Checks that no toast is visible on the screen.
+   * Ensure all toasts have been dismissed before calling this method.
+   */
+  async expectNoToast() {
+    const toast = this.page.getByRole("alert")
+    await expect(toast).toHaveCount(0)
+  }
+
+  /**
+   * Checks for toast with specific message and dismiss it.
+   * Fails the test if the toast is not found.
    */
   async dismissToast(message: string) {
-    const toast = this.page.getByRole("alert").filter({ hasText: message })
-    const isVisible = await toast.getByRole("button").isVisible()
-    isVisible ? await toast.getByRole("button").click() : await toast.click()
+    const toast = await this.expectToast(message)
+    await toast.getByRole("button").click()
   }
 }

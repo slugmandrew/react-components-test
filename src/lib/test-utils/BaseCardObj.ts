@@ -13,8 +13,38 @@ export class BaseCardObj extends WrappedLocator {
     this.SecondaryActions = this.root.getByLabel("Secondary Actions")
   }
 
-  isEnabled = async (): Promise<boolean> => {
-    return await this.root.isEnabled()
+  /**
+   * Checks if the card is enabled. Note we check here for a "data-disabled" attribute,
+   * as Playwright's isEnabled() does not cover how mantine cards handle disabled state.
+   * @param enabled - whether the card is expected to be enabled
+   * @see https://playwright.dev/docs/api/class-locator#locator-is-enabled
+   * @see https://playwright.dev/docs/actionability#enabled
+   * @see expectDisabled
+   */
+  expectEnabled = async (enabled: boolean = true): Promise<void> => {
+    enabled
+      ? await expect(this.root, `${this.name} data-disabled not to be 'true'`).not.toHaveAttribute("data-disabled", "true")
+      : await expect(this.root, `${this.name} data-disabled to be 'true'`).toHaveAttribute("data-disabled", "true")
+  }
+
+  expectDisabled = async (): Promise<void> => {
+    await this.expectEnabled(false)
+  }
+
+  /**
+   * Checks if the card is clickable, i.e. has role="button". Unclickable cards may still be enabled,
+   * as they can have secondary actions, or be used for display only.
+   * @param clickable - whether the card is expected to be clickable
+   * @see expectNotClickable
+   */
+  expectClickable = async (clickable: boolean = true): Promise<void> => {
+    clickable
+      ? await expect(this.root, `${this.name} should be clickable`).toHaveAttribute("role", "button")
+      : await expect(this.root, `${this.name} should not be clickable`).not.toHaveAttribute("role", "button")
+  }
+
+  expectNotClickable = async (): Promise<void> => {
+    await this.expectClickable(false)
   }
 
   click = async () => {

@@ -60,6 +60,7 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
         // only set type when it's actually a button
         component={clickable ? "button" : "section"}
         type={clickable ? "button" : undefined}
+        role={clickable ? "button" : undefined}
         mod={{ clickable, modified, active, featured, disabled }}
         classNames={mergeClassMaps(baseClasses, classes || {})}
         onClick={!disabled ? onClick : undefined}

@@ -6,8 +6,8 @@ export class UserCardObj extends BaseCardObj {
     super(page, root, "UserCard")
   }
 
-  public static getByText(page: Page, username: string) {
-    const root = page.getByRole("button", { name: username, exact: true })
+  public static getByUsername(page: Page, username: string) {
+    const root = page.getByTestId(`UserCard-${username}`)
     return new UserCardObj(page, root)
   }
 
