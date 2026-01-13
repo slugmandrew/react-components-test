@@ -9,6 +9,9 @@ import tsconfigPaths from "vite-tsconfig-paths"
 export default defineConfig({
   plugins: [react(), dts({ include: ["src/lib", "src/global"], exclude: ["**/*.stories.*"], outDir: "dist" }), tsconfigPaths()],
   optimizeDeps: { exclude: ["@playwright/test"] },
+  server: {
+    port: 5173,
+  },
   build: {
     lib: {
       entry: {
