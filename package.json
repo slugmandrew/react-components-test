@@ -17,6 +17,11 @@
       "import": "./dist/lib/main.es.js",
       "require": "./dist/lib/main.cjs.js"
     },
+    "./testing": {
+      "types": "./dist/lib/testing.d.ts",
+      "import": "./dist/lib/testing.es.js",
+      "require": "./dist/lib/testing.cjs.js"
+    },
     "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
     "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
     "./AppSwitcher.css": "./dist/lib/components/AppSwitcher/AppSwitcher.css",
@@ -49,7 +54,9 @@
     "test-storybook:update": "test-storybook --updateSnapshot",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "playwright-install": "playwright install"
+    "playwright-install": "playwright install",
+    "playwright-test": "playwright test",
+    "playwright-test-ui": "playwright test --ui"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.1.1",
@@ -82,6 +89,7 @@
     "@mantine/form": "7.16.2",
     "@mantine/hooks": "7.16.2",
     "@mantine/notifications": "7.16.2",
+    "@playwright/test": "^1.57.0",
     "dayjs": "1.11.12",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -89,7 +97,7 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
-    "@playwright/test": "^1.41.2",
+    "@playwright/test": "^1.57.0",
     "@storybook/addon-essentials": "^8.2.2",
     "@storybook/addon-interactions": "^8.2.2",
     "@storybook/addon-links": "^8.1.1",
