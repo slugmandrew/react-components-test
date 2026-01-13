@@ -5,6 +5,7 @@ exports[`Formpipe/Cards/BaseCard Active smoke-test 1`] = `
         data-clickable="true"
         data-active="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   The active prop shows a different border to indicate selection.
@@ -126,6 +127,7 @@ exports[`Formpipe/Cards/BaseCard Default smoke-test 1`] = `
 <button class="c_0 c_1 c_2 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   The base card starts with width at 100%, which we can override in child cards.
@@ -212,6 +214,7 @@ exports[`Formpipe/Cards/BaseCard Featured smoke-test 1`] = `
         data-clickable="true"
         data-featured="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   ... unless it's a featured card, as these are just for calls-to-action.
@@ -226,6 +229,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis1 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     The card will flex between 5 and 15 rem.
@@ -262,6 +266,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis1 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     The card will flex between 5 and 15 rem.
@@ -298,6 +303,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis1 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     The card will flex between 5 and 15 rem.
@@ -334,6 +340,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis1 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     The card will flex between 5 and 15 rem.
@@ -370,6 +377,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis1 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     The card will flex between 5 and 15 rem.
@@ -414,6 +422,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis2 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -452,6 +461,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis2 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -490,6 +500,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis2 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -528,6 +539,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis2 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -566,6 +578,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis2 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -612,6 +625,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis3 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -650,6 +664,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis3 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -688,6 +703,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis3 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -726,6 +742,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis3 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -764,6 +781,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis3 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -810,6 +828,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis4 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -848,6 +867,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis4 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -886,6 +906,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis4 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -924,6 +945,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis4 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -962,6 +984,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasis4 smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -1005,6 +1028,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasisSimpleGrid smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -1043,6 +1067,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasisSimpleGrid smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -1081,6 +1106,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasisSimpleGrid smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -1119,6 +1145,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasisSimpleGrid smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -1157,6 +1184,7 @@ exports[`Formpipe/Cards/BaseCard FlexBasisSimpleGrid smoke-test 1`] = `
   <button class="c_0 c_1 c_2 c_3 m_1 mantine-Card-root m_2 mantine-Paper-root"
           data-clickable="true"
           type="button"
+          role="button"
           style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
   >
     <div>
@@ -1200,6 +1228,7 @@ exports[`Formpipe/Cards/BaseCard Modified smoke-test 1`] = `
         data-clickable="true"
         data-modified="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   When something is being / has been edited, the modified prop shows a nice glow effect.
@@ -1241,6 +1270,7 @@ exports[`Formpipe/Cards/BaseCard ModifiedAndActive smoke-test 1`] = `
         data-modified="true"
         data-active="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   The modified and active props can be combined, so active should take precedence.
@@ -1448,6 +1478,7 @@ exports[`Formpipe/Cards/BaseCard Square smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   This card has a fixed width and height, because we passed in a custom CSS module, which is merged with the base one.
