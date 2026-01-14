@@ -1,0 +1,35 @@
+import { FC } from "react"
+import { Title } from "components/Title/Title"
+import { CardGrid } from "components/CardGrid/CardGrid"
+import { UserCard } from "components/UserCard/UserCard"
+import { Stack } from "@mantine/core"
+import { useSimpleToast } from "../../hooks/UseSimpleToast"
+
+export const UserCardPage: FC = () => {
+  const toast = useSimpleToast()
+
+  return (
+    <Stack>
+      <Title>UserCard Showcase</Title>
+      <CardGrid>
+        <UserCard username="user-one" onClick={() => toast("User Card 1 clicked!")} />
+        <UserCard
+          username="user-two"
+          onClick={() => toast("User Card 2 clicked!")}
+          secondaryActions={[
+            { icon: "bell", label: "User Action 1", onClick: () => toast("User Action 1 clicked!") },
+            { icon: "calendar", label: "User Action 2", onClick: () => toast("User Action 2 clicked!") },
+          ]}
+        />
+        <UserCard username="user-three" onClick={() => toast("User Card 3 clicked!")} disabled />
+        <UserCard
+          username="user-four"
+          secondaryActions={[
+            { icon: "bell", label: "User Action 1", onClick: () => toast("User Action 1 clicked!") },
+            { icon: "calendar", label: "User Action 2", onClick: () => toast("User Action 2 clicked!") },
+          ]}
+        />
+      </CardGrid>
+    </Stack>
+  )
+}

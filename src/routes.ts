@@ -1,6 +1,11 @@
 export const Routes = {
   Home: "/",
-  FormpipeComponents: "/formpipe-components",
-  MantineComponents: "/mantine-components",
+  PlaywrightShowcase: {
+    Main: "/playwright-showcase",
+    ActionCard: "/playwright-showcase/action-card",
+    UserCard: "/playwright-showcase/user-card",
+    Modal: "/playwright-showcase/modal",
+  },
   NotificationsSystem: "/notifications-system",
+  Settings: "/settings",
 }

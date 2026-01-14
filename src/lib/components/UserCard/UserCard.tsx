@@ -31,7 +31,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
   // Assign unique ids for the label and value for accessibility
   const labelId = `user-label-${kebabCase(name)}-${autoId}`
   return (
-    <BaseCard key={username} onClick={onClick} classes={classes} aria-labelledby={labelId} {...rest}>
+    <BaseCard key={username} onClick={onClick} classes={classes} aria-labelledby={labelId} {...rest} data-testid={`UserCard-${username}`}>
       <Stack h={"100%"} justify={"space-between"}>
         <Stack align={"stretch"} gap={"sm"}>
           <Group justify={"flex-end"}>

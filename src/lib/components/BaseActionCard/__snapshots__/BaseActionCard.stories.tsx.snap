@@ -4,6 +4,7 @@ exports[`Formpipe/Cards/BaseActionCard ClickableWithTooltip smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -50,6 +51,7 @@ exports[`Formpipe/Cards/BaseActionCard FeaturedCard smoke-test 1`] = `
         data-clickable="true"
         data-featured="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -73,6 +75,7 @@ exports[`Formpipe/Cards/BaseActionCard LargeBottomText play-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -99,6 +102,7 @@ exports[`Formpipe/Cards/BaseActionCard LargeTopAndBottomText play-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -128,6 +132,7 @@ exports[`Formpipe/Cards/BaseActionCard LargeTopText play-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -155,6 +160,7 @@ exports[`Formpipe/Cards/BaseActionCard ModifiedCard smoke-test 1`] = `
         data-clickable="true"
         data-modified="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -178,6 +184,7 @@ exports[`Formpipe/Cards/BaseActionCard MultipleLines play-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -222,6 +229,7 @@ exports[`Formpipe/Cards/BaseActionCard TwoTextSections play-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"

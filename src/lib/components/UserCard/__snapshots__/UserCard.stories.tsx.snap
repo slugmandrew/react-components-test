@@ -4,7 +4,9 @@ exports[`Formpipe/Cards/UserCard Admin smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-adam-min-:rp:"
+        data-testid="UserCard-admin"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -125,7 +127,9 @@ exports[`Formpipe/Cards/UserCard Default smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-john-doe-:r0:"
+        data-testid="UserCard-john.doe"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -246,6 +250,7 @@ exports[`Formpipe/Cards/UserCard Disabled smoke-test 1`] = `
 <section class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
          data-disabled="true"
          aria-labelledby="user-label-dee-sabled-:r1i:"
+         data-testid="UserCard-disabled.user"
          style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -337,7 +342,9 @@ exports[`Formpipe/Cards/UserCard FullNameTooLong smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-this-is-a-really-long-full-name-that-should-be-truncated-because-it-probably-won't-fit-on-a-card-of-a-reasonable-size-:r6t:"
+        data-testid="UserCard-john.doe"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -458,7 +465,9 @@ exports[`Formpipe/Cards/UserCard LongGroupName smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-john-doe-:r30:"
+        data-testid="UserCard-john.doe"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -579,7 +588,9 @@ exports[`Formpipe/Cards/UserCard LotsOfGroups smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-john-doe-:r3p:"
+        data-testid="UserCard-john.doe"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -701,7 +712,9 @@ exports[`Formpipe/Cards/UserCard Modified smoke-test 1`] = `
         data-clickable="true"
         data-modified="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-mo-d.-fied-:r27:"
+        data-testid="UserCard-modified.user"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -822,7 +835,9 @@ exports[`Formpipe/Cards/UserCard NoFullName smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-john.doe-:r5b:"
+        data-testid="UserCard-john.doe"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -942,7 +957,9 @@ exports[`Formpipe/Cards/UserCard NoGroups smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-john-doe-:r4l:"
+        data-testid="UserCard-john.doe"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -1044,7 +1061,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-john-doe-:r8h:"
+            data-testid="UserCard-john.doe"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1162,7 +1181,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-adam-min-:r94:"
+            data-testid="UserCard-admin"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1280,6 +1301,7 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <section class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
              data-disabled="true"
              aria-labelledby="user-label-dee-sabled-:r9n:"
+             data-testid="UserCard-disabled.user"
              style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1369,7 +1391,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
             data-clickable="true"
             data-modified="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-mo-d.-fied-:ra6:"
+            data-testid="UserCard-modified.user"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1487,7 +1511,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-john.doe-:rap:"
+            data-testid="UserCard-john.doe"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1604,7 +1630,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-john-doe-:rbc:"
+            data-testid="UserCard-john.doe"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1701,7 +1729,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-john-doe-:rbs:"
+            data-testid="UserCard-john.doe"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1819,7 +1849,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-john-doe-:rci:"
+            data-testid="UserCard-this.is.a.really.long.username.that.should.be.truncated.because.it.probably.wont.fit.on.a.card.of.a.reasonable.size"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -1937,7 +1969,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-this-is-a-really-long-full-name-that-should-be-truncated-because-it-probably-won't-fit-on-a-card-of-a-reasonable-size-:rd5:"
+            data-testid="UserCard-john.doe"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2055,7 +2089,9 @@ exports[`Formpipe/Cards/UserCard UserCardGrid smoke-test 1`] = `
     <button class="c_0 c_1 c_2 c_3 m_2 mantine-Card-root m_3 mantine-Paper-root"
             data-clickable="true"
             type="button"
+            role="button"
             aria-labelledby="user-label-cherry-pepper-:rdo:"
+            data-testid="UserCard-dr.pepper"
             style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
     >
       <div class="m_4 mantine-Stack-root"
@@ -2178,7 +2214,9 @@ exports[`Formpipe/Cards/UserCard UsernameTooLong smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-john-doe-:r64:"
+        data-testid="UserCard-this.is.a.really.long.username.that.should.be.truncated.because.it.probably.wont.fit.on.a.card.of.a.reasonable.size"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
@@ -2299,7 +2337,9 @@ exports[`Formpipe/Cards/UserCard WithAvatar smoke-test 1`] = `
 <button class="c_0 c_1 c_2 c_3 m_0 mantine-Card-root m_1 mantine-Paper-root"
         data-clickable="true"
         type="button"
+        role="button"
         aria-labelledby="user-label-cherry-pepper-:r7m:"
+        data-testid="UserCard-dr.pepper"
         style="--paper-radius: var(--mantine-radius-sm); --paper-shadow: var(--mantine-shadow-xs);"
 >
   <div class="m_2 mantine-Stack-root"
