@@ -1,4 +1,5 @@
 import { test } from "playwright/fixtures/CustomTest"
+import { UserCardObj } from "testing/UserCardObj"
 
 test("UserCardObj works", async ({ userCardPage }) => {
   const userCard = userCardPage.UserCardOne
@@ -35,10 +36,18 @@ test("UserCardObj secondary actions work without primary action", async ({ userC
   await userCard.expectSecondaryActionMenuClosed()
 })
 
-test("UserCardObj can dismiss toast", async ({ userCardPage }) => {
+test("UserCardObj has no primary action", async ({ userCardPage }) => {
   await userCardPage.UserCardOne.click()
   await userCardPage.expectToast("User Card 1 clicked!")
   await userCardPage.dismissToast("User Card 1 clicked!")
   await userCardPage.UserCardFour.click() // Has no primary action
   await userCardPage.expectNoToast()
+})
+
+test("UserCardObj static method findAllWithText works", async ({ userCardPage }) => {
+  const userCards = await UserCardObj.findAllWithText(userCardPage.page, "group-one")
+  test.expect(userCards.length).toBe(3)
+  for (const userCard of userCards) {
+    await userCard.expectVisible()
+  }
 })

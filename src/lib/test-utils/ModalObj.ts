@@ -1,6 +1,11 @@
 import { expect, Locator, Page } from "@playwright/test"
 import { ConfirmablePanelObj } from "./ConfirmablePanelObj"
 
+/**
+ * A test utility class for interacting with modal dialogs.
+ * Extends ConfirmablePanelObj to include common modal actions.
+ * @see ConfirmablePanelObj
+ */
 export class ModalObj extends ConfirmablePanelObj {
   readonly Heading: Locator
 

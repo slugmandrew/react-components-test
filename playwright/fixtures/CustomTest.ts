@@ -3,6 +3,7 @@ import ActionCardPageObj from "../pagemodels/ActionCardPageObj"
 import UserCardPageObj from "../pagemodels/UserCardPageObj"
 import SelectPageObj from "../pagemodels/SelectPageObj"
 import MultiSelectPageObj from "../pagemodels/MultiSelectPageObj"
+import ModalPageObj from "../pagemodels/ModalPageObj"
 
 type Fixtures = {
   /* Page Objects */
@@ -10,6 +11,7 @@ type Fixtures = {
   userCardPage: UserCardPageObj
   selectPage: SelectPageObj
   multiSelectPage: MultiSelectPageObj
+  modalPage: ModalPageObj
 }
 
 /**
@@ -21,24 +23,29 @@ export const test = base.extend<Fixtures>({
    *  Page Objects
    */
   actionCardPage: async ({ page }, use) => {
-    const actionCardShowcasePageObj = new ActionCardPageObj(page)
-    await actionCardShowcasePageObj.goto()
-    await use(actionCardShowcasePageObj)
+    const actionCardPageObj = new ActionCardPageObj(page)
+    await actionCardPageObj.goto()
+    await use(actionCardPageObj)
   },
   userCardPage: async ({ page }, use) => {
-    const userCardShowcasePageObj = new UserCardPageObj(page)
-    await userCardShowcasePageObj.goto()
-    await use(userCardShowcasePageObj)
+    const userCardPageObj = new UserCardPageObj(page)
+    await userCardPageObj.goto()
+    await use(userCardPageObj)
   },
   selectPage: async ({ page }, use) => {
-    const selectShowcasePageObj = new SelectPageObj(page)
-    await selectShowcasePageObj.goto()
-    await use(selectShowcasePageObj)
+    const selectPageObj = new SelectPageObj(page)
+    await selectPageObj.goto()
+    await use(selectPageObj)
   },
   multiSelectPage: async ({ page }, use) => {
-    const multiSelectShowcasePageObj = new MultiSelectPageObj(page)
-    await multiSelectShowcasePageObj.goto()
-    await use(multiSelectShowcasePageObj)
+    const multiSelectPageObj = new MultiSelectPageObj(page)
+    await multiSelectPageObj.goto()
+    await use(multiSelectPageObj)
+  },
+  modalPage: async ({ page }, use) => {
+    const modalPageObj = new ModalPageObj(page)
+    await modalPageObj.goto()
+    await use(modalPageObj)
   },
 })
 

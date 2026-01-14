@@ -1,6 +1,9 @@
 import { WrappedLocator } from "./WrappedLocator"
 import { expect, Locator, Page } from "@playwright/test"
 
+/**
+ * Base class for card-like components, providing common interactions and assertions.
+ */
 export class BaseCardObj extends WrappedLocator {
   readonly SecondaryActions: Locator
 
@@ -27,6 +30,10 @@ export class BaseCardObj extends WrappedLocator {
       : await expect(this.root, `${this.name} data-disabled to be 'true'`).toHaveAttribute("data-disabled", "true")
   }
 
+  /**
+   * Checks if the card is disabled.
+   * @see expectEnabled
+   */
   expectDisabled = async (): Promise<void> => {
     await this.expectEnabled(false)
   }
@@ -43,14 +50,25 @@ export class BaseCardObj extends WrappedLocator {
       : await expect(this.root, `${this.name} should not be clickable`).not.toHaveAttribute("role", "button")
   }
 
+  /**
+   * Checks if the card is not clickable.
+   * @see expectClickable
+   */
   expectNotClickable = async (): Promise<void> => {
     await this.expectClickable(false)
   }
 
+  /**
+   * Clicks the card root.
+   */
   click = async () => {
     await this.root.click()
   }
 
+  /**
+   * Triggers a secondary action by opening the secondary actions menu and clicking the specified item.
+   * @param label
+   */
   triggerSecondaryAction = async (label: string) => {
     await this.root.hover()
     await this.SecondaryActions.click({ force: true })
@@ -60,11 +78,17 @@ export class BaseCardObj extends WrappedLocator {
     await menuButton.click()
   }
 
+  /**
+   * Asserts that the secondary action menu is closed.
+   */
   expectSecondaryActionMenuClosed = async () => {
     const menu = this.page.getByRole("menu")
     await expect(menu, `${this.name} secondary action menu should be closed`).not.toBeVisible()
   }
 
+  /**
+   * Asserts that there are no secondary actions available on the card.
+   */
   expectNoSecondaryActions = async () => {
     await this.root.hover()
     await expect(this.SecondaryActions, `${this.name} should not have secondary actions`).not.toBeVisible()
