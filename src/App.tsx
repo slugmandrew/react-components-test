@@ -13,6 +13,7 @@ const sidebarItems: FormpipeSidebarItem[] = [
     path: Routes.PlaywrightShowcase.Main,
     icon: "list-ul",
     subItems: [
+      // Cards
       {
         label: "ActionCard",
         path: `${Routes.PlaywrightShowcase.ActionCard}`,
@@ -21,9 +22,28 @@ const sidebarItems: FormpipeSidebarItem[] = [
         label: "UserCard",
         path: `${Routes.PlaywrightShowcase.UserCard}`,
       },
+      // Panels
       {
         label: "Modal",
         path: `${Routes.PlaywrightShowcase.Modal}`,
+      },
+      {
+        label: "SideDrawer",
+        path: `${Routes.PlaywrightShowcase.SideDrawer}`,
+      },
+      // Selects
+      {
+        label: "Select",
+        path: `${Routes.PlaywrightShowcase.Select}`,
+      },
+      {
+        label: "MultiSelect",
+        path: `${Routes.PlaywrightShowcase.MultiSelect}`,
+      },
+      // Table
+      {
+        label: "Table",
+        path: `${Routes.PlaywrightShowcase.Table}`,
       },
     ],
   },

@@ -33,8 +33,8 @@ stages:
           - script: yarn install
             displayName: 'Install dependencies'
 
-          - script: npx playwright install --with-deps
-            displayName: 'Install Playwright'
+          - script: yarn playwright install
+            displayName: 'Install Playwright browsers'
 
           - script: yarn build-storybook --quiet
             displayName: 'Build Storybook'

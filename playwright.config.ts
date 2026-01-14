@@ -46,4 +46,11 @@ export default defineConfig({
       },
     },
   ],
+  /* Start the local dev server before starting the tests */
+  webServer: {
+    command: "yarn start",
+    url: "http://localhost:5173",
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+  },
 })

@@ -1,5 +1,5 @@
 pool:
- vmImage: 'ubuntu-latest'
+  vmImage: 'ubuntu-latest'
 
 variables:
   isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
@@ -7,37 +7,59 @@ stages:
   - stage: build_components_package
     displayName: Build components package
     jobs:
-    - job: build_job
-      displayName: Build Job
+      - job: build_job
+        displayName: Build Job
 
-      steps:
-        - checkout: self
-          submodules: true
-          persistCredentials: true
+        steps:
+          - checkout: self
+            submodules: true
+            persistCredentials: true
 
-        - task: Cache@2
-          inputs:
+          - task: Cache@2
+            inputs:
               key: 'yarn | $(Agent.OS) | yarn.lock'
               restoreKeys: |
                 yarn | $(Agent.OS)
                 yarn
               path: .yarn/cache
-          displayName: Cache .yarn/cache
+            displayName: Cache .yarn/cache
 
-        - task: NodeTool@0
-          inputs:
-            versionSpec: '22.x'
-          displayName: 'Install Node.js'
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '22.x'
+            displayName: 'Install Node.js'
 
-        - script: yarn install
-          displayName: 'Install dependencies'
+          - script: yarn install --immutable --mode=skip-build
+            displayName: 'Install dependencies (skip build)'
 
-        - script: yarn test
-          displayName: 'Run Vitest'
+          - script: yarn test
+            displayName: 'Run unit tests (Vitest)'
 
-        - script:
-            yarn build
-          displayName: 'Build project'
+          - script:
+              yarn build
+            displayName: 'Build project'
 
+          - script: yarn playwright install
+            displayName: 'Install playwright browsers'
 
+          - script: yarn playwright-test
+            displayName: 'Run Playwright tests'
 
+          # Publish the Playwright test results
+          - task: PublishTestResults@2
+            displayName: 'Publish Playwright test results'
+            inputs:
+              testResultsFormat: 'JUnit'
+              testResultsFiles: $(System.DefaultWorkingDirectory)/test-results/results.xml
+              failTaskOnFailedTests: true
+              testRunTitle: 'Playwright Tests'
+            condition: succeededOrFailed()
+
+          # Publish the Playwright report
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish Playwright report'
+            inputs:
+              targetPath: $(System.DefaultWorkingDirectory)/playwright-report
+              artifact: playwright-report-$(Build.BuildId)
+              publishLocation: 'pipeline'
+            condition: succeededOrFailed()
