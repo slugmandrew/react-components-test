@@ -1,11 +1,15 @@
 import { test as base } from "@playwright/test"
 import ActionCardPageObj from "../pagemodels/ActionCardPageObj"
 import UserCardPageObj from "../pagemodels/UserCardPageObj"
+import SelectPageObj from "../pagemodels/SelectPageObj"
+import MultiSelectPageObj from "../pagemodels/MultiSelectPageObj"
 
 type Fixtures = {
   /* Page Objects */
   actionCardPage: ActionCardPageObj
   userCardPage: UserCardPageObj
+  selectPage: SelectPageObj
+  multiSelectPage: MultiSelectPageObj
 }
 
 /**
@@ -25,6 +29,16 @@ export const test = base.extend<Fixtures>({
     const userCardShowcasePageObj = new UserCardPageObj(page)
     await userCardShowcasePageObj.goto()
     await use(userCardShowcasePageObj)
+  },
+  selectPage: async ({ page }, use) => {
+    const selectShowcasePageObj = new SelectPageObj(page)
+    await selectShowcasePageObj.goto()
+    await use(selectShowcasePageObj)
+  },
+  multiSelectPage: async ({ page }, use) => {
+    const multiSelectShowcasePageObj = new MultiSelectPageObj(page)
+    await multiSelectShowcasePageObj.goto()
+    await use(multiSelectShowcasePageObj)
   },
 })
 

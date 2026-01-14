@@ -16,26 +16,38 @@ export abstract class BaseSelectObj extends WrappedLocator {
     this.trigger = trigger
   }
 
-  protected getListbox(): Locator {
+  protected getListbox() {
     // This has to run against the page, not the root, because the listbox is rendered in a portal
     return this.page.getByRole("listbox")
   }
 
-  async open(): Promise<void> {
+  protected async isOpen() {
+    return this.getListbox().isVisible()
+  }
+
+  async open() {
     // Only open if not already open
-    const isOpen = await this.getListbox().isVisible()
+    const isOpen = await this.isOpen()
     if (isOpen) return
 
     await this.trigger.click()
     await expect(this.getListbox(), `${this.name} listbox should be visible after opening`).toBeVisible()
   }
 
-  async close(): Promise<void> {
+  async close() {
     // Only close if already open
-    const isOpen = await this.getListbox().isVisible()
+    const isOpen = await this.isOpen()
     if (!isOpen) return
 
     await this.trigger.click()
     await expect(this.getListbox(), `${this.name} listbox should be hidden after closing`).not.toBeVisible()
+  }
+
+  async expectOpen() {
+    await expect(this.getListbox(), `${this.name} listbox should be open`).toBeVisible()
+  }
+
+  async expectClosed() {
+    await expect(this.getListbox(), `${this.name} listbox should be closed`).not.toBeVisible()
   }
 }
