@@ -10,12 +10,15 @@ export class SideDrawerObj extends ConfirmablePanelObj {
   readonly Header: Locator
   readonly Body: Locator
   readonly Footer: Locator
+  // Reset is something that side drawers commonly have, but modals do not
+  readonly ResetButton: Locator
 
   constructor(root: Locator) {
     super(root, "SideDrawer")
     this.Header = this.root.getByTestId("side-drawer-header")
     this.Body = this.root.getByTestId("side-drawer-body")
     this.Footer = this.root.getByTestId("side-drawer-footer")
+    this.ResetButton = this.Footer.getByRole("button", { name: "Reset", exact: true })
   }
 
   /**
@@ -35,5 +38,13 @@ export class SideDrawerObj extends ConfirmablePanelObj {
    */
   expectTitle = async (title: string) => {
     await expect(this.Header.getByText(title, { exact: true }), `${this.name} title should be ${title}`).toBeVisible()
+  }
+
+  /**
+   * Clicks the Reset button after verifying it is enabled.
+   */
+  reset = async () => {
+    await expect(this.ResetButton, `${this.name} Reset button should be enabled`).toBeEnabled()
+    await this.ResetButton.click()
   }
 }

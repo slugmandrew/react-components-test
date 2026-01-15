@@ -4,6 +4,7 @@ import UserCardPageObj from "../pagemodels/UserCardPageObj"
 import SelectPageObj from "../pagemodels/SelectPageObj"
 import MultiSelectPageObj from "../pagemodels/MultiSelectPageObj"
 import ModalPageObj from "../pagemodels/ModalPageObj"
+import SideDrawerPageObj from "../pagemodels/SideDrawerPageObj"
 
 type Fixtures = {
   /* Page Objects */
@@ -12,6 +13,7 @@ type Fixtures = {
   selectPage: SelectPageObj
   multiSelectPage: MultiSelectPageObj
   modalPage: ModalPageObj
+  sideDrawerPage: SideDrawerPageObj
 }
 
 /**
@@ -46,6 +48,11 @@ export const test = base.extend<Fixtures>({
     const modalPageObj = new ModalPageObj(page)
     await modalPageObj.goto()
     await use(modalPageObj)
+  },
+  sideDrawerPage: async ({ page }, use) => {
+    const sideDrawerPageObj = new SideDrawerPageObj(page)
+    await sideDrawerPageObj.goto()
+    await use(sideDrawerPageObj)
   },
 })
 

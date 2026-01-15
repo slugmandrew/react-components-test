@@ -6,12 +6,11 @@ import { Button } from "components/Button/Button"
 import { useDisclosure } from "@mantine/hooks"
 import { ConfirmationModal } from "components/ConfirmationModal/ConfirmationModal"
 import { InfoModal } from "components/InfoModal/InfoModal"
-import { CheckboxCard } from "components/CheckboxCard/CheckboxCard"
 
 export const ModalPage: FC = () => {
   const toast = useSimpleToast()
-  const [confirmationOpened, { open: openConfirmation, close: closeConfirmation, toggle: toggleConfirmation }] = useDisclosure(false)
-  const [infoOpened, { open: openInfo, close: closeInfo, toggle: toggleInfo }] = useDisclosure(false)
+  const [confirmationOpened, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false)
+  const [infoOpened, { open: openInfo, close: closeInfo }] = useDisclosure(false)
 
   return (
     <Stack>
