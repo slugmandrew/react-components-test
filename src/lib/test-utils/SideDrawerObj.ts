@@ -1,16 +1,24 @@
 import { Locator, Page, expect } from "@playwright/test"
 import { ConfirmablePanelObj } from "./ConfirmablePanelObj"
 
+/**
+ * A test utility class for interacting with side drawer components.
+ * Extends ConfirmablePanelObj to include common side drawer actions.
+ * @see ConfirmablePanelObj
+ */
 export class SideDrawerObj extends ConfirmablePanelObj {
   readonly Header: Locator
   readonly Body: Locator
   readonly Footer: Locator
+  // Reset is something that side drawers commonly have, but modals do not
+  readonly ResetButton: Locator
 
   constructor(root: Locator) {
     super(root, "SideDrawer")
     this.Header = this.root.getByTestId("side-drawer-header")
     this.Body = this.root.getByTestId("side-drawer-body")
     this.Footer = this.root.getByTestId("side-drawer-footer")
+    this.ResetButton = this.Footer.getByRole("button", { name: "Reset", exact: true })
   }
 
   /**
@@ -24,7 +32,19 @@ export class SideDrawerObj extends ConfirmablePanelObj {
     return new SideDrawerObj(root)
   }
 
+  /**
+   * Checks if the side drawer has the expected title.
+   * @param title The expected title text
+   */
   expectTitle = async (title: string) => {
     await expect(this.Header.getByText(title, { exact: true }), `${this.name} title should be ${title}`).toBeVisible()
+  }
+
+  /**
+   * Clicks the Reset button after verifying it is enabled.
+   */
+  reset = async () => {
+    await expect(this.ResetButton, `${this.name} Reset button should be enabled`).toBeEnabled()
+    await this.ResetButton.click()
   }
 }

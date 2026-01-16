@@ -1,4 +1,4 @@
-import { Checkbox, Group, Text } from "@mantine/core"
+import { Checkbox, Group, Stack, Text } from "@mantine/core"
 import { FC, forwardRef, useEffect, useState } from "react"
 import classes from "./CheckboxCard.module.css"
 import { Icon } from "../Icon/Icon"

@@ -4,6 +4,7 @@ import { expect, fn, screen, userEvent, waitForElementToBeRemoved, within } from
 import { MultiSelect, Stack, TextInput } from "@mantine/core"
 import { useState } from "react"
 import { Button } from "../Button/Button"
+import { useDisclosure } from "@mantine/hooks"
 
 const meta = {
   component: ConfirmationModal,

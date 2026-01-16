@@ -1,0 +1,14 @@
+import { BasePageObj } from "./BasePageObj"
+import { Page } from "@playwright/test"
+import { MultiSelectObj } from "../../src/lib/testing"
+
+export default class MultiSelectPageObj extends BasePageObj {
+  readonly SelectByLabel: MultiSelectObj
+  readonly SelectByPlaceholder: MultiSelectObj
+
+  constructor(page: Page) {
+    super(page, "MultiSelect Showcase", "playwright-showcase/multi-select")
+    this.SelectByLabel = MultiSelectObj.getByLabel(this.page, "Select One")
+    this.SelectByPlaceholder = MultiSelectObj.getByPlaceholder(this.page, "Pick value from select two")
+  }
+}

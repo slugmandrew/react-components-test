@@ -1,14 +1,16 @@
 import { FC } from "react"
 import { Title } from "components/Title/Title"
-import { Stack } from "@mantine/core"
-import { useSimpleToast } from "../../hooks/UseSimpleToast"
+import { MultiSelect, Stack } from "@mantine/core"
 
 export const MultiSelectPage: FC = () => {
-  const toast = useSimpleToast()
+  // Just some sample data for the select options
+  const data = ["React", "Angular", "Vue", "Svelte"]
 
   return (
     <Stack>
       <Title>MultiSelect Showcase</Title>
+      <MultiSelect label="MultiSelect One" placeholder="Pick value from select one" data={data} />
+      <MultiSelect label="MultiSelect Two" placeholder="Pick value from select two" data={data} />
     </Stack>
   )
 }

@@ -30,4 +30,17 @@ export class SelectObj extends BaseSelectObj {
   async expectValue(value: string): Promise<void> {
     await expect(this.trigger, `${this.name} should have value "${value}"`).toHaveValue(value)
   }
+
+  /**
+   * Note: This is currently unused due to how we style the Mantine Select, which makes the `clearable` prop not work.
+   * Leaving this here as a reminder, in case we want to roll a more customised solution later, if we decide we need
+   * clearable selects.
+   */
+  async clear(): Promise<void> {
+    await this.open()
+    const clearButton = this.root.locator("button.mantine-InputClearButton-root")
+    await expect(clearButton, `${this.name} clear button should be visible`).toBeVisible()
+    await clearButton.click()
+    await this.expectValue("")
+  }
 }

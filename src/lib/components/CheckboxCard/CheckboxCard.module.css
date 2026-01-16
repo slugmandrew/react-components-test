@@ -1,7 +1,7 @@
 .root {
   composes: animate from "../../../global/animation.module.css";
   min-height: 5rem;
-  padding: var(--mantine-spacing-lg);
+  padding: var(--mantine-spacing-lg) !important;
   width: 100%;
 
   /* Keep cards the same size as the other form fields (see Input.module.css) */
