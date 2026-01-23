@@ -14,7 +14,7 @@ test("SideDrawerTabbedObj - Confirm works", async ({ sideDrawerTabbedPage }) => 
   await sideDrawer.PrimaryPanel.expectNotVisible()
 })
 
-test("SideDrawerTabbed - Cancel works", async ({ sideDrawerTabbedPage }) => {
+test("SideDrawerTabbedObj - Cancel works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawerTabbedPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerTabbedPage.SideDrawer
 
@@ -28,7 +28,7 @@ test("SideDrawerTabbed - Cancel works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawer.PrimaryPanel.expectNotVisible()
 })
 
-test("SideDrawerTabbed - 'X' works", async ({ sideDrawerTabbedPage }) => {
+test("SideDrawerTabbedObj - 'X' works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawerTabbedPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerTabbedPage.SideDrawer
   // Verify primary panel is visible and secondary panel is not
@@ -41,7 +41,7 @@ test("SideDrawerTabbed - 'X' works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawer.PrimaryPanel.expectNotVisible()
 })
 
-test("SideDrawerTabbed - Button inside works", async ({ sideDrawerTabbedPage }) => {
+test("SideDrawerTabbedObj - Button inside works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawerTabbedPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerTabbedPage.SideDrawer
   // Verify primary panel is visible and secondary panel is not
@@ -55,7 +55,7 @@ test("SideDrawerTabbed - Button inside works", async ({ sideDrawerTabbedPage }) 
   await sideDrawer.PrimaryPanel.expectVisible()
 })
 
-test("SideDrawerTabbed - Input inside works", async ({ sideDrawerTabbedPage }) => {
+test("SideDrawerTabbedObj - Input inside works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawerTabbedPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerTabbedPage.SideDrawer
   // Verify primary panel is visible and secondary panel is not
@@ -69,7 +69,7 @@ test("SideDrawerTabbed - Input inside works", async ({ sideDrawerTabbedPage }) =
   await sideDrawer.PrimaryPanel.expectVisible()
 })
 
-test("SideDrawerTabbed - Checkbox inside works", async ({ sideDrawerTabbedPage }) => {
+test("SideDrawerTabbedObj - Checkbox inside works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawerTabbedPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerTabbedPage.SideDrawer
   // Verify primary panel is visible and secondary panel is not
@@ -82,4 +82,45 @@ test("SideDrawerTabbed - Checkbox inside works", async ({ sideDrawerTabbedPage }
   await checkboxInside.check()
   await expect(checkboxInside).toBeChecked()
   await sideDrawer.PrimaryPanel.expectVisible()
+})
+
+test("SideDrawerTabbedObj - Expand and Contract works", async ({ sideDrawerTabbedPage }) => {
+  await sideDrawerTabbedPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerTabbedPage.SideDrawer
+  // Verify primary panel is visible and secondary panel is not
+  await sideDrawer.PrimaryPanel.expectVisible()
+  await sideDrawer.SecondaryPanel.expectNotVisible()
+
+  // Expand
+  await sideDrawer.expand()
+  await sideDrawer.SecondaryPanel.expectVisible()
+
+  // Verify Tab 1 is on secondary panel
+  await sideDrawer.SecondaryPanel.containsText("Just a basic side drawer tabbed")
+
+  // Verify Tab 2 is now visible on primary panel
+  await sideDrawer.PrimaryPanel.containsText("This is tab two's content")
+
+  // Contract
+  await sideDrawer.contract()
+  await sideDrawer.SecondaryPanel.expectNotVisible()
+
+  // Verify Tab 1 is back on primary panel
+  await sideDrawer.PrimaryPanel.containsText("Just a basic side drawer tabbed")
+})
+
+test("SideDrawerTabbedObj - Switch Tabs works", async ({ sideDrawerTabbedPage }) => {
+  await sideDrawerTabbedPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerTabbedPage.SideDrawer
+  // Verify primary panel is visible and secondary panel is not
+  await sideDrawer.PrimaryPanel.expectVisible()
+  await sideDrawer.SecondaryPanel.expectNotVisible()
+
+  // Switch to Second Tab
+  await sideDrawer.switchTab("Tab Two")
+  await sideDrawer.PrimaryPanel.containsText("This is tab two's content")
+
+  // Switch back to First Tab
+  await sideDrawer.switchTab("Tab Three")
+  await sideDrawer.PrimaryPanel.containsText("This is tab three's content")
 })

@@ -1,7 +1,6 @@
-import { Locator, Page, expect } from "@playwright/test"
+import { Locator, Page } from "@playwright/test"
 import { SideDrawerObj } from "testing/SideDrawerObj"
 import { SideDrawerLocation } from "../../global/types"
-import { ConfirmablePanelObj } from "testing/ConfirmablePanelObj"
 
 /**
  * A test utility class for interacting with tabbed side drawer components.
