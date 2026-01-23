@@ -31,6 +31,10 @@ const sidebarItems: FormpipeSidebarItem[] = [
         label: "SideDrawer",
         path: `${Routes.PlaywrightShowcase.SideDrawer}`,
       },
+      {
+        label: "SideDrawerTabbed",
+        path: `${Routes.PlaywrightShowcase.SideDrawerTabbed}`,
+      },
       // Selects
       {
         label: "Select",

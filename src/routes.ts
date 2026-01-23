@@ -8,6 +8,7 @@ export const Routes = {
     // Panels
     Modal: "/playwright-showcase/modal",
     SideDrawer: "/playwright-showcase/side-drawer",
+    SideDrawerTabbed: "/playwright-showcase/side-drawer-tabbed",
     // Selects
     Select: "/playwright-showcase/select",
     MultiSelect: "/playwright-showcase/multi-select",

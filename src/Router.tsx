@@ -10,6 +10,7 @@ import { ModalPage } from "./pages/showcase/ModalPage"
 import { SideDrawerPage } from "./pages/showcase/SideDrawerPage"
 import { MultiSelectPage } from "./pages/showcase/MultiSelectPage"
 import { TablePage } from "./pages/showcase/TablePage"
+import { SideDrawerTabbedPage } from "./pages/showcase/SideDrawerTabbedPage"
 
 export const Router: FC = () => {
   return (
@@ -22,6 +23,7 @@ export const Router: FC = () => {
       {/* Panels */}
       <Route path={Routes.PlaywrightShowcase.Modal} component={ModalPage} />
       <Route path={Routes.PlaywrightShowcase.SideDrawer} component={SideDrawerPage} />
+      <Route path={Routes.PlaywrightShowcase.SideDrawerTabbed} component={SideDrawerTabbedPage} />
       {/* Selects */}
       <Route path={Routes.PlaywrightShowcase.Select} component={SelectPage} />
       <Route path={Routes.PlaywrightShowcase.MultiSelect} component={MultiSelectPage} />

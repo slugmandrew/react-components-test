@@ -144,7 +144,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                 <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={`side-drawer-${location}-primary`} mod={{ expanded }}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
                     <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
-                      <Group gap={0} className={classes.tabList}>
+                      <Group gap={0} className={classes.tabList} data-testid={`side-drawer-${location}-tabs`}>
                         {currentTabs.map((tab) => (
                           <UnstyledButton
                             key={tab.id}
@@ -214,7 +214,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                   className={classes.floatingButton}
                   mod={{ expanded }}>
                   <Tooltip label={"Expand Panel"}>
-                    <Icon name={"arrow-left-from-line"} aria-label={"expand"} />
+                    <Icon name={"arrow-left-from-line"} aria-label={"Expand Panel"} />
                   </Tooltip>
                 </ThemeIcon>
               </>
