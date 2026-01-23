@@ -18,23 +18,27 @@ export class ActionCardObj extends BaseCardObj {
   }
 
   /**
-   * Get an ActionCardObj by its text, optionally within a specific tab.
-   * @param page
-   * @param text
-   * @param currentTab
+   * Get an ActionCardObj by its text.
+   * @param page The Playwright page object
+   * @param text The text of the Action Card to find
    */
-  public static async getByText(page: Page, text: string, currentTab: boolean = true) {
-    if (currentTab) {
-      const activeTab = page.getByRole("tab", { selected: true })
-      // Mantine exposes this so we can find the tabpanel associated with the active tab
-      const activePanelId = await activeTab.getAttribute("aria-controls")
-      if (!activePanelId) throw new Error("Active tab did not expose aria-controls")
-      const activePanel = page.locator(`#${activePanelId}`)
-      const root = activePanel.getByTestId(`ActionCard-${text}`)
-      return new ActionCardObj(page, root)
-    } else {
-      const root = page.getByTestId(`ActionCard-${text}`)
-      return new ActionCardObj(page, root)
-    }
+  public static getByText(page: Page, text: string) {
+    const root = page.getByTestId(`ActionCard-${text}`)
+    return new ActionCardObj(page, root)
+  }
+
+  /**
+   * Get an ActionCardObj by its text within the currently active tab.
+   * @param page The Playwright page object
+   * @param text The text of the Action Card to find
+   */
+  public static async getByTextInCurrentTab(page: Page, text: string) {
+    const activeTab = page.getByRole("tab", { selected: true })
+    // Mantine exposes this so we can find the tabpanel associated with the active tab
+    const activePanelId = await activeTab.getAttribute("aria-controls")
+    if (!activePanelId) throw new Error("Active tab did not expose aria-controls")
+    const activePanel = page.locator(`#${activePanelId}`)
+    const root = activePanel.getByTestId(`ActionCard-${text}`)
+    return new ActionCardObj(page, root)
   }
 }
