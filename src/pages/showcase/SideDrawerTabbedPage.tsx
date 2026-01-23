@@ -51,11 +51,11 @@ export const SideDrawerTabbedPage: FC = () => {
             title: "Tab One",
             content: (
               <Stack>
-                <Text>Just a basic side drawer for demonstration purposes.</Text>
+                <Text>Just a basic side drawer tabbed for demonstration purposes.</Text>
                 <Button variant={"outline"} onClick={() => toast("Button inside SideDrawerTabbed clicked")}>
                   Button
                 </Button>
-                <TextInput label="Input Field" placeholder="Type something..." defaultValue={"This is inside the side drawer"} />
+                <TextInput label="Input Field" placeholder="Type something..." defaultValue={"This is inside the side drawer tabbed"} />
                 {/* Needs to be unchecked to differentiate from the one on the main page */}
                 <Checkbox label="Checkbox Field" />
                 <CheckboxCard label="Checkbox Card Field" />
