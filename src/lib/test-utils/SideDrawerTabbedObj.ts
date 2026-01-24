@@ -45,4 +45,8 @@ export class SideDrawerTabbedObj {
   switchTab = async (tabName: string) => {
     await this.PrimaryTabs.getByRole("button", { name: tabName }).click()
   }
+
+  close = async () => {
+    await this.PrimaryPanel.close()
+  }
 }
