@@ -24,9 +24,6 @@ export const SideDrawerPage: FC = () => {
           <Button variant={"outline"} onClick={open}>
             Open SideDrawer
           </Button>
-          <Button variant={"outline"} onClick={open}>
-            Open SideDrawerTabbed
-          </Button>
           <Button variant={"outline"} onClick={() => toast("You lemon!", "This button exists to ensure we can select the one inside the side drawer.")}>
             Button
           </Button>

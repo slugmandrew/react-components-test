@@ -28,6 +28,18 @@ export class WrappedLocator {
   inputField = (label: string): Locator => this.root.getByRole("textbox", { name: label, exact: true })
 
   /**
+   * Finds an item by placeholder text within the root locator.
+   * @param placeholder The placeholder text of the input field to find
+   */
+  inputFieldByPlaceholder = (placeholder: string): Locator => this.root.getByPlaceholder(placeholder, { exact: true })
+
+  /**
+   * Finds an element by its test ID within the root locator.
+   * @param id The test ID of the element to find
+   */
+  testId = (id: string): Locator => this.root.getByTestId(id)
+
+  /**
    * Finds a checkbox card by its label within the root locator.
    */
   checkboxCard = (label: string): Locator => this.root.getByRole("checkbox", { name: `${label}-CheckboxCard`, exact: true })
@@ -44,7 +56,7 @@ export class WrappedLocator {
    * Checks if the root locator contains the specified text.
    * @param text
    */
-  containsText = async (text: string) => await expect(this.root, `${this.name} should contain text: ${text}`).toContainText(text)
+  expectText = async (text: string) => await expect(this.root, `${this.name} should contain text: ${text}`).toContainText(text)
 
   /**
    * Asserts that the root locator is visible.

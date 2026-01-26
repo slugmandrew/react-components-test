@@ -63,7 +63,7 @@
 
 .footer {
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
-  border-top: 1px solid var(--mantine-color-gray-3);
+  border-top: 1px solid light-dark(var(--border-color-light), var(--border-color-dark));
 
   position: sticky;
   bottom: 0;
