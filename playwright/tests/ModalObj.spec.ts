@@ -4,7 +4,7 @@ test("ModalObj - ConfirmationModal confirm works", async ({ modalPage }) => {
   await modalPage.ConfirmationModalButton.click()
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
-  await modal.containsText("Are you sure you want to proceed?")
+  await modal.expectText("Are you sure you want to proceed?")
   await modal.confirm()
   await modalPage.expectToast("Confirmed ConfirmationModal")
   await modal.expectNotVisible()
@@ -14,7 +14,7 @@ test("ModalObj - ConfirmationModal cancel works", async ({ modalPage }) => {
   await modalPage.ConfirmationModalButton.click()
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
-  await modal.containsText("Are you sure you want to proceed?")
+  await modal.expectText("Are you sure you want to proceed?")
   await modal.cancel()
   await modalPage.expectToast("Closed ConfirmationModal")
   await modal.expectNotVisible()
@@ -24,7 +24,7 @@ test("ModalObj - ConfirmationModal 'X' works", async ({ modalPage }) => {
   await modalPage.ConfirmationModalButton.click()
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
-  await modal.containsText("Are you sure you want to proceed?")
+  await modal.expectText("Are you sure you want to proceed?")
   await modal.x()
   await modalPage.expectToast("Closed ConfirmationModal")
   await modal.expectNotVisible()
@@ -34,7 +34,7 @@ test("ModalObj - InfoModal close works", async ({ modalPage }) => {
   await modalPage.InfoModalButton.click()
   const modal = modalPage.InfoModal
   await modal.expectVisible()
-  await modal.containsText("Just some information for you.")
+  await modal.expectText("Just some information for you.")
   await modal.x()
   await modalPage.expectToast("Closed InfoModal")
   await modal.expectNotVisible()
@@ -44,7 +44,7 @@ test("ModalObj - InfoModal 'X' works", async ({ modalPage }) => {
   await modalPage.InfoModalButton.click()
   const modal = modalPage.InfoModal
   await modal.expectVisible()
-  await modal.containsText("Just some information for you.")
+  await modal.expectText("Just some information for you.")
   await modal.x()
   await modalPage.expectToast("Closed InfoModal")
   await modal.expectNotVisible()

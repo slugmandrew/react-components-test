@@ -56,7 +56,7 @@ export class WrappedLocator {
    * Checks if the root locator contains the specified text.
    * @param text
    */
-  containsText = async (text: string) => await expect(this.root, `${this.name} should contain text: ${text}`).toContainText(text)
+  expectText = async (text: string) => await expect(this.root, `${this.name} should contain text: ${text}`).toContainText(text)
 
   /**
    * Asserts that the root locator is visible.
