@@ -28,3 +28,25 @@ test("MultiSelectObj can be opened and closed", async ({ multiSelectPage }) => {
   await select.close()
   await select.expectClosed()
 })
+
+test("MultiSelectObj shows validation error", async ({ multiSelectPage }) => {
+  const select = multiSelectPage.SelectWithValidation
+  await select.expectVisible()
+  // Initially, there should be no error
+  await select.expectNoValidationError()
+
+  // Select the valid option
+  await select.selectMultiple("React")
+  await select.expectValues("React")
+  await select.expectNoValidationError()
+
+  // Select an invalid option
+  await select.selectMultiple("Vue")
+  await select.expectValues("React", "Vue")
+  await select.expectValidationError("Wrong Framework")
+
+  // Clear the invalid option
+  await select.selectMultiple("Vue") // selectMultiple will deselect if already selected
+  await select.expectValues("React")
+  await select.expectNoValidationError()
+})

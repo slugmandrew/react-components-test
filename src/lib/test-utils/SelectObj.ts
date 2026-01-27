@@ -1,5 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test"
 import { BaseSelectObj } from "./BaseSelectObj"
+import { HasValidation } from "./HasValidation"
 
 /**
  * Page Object Model for a Select control.
@@ -22,12 +23,12 @@ export class SelectObj extends BaseSelectObj {
     return new SelectObj(page, trigger)
   }
 
-  async select(optionText: string): Promise<void> {
+  async select(optionText: string) {
     await this.open()
     await this.page.getByRole("option", { name: optionText, exact: true }).click()
   }
 
-  async expectValue(value: string): Promise<void> {
+  async expectValue(value: string) {
     await expect(this.trigger, `${this.name} should have value "${value}"`).toHaveValue(value)
   }
 
@@ -36,7 +37,7 @@ export class SelectObj extends BaseSelectObj {
    * Leaving this here as a reminder, in case we want to roll a more customised solution later, if we decide we need
    * clearable selects.
    */
-  async clear(): Promise<void> {
+  async clickClearButton() {
     await this.open()
     const clearButton = this.root.locator("button.mantine-InputClearButton-root")
     await expect(clearButton, `${this.name} clear button should be visible`).toBeVisible()

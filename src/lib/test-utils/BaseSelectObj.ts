@@ -1,11 +1,12 @@
-import { WrappedLocator } from "./WrappedLocator"
 import { expect, Locator, Page } from "@playwright/test"
+import { WrappedLocator } from "testing/WrappedLocator"
+import { HasValidation } from "testing/HasValidation"
 
 /**
  * Base class for select-like components (e.g., dropdowns, multi-selects).
  * Provides common functionality to open and close the select dropdown.
  */
-export abstract class BaseSelectObj extends WrappedLocator {
+export abstract class BaseSelectObj extends WrappedLocator implements HasValidation {
   protected readonly page: Page
   // The trigger is the element we click to open/close the select
   protected readonly trigger: Locator
@@ -49,5 +50,15 @@ export abstract class BaseSelectObj extends WrappedLocator {
 
   async expectClosed() {
     await expect(this.getListbox(), `${this.name} listbox should be closed`).not.toBeVisible()
+  }
+
+  async expectNoValidationError() {
+    const errorLocator = this.root.locator(`.mantine-InputWrapper-error`)
+    await expect(errorLocator, `${this.name} should have no validation error`).not.toBeVisible()
+  }
+
+  async expectValidationError(message: string) {
+    const errorLocator = this.root.locator(`.mantine-InputWrapper-error`).filter({ hasText: message })
+    await expect(errorLocator, `${this.name} should have validation error: "${message}"`).toBeVisible()
   }
 }

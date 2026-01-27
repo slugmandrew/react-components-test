@@ -11,6 +11,7 @@ import { SideDrawerPage } from "./pages/showcase/SideDrawerPage"
 import { MultiSelectPage } from "./pages/showcase/MultiSelectPage"
 import { TablePage } from "./pages/showcase/TablePage"
 import { SideDrawerTabbedPage } from "./pages/showcase/SideDrawerTabbedPage"
+import { InputPage } from "./pages/showcase/InputPage"
 
 export const Router: FC = () => {
   return (
@@ -24,7 +25,8 @@ export const Router: FC = () => {
       <Route path={Routes.PlaywrightShowcase.Modal} component={ModalPage} />
       <Route path={Routes.PlaywrightShowcase.SideDrawer} component={SideDrawerPage} />
       <Route path={Routes.PlaywrightShowcase.SideDrawerTabbed} component={SideDrawerTabbedPage} />
-      {/* Selects */}
+      {/* Inputs */}
+      <Route path={Routes.PlaywrightShowcase.Input} component={InputPage} />
       <Route path={Routes.PlaywrightShowcase.Select} component={SelectPage} />
       <Route path={Routes.PlaywrightShowcase.MultiSelect} component={MultiSelectPage} />
       {/* Table */}
