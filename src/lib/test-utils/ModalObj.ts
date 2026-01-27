@@ -9,8 +9,8 @@ import { ConfirmablePanelObj } from "./ConfirmablePanelObj"
 export class ModalObj extends ConfirmablePanelObj {
   readonly Heading: Locator
 
-  constructor(root: Locator) {
-    super(root, "Modal")
+  constructor(page: Page, root: Locator) {
+    super(page, root, "Modal")
     this.Heading = this.root.getByRole("heading")
   }
 
@@ -22,6 +22,6 @@ export class ModalObj extends ConfirmablePanelObj {
    */
   static getByTitle(page: Page, title: string) {
     const root = page.getByRole("dialog", { name: title, exact: true })
-    return new ModalObj(root)
+    return new ModalObj(page, root)
   }
 }

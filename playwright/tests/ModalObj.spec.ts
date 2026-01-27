@@ -65,11 +65,11 @@ test("ModalObj - Input inside works", async ({ modalPage }) => {
   await modalPage.ConfirmationModalButton.click()
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
-  const inputInside = modal.inputField("Input Field")
+  const inputInside = modal.textbox("Input Field")
   // Check we have the correct input
-  await expect(inputInside).toHaveValue("This is inside the modal")
+  await inputInside.expectValue("This is inside the modal")
   await inputInside.fill("Test input")
-  await expect(inputInside).toHaveValue("Test input")
+  await inputInside.expectValue("Test input")
   await modal.expectVisible()
 })
 

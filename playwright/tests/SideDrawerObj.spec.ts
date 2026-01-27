@@ -45,11 +45,11 @@ test("SideDrawerObj - Input inside works", async ({ sideDrawerPage }) => {
   await sideDrawerPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerPage.SideDrawer
   await sideDrawer.expectVisible()
-  const inputInside = sideDrawer.inputField("Input Field")
+  const inputInside = sideDrawer.textbox("Input Field")
   // Check we have the correct input
-  await expect(inputInside).toHaveValue("This is inside the side drawer")
+  await inputInside.expectValue("This is inside the side drawer")
   await inputInside.fill("Test input")
-  await expect(inputInside).toHaveValue("Test input")
+  await inputInside.expectValue("Test input")
   await sideDrawer.expectVisible()
 })
 

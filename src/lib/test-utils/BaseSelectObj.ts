@@ -44,19 +44,32 @@ export abstract class BaseSelectObj extends WrappedLocator implements HasValidat
     await expect(this.getListbox(), `${this.name} listbox should be hidden after closing`).not.toBeVisible()
   }
 
+  /**
+   * Asserts that the select dropdown is open.
+   */
   async expectOpen() {
     await expect(this.getListbox(), `${this.name} listbox should be open`).toBeVisible()
   }
 
+  /**
+   * Asserts that the select dropdown is closed.
+   */
   async expectClosed() {
     await expect(this.getListbox(), `${this.name} listbox should be closed`).not.toBeVisible()
   }
 
+  /**
+   * Asserts that there is no validation error present.
+   */
   async expectNoValidationError() {
     const errorLocator = this.root.locator(`.mantine-InputWrapper-error`)
     await expect(errorLocator, `${this.name} should have no validation error`).not.toBeVisible()
   }
 
+  /**
+   * Asserts that a validation error with the specified message is present.
+   * @param message The expected validation error message.
+   */
   async expectValidationError(message: string) {
     const errorLocator = this.root.locator(`.mantine-InputWrapper-error`).filter({ hasText: message })
     await expect(errorLocator, `${this.name} should have validation error: "${message}"`).toBeVisible()

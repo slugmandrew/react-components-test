@@ -13,8 +13,8 @@ export class SideDrawerObj extends ConfirmablePanelObj {
   // Reset is something that side drawers commonly have, but modals do not
   readonly ResetButton: Locator
 
-  constructor(root: Locator) {
-    super(root, "SideDrawer")
+  constructor(page: Page, root: Locator) {
+    super(page, root, "SideDrawer")
     this.Header = this.root.getByTestId("side-drawer-header")
     this.Body = this.root.getByTestId("side-drawer-body")
     this.Footer = this.root.getByTestId("side-drawer-footer")
@@ -29,7 +29,7 @@ export class SideDrawerObj extends ConfirmablePanelObj {
    */
   static getByPosition(page: Page, position: "right" | "left" | "header") {
     const root = page.getByTestId(`side-drawer-${position}`)
-    return new SideDrawerObj(root)
+    return new SideDrawerObj(page, root)
   }
 
   /**

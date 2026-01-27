@@ -1,17 +1,19 @@
 ---
-title: Playwright Component Objects
+title: Playwright Component Object Models
 ---
 classDiagram
     direction LR
     class WrappedLocator {
         #root Locator
         +constructor(root)
-        +button(label) Locator
-        +inputField(label) Locator
-        +checkboxCard(label) Locator
-        +containsText(text) Promise~void~
         +expectVisible() Promise~void~
         +expectNotVisible() Promise~void~
+    }
+
+    class HasValidation {
+        <<interface>>
+        +expectNoValidationError() Promise~void~
+        +expectValidationError(message) Promise~void~
     }
 
 %% Panels
@@ -25,6 +27,25 @@ classDiagram
         +CloseButton Locator
     }
 
+    class PanelObj {
+        +constructor(root)
+        +button(label) Locator
+        +inputField(label) Locator
+        +checkboxCard(label) Locator
+        +expectText(text) Promise~void~
+    }
+
+    class InputObj {
+        -page: Page
+        -input: Locator
+        #constructor(page: Page, input: Locator, name: string)
+        +getByLabel(page: Page, label: string)$: InputObj
+        +getByPlaceholder(page: Page, placeholder: string)$: InputObj
+        +expectValue(value: string): Promise<void>
+        +expectNoValidationError(): Promise<void>
+        +expectValidationError(message: string): Promise<void>
+    }
+
     class ModalObj {
         +constructor(root)
         +expectTitle(title) Promise~void~
@@ -34,7 +55,7 @@ classDiagram
     }
     class SideDrawerObj {
         +constructor(root)
-        +getByPosition(page, position)$ Promise~SideDrawerObj~
+        +getByLocation(page, location)$ Promise~SideDrawerObj~
         +expectTitle(title) Promise~void~
         +closeDrawer() Promise~void~
         +Header Locator
@@ -58,8 +79,8 @@ classDiagram
 %% Selects
     class BaseSelectObj {
         <<abstract>>
-        #page : Page
-        #trigger : Locator
+        #page: Page
+        #trigger: Locator
         +open(): Promise<void>
         +close(): Promise<void>
         #getListbox(): Locator
@@ -69,23 +90,29 @@ classDiagram
     }
     class QueueSelectObj
     class MultiSelectObj {
-        -clearButton : Locator
-        -pills : Locator
-        -pillRemoveButtons : Locator
+        -clearButton: Locator
+        -pills: Locator
+        -pillRemoveButtons: Locator
         -constructor(page: Page, input: Locator)
     }
 
+    WrappedLocator *-- PanelObj
+    WrappedLocator *-- InputObj
+    WrappedLocator *-- BaseCardObj
+    WrappedLocator *-- BaseSelectObj
+    WrappedLocator *-- TableObj
 %% Panels
-    WrappedLocator *-- ConfirmablePanelObj
+    PanelObj <|-- ConfirmablePanelObj
     ConfirmablePanelObj *-- ModalObj
     ConfirmablePanelObj *-- SideDrawerObj
 %% Cards
-    WrappedLocator *-- BaseCardObj
     BaseCardObj *-- ActionCardObj
     BaseCardObj *-- KeyCardObj
     BaseCardObj *-- UserCardObj
 %% Selects
-    WrappedLocator *-- BaseSelectObj
     BaseSelectObj *-- SelectObj
     BaseSelectObj *-- QueueSelectObj
     BaseSelectObj *-- MultiSelectObj
+%%    Interfaces
+    BaseSelectObj ..|> HasValidation
+    InputObj ..|> HasValidation
