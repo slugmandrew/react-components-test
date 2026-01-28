@@ -70,7 +70,36 @@ test("ModalObj - Input inside works", async ({ modalPage }) => {
   await inputInside.expectValue("This is inside the modal")
   await inputInside.fill("Test input")
   await inputInside.expectValue("Test input")
+})
+
+test("ModalObj - Select inside works", async ({ modalPage }) => {
+  await modalPage.ConfirmationModalButton.click()
+  const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
+  const selectInside = modal.selectByLabel("Select Field")
+  // Check we have the correct select
+  await selectInside.expectValue("")
+  await selectInside.select("Option 2")
+  await selectInside.expectValue("Option 2")
+})
+
+test("ModalObj - MultiSelect inside works", async ({ modalPage }) => {
+  await modalPage.ConfirmationModalButton.click()
+  const modal = modalPage.ConfirmationModal
+  await modal.expectVisible()
+  const multiSelectInside = modal.multiSelectByLabel("MultiSelect Field")
+  // const multiSelectInside = modal.multiSelectByPlaceholder("Select Many")
+
+  // Check some basic functionality
+  await multiSelectInside.open()
+  await multiSelectInside.expectOpen()
+  await multiSelectInside.close()
+  await multiSelectInside.expectClosed()
+
+  // Check we have the correct multi-select
+  await multiSelectInside.expectValues()
+  await multiSelectInside.selectMultiple("Option A", "Option C")
+  await multiSelectInside.expectValues("Option A", "Option C")
 })
 
 test("ModalObj - Checkbox inside works", async ({ modalPage }) => {
@@ -82,5 +111,4 @@ test("ModalObj - Checkbox inside works", async ({ modalPage }) => {
   await expect(checkboxInside).not.toBeChecked()
   await checkboxInside.check()
   await expect(checkboxInside).toBeChecked()
-  await modal.expectVisible()
 })

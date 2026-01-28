@@ -23,7 +23,7 @@ export class InputObj extends WrappedLocator implements HasValidation {
     super(root, name)
     this.input = input
 
-    // Essentially proxy all common Locator methods we might want to use on inputs
+    // Proxy to the input, not the root
     this.fill = this.input.fill.bind(this.input)
     this.clear = this.input.clear.bind(this.input)
     this.focus = this.input.focus.bind(this.input)
@@ -55,7 +55,7 @@ export class InputObj extends WrappedLocator implements HasValidation {
 
   /**
    * Asserts that the input has the specified value.
-   * @param value
+   * @param value The expected value.
    */
   async expectValue(value: string) {
     await expect(this.input, `${this.name} should have value "${value}"`).toHaveValue(value)

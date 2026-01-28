@@ -1,5 +1,6 @@
-import { Locator, Page, expect } from "@playwright/test"
+import { expect, Locator, Page } from "@playwright/test"
 import { BaseSelectObj } from "./BaseSelectObj"
+import { Container } from "testing/WrappedLocator"
 
 export class MultiSelectObj extends BaseSelectObj {
   private readonly clearButton: Locator
@@ -11,18 +12,31 @@ export class MultiSelectObj extends BaseSelectObj {
     // Clicks the wrapper, rather than the invisible input inside
     const trigger = root.locator(".mantine-MultiSelect-input")
     super(root, page, trigger, "MultiSelect")
+
     this.clearButton = root.locator(".mantine-InputClearButton-root")
     this.pills = root.locator(".mantine-MultiSelect-pill")
     this.pillRemoveButtons = root.locator(".mantine-Pill-remove")
   }
 
-  static getByLabel(page: Page, label: string): MultiSelectObj {
-    const input = page.getByRole("textbox", { name: label })
+  /**
+   * Get a MultiSelectObj by its associated label.
+   * @param page The Playwright Page object
+   * @param container The container to search within (Page or Locator)
+   * @param label The label text associated with the multi-select
+   */
+  static getByLabel(page: Page, label: string, container?: Container): MultiSelectObj {
+    const input = (container ?? page).getByRole("textbox", { name: label, exact: true })
     return new MultiSelectObj(page, input)
   }
 
-  static getByPlaceholder(page: Page, placeholder: string): MultiSelectObj {
-    const input = page.getByPlaceholder(placeholder, { exact: true })
+  /**
+   * Get a MultiSelectObj by its placeholder text.
+   * @param page The Playwright Page object
+   * @param container The container to search within (Page or Locator)
+   * @param placeholder The placeholder text of the multi-select
+   */
+  static getByPlaceholder(page: Page, placeholder: string, container?: Container): MultiSelectObj {
+    const input = (container ?? page).getByPlaceholder(placeholder, { exact: true })
     return new MultiSelectObj(page, input)
   }
 
