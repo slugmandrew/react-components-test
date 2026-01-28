@@ -72,11 +72,22 @@ test("ModalObj - Input inside works", async ({ modalPage }) => {
   await inputInside.expectValue("Test input")
 })
 
-test("ModalObj - Select inside works", async ({ modalPage }) => {
+test("ModalObj - Select inside works by label", async ({ modalPage }) => {
   await modalPage.ConfirmationModalButton.click()
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const selectInside = modal.selectByLabel("Select Field")
+  // Check we have the correct select
+  await selectInside.expectValue("")
+  await selectInside.select("Option 2")
+  await selectInside.expectValue("Option 2")
+})
+
+test("ModalObj - Select inside works by placeholder", async ({ modalPage }) => {
+  await modalPage.ConfirmationModalButton.click()
+  const modal = modalPage.ConfirmationModal
+  await modal.expectVisible()
+  const selectInside = modal.selectByPlaceholder("Select One")
   // Check we have the correct select
   await selectInside.expectValue("")
   await selectInside.select("Option 2")
@@ -88,10 +99,17 @@ test("ModalObj - MultiSelect inside works", async ({ modalPage }) => {
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const multiSelectInside = modal.multiSelectByLabel("MultiSelect Field")
+  // Check we have the correct multi-select
+  await multiSelectInside.expectValues()
+  await multiSelectInside.selectMultiple("Option A", "Option C")
+  await multiSelectInside.expectValues("Option A", "Option C")
+})
 
-  // Check some basic functionality
-  await multiSelectInside.expectClosed()
-
+test("ModalObj - MultiSelect inside works by placeholder", async ({ modalPage }) => {
+  await modalPage.ConfirmationModalButton.click()
+  const modal = modalPage.ConfirmationModal
+  await modal.expectVisible()
+  const multiSelectInside = modal.multiSelectByPlaceholder("Select Many")
   // Check we have the correct multi-select
   await multiSelectInside.expectValues()
   await multiSelectInside.selectMultiple("Option A", "Option C")

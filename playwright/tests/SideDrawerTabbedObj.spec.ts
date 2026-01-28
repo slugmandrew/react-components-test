@@ -84,6 +84,21 @@ test("SideDrawerTabbedObj - Checkbox inside works", async ({ sideDrawerTabbedPag
   await sideDrawer.PrimaryPanel.expectVisible()
 })
 
+test("SideDrawerTabbedObj - CheckboxCard inside works", async ({ sideDrawerTabbedPage }) => {
+  await sideDrawerTabbedPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerTabbedPage.SideDrawer
+  // Verify primary panel is visible and secondary panel is not
+  await sideDrawer.PrimaryPanel.expectVisible()
+  await sideDrawer.SecondaryPanel.expectNotVisible()
+
+  const checkboxCardInside = sideDrawer.PrimaryPanel.checkboxCard("Checkbox Card Field")
+  // Check we have the correct checkbox card
+  await expect(checkboxCardInside).not.toBeChecked()
+  await checkboxCardInside.check()
+  await expect(checkboxCardInside).toBeChecked()
+  await sideDrawer.PrimaryPanel.expectVisible()
+})
+
 test("SideDrawerTabbedObj - Expand and Contract works", async ({ sideDrawerTabbedPage }) => {
   await sideDrawerTabbedPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerTabbedPage.SideDrawer

@@ -41,6 +41,7 @@ export const SideDrawerTabbedPage: FC = () => {
       <Stack>
         <TextInput label="Input Field" placeholder="Type something..." value={"This is another red herring!"} />
         <Checkbox label="Checkbox Field" checked />
+        <CheckboxCard label="Checkbox Card Field" checked />
       </Stack>
       <SideDrawerTabbed
         location={"right"}

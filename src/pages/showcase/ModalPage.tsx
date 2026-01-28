@@ -36,8 +36,13 @@ export const ModalPage: FC = () => {
       </Group>
       <Stack>
         <TextInput label="Input Field" placeholder="Type something..." value={"This is another red herring!"} />
-        <Select label="Select Field" data={["Option 1", "Option 2", "Option 3"]} defaultValue={"Option 2"} />
-        <MultiSelect label="MultiSelect Field" data={["Option A", "Option B", "Option C"]} defaultValue={["Option A", "Option C"]} />
+        <Select label="Select Field" data={["Option 1", "Option 2", "Option 3"]} defaultValue={"Option 2"} placeholder={"Select One"} />
+        <MultiSelect
+          label="MultiSelect Field"
+          data={["Option A", "Option B", "Option C"]}
+          defaultValue={["Option A", "Option C"]}
+          placeholder={"Select Many"}
+        />
         <Checkbox label="Checkbox Field" checked />
       </Stack>
       <ConfirmationModal
@@ -57,7 +62,7 @@ export const ModalPage: FC = () => {
             Button
           </Button>
           <TextInput label="Input Field" placeholder="Type something..." defaultValue={"This is inside the modal"} />
-          <Select label="Select Field" data={["Option 1", "Option 2", "Option 3"]} />
+          <Select label="Select Field" data={["Option 1", "Option 2", "Option 3"]} placeholder={"Select One"} />
           <MultiSelect label="MultiSelect Field" data={["Option A", "Option B", "Option C"]} placeholder={"Select Many"} />
           {/* Needs to be unchecked to differentiate from the one on the main page */}
           <Checkbox label="Checkbox Field" />
