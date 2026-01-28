@@ -9,6 +9,11 @@ import { Router } from "./Router"
  */
 const sidebarItems: FormpipeSidebarItem[] = [
   {
+    label: "Home",
+    path: Routes.Home,
+    icon: "house-chimney",
+  },
+  {
     label: "Playwright Showcase",
     path: Routes.PlaywrightShowcase.Main,
     icon: "list-ul",

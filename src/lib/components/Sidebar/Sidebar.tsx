@@ -62,10 +62,26 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
    */
   useEffect(() => setMobileSidebarExpanded(false), [activePath, isMobile])
 
+  function isCurrentRoute(navItem: FormpipeSidebarItem): boolean {
+    const navPath = navItem.path ?? ""
+
+    if (activePath == navPath) {
+      return true
+    } else {
+      return navPath.length > 0 && navPath !== "/" && activePath.endsWith(navPath)
+    }
+  }
+
+  function isParentOfCurrentRoute(navItem: FormpipeSidebarItem): boolean {
+    return (navItem.subItems ?? []).some(isCurrentRoute)
+  }
+
+  const isExpanded = desktopSidebarExpanded || mobileSidebarExpanded
+
   return (
-    <Flex w={mobileSidebarExpanded || desktopSidebarExpanded ? "100%" : 59} className={classes.root}>
+    <Flex w={isExpanded ? "100%" : 59} className={classes.root}>
       <List style={{ overflow: "hidden" }}>
-        <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={mobileSidebarExpanded || desktopSidebarExpanded ? 10 : 5}>
+        <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={isExpanded ? 10 : 5}>
           {items.map((navItem: FormpipeSidebarItem) => (
             <Fragment key={`${navItem.label}_${navItem.path}`}>
               <Popover
@@ -100,19 +116,11 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                           itemLabel: classes.itemLabel,
                           itemIcon: classes.itemIcon,
                         }}
-                        data-active={
-                          activePath === navItem.path ||
-                          (!desktopSidebarExpanded &&
-                            !mobileSidebarExpanded &&
-                            navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path))))
-                        }
-                        data-submenuheader={
-                          (desktopSidebarExpanded || mobileSidebarExpanded) &&
-                          navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))
-                        }
+                        data-active={isCurrentRoute(navItem) || (!isExpanded && isParentOfCurrentRoute(navItem))}
+                        data-submenuheader={isExpanded && isParentOfCurrentRoute(navItem)}
                         data-submenuhovered={popoverOpen === navItem.label}
                         data-testid={`${navItem.label}-menu-item`}>
-                        {desktopSidebarExpanded || mobileSidebarExpanded ? navItem.label : null}
+                        {isExpanded ? navItem.label : null}
                       </ListItem>
                     </LinkComponent>
                   </Popover.Target>
@@ -147,7 +155,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                                 itemLabel: classes.subItemLabel,
                                 itemIcon: classes.popoverItemIcon,
                               }}
-                              data-active={subItem.path === activePath || (subItem.path && activePath.includes(subItem.path))}
+                              data-active={isCurrentRoute(subItem)}
                               data-testid={`${subItem.label}-popover-menu-item`}>
                               {subItem.label}
                             </ListItem>
@@ -159,14 +167,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                 )}
               </Popover>
               {/** Submenu list items, only rendered when sidebar is expanded */}
-              {(desktopSidebarExpanded || mobileSidebarExpanded) && navItem.subItems?.length && (
-                <Collapse
-                  in={
-                    isMobile ||
-                    activePath === navItem.path ||
-                    navItem.subItems.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))
-                  }
-                  className={classes.subMenu}>
+              {isExpanded && navItem.subItems?.length && (
+                <Collapse in={isMobile || isCurrentRoute(navItem) || isParentOfCurrentRoute(navItem)} className={classes.subMenu}>
                   {navItem.subItems.map((subItem) => (
                     <LinkComponent key={subItem.path} {...({ [linkPropName]: subItem.path } as T)} style={{ textDecoration: "none" }}>
                       <ListItem
@@ -182,7 +184,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                           itemLabel: classes.itemLabel,
                           itemIcon: classes.itemIcon,
                         }}
-                        data-active={subItem.path === activePath || (subItem.path && activePath.includes(subItem.path))}
+                        data-active={isCurrentRoute(subItem)}
                         data-testid={`${subItem.label}-sub-menu-item`}>
                         {subItem.label}
                       </ListItem>
@@ -195,7 +197,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
         </ScrollArea>
       </List>
       <Stack gap={0} mt={5}>
-        <Divider mx={desktopSidebarExpanded || mobileSidebarExpanded ? 20 : 7} />
+        <Divider mx={isExpanded ? 20 : 7} />
         <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0}>
           {/** Optional bottom link item area */}
           {bottomLinkItem && (
