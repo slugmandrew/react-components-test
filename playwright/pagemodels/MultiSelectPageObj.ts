@@ -9,8 +9,8 @@ export default class MultiSelectPageObj extends BasePageObj {
 
   constructor(page: Page) {
     super(page, "MultiSelect Showcase", "playwright-showcase/multi-select")
-    this.SelectByLabel = MultiSelectObj.getByLabel(this.page, "Select One")
+    this.SelectByLabel = MultiSelectObj.getByLabel(this.page, "MultiSelect One")
     this.SelectByPlaceholder = MultiSelectObj.getByPlaceholder(this.page, "Pick value from select two")
-    this.SelectWithValidation = MultiSelectObj.getByLabel(this.page, "Select With Validation")
+    this.SelectWithValidation = MultiSelectObj.getByLabel(this.page, "MultiSelect With Validation")
   }
 }

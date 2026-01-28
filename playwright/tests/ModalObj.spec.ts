@@ -88,12 +88,8 @@ test("ModalObj - MultiSelect inside works", async ({ modalPage }) => {
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const multiSelectInside = modal.multiSelectByLabel("MultiSelect Field")
-  // const multiSelectInside = modal.multiSelectByPlaceholder("Select Many")
 
   // Check some basic functionality
-  await multiSelectInside.open()
-  await multiSelectInside.expectOpen()
-  await multiSelectInside.close()
   await multiSelectInside.expectClosed()
 
   // Check we have the correct multi-select

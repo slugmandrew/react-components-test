@@ -7,10 +7,9 @@ import { Container } from "testing/WrappedLocator"
  * @see BaseSelectObj
  */
 export class SelectObj extends BaseSelectObj {
-  constructor(page: Page, trigger: Locator) {
-    // The root is the parent
-    const root = page.locator(".mantine-InputWrapper-root").filter({ has: trigger })
-    super(root, page, trigger, "Select")
+  constructor(page: Page, input: Locator) {
+    const root = page.locator(".mantine-InputWrapper-root").filter({ has: input })
+    super(root, page, input, "Select")
   }
 
   /**
@@ -20,8 +19,9 @@ export class SelectObj extends BaseSelectObj {
    * @param container The container to search within (Page or Locator)
    */
   static getByLabel(page: Page, label: string, container?: Container): SelectObj {
-    const trigger = (container ?? page).getByRole("textbox", { name: label, exact: true })
-    return new SelectObj(page, trigger)
+    const scope = container ?? page
+    const input = scope.getByRole("textbox", { name: label, exact: true })
+    return new SelectObj(page, input)
   }
 
   /**
@@ -31,8 +31,9 @@ export class SelectObj extends BaseSelectObj {
    * @param container The container to search within (Page or Locator)
    */
   static getByPlaceholder(page: Page, placeholder: string, container?: Container): SelectObj {
-    const trigger = (container ?? page).getByPlaceholder(placeholder, { exact: true })
-    return new SelectObj(page, trigger)
+    const scope = container ?? page
+    const input = scope.getByPlaceholder(placeholder, { exact: true })
+    return new SelectObj(page, input)
   }
 
   /**

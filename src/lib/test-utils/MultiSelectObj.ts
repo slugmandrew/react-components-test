@@ -7,8 +7,23 @@ export class MultiSelectObj extends BaseSelectObj {
   private readonly pills: Locator
   private readonly pillRemoveButtons: Locator
 
+  /**
+   * **Note:** XPath is used here to allow us to always find the correct root element,
+   * even if the multiselect is being located inside a dialog or other container.
+   * We can not use .filter({ has: input })  (as we do in the regular select) because that
+   * fails when the input is inside a dialog due to how Playwright scopes locators.
+   *
+   * When we select from the page we end up with: `page -> root(has textbox)`
+   * When we select from inside a dialog we get: `dialog -> root(has dialog -> textbox)`
+   *
+   * This seems fine on the face of it, but when we then access the trigger from the root,
+   * we end up unable to click it because Playwright complains that the element is not visible.
+   *
+   * This drove me mad for hours. We could use filter: { hasText }, but that doesn't allow for selection via placeholder.
+   */
   private constructor(page: Page, input: Locator) {
-    const root = page.locator(".mantine-MultiSelect-root").filter({ has: input })
+    const root = input.locator("xpath=ancestor::*[contains(@class,'mantine-MultiSelect-root')][1]")
+
     // Clicks the wrapper, rather than the invisible input inside
     const trigger = root.locator(".mantine-MultiSelect-input")
     super(root, page, trigger, "MultiSelect")
@@ -21,8 +36,8 @@ export class MultiSelectObj extends BaseSelectObj {
   /**
    * Get a MultiSelectObj by its associated label.
    * @param page The Playwright Page object
-   * @param container The container to search within (Page or Locator)
    * @param label The label text associated with the multi-select
+   * @param container The container to search within (Page or Locator)
    */
   static getByLabel(page: Page, label: string, container?: Container): MultiSelectObj {
     const input = (container ?? page).getByRole("textbox", { name: label, exact: true })
@@ -32,8 +47,8 @@ export class MultiSelectObj extends BaseSelectObj {
   /**
    * Get a MultiSelectObj by its placeholder text.
    * @param page The Playwright Page object
-   * @param container The container to search within (Page or Locator)
    * @param placeholder The placeholder text of the multi-select
+   * @param container The container to search within (Page or Locator)
    */
   static getByPlaceholder(page: Page, placeholder: string, container?: Container): MultiSelectObj {
     const input = (container ?? page).getByPlaceholder(placeholder, { exact: true })
