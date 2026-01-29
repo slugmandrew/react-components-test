@@ -66,6 +66,7 @@ test("ModalObj - Input inside works", async ({ modalPage }) => {
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const inputInside = modal.textbox("Input Field")
+  await inputInside.expectVisible()
   // Check we have the correct input
   await inputInside.expectValue("This is inside the modal")
   await inputInside.fill("Test input")
@@ -77,6 +78,7 @@ test("ModalObj - Select inside works by label", async ({ modalPage }) => {
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const selectInside = modal.selectByLabel("Select Field")
+  await selectInside.expectVisible()
   // Check we have the correct select
   await selectInside.expectValue("")
   await selectInside.select("Option 2")
@@ -88,6 +90,7 @@ test("ModalObj - Select inside works by placeholder", async ({ modalPage }) => {
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const selectInside = modal.selectByPlaceholder("Select One")
+  await selectInside.expectVisible()
   // Check we have the correct select
   await selectInside.expectValue("")
   await selectInside.select("Option 2")
@@ -99,6 +102,7 @@ test("ModalObj - MultiSelect inside works", async ({ modalPage }) => {
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const multiSelectInside = modal.multiSelectByLabel("MultiSelect Field")
+  await multiSelectInside.expectVisible()
   // Check we have the correct multi-select
   await multiSelectInside.expectValues()
   await multiSelectInside.selectMultiple("Option A", "Option C")
@@ -110,6 +114,7 @@ test("ModalObj - MultiSelect inside works by placeholder", async ({ modalPage })
   const modal = modalPage.ConfirmationModal
   await modal.expectVisible()
   const multiSelectInside = modal.multiSelectByPlaceholder("Select Many")
+  await multiSelectInside.expectVisible()
   // Check we have the correct multi-select
   await multiSelectInside.expectValues()
   await multiSelectInside.selectMultiple("Option A", "Option C")

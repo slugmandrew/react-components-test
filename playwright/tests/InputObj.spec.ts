@@ -94,3 +94,11 @@ test("InputObj works by for password input", async ({ inputPage }) => {
   await input.expectValue("short")
   await input.expectValidationError("Password must be at least 8 characters")
 })
+
+/**
+ * Checks that we don't need to pass the asterisk as part of the label
+ */
+test("InputObj works with required fields", async ({ inputPage }) => {
+  const input = inputPage.RequiredInput
+  await input.expectVisible()
+})

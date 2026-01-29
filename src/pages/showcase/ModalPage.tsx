@@ -61,7 +61,7 @@ export const ModalPage: FC = () => {
           <Button variant={"outline"} onClick={() => toast("Button inside ConfirmationModal clicked")}>
             Button
           </Button>
-          <TextInput label="Input Field" placeholder="Type something..." defaultValue={"This is inside the modal"} />
+          <TextInput label="Input Field" placeholder="Type something..." defaultValue={"This is inside the modal"} required />
           <Select label="Select Field" data={["Option 1", "Option 2", "Option 3"]} placeholder={"Select One"} />
           <MultiSelect label="MultiSelect Field" data={["Option A", "Option B", "Option C"]} placeholder={"Select Many"} />
           {/* Needs to be unchecked to differentiate from the one on the main page */}

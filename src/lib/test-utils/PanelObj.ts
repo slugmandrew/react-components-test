@@ -35,7 +35,7 @@ export class PanelObj extends WrappedLocator {
   /**
    * Finds an input field (textbox) by its accessible label within the root locator.
    */
-  textbox = (label: string): InputObj => InputObj.getByLabel(this.root, label)
+  textbox = (label: string): InputObj => InputObj.getByLabel(this.page, label, this.root)
 
   /**
    * Finds a select dropdown by its associated label within the root locator.

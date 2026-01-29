@@ -7,9 +7,12 @@ import { Container } from "testing/WrappedLocator"
  * @see BaseSelectObj
  */
 export class SelectObj extends BaseSelectObj {
+  readonly input: Locator
+
   constructor(page: Page, input: Locator) {
     const root = page.locator(".mantine-InputWrapper-root").filter({ has: input })
     super(root, page, input, "Select")
+    this.input = input
   }
 
   /**
@@ -43,6 +46,22 @@ export class SelectObj extends BaseSelectObj {
   async select(optionText: string) {
     await this.open()
     await this.page.getByRole("option", { name: optionText, exact: true }).click()
+  }
+
+  /**
+   * Asserts that the input is visible. Overrides the base implementation to check the input element,
+   * rather than the wrapper.
+   */
+  override expectVisible = async () => {
+    await expect(this.input, `${this.name} should be visible`).toBeVisible()
+  }
+
+  /**
+   * Asserts that the input is not visible. Overrides the base implementation to check the input element,
+   * rather than the wrapper.
+   */
+  override expectNotVisible = async () => {
+    await expect(this.input, `${this.name} should not be visible`).not.toBeVisible()
   }
 
   /**

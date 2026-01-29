@@ -8,6 +8,7 @@ export default class InputPageObj extends BasePageObj {
   readonly DateInput: InputObj
   readonly TimeInput: InputObj
   readonly PasswordInput: InputObj
+  readonly RequiredInput: InputObj
 
   constructor(page: Page) {
     super(page, "Input Showcase", "playwright-showcase/input")
@@ -16,5 +17,6 @@ export default class InputPageObj extends BasePageObj {
     this.DateInput = InputObj.getByLabel(this.page, "Date Input")
     this.TimeInput = InputObj.getByLabel(this.page, "Time Input")
     this.PasswordInput = InputObj.getByLabel(this.page, "Password Input")
+    this.RequiredInput = InputObj.getByLabel(this.page, "Required Input")
   }
 }

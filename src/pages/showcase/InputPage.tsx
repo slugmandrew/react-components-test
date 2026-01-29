@@ -44,6 +44,7 @@ export const InputPage: FC = () => {
         onChange={(event) => setPasswordValue(event.currentTarget.value)}
         error={passwordValue.length > 0 && passwordValue.length < 8 ? "Password must be at least 8 characters" : null}
       />
+      <TextInput label={"Required Input"} required />
     </Stack>
   )
 }
