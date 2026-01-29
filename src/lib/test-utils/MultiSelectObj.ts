@@ -1,6 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test"
 import { BaseSelectObj } from "./BaseSelectObj"
-import { Container } from "testing/WrappedLocator"
+import { Container } from "./WrappedLocator"
 
 export class MultiSelectObj extends BaseSelectObj {
   private readonly clearButton: Locator
