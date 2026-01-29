@@ -13,6 +13,8 @@ export default defineConfig({
     port: 5173,
   },
   build: {
+    sourcemap: "inline",
+    minify: false,
     lib: {
       entry: {
         main: resolve(__dirname, "src/lib/main.ts"),
