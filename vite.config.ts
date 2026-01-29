@@ -13,7 +13,7 @@ export default defineConfig({
     port: 5173,
   },
   build: {
-    sourcemap: "inline",
+    sourcemap: true,
     minify: false,
     lib: {
       entry: {
