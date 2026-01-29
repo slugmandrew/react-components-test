@@ -43,7 +43,8 @@
     "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css"
   },
   "files": [
-    "dist/*"
+    "dist",
+    "src"
   ],
   "scripts": {
     "start": "vite dev",
