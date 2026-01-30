@@ -1,7 +1,7 @@
 import { FC, useState } from "react"
-import { Title } from "components/Title/Title"
 import { NumberInput, PasswordInput, Stack, TextInput } from "@mantine/core"
 import { DateInput, TimeInput } from "@mantine/dates"
+import { Title } from "components/Title/Title"
 
 export const InputPage: FC = () => {
   const [textValue, setTextValue] = useState<string>("")

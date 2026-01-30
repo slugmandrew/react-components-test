@@ -1,6 +1,6 @@
 import { expect, Locator, Page } from "@playwright/test"
-import { WrappedLocator } from "testing/WrappedLocator"
-import { HasValidation } from "testing/HasValidation"
+import { WrappedLocator } from "./WrappedLocator"
+import { HasValidation } from "./HasValidation"
 
 /**
  * Base class for select-like components (e.g., dropdowns, multi-selects).

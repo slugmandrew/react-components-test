@@ -1,5 +1,5 @@
 import { expect, Locator, Page } from "@playwright/test"
-import { PanelObj } from "testing/PanelObj"
+import { PanelObj } from "./PanelObj"
 
 /**
  * A test utility class for interacting with confirmable panels that have 'Confirm', 'Cancel', 'Close', and 'X' buttons.

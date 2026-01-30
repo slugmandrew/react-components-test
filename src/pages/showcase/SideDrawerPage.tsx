@@ -4,8 +4,8 @@ import { Checkbox, Group, MultiSelect, Select, Stack, Text, TextInput } from "@m
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
 import { Button } from "components/Button/Button"
 import { SideDrawer } from "components/SideDrawer/SideDrawer"
-import { useSideDrawer } from "../../lib/hooks/useSideDrawer"
 import { CheckboxCard } from "components/CheckboxCard/CheckboxCard"
+import { useSideDrawer } from "../../lib/hooks/useSideDrawer"
 
 export const SideDrawerPage: FC = () => {
   const toast = useSimpleToast()

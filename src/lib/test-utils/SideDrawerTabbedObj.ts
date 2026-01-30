@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test"
-import { SideDrawerObj } from "testing/SideDrawerObj"
+import { SideDrawerObj } from "./SideDrawerObj"
 import { SideDrawerLocation } from "../../global/types"
 
 /**

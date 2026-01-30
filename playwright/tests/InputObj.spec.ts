@@ -1,4 +1,4 @@
-import { test } from "playwright/fixtures/CustomTest"
+import { test } from "../fixtures/CustomTest"
 
 test("InputObj works by for text input", async ({ inputPage }) => {
   const input = inputPage.TextInput

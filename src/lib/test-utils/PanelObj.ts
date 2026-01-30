@@ -1,7 +1,8 @@
-import { Locator, expect, Page } from "@playwright/test"
+import { expect, Locator, Page } from "@playwright/test"
 import { WrappedLocator } from "./WrappedLocator"
-import { InputObj } from "testing/InputObj"
-import { MultiSelectObj, SelectObj } from "../testing"
+import { InputObj } from "./InputObj"
+import { SelectObj } from "./SelectObj"
+import { MultiSelectObj } from "./MultiSelectObj"
 
 /**
  * A test utility class for interacting with plain old panels that can contain other elements.
