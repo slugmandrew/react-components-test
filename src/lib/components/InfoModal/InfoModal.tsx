@@ -2,7 +2,7 @@ import { BaseModal, CommonModalProps } from "../BaseModal/BaseModal"
 import { FC, ReactNode } from "react"
 import { Text } from "@mantine/core"
 
-type BasicModalProps = CommonModalProps & {
+export type BasicModalProps = CommonModalProps & {
   message?: string
   children: ReactNode
   onClose: () => void
