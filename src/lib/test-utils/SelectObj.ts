@@ -2,13 +2,13 @@ import { expect, Locator, Page } from "@playwright/test"
 import { BaseSelectObj } from "./BaseSelectObj"
 import { Container } from "./WrappedLocator"
 
-/**
+/**h
  * Page Object Model for a Select control.
  * @see BaseSelectObj
  */
 export class SelectObj extends BaseSelectObj {
   constructor(page: Page, input: Locator) {
-    const root = page.locator(".mantine-InputWrapper-root").filter({ has: input })
+    const root = input.locator("xpath=ancestor::*[contains(@class,'mantine-InputWrapper-root')][1]")
     // In this case, input and trigger are the same element
     super(root, page, input, input, "Select")
   }

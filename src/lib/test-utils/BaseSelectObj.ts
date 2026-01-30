@@ -34,8 +34,6 @@ export abstract class BaseSelectObj extends WrappedLocator implements HasValidat
     const isOpen = await this.isOpen()
     if (isOpen) return
 
-    console.log(`Opening ${this.name}`, this.trigger)
-
     await this.trigger.click()
     await expect(this.getListbox(), `${this.name} listbox should be visible after opening`).toBeVisible()
   }

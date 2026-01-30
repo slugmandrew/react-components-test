@@ -18,8 +18,8 @@ export class InputObj extends WrappedLocator implements HasValidation {
   press: Locator["press"]
   hover: Locator["hover"]
 
-  protected constructor(container: Page | Locator, input: Locator) {
-    const root = container.locator(".mantine-InputWrapper-root").filter({ has: input })
+  protected constructor(input: Locator) {
+    const root = input.locator("xpath=ancestor::*[contains(@class,'mantine-InputWrapper-root')][1]")
     super(root, "Input")
     this.input = input
 
@@ -42,7 +42,7 @@ export class InputObj extends WrappedLocator implements HasValidation {
   static getByLabel(page: Page, label: string, container?: Container): InputObj {
     const scope = container ?? page
     const input = scope.getByRole("textbox", { name: label, exact: true })
-    return new InputObj(page, input)
+    return new InputObj(input)
   }
 
   /**
@@ -54,7 +54,7 @@ export class InputObj extends WrappedLocator implements HasValidation {
   static getByPlaceholder(page: Page, placeholder: string, container?: Container): InputObj {
     const scope = container ?? page
     const input = scope.getByPlaceholder(placeholder, { exact: true })
-    return new InputObj(page, input)
+    return new InputObj(input)
   }
 
   /**

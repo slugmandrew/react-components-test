@@ -1,4 +1,4 @@
-import { FC } from "react"
+import { FC, useState } from "react"
 import { Title } from "components/Title/Title"
 import { Checkbox, Group, MultiSelect, Select, Stack, Text, TextInput } from "@mantine/core"
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
@@ -11,6 +11,9 @@ export const ModalPage: FC = () => {
   const toast = useSimpleToast()
   const [confirmationOpened, { open: openConfirmation, close: closeConfirmation }] = useDisclosure(false)
   const [infoOpened, { open: openInfo, close: closeInfo }] = useDisclosure(false)
+
+  const [inputValue, setInputValue] = useState("This is inside the modal")
+  const [selectValue, setSelectValue] = useState<string | null>(null)
 
   return (
     <Stack>
@@ -61,8 +64,22 @@ export const ModalPage: FC = () => {
           <Button variant={"outline"} onClick={() => toast("Button inside ConfirmationModal clicked")}>
             Button
           </Button>
-          <TextInput label="Input Field" placeholder="Type something..." defaultValue={"This is inside the modal"} required />
-          <Select label="Select Field" data={["Option 1", "Option 2", "Option 3"]} placeholder={"Select One"} />
+          <TextInput
+            label="Input Field"
+            placeholder="Type something..."
+            value={inputValue}
+            onChange={(e) => setInputValue(e.currentTarget.value)}
+            required
+            error={inputValue === "" ? "Required" : null}
+          />
+          <Select
+            label="Select Field"
+            data={["Option 1", "Option 2", "Option 3"]}
+            placeholder={"Select One"}
+            value={selectValue}
+            onChange={setSelectValue}
+            error={selectValue === "Option 2" ? "Must select Option 1 or 3" : null}
+          />
           <MultiSelect label="MultiSelect Field" data={["Option A", "Option B", "Option C"]} placeholder={"Select Many"} />
           {/* Needs to be unchecked to differentiate from the one on the main page */}
           <Checkbox label="Checkbox Field" />

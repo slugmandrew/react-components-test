@@ -73,6 +73,20 @@ test("ModalObj - Input inside works", async ({ modalPage }) => {
   await inputInside.expectValue("Test input")
 })
 
+test("ModalObj - Input inside validation works", async ({ modalPage }) => {
+  await modalPage.ConfirmationModalButton.click()
+  const modal = modalPage.ConfirmationModal
+  await modal.expectVisible()
+  const inputInside = modal.textbox("Input Field")
+  await inputInside.expectVisible()
+  // Check we have the correct input
+  await inputInside.expectValue("This is inside the modal")
+  await inputInside.fill("")
+  await inputInside.expectValue("")
+  // Check for validation error
+  await inputInside.expectValidationError("Required")
+})
+
 test("ModalObj - Select inside works by label", async ({ modalPage }) => {
   await modalPage.ConfirmationModalButton.click()
   const modal = modalPage.ConfirmationModal
@@ -83,6 +97,20 @@ test("ModalObj - Select inside works by label", async ({ modalPage }) => {
   await selectInside.expectValue("")
   await selectInside.select("Option 2")
   await selectInside.expectValue("Option 2")
+})
+
+test("ModalObj - Select inside validation works", async ({ modalPage }) => {
+  await modalPage.ConfirmationModalButton.click()
+  const modal = modalPage.ConfirmationModal
+  await modal.expectVisible()
+  const selectInside = modal.selectByLabel("Select Field")
+  await selectInside.expectVisible()
+  // Check we have the correct select
+  await selectInside.expectValue("")
+  await selectInside.select("Option 2")
+  await selectInside.expectValue("Option 2")
+  // Check for validation error
+  await selectInside.expectValidationError("Must select Option 1 or 3")
 })
 
 test("ModalObj - Select inside works by placeholder", async ({ modalPage }) => {
