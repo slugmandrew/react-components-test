@@ -7,12 +7,10 @@ import { Container } from "./WrappedLocator"
  * @see BaseSelectObj
  */
 export class SelectObj extends BaseSelectObj {
-  readonly input: Locator
-
   constructor(page: Page, input: Locator) {
     const root = page.locator(".mantine-InputWrapper-root").filter({ has: input })
-    super(root, page, input, "Select")
-    this.input = input
+    // In this case, input and trigger are the same element
+    super(root, page, input, input, "Select")
   }
 
   /**

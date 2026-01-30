@@ -20,14 +20,14 @@ export class MultiSelectObj extends BaseSelectObj {
    * we end up unable to click it because Playwright complains that the element is not visible.
    *
    * This drove me mad for hours. We could use filter: { hasText }, but that doesn't allow for selection via placeholder.
+   * As such, XPath is actually the cleanest solution here, and allows us to consistently find the correct root element.
    */
   private constructor(page: Page, input: Locator) {
     const root = input.locator("xpath=ancestor::*[contains(@class,'mantine-MultiSelect-root')][1]")
 
     // Clicks the wrapper, rather than the invisible input inside
     const trigger = root.locator(".mantine-MultiSelect-input")
-    super(root, page, trigger, "MultiSelect")
-
+    super(root, page, input, trigger, "MultiSelect")
     this.clearButton = root.locator(".mantine-InputClearButton-root")
     this.pills = root.locator(".mantine-MultiSelect-pill")
     this.pillRemoveButtons = root.locator(".mantine-Pill-remove")
@@ -62,6 +62,10 @@ export class MultiSelectObj extends BaseSelectObj {
     }
   }
 
+  /**
+   * Asserts that the multi-select has the specified selected values.
+   * @param expectedValues The expected selected values.
+   */
   async expectValues(...expectedValues: string[]): Promise<void> {
     const count = expectedValues.length
     // First check the count, which also ensures we wait until the pills are rendered
@@ -72,16 +76,48 @@ export class MultiSelectObj extends BaseSelectObj {
     const expected = expectedValues.sort()
 
     // Compare arrays
-    expect(actual, `Selected values should be [${expected.join(", ")}], got [${actual.join(", ")}]`).toEqual(expected)
+    expect(actual, `MultiSelect Selected values should be [${expected.join(", ")}], got [${actual.join(", ")}]`).toEqual(expected)
 
     // Close to ensure we aren't covering other elements
     await this.close()
   }
 
+  /**
+   * Asserts that the multi-select contains the specified options.
+   * Useful for verifying the available options in the dropdown, especially after filtering.
+   * @param expectedOptions The expected option texts.
+   */
+  async expectOptions(...expectedOptions: string[]): Promise<void> {
+    // We need to open the select to see the options
+    await this.open()
+    const optionsLocator = this.getListbox().getByRole("option")
+    const count = expectedOptions.length
+    await expect(optionsLocator, `Option count should be ${count}`).toHaveCount(count)
+
+    const actual = (await optionsLocator.allInnerTexts()).sort()
+    const expected = expectedOptions.sort()
+
+    expect(actual, `MultiSelect Options should be [${expected.join(", ")}], got [${actual.join(", ")}]`).toEqual(expected)
+
+    await this.close()
+  }
+
+  /**
+   * Clears all selected values by clicking the remove button on each pill.
+   */
   async clearAll(): Promise<void> {
     const count = await this.pillRemoveButtons.count()
     for (let i = 0; i < count; i++) {
       await this.pillRemoveButtons.nth(0).click() // Always click the first one as the list shrinks
     }
+  }
+
+  /**
+   * Searches for the specified term in the multi-select's search input.
+   * @param term The search term to enter.
+   */
+  async search(term: string): Promise<void> {
+    await this.input.focus()
+    await this.input.fill(term)
   }
 }

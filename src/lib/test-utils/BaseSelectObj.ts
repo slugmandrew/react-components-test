@@ -8,12 +8,15 @@ import { HasValidation } from "./HasValidation"
  */
 export abstract class BaseSelectObj extends WrappedLocator implements HasValidation {
   protected readonly page: Page
+  // The input element associated with the select
+  readonly input: Locator
   // The trigger is the element we click to open/close the select
   protected readonly trigger: Locator
 
-  protected constructor(root: Locator, page: Page, trigger: Locator, name: string) {
+  protected constructor(root: Locator, page: Page, input: Locator, trigger: Locator, name: string) {
     super(root, name)
     this.page = page
+    this.input = input
     this.trigger = trigger
   }
 
@@ -43,6 +46,7 @@ export abstract class BaseSelectObj extends WrappedLocator implements HasValidat
     if (!isOpen) return
 
     await this.trigger.click()
+    await this.input.blur() // Blur the input to close the dropdown (needed for multi-select in searchable mode)
     await expect(this.getListbox(), `${this.name} listbox should be hidden after closing`).not.toBeVisible()
   }
 

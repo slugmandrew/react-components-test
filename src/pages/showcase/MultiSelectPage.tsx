@@ -19,6 +19,7 @@ export const MultiSelectPage: FC = () => {
       <MultiSelect label="MultiSelect One" placeholder="Pick value from select one" data={data} />
       <MultiSelect label="MultiSelect Two" placeholder="Pick value from select two" data={data} />
       <MultiSelect label="MultiSelect With Validation" data={data} value={values} onChange={(values) => setValues(values)} required error={checkError()} />
+      <MultiSelect label="Searchable" placeholder="Pick value from select" data={data} searchable />
     </Stack>
   )
 }
