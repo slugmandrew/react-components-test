@@ -9,6 +9,17 @@ export type UseChangeHandlingReturn = {
   cancelChange: () => void
 }
 
+/**
+ * Custom hook for enabling state intercepts when there is a dirty state. Useful for changes such as tab, segment, card changes etc.
+ *
+ * @param isDirty - A boolean that is used to determine whether the change is intercepted or not.
+ *
+ * @returns
+ * - requestedChange: The currently requested change callback function. This is set when handleChangeRequest is called while isDirty is true.
+ * - handleChangeRequest: The function to wrap around any change you want to intercept. Takes in a callback function that will be executed if the change is confirmed or if isDirty is false.
+ * - confirmChange: When called, this will execute the callback function passed into handleChangeRequest.
+ * - cancelChange: When called, this will throw away the callback function passed into handleChangeRequest.
+ */
 export const useChangeHandling = (isDirty: boolean): UseChangeHandlingReturn => {
   const [requestedChange, setRequestedChange] = useState<ChangeRequest | null>(null)
 
