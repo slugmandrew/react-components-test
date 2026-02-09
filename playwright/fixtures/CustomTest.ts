@@ -6,6 +6,7 @@ import MultiSelectPageObj from "../pagemodels/MultiSelectPageObj"
 import ModalPageObj from "../pagemodels/ModalPageObj"
 import SideDrawerPageObj from "../pagemodels/SideDrawerPageObj"
 import SideDrawerTabbedPageObj from "playwright/pagemodels/SideDrawerTabbedPageObj"
+import InputPageObj from "../pagemodels/InputPageObj"
 
 type Fixtures = {
   /* Page Objects */
@@ -16,6 +17,7 @@ type Fixtures = {
   modalPage: ModalPageObj
   sideDrawerPage: SideDrawerPageObj
   sideDrawerTabbedPage: SideDrawerTabbedPageObj
+  inputPage: InputPageObj
 }
 
 /**
@@ -60,6 +62,11 @@ export const test = base.extend<Fixtures>({
     const sideDrawerTabbedPageObj = new SideDrawerTabbedPageObj(page)
     await sideDrawerTabbedPageObj.goto()
     await use(sideDrawerTabbedPageObj)
+  },
+  inputPage: async ({ page }, use) => {
+    const inputPageObj = new InputPageObj(page)
+    await inputPageObj.goto()
+    await use(inputPageObj)
   },
 })
 

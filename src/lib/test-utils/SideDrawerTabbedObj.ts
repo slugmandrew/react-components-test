@@ -1,5 +1,5 @@
 import { Locator, Page } from "@playwright/test"
-import { SideDrawerObj } from "testing/SideDrawerObj"
+import { SideDrawerObj } from "./SideDrawerObj"
 import { SideDrawerLocation } from "../../global/types"
 
 /**
@@ -15,8 +15,8 @@ export class SideDrawerTabbedObj {
 
   constructor(page: Page, location: SideDrawerLocation) {
     this.PrimaryTabs = page.getByTestId(`side-drawer-${location}-tabs`)
-    this.PrimaryPanel = new SideDrawerObj(page.getByTestId(`side-drawer-${location}-primary`))
-    this.SecondaryPanel = new SideDrawerObj(page.getByTestId(`side-drawer-${location}-secondary`))
+    this.PrimaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-primary`))
+    this.SecondaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-secondary`))
     this.ExpandButton = page.getByLabel("Expand Panel")
   }
 
@@ -30,22 +30,35 @@ export class SideDrawerTabbedObj {
     return new SideDrawerTabbedObj(page, location)
   }
 
+  /**
+   * Expand the secondary panel by clicking the expand button.
+   */
   expand = async () => {
     // ensure not already open
     await this.SecondaryPanel.expectNotVisible()
     await this.ExpandButton.click()
   }
 
+  /**
+   * Contract the secondary panel by clicking the expand button.
+   */
   contract = async () => {
     // ensure not already closed
     await this.SecondaryPanel.expectVisible()
     await this.ExpandButton.click()
   }
 
+  /**
+   * Switch to a tab in the primary panel by its name.
+   * @param tabName The name of the tab to switch to
+   */
   switchTab = async (tabName: string) => {
     await this.PrimaryTabs.getByRole("button", { name: tabName }).click()
   }
 
+  /**
+   * Close the side drawer entirely
+   */
   close = async () => {
     await this.PrimaryPanel.close()
   }

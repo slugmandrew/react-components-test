@@ -40,7 +40,11 @@ const sidebarItems: FormpipeSidebarItem[] = [
         label: "SideDrawerTabbed",
         path: `${Routes.PlaywrightShowcase.SideDrawerTabbed}`,
       },
-      // Selects
+      // Inputs
+      {
+        label: "Input",
+        path: `${Routes.PlaywrightShowcase.Input}`,
+      },
       {
         label: "Select",
         path: `${Routes.PlaywrightShowcase.Select}`,

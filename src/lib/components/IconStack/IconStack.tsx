@@ -1,7 +1,7 @@
 import React, { FC, forwardRef, ReactNode } from "react"
 import { FormpipeIconSize } from "../../../global/types"
 
-type IconStackProps = {
+export type IconStackProps = {
   size?: FormpipeIconSize
   children: ReactNode
 }

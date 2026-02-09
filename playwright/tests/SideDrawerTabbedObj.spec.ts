@@ -61,11 +61,11 @@ test("SideDrawerTabbedObj - Input inside works", async ({ sideDrawerTabbedPage }
   // Verify primary panel is visible and secondary panel is not
   await sideDrawer.PrimaryPanel.expectVisible()
   await sideDrawer.SecondaryPanel.expectNotVisible()
-  const inputInside = sideDrawer.PrimaryPanel.inputField("Input Field")
+  const inputInside = sideDrawer.PrimaryPanel.textbox("Input Field")
   // Check we have the correct input
-  await expect(inputInside).toHaveValue("This is inside the side drawer tabbed")
+  await inputInside.expectValue("This is inside the side drawer tabbed")
   await inputInside.fill("Test input")
-  await expect(inputInside).toHaveValue("Test input")
+  await inputInside.expectValue("Test input")
   await sideDrawer.PrimaryPanel.expectVisible()
 })
 
@@ -81,6 +81,21 @@ test("SideDrawerTabbedObj - Checkbox inside works", async ({ sideDrawerTabbedPag
   await expect(checkboxInside).not.toBeChecked()
   await checkboxInside.check()
   await expect(checkboxInside).toBeChecked()
+  await sideDrawer.PrimaryPanel.expectVisible()
+})
+
+test("SideDrawerTabbedObj - CheckboxCard inside works", async ({ sideDrawerTabbedPage }) => {
+  await sideDrawerTabbedPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerTabbedPage.SideDrawer
+  // Verify primary panel is visible and secondary panel is not
+  await sideDrawer.PrimaryPanel.expectVisible()
+  await sideDrawer.SecondaryPanel.expectNotVisible()
+
+  const checkboxCardInside = sideDrawer.PrimaryPanel.checkboxCard("Checkbox Card Field")
+  // Check we have the correct checkbox card
+  await expect(checkboxCardInside).not.toBeChecked()
+  await checkboxCardInside.check()
+  await expect(checkboxCardInside).toBeChecked()
   await sideDrawer.PrimaryPanel.expectVisible()
 })
 

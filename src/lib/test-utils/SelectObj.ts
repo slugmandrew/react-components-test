@@ -1,46 +1,72 @@
 import { expect, Locator, Page } from "@playwright/test"
 import { BaseSelectObj } from "./BaseSelectObj"
+import { Container } from "./WrappedLocator"
 
-/**
+/**h
  * Page Object Model for a Select control.
  * @see BaseSelectObj
  */
 export class SelectObj extends BaseSelectObj {
-  constructor(page: Page, trigger: Locator) {
-    // The root is the parent
-    const root = page.locator(".mantine-InputWrapper-root").filter({ has: trigger })
-    super(root, page, trigger, "Select")
+  constructor(page: Page, input: Locator) {
+    const root = input.locator("xpath=ancestor::*[contains(@class,'mantine-InputWrapper-root')][1]")
+    // In this case, input and trigger are the same element
+    super(root, page, input, input, "Select")
   }
 
-  static getByLabel(page: Page, label: string): SelectObj {
-    const trigger = page.getByRole("textbox", { name: label })
-    return new SelectObj(page, trigger)
+  /**
+   * Get a SelectObj by its associated label. Searches within the specified container, or the whole page if no container is provided.
+   * @param page The Playwright Page object
+   * @param label The label text associated with the select
+   * @param container The container to search within (Page or Locator)
+   */
+  static getByLabel(page: Page, label: string, container?: Container): SelectObj {
+    const scope = container ?? page
+    const input = scope.getByRole("textbox", { name: label, exact: true })
+    return new SelectObj(page, input)
   }
 
-  static getByPlaceholder(page: Page, placeholder: string): SelectObj {
-    const trigger = page.getByPlaceholder(placeholder, { exact: true })
-    return new SelectObj(page, trigger)
+  /**
+   * Get a SelectObj by its placeholder text. Searches within the specified container, or the whole page if no container is provided.
+   * @param page The Playwright Page object
+   * @param placeholder The placeholder text of the select
+   * @param container The container to search within (Page or Locator)
+   */
+  static getByPlaceholder(page: Page, placeholder: string, container?: Container): SelectObj {
+    const scope = container ?? page
+    const input = scope.getByPlaceholder(placeholder, { exact: true })
+    return new SelectObj(page, input)
   }
 
-  async select(optionText: string): Promise<void> {
+  /**
+   * Selects an option by its text.
+   * @param optionText The text of the option to select.
+   */
+  async select(optionText: string) {
     await this.open()
     await this.page.getByRole("option", { name: optionText, exact: true }).click()
   }
 
-  async expectValue(value: string): Promise<void> {
-    await expect(this.trigger, `${this.name} should have value "${value}"`).toHaveValue(value)
+  /**
+   * Asserts that the input is visible. Overrides the base implementation to check the input element,
+   * rather than the wrapper.
+   */
+  override expectVisible = async () => {
+    await expect(this.input, `${this.name} should be visible`).toBeVisible()
   }
 
   /**
-   * Note: This is currently unused due to how we style the Mantine Select, which makes the `clearable` prop not work.
-   * Leaving this here as a reminder, in case we want to roll a more customised solution later, if we decide we need
-   * clearable selects.
+   * Asserts that the input is not visible. Overrides the base implementation to check the input element,
+   * rather than the wrapper.
    */
-  async clear(): Promise<void> {
-    await this.open()
-    const clearButton = this.root.locator("button.mantine-InputClearButton-root")
-    await expect(clearButton, `${this.name} clear button should be visible`).toBeVisible()
-    await clearButton.click()
-    await this.expectValue("")
+  override expectNotVisible = async () => {
+    await expect(this.input, `${this.name} should not be visible`).not.toBeVisible()
+  }
+
+  /**
+   * Asserts that the select has the specified value.
+   * @param value The expected value.
+   */
+  async expectValue(value: string) {
+    await expect(this.trigger, `${this.name} should have value "${value}"`).toHaveValue(value)
   }
 }

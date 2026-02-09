@@ -3,7 +3,7 @@ import { ActionIcon as MantineActionIcon, Tooltip } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 
-type ActionIconProps = AriaAttributes & {
+export type ActionIconProps = AriaAttributes & {
   icon: FormpipeIcon
   onClick?: () => void
   size?: FormpipeSize

@@ -45,12 +45,56 @@ test("SideDrawerObj - Input inside works", async ({ sideDrawerPage }) => {
   await sideDrawerPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerPage.SideDrawer
   await sideDrawer.expectVisible()
-  const inputInside = sideDrawer.inputField("Input Field")
+  const inputInside = sideDrawer.textbox("Input Field")
   // Check we have the correct input
-  await expect(inputInside).toHaveValue("This is inside the side drawer")
+  await inputInside.expectValue("This is inside the side drawer")
   await inputInside.fill("Test input")
-  await expect(inputInside).toHaveValue("Test input")
+  await inputInside.expectValue("Test input")
   await sideDrawer.expectVisible()
+})
+
+test("SideDrawerObj - Select inside works by label", async ({ sideDrawerPage }) => {
+  await sideDrawerPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerPage.SideDrawer
+  await sideDrawer.expectVisible()
+  const selectInside = sideDrawer.selectByLabel("Select Field")
+  // Check we have the correct select
+  await selectInside.expectValue("")
+  await selectInside.select("Option 2")
+  await selectInside.expectValue("Option 2")
+})
+
+test("SideDrawerObj - Select inside works by placeholder", async ({ sideDrawerPage }) => {
+  await sideDrawerPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerPage.SideDrawer
+  await sideDrawer.expectVisible()
+  const selectInside = sideDrawer.selectByPlaceholder("Select One")
+  // Check we have the correct select
+  await selectInside.expectValue("")
+  await selectInside.select("Option 2")
+  await selectInside.expectValue("Option 2")
+})
+
+test("SideDrawerObj - MultiSelect inside works by label", async ({ sideDrawerPage }) => {
+  await sideDrawerPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerPage.SideDrawer
+  await sideDrawer.expectVisible()
+  const multiSelectInside = sideDrawer.multiSelectByLabel("MultiSelect Field")
+  // Check we have the correct multiselect
+  await multiSelectInside.expectValues()
+  await multiSelectInside.selectMultiple("Option A", "Option C")
+  await multiSelectInside.expectValues("Option A", "Option C")
+})
+
+test("SideDrawerObj - MultiSelect inside works by placeholder", async ({ sideDrawerPage }) => {
+  await sideDrawerPage.SideDrawerButton.click()
+  const sideDrawer = sideDrawerPage.SideDrawer
+  await sideDrawer.expectVisible()
+  const multiSelectInside = sideDrawer.multiSelectByPlaceholder("Select Many")
+  // Check we have the correct multiselect
+  await multiSelectInside.expectValues()
+  await multiSelectInside.selectMultiple("Option A", "Option C")
+  await multiSelectInside.expectValues("Option A", "Option C")
 })
 
 test("SideDrawerObj - Checkbox inside works", async ({ sideDrawerPage }) => {

@@ -3,10 +3,9 @@ import { Title } from "components/Title/Title"
 import { Checkbox, Group, Stack, Text, TextInput } from "@mantine/core"
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
 import { Button } from "components/Button/Button"
-import { SideDrawer } from "components/SideDrawer/SideDrawer"
-import { useSideDrawer } from "../../lib/hooks/useSideDrawer"
 import { CheckboxCard } from "components/CheckboxCard/CheckboxCard"
 import { SideDrawerTabbed } from "components/SideDrawerTabbed/SideDrawerTabbed"
+import { useSideDrawer } from "../../lib/hooks/useSideDrawer"
 
 export const SideDrawerTabbedPage: FC = () => {
   const toast = useSimpleToast()
@@ -41,6 +40,7 @@ export const SideDrawerTabbedPage: FC = () => {
       <Stack>
         <TextInput label="Input Field" placeholder="Type something..." value={"This is another red herring!"} />
         <Checkbox label="Checkbox Field" checked />
+        <CheckboxCard label="Checkbox Card Field" checked />
       </Stack>
       <SideDrawerTabbed
         location={"right"}

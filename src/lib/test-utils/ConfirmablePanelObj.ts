@@ -1,17 +1,18 @@
-import { Locator, expect } from "@playwright/test"
-import { WrappedLocator } from "./WrappedLocator"
+import { expect, Locator, Page } from "@playwright/test"
+import { PanelObj } from "./PanelObj"
 
 /**
- * A test utility class for interacting with confirmable panels that have Confirm, Cancel, Close, and 'X' buttons.
+ * A test utility class for interacting with confirmable panels that have 'Confirm', 'Cancel', 'Close', and 'X' buttons.
+ * @see PanelObj
  */
-export class ConfirmablePanelObj extends WrappedLocator {
+export class ConfirmablePanelObj extends PanelObj {
   readonly ConfirmButton: Locator
   readonly CancelButton: Locator
   readonly CloseButton: Locator
   readonly XButton: Locator
 
-  constructor(root: Locator, name: string) {
-    super(root, name)
+  constructor(page: Page, root: Locator, name: string) {
+    super(page, root, name)
     this.ConfirmButton = this.root.getByRole("button", { name: "Confirm", exact: true })
     this.CancelButton = this.root.getByRole("button", { name: "Cancel", exact: true })
     this.CloseButton = this.root.getByRole("button", { name: "Close", exact: true })

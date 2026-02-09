@@ -9,7 +9,7 @@ import { wrapNodeList } from "../../../utils/nodes"
 import { FormpipeMenuItem } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 
-type PageHeaderProps = {
+export type PageHeaderProps = {
   // The title of the page, which must be a Formpipe Title component
   title: ReactElement<TitleProps, typeof Title>
   description?: string

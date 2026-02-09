@@ -3,40 +3,48 @@
  */
 
 // Components
-export { ActionCard } from "./components/ActionCard/ActionCard"
-export { ActionIcon } from "./components/ActionIcon/ActionIcon"
+export { ActionCard, type ActionCardProps } from "./components/ActionCard/ActionCard"
+export { ActionIcon, type ActionIconProps } from "./components/ActionIcon/ActionIcon"
 export { ActionIconStack } from "./components/ActionIconStack/ActionIconStack"
-export { AppLayout } from "./components/AppLayout/AppLayout"
+export { AppLayout, type AppLayoutProps } from "./components/AppLayout/AppLayout"
 export { AppSwitcher } from "./components/AppSwitcher/AppSwitcher"
-export { BaseActionCard } from "./components/BaseActionCard/BaseActionCard"
-export { BaseCard } from "./components/BaseCard/BaseCard"
-export { BaseModal } from "./components/BaseModal/BaseModal"
-export { Button } from "./components/Button/Button"
+export { BaseActionCard, type BaseActionCardProps } from "./components/BaseActionCard/BaseActionCard"
+export { BaseCard, type BaseCardProps, type CommonCardProps } from "./components/BaseCard/BaseCard"
+export { BaseModal, type BaseModalProps, type CommonModalProps } from "./components/BaseModal/BaseModal"
+export { Button, type ButtonProps } from "./components/Button/Button"
 export { CardGrid } from "./components/CardGrid/CardGrid"
-export { CheckboxCard } from "./components/CheckboxCard/CheckboxCard"
+export { CheckboxCard, type CheckboxCardProps } from "./components/CheckboxCard/CheckboxCard"
 export { CheckboxCardGroup } from "./components/CheckboxCardGroup/CheckboxCardGroup"
 export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeToggle"
 export { ConfirmationModal } from "./components/ConfirmationModal/ConfirmationModal"
 export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"
 export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/FormpipeMantineProvider"
-export { Header } from "./components/Header/Header"
-export { Icon } from "./components/Icon/Icon"
-export { IconStack } from "./components/IconStack/IconStack"
-export { InfoCard } from "./components/InfoCard/InfoCard"
+export { Header, type HeaderProps } from "./components/Header/Header"
+export { Icon, type IconProps } from "./components/Icon/Icon"
+export { IconStack, type IconStackProps } from "./components/IconStack/IconStack"
+export { InfoCard, type InfoCardProps } from "./components/InfoCard/InfoCard"
 export { InfoModal } from "./components/InfoModal/InfoModal"
 export { MessageBox } from "./components/MessageBox/MessageBox"
 export { NotificationDrawer } from "./components/NotificationDrawer/NotificationDrawer"
-export { PageHeader } from "./components/PageHeader/PageHeader"
-export { Paper } from "./components/Paper/Paper"
+export { PageHeader, type PageHeaderProps } from "./components/PageHeader/PageHeader"
+export { Paper, type PaperProps } from "./components/Paper/Paper"
 export { SectionHeader } from "./components/SectionHeader/SectionHeader"
 export { SectionHeading } from "./components/SectionHeading/SectionHeading"
-export { Sidebar } from "./components/Sidebar/Sidebar"
+export { Sidebar, type SidebarProps } from "./components/Sidebar/Sidebar"
 export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { SideDrawerTabbed } from "./components/SideDrawerTabbed/SideDrawerTabbed"
-export { StatCard } from "./components/StatCard/StatCard"
-export { Table } from "./components/Table/Table"
-export { Title } from "./components/Title/Title"
-export { UserCard } from "./components/UserCard/UserCard"
+export { StatCard, type StatCardProps } from "./components/StatCard/StatCard"
+export {
+  Table,
+  type TableProps,
+  type TablePaginationProps,
+  type TablePinningProps,
+  type TableSelectionProps,
+  type TableSortingProps,
+  type TableVisibilityProps,
+} from "./components/Table/Table"
+export { Title, type TitleProps } from "./components/Title/Title"
+export { UserCard, type UserCardProps } from "./components/UserCard/UserCard"
 
 // Hooks
 export { useConfirmModal } from "./hooks/useModal"
