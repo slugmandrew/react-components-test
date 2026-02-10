@@ -1,7 +1,7 @@
 import React, { ReactNode, useCallback, useMemo, useState } from "react"
 import { Text } from "@mantine/core"
-import { ConfirmationModal } from "../components/ConfirmationModal/ConfirmationModal"
-import { InfoModal } from "../components/InfoModal/InfoModal"
+import { ConfirmationModal } from "components/ConfirmationModal/ConfirmationModal"
+import { InfoModal } from "components/InfoModal/InfoModal"
 
 /**
  * Hook to replace window.confirm calls and present a nice modal.

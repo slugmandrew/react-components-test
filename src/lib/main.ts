@@ -58,8 +58,9 @@ export { useLockBodyScroll } from "./hooks/useLockBodyScroll"
 export { useIsMobile } from "./hooks/useIsMobile"
 export { useIsTablet } from "./hooks/useIsTablet"
 export { useIsWidescreen } from "./hooks/useIsWidescreen"
+export { useRequestedState } from "./hooks/useRequestedState"
 
 // Types
 export * from "../global/types"
-export type { DrawerState } from "./hooks/useSideDrawerWithDirtyState"
 export type { UseChangeHandlingReturn } from "./hooks/useChangeHandling"
+export type { RequestedStateSetter } from "./hooks/useRequestedState"
