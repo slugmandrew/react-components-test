@@ -82,6 +82,13 @@ export class InputObj extends WrappedLocator implements HasValidation {
   }
 
   /**
+   * Returns the current value of the input.
+   */
+  async getValue() {
+    return this.input.inputValue()
+  }
+
+  /**
    * Asserts that the input has the specified attribute with the given value.
    * @param name The attribute name.
    * @param value The expected attribute value.
@@ -105,5 +112,19 @@ export class InputObj extends WrappedLocator implements HasValidation {
   async expectValidationError(message: string) {
     const errorLocator = this.root.locator(`.mantine-InputWrapper-error`).filter({ hasText: message })
     await expect(errorLocator, `${this.name} should have validation error: "${message}"`).toBeVisible()
+  }
+
+  /**
+   * Asserts that the input is enabled.
+   */
+  async expectEnabled() {
+    await expect(this.input, `${this.name} should be enabled`).toBeEnabled()
+  }
+
+  /**
+   * Asserts that the input is disabled.
+   */
+  async expectDisabled() {
+    await expect(this.input, `${this.name} should be disabled`).toBeDisabled()
   }
 }
