@@ -3,7 +3,9 @@ import { test } from "../fixtures/CustomTest"
 test("InputObj works by for text input", async ({ inputPage }) => {
   const input = inputPage.TextInput
   await input.expectVisible()
+  await input.expectEnabled()
   await input.expectNoValidationError()
+  await input.expectNotRequired()
 
   // Fill valid value
   await input.fill("Valid Input")
@@ -22,7 +24,9 @@ test("InputObj works by for text input", async ({ inputPage }) => {
 test("InputObj works by for number input", async ({ inputPage }) => {
   const input = inputPage.NumberInput
   await input.expectVisible()
+  await input.expectEnabled()
   await input.expectNoValidationError()
+  await input.expectNotRequired()
 
   // Fill valid value
   await input.fill("42")
@@ -41,7 +45,9 @@ test("InputObj works by for number input", async ({ inputPage }) => {
 test("InputObj works by for date input", async ({ inputPage }) => {
   const input = inputPage.DateInput
   await input.expectVisible()
+  await input.expectEnabled()
   await input.expectNoValidationError()
+  await input.expectNotRequired()
 
   // Fill valid value
   await input.fill("2025-12-25")
@@ -60,7 +66,9 @@ test("InputObj works by for date input", async ({ inputPage }) => {
 test("InputObj works by for time input", async ({ inputPage }) => {
   const input = inputPage.TimeInput
   await input.expectVisible()
+  await input.expectEnabled()
   await input.expectNoValidationError()
+  await input.expectNotRequired()
 
   // Fill valid value
   await input.fill("10:30")
@@ -79,7 +87,9 @@ test("InputObj works by for time input", async ({ inputPage }) => {
 test("InputObj works by for password input", async ({ inputPage }) => {
   const input = inputPage.PasswordInput
   await input.expectVisible()
+  await input.expectEnabled()
   await input.expectNoValidationError()
+  await input.expectNotRequired()
 
   // Fill valid value
   await input.fill("StrongPass123")
@@ -101,4 +111,19 @@ test("InputObj works by for password input", async ({ inputPage }) => {
 test("InputObj works with required fields", async ({ inputPage }) => {
   const input = inputPage.RequiredInput
   await input.expectVisible()
+  await input.expectEnabled()
+  await input.expectNoValidationError()
+
+  // Test the expectAttribute method with both presence and value checks
+  await input.expectAttribute("data-variant", "default")
+  await input.expectAttribute("aria-invalid") // Note: Passes when aria-invalid is set to "true" or "false" (only checks for the presence of the attribute)
+
+  await input.expectRequired()
+})
+
+test("InputObj works with disabled fields", async ({ inputPage }) => {
+  const input = inputPage.DisabledInput
+  await input.expectVisible()
+  await input.expectDisabled()
+  await input.expectNoValidationError()
 })

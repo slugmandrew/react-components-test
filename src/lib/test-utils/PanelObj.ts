@@ -36,7 +36,13 @@ export class PanelObj extends WrappedLocator {
   /**
    * Finds an input field (textbox) by its accessible label within the root locator.
    */
-  textbox = (label: string): InputObj => InputObj.getByLabel(this.page, label, this.root)
+  inputByLabel = (label: string): InputObj => InputObj.getByLabel(this.page, label, this.root)
+
+  /**
+   * Finds an item by placeholder text within the root locator.
+   * @param placeholder The placeholder text of the input field to find
+   */
+  inputByPlaceholder = (placeholder: string): Locator => this.root.getByPlaceholder(placeholder, { exact: true })
 
   /**
    * Finds a select dropdown by its associated label within the root locator.
@@ -63,12 +69,6 @@ export class PanelObj extends WrappedLocator {
   multiSelectByPlaceholder = (placeholder: string): MultiSelectObj => MultiSelectObj.getByPlaceholder(this.page, placeholder, this.root)
 
   /**
-   * Finds an item by placeholder text within the root locator.
-   * @param placeholder The placeholder text of the input field to find
-   */
-  placeholder = (placeholder: string): Locator => this.root.getByPlaceholder(placeholder, { exact: true })
-
-  /**
    * Finds an element by its test ID within the root locator.
    * @param id The test ID of the element to find
    */
@@ -91,5 +91,5 @@ export class PanelObj extends WrappedLocator {
    * Checks if the root locator contains the specified text.
    * @param text The text to check for
    */
-  expectText = async (text: string) => await expect(this.root, `${this.name} should contain text: ${text}`).toContainText(text)
+  containsText = async (text: string) => await expect(this.root, `${this.name} should contain text: ${text}`).toContainText(text)
 }

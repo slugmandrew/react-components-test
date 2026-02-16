@@ -89,12 +89,14 @@ export class InputObj extends WrappedLocator implements HasValidation {
   }
 
   /**
-   * Asserts that the input has the specified attribute with the given value.
+   * Asserts that the input has the specified attribute with an optional given value.
    * @param name The attribute name.
-   * @param value The expected attribute value.
+   * @param value The expected attribute value. Optional - if not provided, only checks for the presence of the attribute, regardless of its value.
    */
-  async expectAttribute(name: string, value: string) {
-    await expect(this.input, `${this.name} should have attribute ${name}="${value}"`).toHaveAttribute(name, value)
+  async expectAttribute(name: string, value?: string) {
+    value
+      ? await expect(this.input, `${this.name} should have attribute ${name}="${value}"`).toHaveAttribute(name, value)
+      : await expect(this.input, `${this.name} should have attribute ${name}`).toHaveAttribute(name)
   }
 
   /**
@@ -126,5 +128,19 @@ export class InputObj extends WrappedLocator implements HasValidation {
    */
   async expectDisabled() {
     await expect(this.input, `${this.name} should be disabled`).toBeDisabled()
+  }
+
+  /**
+   * Asserts that the input is required (has the required attribute).
+   */
+  async expectRequired() {
+    await expect(this.input, `${this.name} should be required`).toHaveAttribute("required")
+  }
+
+  /**
+   * Asserts that the input is not required (does not have the required attribute).
+   */
+  async expectNotRequired() {
+    await expect(this.input, `${this.name} should not be required`).not.toHaveAttribute("required")
   }
 }
