@@ -45,6 +45,7 @@ export const InputPage: FC = () => {
         error={passwordValue.length > 0 && passwordValue.length < 8 ? "Password must be at least 8 characters" : null}
       />
       <TextInput label={"Required Input"} required />
+      <TextInput label={"Disabled Input"} disabled />
     </Stack>
   )
 }

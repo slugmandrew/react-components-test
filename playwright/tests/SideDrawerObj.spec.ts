@@ -4,7 +4,7 @@ test("SideDrawerObj - Confirm works", async ({ sideDrawerPage }) => {
   await sideDrawerPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerPage.SideDrawer
   await sideDrawer.expectVisible()
-  await sideDrawer.expectText("Just a basic side drawer")
+  await sideDrawer.containsText("Just a basic side drawer")
   await sideDrawer.confirm()
   await sideDrawerPage.expectToast("Confirmed SideDrawer")
   await sideDrawer.expectNotVisible()
@@ -14,7 +14,7 @@ test("SideDrawerObj - Cancel works", async ({ sideDrawerPage }) => {
   await sideDrawerPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerPage.SideDrawer
   await sideDrawer.expectVisible()
-  await sideDrawer.expectText("Just a basic side drawer")
+  await sideDrawer.containsText("Just a basic side drawer")
   await sideDrawer.cancel()
   await sideDrawerPage.expectToast("Closed SideDrawer")
   await sideDrawer.expectNotVisible()
@@ -24,7 +24,7 @@ test("SideDrawerObj - 'X' works", async ({ sideDrawerPage }) => {
   await sideDrawerPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerPage.SideDrawer
   await sideDrawer.expectVisible()
-  await sideDrawer.expectText("Just a basic side drawer")
+  await sideDrawer.containsText("Just a basic side drawer")
   await sideDrawer.x()
   await sideDrawerPage.expectToast("Closed SideDrawer")
   await sideDrawer.expectNotVisible()
@@ -45,7 +45,7 @@ test("SideDrawerObj - Input inside works", async ({ sideDrawerPage }) => {
   await sideDrawerPage.SideDrawerButton.click()
   const sideDrawer = sideDrawerPage.SideDrawer
   await sideDrawer.expectVisible()
-  const inputInside = sideDrawer.textbox("Input Field")
+  const inputInside = sideDrawer.inputByLabel("Input Field")
   // Check we have the correct input
   await inputInside.expectValue("This is inside the side drawer")
   await inputInside.fill("Test input")
