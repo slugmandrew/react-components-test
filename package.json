@@ -33,6 +33,7 @@
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
     "./ExpandablePanel.css": "./dist/lib/components/ExpandablePanel/ExpandablePanel.css",
     "./InfoCard.css": "./dist/lib/components/InfoCard/InfoCard.css",
+    "./ListCard.css": "./dist/lib/components/ListCard/ListCard.css",
     "./NotificationDrawer.css": "./dist/lib/components/NotificationDrawer/NotificationDrawer.css",
     "./Table.css": "./dist/lib/components/Table/Table.css",
     "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
