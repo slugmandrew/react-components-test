@@ -90,14 +90,14 @@ export const Disabled: Story = {
 
 export const Modified: Story = {
   args: {
-    children: "When something is being / has been edited, the modified prop shows a nice glow effect.",
+    children: "When something is being / has been edited, the modified prop shows a nice red bar.",
     modified: true,
   },
 }
 
 export const Active: Story = {
   args: {
-    children: "The active prop shows a different border to indicate selection.",
+    children: "The active prop shows a slightly darker border to indicate selection.",
     active: true,
   },
 }

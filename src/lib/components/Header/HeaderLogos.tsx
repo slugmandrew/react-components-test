@@ -2,8 +2,8 @@
 
 import { FC, ReactNode } from "react"
 import { Group, Image, useComputedColorScheme } from "@mantine/core"
-import FormpipeLogoLightMode from "../../../public/formpipe-symbol.svg"
-import FormpipeLogoDarkMode from "../../../public/formpipe-symbol-white.svg"
+import LasernetLogoLightMode from "../../../public/lasernet-logo-symbol-red.svg"
+import LasernetLogoDarkMode from "../../../public/lasernet-logo-symbol-white.svg"
 import { useIsMobile } from "../../hooks/useIsMobile"
 
 /**
@@ -32,7 +32,7 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkMod
 
   return (
     <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }}>
-      <Image p={"sm"} src={isDarkMode ? FormpipeLogoDarkMode : FormpipeLogoLightMode} h={50} w={"auto"} fit={"contain"} alt="Formpipe crest logo" />
+      <Image p={"sm"} src={isDarkMode ? LasernetLogoDarkMode : LasernetLogoLightMode} h={50} w={"auto"} fit={"contain"} alt="Formpipe crest logo" />
       {logoLightModeSrc && isLightMode ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} alt={logoAlt} /> : isLightMode && title}
       {logoDarkModeSrc && isDarkMode ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} alt={logoAlt} /> : isDarkMode && title}
     </Group>

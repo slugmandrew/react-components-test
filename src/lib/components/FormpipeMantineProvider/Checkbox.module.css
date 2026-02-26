@@ -6,10 +6,10 @@
 .input {
   border-radius: 2px;
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-black)) !important;
-  border-color: light-dark(var(--outline-color-light), var(--outline-color-dark)) !important;
+  border-color: var(--outline-color) !important;
 
   &:disabled {
-    border-color: var(--disabled-color-light) !important;
+    border-color: var(--disabled-color) !important;
   }
 }
 
@@ -23,7 +23,7 @@
 }
 
 .error {
-  color: light-dark(var(--error-color-light), var(--error-color-dark)) !important;
+  color: var(--error-color) !important;
 }
 
 .indicator {

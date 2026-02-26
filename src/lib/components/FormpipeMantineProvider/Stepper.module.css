@@ -1,7 +1,7 @@
 .separator {
   background: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-5));
   &[data-active] {
-    background: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+    background: var(--surface-color);
   }
 }
 
@@ -16,12 +16,12 @@
   }
 
   &:where([data-progress]) {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+    background-color: var(--hover-bg);
   }
 
   &:where([data-completed]) {
-    background: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
-    border-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+    background: var(--surface-color);
+    border-color: var(--surface-color);
   }
 }
 

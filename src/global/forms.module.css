@@ -3,16 +3,16 @@
   &[data-variant="outline"] {
     border-width: 1px;
     border-style: solid;
-    border-color: light-dark(var(--outline-color-light), var(--outline-color-dark)) !important;
+    border-color: var(--outline-color) !important;
 
     &:hover {
-      background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+      background-color: var(--hover-bg);
     }
 
     &:focus-within {
-      outline: 2px solid light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+      outline: 2px solid var(--surface-color);
       border-color: transparent !important;
-      background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+      background-color: var(--hover-bg);
     }
   }
 }

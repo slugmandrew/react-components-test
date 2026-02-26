@@ -1,4 +1,6 @@
 .root {
+  --tabs-color: var(--accent-color) !important;
+
   @media (max-width: $mantine-breakpoint-sm) {
     --tabs-list-border-width: 0 !important;
   }
@@ -16,12 +18,12 @@
     font-weight: 700;
 
     &[data-selected="true"] {
-      border-bottom-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+      border-bottom-color: var(--accent-color) !important;
     }
   }
 
   &:hover {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+    background-color: var(--hover-bg);
   }
 
   /* Mobile view */
@@ -32,17 +34,17 @@
     border-radius: 25px;
 
     background: var(--mantine-color-body);
-    border: 1px solid light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+    border: 1px solid var(--accent-color);
     color: var(--mantine-color-text);
 
     &:hover {
-      border: 1px solid light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+      border: 1px solid var(--accent-color);
       background: none;
     }
 
     &[data-active="true"] {
       color: var(--mantine-color-white);
-      background: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+      background: var(--accent-color);
     }
   }
 }

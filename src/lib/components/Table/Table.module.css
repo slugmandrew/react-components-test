@@ -54,7 +54,7 @@ table {
 
 .caption {
   text-align: left;
-  color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+  color: var(--surface-color);
   font-weight: 700;
 }
 
@@ -86,5 +86,5 @@ table {
 }
 
 .pageSizeSelect {
-  width: 100px
+  width: 100px;
 }

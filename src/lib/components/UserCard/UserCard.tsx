@@ -38,14 +38,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
             <Icon name={isAdmin ? "crown" : "user"} />
           </Group>
           <Group align={"flex-start"} justify={"center"}>
-            <Avatar
-              src={avatarUrl}
-              key={name}
-              name={name}
-              size={100}
-              color={"initials"}
-              allowedInitialsColors={["primary", "secondary", "navy", "cyan", "blue", "red"]}
-            />
+            <Avatar src={avatarUrl} key={name} name={name} size={100} color={"initials"} allowedInitialsColors={["primary", "secondary", "warm"]} />
           </Group>
           <Stack gap={"xs"} mah={80}>
             <Stack align={"center"} gap={"sm"}>
@@ -58,7 +51,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
               <Group gap={"xs"} align={"center"} justify={"center"}>
                 {groups.length < 4 ? (
                   groups.map((group) => (
-                    <Badge color={"blue"} key={group}>
+                    <Badge color={"secondary.5"} key={group}>
                       {group}
                     </Badge>
                   ))

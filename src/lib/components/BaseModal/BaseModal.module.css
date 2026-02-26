@@ -12,7 +12,7 @@
 }
 
 .footer {
-  border-top: light-dark(1px solid var(--border-color-light), 1px solid var(--border-color-dark));
+  border-top: 1px solid var(--border-color);
   background-color: var(--mantine-color-body);
   z-index: 1;
   position: sticky;

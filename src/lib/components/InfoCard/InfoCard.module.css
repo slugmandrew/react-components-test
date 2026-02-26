@@ -1,5 +1,5 @@
 .title {
-  color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+  color: var(--surface-color);
   line-height: 1.2;
   /* Clamp title to a single line */
   overflow: hidden;

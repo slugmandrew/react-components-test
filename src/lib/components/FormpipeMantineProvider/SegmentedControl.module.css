@@ -12,23 +12,23 @@
   composes: animate from "../../../global/animation.module.css";
 
   /* Unselected buttons appear the same as outline buttons */
-  border: 1px solid light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
+  border: 1px solid var(--surface-color) !important;
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
 
   &[data-active="true"] {
     color: light-dark(var(--mantine-color-white), var(--mantine-color-white)) !important;
     &:hover {
-      background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark)) !important;
+      background-color: var(--surface-color-hover) !important;
     }
   }
 
   &:hover {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark)) !important;
+    background-color: var(--hover-bg) !important;
   }
 
   &[data-disabled="true"] {
     border: none;
-    color: var(--disabled-color-light) !important;
+    color: var(--disabled-color) !important;
 
     &:hover {
       background-color: light-dark(unset, unset) !important;
@@ -38,7 +38,7 @@
 
 .indicator {
   /* Selected button is the standard solid purple */
-  background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
+  background-color: var(--surface-color) !important;
 
   /* Customise transition */
   transition-duration: 200ms;

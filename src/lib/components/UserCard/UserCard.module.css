@@ -11,7 +11,7 @@
   &:hover,
   &:focus {
     /* Override the standard hover colour */
-    background-color: light-dark(var(--mantine-color-gray-1), var(--hover-bg-dark)) !important;
+    /*background-color: light-dark(var(--mantine-color-gray-1), var(--hover-bg-dark)) !important;*/
   }
 }
 

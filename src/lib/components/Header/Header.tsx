@@ -27,6 +27,7 @@ export type HeaderProps<T> = {
   rightSection?: ReactNode[]
   leftSection?: ReactNode
   logoAlt?: string
+  showHamburger?: boolean
 }
 
 /**
@@ -52,6 +53,7 @@ export const Header = <T,>({
   rightSection,
   leftSection,
   logoAlt,
+  showHamburger = true,
 }: HeaderProps<T>) => {
   const isMobile = useIsMobile()
 
@@ -61,7 +63,7 @@ export const Header = <T,>({
     <Paper h="100%" bg={"light-dark(var(--mantine-color-white), var(--mantine-color-dark-9))"}>
       <Group h="100%" px="md" justify={"space-between"} wrap={"nowrap"}>
         <Group gap={5} h={"100%"} wrap={"nowrap"}>
-          <HeaderBurgerButton />
+          {showHamburger && <HeaderBurgerButton />}
           <LinkComponent
             {...({ [linkPropName]: logoLinkPath } as T)}
             style={{ textDecoration: "none", color: "light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1))" }}

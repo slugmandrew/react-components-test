@@ -69,6 +69,7 @@ export const Unchecked: Story = {
 export const DisabledTrue: Story = {
   args: {
     disabled: true,
+    description: "This card is disabled, so it cannot be interacted with.",
   },
 }
 

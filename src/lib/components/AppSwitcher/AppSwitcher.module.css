@@ -11,7 +11,7 @@
   }
 
   &:hover {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+    background-color: var(--hover-bg);
 
     .switcherIcon {
       display: block;
@@ -29,8 +29,8 @@
     display: none;
   }
 
-  &[data-disabled=true] {
-    background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
+  &[data-disabled="true"] {
+    background-color: var(--disabled-bg-color);
     cursor: not-allowed;
     filter: grayscale(1);
     opacity: 0.5;
@@ -39,7 +39,7 @@
 
 .switcherLogo {
   width: 40px;
-  padding-top:4px;
+  padding-top: 4px;
   content: light-dark(url("../../images/formpipe-symbol.svg"), url("../../images/formpipe-symbol-white.svg"));
 
   @media (max-width: $mantine-breakpoint-sm) {
