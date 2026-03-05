@@ -13,10 +13,8 @@ export default defineConfig({
     tsconfigPaths(),
   ],
   optimizeDeps: { exclude: ["@playwright/test"] },
-  server: {
-    port: 5173,
-  },
   build: {
+    assetsInlineLimit: 32768, // 32kb - ensure fonts are embedded as Base64
     sourcemap: true,
     minify: false,
     lib: {

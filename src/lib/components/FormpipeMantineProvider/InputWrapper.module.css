@@ -1,8 +1,8 @@
 /* Here we apply global styles to all form elements, as InputWrapper is used in all of them. */
 
 .label {
-  font-weight: 700;
-  font-family: var(--mantine-font-family-headings);
+  font-weight: bold;
+  font-size: var(--mantine-font-size-md);
 }
 
 .description {

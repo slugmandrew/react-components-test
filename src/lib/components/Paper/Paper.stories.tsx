@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react"
 import { Paper } from "./Paper"
 import { Flex, Group, Stack, Text } from "@mantine/core"
 import { lengthControl, spacingControl, textOptions } from "../../../storybook/mixins"
+import { Button } from "components/Button/Button"
 
 /** Mock child component */
 const MockChild: ReactNode = (
@@ -77,5 +78,17 @@ export const CustomWidth: Story = {
 export const WithChild: Story = {
   args: {
     children: MockChild,
+  },
+}
+
+export const WithButtons: Story = {
+  args: {
+    children: (
+      <Stack>
+        <Button variant={"filled"}>Filled</Button>
+        <Button variant={"outline"}>Outline</Button>
+        <Button variant={"subtle"}>Subtle</Button>
+      </Stack>
+    ),
   },
 }

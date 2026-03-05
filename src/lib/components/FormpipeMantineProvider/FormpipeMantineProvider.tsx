@@ -36,6 +36,7 @@ import selectClasses from "./Select.module.css"
 import notificationClasses from "./Notification.module.css"
 import progressClasses from "./Progress.module.css"
 import tabsClasses from "./Tabs.module.css"
+import "../../../global/fonts.css"
 import "../../../global/global.css"
 import { library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
@@ -103,7 +104,8 @@ const formpipeTheme: MantineThemeOverride = {
   colors: colors,
   fontFamily: "DM Sans Variable, Arial, sans-serif",
   headings: {
-    fontFamily: "Lexend Variable, Arial, sans-serif",
+    fontFamily: "Aspekta, Arial, sans-serif",
+    fontWeight: "600",
   },
   fontFamilyMonospace: "DM Mono, Consolas, monospace",
   fontSmoothing: true,
@@ -172,17 +174,9 @@ const formpipeTheme: MantineThemeOverride = {
         icon: ({ indeterminate, ...others }) => (indeterminate ? <Icon name={"dash"} {...others} /> : <Icon name={"check"} {...others} />),
       },
     }),
-    CheckboxGroup: CheckboxGroup.extend({
-      styles: {
-        label: {
-          fontWeight: 700,
-          fontFamily: "var(--mantine-font-family-headings)",
-        },
-      },
-    }),
     Highlight: Highlight.extend({
       defaultProps: {
-        color: "primary",
+        color: "secondary",
       },
     }),
     Tabs: Tabs.extend({
@@ -321,8 +315,8 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--mantine-color-success": theme.colors.green[6],
     "--input-asterisk-color": theme.colors.primary[6],
     // Custom Styles
-    "--surface-color": theme.colors.secondary[6],
-    "--surface-color-hover": theme.colors.secondary[5],
+    "--surface-color": theme.colors.secondary[5],
+    "--surface-color-hover": theme.colors.secondary[6],
     "--accent-color": theme.colors.primary[6],
     "--accent-color-hover": theme.colors.primary[6],
     "--muted-color": theme.colors.dark[6],

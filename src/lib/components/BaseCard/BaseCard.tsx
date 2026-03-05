@@ -73,6 +73,7 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
               <ActionIcon
                 aria-label={"Secondary Actions"}
                 variant={"default"}
+                component={"div"}
                 className={baseClasses.hoverIcon}
                 tabIndex={0}
                 onClick={(event) => {
