@@ -25,6 +25,7 @@
     /* When we're hovering the card, but not the kebab menu, show the left stripe */
     &:hover:not(:has(.hoverIcon:hover)) {
       /* Nothing here now, but this is a cool selector */
+      border-left-color: var(--surface-color);
     }
 
     /* Take the shadow off when focused, as the focus ring combined with it is too much clutter */
@@ -34,11 +35,11 @@
   }
 
   &[data-modified] {
-    border-left-color: var(--surface-color-hover);
+    background: var(--modified-bg);
   }
 
   &[data-active] {
-    border-left-color: var(--surface-color);
+    background: var(--active-bg);
   }
 
   &[data-featured] {
