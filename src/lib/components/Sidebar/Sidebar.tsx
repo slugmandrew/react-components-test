@@ -73,7 +73,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
   }
 
   function isParentOfCurrentRoute(navItem: FormpipeSidebarItem): boolean {
-    return (navItem.subItems ?? []).some(isCurrentRoute)
+    return navItem.subItems?.some((item) => isCurrentRoute(item) || (item.path && activePath.includes(item.path))) ?? false
   }
 
   const isExpanded = desktopSidebarExpanded || mobileSidebarExpanded

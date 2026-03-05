@@ -93,6 +93,7 @@ export const FeaturedCard: Story = {
     icon: "plus",
     featured: true,
     text: "Featured Card",
+    secondaryText: undefined,
     secondaryActions: undefined,
   },
 }

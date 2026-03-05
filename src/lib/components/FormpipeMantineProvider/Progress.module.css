@@ -1,19 +1,19 @@
 .root {
   &[data-variant="info"] {
     .section {
-      --progress-section-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
+      --progress-section-color: var(--surface-color) !important;
     }
   }
 
   &[data-variant="success"] {
     .section {
-      --progress-section-color: light-dark(var(--success-color-light), var(--success-color-dark)) !important;
+      --progress-section-color: var(--success-color) !important;
     }
   }
 
   &[data-variant="error"] {
     .section {
-      --progress-section-color: light-dark(var(--error-color-light), var(--error-color-dark)) !important;
+      --progress-section-color: var(--error-color) !important;
     }
   }
 }

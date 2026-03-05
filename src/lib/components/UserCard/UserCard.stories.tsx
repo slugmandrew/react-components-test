@@ -126,6 +126,7 @@ export const FullNameTooLong: Story = {
   args: {
     ...Default.args,
     fullName: "This is a really long full name that should be truncated because it probably won't fit on a card of a reasonable size",
+    username: "long.fullname",
   },
 }
 

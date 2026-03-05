@@ -8,6 +8,11 @@ const meta = {
   parameters: {
     layout: "centered",
   },
+  argTypes: {
+    withAsterisk: {
+      control: "boolean",
+    },
+  },
   render: (args) => (
     <div style={{ width: "300px" }}>
       <TextInput {...args} />
@@ -24,6 +29,7 @@ type Story = StoryObj<typeof TextInput>
 export const Default: Story = {
   args: {
     label: "Formpipe Text Input",
+    withAsterisk: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)

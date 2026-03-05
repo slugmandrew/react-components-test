@@ -44,8 +44,12 @@
 
   &[data-active="true"] {
     background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-    border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-4));
+    border-left-color: var(--accent-color);
     font-weight: 700;
+
+    /*& svg {*/
+    /*  color: var(--surface-color);*/
+    /*}*/
   }
 }
 
@@ -61,7 +65,7 @@
   }
   &[data-active="true"] {
     background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-    border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-4));
+    border-left-color: var(--accent-color);
     font-weight: 700;
   }
 }
@@ -91,7 +95,7 @@
   }
   &[data-active="true"] {
     background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-    border-left-color: light-dark(var(--mantine-color-secondary-7), var(--mantine-color-secondary-4));
+    border-left-color: var(--accent-color);
     font-weight: 600;
   }
 }

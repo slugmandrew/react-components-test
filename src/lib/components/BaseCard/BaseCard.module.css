@@ -5,6 +5,7 @@
 
   text-align: start;
   border: none;
+  border-left: 2px solid transparent; /* Ensures we don't shift the card content when we hover */
   box-shadow: var(--mantine-shadow-xs);
   border-radius: var(--mantine-radius-sm);
 
@@ -14,9 +15,17 @@
 
   &[data-clickable="true"] {
     cursor: pointer;
-    /* When we're hovering the card, but not the kebab menu */
+
+    &:hover {
+      /* Shift the card up slightly when we hover */
+      transform: translateY(-2px);
+      box-shadow: var(--mantine-shadow-sm);
+    }
+
+    /* When we're hovering the card, but not the kebab menu, show the left stripe */
     &:hover:not(:has(.hoverIcon:hover)) {
-      background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+      /* Nothing here now, but this is a cool selector */
+      border-left-color: var(--surface-color);
     }
 
     /* Take the shadow off when focused, as the focus ring combined with it is too much clutter */
@@ -26,27 +35,27 @@
   }
 
   &[data-modified] {
-    box-shadow: 0 0 0.3rem 0 light-dark(var(--mantine-color-secondary-2), var(--mantine-color-secondary-4));
+    background: var(--modified-bg);
   }
 
   &[data-active] {
-    box-shadow: 0 0 0.4rem 0 light-dark(var(--mantine-color-secondary-4), var(--mantine-color-secondary-2));
+    background: var(--active-bg);
   }
 
   &[data-featured] {
-    background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+    background-color: var(--surface-color);
     color: var(--mantine-color-white);
 
     /* When we're hovering the card, but not the kebab menu (has to be the same as non-featured style to prevent override) */
     &:hover:not(:has(.hoverIcon:hover)) {
-      background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark));
+      background-color: var(--surface-color-hover);
     }
   }
 
   &[data-disabled] {
     cursor: not-allowed;
-    background-color: light-dark(var(--disabled-bg-color-light), var(--disabled-bg-color-dark));
-    color: light-dark(var(--disabled-color-light), var(--disabled-color-dark));
+    background-color: var(--disabled-bg-color);
+    color: var(--disabled-color);
   }
 
   /* Show the menu icon when **the card** is hovered or focused */
@@ -79,7 +88,8 @@
     &:hover,
     &:focus {
       opacity: 1;
-      background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-black));
+      /*background: light-dark(var(--mantine-color-gray-1), var(--mantine-color-black));*/
+      border: 1px solid var(--surface-color);
     }
   }
 }

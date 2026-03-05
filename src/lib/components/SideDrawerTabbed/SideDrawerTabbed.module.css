@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   background-color: var(--mantine-color-body);
-  border: 1px solid light-dark(var(--border-color-light), var(--border-color-dark));
+  border: 1px solid var(--border-color);
   border-right: none;
   top: 64px;
   width: 600px;
@@ -45,7 +45,7 @@
 }
 
 .header {
-  border-bottom: 1px solid light-dark(var(--border-color-light), var(--border-color-dark));
+  border-bottom: 1px solid var(--border-color);
 
   position: sticky;
   top: 0;
@@ -63,7 +63,7 @@
 
 .footer {
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
-  border-top: 1px solid light-dark(var(--border-color-light), var(--border-color-dark));
+  border-top: 1px solid var(--border-color);
 
   position: sticky;
   bottom: 0;
@@ -112,11 +112,11 @@
     font-weight: 600;
 
     &[data-selected="true"] {
-      border-bottom-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+      border-bottom-color: var(--surface-color);
     }
 
     &:hover {
-      background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+      background-color: var(--hover-bg);
     }
 
     @media (min-width: $mantine-breakpoint-xxl) {
@@ -133,12 +133,12 @@
     border-radius: 25px;
 
     background: var(--mantine-color-body);
-    border: 1px solid light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+    border: 1px solid var(--surface-color);
     color: var(--mantine-color-text);
 
     &[data-selected="true"] {
       color: var(--mantine-color-white);
-      background: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark));
+      background: var(--surface-color);
     }
   }
 }
@@ -151,9 +151,9 @@
   background: var(--mantine-color-body);
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
 
-  border: 1px solid light-dark(var(--border-color-light), var(--border-color-dark));
+  border: 1px solid var(--border-color);
 
   &:hover {
-    background-color: light-dark(var(--hover-bg-light), var(--hover-bg-dark));
+    background-color: var(--hover-bg);
   }
 }

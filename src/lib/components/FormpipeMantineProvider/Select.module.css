@@ -22,11 +22,11 @@
 .groupLabel {
   font-size: var(--mantine-font-size-sm) !important;
   font-weight: 700;
-  color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
+  color: var(--surface-color) !important;
   padding: 0.5rem 1rem;
 
   &::after {
-    background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
+    background-color: var(--surface-color) !important;
   }
 }
 
@@ -36,9 +36,9 @@
 
 .pill {
   color: var(--mantine-color-white);
-  background-color: light-dark(var(--solid-purple-color-light), var(--solid-purple-color-dark)) !important;
+  background-color: var(--surface-color) !important;
 
   &:hover {
-    background-color: light-dark(var(--solid-purple-color-hover-light), var(--solid-purple-color-hover-dark)) !important;
+    background-color: var(--surface-color-hover) !important;
   }
 }

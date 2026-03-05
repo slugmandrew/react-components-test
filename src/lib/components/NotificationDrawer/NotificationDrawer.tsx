@@ -14,7 +14,7 @@ export const NotificationDrawer: FC = () => {
   const { opened, toggle } = useSideDrawer("notifications", "header")
   const [storedNotifications, setStoredNotifications] = useNotificationStorage()
 
-  const color = "light-dark(var(--formpipe-purple-light), var(--formpipe-purple-dark))"
+  const color = "var(--accent-color)"
 
   const panelContent =
     storedNotifications.length > 0 ? (

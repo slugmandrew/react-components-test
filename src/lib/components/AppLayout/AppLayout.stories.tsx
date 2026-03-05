@@ -70,6 +70,9 @@ const SideDrawerWithFooterButton: FC = () => {
   const { toggle, close } = useSideDrawer("with-footer", "right")
   return (
     <>
+      <Button variant={"subtle"} onClick={toggle}>
+        Cancel
+      </Button>
       <Button variant={"outline"} onClick={toggle}>
         Drawer On Right
       </Button>
@@ -269,7 +272,7 @@ const MockPage: FC = () => {
   return (
     <Stack>
       <PageHeader
-        title={<Title highlight={1}>{pageTitle.charAt(0).toUpperCase() + pageTitle.slice(1)}</Title>}
+        title={<Title highlight={"drew"}>Welcome, Drew.</Title>}
         leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />]}
         rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
         secondaryActions={[
@@ -322,6 +325,7 @@ const meta = {
             logoLightModeSrc={MockLogoLightMode}
             logoDarkModeSrc={MockLogoDarkMode}
             rightSection={MockHeaderSignIn}
+            showHamburger={false}
           />
         ),
       },
@@ -564,7 +568,21 @@ export const With3CardsGrid: Story = {
     sidebar: "MockSidebar",
     footer: "None",
     header: "MockHeaderActionIcons",
-    children: <SimpleGridExample3Items />,
+    children: (
+      <Stack gap={"xl"}>
+        <PageHeader
+          title={<Title highlight={"home"}>Welcome</Title>}
+          description={"To get started, use the options below."}
+          leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />]}
+          rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
+          secondaryActions={[
+            { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
+            { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
+          ]}
+        />
+        <SimpleGridExample3Items />
+      </Stack>
+    ),
   },
 }
 
