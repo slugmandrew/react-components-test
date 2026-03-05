@@ -58,12 +58,12 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
                 ) : (
                   <>
                     {groups.slice(0, 2).map((group) => (
-                      <Badge color={"blue"} key={group}>
+                      <Badge color={"secondary.5"} key={group}>
                         {group}
                       </Badge>
                     ))}
                     <Tooltip label={`${groups.slice(2).join(", ")}.`} position={"top"} withArrow multiline maw={"18rem"}>
-                      <Badge color={"blue"} key={`${username}-groups-summary`}>
+                      <Badge color={"secondary.5"} key={`${username}-groups-summary`}>
                         {`${groups.slice(2).length} more`}
                       </Badge>
                     </Tooltip>
