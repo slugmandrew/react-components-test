@@ -6,5 +6,5 @@
 }
 
 .description {
-  color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-gray-5));
+  color: var(--description-color);
 }

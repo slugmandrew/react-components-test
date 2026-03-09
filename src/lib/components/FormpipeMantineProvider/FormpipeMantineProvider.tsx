@@ -306,6 +306,7 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--error-color": theme.colors.red[8],
     "--success-color": theme.colors.green[8],
     "--border-color": theme.colors.gray[3],
+    "--description-color": theme.colors.gray[7],
   },
   dark: {
     // Mantine Styles
@@ -330,6 +331,7 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--error-color": theme.colors.red[6],
     "--success-color": theme.colors.green[6],
     "--border-color": theme.colors.dark[4],
+    "--description-color": theme.colors.gray[6],
   },
 })
 
