@@ -13,8 +13,8 @@
 }
 
 .title {
-  font-family: var(--mantine-font-family-headings), Arial, sans-serif;
-  font-size: 1rem;
+  font-size: var(--mantine-font-size-md);
+  font-weight: bold;
 }
 
 .description {

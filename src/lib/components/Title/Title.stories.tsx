@@ -2,9 +2,6 @@ import { Meta, StoryObj } from "@storybook/react"
 import { Title } from "./Title"
 import { iconControl } from "../../../storybook/mixins"
 
-/**
- * Formpipe Paper story meta
- */
 const meta = {
   title: "Formpipe/Title",
   component: Title,
@@ -56,8 +53,8 @@ const meta = {
     },
   },
   args: {
-    children: "Formpipe Title Example",
-    highlight: "Formpipe",
+    children: "Lasernet Title Example",
+    highlight: "Lasernet",
   },
 } satisfies Meta<typeof Title>
 
@@ -123,8 +120,8 @@ export const NoTitle: Story = {
  */
 export const OneWord: Story = {
   args: {
-    children: "Formpipe",
-    highlight: "Formpipe",
+    children: "Lasernet",
+    highlight: "Lasernet",
   },
 }
 
@@ -133,8 +130,8 @@ export const OneWord: Story = {
  */
 export const LongTitle: Story = {
   args: {
-    children: "Formpipe Title Example with a really long title to test how the component handles it",
-    highlight: "Formpipe",
+    children: "Lasernet Title Example with a really long title to test how the component handles it",
+    highlight: "Lasernet",
   },
 }
 
@@ -143,8 +140,8 @@ export const LongTitle: Story = {
  */
 export const Quotation: Story = {
   args: {
-    children: `"Formpipe Title Example" with quotations`,
-    highlight: "Formpipe",
+    children: `"Lasernet Title Example" with quotations`,
+    highlight: "Lasernet",
   },
 }
 
@@ -163,8 +160,8 @@ export const Welcome: Story = {
  */
 export const MultipleMatchesDefault = {
   args: {
-    children: `Formpipe, this is Formpipe`,
-    highlight: "Formpipe",
+    children: `Lasernet, this is Lasernet`,
+    highlight: "Lasernet",
   },
 }
 
@@ -173,8 +170,8 @@ export const MultipleMatchesDefault = {
  */
 export const MultipleMatchesAll = {
   args: {
-    children: `Formpipe, this is Formpipe`,
-    highlight: "Formpipe",
+    children: `Lasernet, this is Lasernet`,
+    highlight: "Lasernet",
     firstMatch: false,
   },
 }
@@ -184,8 +181,8 @@ export const MultipleMatchesAll = {
  */
 export const CaseInsensitiveDefault = {
   args: {
-    children: `Formpipe, this is formpipe`,
-    highlight: "formpipe",
+    children: `Lasernet, this is Lasernet`,
+    highlight: "Lasernet",
   },
 }
 
@@ -194,8 +191,8 @@ export const CaseInsensitiveDefault = {
  */
 export const CaseSensitive = {
   args: {
-    children: `Formpipe, this is formpipe`,
-    highlight: "formpipe",
+    children: `Lasernet, this is Lasernet`,
+    highlight: "Lasernet",
     matchCase: true,
   },
 }

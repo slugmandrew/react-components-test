@@ -68,6 +68,7 @@
 
   .hoverIcon {
     /* Set some styles to override the usual ActionIcon ones */
+    transition: all 150ms ease;
     cursor: pointer;
     background: light-dark(var(--mantine-color-gray-0), var(--mantine-color-gray-7));
     position: absolute;
@@ -76,8 +77,7 @@
     padding-left: 0.7rem;
     padding-right: 0.7rem;
     border-radius: var(--mantine-radius-xs);
-    border: none;
-    transition: all 250ms ease;
+    border-color: transparent;
     opacity: 0;
     /* Always show the icon on small screens, as there's no hover there */
     @media (max-width: $mantine-breakpoint-lg) {

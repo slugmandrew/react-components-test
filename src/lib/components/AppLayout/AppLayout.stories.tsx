@@ -265,21 +265,25 @@ const KeepDrawerButton: FC = () => {
   )
 }
 
+const MockPageHeader: FC = () => (
+  <PageHeader
+    title={<Title highlight={"drew"}>Welcome Drew, what would you like to do today?</Title>}
+    leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />]}
+    rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
+    secondaryActions={[
+      { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
+      { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
+    ]}
+  />
+)
+
 /** Mock page content */
 const MockPage: FC = () => {
   const { activePath } = useMockRouter()
   const pageTitle = activePath.split("/").pop()?.replace("-", " ") ?? ""
   return (
     <Stack>
-      <PageHeader
-        title={<Title highlight={"drew"}>Welcome, Drew.</Title>}
-        leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />]}
-        rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
-        secondaryActions={[
-          { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
-          { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
-        ]}
-      />
+      <MockPageHeader />
       <List>
         {Array.from({ length: 50 }, (_, i) => (
           <List.Item>Glorious Content {i + 1}</List.Item>
@@ -312,8 +316,12 @@ const meta = {
             LinkComponent={MockLink}
             linkPropName={mockLinkPropName}
             logoLinkPath={"/home"}
-            title={<MantineTitle order={3}>Keep</MantineTitle>}
-            leftSection={<MockBreadcrumbs />}
+            title={
+              <MantineTitle order={2} fz={"30px"} fw={500}>
+                Keep
+              </MantineTitle>
+            }
+            // leftSection={<MockBreadcrumbs />}
             rightSection={MockHeaderActions}
           />
         ),
@@ -591,7 +599,12 @@ export const With6CardsGrid: Story = {
     sidebar: "MockSidebar",
     footer: "None",
     header: "MockHeaderActionIcons",
-    children: <SimpleGridExample6Items />,
+    children: (
+      <Stack gap={"xl"}>
+        <MockPageHeader />
+        <SimpleGridExample6Items />
+      </Stack>
+    ),
   },
 }
 

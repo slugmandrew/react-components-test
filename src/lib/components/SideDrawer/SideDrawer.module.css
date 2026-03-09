@@ -15,10 +15,14 @@
     -2px 2px 4px -2px rgba(0, 0, 0, 0.1),
     2px 2px 4px -2px rgba(0, 0, 0, 0.1);
 
-  /* Header is smaller on mobile */
-  &[data-mobile="true"] {
+  /* Header is smaller below this */
+  @media (max-width: $mantine-breakpoint-md) {
     top: 44px;
     height: calc(100vh - 43px);
+  }
+
+  /* Full width on smallest size */
+  @media (max-width: $mantine-breakpoint-sm) {
     width: 100vw;
   }
 

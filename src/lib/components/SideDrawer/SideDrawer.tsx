@@ -66,7 +66,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
-          <Paper className={classes.drawer} style={transitionStyles} mod={{ mobile: isMobile, align }} data-testid={`side-drawer-${location}`}>
+          <Paper className={classes.drawer} style={transitionStyles} mod={{ align }} data-testid={`side-drawer-${location}`}>
             <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 {isStringTitle ? (
