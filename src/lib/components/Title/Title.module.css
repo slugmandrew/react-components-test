@@ -1,5 +1,4 @@
 .root {
-  min-width: 200px;
   /* Single line of text with ellipsis */
   overflow: hidden;
   display: -webkit-box;
