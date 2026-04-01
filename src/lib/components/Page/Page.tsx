@@ -3,11 +3,14 @@ import { Stack } from "@mantine/core"
 import { useDocumentTitle } from "@mantine/hooks"
 import { FormpipeSize, PageHeader, PageHeaderProps } from "../../main"
 
-type PageHeaderOmit = Omit<PageHeaderProps, "title" | "highlight">
+type PageHeaderOptions = Omit<PageHeaderProps, "title" | "highlight">
+
+type AppName = "Keep" | "Manage"
 
 type PageProps = {
+  appName: AppName
   pageTitle: string
-  pageHeader: PageHeaderOmit & {
+  pageHeader: PageHeaderOptions & {
     headerTitle?: string
     highlight?: string | number
   }
@@ -20,6 +23,7 @@ type PageProps = {
  * Is responsible for setting the Document Title, wrapping content with a Stack with consistent gap value and the Page Header.
  * Page should be used and preferred in most cases, however if custom rendering of a page header component is needed (DocumentDefinitionDetails page & GroupForm for example),
  * use BasePage instead.
+ * @param appName - The name of the app where the page is being used. Either Keep or Manage.
  * @param pageTitle - The title of the Document / what is shown in the browser tab. This will also be displayed in the Page Header.
  * @param pageHeader - An object to define what goes into the Page Header with the following properties:
  *   - headerTitle - Optional. Used to override the value passed in to pageTitle. Use when you want different text in the Page Header vs the document title. E.G. Dashboard page.
@@ -30,8 +34,8 @@ type PageProps = {
  * @param gap - Optional. The size of the gap given to the surrounding Mantine stack. Will default to "lg" if not provided.
  * @param children - Optional. Any additional page content.
  */
-export const Page: FC<PageProps> = ({ pageTitle, pageHeader, gap, children }) => {
-  useDocumentTitle(`Keep - ${pageTitle}`)
+export const Page: FC<PageProps> = ({ appName, pageTitle, pageHeader, gap, children }) => {
+  useDocumentTitle(`${appName} - ${pageTitle}`)
 
   const { headerTitle, description, highlight, leftSection, rightSection, secondaryActions } = pageHeader
 
@@ -50,7 +54,8 @@ export const Page: FC<PageProps> = ({ pageTitle, pageHeader, gap, children }) =>
   )
 }
 
-type BasePage = {
+type SimplePage = {
+  appName: AppName
   pageTitle: string
   children?: ReactNode
 }
@@ -58,15 +63,12 @@ type BasePage = {
 /**
  * A simple component for wrapping a custom page header component for purposes of setting the Document Title.
  * Prefer Page component where possible.
+ * @param appName - The name of the app where the page is being used. Either Keep or Manage.
  * @param pageTitle - The title of the Document / what is shown in the browser tab.
  * @param children - Optional. Any additional page content.
  */
-export const BasePage: FC<BasePage> = ({ pageTitle, children }) => {
-  useDocumentTitle(`Keep - ${pageTitle}`)
+export const SimplePage: FC<SimplePage> = ({ appName, pageTitle, children }) => {
+  useDocumentTitle(`${appName} - ${pageTitle}`)
 
-  return (
-    <Stack gap={"lg"}>
-      {children}
-    </Stack>
-  )
+  return <Stack gap={"lg"}>{children}</Stack>
 }
