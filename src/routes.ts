@@ -12,6 +12,7 @@ export const Routes = {
     // Inputs
     Input: "/playwright-showcase/input",
     Select: "/playwright-showcase/select",
+    SegmentedControl: "/playwright-showcase/segmented-control",
     MultiSelect: "/playwright-showcase/multi-select",
     // Table
     Table: "/playwright-showcase/table",

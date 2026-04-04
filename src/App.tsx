@@ -53,6 +53,10 @@ const sidebarItems: FormpipeSidebarItem[] = [
         label: "MultiSelect",
         path: `${Routes.PlaywrightShowcase.MultiSelect}`,
       },
+      {
+        label: "SegmentedControl",
+        path: `${Routes.PlaywrightShowcase.SegmentedControl}`,
+      },
       // Table
       {
         label: "Table",
