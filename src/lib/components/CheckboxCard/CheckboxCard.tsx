@@ -15,7 +15,6 @@ export type CheckboxCardProps = {
   onChange?: (value: boolean) => void
   disabled?: boolean
   modified?: boolean
-  stacked?: boolean
 }
 
 /**

@@ -3,7 +3,13 @@
   @media (min-width: $mantine-breakpoint-sm) {
     max-width: 34rem;
   }
+
+  :global(.mantine-Modal-body) &,
+  :global(.side-drawer-body) & {
+    max-width: none;
+  }
 }
+
 
 .input {
   composes: animate from "../../../global/animation.module.css";

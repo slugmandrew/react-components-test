@@ -9,6 +9,11 @@
     max-width: 34rem;
   }
 
+  :global(.mantine-Modal-body) &,
+  :global(.side-drawer-body) & {
+    max-width: none;
+  }
+
   border-color: var(--border-color);
 
   &[data-checked] {

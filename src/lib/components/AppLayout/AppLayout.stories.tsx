@@ -210,11 +210,38 @@ const SideDrawerCheckboxCardButton: FC = () => {
       </Button>
       <SideDrawer name={"checkbox-cards"} location={"right"} title={"Side Drawer"} pinnable>
         <Stack>
-          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-          <CheckboxCard stacked label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
         </Stack>
       </SideDrawer>
+    </>
+  )
+}
+
+const SideDrawerFormFieldsButton: FC = () => {
+  const { toggle } = useSideDrawer("form-fields", "right")
+  return (
+    <>
+      <Button variant={"outline"} onClick={toggle}>
+        Drawer With Form Fields
+      </Button>
+      <SideDrawerTabbed
+        name={"form-fields"}
+        location={"right"}
+        tabs={[
+          {
+            id: "Form Fields",
+            title: "Form Fields",
+            content: (
+              <Stack>
+                <TextInput label="Formpipe Text Input" description="Formpipe Text Input description example text" />
+                <TextInput label="Formpipe Text Input" description="Formpipe Text Input description example text" />
+                <TextInput label="Formpipe Text Input" description="Formpipe Text Input description example text" />
+              </Stack>
+            ),
+          },
+        ]}></SideDrawerTabbed>
     </>
   )
 }
@@ -525,6 +552,15 @@ export const SideDrawerWithCheckboxCards: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: <SideDrawerCheckboxCardButton />,
+  },
+}
+
+export const SideDrawerWithFormFields: Story = {
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SideDrawerFormFieldsButton />,
   },
 }
 

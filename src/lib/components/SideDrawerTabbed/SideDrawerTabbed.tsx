@@ -182,7 +182,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                       <Divider m={0} />
                     </Stack>
                   )}
-                  <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+                  <Box className={`${classes.body} side-drawer-body`} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
                     {visibleTab?.content}
                   </Box>
                   {visibleTab?.footer && (
