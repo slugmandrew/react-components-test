@@ -19,6 +19,8 @@ type UserInfo = {
 type GlobalStore = {
   currentUser: UserInfo
   setCurrentUser: (userInfo: UserInfo) => void
+  currentAppName: string | undefined
+  setCurrentAppName: (appName: string) => void
   sidebarExpanded: boolean
   setSidebarExpanded: (expanded: boolean) => void
   activeHeaderPanel: string | undefined
@@ -35,6 +37,9 @@ export const useGlobalStore = create<GlobalStore>((set) => ({
   // User Info
   currentUser: { name: "", email: "" },
   setCurrentUser: (userInfo: UserInfo) => set(() => ({ currentUser: userInfo })),
+  // App Info
+  currentAppName: undefined,
+  setCurrentAppName: (appName: string) => set(() => ({currentAppName: appName})),
   // AppLayout Sidebar
   sidebarExpanded: false,
   setSidebarExpanded: (expanded: boolean) => set(() => ({ sidebarExpanded: expanded })),
