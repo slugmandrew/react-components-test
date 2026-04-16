@@ -5,6 +5,8 @@ import { FormpipeInputVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { Dropdown } from "../Dropdown/Dropdown"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
+import { Button } from "components/Button/Button"
+import { BaseModal } from "components/BaseModal/BaseModal"
 
 /**
  * Example of how forms look when shown together.
@@ -69,5 +71,19 @@ export const FormExample = () => {
         <CheckboxCard defaultChecked={false} label="Checkbox Card" description="This is a checkbox card" onChange={console.log} />
       </Stack>
     </div>
+  )
+}
+
+export const InsideModal = () => {
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <Button onClick={() => setOpen(true)} variant="outline">
+        Base Modal
+      </Button>
+      <BaseModal size={"xl"} title={"Form Examples"} opened={open} onClose={() => setOpen(false)}>
+        <FormExample />
+      </BaseModal>
+    </>
   )
 }

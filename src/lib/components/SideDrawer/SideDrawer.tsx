@@ -100,7 +100,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                 </Group>
               </Group>
             </Box>
-            <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+            <Box className={`${classes.body} side-drawer-body`} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
               {children}
             </Box>
             {footer && (

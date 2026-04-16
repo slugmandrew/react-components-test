@@ -3,6 +3,7 @@ import { BaseModal } from "./BaseModal"
 import { expect, fn, userEvent, within, screen, waitForElementToBeRemoved } from "@storybook/test"
 import { useState } from "react"
 import { Button } from "../Button/Button"
+import { PasswordInput, Stack, TextInput } from "@mantine/core"
 
 const meta = {
   component: BaseModal,
@@ -46,5 +47,17 @@ export const Default: Story = {
 
     // wait for it to unmount / finish exit animation
     await waitForElementToBeRemoved(dialog)
+  },
+}
+
+export const WithFormFieldsInside: Story = {
+  args: {
+    size: "xl",
+    children: (
+      <Stack>
+        <TextInput label="Test" placeholder="Test" />
+        <PasswordInput label="Password" placeholder="Password" />
+      </Stack>
+    ),
   },
 }
