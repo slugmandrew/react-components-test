@@ -1,6 +1,9 @@
 pool:
   vmImage: 'ubuntu-latest'
 
+trigger:
+  none
+
 variables:
   isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
 stages:
