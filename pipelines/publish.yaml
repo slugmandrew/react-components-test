@@ -8,11 +8,11 @@ variables:
   isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
 
 stages:
-  - stage: publish_components_library
-    displayName: Publish components package
+  - stage: publish_components
+    displayName: Publish Components
     jobs:
-      - job: build_job
-        displayName: Build and publish Job
+      - job: build_publish_job
+        displayName: Build & Publish
 
         steps:
           - checkout: self
@@ -28,12 +28,12 @@ stages:
               path: .yarn/cache
             displayName: Cache .yarn/cache
 
-          - task: NodeTool@0
+          - task: UseNode@1
+            displayName: 'Use Node.js 22.x'
             inputs:
-              versionSpec: '18.x'
-            displayName: 'Install Node.js'
+              version: '22.x'
 
-          - script: yarn install
+          - script: yarn install --immutable
             displayName: 'Install dependencies'
 
           - script:
@@ -43,14 +43,15 @@ stages:
 
           - script:
               yarn build
-            displayName: 'Build project'
+            displayName: 'Build'
 
-          - task: Npm@1
-            displayName: "Publish to repository"
+          - task: npmAuthenticate@0
+            displayName: "Authenticate npm"
             inputs:
-              command: 'publish'
-              publishRegistry: 'useFeed'
-              publishFeed: '87b2c5ef-d469-4893-82f6-a1530aa721a9'
+              workingFile: "$(Build.SourcesDirectory)/.npmrc"
+
+          - script: npm publish
+            displayName: 'Publish'
 
           - task: PowerShell@2
             displayName: 'Bump the version'
@@ -63,7 +64,7 @@ stages:
                 git checkout $BranchName
                 git config pull.rebase true
                 git pull
-                git config --global user.email "PR-Product-Development-DMInternal@formpipe.com"
+                git config --global user.email "frontend-automation@lasernetgroup.com"
                 git config --global user.name "Azure DevOps Pipeline"
                 yarn version minor
                 git add -A .
