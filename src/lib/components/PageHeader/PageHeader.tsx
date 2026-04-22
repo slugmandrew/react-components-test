@@ -1,5 +1,5 @@
-import React, { FC, ReactElement, ReactNode, useEffect, useRef, useState } from "react"
-import { Affix, Box, Card, Divider, Flex, Group, Menu, Space, Stack, Text, TitleProps, Transition } from "@mantine/core"
+import React, { FC, ReactNode, useEffect, useRef, useState } from "react"
+import { Affix, Box, Card, Divider, Flex, Group, Menu, Space, Stack, Text, Transition } from "@mantine/core"
 import { useWindowScroll } from "@mantine/hooks"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { Title } from "../Title/Title"
@@ -10,8 +10,8 @@ import { FormpipeMenuItem } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 
 export type PageHeaderProps = {
-  // The title of the page, which must be a Formpipe Title component
-  title: ReactElement<TitleProps, typeof Title>
+  title: string
+  highlight: string | number
   description?: string
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
@@ -38,7 +38,7 @@ export const PageHeader: FC<PageHeaderProps> = (props) => {
   return isMobile ? <MobileLayout {...newProps} /> : <DesktopLayout {...newProps} />
 }
 
-const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, secondaryActions }) => {
+const MobileLayout: FC<PageHeaderProps> = ({ title, highlight, description, leftSection, rightSection, secondaryActions }) => {
   const [scroll] = useWindowScroll()
   const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
@@ -61,7 +61,7 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, ri
   return (
     <Stack gap={"xs"}>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-        {title}
+        <Title highlight={highlight}>{title}</Title>
         {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={true} />}
       </Group>
 
@@ -85,12 +85,12 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, description, leftSection, ri
   )
 }
 
-const DesktopLayout: FC<PageHeaderProps> = ({ title, description, leftSection, rightSection, secondaryActions }) => {
+const DesktopLayout: FC<PageHeaderProps> = ({ title, highlight, description, leftSection, rightSection, secondaryActions }) => {
   return (
     <Stack>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Flex direction={"row"} gap={"sm"}>
-          {title}
+          <Title highlight={highlight}>{title}</Title>
           {leftSection && (
             <Group justify={"stretch"} wrap={"nowrap"}>
               <Divider orientation="vertical" />

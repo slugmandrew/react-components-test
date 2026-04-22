@@ -2,7 +2,6 @@ import { Meta, StoryObj } from "@storybook/react"
 import { fn } from "@storybook/test"
 import { TextInput } from "@mantine/core"
 import { PageHeader } from "./PageHeader"
-import { Title } from "../Title/Title"
 import { Button } from "../Button/Button"
 
 type Story = StoryObj<typeof PageHeader>
@@ -14,7 +13,8 @@ export default {
 
 export const Welcome: Story = {
   args: {
-    title: <Title highlight={"Ben"}>Welcome Ben, what would you like to do today?</Title>,
+    title: "Welcome Ben, what would you like to do today?",
+    highlight: "Ben",
     description: "To get started use the options below.",
     rightSection: [
       <Button variant={"filled"} leftIcon={"plus"} onClick={fn()}>
@@ -26,14 +26,16 @@ export const Welcome: Story = {
 
 export const UploadFiles: Story = {
   args: {
-    title: <Title highlight={"Upload"}>Upload files</Title>,
+    title: "Upload files",
+    highlight: "Upload",
     description: "To get started use the options below.",
   },
 }
 
 export const UploadFiles8: Story = {
   args: {
-    title: <Title highlight={"Upload"}>Upload files (8)</Title>,
+    title: "Upload files (8)",
+    highlight: "Upload",
     description: "To get started use the options below.",
     rightSection: [
       <Button variant={"outline"} leftIcon={"plus"} onClick={fn()}>
@@ -51,7 +53,8 @@ export const UploadFiles8: Story = {
 
 export const NewSearch: Story = {
   args: {
-    title: <Title highlight={"New"}>New search</Title>,
+    title: "New search",
+    highlight: "New",
     leftSection: [
       <Button variant={"subtle"} onClick={fn()}>
         Edit name
@@ -70,7 +73,7 @@ export const NewSearch: Story = {
 
 export const ComplexPage: Story = {
   args: {
-    title: <Title highlight={1}>Complex Page</Title>,
+    title: "Complex Page",
     leftSection: [<TextInput placeholder={"Search"} miw={250} />],
     rightSection: [
       <Button variant={"subtle"} onClick={fn()}>
@@ -91,11 +94,9 @@ export const ComplexPage: Story = {
 export const ReallyLongTitle: Story = {
   args: {
     ...ComplexPage.args,
-    title: (
-      <Title highlight={"really"}>
-        This is a really long title that might wrap onto multiple lines depending on the screen size and it's quite annoying but we need to deal
-      </Title>
-    ),
+    title:
+        "This is a really long title that might wrap onto multiple lines depending on the screen size and it's quite annoying but we need to deal",
+    highlight: "really",
     description: "This is a description that goes along with the really long title. It provides additional context and information about the page.",
   },
 }
