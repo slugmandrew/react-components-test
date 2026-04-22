@@ -23,19 +23,13 @@ export const SegmentedControlPage: FC = () => {
 
       <InputWrapper label="Validated Segmented Control" error={checkError()}>
         <Stack>
-          <SegmentedControl data={["Approved", "Pending", "Rejected"]} value={validatedValue} onChange={setValidatedValue} defaultValue="Approved" mt={"sm"} />
-        </Stack>
-      </InputWrapper>
-
-      <InputWrapper label="Required Segmented Control" required>
-        <Stack>
-          <SegmentedControl data={["Email", "Phone"]} defaultValue="Email" mt={"sm"} />
+          <SegmentedControl data={["Approved", "Pending", "Rejected"]} value={validatedValue} onChange={setValidatedValue} mt={"sm"} />
         </Stack>
       </InputWrapper>
 
       <InputWrapper label="Disabled Segmented Control">
         <Stack>
-          <SegmentedControl data={["Enabled", "Disabled"]} defaultValue="Enabled" disabled mt={"sm"} />
+          <SegmentedControl data={["Enabled", "Disabled"]} disabled mt={"sm"} />
         </Stack>
       </InputWrapper>
 

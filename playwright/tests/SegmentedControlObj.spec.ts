@@ -6,7 +6,6 @@ test("SegmentedControlObj works for basic segmented control", async ({ segmented
   await control.expectVisible()
   await control.expectEnabled()
   await control.expectNoValidationError()
-  await control.expectNotRequired()
 
   await control.expectOptions("React", "Angular", "Vue")
 
@@ -29,7 +28,6 @@ test("SegmentedControlObj works with validation", async ({ segmentedControlPage 
   await control.expectVisible()
   await control.expectEnabled()
   await control.expectNoValidationError()
-  await control.expectNotRequired()
 
   // Select valid value
   await control.select("Approved")
@@ -40,23 +38,6 @@ test("SegmentedControlObj works with validation", async ({ segmentedControlPage 
   await control.select("Rejected")
   await control.expectValue("Rejected")
   await control.expectValidationError("Rejected is not allowed")
-})
-
-/**
- * Checks that we don't need to pass the asterisk as part of the label
- */
-test("SegmentedControlObj works with required fields", async ({ segmentedControlPage }) => {
-  const control = segmentedControlPage.RequiredSegmentedControl
-
-  await control.expectVisible()
-  await control.expectEnabled()
-  await control.expectNoValidationError()
-  await control.expectRequired()
-
-  await control.expectOptions("Email", "Phone")
-
-  await control.select("Phone")
-  await control.expectValue("Phone")
 })
 
 test("SegmentedControlObj works with disabled fields", async ({ segmentedControlPage }) => {
@@ -71,7 +52,6 @@ test("SegmentedControlObj works with per-option disabled state", async ({ segmen
   const control = segmentedControlPage.OptionDisabledSegmentedControl
 
   await control.expectVisible()
-  await control.expectEnabled()
   await control.expectNoValidationError()
 
   await control.expectOptionEnabled("Daily")

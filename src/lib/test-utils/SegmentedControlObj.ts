@@ -202,22 +202,6 @@ export class SegmentedControlObj extends WrappedLocator implements HasValidation
     await expect(errorLocator, `${this.name} should have validation error: "${message}"`).toBeVisible()
   }
 
-  /**
-   * Asserts that the control is required.
-   * Note: this checks the first radio input.
-   */
-  async expectRequired(): Promise<void> {
-    await expect(this.inputs.first(), `${this.name} should be required`).toHaveAttribute("required")
-  }
-
-  /**
-   * Asserts that the control is not required.
-   * Note: this checks the first radio input.
-   */
-  async expectNotRequired(): Promise<void> {
-    await expect(this.inputs.first(), `${this.name} should not be required`).not.toHaveAttribute("required")
-  }
-
   private getOptionInput(optionLabel: string): Locator {
     return this.control.getByRole("radio", { name: optionLabel, exact: true })
   }
