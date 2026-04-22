@@ -1,0 +1,76 @@
+pool:
+  vmImage: 'ubuntu-latest'
+
+trigger:
+  none
+
+variables:
+  isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
+
+stages:
+  - stage: publish_components_library
+    displayName: Publish components package
+    jobs:
+      - job: build_job
+        displayName: Build and publish Job
+
+        steps:
+          - checkout: self
+            submodules: true
+            persistCredentials: true
+
+          - task: Cache@2
+            inputs:
+              key: 'yarn | $(Agent.OS) | yarn.lock'
+              restoreKeys: |
+                yarn | $(Agent.OS)
+                yarn
+              path: .yarn/cache
+            displayName: Cache .yarn/cache
+
+          - task: NodeTool@0
+            inputs:
+              versionSpec: '18.x'
+            displayName: 'Install Node.js'
+
+          - script: yarn install
+            displayName: 'Install dependencies'
+
+          - script:
+              'sed -i "s/\(\"version\": \"[0-9]*\.[0-9]*\)\.[0-9]*\"/\1.$(Build.BuildId)-dev\"/" package.json'
+            displayName: 'Update version'
+            condition: eq(variables.isMaster, false)
+
+          - script:
+              yarn build
+            displayName: 'Build project'
+
+          - task: Npm@1
+            displayName: "Publish to repository"
+            inputs:
+              command: 'publish'
+              publishRegistry: 'useFeed'
+              publishFeed: '87b2c5ef-d469-4893-82f6-a1530aa721a9'
+
+          - task: PowerShell@2
+            displayName: 'Bump the version'
+            condition: eq(variables.isMaster, true)
+            inputs:
+              targetType: 'inline'
+              script: |
+                $BranchName = "$(Build.SourceBranch)" -replace "refs/heads/"
+                git fetch
+                git checkout $BranchName
+                git config pull.rebase true
+                git pull
+                git config --global user.email "PR-Product-Development-DMInternal@formpipe.com"
+                git config --global user.name "Azure DevOps Pipeline"
+                yarn version minor
+                git add -A .
+                git commit -m "Bump minor package version from pipeline"
+                git push
+              workingDirectory: '$(Build.Repository.LocalPath)'
+
+
+
+
