@@ -39,7 +39,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        order: ["Formpipe", "Mantine", "Examples"],
+        order: ["React Component Library", "Formpipe", "Mantine", "Examples"],
       },
     },
     controls: {
