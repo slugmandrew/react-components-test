@@ -25,10 +25,10 @@ stages:
               path: .yarn/cache
             displayName: Cache .yarn/cache
 
-          - task: NodeTool@0
+          - task: UseNode@1
+            displayName: 'Use Node.js 22.x'
             inputs:
-              versionSpec: '18.x'
-            displayName: 'Install Node.js'
+              version: '22.x'
 
           - script: yarn install
             displayName: 'Install dependencies'

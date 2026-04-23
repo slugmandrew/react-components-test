@@ -1,54 +1,48 @@
-import { Meta } from "@storybook/blocks";
-import Formpipe from "./assets/Formpipe.png"
+import { Meta } from "@storybook/blocks"
+import LasernetLight from "./assets/lasernet-logo-lockup-red-black.svg"
+import LasernetDark from "./assets/lasernet-logo-lockup-red-white.svg"
+import DarkModeScreenshot from "./assets/toolbar-darkmode.png"
+import PreviewScreenshot from "./assets/toolbar-preview.png"
+import { useDarkMode } from "storybook-dark-mode"
+import packageJson from "../../package.json"
 
 <Meta title="Introduction" />
 
+export const Logo = () => {
+  const isDark = useDarkMode();
+
+  return (
+    <img
+      src={isDark ? LasernetDark : LasernetLight}
+      alt="Lasernet Logo"
+      className="lasernet-logo"
+    />
+  );
+};
+
 <style>
   {`
-  .tip {
-    display: inline-block;
-    border-radius: 1em;
-    font-size: 11px;
-    line-height: 12px;
-    font-weight: 700;
-    background: #E7FDD8;
-    color: #66BF3C;
-    padding: 4px 12px;
-    margin-right: 10px;
-    vertical-align: top;
-  }
-
-  .tip-wrapper {
-    font-size: 13px;
-    line-height: 20px;
-    margin-top: 40px;
-    margin-bottom: 40px;
-  }
-
-  .tip-wrapper code {
-    font-size: 12px;
-    display: inline-block;
-  }
-
-  .formpipe-logo {
-    float: right;
-    width: 250px;
-  }
-
-
+    .lasernet-logo {
+      float: right;
+      width: 300px;
+    }
   `}
 </style>
 
-<img src={Formpipe} alt={"Formpipe Logo"} className={"formpipe-logo"} />
+export const Version = () => packageJson.version
 
-# Formpipe - Shared Component Library
+<Logo />
+
+# React Component Library
+
+Showcase of React components for Lasernet products.
 
 ## About
 
-This is a component library for Formpipe products. It is built using React and Typescript and is published to Azure Devops as an NPM package.
+This is a component library for Lasernet products. It is built using React and TypeScript and is published to Azure Devops as an NPM package.
 
-All components that are provided by the library are included in this storybook, for testing purposes and for
-demonstrating each of the components as they would appear in a real world application.
+All components that are provided by the library are included in this storybook for testing purposes and for demonstrating
+each of the components as they would appear in a real-world application.
 
 Browse all component stories by navigating to them in the sidebar.
 
@@ -62,30 +56,59 @@ Any project that consumes this library will need libraries like `react` and `rea
 
 These are peer dependencies and are not included in the package:
 
-* react
-* react-dom
-* styled-components
-* @tippyjs/react
+* `react`
+* `react-dom`
+* `@mantine/core`
+* `@mantine/hooks`
+* `@mantine/notifications`
+* `@mantine/form`
+* `@mantine/dates`
+* `@mantine/code-highlight`
+* `zustand`
+* `dayjs`
 
-## Workflow
+## Dark Mode
 
-TODO
+All components support dark mode. You can toggle this in the toolbar at the top of the page.
 
-## How to use
+<img src={DarkModeScreenshot} alt="Dark mode toggle" />
+
+## Devices
+
+Some components render differently on different screen sizes. You can simulate this clicking "Change the size of the preview" in the toolbar:
+
+<img src={PreviewScreenshot} alt="Preview size toggle" />
+
+## How do I use it?
+
+Well, you can!
+
+As long as you are using React 18+.
 
 We provide a customised `MantineProvider` in the form of `FormpipeMantineProvider` for you to import and place at the root of your project.
 
-Simply use it as you would use a regular `MantineProvider`, by placing it near the root of your application's component tree:
+Use it as you would use a regular `MantineProvider`, by placing it near the root of your application's component tree:
 
 ```tsx
 // App.tsx
 const App = () => (
   <FormpipeMantineProvider>
-    <div>
-      <Button size="lg" variant="filled">
+    <Stack>
+      <Button size={"lg"} variant={"filled"}>
         Let's do documents!
       </Button>
-    </div>
+    </Stack>
   </FormpipeMantineProvider>
 )
 ```
+
+## Download
+
+All development teams can obtain it from our organization-scoped
+[frontend-libraries](https://dev.azure.com/LasernetGroup/Keep-Frontend/_artifacts/feed/frontend-libraries) artifact feed.
+
+Contact the Frontend team if you need assistance.
+
+## Version <Version />
+
+The current version of this library is: <Version />
