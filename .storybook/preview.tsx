@@ -109,6 +109,7 @@ const preview: Preview = {
       toc: {
         enable: true,
         title: "Contents",
+        headingSelector: "h2, h3, h4, h5, h6",
       },
     },
   },

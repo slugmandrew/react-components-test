@@ -41,8 +41,7 @@ stages:
             displayName: 'Update version'
             condition: eq(variables.isMaster, false)
 
-          - script:
-              yarn build
+          - script: yarn build
             displayName: 'Build'
 
           - task: npmAuthenticate@0
