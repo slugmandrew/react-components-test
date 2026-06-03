@@ -1,4 +1,4 @@
-import { CSSProperties, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { CSSProperties, MouseEvent as ReactMouseEvent, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -128,6 +128,8 @@ export const Table = <T,>({
   stickyHeader = false,
   isFetching = false,
 }: TableProps<T>): ReactElement => {
+  // Track whether we have just clicked, or clicked and moved
+  const rowPointerDownRef = useRef<{ x: number; y: number } | null>(null)
   // Store the column widths for resizing
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({})
   // Keep track of whether we are on the initial render (see useEffect below)
@@ -176,6 +178,51 @@ export const Table = <T,>({
   })
 
   const tableRef = useRef<HTMLTableElement>(null)
+
+  const handleSelectableRowMouseDown = useCallback((event: ReactMouseEvent<HTMLTableRowElement>) => {
+    rowPointerDownRef.current = { x: event.clientX, y: event.clientY }
+  }, [])
+
+  const handleSelectableRowClick = useCallback(
+    (rowId: string) => (event: ReactMouseEvent<HTMLTableRowElement>) => {
+      if (!selection) return
+
+      const target = event.target
+      if (target instanceof HTMLElement && target.closest("input, button, a, label, [role='checkbox']")) {
+        return
+      }
+
+      const pointerDownPosition = rowPointerDownRef.current
+      rowPointerDownRef.current = null
+      if (pointerDownPosition) {
+        const deltaX = event.clientX - pointerDownPosition.x
+        const deltaY = event.clientY - pointerDownPosition.y
+        const pointerMoved = Math.hypot(deltaX, deltaY) > 4
+        if (pointerMoved) return
+      }
+
+      const currentTextSelection = window.getSelection()
+      if (currentTextSelection && !currentTextSelection.isCollapsed && currentTextSelection.toString().trim().length > 0) {
+        return
+      }
+
+      const isModifierSelection = (event.ctrlKey || event.metaKey) && selection.enableMultiRowSelection !== false
+      selection.setRowSelectionState((currentSelection) => {
+        if (isModifierSelection) {
+          const nextSelection = { ...currentSelection }
+          if (nextSelection[rowId]) {
+            delete nextSelection[rowId]
+          } else {
+            nextSelection[rowId] = true
+          }
+          return nextSelection
+        }
+
+        return { [rowId]: true }
+      })
+    },
+    [selection],
+  )
 
   /**
    * Calculate the column widths on the initial render, if autoColumnWidth is set.
@@ -378,9 +425,10 @@ export const Table = <T,>({
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
                   key={row.id ?? `row-${index}`}
+                  onMouseDown={selection?.enableClickToSelect ? handleSelectableRowMouseDown : undefined}
                   onClick={
                     selection?.enableClickToSelect
-                      ? row.getToggleSelectedHandler()
+                      ? handleSelectableRowClick(row.id)
                       : onRowClick
                         ? () => {
                             if (typeof row.original === "object" && row.original !== null && "id" in row.original) {

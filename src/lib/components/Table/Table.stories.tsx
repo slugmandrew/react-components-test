@@ -499,6 +499,41 @@ export const Selection: Story = {
     columns: allColumns,
     data: allPeople,
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const user = userEvent.setup()
+    const getSelectedRows = () => Array.from(canvasElement.querySelectorAll("tbody tr[data-selected='true']"))
+    const bodyRows = canvas.getAllByRole("row").slice(1)
+
+    // Click a row
+    await user.click(bodyRows[0])
+    expect(getSelectedRows()).toHaveLength(1)
+    expect(bodyRows[0]).toHaveAttribute("data-selected", "true")
+
+    // Click another row and check it deselected
+    await user.click(bodyRows[1])
+    expect(getSelectedRows()).toHaveLength(1)
+    expect(bodyRows[0]).toHaveAttribute("data-selected", "false")
+    expect(bodyRows[1]).toHaveAttribute("data-selected", "true")
+
+    // Hold CTRL and click another row to check we selected both
+    await user.keyboard("{Control>}")
+    await user.click(bodyRows[2])
+    await user.keyboard("{/Control}")
+    expect(getSelectedRows()).toHaveLength(2)
+    expect(bodyRows[1]).toHaveAttribute("data-selected", "true")
+    expect(bodyRows[2]).toHaveAttribute("data-selected", "true")
+
+    // Click an actual checkbox to make sure it adds a third row
+    await user.click(within(bodyRows[3]).getByRole("checkbox"))
+    expect(getSelectedRows()).toHaveLength(3)
+    expect(bodyRows[3]).toHaveAttribute("data-selected", "true")
+
+    // Click a row to make sure it deselects all others
+    await user.click(bodyRows[4])
+    expect(getSelectedRows()).toHaveLength(1)
+    expect(bodyRows[4]).toHaveAttribute("data-selected", "true")
+  },
 }
 
 const TableWithOnClick: FC<TableProps<Person>> = (args) => {
