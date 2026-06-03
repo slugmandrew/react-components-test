@@ -1,66 +1,88 @@
-# Formpipe Component Library
+# Formpipe React Components
 
-## About
+Shared React component library for Formpipe products. This repository contains:
 
-This is a component library for Formpipe products. It is built using React and Typescript and is published to Azure Devops as an NPM package.
+- The published component library and shared hooks in `src/lib`
+- Exported Playwright-oriented test utilities in `src/lib/test-utils`
+- A local sandbox app in `src/` for scenarios that need real routing or richer integration flows
+- Storybook coverage for the component surface
+- Playwright coverage aimed at the sandbox app and the exported test utilities
 
-## Build Status
+## Start Here
 
-Build: [![Build Status](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_apis/build/status%2Freact-components-build?branchName=master)](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_build/latest?definitionId=1648&branchName=master) Storybook: [![Build Status](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_apis/build/status%2Freact-components-test-storybook?branchName=master)](https://dev.azure.com/FPipe/PRIVATE%20-%20PM%20-%20FUI/_build/latest?definitionId=1840&branchName=master)
+- Read [AGENTS.md](/home/drew/projects/react-components/AGENTS.md) for repo-specific guidance for AI agents and maintainers
+- Read [docs/testing-workflows.md](/home/drew/projects/react-components/docs/testing-workflows.md) for the testing model and change checklist
+- Compare against the live Storybook at [components.lasernet.dev](https://components.lasernet.dev/) when local behavior looks suspicious
+
+## Repository Layout
+
+`src/lib`
+: Published library code. Components live under `src/lib/components`, hooks under `src/lib/hooks`, and package entrypoints in `src/lib/main.ts` and `src/lib/testing.ts`.
+
+`src/storybook`
+: Storybook docs, shared mocks, and story helpers.
+
+`src/pages`, `src/App.tsx`, `src/Router.tsx`
+: The sandbox app used by `yarn start`. This is the main target for Playwright end-to-end coverage.
+
+`playwright`
+: Fixtures, page models, and tests for the sandbox app.
+
+`.storybook`
+: Storybook runtime and snapshot test-runner configuration.
+
+## Package Surface
+
+The package publishes two primary entrypoints:
+
+- `@formpipe/react-components`
+- `@formpipe/react-components/testing`
+
+The main entrypoint is defined in [src/lib/main.ts](/home/drew/projects/react-components/src/lib/main.ts). Test utilities are exported from [src/lib/testing.ts](/home/drew/projects/react-components/src/lib/testing.ts).
+
+## Common Commands
+
+```bash
+yarn start
+yarn build
+yarn test
+yarn storybook
+yarn test-storybook
+yarn test-storybook:update
+yarn playwright-test
+yarn playwright-test-ui
+```
+
+## Development Workflow
+
+For most component changes:
+
+1. Update the component or hook under `src/lib`
+2. Update exports if the public surface changed
+3. Update or add Storybook stories near the component
+4. Update or add test utilities in `src/lib/test-utils` when the interaction surface changes
+5. Update the sandbox app route or showcase page when Playwright needs a stable integration target
+6. Run the relevant test commands and refresh snapshots when intended
+
+This repo deliberately keeps components and their testing helpers close together so both evolve in sync.
+
+## Consumer Usage
+
+Consumers typically install the package and wrap their app in `FormpipeMantineProvider`:
+
+```tsx
+import { Button, FormpipeMantineProvider } from "@formpipe/react-components";
+import "@formpipe/react-components/style.css";
+
+export function App() {
+  return (
+    <FormpipeMantineProvider>
+      <Button>Example</Button>
+    </FormpipeMantineProvider>
+  );
+}
+```
 
 ## Dependencies
 
-Any project that consumes this library will need libraries like `react` and `react-dom` installed.
-
-These are peer dependencies and are not included in the package, so need to be installed in the consuming project:
-
-* `react`
-* `react-dom`
-* `@mantine/core`
-* `@mantine/form`
-* `@mantine/hooks`
-
-See peerDependencies in `package.json` for the current list and version numbers.
-
-## Workflow
-
-TODO
-
-## How to use
-
-We provide a customised `MantineProvider` in the form of `FormpipeMantineProvider` for you to import and place at the root of your project.
-
-Simply use it as you would use a regular `MantineProvider`, by placing it near the root of your application's component tree and also include the `styles.css`:
-
-```tsx
-// App.tsx
-
-// import things as you usually would from a library
-import { FormpipeMantineProvider, Button } from "@formpipe/react-components";
-// adds the CSS for Mantine, icons and fonts
-import "@formpipe/react-components/style.css";
-
-const App = () => (
-  <FormpipeMantineProvider>
-    <Button size="lg" variant="filled">
-      Let's do documents!
-    </Button>
-  </FormpipeMantineProvider>
-);
-```
-
-## Scripts
-
-`start` - starts the development server, as you would with a normal React project. In this mode you can develop new components and see them in action.
-
-`build` - builds the library into the `dist` folder. This is the folder that will be published to Azure Devops.
-
-`storybook` - starts the storybook server. This is a great way to see all the components in action and also for development. If it's hard to write storybook
-stories for, it's probably hard to consume generally!
-
-`test-storybook` - runs the storybook tests. This is a good way to ensure that the stories are working as expected.
-
-`test-storybook:watch` - runs the storybook tests in watch mode. This is useful for development and to update snapshots. Storybook must be running for this to
-work.
-
-`playwright-install` - Installs and updates the playwright browsers (needed for storybook testing locally)
+Consumers must provide the package peer dependencies. Check `peerDependencies` in [package.json](/home/drew/projects/react-components/package.json) for the current source of truth.
