@@ -35,10 +35,12 @@
     "./InfoCard.css": "./dist/lib/components/InfoCard/InfoCard.css",
     "./ListCard.css": "./dist/lib/components/ListCard/ListCard.css",
     "./NotificationDrawer.css": "./dist/lib/components/NotificationDrawer/NotificationDrawer.css",
+    "./Page.css": "./dist/lib/components/Page/Page.css",
     "./Table.css": "./dist/lib/components/Table/Table.css",
     "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
     "./SideDrawerTabbed.css": "./dist/lib/components/SideDrawerTabbed/SideDrawerTabbed.css",
+    "./SidePanel.css": "./dist/lib/components/SidePanel/SidePanel.css",
     "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
     "./Title.css": "./dist/lib/components/Title/Title.css",
     "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css"

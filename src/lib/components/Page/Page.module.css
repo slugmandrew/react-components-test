@@ -1,0 +1,17 @@
+.layout {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: auto;
+}
+
+.main {
+  flex: 1 1 auto;
+  min-width: min(100%, 320px);
+  padding: var(--mantine-spacing-md);
+}
+
+.content {
+  min-width: 0;
+}
