@@ -59,10 +59,25 @@ const SidePanelSimplePage: FC = () => (
       highlight: "Page",
     }}
     leftPanel={
-      <SidePanel title="Filters" side="left" width={400}>
+      <SidePanel
+        title="Filters"
+        side="left"
+        width={400}
+        footer={{
+          content: (
+            <Group grow>
+              <Button>Footer Button</Button>
+            </Group>
+          ),
+        }}>
         <Stack>
           <Text size="sm">These filters remain in the page flow.</Text>
           <Button variant="outline">Apply filters</Button>
+          <Stack gap={"md"}>
+            {Array.from({ length: 25 }, (_, i) => (
+              <Text ff={"monospace"}>Side Panel Content {i + 1}</Text>
+            ))}
+          </Stack>
         </Stack>
       </SidePanel>
     }
