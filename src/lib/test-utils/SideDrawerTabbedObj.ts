@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test"
+import { Locator, Page, expect } from "@playwright/test"
 import { SideDrawerObj } from "./SideDrawerObj"
 import { SideDrawerLocation } from "../../global/types"
 
@@ -12,12 +12,14 @@ export class SideDrawerTabbedObj {
   readonly PrimaryPanel: SideDrawerObj
   readonly SecondaryPanel: SideDrawerObj
   readonly ExpandButton: Locator
+  readonly PinButton: Locator
 
   constructor(page: Page, location: SideDrawerLocation) {
     this.PrimaryTabs = page.getByTestId(`side-drawer-${location}-tabs`)
     this.PrimaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-primary`))
     this.SecondaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-secondary`))
     this.ExpandButton = page.getByLabel("Expand Panel")
+    this.PinButton = this.PrimaryPanel.Header.getByRole("button", { name: "Pin" })
   }
 
   /**
@@ -61,5 +63,13 @@ export class SideDrawerTabbedObj {
    */
   close = async () => {
     await this.PrimaryPanel.close()
+  }
+
+  /**
+   * Clicks the Pin button after verifying it is enabled.
+   */
+  pin = async () => {
+    await expect(this.PinButton, "Pin button should be enabled").toBeEnabled()
+    await this.PinButton.click()
   }
 }
