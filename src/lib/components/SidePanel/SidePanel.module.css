@@ -6,7 +6,7 @@
   flex: 0 0 var(--side-panel-width);
   flex-direction: column;
   width: var(--side-panel-width);
-  min-height: 100vh;
+  min-height: 100%;
   overflow: hidden;
 
   background-color: light-dark(var(--mantine-color-body), var(--mantine-color-body));

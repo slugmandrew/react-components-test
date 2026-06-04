@@ -1,17 +1,23 @@
 .layout {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  min-height: 100%;
-  overflow-x: auto;
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+
+    min-height: calc(100vh - 65px);
+
+    @media (max-width: 768px) {
+        min-height: calc(100vh - 45px);
+    }
+
+    overflow-x: auto;
 }
 
 .main {
-  flex: 1 1 auto;
-  min-width: min(100%, 320px);
-  padding: var(--mantine-spacing-md);
+    flex: 1 1 auto;
+    min-width: min(100%, 320px);
+    padding: var(--mantine-spacing-md);
 }
 
 .content {
-  min-width: 0;
+    min-width: 0;
 }
