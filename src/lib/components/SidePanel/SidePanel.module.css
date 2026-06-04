@@ -1,6 +1,6 @@
 .panel {
-  --side-panel-width: 320px;
-  --side-panel-collapsed-width: 44px;
+  --side-panel-width: 360px;
+  --side-panel-collapsed-width: 50px;
 
   display: flex;
   flex: 0 0 var(--side-panel-width);
@@ -24,6 +24,12 @@
 
   &[data-side="right"] {
     border-left: 1px solid var(--border-color);
+  }
+
+  @media (max-width: $mantine-breakpoint-sm) {
+    flex-basis: 100vw;
+    width: 100vw;
+    max-width: 100vw;
   }
 
   &[data-collapsed="true"] {
