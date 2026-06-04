@@ -284,7 +284,7 @@ export const Table = <T,>({
    * Method to set the styles on each table cell. Takes care of pinning and also sets the width of the cell, which is different on first render.
    */
   const getCellStyles = useCallback(
-    (column: Column<T>): CSSProperties => {
+    (column: Column<T>, isHeaderCell: boolean): CSSProperties => {
       const isPinned = column.getIsPinned()
       const isLastLeftPinnedColumn = isPinned === "left" && column.getIsLastColumn("left")
       const isFirstRightPinnedColumn = isPinned === "right" && column.getIsFirstColumn("right")
@@ -313,7 +313,7 @@ export const Table = <T,>({
         position: isPinned ? "sticky" : "relative",
         zIndex: isPinned ? 1 : 0,
         width: "max-content",
-        cursor: onRowClick ? "pointer" : "default",
+        cursor: isHeaderCell && sorting ? "pointer" : onRowClick ? "pointer" : "default"  ,
         padding: `${verticalPadding}px ${horizontalPadding}px`,
         ...widths,
       }
@@ -373,15 +373,15 @@ export const Table = <T,>({
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
                 {headerGroup.headers.map((header, index) => {
                   const { column, id } = header
-                  const headerCellStyles = getCellStyles(column)
+                  const headerCellStyles = getCellStyles(column, true)
                   const internalDivStyles = getInternalDivStyles(column, initialRender)
                   return (
-                    <MantineTable.Th key={`${id}-${index}`} colSpan={header.colSpan} style={headerCellStyles} data-name={id}>
+                    <MantineTable.Th key={`${id}-${index}`} colSpan={header.colSpan} style={headerCellStyles} data-name={id} onClick={header.column.getToggleSortingHandler()}>
                       <>
                         {/* If sorting has been passed in, we render a sortable column */}
                         {sorting ? (
                           <Group wrap={"nowrap"}>
-                            <div onClick={header.column.getToggleSortingHandler()} style={internalDivStyles}>
+                            <div style={internalDivStyles}>
                               {flexRender(header.column.columnDef.header, header.getContext())}
                             </div>
                             {{
@@ -440,7 +440,7 @@ export const Table = <T,>({
                   data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => {
                     const { column, id } = cell
-                    const contentCellStyles = getCellStyles(column)
+                    const contentCellStyles = getCellStyles(column, false)
                     const internalDivStyles = getInternalDivStyles(column, initialRender)
                     return (
                       /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
