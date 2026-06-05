@@ -1,0 +1,23 @@
+.layout {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: calc(100dvh - 65px);
+    min-height: calc(100dvh - 65px);
+    overflow-x: auto;
+
+    @media (max-width: 768px) {
+        height: calc(100dvh - 45px);
+        min-height: calc(100dvh - 45px);
+    }
+}
+
+.main {
+    flex: 1 1 auto;
+    min-width: min(100%, 360px);
+    padding: var(--mantine-spacing-lg);
+}
+
+.content {
+    min-width: 0;
+}

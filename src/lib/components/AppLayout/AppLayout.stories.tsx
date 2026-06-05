@@ -1,8 +1,7 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react"
-import { Group, List, Stack, Text, TextInput, Title as MantineTitle } from "@mantine/core"
-import { PageHeader } from "../PageHeader/PageHeader"
-import { Title } from "../Title/Title"
+import { Box, Group, List, Stack, Text, TextInput, Title as MantineTitle } from "@mantine/core"
+import { PageHeaderProps } from "../PageHeader/PageHeader"
 import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { Header } from "../Header/Header"
@@ -12,7 +11,6 @@ import { sidebarNavItems } from "../../../storybook/mixins"
 import { SideDrawer } from "../SideDrawer/SideDrawer"
 import {
   mockBottomLinkItem,
-  MockBreadcrumbs,
   MockHeaderActions,
   MockHeaderSignIn,
   MockLink,
@@ -36,6 +34,8 @@ import { FormExample } from "../forms/Forms.stories"
 import { CheckboxCardGroup } from "../CheckboxCardGroup/CheckboxCardGroup"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
+import { Page } from "components/Page/Page"
+import { SidePanel } from "components/SidePanel/SidePanel"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -52,17 +52,55 @@ const DrawerContent = () => (
   </Stack>
 )
 
+const SidePanelSimplePage: FC = () => (
+  <Page
+    header={{
+      title: "Simple Page with Side Panel",
+      highlight: "Page",
+    }}
+    leftPanel={
+      <SidePanel
+        title="Filters"
+        side="left"
+        width={400}
+        footer={{
+          content: (
+            <Group grow>
+              <Button>Footer Button</Button>
+            </Group>
+          ),
+        }}>
+        <Stack>
+          <Text size="sm">These filters remain in the page flow.</Text>
+          <Button variant="outline">Apply filters</Button>
+          <Stack gap={"md"}>
+            {Array.from({ length: 25 }, (_, i) => (
+              <Text ff={"monospace"}>Side Panel Content {i + 1}</Text>
+            ))}
+          </Stack>
+        </Stack>
+      </SidePanel>
+    }
+    children={
+      <Stack>
+        <Text>This main content column moves with the page header when panels are present.</Text>
+        <Box h={260} bg="var(--mantine-color-gray-light)" />
+      </Stack>
+    }
+  />
+)
+
 const SideDrawerSimpleButton: FC = () => {
   const { toggle } = useSideDrawer("simple", "right")
   return (
-    <>
+    <Page header={{ ...MockPageHeaderProps }}>
       <Button variant={"outline"} onClick={toggle}>
         Drawer Button
       </Button>
       <SideDrawer name={"simple"} location={"right"} title={"Side Drawer"}>
         <DrawerContent />
       </SideDrawer>
-    </>
+    </Page>
   )
 }
 
@@ -70,9 +108,6 @@ const SideDrawerWithFooterButton: FC = () => {
   const { toggle, close } = useSideDrawer("with-footer", "right")
   return (
     <>
-      <Button variant={"subtle"} onClick={toggle}>
-        Cancel
-      </Button>
       <Button variant={"outline"} onClick={toggle}>
         Drawer On Right
       </Button>
@@ -147,7 +182,7 @@ const SideDrawerOnLeftButton: FC = () => {
 const SideDrawerTabbedButton: FC = () => {
   const { toggle, close } = useSideDrawer("tabbed", "right")
   return (
-    <>
+    <Page header={{ ...MockPageHeaderProps }}>
       <Button variant={"outline"} onClick={toggle}>
         Side Drawer Tabbed
       </Button>
@@ -197,14 +232,14 @@ const SideDrawerTabbedButton: FC = () => {
           },
         ]}
       />
-    </>
+    </Page>
   )
 }
 
 const SideDrawerCheckboxCardButton: FC = () => {
   const { toggle } = useSideDrawer("checkbox-cards", "right")
   return (
-    <>
+    <Page header={{ ...MockPageHeaderProps }}>
       <Button variant={"outline"} onClick={toggle}>
         Drawer With Checkbox Cards
       </Button>
@@ -215,14 +250,14 @@ const SideDrawerCheckboxCardButton: FC = () => {
           <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
         </Stack>
       </SideDrawer>
-    </>
+    </Page>
   )
 }
 
 const SideDrawerFormFieldsButton: FC = () => {
   const { toggle } = useSideDrawer("form-fields", "right")
   return (
-    <>
+    <Page header={{ ...MockPageHeaderProps }}>
       <Button variant={"outline"} onClick={toggle}>
         Drawer With Form Fields
       </Button>
@@ -242,7 +277,7 @@ const SideDrawerFormFieldsButton: FC = () => {
             ),
           },
         ]}></SideDrawerTabbed>
-    </>
+    </Page>
   )
 }
 
@@ -292,33 +327,27 @@ const KeepDrawerButton: FC = () => {
   )
 }
 
-const MockPageHeader: FC = () => (
-  <PageHeader
-    title={<Title highlight={"drew"}>Welcome Drew, what would you like to do today?</Title>}
-    leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />]}
-    rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
-    secondaryActions={[
-      { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
-      { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
-    ]}
-  />
-)
+const MockPageHeaderProps: PageHeaderProps = {
+  title: "Welcome Drew, what would you like to do today?",
+  highlight: "drew",
+  leftSection: [<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />],
+  rightSection: [<SideDrawerWithFooterButton />, <Button>Main Button</Button>],
+  secondaryActions: [
+    { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
+    { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
+  ],
+}
 
 /** Mock page content */
-const MockPage: FC = () => {
-  const { activePath } = useMockRouter()
-  const pageTitle = activePath.split("/").pop()?.replace("-", " ") ?? ""
-  return (
-    <Stack>
-      <MockPageHeader />
-      <List>
-        {Array.from({ length: 50 }, (_, i) => (
-          <List.Item>Glorious Content {i + 1}</List.Item>
-        ))}
-      </List>
-    </Stack>
-  )
-}
+const MockPage: FC = () => (
+  <Page header={{ ...MockPageHeaderProps }}>
+    <List>
+      {Array.from({ length: 50 }, (_, i) => (
+        <List.Item>Glorious Content {i + 1}</List.Item>
+      ))}
+    </List>
+  </Page>
+)
 
 const meta = {
   title: "Formpipe/AppLayout",
@@ -520,10 +549,12 @@ export const SideDrawerOnLeft: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
-      <Group>
-        <SideDrawerOnLeftButton />
-        <SideDrawerWithFooterButton />
-      </Group>
+      <Page header={{ ...MockPageHeaderProps }}>
+        <Group>
+          <SideDrawerOnLeftButton />
+          <SideDrawerWithFooterButton />
+        </Group>
+      </Page>
     ),
   },
 }
@@ -570,14 +601,23 @@ export const SideDrawersForProducts: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
-      <Stack>
+      <Page header={{ ...MockPageHeaderProps }}>
         <Text>Do all the required tabs fit?</Text>
         <Group>
           <KeepDrawerButton />
           <ManageDrawerButton />
         </Group>
-      </Stack>
+      </Page>
     ),
+  },
+}
+
+export const SidePanelSimple: Story = {
+  args: {
+    sidebar: "MockSidebar",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+    children: <SidePanelSimplePage />,
   },
 }
 
@@ -587,9 +627,9 @@ export const With3Cards: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
-      <Stack>
+      <Page header={{ ...MockPageHeaderProps }}>
         <GridExample3Items />
-      </Stack>
+      </Page>
     ),
   },
 }
@@ -600,9 +640,9 @@ export const With6Cards: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
-      <Stack>
+      <Page header={{ ...MockPageHeaderProps }}>
         <GridExample6Items />
-      </Stack>
+      </Page>
     ),
   },
 }
@@ -613,19 +653,9 @@ export const With3CardsGrid: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
-      <Stack gap={"xl"}>
-        <PageHeader
-          title={<Title highlight={"home"}>Welcome</Title>}
-          description={"To get started, use the options below."}
-          leftSection={[<TextInput variant={"outline"} leftSection={<Icon name={"magnifying-glass"} />} placeholder={"Search..."} />]}
-          rightSection={[<SideDrawerWithFooterButton />, <Button>Main Button</Button>]}
-          secondaryActions={[
-            { icon: "gears", label: "Settings", onClick: () => alert("Settings clicked") },
-            { icon: "info", label: "Information", onClick: () => alert("Information clicked") },
-          ]}
-        />
+      <Page header={{ ...MockPageHeaderProps }}>
         <SimpleGridExample3Items />
-      </Stack>
+      </Page>
     ),
   },
 }
@@ -636,10 +666,9 @@ export const With6CardsGrid: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
-      <Stack gap={"xl"}>
-        <MockPageHeader />
+      <Page header={{ ...MockPageHeaderProps }}>
         <SimpleGridExample6Items />
-      </Stack>
+      </Page>
     ),
   },
 }
@@ -649,7 +678,11 @@ export const With9CardsGrid: Story = {
     sidebar: "MockSidebar",
     footer: "None",
     header: "MockHeaderActionIcons",
-    children: <SimpleGridExample9Items />,
+    children: (
+      <Page header={{ ...MockPageHeaderProps }}>
+        <SimpleGridExample9Items />,
+      </Page>
+    ),
   },
 }
 
@@ -658,7 +691,11 @@ export const WithUserCardsGrid: Story = {
     sidebar: "MockSidebar",
     footer: "None",
     header: "MockHeaderActionIcons",
-    children: <UserCardGrid />,
+    children: (
+      <Page header={{ ...MockPageHeaderProps }}>
+        <UserCardGrid />
+      </Page>
+    ),
   },
 }
 
@@ -668,7 +705,7 @@ export const WithFormElements: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: (
-      <Stack>
+      <Page header={{ ...MockPageHeaderProps }}>
         <FormExample />
         <CheckboxCardGroup>
           <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
@@ -679,7 +716,7 @@ export const WithFormElements: Story = {
           <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
           <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
         </CheckboxCardGroup>
-      </Stack>
+      </Page>
     ),
   },
 }

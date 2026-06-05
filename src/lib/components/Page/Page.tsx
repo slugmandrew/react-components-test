@@ -1,12 +1,15 @@
 import { FC, ReactNode } from "react"
-import { Stack } from "@mantine/core"
+import { Box, Stack } from "@mantine/core"
 import { useDocumentTitle } from "@mantine/hooks"
 import { FormpipeSize, PageHeader, PageHeaderProps, useGlobalStore } from "../../main"
+import classes from "./Page.module.css"
 
-type PageProps = {
+export type PageProps = {
   header: PageHeaderProps
   title?: string
   gap?: FormpipeSize
+  leftPanel?: ReactNode
+  rightPanel?: ReactNode
   children?: ReactNode
 }
 
@@ -23,17 +26,23 @@ type PageProps = {
  *   - rightSection - Optional. An array of React nodes, E.G. buttons, that will render on the far right of the page title.
  *   - secondaryActions - Optional. An array of menu items that will render in a kebab menu on the far right of the page title.
  * @param gap - Optional. The size of the gap given to the surrounding Mantine stack. Will default to "lg" if not provided.
+ * @param leftPanel - Optional. In-flow panel rendered to the left of the page header and content.
+ * @param rightPanel - Optional. In-flow panel rendered to the right of the page header and content.
  * @param children - Optional. Any additional page content.
  */
-export const Page: FC<PageProps> = ({ title, header, gap, children }) => {
+export const Page: FC<PageProps> = ({ title, header, gap, leftPanel, rightPanel, children }) => {
   const { currentAppName } = useGlobalStore()
   useDocumentTitle(`${title ?? header.title} - ${currentAppName ? currentAppName : "Lasernet Group"}`)
 
   return (
-    <Stack gap={gap ?? "lg"}>
-      <PageHeader {...header} highlight={header.highlight ?? 1} />
-      {children}
-    </Stack>
+    <Box className={classes.layout}>
+      {leftPanel}
+      <Stack className={classes.main} gap={gap ?? "lg"}>
+        <PageHeader {...header} highlight={header.highlight ?? 1} />
+        <Box className={classes.content}>{children}</Box>
+      </Stack>
+      {rightPanel}
+    </Box>
   )
 }
 
