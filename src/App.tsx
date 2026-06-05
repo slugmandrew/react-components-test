@@ -40,6 +40,10 @@ const sidebarItems: FormpipeSidebarItem[] = [
         label: "SideDrawerTabbed",
         path: `${Routes.PlaywrightShowcase.SideDrawerTabbed}`,
       },
+      {
+        label: "SidePanel",
+        path: `${Routes.PlaywrightShowcase.SidePanel}`,
+      },
       // Inputs
       {
         label: "Input",
