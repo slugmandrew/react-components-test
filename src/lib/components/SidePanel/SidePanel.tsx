@@ -70,45 +70,43 @@ export const SidePanel: FC<SidePanelProps> = ({
 
   return (
     <Paper className={classes.panel} style={style} mod={{ collapsed: isCollapsed, side }} data-testid={`side-panel-${side}`}>
-      {isCollapsed ? (
-        <Box className={classes.rail} data-side={side} data-testid={"side-panel-rail"}>
-          {collapsible && (
-            <ActionIcon tooltip={"Expand"} icon={collapseIcon} size={"md"} variant={"subtle"} onClick={toggleCollapsed} aria-label={"Expand panel"} />
-          )}
-          <Text className={classes.railTitle} data-side={side}>
-            {railTitle}
-          </Text>
-        </Box>
-      ) : (
-        <>
-          <Box className={classes.header} p={"md"} data-testid={"side-panel-header"} mod={{ subtle: subtleHeader }}>
-            <Group justify={"space-between"} wrap={"nowrap"} gap={"xs"}>
-              {isStringTitle ? (
-                <Text className={classes.title} pt={5} fz="md" fw={700}>
-                  {title}
-                </Text>
-              ) : (
-                <Box className={classes.title}>{title}</Box>
+      <Box className={classes.rail} data-side={side} data-testid={"side-panel-rail"} aria-hidden={!isCollapsed}>
+        {collapsible && (
+          <ActionIcon tooltip={"Expand"} icon={collapseIcon} size={"md"} variant={"subtle"} onClick={toggleCollapsed} aria-label={"Expand panel"} />
+        )}
+        <Text className={classes.railTitle} data-side={side}>
+          {railTitle}
+        </Text>
+      </Box>
+
+      <Box className={classes.content} aria-hidden={isCollapsed}>
+        <Box className={classes.header} p={"md"} data-testid={"side-panel-header"} mod={{ subtle: subtleHeader }}>
+          <Group justify={"space-between"} wrap={"nowrap"} gap={"xs"}>
+            {isStringTitle ? (
+              <Text className={classes.title} pt={5} fz="md" fw={700}>
+                {title}
+              </Text>
+            ) : (
+              <Box className={classes.title}>{title}</Box>
+            )}
+            <Group gap={"xs"} wrap={"nowrap"}>
+              {headerContent}
+              {headerContent && collapsible && <Divider orientation={"vertical"} mx={"sm"} />}
+              {collapsible && (
+                <ActionIcon tooltip={"Collapse"} icon={collapseIcon} size={"md"} variant={"subtle"} onClick={toggleCollapsed} aria-label={"Collapse panel"} />
               )}
-              <Group gap={"xs"} wrap={"nowrap"}>
-                {headerContent}
-                {headerContent && collapsible && <Divider orientation={"vertical"} mx={"sm"} />}
-                {collapsible && (
-                  <ActionIcon tooltip={"Collapse"} icon={collapseIcon} size={"md"} variant={"subtle"} onClick={toggleCollapsed} aria-label={"Collapse panel"} />
-                )}
-              </Group>
             </Group>
+          </Group>
+        </Box>
+        <Box className={classes.body} p={"lg"} data-testid={"side-panel-body"}>
+          {children}
+        </Box>
+        {footer && (
+          <Box p={"md"} px={"lg"} className={classes.footer} data-testid={"side-panel-footer"} mod={{ subtle: footer.subtle }}>
+            {footer.content}
           </Box>
-          <Box className={classes.body} p={"lg"} data-testid={"side-panel-body"}>
-            {children}
-          </Box>
-          {footer && (
-            <Box p={"md"} px={"lg"} className={classes.footer} data-testid={"side-panel-footer"} mod={{ subtle: footer.subtle }}>
-              {footer.content}
-            </Box>
-          )}
-        </>
-      )}
+        )}
+      </Box>
     </Paper>
   )
 }

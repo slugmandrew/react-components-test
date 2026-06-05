@@ -2,6 +2,7 @@
   --side-panel-width: 360px;
   --side-panel-collapsed-width: 50px;
 
+  position: relative;
   display: flex;
   flex: 0 0 var(--side-panel-width);
   flex-direction: column;
@@ -38,6 +39,35 @@
   }
 }
 
+.content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: var(--side-panel-width);
+  min-width: var(--side-panel-width);
+  height: 100%;
+  min-height: 0;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 120ms ease 120ms,
+    visibility 0ms linear 0ms;
+
+  @media (max-width: $mantine-breakpoint-xs) {
+    width: 100vw;
+    min-width: 100vw;
+  }
+
+  .panel[data-collapsed="true"] & {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      opacity 80ms ease,
+      visibility 0ms linear 80ms;
+  }
+}
+
 .header {
   flex: 0 0 auto;
   background-color: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
@@ -54,12 +84,29 @@
 }
 
 .rail {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex: 1 1 auto;
   align-items: center;
   flex-direction: column;
   gap: var(--mantine-spacing-md);
   padding: var(--mantine-spacing-md) 0;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    opacity 120ms ease,
+    visibility 0ms linear 120ms;
+
+  .panel[data-collapsed="true"] & {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+    transition:
+      opacity 120ms ease 120ms,
+      visibility 0ms linear 120ms;
+  }
 }
 
 .railTitle {
