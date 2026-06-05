@@ -10,7 +10,8 @@
   }
 
   :global(.mantine-Modal-body) &,
-  :global(.side-drawer-body) & {
+  :global(.side-drawer-body) &,
+  :global(.side-panel-body) & {
     max-width: none;
   }
 
