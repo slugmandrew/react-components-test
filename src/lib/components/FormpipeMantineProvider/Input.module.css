@@ -1,6 +1,6 @@
 .wrapper {
     width: 100%;
-    @media (min-width: $ mantine-breakpoint-sm) {
+    @media (min-width: $mantine-breakpoint-sm) {
         max-width: 34rem;
     }
 
@@ -10,7 +10,6 @@
         max-width: none;
     }
 }
-
 
 .input {
     composes: animate from "../../../global/animation.module.css";
