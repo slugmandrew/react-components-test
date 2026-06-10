@@ -11,11 +11,16 @@ import { Icon } from "../Icon/Icon"
 
 export type PageHeaderProps = {
   title: string
+  autoFocusTitle?: boolean
   highlight: string | number
   description?: string
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
   secondaryActions?: FormpipeMenuItem[]
+}
+
+type PageHeaderLayoutProps = PageHeaderProps & {
+  titleRef: React.RefObject<HTMLHeadingElement>
 }
 
 /**
@@ -26,19 +31,33 @@ export type PageHeaderProps = {
  * On mobile viewports the right section is affixed to the bottom of the page and is only visible when the user
  * scrolls to the top of the page, or scrolls back up.
  */
-export const PageHeader: FC<PageHeaderProps> = (props) => {
+export const PageHeader: FC<PageHeaderProps> = ({ ...props }) => {
   const isMobile = useIsMobile()
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const hasFocusedTitle = useRef(false)
+  const autoFocusTitle = props.autoFocusTitle ?? false
+
+  // Focus once per header mount so rerenders do not steal focus back from page controls.
+  useEffect(() => {
+    if (!autoFocusTitle || hasFocusedTitle.current) {
+      return
+    }
+
+    hasFocusedTitle.current = true
+    titleRef.current?.focus({ preventScroll: true })
+  }, [autoFocusTitle])
 
   const newProps: PageHeaderProps = {
     ...props,
+    autoFocusTitle,
     leftSection: wrapNodeList(props.leftSection),
     rightSection: wrapNodeList(props.rightSection),
   }
 
-  return isMobile ? <MobileLayout {...newProps} /> : <DesktopLayout {...newProps} />
+  return isMobile ? <MobileLayout {...newProps} titleRef={titleRef} /> : <DesktopLayout {...newProps} titleRef={titleRef} />
 }
 
-const MobileLayout: FC<PageHeaderProps> = ({ title, highlight, description, leftSection, rightSection, secondaryActions }) => {
+const MobileLayout: FC<PageHeaderLayoutProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions, titleRef }) => {
   const [scroll] = useWindowScroll()
   const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
@@ -61,7 +80,9 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, highlight, description, left
   return (
     <Stack gap={"xs"}>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-        <Title highlight={highlight}>{title}</Title>
+        <Title ref={titleRef} highlight={highlight} autoFocusTitle={autoFocusTitle}>
+          {title}
+        </Title>
         {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={true} />}
       </Group>
 
@@ -85,12 +106,14 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, highlight, description, left
   )
 }
 
-const DesktopLayout: FC<PageHeaderProps> = ({ title, highlight, description, leftSection, rightSection, secondaryActions }) => {
+const DesktopLayout: FC<PageHeaderLayoutProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions, titleRef }) => {
   return (
     <Stack>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Flex direction={"row"} gap={"sm"}>
-          <Title highlight={highlight}>{title}</Title>
+          <Title ref={titleRef} highlight={highlight} autoFocusTitle={autoFocusTitle}>
+            {title}
+          </Title>
           {leftSection && (
             <Group justify={"stretch"} wrap={"nowrap"}>
               <Divider orientation="vertical" />

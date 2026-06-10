@@ -1,16 +1,18 @@
-import React, { FC, ReactNode } from "react"
-import { Affix, Box, CloseButton, Divider, Group, Paper, Text, Transition } from "@mantine/core"
+import React, { FC, ReactNode, useEffect } from "react"
+import { Affix, Box, Divider, Group, Paper, Text, Transition, FocusTrap } from "@mantine/core"
+import { useFocusReturn } from "@mantine/hooks"
 import classes from "./SideDrawer.module.css"
 import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { useHandleEscapeKeyClose } from "../../hooks/useHandleEscapeKeyClose"
 
 type SideDrawerProps = {
   name: string
   location?: SideDrawerLocation
-  title: string | ReactNode
+  title: string
   keepMounted?: boolean
   // We don't use SideDrawerSection as we always want to render a header because it includes the close button and title
   headerContent?: ReactNode
@@ -58,6 +60,20 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
+  // Used in tandem with the FocusTrap component that wraps the Paper to ensure focus is returned when drawer closes
+  // shouldReturnFocus is true by default, setting it explicitly for clarity, however
+  const returnFocus = useFocusReturn({
+    opened: opened,
+    shouldReturnFocus: true,
+  })
+
+  useEffect(() => {
+    if (!opened) {
+      returnFocus()
+      console.log("SideDrawer closed, returning focus")
+    }
+  }, [opened])
+
   const align = location === "header" ? "right" : location
 
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
@@ -66,49 +82,59 @@ export const SideDrawer: FC<SideDrawerProps> = ({
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
-          <Paper className={classes.drawer} style={transitionStyles} mod={{ align }} data-testid={`side-drawer-${location}`}>
-            <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
-              <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
-                {isStringTitle ? (
-                  <Text pt={5} fz="md" fw={700}>
-                    {title}
-                  </Text>
-                ) : (
-                  title
-                )}
-                <Group gap={"xs"}>
-                  {headerContent}
-                  {headerContent && <Divider orientation={"vertical"} mx={"sm"} />}
-                  {pinnable && (
-                    <ActionIcon
-                      tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
-                      icon={pinned ? "thumbtack-slash" : "thumbtack"}
-                      size={"md"}
-                      variant={pinned ? "filled" : "subtle"}
-                      onClick={() => (pinned ? unpin() : pin())}
-                      aria-label={"Pin"}
-                    />
+          <FocusTrap active={opened}>
+            <Paper
+              className={classes.drawer}
+              style={transitionStyles}
+              mod={{ align }}
+              data-testid={`side-drawer-${location}`}
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Edit ${title}`}
+              onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
+              <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
+                <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
+                  {isStringTitle ? (
+                    <Text pt={5} fz="md" fw={700}>
+                      {title}
+                    </Text>
+                  ) : (
+                    title
                   )}
-                  <ActionIcon
-                    variant={"subtle"}
-                    icon={"xmark"}
-                    disabled={pinned}
-                    size={"md"}
-                    onClick={() => (onClose ? onClose() : close())}
-                    aria-label={"Close"}
-                  />
+                  <Group gap={"xs"}>
+                    {headerContent}
+                    {headerContent && <Divider orientation={"vertical"} mx={"sm"} />}
+                    {pinnable && (
+                      <ActionIcon
+                        tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
+                        icon={pinned ? "thumbtack-slash" : "thumbtack"}
+                        size={"md"}
+                        variant={pinned ? "filled" : "subtle"}
+                        onClick={() => (pinned ? unpin() : pin())}
+                        aria-label={"Pin"}
+                      />
+                    )}
+                    <ActionIcon
+                      variant={"subtle"}
+                      icon={"xmark"}
+                      disabled={pinned}
+                      size={"md"}
+                      onClick={() => (onClose ? onClose() : close())}
+                      aria-label={"Close"}
+                    />
+                  </Group>
                 </Group>
-              </Group>
-            </Box>
-            <Box className={`${classes.body} side-drawer-body`} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
-              {children}
-            </Box>
-            {footer && (
-              <Box p={"md"} px={isMobile ? "md" : "lg"} className={classes.footer} data-testid={"side-drawer-footer"} mod={{ subtle: footer?.subtle }}>
-                {footer?.content}
               </Box>
-            )}
-          </Paper>
+              <Box className={`${classes.body} side-drawer-body`} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+                {children}
+              </Box>
+              {footer && (
+                <Box p={"md"} px={isMobile ? "md" : "lg"} className={classes.footer} data-testid={"side-drawer-footer"} mod={{ subtle: footer?.subtle }}>
+                  {footer?.content}
+                </Box>
+              )}
+            </Paper>
+          </FocusTrap>
         )}
       </Transition>
     </Affix>
