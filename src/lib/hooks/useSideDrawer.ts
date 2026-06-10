@@ -1,6 +1,7 @@
 import { useGlobalStore } from "./useGlobalStore"
 import { SideDrawerLocation } from "../../global/types"
-import { useCallback, useMemo } from "react"
+import { useCallback, useEffect, useMemo } from "react"
+import { useFocusReturn } from "@mantine/hooks"
 
 /**
  * Convenience hook for using the global store to manage side panels.
@@ -50,9 +51,18 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
     }
   }, [opened, pinned, setActivePanel])
 
+  // Used in tandem with the FocusTrap that wraps SideDrawer component to ensure focus is returned when drawer closes
+  // shouldReturnFocus is true by default, setting it explicitly for clarity, however
+  const returnFocus = useFocusReturn({
+    opened: opened,
+    shouldReturnFocus: true,
+  })
+
   const close = useCallback(() => {
     if (!pinned) {
       setActivePanel(undefined)
+      returnFocus()
+      console.log("close function called, returning focus")
     }
   }, [pinned, setActivePanel])
 

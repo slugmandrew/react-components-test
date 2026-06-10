@@ -16,7 +16,7 @@ export type AppLayoutProps = {
 } & PropsWithChildren
 
 /**
- * AppLayout component used for rendering the base layout of a Formpipe dashboard/UI.
+ * AppLayout component used for rendering the base layout of a Lasernet Group dashboard/UI.
  */
 export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, children }) => {
   const [mobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded])

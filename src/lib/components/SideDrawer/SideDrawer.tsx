@@ -1,6 +1,5 @@
-import React, { FC, ReactNode, useEffect } from "react"
+import React, { FC, ReactNode } from "react"
 import { Affix, Box, Divider, Group, Paper, Text, Transition, FocusTrap } from "@mantine/core"
-import { useFocusReturn } from "@mantine/hooks"
 import classes from "./SideDrawer.module.css"
 import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
@@ -59,20 +58,6 @@ export const SideDrawer: FC<SideDrawerProps> = ({
 
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
-
-  // Used in tandem with the FocusTrap component that wraps the Paper to ensure focus is returned when drawer closes
-  // shouldReturnFocus is true by default, setting it explicitly for clarity, however
-  const returnFocus = useFocusReturn({
-    opened: opened,
-    shouldReturnFocus: true,
-  })
-
-  useEffect(() => {
-    if (!opened) {
-      returnFocus()
-      console.log("SideDrawer closed, returning focus")
-    }
-  }, [opened])
 
   const align = location === "header" ? "right" : location
 
