@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from "react"
-import { Affix, Box, Divider, Group, Paper, Text, Transition, FocusTrap } from "@mantine/core"
+import { Affix, Box, Divider, Group, Paper, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
 import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
@@ -11,7 +11,7 @@ import { useHandleEscapeKeyClose } from "../../hooks/useHandleEscapeKeyClose"
 type SideDrawerProps = {
   name: string
   location?: SideDrawerLocation
-  title: string
+  title: string | ReactNode
   keepMounted?: boolean
   // We don't use SideDrawerSection as we always want to render a header because it includes the close button and title
   headerContent?: ReactNode
@@ -67,59 +67,55 @@ export const SideDrawer: FC<SideDrawerProps> = ({
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
         {(transitionStyles) => (
-          <FocusTrap active={opened}>
-            <Paper
-              className={classes.drawer}
-              style={transitionStyles}
-              mod={{ align }}
-              data-testid={`side-drawer-${location}`}
-              role="dialog"
-              aria-modal="true"
-              aria-label={`Edit ${title}`}
-              onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
-              <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
-                <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
-                  {isStringTitle ? (
-                    <Text pt={5} fz="md" fw={700}>
-                      {title}
-                    </Text>
-                  ) : (
-                    title
-                  )}
-                  <Group gap={"xs"}>
-                    {headerContent}
-                    {headerContent && <Divider orientation={"vertical"} mx={"sm"} />}
-                    {pinnable && (
-                      <ActionIcon
-                        tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
-                        icon={pinned ? "thumbtack-slash" : "thumbtack"}
-                        size={"md"}
-                        variant={pinned ? "filled" : "subtle"}
-                        onClick={() => (pinned ? unpin() : pin())}
-                        aria-label={"Pin"}
-                      />
-                    )}
+          <Paper
+            className={classes.drawer}
+            style={transitionStyles}
+            mod={{ align }}
+            data-testid={`side-drawer-${location}`}
+            aria-label={`Edit ${title}`}
+            onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
+            <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
+              <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
+                {isStringTitle ? (
+                  <Text pt={5} fz="md" fw={700}>
+                    {title}
+                  </Text>
+                ) : (
+                  title
+                )}
+                <Group gap={"xs"}>
+                  {headerContent}
+                  {headerContent && <Divider orientation={"vertical"} mx={"sm"} />}
+                  {pinnable && (
                     <ActionIcon
-                      variant={"subtle"}
-                      icon={"xmark"}
-                      disabled={pinned}
+                      tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
+                      icon={pinned ? "thumbtack-slash" : "thumbtack"}
                       size={"md"}
-                      onClick={() => (onClose ? onClose() : close())}
-                      aria-label={"Close"}
+                      variant={pinned ? "filled" : "subtle"}
+                      onClick={() => (pinned ? unpin() : pin())}
+                      aria-label={"Pin"}
                     />
-                  </Group>
+                  )}
+                  <ActionIcon
+                    variant={"subtle"}
+                    icon={"xmark"}
+                    disabled={pinned}
+                    size={"md"}
+                    onClick={() => (onClose ? onClose() : close())}
+                    aria-label={"Close"}
+                  />
                 </Group>
+              </Group>
+            </Box>
+            <Box className={`${classes.body} side-drawer-body`} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+              {children}
+            </Box>
+            {footer && (
+              <Box p={"md"} px={isMobile ? "md" : "lg"} className={classes.footer} data-testid={"side-drawer-footer"} mod={{ subtle: footer?.subtle }}>
+                {footer?.content}
               </Box>
-              <Box className={`${classes.body} side-drawer-body`} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
-                {children}
-              </Box>
-              {footer && (
-                <Box p={"md"} px={isMobile ? "md" : "lg"} className={classes.footer} data-testid={"side-drawer-footer"} mod={{ subtle: footer?.subtle }}>
-                  {footer?.content}
-                </Box>
-              )}
-            </Paper>
-          </FocusTrap>
+            )}
+          </Paper>
         )}
       </Transition>
     </Affix>

@@ -51,8 +51,7 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
     }
   }, [opened, pinned, setActivePanel])
 
-  // Used in tandem with the FocusTrap that wraps SideDrawer component to ensure focus is returned when drawer closes
-  // shouldReturnFocus is true by default, setting it explicitly for clarity, however
+  // Ensure focus is returned when drawer closes. shouldReturnFocus is true by default, setting it explicitly for clarity, however
   const returnFocus = useFocusReturn({
     opened: opened,
     shouldReturnFocus: true,
@@ -62,7 +61,6 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
     if (!pinned) {
       setActivePanel(undefined)
       returnFocus()
-      console.log("close function called, returning focus")
     }
   }, [pinned, setActivePanel])
 
