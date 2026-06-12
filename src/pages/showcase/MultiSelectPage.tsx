@@ -1,6 +1,6 @@
 import { FC, ReactNode, useState } from "react"
-import { Title } from "components/Title/Title"
 import { MultiSelect, Stack } from "@mantine/core"
+import { Page } from "components/Page/Page"
 
 export const MultiSelectPage: FC = () => {
   // Just some sample data for the select options
@@ -14,12 +14,16 @@ export const MultiSelectPage: FC = () => {
   }
 
   return (
-    <Stack>
-      <Title>MultiSelect Showcase</Title>
+    <Page
+      header={{
+        title: "MultiSelect Showcase",
+        description: "This is a showcase of the MultiSelect component",
+        highlight: "MultiSelect",
+      }}>
       <MultiSelect label="MultiSelect One" placeholder="Pick value from select one" data={data} />
       <MultiSelect label="MultiSelect Two" placeholder="Pick value from select two" data={data} />
       <MultiSelect label="MultiSelect With Validation" data={data} value={values} onChange={(values) => setValues(values)} required error={checkError()} />
       <MultiSelect label="Searchable" placeholder="Pick value from select" data={data} searchable />
-    </Stack>
+    </Page>
   )
 }

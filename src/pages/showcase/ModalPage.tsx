@@ -6,6 +6,7 @@ import { Button } from "components/Button/Button"
 import { useDisclosure } from "@mantine/hooks"
 import { ConfirmationModal } from "components/ConfirmationModal/ConfirmationModal"
 import { InfoModal } from "components/InfoModal/InfoModal"
+import { Page } from "components/Page/Page"
 
 export const ModalPage: FC = () => {
   const toast = useSimpleToast()
@@ -16,8 +17,12 @@ export const ModalPage: FC = () => {
   const [selectValue, setSelectValue] = useState<string | null>(null)
 
   return (
-    <Stack>
-      <Title>Modal Showcase</Title>
+    <Page
+      header={{
+        title: "Modal Showcase",
+        description: "This is a showcase of the modals available in the design system.",
+        highlight: "Modal",
+      }}>
       <Group justify={"space-between"}>
         <Group>
           <Button variant={"outline"} onClick={openConfirmation}>
@@ -94,6 +99,6 @@ export const ModalPage: FC = () => {
         }}>
         Just some information for you.
       </InfoModal>
-    </Stack>
+    </Page>
   )
 }

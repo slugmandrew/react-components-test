@@ -1,16 +1,19 @@
 import { FC } from "react"
-import { Title } from "components/Title/Title"
 import { CardGrid } from "components/CardGrid/CardGrid"
 import { ActionCard } from "components/ActionCard/ActionCard"
-import { Stack } from "@mantine/core"
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
+import { Page } from "components/Page/Page"
 
 export const ActionCardPage: FC = () => {
   const toast = useSimpleToast()
 
   return (
-    <Stack>
-      <Title>ActionCard Showcase</Title>
+    <Page
+      header={{
+        title: "ActionCard Showcase",
+        highlight: "ActionCard",
+        description: "This is a showcase of the ActionCard component.",
+      }}>
       <CardGrid>
         <ActionCard text="Action Card 1" secondaryText="This is the first action card." onClick={() => toast("Action Card 1 clicked!")} icon={"star"} />
         <ActionCard
@@ -40,6 +43,6 @@ export const ActionCardPage: FC = () => {
           ]}
         />
       </CardGrid>
-    </Stack>
+    </Page>
   )
 }
