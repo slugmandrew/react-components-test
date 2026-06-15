@@ -1,6 +1,6 @@
 import { FC, useState } from "react"
-import { Title } from "components/Title/Title"
 import { Select, Stack } from "@mantine/core"
+import { Page } from "components/Page/Page"
 
 export const SelectPage: FC = () => {
   // Just some sample data for the select options
@@ -10,8 +10,12 @@ export const SelectPage: FC = () => {
   const [value, setValue] = useState<string | null>()
 
   return (
-    <Stack>
-      <Title>Select Showcase</Title>
+    <Page
+      header={{
+        title: "Select Showcase",
+        description: "This is a showcase of the Select component",
+        highlight: "Select",
+      }}>
       <Select label="Select One" placeholder="Pick value from select one" data={data} />
       <Select label="Select Two" placeholder="Pick value from select two" data={data} />
       <Select
@@ -22,6 +26,6 @@ export const SelectPage: FC = () => {
         required
         error={value === "React" || value === undefined ? null : "Wrong Framework"}
       />
-    </Stack>
+    </Page>
   )
 }

@@ -2,26 +2,28 @@ import { FC } from "react"
 import { Box, Checkbox, Group, MultiSelect, Select, Stack, Text, TextInput } from "@mantine/core"
 import { Button } from "components/Button/Button"
 import { SidePanel } from "components/SidePanel/SidePanel"
-import { Title } from "components/Title/Title"
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
+import { Page } from "components/Page/Page"
 
 export const SidePanelPage: FC = () => {
   const toast = useSimpleToast()
 
   return (
-    <Stack>
-      <Title>SidePanel Showcase</Title>
-      <Group justify={"space-between"}>
-        <Button variant={"outline"} onClick={() => toast("You lemon!", "This button exists to ensure we can select the one inside the side panel.")}>
-          Button
-        </Button>
-        <Group>
+    <Page
+      header={{
+        title: "SidePanel Showcase",
+        description: "This page showcases the SidePanel component.",
+        highlight: "SidePanel",
+        rightSection: [
           <Button variant={"subtle"} onClick={() => toast("Wrong Cancel Button!", "This button exists to ensure we can select the one inside the side panel.")}>
             Cancel
-          </Button>
-          <Button onClick={() => toast("Wrong Confirm Button!", "This button exists to ensure we can select the one inside the side panel.")}>Confirm</Button>
-        </Group>
-      </Group>
+          </Button>,
+          <Button onClick={() => toast("Wrong Confirm Button!", "This button exists to ensure we can select the one inside the side panel.")}>Confirm</Button>,
+        ],
+      }}>
+      <Button variant={"outline"} onClick={() => toast("You lemon!", "This button exists to ensure we can select the one inside the side panel.")}>
+        Button
+      </Button>
       <Box style={{ display: "flex", minHeight: 480, border: "1px solid var(--border-color)" }}>
         <SidePanel
           title={"Side Panel"}
@@ -62,6 +64,6 @@ export const SidePanelPage: FC = () => {
           <Checkbox label="Checkbox Field" checked />
         </Stack>
       </Box>
-    </Stack>
+    </Page>
   )
 }

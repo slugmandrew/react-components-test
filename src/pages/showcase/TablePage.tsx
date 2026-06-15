@@ -1,14 +1,16 @@
 import { FC } from "react"
-import { Title } from "components/Title/Title"
-import { Stack } from "@mantine/core"
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
+import { Page } from "components/Page/Page"
 
 export const TablePage: FC = () => {
   const toast = useSimpleToast()
 
   return (
-    <Stack>
-      <Title>Table Showcase</Title>
-    </Stack>
+    <Page
+      header={{
+        title: "Table Showcase",
+        description: "This page (does not) showcase the table component.",
+        highlight: "Table",
+      }}></Page>
   )
 }

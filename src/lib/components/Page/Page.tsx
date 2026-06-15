@@ -61,5 +61,9 @@ export const SimplePage: FC<SimplePage> = ({ pageTitle, children }) => {
   const { currentAppName } = useGlobalStore()
   useDocumentTitle(`${pageTitle} - ${currentAppName ? currentAppName : "Lasernet Group"}`)
 
-  return <Stack gap={"lg"}>{children}</Stack>
+  return (
+    <Stack className={classes.main} gap={"lg"}>
+      {children}
+    </Stack>
+  )
 }

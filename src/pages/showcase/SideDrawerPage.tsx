@@ -1,11 +1,11 @@
 import { FC } from "react"
-import { Title } from "components/Title/Title"
 import { Checkbox, Group, MultiSelect, Select, Stack, Text, TextInput } from "@mantine/core"
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
 import { Button } from "components/Button/Button"
 import { SideDrawer } from "components/SideDrawer/SideDrawer"
 import { CheckboxCard } from "components/CheckboxCard/CheckboxCard"
 import { useSideDrawer } from "../../lib/hooks/useSideDrawer"
+import { Page } from "components/Page/Page"
 
 export const SideDrawerPage: FC = () => {
   const toast = useSimpleToast()
@@ -17,25 +17,27 @@ export const SideDrawerPage: FC = () => {
   }
 
   return (
-    <Stack>
-      <Title>SideDrawer Showcase</Title>
-      <Group justify={"space-between"}>
-        <Group>
-          <Button variant={"outline"} onClick={open}>
-            Open SideDrawer
-          </Button>
-          <Button variant={"outline"} onClick={() => toast("You lemon!", "This button exists to ensure we can select the one inside the side drawer.")}>
-            Button
-          </Button>
-        </Group>
-        <Group>
+    <Page
+      header={{
+        title: "SideDrawer Showcase",
+        highlight: "SideDrawer",
+        description: "This is a showcase of the SideDrawer component.",
+        rightSection: [
           <Button
             variant={"subtle"}
             onClick={() => toast("Wrong Cancel Button!", "This button exists to ensure we can select the one inside the side drawer.")}>
             Cancel
-          </Button>
-          <Button onClick={() => toast("Wrong Confirm Button!", "This button exists to ensure we can select the one inside the side drawer.")}>Confirm</Button>
-        </Group>
+          </Button>,
+          <Button onClick={() => toast("Wrong Confirm Button!", "This button exists to ensure we can select the one inside the side drawer.")}>Confirm</Button>,
+        ],
+      }}>
+      <Group>
+        <Button variant={"outline"} onClick={open}>
+          Open SideDrawer
+        </Button>
+        <Button variant={"outline"} onClick={() => toast("You lemon!", "This button exists to ensure we can select the one inside the side drawer.")}>
+          Button
+        </Button>
       </Group>
       <Stack>
         <TextInput label="Input Field" placeholder="Type something..." value={"This is another red herring!"} />
@@ -81,6 +83,6 @@ export const SideDrawerPage: FC = () => {
           <CheckboxCard label="Checkbox Card Field" />
         </Stack>
       </SideDrawer>
-    </Stack>
+    </Page>
   )
 }

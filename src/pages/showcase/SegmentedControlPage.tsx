@@ -1,6 +1,6 @@
 import { FC, ReactNode, useState } from "react"
 import { InputWrapper, SegmentedControl, Stack } from "@mantine/core"
-import { Title } from "components/Title/Title"
+import { Page } from "components/Page/Page"
 
 export const SegmentedControlPage: FC = () => {
   const basicData = ["React", "Angular", "Vue"]
@@ -12,9 +12,12 @@ export const SegmentedControlPage: FC = () => {
   }
 
   return (
-    <Stack maw={500}>
-      <Title>SegmentedControl Showcase</Title>
-
+    <Page
+      header={{
+        title: "SegmentedControl Showcase",
+        highlight: "SegmentedControl",
+        description: "This is a showcase of the segmented control.",
+      }}>
       <InputWrapper label="Basic Segmented Control">
         <Stack>
           <SegmentedControl data={basicData} defaultValue="React" mt={"sm"} />
@@ -46,6 +49,6 @@ export const SegmentedControlPage: FC = () => {
           />
         </Stack>
       </InputWrapper>
-    </Stack>
+    </Page>
   )
 }

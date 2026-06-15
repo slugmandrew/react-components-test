@@ -6,6 +6,7 @@ import { Button } from "components/Button/Button"
 import { CheckboxCard } from "components/CheckboxCard/CheckboxCard"
 import { SideDrawerTabbed } from "components/SideDrawerTabbed/SideDrawerTabbed"
 import { useSideDrawer } from "../../lib/hooks/useSideDrawer"
+import { Page } from "components/Page/Page"
 
 export const SideDrawerTabbedPage: FC = () => {
   const toast = useSimpleToast()
@@ -17,25 +18,27 @@ export const SideDrawerTabbedPage: FC = () => {
   }
 
   return (
-    <Stack>
-      <Title>SideDrawerTabbed Showcase</Title>
-      <Group justify={"space-between"}>
-        <Group>
-          <Button variant={"outline"} onClick={open}>
-            Open SideDrawerTabbed
-          </Button>
-          <Button variant={"outline"} onClick={() => toast("You lemon!", "This button exists to ensure we can select the one inside the side drawer.")}>
-            Button
-          </Button>
-        </Group>
-        <Group>
+    <Page
+      header={{
+        title: "SideDrawerTabbed Showcase",
+        description: "This is a showcase of the SideDrawerTabbed component.",
+        highlight: "SideDrawerTabbed",
+        rightSection: [
           <Button
             variant={"subtle"}
             onClick={() => toast("Wrong Cancel Button!", "This button exists to ensure we can select the one inside the side drawer.")}>
             Cancel
-          </Button>
-          <Button onClick={() => toast("Wrong Confirm Button!", "This button exists to ensure we can select the one inside the side drawer.")}>Confirm</Button>
-        </Group>
+          </Button>,
+          <Button onClick={() => toast("Wrong Confirm Button!", "This button exists to ensure we can select the one inside the side drawer.")}>Confirm</Button>,
+        ],
+      }}>
+      <Group>
+        <Button variant={"outline"} onClick={open}>
+          Open SideDrawerTabbed
+        </Button>
+        <Button variant={"outline"} onClick={() => toast("You lemon!", "This button exists to ensure we can select the one inside the side drawer.")}>
+          Button
+        </Button>
       </Group>
       <Stack>
         <TextInput label="Input Field" placeholder="Type something..." value={"This is another red herring!"} />
@@ -84,6 +87,6 @@ export const SideDrawerTabbedPage: FC = () => {
         name={"tabbed"}
         onClose={closeWithToast}
       />
-    </Stack>
+    </Page>
   )
 }

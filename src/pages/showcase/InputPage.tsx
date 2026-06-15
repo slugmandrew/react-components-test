@@ -1,7 +1,7 @@
 import { FC, useState } from "react"
 import { NumberInput, PasswordInput, Stack, TextInput } from "@mantine/core"
 import { DateInput, TimeInput } from "@mantine/dates"
-import { Title } from "components/Title/Title"
+import { Page } from "components/Page/Page"
 
 export const InputPage: FC = () => {
   const [textValue, setTextValue] = useState<string>("")
@@ -11,8 +11,12 @@ export const InputPage: FC = () => {
   const [passwordValue, setPasswordValue] = useState<string>("")
 
   return (
-    <Stack>
-      <Title>Input Showcase</Title>
+    <Page
+      header={{
+        title: "Input Showcase",
+        highlight: "Input",
+        description: "This page showcases various input components.",
+      }}>
       <TextInput
         label={"Text Input"}
         value={textValue}
@@ -46,6 +50,6 @@ export const InputPage: FC = () => {
       />
       <TextInput label={"Required Input"} required />
       <TextInput label={"Disabled Input"} disabled />
-    </Stack>
+    </Page>
   )
 }
