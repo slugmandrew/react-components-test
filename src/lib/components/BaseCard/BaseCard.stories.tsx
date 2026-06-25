@@ -1,6 +1,6 @@
 import { BaseCard } from "./BaseCard"
-import { Meta, StoryObj } from "@storybook/react"
-import { fn } from "@storybook/test"
+import { Meta, StoryObj } from "@storybook/react-vite"
+import { fn } from "storybook/test"
 import squareCardClasses from "./SquareCard.module.css"
 import flexBasisClasses from "./FlexBasisCard.module.css"
 import { Group, SimpleGrid, Stack, Text, Title } from "@mantine/core"

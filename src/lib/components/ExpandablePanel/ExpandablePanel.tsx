@@ -199,7 +199,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
           </Flex>
         </Grid.Col>
       </Grid>
-      <Collapse in={opened} aria-label={`${title}-panel-content`}>
+      <Collapse expanded={opened} aria-label={`${title}-panel-content`}>
         <Divider mt={20} />
         <Box mt={10}>{children}</Box>
       </Collapse>

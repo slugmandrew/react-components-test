@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react"
+import { Meta, StoryObj } from "@storybook/react-vite"
 import { Title } from "./Title"
 import { iconControl } from "../../../storybook/mixins"
 

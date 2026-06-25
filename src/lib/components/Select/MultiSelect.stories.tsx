@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { FC, useState } from "react"
 import { Button } from "../Button/Button"
 import { Group, MultiSelect, MultiSelectProps, Stack } from "@mantine/core"

@@ -168,7 +168,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
               </Popover>
               {/** Submenu list items, only rendered when sidebar is expanded */}
               {isExpanded && navItem.subItems?.length && (
-                <Collapse in={isMobile || isCurrentRoute(navItem) || isParentOfCurrentRoute(navItem)} className={classes.subMenu}>
+                <Collapse expanded={isMobile || isCurrentRoute(navItem) || isParentOfCurrentRoute(navItem)} className={classes.subMenu}>
                   {navItem.subItems.map((subItem) => (
                     <LinkComponent key={subItem.path} {...({ [linkPropName]: subItem.path } as T)} style={{ textDecoration: "none" }}>
                       <ListItem

@@ -1,5 +1,5 @@
-import { Meta, StoryObj } from "@storybook/react"
-import { fn } from "@storybook/test"
+import { Meta, StoryObj } from "@storybook/react-vite"
+import { fn } from "storybook/test"
 import { TextInput } from "@mantine/core"
 import { PageHeader } from "./PageHeader"
 import { Button } from "../Button/Button"

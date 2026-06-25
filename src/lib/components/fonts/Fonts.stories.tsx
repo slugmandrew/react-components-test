@@ -1,4 +1,4 @@
-import { Meta } from "@storybook/react"
+import { Meta } from "@storybook/react-vite"
 import { Text, Title } from "@mantine/core"
 
 const meta = {

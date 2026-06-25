@@ -1,6 +1,6 @@
 import { Stack, Switch, Text, Tooltip } from "@mantine/core"
 import { ColorSwatch, Grid, Group, Title, useMantineTheme } from "@mantine/core"
-import type { Meta } from "@storybook/react"
+import type { Meta } from "@storybook/react-vite"
 import { useClipboard } from "@mantine/hooks"
 import { useState } from "react"
 

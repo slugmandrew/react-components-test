@@ -1,5 +1,5 @@
 import { FC } from "react"
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Box, Group, List, Stack, Text, TextInput, Title as MantineTitle } from "@mantine/core"
 import { PageHeaderProps } from "../PageHeader/PageHeader"
 import { Button } from "../Button/Button"

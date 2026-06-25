@@ -1,6 +1,6 @@
 import { SegmentedControl } from "@mantine/core"
-import { Meta, StoryObj } from "@storybook/react"
-import { expect, waitFor, within } from "@storybook/test"
+import { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, waitFor, within } from "storybook/test"
 
 /**
  * SegmentedControl is showcased here with some simple examples.

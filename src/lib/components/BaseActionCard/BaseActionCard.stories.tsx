@@ -1,6 +1,6 @@
-import { Meta, StoryObj } from "@storybook/react"
+import { Meta, StoryObj } from "@storybook/react-vite"
 import { BaseActionCard } from "./BaseActionCard"
-import { fn, within } from "@storybook/test"
+import { fn, within } from "storybook/test"
 import { Title, Tooltip } from "@mantine/core"
 
 const meta = {

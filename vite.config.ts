@@ -24,6 +24,9 @@ export default defineConfig({
       },
       name: "LasernetComponents",
       formats: ["es", "cjs"],
+      // Vite 8/Rolldown's `[format]` token renders ESM as "esm"; map back to the
+      // published ".es.js"/".cjs.js" artifact names the package exports depend on.
+      fileName: (format, entryName) => `${entryName}.${format === "es" ? "es" : "cjs"}.js`,
     },
     cssCodeSplit: true,
     outDir: "dist",
@@ -35,7 +38,6 @@ export default defineConfig({
         "react-dom",
         "react/jsx-runtime",
         // Mantine
-        "@mantine/code-highlight",
         "@mantine/core",
         "@mantine/dates",
         "@mantine/form",
@@ -59,9 +61,8 @@ export default defineConfig({
         ]),
       ),
       output: {
-        // name things appropriately
+        // name things appropriately; entry file names come from lib.fileName above
         assetFileNames: "lib/components/[name]/[name][extname]",
-        entryFileNames: "[name].[format].js",
       },
     },
   },

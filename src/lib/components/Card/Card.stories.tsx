@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import React from "react"
 import { Card, Group, Stack, Text, Title } from "@mantine/core"
 import { lengthControl, spacingControl, textOptions } from "../../../storybook/mixins"

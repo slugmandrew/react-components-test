@@ -1,5 +1,5 @@
-import { Meta, StoryObj } from "@storybook/react"
-import { fn } from "@storybook/test"
+import { Meta, StoryObj } from "@storybook/react-vite"
+import { fn } from "storybook/test"
 import { UserCard, UserCardProps } from "./UserCard"
 import drPepper from "./../../images/pink-hair-girl.png"
 import { CardGrid } from "../CardGrid/CardGrid"
