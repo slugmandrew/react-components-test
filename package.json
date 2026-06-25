@@ -1,6 +1,9 @@
 {
   "name": "@formpipe/react-components",
   "version": "0.98.0",
+  "publishConfig": {
+    "registry": "https://pkgs.dev.azure.com/LasernetGroup/_packaging/frontend-libraries/npm/registry/"
+  },
   "type": "module",
   "description": "Formpipe Shared React Components",
   "license": "UNLICENSED",
@@ -56,9 +59,8 @@
     "start": "vite dev",
     "build": "vite build",
     "test": "vitest run",
-    "test-storybook": "test-storybook",
-    "test-storybook:watch": "test-storybook --watchAll",
-    "test-storybook:update": "test-storybook --updateSnapshot",
+    "test-storybook": "vitest --project=storybook",
+    "test:coverage": "vitest run --coverage",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "playwright-install": "playwright install",
@@ -82,7 +84,6 @@
     "dayjs": "1.11.12",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "vite-plugin-svgr": "5.2.0",
     "zustand": "5.0.14"
   },
   "peerDependencies": {
@@ -99,34 +100,45 @@
   },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
-    "@playwright/test": "^1.57.0",
+    "@playwright/test": "^1.61.1",
     "@storybook/addon-docs": "^10.4.6",
+    "@storybook/addon-vitest": "^10.4.6",
     "@storybook/react-vite": "^10.4.6",
     "@storybook/test-runner": "^0.24.4",
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "16.0.1",
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "16.3.2",
     "@types/node": "^26.0.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
+    "@vitest/browser-playwright": "4.1.9",
+    "@vitest/coverage-v8": "4.1.9",
     "@vueless/storybook-dark-mode": "^10.0.8",
     "concurrently": "^10.0.3",
     "glob": "^13.0.6",
     "http-server": "^14.1.1",
     "jsdom": "^29.1.1",
+    "playwright": "^1.61.1",
     "postcss": "^8.5.15",
     "postcss-preset-mantine": "^1.18.0",
-    "prettier": "3.2.5",
+    "prettier": "3.8.4",
     "react-hook-form": "7.80.0",
-    "rollup-plugin-visualizer": "^5.12.0",
+    "rollup-plugin-visualizer": "^7.0.1",
     "storybook": "^10.4.6",
     "typescript": "6.0.3",
     "vite": "8.1.0",
     "vite-plugin-dts": "5.0.3",
+    "vite-plugin-svgr": "5.2.0",
     "vite-tsconfig-paths": "6.1.1",
     "vitest": "^4.1.9",
-    "wait-on": "^9.0.3",
-    "wouter": "^3.3.5"
+    "wait-on": "^9.0.10",
+    "wouter": "^3.10.0"
+  },
+  "resolutions": {
+    "@babel/runtime": "^7.26.10",
+    "axios": "^1.18.1",
+    "form-data": "^4.0.6",
+    "lodash": "^4.18.1"
   }
 }

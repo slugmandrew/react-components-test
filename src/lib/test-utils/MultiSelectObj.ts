@@ -40,7 +40,8 @@ export class MultiSelectObj extends BaseSelectObj {
    * @param container The container to search within (Page or Locator)
    */
   static getByLabel(page: Page, label: string, container?: Container): MultiSelectObj {
-    const input = (container ?? page).getByRole("textbox", { name: label, exact: true })
+    // Mantine 9 exposes the MultiSelect target with role="combobox" (was an implicit "textbox" in Mantine 7)
+    const input = (container ?? page).getByRole("combobox", { name: label, exact: true })
     return new MultiSelectObj(page, input)
   }
 

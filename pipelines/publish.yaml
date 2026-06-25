@@ -29,9 +29,9 @@ stages:
             displayName: Cache .yarn/cache
 
           - task: UseNode@1
-            displayName: 'Use Node.js 22.x'
+            displayName: 'Use Node.js 24.x'
             inputs:
-              version: '22.x'
+              version: '24.x'
 
           - script: yarn install --immutable
             displayName: 'Install dependencies'
@@ -45,12 +45,27 @@ stages:
             displayName: 'Build'
 
           - task: npmAuthenticate@0
-            displayName: "Authenticate npm"
+            displayName: 'Authenticate npm'
             inputs:
               workingFile: "$(Build.SourcesDirectory)/.npmrc"
 
           - script: npm publish
             displayName: 'Publish'
+
+          # Only deploy docs for an actual master release.
+          # At this point package.json still contains the version just published.
+          - script: yarn build-storybook
+            displayName: 'Build Storybook'
+            condition: eq(variables.isMaster, true)
+
+          - task: AzureStaticWebApp@0
+            displayName: 'Deploy Storybook to Azure'
+            condition: and(succeeded(), eq(variables.isMaster, true))
+            inputs:
+              app_location: 'storybook-static'
+              output_location: ''
+              skip_app_build: true
+              azure_static_web_apps_api_token: $(STORYBOOK_DEPLOYMENT_TOKEN)
 
           - task: PowerShell@2
             displayName: 'Bump the version'
@@ -66,11 +81,8 @@ stages:
                 git config --global user.email "frontend-automation@lasernetgroup.com"
                 git config --global user.name "Azure DevOps Pipeline"
                 yarn version minor
-                git add -A .
+                git checkout -- .npmrc
+                git add package.json yarn.lock
                 git commit -m "Bump minor package version from pipeline"
                 git push
               workingDirectory: '$(Build.Repository.LocalPath)'
-
-
-
-

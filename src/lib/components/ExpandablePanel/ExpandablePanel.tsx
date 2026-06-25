@@ -175,7 +175,7 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                     </ActionIcon>
                   </Popover.Target>
                   <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`} hiddenFrom={"sm"}>
-                    <List spacing="xs">
+                    <List listStyleType="none" spacing="xs">
                       {actions.map((action) => (
                         <ListItem
                           key={action.label}

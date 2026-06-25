@@ -16,7 +16,7 @@ const config: StorybookConfig = {
    * so they no longer need to be listed here. addon-storysource was removed in
    * v10 — its source view is provided by the built-in Code Panel.
    */
-  addons: ["@storybook/addon-docs", "@vueless/storybook-dark-mode"],
+  addons: ["@storybook/addon-docs", "@vueless/storybook-dark-mode", "@storybook/addon-vitest"],
 
   /** Setup Vite as our framework */
   framework: {
@@ -26,6 +26,6 @@ const config: StorybookConfig = {
   docs: {
     defaultName: "Documentation",
   },
-  logLevel: 'none',
+  logLevel: "none",
 }
 export default config

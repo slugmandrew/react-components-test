@@ -6,7 +6,7 @@ import { Page } from "components/Page/Page"
 export const InputPage: FC = () => {
   const [textValue, setTextValue] = useState<string>("")
   const [numberValue, setNumberValue] = useState<number | undefined>(undefined)
-  const [dateValue, setDateValue] = useState<Date | null>(null)
+  const [dateValue, setDateValue] = useState<string | null>(null)
   const [timeValue, setTimeValue] = useState<string>("")
   const [passwordValue, setPasswordValue] = useState<string>("")
 
@@ -33,8 +33,9 @@ export const InputPage: FC = () => {
         label={"Date Input"}
         value={dateValue}
         onChange={(value) => setDateValue(value)}
+        // Mantine 8+ DateInput emits ISO date strings ("YYYY-MM-DD"); these compare lexicographically.
         // Warning: This test will self-destruct in 2030!
-        error={dateValue && dateValue > new Date("2030-01-01") ? "Can not be later than 2030" : null}
+        error={dateValue && dateValue > "2030-01-01" ? "Can not be later than 2030" : null}
       />
       <TimeInput
         label={"Time Input"}
@@ -48,7 +49,9 @@ export const InputPage: FC = () => {
         onChange={(event) => setPasswordValue(event.currentTarget.value)}
         error={passwordValue.length > 0 && passwordValue.length < 8 ? "Password must be at least 8 characters" : null}
       />
-      <TextInput label={"Required Input"} required />
+      {/* Boolean `error` flags the field invalid (aria-invalid="true") without rendering an error
+          message — Mantine 9 only emits aria-invalid when error is truthy. */}
+      <TextInput label={"Required Input"} required error />
       <TextInput label={"Disabled Input"} disabled />
     </Page>
   )

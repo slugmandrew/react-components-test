@@ -8,6 +8,7 @@ import { FormpipeMantineProvider } from "../src/lib/components/FormpipeMantinePr
 import { addons } from "storybook/preview-api"
 import { DocsContainer, DocsContainerProps } from "@storybook/addon-docs/blocks"
 import { INITIAL_VIEWPORTS } from "storybook/viewport"
+import "./docs.css"
 
 /**
  * Storybook rendering configuration file.
@@ -16,19 +17,17 @@ import { INITIAL_VIEWPORTS } from "storybook/viewport"
  */
 
 /**
- * Switches the color scheme of the Mantine theme based on the dark mode state.
- * Only used in Storybook, and does not affect docs / .mdx files.
+ * Bridges the storybook-dark-mode toggle to Mantine's color scheme. Reading the
+ * toggle and calling setColorScheme sets `data-mantine-color-scheme` on <html>,
+ * which Mantine 9's stylesheet keys off, so every component themes correctly.
+ * Only affects the story canvas, not docs / .mdx files.
  */
 const DarkModeSwitcher: FC = () => {
-  // Get the setColorScheme function from the Mantine color scheme hook
   const { setColorScheme } = useMantineColorScheme()
-  // Read the dark mode state from the Storybook dark mode addon
   const darkMode = useDarkMode()
-  // Set the color scheme based on the dark mode state
   useEffect(() => {
     setColorScheme(darkMode ? "dark" : "light")
   }, [darkMode])
-  // Return nothing as this component is only used for side effects
   return null
 }
 
@@ -81,19 +80,22 @@ const preview: Preview = {
       },
     },
     backgrounds: {
-      values: [
-        { name: "Light Mode", value: "#f8f9fa" },
-        { name: "Dark Mode", value: "#1f1f1f" },
-        { name: "Mauve", value: "#f0edf5" },
-        { name: "White", value: "#fff" },
-        { name: "Black", value: "#000" },
-      ],
+      options: {
+        light: { name: "Light Mode", value: "#f8f9fa" },
+        dark: { name: "Dark Mode", value: "#1f1f1f" },
+        mauve: { name: "Mauve", value: "#f0edf5" },
+        white: { name: "White", value: "#fff" },
+        black: { name: "Black", value: "#000" },
+      },
     },
+    // Themes the Storybook manager UI (sidebar + header) in sync with the toggle.
     darkMode: {
       // Override the default dark theme
-      dark: { ...themes.dark, appBg: "#341d50" },
-      // Override the default light theme
-      light: { ...themes.normal, appBg: "#f4ecf7" },
+      dark: { ...themes.dark, appBg: "#132638" }, // 'Dark Blue'
+      // Override the default light theme (themes.light, not themes.normal — the
+      // latter no longer carries light text colors in Storybook 10's theming)
+      light: { ...themes.light, appBg: "#fcf3eb" }, // 'Warm Grey'
+      stylePreview: true, // Ensures docs.css gets applied when toggling
     },
     docs: {
       // Enable dark mode on the documentation page
@@ -114,17 +116,15 @@ const preview: Preview = {
     },
   },
   /**
-   *  Wrap all stories with the Formpipe mantine theme provider and a dark mode switcher.
+   * Wrap all stories in the Formpipe Mantine theme provider and bridge the dark-mode toggle to Mantine.
    */
   decorators: [
-    (Story) => {
-      return (
-        <FormpipeMantineProvider>
-          <DarkModeSwitcher />
-          <Story />
-        </FormpipeMantineProvider>
-      )
-    },
+    (Story) => (
+      <FormpipeMantineProvider>
+        <DarkModeSwitcher />
+        <Story />
+      </FormpipeMantineProvider>
+    ),
   ],
   /**
    * Enable auto-generated documentation

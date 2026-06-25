@@ -1,6 +1,7 @@
 import { FC, PropsWithChildren, ReactNode } from "react"
 import { AppShell, Box } from "@mantine/core"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { useShallow } from "zustand/react/shallow"
 import { useDesktopSidebarExpandedStorage } from "../../hooks/useDesktopSidebarExpandedStorage"
 
 /**
@@ -19,7 +20,7 @@ export type AppLayoutProps = {
  * AppLayout component used for rendering the base layout of a Formpipe dashboard/UI.
  */
 export const AppLayout: FC<AppLayoutProps> = ({ header, sidebar, footer, children }) => {
-  const [mobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded])
+  const [mobileSidebarExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded]))
   const [desktopSidebarIsExpanded] = useDesktopSidebarExpandedStorage()
 
   return (

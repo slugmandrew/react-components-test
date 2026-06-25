@@ -398,12 +398,13 @@ export const WithActions: Story = {
     })
     args.actions?.forEach((action) => expect(screen.queryByText(`${action.label}`)).toBeNull())
 
-    /** Wait for collapse animation to finish (ensures consistent snapshot) */
+    /** Wait for collapse animation to finish and assert the panel is collapsed */
     await waitFor(() => {
-      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
-        "style",
-        "box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;",
-      )
+      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveStyle({
+        display: "none",
+        height: "0px",
+        opacity: "0",
+      })
     })
   },
 }
@@ -445,12 +446,13 @@ export const CollapseOnClickAway: Story = {
     await userEvent.click(document.body)
     await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
 
-    /** Wait for collapse animation to finish (ensures consistent snapshot) */
+    /** Wait for collapse animation to finish and assert the panel is collapsed */
     await waitFor(() => {
-      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute(
-        "style",
-        "box-sizing: border-box; opacity: 0; transition: opacity 200ms; display: none; height: 0px; overflow: hidden;",
-      )
+      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveStyle({
+        display: "none",
+        height: "0px",
+        opacity: "0",
+      })
     })
   },
 }
