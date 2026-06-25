@@ -58,9 +58,10 @@
     color: var(--disabled-color);
   }
 
-  /* Show the menu icon when **the card** is hovered or focused */
+  /* Show the menu icon when **the card** is hovered, focused or expanded */
   &:hover,
-  &:focus {
+  &:focus,
+  &:has(.hoverIcon[aria-expanded="true"]) {
     .hoverIcon {
       opacity: 1;
     }

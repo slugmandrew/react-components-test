@@ -79,6 +79,13 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
                 onClick={(event) => {
                   event.stopPropagation()
                   setOpened(!opened)
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter") {
+                    event.preventDefault()
+                    event.stopPropagation()
+                    setOpened(!opened)
+                  }
                 }}>
                 <Icon name={"ellipsis-vertical"} />
               </ActionIcon>

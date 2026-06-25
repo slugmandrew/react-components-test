@@ -6,7 +6,7 @@ import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
-import { useHandleEscapeKeyClose } from "../../hooks/useHandleEscapeKeyClose"
+// import { useHandleEscapeKeyClose } from "../../hooks/useHandleEscapeKeyClose"
 
 type SideDrawerProps = {
   name: string
@@ -61,13 +61,6 @@ export const SideDrawer: FC<SideDrawerProps> = ({
 
   const align = location === "header" ? "right" : location
 
-  // Shift focus to close button when drawer opens to improve accessibility and logical focus order
-  const focusCloseButton = () => {
-    const closeButton = document.querySelector<HTMLElement>('[aria-label="Close"]')
-
-    closeButton?.focus()
-  }
-
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
   const zIndex = location === "header" ? 112 : location === "left" ? 111 : 110
   return (
@@ -86,7 +79,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
             mod={{ align }}
             data-testid={`side-drawer-${location}`}
             aria-label={`Edit ${title}`}
-            onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : console.log("Key pressed: ", e.key, e.code, e.key === "Escape"))}>
+            onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
             <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 {isStringTitle ? (
@@ -133,4 +126,22 @@ export const SideDrawer: FC<SideDrawerProps> = ({
       </Transition>
     </Affix>
   )
+}
+
+// Shift focus to close button when drawer opens to improve accessibility and logical focus order
+function focusCloseButton() {
+  const closeButton = document.querySelector<HTMLElement>('[aria-label="Close"]')
+
+  closeButton?.focus()
+}
+
+function useHandleEscapeKeyClose(onClose: (() => void | undefined) | undefined, close: () => void) {
+  const activeElement = document.activeElement as HTMLElement | null
+  const popupIsOpen = activeElement?.hasAttribute("data-expanded")
+
+  if (popupIsOpen) {
+    return
+  }
+
+  onClose ? onClose() : close()
 }
