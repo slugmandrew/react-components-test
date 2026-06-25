@@ -19,10 +19,6 @@ export type PageHeaderProps = {
   secondaryActions?: FormpipeMenuItem[]
 }
 
-type PageHeaderLayoutProps = PageHeaderProps & {
-  titleRef: React.RefObject<HTMLHeadingElement>
-}
-
 /**
  * PageHeader is a component that simplifies the creation of a page header, taking care of the layout and styling.
  * It is composed of a title, an optional description, and two optional sections
@@ -33,19 +29,7 @@ type PageHeaderLayoutProps = PageHeaderProps & {
  */
 export const PageHeader: FC<PageHeaderProps> = ({ ...props }) => {
   const isMobile = useIsMobile()
-  const titleRef = useRef<HTMLHeadingElement>(null)
-  const hasFocusedTitle = useRef(false)
-  const autoFocusTitle = props.autoFocusTitle ?? false
-
-  // Focus once per header mount so rerenders do not steal focus back from page controls.
-  useEffect(() => {
-    if (!autoFocusTitle || hasFocusedTitle.current) {
-      return
-    }
-
-    hasFocusedTitle.current = true
-    titleRef.current?.focus({ preventScroll: true })
-  }, [autoFocusTitle])
+  const autoFocusTitle = props.autoFocusTitle ?? true
 
   const newProps: PageHeaderProps = {
     ...props,
@@ -54,10 +38,10 @@ export const PageHeader: FC<PageHeaderProps> = ({ ...props }) => {
     rightSection: wrapNodeList(props.rightSection),
   }
 
-  return isMobile ? <MobileLayout {...newProps} titleRef={titleRef} /> : <DesktopLayout {...newProps} titleRef={titleRef} />
+  return isMobile ? <MobileLayout {...newProps} /> : <DesktopLayout {...newProps} />
 }
 
-const MobileLayout: FC<PageHeaderLayoutProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions, titleRef }) => {
+const MobileLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions }) => {
   const [scroll] = useWindowScroll()
   const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
@@ -80,7 +64,7 @@ const MobileLayout: FC<PageHeaderLayoutProps> = ({ title, autoFocusTitle, highli
   return (
     <Stack gap={"xs"}>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-        <Title ref={titleRef} highlight={highlight} autoFocusTitle={autoFocusTitle}>
+        <Title highlight={highlight} autoFocusTitle={autoFocusTitle}>
           {title}
         </Title>
         {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={true} />}
@@ -106,12 +90,12 @@ const MobileLayout: FC<PageHeaderLayoutProps> = ({ title, autoFocusTitle, highli
   )
 }
 
-const DesktopLayout: FC<PageHeaderLayoutProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions, titleRef }) => {
+const DesktopLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions }) => {
   return (
     <Stack>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Flex direction={"row"} gap={"sm"}>
-          <Title ref={titleRef} highlight={highlight} autoFocusTitle={autoFocusTitle}>
+          <Title highlight={highlight} autoFocusTitle={autoFocusTitle}>
             {title}
           </Title>
           {leftSection && (

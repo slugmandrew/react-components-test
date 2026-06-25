@@ -1,5 +1,5 @@
 import { Title as MantineTitle } from "@mantine/core"
-import { forwardRef } from "react"
+import { forwardRef, useLayoutEffect } from "react"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import classes from "./Title.module.css"
@@ -59,13 +59,20 @@ const splitTitleFromIndex = (title: string, highlight: number) =>
  * @param subtitle - If the title is a subtitle
  */
 export const Title = forwardRef<HTMLHeadingElement, TitleProps>(
-  ({ children, autoFocusTitle, icon, highlight, firstMatch = true, matchCase = false, subtitle = false }, ref) => {
+  ({ children, autoFocusTitle, icon, highlight, firstMatch = true, matchCase = false, subtitle = false }) => {
     // If an icon is provided, build the icon component
     const iconComponent = icon ? (
       <span style={{ marginRight: subtitle ? 10 : 15 }}>
         <Icon name={icon} size={"2xs"} />
       </span>
     ) : null
+
+    useLayoutEffect(() => {
+      if (autoFocusTitle) {
+        const title = document.querySelector("h1")
+        title?.focus()
+      }
+    }, [])
 
     // Either just return the children, split the title from the index, or split the title from the word
     const textComponent = !highlight
@@ -75,7 +82,7 @@ export const Title = forwardRef<HTMLHeadingElement, TitleProps>(
         : splitTitleFromWord(children, firstMatch, matchCase, highlight)
 
     return (
-      <MantineTitle ref={ref} classNames={classes} order={subtitle ? 2 : 1} title={children} tabIndex={autoFocusTitle ? -1 : undefined}>
+      <MantineTitle classNames={classes} order={subtitle ? 2 : 1} title={children} tabIndex={autoFocusTitle ? -1 : undefined}>
         {iconComponent}
         {textComponent}
       </MantineTitle>

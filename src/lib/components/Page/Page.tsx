@@ -21,6 +21,7 @@ export type PageProps = {
  * @param title - The title of the Document / what is shown in the browser tab. This will also be displayed in the Page Header.
  * @param header - An object to define what goes into the Page Header with the following properties:
  *   - headerTitle - Optional. Used to override the value passed in to pageTitle. Use when you want different text in the Page Header vs the document title. E.G. Dashboard page.
+ *   - autoFocusTitle - Optional. Determines whether the page title should be automatically focused when the page is rendered. Defaults to true.
  *   - highlight - Optional. Determines which part of the page title will be highlighted. If not defined will default to the second word in the title.
  *   - leftSection - Optional. An array of React nodes, E.G. buttons, that will render next to the page title.
  *   - rightSection - Optional. An array of React nodes, E.G. buttons, that will render on the far right of the page title.
