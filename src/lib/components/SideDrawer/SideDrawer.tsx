@@ -61,11 +61,24 @@ export const SideDrawer: FC<SideDrawerProps> = ({
 
   const align = location === "header" ? "right" : location
 
+  // Shift focus to close button when drawer opens to improve accessibility and logical focus order
+  const focusCloseButton = () => {
+    const closeButton = document.querySelector<HTMLElement>('[aria-label="Close"]')
+
+    closeButton?.focus()
+  }
+
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
   const zIndex = location === "header" ? 112 : location === "left" ? 111 : 110
   return (
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
-      <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
+      <Transition
+        mounted={opened}
+        transition={align === "right" ? "slide-left" : "slide-right"}
+        duration={250}
+        timingFunction="ease"
+        keepMounted={keepMounted}
+        onEnter={focusCloseButton}>
         {(transitionStyles) => (
           <Paper
             className={classes.drawer}
@@ -73,7 +86,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
             mod={{ align }}
             data-testid={`side-drawer-${location}`}
             aria-label={`Edit ${title}`}
-            onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
+            onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : console.log("Key pressed: ", e.key, e.code, e.key === "Escape"))}>
             <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 {isStringTitle ? (
