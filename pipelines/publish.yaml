@@ -1,8 +1,6 @@
-pool:
-  vmImage: 'ubuntu-latest'
+pool: 'Frontend' # Specified in each job, but here for informational purposes
 
-trigger:
-  none
+trigger: none
 
 variables:
   isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
@@ -13,7 +11,10 @@ stages:
     jobs:
       - job: build_publish_job
         displayName: Build & Publish
-
+        pool:
+          name: Frontend
+          demands:
+            - ImageOverride -equals ubuntu
         steps:
           - checkout: self
             submodules: true

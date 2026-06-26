@@ -1,5 +1,4 @@
-pool:
-  vmImage: 'ubuntu-latest'
+pool: 'Frontend' # Specified in each job, but here for informational purposes
 
 # Keeping this as a manual escape hatch, in case the publish.yaml fails somehow.
 trigger: none
@@ -10,6 +9,10 @@ stages:
     jobs:
       - job: build_and_deploy
         displayName: Build & Deploy Storybook via Azure
+        pool:
+          name: Frontend
+          demands:
+            - ImageOverride -equals ubuntu
         steps:
           - checkout: self
 

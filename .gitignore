@@ -26,3 +26,8 @@ stats.html
 # Playwright test output
 /test-results/
 /playwright-report/
+
+# Coverage output (raw report + assembled site for coverage.lasernet.dev)
+/coverage/
+/coverage-site/
+/coverage-tab/

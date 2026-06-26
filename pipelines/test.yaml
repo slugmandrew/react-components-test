@@ -1,22 +1,38 @@
-pool:
-  vmImage: 'ubuntu-latest'
+pool: 'Frontend' # Specified in each job, but here for informational purposes
 
-trigger:
-  none
+trigger: none
 
 variables:
   isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
+  # PublishCodeCoverageResults@1 otherwise runs ReportGenerator on the Cobertura XML and discards our
+  # custom 'reportDirectory' (coverage-tab), showing the standard report instead of our landing page.
+  # Disabling autogeneration makes the task publish coverage-tab as-is.
+  disable.coverage.autogenerate: 'true'
+
 stages:
   - stage: build_components_package
     displayName: Build components package
     jobs:
       - job: build_job
         displayName: Build Job
-
+        workspace:
+          clean: all
+        pool:
+          name: Frontend
+          demands:
+            - ImageOverride -equals ubuntu
         steps:
           - checkout: self
             submodules: true
             persistCredentials: true
+            fetchDepth: 0 # full history so testBacklog.cjs can compute real churn (not a shallow clone)
+
+          # Reuse-mode (Stateful) agents can accumulate state across jobs; a quick disk report per run
+          # gives ongoing visibility into headroom on the OS disk (/) and the data disk (/mnt/storage).
+          - script: df -h / /mnt/storage/sdc 2>/dev/null || df -h
+            displayName: 'Report disk usage'
+            condition: succeededOrFailed()
+            continueOnError: true
 
           - task: Cache@2
             inputs:
@@ -28,22 +44,162 @@ stages:
             displayName: Cache .yarn/cache
 
           - task: UseNode@1
-            displayName: 'Use Node.js 22.x'
+            displayName: 'Use Node.js 24.x'
             inputs:
-              version: '22.x'
+              version: '24.x'
 
           - script: yarn install --immutable --mode=skip-build
+            env:
+              FONTAWESOME_NPM_AUTH_TOKEN: $(FONTAWESOME_NPM_AUTH_TOKEN)
             displayName: 'Install dependencies (skip build)'
-
-          - script: yarn test
-            displayName: 'Run unit tests (Vitest)'
-
-          - script:
-              yarn build
-            displayName: 'Build project'
 
           - script: yarn playwright install
             displayName: 'Install playwright browsers'
+
+          # Redirect Node/Chromium/coverage temp to the data disk (Agent.TempDirectory lives under
+          # /mnt/storage/sdc/_work). The browser + V8 coverage run spills ~18GB of transient data that
+          # otherwise lands in /tmp on the small OS disk and fills it mid-run. timeoutInMinutes bounds
+          # the step so a disk-full condition fails fast instead of hanging.
+          - script: yarn test:coverage
+            displayName: 'Run unit tests with coverage'
+            timeoutInMinutes: 15
+            env:
+              TMPDIR: $(Agent.TempDirectory)
+              TEMP: $(Agent.TempDirectory)
+              TMP: $(Agent.TempDirectory)
+
+          # Publish the raw Vitest coverage as a pipeline artifact
+          - task: PublishPipelineArtifact@1
+            displayName: 'Publish coverage'
+            inputs:
+              targetPath: 'coverage'
+              artifact: 'coverage'
+              publishLocation: 'pipeline'
+            condition: succeededOrFailed()
+
+          # Assemble the per-build coverage site. Frontend-only library, so no --jacoco-html
+          # (the script renders a single Frontend card).
+          - script: |
+              # Master builds are the permanent record at components/<id>/; every other build is
+              # quarantined under components/pr/<id>/ so a future retention job can expire the ephemeral
+              # ones without touching master. The trend (history.json) is master-only anyway. covPrefix
+              # is reused (as $COVPREFIX) by the publish step.
+              if [ "$BUILD_SOURCEBRANCH" = "refs/heads/master" ]; then COVPREFIX="components"; else COVPREFIX="components/pr"; fi
+              echo "##vso[task.setvariable variable=covPrefix]$COVPREFIX"
+              echo "Coverage path prefix: $COVPREFIX (branch $BUILD_SOURCEBRANCH)"
+              NODE="$(command -v node || true)"
+              if [ -z "$NODE" ]; then echo "No node; skipping coverage site."; exit 0; fi
+              "$NODE" "$(Build.SourcesDirectory)/build/scripts/buildCoverageSite.cjs" \
+                --frontend-cov "$(Build.SourcesDirectory)/coverage" \
+                --out          "$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)" \
+                --tab-out      "$(Build.SourcesDirectory)/coverage-tab" \
+                --build-id     "$(Build.BuildId)" \
+                --base-url     "https://coverage.lasernet.dev/$COVPREFIX" \
+                --project      "components" \
+                --project-name "React Components" \
+                --branch "$(Build.SourceBranchName)" --commit "$(Build.SourceVersion)"
+            displayName: 'Assemble coverage site'
+            condition: succeededOrFailed()
+            continueOnError: true
+
+          # Rank "what to test next" ((1 - coverage) x churn) into the build folder, so it publishes with
+          # the report and feeds the Coverage Hub's backlog panel. The ranked table is also printed to
+          # this build's log for anyone to consult. See build/scripts/testBacklog.cjs.
+          - script: |
+              NODE="$(command -v node || true)"
+              [ -n "$NODE" ] || { echo "No node; skipping backlog."; exit 0; }
+              out="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)"
+              mkdir -p "$out"
+              "$NODE" "$(Build.SourcesDirectory)/build/scripts/testBacklog.cjs" \
+                --src src \
+                --coverage-summary "$(Build.SourcesDirectory)/coverage/coverage-summary.json" \
+                --json-out "$out/backlog.json" --top 40
+            displayName: 'Generate test backlog'
+            condition: succeededOrFailed()
+            continueOnError: true
+
+          # Upload the site to the coverage host (nginx serves the 'reports' Azure File share),
+          # making it available at https://coverage.lasernet.dev/components/<buildId>/.
+          - task: AzureCLI@2
+            displayName: 'Publish coverage site to coverage.lasernet.dev'
+            condition: succeededOrFailed()
+            continueOnError: true
+            inputs:
+              azureSubscription: 'azureserviceconnection'
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                site="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)"
+                [ -d "$site" ] || { echo "No coverage site; skipping."; exit 0; }
+                key=$(az storage account keys list -g rg-keep-coverage -n stkeepcoverage --query "[0].value" -o tsv)
+                expiry=$(date -u -d '+2 hours' '+%Y-%m-%dT%H:%MZ')
+                sas=$(az storage share generate-sas --account-name stkeepcoverage --account-key "$key" \
+                  --name reports --permissions rcwdl --expiry "$expiry" --https-only -o tsv)
+                if command -v azcopy >/dev/null 2>&1; then AZCOPY="$(command -v azcopy)"; else
+                  curl -sL https://aka.ms/downloadazcopy-v10-linux -o /tmp/azcopy.tgz
+                  mkdir -p /tmp/azcopytool && tar -xzf /tmp/azcopy.tgz -C /tmp/azcopytool --strip-components=1
+                  AZCOPY="/tmp/azcopytool/azcopy" && chmod +x "$AZCOPY"; fi
+                prefix="${COVPREFIX:-components/pr}"
+                dest="https://stkeepcoverage.file.core.windows.net/reports/${prefix}/$(Build.BuildId)?${sas}"
+                "$AZCOPY" copy "$site" "$dest" --recursive --as-subdir=false
+                echo "Published: https://coverage.lasernet.dev/${prefix}/$(Build.BuildId)/"
+
+          # Show the coverage landing page in the Azure DevOps Code Coverage tab
+          - task: PublishCodeCoverageResults@1
+            displayName: 'Show coverage landing page in Code Coverage tab'
+            condition: succeededOrFailed()
+            continueOnError: true
+            inputs:
+              codeCoverageTool: 'Cobertura'
+              summaryFileLocation: '$(Build.SourcesDirectory)/coverage/cobertura-coverage.xml'
+              reportDirectory: '$(Build.SourcesDirectory)/coverage-tab'
+              failIfCoverageEmpty: false
+
+          # Add the coverage summary to the Azure DevOps build summary
+          - script: |
+              s="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)/coverage-summary.md"
+              [ -f "$s" ] && echo "##vso[task.uploadsummary]$s" || echo "no summary"
+            displayName: 'Add coverage summary to build'
+            condition: succeededOrFailed()
+            continueOnError: true
+
+          # Append this build's data point to components/history.json (the Coverage Hub trend series).
+          # Master only - feature/PR builds get a per-build report but must not pollute the trend.
+          - task: AzureCLI@2
+            displayName: 'Append coverage history point (master only)'
+            condition: and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+            continueOnError: true
+            inputs:
+              azureSubscription: 'azureserviceconnection'
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                stats="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)/stats.json"
+                [ -f "$stats" ] || { echo "No stats.json; skipping history update."; exit 0; }
+                NODE="$(command -v node || true)"
+                [ -n "$NODE" ] || { echo "No node; skipping history update."; exit 0; }
+                key=$(az storage account keys list -g rg-keep-coverage -n stkeepcoverage --query "[0].value" -o tsv)
+                tmp=$(mktemp -d)
+                az storage file download --account-name stkeepcoverage --account-key "$key" \
+                  --share-name reports --path "components/history.json" --dest "$tmp/history.json" -o none 2>/dev/null \
+                  || echo "No existing components/history.json; seeding a new one."
+                "$NODE" "$(Build.SourcesDirectory)/build/scripts/updateCoverageHistory.cjs" \
+                  --slug components --stats "$stats" --history-in "$tmp/history.json" --history-out "$tmp/history.json"
+                az storage file upload --account-name stkeepcoverage --account-key "$key" \
+                  --share-name reports --path "components/history.json" --source "$tmp/history.json" -o none
+                echo "Updated https://coverage.lasernet.dev/components/history.json"
+                # Publish the latest test backlog to the project root for the Hub's "what to test next" panel.
+                backlog="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)/backlog.json"
+                if [ -f "$backlog" ]; then
+                  az storage file upload --account-name stkeepcoverage --account-key "$key" \
+                    --share-name reports --path "components/backlog.json" --source "$backlog" -o none
+                  echo "Updated https://coverage.lasernet.dev/components/backlog.json"
+                fi
+
+          - script: yarn build
+            displayName: 'Build project'
 
           - script: yarn playwright-test
             displayName: 'Run Playwright tests'

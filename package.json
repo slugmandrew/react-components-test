@@ -5,12 +5,9 @@
     "registry": "https://pkgs.dev.azure.com/LasernetGroup/_packaging/frontend-libraries/npm/registry/"
   },
   "type": "module",
-  "description": "Formpipe Shared React Components",
+  "description": "Lasernet React Components",
   "license": "UNLICENSED",
-  "packageManager": "yarn@4.0.0",
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "packageManager": "yarn@4.17.0",
   "module": "dist/lib/main.es.js",
   "main": "dist/lib/main.cjs.js",
   "types": "dist/lib/main.d.ts",
