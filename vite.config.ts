@@ -22,7 +22,7 @@ export default defineConfig({
         main: resolve(__dirname, "src/lib/main.ts"),
         testing: resolve(__dirname, "src/lib/testing.ts"),
       },
-      name: "FormpipeComponents",
+      name: "LasernetComponents",
       formats: ["es", "cjs"],
     },
     cssCodeSplit: true,
@@ -37,9 +37,13 @@ export default defineConfig({
         // Mantine
         "@mantine/code-highlight",
         "@mantine/core",
+        "@mantine/dates",
         "@mantine/form",
         "@mantine/hooks",
         "@mantine/notifications",
+        // Other peer dependencies
+        "dayjs",
+        "zustand",
         // Playwright
         "@playwright/test",
       ],

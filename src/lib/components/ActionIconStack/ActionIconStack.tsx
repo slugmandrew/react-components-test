@@ -1,9 +1,8 @@
 import { AriaAttributes, forwardRef, ForwardRefExoticComponent, ReactElement } from "react"
 import { ActionIcon as MantineActionIcon, Tooltip } from "@mantine/core"
-import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
+import { FormpipeIcon, FormpipeSize, FormpipeVariant, IconTransform } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { IconStack } from "../IconStack/IconStack"
-import { Transform } from "@fortawesome/fontawesome-svg-core"
 
 type ActionIconStackProps = AriaAttributes & {
   onClick?: () => void
@@ -18,7 +17,7 @@ type ActionIconStackProps = AriaAttributes & {
 export type IconStackProps = {
   icon: FormpipeIcon
   size?: FormpipeSize
-  transform?: Transform
+  transform?: IconTransform
 }
 
 /**

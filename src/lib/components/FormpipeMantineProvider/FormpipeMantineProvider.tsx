@@ -38,15 +38,17 @@ import progressClasses from "./Progress.module.css"
 import tabsClasses from "./Tabs.module.css"
 import "../../../global/fonts.css"
 import "../../../global/global.css"
-import { library } from "@fortawesome/fontawesome-svg-core"
+import { IconPack, library } from "@fortawesome/fontawesome-svg-core"
 import { icons } from "../../../global/icons"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
 import { Icon } from "../Icon/Icon"
 import { Notifications } from "@mantine/notifications"
 import stepperClasses from "./Stepper.module.css"
 
-// set up our icons globally
-library.add(icons)
+// set up our icons globally.
+// `icons` is intentionally typed with an FA-free stand-in (see icons.ts) to keep FontAwesome out
+// of the public declarations, so we cast back to the runtime shape FontAwesome expects here.
+library.add(icons as unknown as IconPack)
 
 export const colors = {
   primary: [

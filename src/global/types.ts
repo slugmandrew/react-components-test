@@ -61,6 +61,21 @@ export type FormpipeColor = "primary" | "secondary" | "navy" | "blue" | "teal" |
 export type FormpipeVariant = "filled" | "outline" | "subtle"
 
 /**
+ * IconTransform mirrors FontAwesome's `Transform` type as a local, FA-free definition.
+ *
+ * We expose this (rather than importing FontAwesome's type) so the generated declarations don't
+ * reference `@fortawesome/*`, meaning consumers never need the FontAwesome packages or registry.
+ */
+export type IconTransform = {
+  size?: number
+  x?: number
+  y?: number
+  rotate?: number
+  flipX?: boolean
+  flipY?: boolean
+}
+
+/**
  * FormpipeIcon is a simple representation of an icon's name, which is used to look up the actual icon component with font awesome.
  */
 export type FormpipeIcon = keyof typeof icons

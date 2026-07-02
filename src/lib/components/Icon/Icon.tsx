@@ -1,13 +1,12 @@
 import React, { AriaAttributes, forwardRef, ForwardRefExoticComponent, MouseEventHandler } from "react"
-import { FormpipeIcon, FormpipeIconSize } from "../../../global/types"
+import { FormpipeIcon, FormpipeIconSize, IconTransform } from "../../../global/types"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { Transform } from "@fortawesome/fontawesome-svg-core"
 
 export type IconProps = AriaAttributes & {
   name: FormpipeIcon
   size?: FormpipeIconSize
   onClick?: MouseEventHandler<SVGSVGElement>
-  transform?: Transform
+  transform?: IconTransform
 }
 
 /**
@@ -24,12 +23,13 @@ export type IconProps = AriaAttributes & {
  * @param onClick The function to call when the icon is clicked
  * @param transform The transform to apply to the icon. See FontAwesome docs for more info.
  */
-export const Icon: ForwardRefExoticComponent<IconProps> = forwardRef<SVGSVGElement, IconProps>(({ name, size = "md", onClick, ...rest }, ref) => (
+export const Icon: ForwardRefExoticComponent<IconProps> = forwardRef<SVGSVGElement, IconProps>(({ name, size = "md", onClick, transform, ...rest }, ref) => (
   <FontAwesomeIcon
     ref={ref}
     icon={["fasr", name]}
     size={size === "md" ? undefined : size}
     onClick={onClick}
+    transform={transform}
     style={{ cursor: onClick ? "pointer" : undefined }}
     data-testid={`icon-${name}`}
     {...rest}

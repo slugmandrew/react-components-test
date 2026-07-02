@@ -66,10 +66,6 @@
     "@fontsource-variable/dm-sans": "5.1.1",
     "@fontsource-variable/lexend": "5.0.20",
     "@fontsource/dm-mono": "latest",
-    "@fortawesome/fontawesome-pro": "6.6.0",
-    "@fortawesome/fontawesome-svg-core": "6.6.0",
-    "@fortawesome/react-fontawesome": "0.2.2",
-    "@fortawesome/sharp-regular-svg-icons": "6.6.0",
     "@mantine/code-highlight": "7.16.2",
     "@mantine/core": "7.16.2",
     "@mantine/dates": "7.16.2",
@@ -99,8 +95,16 @@
     "react-dom": "18.3.1",
     "zustand": "4.5.5"
   },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@faker-js/faker": "^8.4.1",
+    "@fortawesome/fontawesome-svg-core": "6.6.0",
+    "@fortawesome/react-fontawesome": "0.2.2",
+    "@fortawesome/sharp-regular-svg-icons": "6.6.0",
     "@playwright/test": "^1.57.0",
     "@storybook/addon-essentials": "^8.2.2",
     "@storybook/addon-interactions": "^8.2.2",
