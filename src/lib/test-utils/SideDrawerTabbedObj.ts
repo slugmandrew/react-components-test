@@ -18,7 +18,7 @@ export class SideDrawerTabbedObj {
     this.PrimaryTabs = page.getByTestId(`side-drawer-${location}-tabs`)
     this.PrimaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-primary`))
     this.SecondaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-secondary`))
-    this.ExpandButton = page.getByLabel("Expand Panel")
+    this.ExpandButton = page.getByLabel("Expand document preview panel")
     this.PinButton = this.PrimaryPanel.Header.getByRole("button", { name: "Pin" })
   }
 

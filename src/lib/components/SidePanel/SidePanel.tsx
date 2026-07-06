@@ -72,7 +72,14 @@ export const SidePanel: FC<SidePanelProps> = ({
     <Paper className={classes.panel} style={style} mod={{ collapsed: isCollapsed, side }} data-testid={`side-panel-${side}`}>
       <Box className={classes.rail} data-side={side} data-testid={"side-panel-rail"} aria-hidden={!isCollapsed}>
         {collapsible && (
-          <ActionIcon tooltip={"Expand"} icon={collapseIcon} size={"md"} variant={"subtle"} onClick={toggleCollapsed} aria-label={"Expand panel"} />
+          <ActionIcon
+            tooltip={"Expand"}
+            icon={collapseIcon}
+            size={"md"}
+            variant={"subtle"}
+            onClick={toggleCollapsed}
+            aria-label={"Expand search query panel"}
+          />
         )}
         <Text className={classes.railTitle} data-side={side}>
           {railTitle}
