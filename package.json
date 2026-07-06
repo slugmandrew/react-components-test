@@ -64,7 +64,6 @@
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.1.1",
-    "@fontsource-variable/lexend": "5.0.20",
     "@fontsource/dm-mono": "latest",
     "@mantine/code-highlight": "7.16.2",
     "@mantine/core": "7.16.2",
