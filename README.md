@@ -10,14 +10,17 @@ Shared React component library for Formpipe products. This repository contains:
 
 ## Start Here
 
-- Read [AGENTS.md](/home/drew/projects/react-components/AGENTS.md) for repo-specific guidance for AI agents and maintainers
-- Read [docs/testing-workflows.md](/home/drew/projects/react-components/docs/testing-workflows.md) for the testing model and change checklist
+- Read [AGENTS.md](AGENTS.md) for repo-specific guidance for AI agents and maintainers
+- Read [docs/testing-workflows.md](docs/testing-workflows.md) for the testing model and change checklist
 - Compare against the live Storybook at [components.lasernet.dev](https://components.lasernet.dev/) when local behavior looks suspicious
 
 ## Repository Layout
 
 `src/lib`
 : Published library code. Components live under `src/lib/components`, hooks under `src/lib/hooks`, and package entrypoints in `src/lib/main.ts` and `src/lib/testing.ts`.
+
+`src/global`
+: Shared exported types, and the curated Font Awesome icon subset in `src/global/icons.ts`.
 
 `src/storybook`
 : Storybook docs, shared mocks, and story helpers.
@@ -38,7 +41,9 @@ The package publishes two primary entrypoints:
 - `@formpipe/react-components`
 - `@formpipe/react-components/testing`
 
-The main entrypoint is defined in [src/lib/main.ts](/home/drew/projects/react-components/src/lib/main.ts). Test utilities are exported from [src/lib/testing.ts](/home/drew/projects/react-components/src/lib/testing.ts).
+The main entrypoint is defined in [src/lib/main.ts](src/lib/main.ts). Test utilities are exported from [src/lib/testing.ts](src/lib/testing.ts).
+
+The library is built with Vite in library mode (see [vite.config.ts](vite.config.ts)). Each component is emitted as its own entry point so consumers can import only what they need, and per-component CSS is code-split and exposed through the `exports` map in [package.json](package.json).
 
 ## Common Commands
 
@@ -83,6 +88,31 @@ export function App() {
 }
 ```
 
+### Icons
+
+Use icons through the `Icon` component, passing a `name` from our curated subset:
+
+```tsx
+import { Icon } from "@formpipe/react-components";
+
+<Icon name="circle-check" size="lg" />;
+```
+
+Valid names are the `FormpipeIcon` union, derived from the keys of [src/global/icons.ts](src/global/icons.ts). To add an icon, import it into that file and add a keyed entry — no consumer changes are required.
+
 ## Dependencies
 
-Consumers must provide the package peer dependencies. Check `peerDependencies` in [package.json](/home/drew/projects/react-components/package.json) for the current source of truth.
+Consumers install a single package and provide its peer dependencies. Everything else the components need at runtime is bundled into the published `dist`, so consumers do not declare it.
+
+- **Peer dependencies** (consumer-provided): React, the Mantine packages, `dayjs`, and `zustand`. See `peerDependencies` in [package.json](package.json) for the authoritative list and versions.
+- **Bundled dependencies**: all other runtime dependencies are inlined into the build output.
+
+### Font Awesome
+
+This library uses Font Awesome Pro icons, but **consumers need no Font Awesome packages and never need access to the Font Awesome registry.**
+
+- The icon subset we use is bundled directly into the build output. There are no `@fortawesome/*` imports in the published `dist`, and the generated type declarations reference only local, Font Awesome-free types (`BundledIcon` in [src/global/icons.ts](src/global/icons.ts) and `IconTransform` in [src/global/types.ts](src/global/types.ts)).
+- The `@fortawesome/*` packages are `devDependencies` of this repo only. **This library's build is the only thing that ever authenticates against the Font Awesome API**, using the scope configured in `.yarnrc.yml`.
+- As a result, consuming apps require no Font Awesome license, no `@fortawesome` registry scope in their `.npmrc`/`.yarnrc.yml`, and no registry token to install or type-check against `@formpipe/react-components`.
+
+To upgrade or change the icon set, edit [src/global/icons.ts](src/global/icons.ts) and rebuild — the change flows to consumers through the bundle with no action on their side.

@@ -186,16 +186,35 @@ import {
   faWindowRestore,
   faXmark,
 } from "@fortawesome/sharp-regular-svg-icons"
+import { library, type IconDefinition } from "@fortawesome/fontawesome-svg-core"
 
 /**
- * All icons we use are defined here as a key-value pair.
+ * FA-free stand-in for a bundled icon definition.
  *
- * This structure allows us to only import the icons we actually need, reducing the size of the bundle.
+ * The `@fortawesome/*` packages are bundled into the build, so consumers never install them.
+ * Typing the public `icons` map with this local type (rather than FontAwesome's `IconDefinition`)
+ * keeps the generated declaration files free of `@fortawesome` imports, so consumers don't need the
+ * FA registry or packages to type-check against this library.
+ */
+type BundledIcon = { readonly prefix: string; readonly iconName: string }
+
+/**
+ * Identity helper that preserves the literal keys of the icon map (so `keyof typeof icons`
+ * stays a precise string union) while erasing the FontAwesome value type from the public API.
+ */
+const defineIcons = <T extends Record<string, BundledIcon>>(icons: T): { [K in keyof T]: BundledIcon } => icons
+
+/**
+ * The icons we use, as raw FontAwesome definitions.
+ *
+ * This is kept internal (and FontAwesome-typed) so it can be registered with `library.add` without a
+ * cast, while never leaking `@fortawesome` types into the generated declarations. Importing only the
+ * icons we need also keeps the bundle small.
  *
  * See FormpipeIcon in types.ts, which is a string union derived from the keys of this object.
  */
 // prettier-ignore
-export const icons = {
+const iconDefinitions = {
   "a": faA,
   "align-center": faAlignCenter,
   "align-justify": faAlignJustify,
@@ -382,4 +401,18 @@ export const icons = {
   "window-maximize": faWindowMaximize,
   "window-restore": faWindowRestore,
   "xmark": faXmark
-} as const;
+} satisfies Record<string, IconDefinition>;
+
+/**
+ * Register our icon subset with FontAwesome's global library. Called once by FormpipeMantineProvider.
+ *
+ * `iconDefinitions` is a concrete object of `IconDefinition`s, which is assignable to FontAwesome's
+ * `IconPack` index signature, so this needs no cast.
+ */
+export const registerIcons = (): void => library.add(iconDefinitions)
+
+/**
+ * Public, FontAwesome-free view of the icon set. Keys are preserved so `keyof typeof icons` yields
+ * the precise `FormpipeIcon` union, while the values are typed as the local `BundledIcon`.
+ */
+export const icons = defineIcons(iconDefinitions)

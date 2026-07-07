@@ -2,11 +2,10 @@ import React, { FC, ReactNode } from "react"
 import {
   ActionIcon,
   Checkbox,
-  CheckboxGroup,
   ColorSchemeScript,
   CSSVariablesResolver,
-  Highlight,
   FileInput,
+  Highlight,
   Input,
   InputWrapper,
   MantineColorScheme,
@@ -17,11 +16,10 @@ import {
   Progress,
   SegmentedControl,
   Select,
-  Tabs,
   Stepper,
+  Tabs,
 } from "@mantine/core"
 import "@fontsource-variable/dm-sans"
-import "@fontsource-variable/lexend"
 import "@fontsource/dm-mono"
 import "@mantine/core/styles.css"
 import "@mantine/dates/styles.css"
@@ -38,15 +36,14 @@ import progressClasses from "./Progress.module.css"
 import tabsClasses from "./Tabs.module.css"
 import "../../../global/fonts.css"
 import "../../../global/global.css"
-import { library } from "@fortawesome/fontawesome-svg-core"
-import { icons } from "../../../global/icons"
+import { registerIcons } from "../../../global/icons"
 import { DatePickerInput, DateTimePicker, TimeInput } from "@mantine/dates"
 import { Icon } from "../Icon/Icon"
 import { Notifications } from "@mantine/notifications"
 import stepperClasses from "./Stepper.module.css"
 
 // set up our icons globally
-library.add(icons)
+registerIcons()
 
 export const colors = {
   primary: [
