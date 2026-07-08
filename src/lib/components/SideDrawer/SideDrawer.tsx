@@ -59,10 +59,10 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
-  const align = location === "header" ? "right" : location
+  const align = location === "top" ? "right" : location
 
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
-  const zIndex = location === "header" ? 112 : location === "left" ? 111 : 110
+  const zIndex = location === "top" ? 112 : location === "left" ? 111 : 110
   return (
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
       <Transition

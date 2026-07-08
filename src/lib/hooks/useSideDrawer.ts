@@ -1,6 +1,6 @@
 import { useGlobalStore } from "./useGlobalStore"
 import { SideDrawerLocation } from "../../global/types"
-import { useCallback, useEffect, useMemo } from "react"
+import { useCallback, useMemo } from "react"
 import { useFocusReturn } from "@mantine/hooks"
 
 /**
@@ -16,25 +16,25 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
 
   const opened = useMemo(() => {
     const activePanel = {
-      header: store.activeHeaderPanel,
+      top: store.activeTopPanel,
       left: store.activeLeftPanel,
       right: store.activeRightPanel,
     }[region]
 
     return activePanel === name || store.pinnedPanel[region] === name
-  }, [region, store.pinnedPanel, store.activeHeaderPanel, store.activeLeftPanel, store.activeRightPanel])
+  }, [region, store.pinnedPanel, store.activeTopPanel, store.activeLeftPanel, store.activeRightPanel])
 
   const setActivePanel = useCallback<(panel: string | undefined) => void>(
     (panel) => {
       const setter = {
-        header: store.setActiveHeaderPanel,
+        top: store.setActiveTopPanel,
         left: store.setActiveLeftPanel,
         right: store.setActiveRightPanel,
       }[region]
 
       setter(panel)
     },
-    [region, store.setActiveHeaderPanel, store.setActiveLeftPanel, store.setActiveRightPanel],
+    [region, store.setActiveTopPanel, store.setActiveLeftPanel, store.setActiveRightPanel],
   )
 
   const pinned = useMemo(() => store.pinnedPanel[region] === name, [store.pinnedPanel, name])

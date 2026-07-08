@@ -43,7 +43,7 @@ export const PageHeader: FC<PageHeaderProps> = ({ ...props }) => {
 
 const MobileLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions }) => {
   const [scroll] = useWindowScroll()
-  const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
+  const { sidebarExpanded, activeTopPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
   const prevScrollY = useRef(scroll.y)
   const [isScrollingUp, setIsScrollingUp] = useState(false)
@@ -57,7 +57,7 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, d
     prevScrollY.current = scroll.y
   }, [scroll.y])
 
-  const isAnyPanelActive = !!activeLeftPanel || !!activeRightPanel || !!activeHeaderPanel
+  const isAnyPanelActive = !!activeLeftPanel || !!activeRightPanel || !!activeTopPanel
 
   const mounted = (atTopOfPage || isScrollingUp) && !isAnyPanelActive && !sidebarExpanded
 
