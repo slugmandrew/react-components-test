@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from "react"
+import { FC, ReactNode, RefObject, useRef } from "react"
 import { Affix, Box, Divider, Group, Paper, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
 import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
@@ -6,7 +6,6 @@ import { useIsMobile } from "../../hooks/useIsMobile"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
-// import { useHandleEscapeKeyClose } from "../../hooks/useHandleEscapeKeyClose"
 
 type SideDrawerProps = {
   name: string
@@ -61,6 +60,8 @@ export const SideDrawer: FC<SideDrawerProps> = ({
 
   const align = location === "top" ? "right" : location
 
+  const xButtonRef = useRef<HTMLButtonElement | null>(null)
+
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
   const zIndex = location === "top" ? 112 : location === "left" ? 111 : 110
   return (
@@ -71,7 +72,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
         duration={250}
         timingFunction="ease"
         keepMounted={keepMounted}
-        onEnter={focusCloseButton}>
+        onEnter={() => focusCloseButton(xButtonRef)}>
         {(transitionStyles) => (
           <Paper
             className={classes.drawer}
@@ -109,6 +110,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                     size={"md"}
                     onClick={() => (onClose ? onClose() : close())}
                     aria-label={"Close"}
+                    ref={xButtonRef}
                   />
                 </Group>
               </Group>
@@ -129,10 +131,12 @@ export const SideDrawer: FC<SideDrawerProps> = ({
 }
 
 // Shift focus to close button when drawer opens to improve accessibility and logical focus order
-function focusCloseButton() {
-  const closeButton = document.querySelector<HTMLElement>('[aria-label="Close"]')
+function focusCloseButton(ref: RefObject<HTMLButtonElement>) {
+  if (!ref.current) {
+    return
+  }
 
-  closeButton?.focus()
+  ref.current.focus()
 }
 
 function useHandleEscapeKeyClose(onClose: (() => void | undefined) | undefined, close: () => void) {
