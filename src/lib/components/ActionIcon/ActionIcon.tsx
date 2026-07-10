@@ -1,4 +1,4 @@
-import { AriaAttributes, forwardRef, ForwardRefExoticComponent } from "react"
+import { AriaAttributes, forwardRef } from "react"
 import { ActionIcon as MantineActionIcon, Tooltip } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"

@@ -1,5 +1,5 @@
 import { Title as MantineTitle } from "@mantine/core"
-import { FC, forwardRef, useLayoutEffect } from "react"
+import { FC, useLayoutEffect, useRef } from "react"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import classes from "./Title.module.css"
@@ -66,9 +66,11 @@ export const Title: FC<TitleProps> = ({ children, autoFocusTitle, icon, highligh
     </span>
   ) : null
 
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
   useLayoutEffect(() => {
     if (autoFocusTitle) {
-      const title = document.querySelector("h1")
+      const title = titleRef.current
       title?.focus()
     }
   }, [])
@@ -81,7 +83,7 @@ export const Title: FC<TitleProps> = ({ children, autoFocusTitle, icon, highligh
       : splitTitleFromWord(children, firstMatch, matchCase, highlight)
 
   return (
-    <MantineTitle classNames={classes} order={subtitle ? 2 : 1} title={children} tabIndex={autoFocusTitle ? -1 : undefined}>
+    <MantineTitle classNames={classes} order={subtitle ? 2 : 1} title={children} tabIndex={autoFocusTitle ? -1 : undefined} ref={titleRef}>
       {iconComponent}
       {textComponent}
     </MantineTitle>
