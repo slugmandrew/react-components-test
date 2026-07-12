@@ -1,0 +1,268 @@
+import { expect, Locator, Page } from "@playwright/test"
+import { Container, WrappedLocator } from "./WrappedLocator"
+import { HasValidation } from "./HasValidation"
+
+/**
+ * Page Object Model for Mantine DatePickerInput controls.
+ */
+export class DatePickerObj extends WrappedLocator implements HasValidation {
+  private readonly page: Page
+  private inputLocator: Locator
+  private rootLocator: Locator
+  private hiddenInputLocator: Locator
+  private clearButtonLocator: Locator
+  private stableLocatorsResolved = false
+
+  // We proxy common Locator methods to the visible button input, allowing users to call them directly on the DatePickerObj.
+  focus: Locator["focus"]
+  blur: Locator["blur"]
+  click: Locator["click"]
+  press: Locator["press"]
+  hover: Locator["hover"]
+
+  private constructor(page: Page, input: Locator) {
+    const root = input.locator("xpath=ancestor::*[contains(@class,'mantine-DatePickerInput-root')][1]")
+    super(root, "DatePicker")
+
+    this.page = page
+    this.inputLocator = input
+    this.rootLocator = root
+    this.hiddenInputLocator = root.locator("xpath=following-sibling::input[@type='hidden'][1]")
+    this.clearButtonLocator = root.locator(".mantine-InputClearButton-root")
+
+    this.focus = async (...args) => (await this.getInput()).focus(...args)
+    this.blur = async (...args) => (await this.getInput()).blur(...args)
+    this.click = async (...args) => (await this.getInput()).click(...args)
+    this.press = async (...args) => (await this.getInput()).press(...args)
+    this.hover = async (...args) => (await this.getInput()).hover(...args)
+  }
+
+  get input(): Locator {
+    return this.inputLocator
+  }
+
+  /**
+   * Get a DatePickerObj by its associated label.
+   * @param page The Playwright Page object
+   * @param label The label text associated with the date picker
+   * @param container The container to search within (Page or Locator)
+   */
+  static getByLabel(page: Page, label: string, container?: Container): DatePickerObj {
+    const scope = container ?? page
+    const input = scope.getByRole("button", { name: label, exact: true })
+    return new DatePickerObj(page, input)
+  }
+
+  /**
+   * Get a DatePickerObj by its placeholder text.
+   * For an unlabeled DatePickerInput, prefer setting aria-label to the same stable text as the placeholder.
+   * @param page The Playwright Page object
+   * @param placeholder The placeholder text of the date picker
+   * @param container The container to search within (Page or Locator)
+   */
+  static getByPlaceholder(page: Page, placeholder: string, container?: Container): DatePickerObj {
+    const scope = container ?? page
+    const input = scope.getByRole("button", { name: placeholder, exact: true })
+    return new DatePickerObj(page, input)
+  }
+
+  private async getDropdown(): Promise<Locator> {
+    const input = await this.getInput()
+    const controlsId = await input.getAttribute("aria-controls")
+    return controlsId ? this.page.locator(`[id="${DatePickerObj.escapeCssString(controlsId)}"]`) : this.page.locator("[data-dates-dropdown]").first()
+  }
+
+  private async isOpen(): Promise<boolean> {
+    const input = await this.getInput()
+    return (await input.getAttribute("aria-expanded")) === "true"
+  }
+
+  async open(): Promise<void> {
+    const isOpen = await this.isOpen()
+    if (isOpen) return
+
+    const input = await this.getInput()
+    await input.click()
+    await this.expectOpen()
+  }
+
+  async close(): Promise<void> {
+    const isOpen = await this.isOpen()
+    if (!isOpen) return
+
+    const input = await this.getInput()
+    await input.click()
+    await this.expectClosed()
+  }
+
+  /**
+   * Selects a date from the open calendar by its accessible day label.
+   * Pass a Date to use Mantine's default day label format, for example "25 December 2025".
+   */
+  async selectDate(date: Date | string): Promise<void> {
+    const dateLabel = typeof date === "string" ? date : DatePickerObj.formatDateLabel(date)
+
+    await this.open()
+
+    const dropdown = await this.getDropdown()
+    await dropdown.getByRole("button", { name: dateLabel, exact: true }).click()
+  }
+
+  /**
+   * Clears the selected date by clicking the DatePickerInput clear button.
+   */
+  async clear(): Promise<void> {
+    await this.resolveStableLocators()
+    await this.clearButtonLocator.click()
+  }
+
+  /**
+   * Asserts that the date picker dropdown is open.
+   */
+  async expectOpen(): Promise<void> {
+    const input = await this.getInput()
+    const dropdown = await this.getDropdown()
+    await expect(input, `${this.name} should be expanded`).toHaveAttribute("aria-expanded", "true")
+    await expect(dropdown, `${this.name} dropdown should be visible`).toBeVisible()
+  }
+
+  /**
+   * Asserts that the date picker dropdown is closed.
+   */
+  async expectClosed(): Promise<void> {
+    const input = await this.getInput()
+    const dropdown = await this.getDropdown()
+    await expect(input, `${this.name} should not be expanded`).toHaveAttribute("aria-expanded", "false")
+    await expect(dropdown, `${this.name} dropdown should not be visible`).not.toBeVisible()
+  }
+
+  /**
+   * Asserts that the visible date picker input is visible.
+   */
+  override expectVisible = async () => {
+    const input = await this.getInput()
+    await expect(input, `${this.name} should be visible`).toBeVisible()
+  }
+
+  /**
+   * Asserts that the visible date picker input is not visible.
+   */
+  override expectNotVisible = async () => {
+    const input = await this.getInput()
+    await expect(input, `${this.name} should not be visible`).not.toBeVisible()
+  }
+
+  /**
+   * Asserts that the visible date picker input has the specified text.
+   * @param value The expected formatted value.
+   */
+  async expectValue(value: string): Promise<void> {
+    const input = await this.getInput()
+    await expect(input, `${this.name} should have value "${value}"`).toHaveText(value)
+  }
+
+  /**
+   * Returns the current visible text of the date picker input.
+   */
+  async getValue(): Promise<string> {
+    const input = await this.getInput()
+    return (await input.innerText()).trim()
+  }
+
+  /**
+   * Asserts that the date picker is showing the specified placeholder.
+   * @param placeholder The expected placeholder text.
+   */
+  async expectPlaceholder(placeholder: string): Promise<void> {
+    const input = await this.getInput()
+    await expect(input, `${this.name} should have placeholder "${placeholder}"`).toHaveText(placeholder)
+  }
+
+  /**
+   * Asserts that the hidden form input has the specified value.
+   * @param value The expected hidden value.
+   */
+  async expectHiddenValue(value: string | RegExp): Promise<void> {
+    await this.resolveStableLocators()
+    await expect(this.hiddenInputLocator, `${this.name} hidden input should have value "${value}"`).toHaveValue(value)
+  }
+
+  /**
+   * Asserts that the date picker has the specified attribute with an optional given value.
+   * @param name The attribute name.
+   * @param value The expected attribute value. Optional - if not provided, only checks for the presence of the attribute, regardless of its value.
+   */
+  async expectAttribute(name: string, value?: string): Promise<void> {
+    const input = await this.getInput()
+    value
+      ? await expect(input, `${this.name} should have attribute ${name}="${value}"`).toHaveAttribute(name, value)
+      : await expect(input, `${this.name} should have attribute ${name}`).toHaveAttribute(name)
+  }
+
+  /**
+   * Asserts that there is no validation error present.
+   */
+  async expectNoValidationError(): Promise<void> {
+    await this.resolveStableLocators()
+    const errorLocator = this.rootLocator.locator(".mantine-InputWrapper-error")
+    await expect(errorLocator, `${this.name} should have no validation error`).not.toBeVisible()
+  }
+
+  /**
+   * Asserts that there is a validation error with the specified message.
+   * @param message The expected validation error message.
+   */
+  async expectValidationError(message: string): Promise<void> {
+    await this.resolveStableLocators()
+    const errorLocator = this.rootLocator.locator(".mantine-InputWrapper-error").filter({ hasText: message })
+    await expect(errorLocator, `${this.name} should have validation error: "${message}"`).toBeVisible()
+  }
+
+  /**
+   * Asserts that the date picker is enabled.
+   */
+  async expectEnabled(): Promise<void> {
+    const input = await this.getInput()
+    await expect(input, `${this.name} should be enabled`).toBeEnabled()
+  }
+
+  /**
+   * Asserts that the date picker is disabled.
+   */
+  async expectDisabled(): Promise<void> {
+    const input = await this.getInput()
+    await expect(input, `${this.name} should be disabled`).toBeDisabled()
+  }
+
+  private async getInput(): Promise<Locator> {
+    await this.resolveStableLocators()
+    return this.inputLocator
+  }
+
+  private async resolveStableLocators(): Promise<void> {
+    if (this.stableLocatorsResolved) return
+
+    const inputId = await this.inputLocator.getAttribute("id")
+
+    if (inputId) {
+      this.inputLocator = this.page.locator(`[id="${DatePickerObj.escapeCssString(inputId)}"]`)
+      this.rootLocator = this.inputLocator.locator("xpath=ancestor::*[contains(@class,'mantine-DatePickerInput-root')][1]")
+      this.hiddenInputLocator = this.rootLocator.locator("xpath=following-sibling::input[@type='hidden'][1]")
+      this.clearButtonLocator = this.rootLocator.locator(".mantine-InputClearButton-root")
+    }
+
+    this.stableLocatorsResolved = true
+  }
+
+  private static formatDateLabel(date: Date): string {
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }).format(date)
+  }
+
+  private static escapeCssString(value: string): string {
+    return value.replace(/\\/g, "\\\\").replace(/"/g, '\\"')
+  }
+}

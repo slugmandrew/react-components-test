@@ -46,6 +46,10 @@ const sidebarItems: FormpipeSidebarItem[] = [
       },
       // Inputs
       {
+        label: "DatePicker",
+        path: `${Routes.PlaywrightShowcase.DatePicker}`,
+      },
+      {
         label: "Input",
         path: `${Routes.PlaywrightShowcase.Input}`,
       },
