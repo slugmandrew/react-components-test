@@ -181,14 +181,11 @@ stages:
                 NODE="$(command -v node || true)"
                 [ -n "$NODE" ] || { echo "No node; skipping history update."; exit 0; }
                 key=$(az storage account keys list -g rg-keep-coverage -n stkeepcoverage --query "[0].value" -o tsv)
-                tmp=$(mktemp -d)
-                az storage file download --account-name stkeepcoverage --account-key "$key" \
-                  --share-name reports --path "components/history.json" --dest "$tmp/history.json" -o none 2>/dev/null \
-                  || echo "No existing components/history.json; seeding a new one."
+                export AZURE_STORAGE_KEY="$key"
                 "$NODE" "$(Build.SourcesDirectory)/build/scripts/updateCoverageHistory.cjs" \
-                  --slug components --stats "$stats" --history-in "$tmp/history.json" --history-out "$tmp/history.json"
-                az storage file upload --account-name stkeepcoverage --account-key "$key" \
-                  --share-name reports --path "components/history.json" --source "$tmp/history.json" -o none
+                  --remote --slug components --stats "$stats" \
+                  --account-name stkeepcoverage --auth-mode key \
+                  --share-name reports --history-path "components/history.json"
                 echo "Updated https://coverage.lasernet.dev/components/history.json"
                 # Publish the latest test backlog to the project root for the Hub's "what to test next" panel.
                 backlog="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)/backlog.json"

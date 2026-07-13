@@ -2,8 +2,9 @@
 // @ts-check
 /*
  * CANONICAL COPY: keep-server/build/scripts/testBacklog.cjs. This file is duplicated byte-for-byte into
- * the `manage` and `react-components` repos; when you change it here, sync those copies. (See the
- * "Rolling this out to the other repos" note in build/code-coverage-report-hosting.md.)
+ * the `manage` and `react-components` repos; after changing it here, run
+ * `node scripts/coverage-scripts.cjs sync` from the coverage-hub root. (See the "Rolling this out to
+ * the other repos" note in build/code-coverage-report-hosting.md.)
  */
 /**
  * Test backlog generator.

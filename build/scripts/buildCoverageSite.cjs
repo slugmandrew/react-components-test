@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /*
  * CANONICAL COPY: keep-server/build/scripts/buildCoverageSite.cjs. This file is duplicated
- * byte-for-byte into the `manage` and `react-components` repos; when you change it here, sync those
- * copies. (Kept as duplication on purpose while it's small and low-churn - see the "Rolling this out
+ * byte-for-byte into the `manage` and `react-components` repos; after changing it here, run
+ * `node scripts/coverage-scripts.cjs sync` from the coverage-hub root. (Kept as duplication on purpose
+ * while it's small and low-churn - see the "Rolling this out
  * to the other repos" note in build/code-coverage-report-hosting.md.)
  */
 /*
