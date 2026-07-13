@@ -132,18 +132,25 @@ stages:
                 set -euo pipefail
                 site="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)"
                 [ -d "$site" ] || { echo "No coverage site; skipping."; exit 0; }
-                key=$(az storage account keys list -g rg-keep-coverage -n stkeepcoverage --query "[0].value" -o tsv)
-                expiry=$(date -u -d '+2 hours' '+%Y-%m-%dT%H:%MZ')
-                sas=$(az storage share generate-sas --account-name stkeepcoverage --account-key "$key" \
-                  --name reports --permissions rcwdl --expiry "$expiry" --https-only -o tsv)
-                if command -v azcopy >/dev/null 2>&1; then AZCOPY="$(command -v azcopy)"; else
-                  curl -sL https://aka.ms/downloadazcopy-v10-linux -o /tmp/azcopy.tgz
-                  mkdir -p /tmp/azcopytool && tar -xzf /tmp/azcopy.tgz -C /tmp/azcopytool --strip-components=1
-                  AZCOPY="/tmp/azcopytool/azcopy" && chmod +x "$AZCOPY"; fi
+
                 prefix="${COVPREFIX:-components/pr}"
-                dest="https://stkeepcoverage.file.core.windows.net/reports/${prefix}/$(Build.BuildId)?${sas}"
-                "$AZCOPY" copy "$site" "$dest" --recursive --as-subdir=false
-                echo "Published: https://coverage.lasernet.dev/${prefix}/$(Build.BuildId)/"
+                case "$prefix" in
+                  components|components/pr) ;;
+                  *) echo "Refusing unexpected COVPREFIX '$prefix'"; exit 1 ;;
+                esac
+                buildid="$(Build.BuildId)"
+                case "$buildid" in ''|*[!0-9]*) echo "Unexpected BuildId '$buildid'"; exit 1 ;; esac
+
+                # Reuse the AzureCLI@2 workload-identity login for Azure Files; never mint an account
+                # key or SAS. The reports share grants this identity the required file data role.
+                export AZCOPY_AUTO_LOGIN_TYPE=AZCLI
+                export AZCOPY_TENANT_ID="$(az account show --query tenantId -o tsv)"
+                command -v azcopy >/dev/null 2>&1 || { echo "azcopy not installed on agent"; exit 1; }
+                azcopy --version
+
+                dest="https://stkeepcoverage.file.core.windows.net/reports/${prefix}/${buildid}"
+                azcopy copy "$site" "$dest" --recursive --as-subdir=false
+                echo "Published: https://coverage.lasernet.dev/${prefix}/${buildid}/"
 
           # Show the coverage landing page in the Azure DevOps Code Coverage tab
           - task: PublishCodeCoverageResults@1
@@ -180,17 +187,16 @@ stages:
                 [ -f "$stats" ] || { echo "No stats.json; skipping history update."; exit 0; }
                 NODE="$(command -v node || true)"
                 [ -n "$NODE" ] || { echo "No node; skipping history update."; exit 0; }
-                key=$(az storage account keys list -g rg-keep-coverage -n stkeepcoverage --query "[0].value" -o tsv)
-                export AZURE_STORAGE_KEY="$key"
                 "$NODE" "$(Build.SourcesDirectory)/build/scripts/updateCoverageHistory.cjs" \
                   --remote --slug components --stats "$stats" \
-                  --account-name stkeepcoverage --auth-mode key \
+                  --account-name stkeepcoverage --auth-mode login --backup-intent \
                   --share-name reports --history-path "components/history.json"
                 echo "Updated https://coverage.lasernet.dev/components/history.json"
                 # Publish the latest test backlog to the project root for the Hub's "what to test next" panel.
                 backlog="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)/backlog.json"
                 if [ -f "$backlog" ]; then
-                  az storage file upload --account-name stkeepcoverage --account-key "$key" \
+                  az storage file upload --account-name stkeepcoverage \
+                    --auth-mode login --backup-intent \
                     --share-name reports --path "components/backlog.json" --source "$backlog" -o none
                   echo "Updated https://coverage.lasernet.dev/components/backlog.json"
                 fi
