@@ -126,6 +126,11 @@ function readBackend(dir) {
 /* ---------- helpers ---------- */
 const fmtPct = (v) => (v == null ? "N/A" : `${v.toFixed(1)}%`);
 const ratio = (mm) => (mm.covered == null ? "" : `${mm.covered.toLocaleString()} / ${mm.total.toLocaleString()}`);
+// Escape developer-controlled / display metadata (branch, commit, build id, project name) before it goes
+// into HTML: git refs can contain <, >, &, " and would otherwise allow stored HTML/script injection on
+// the authenticated coverage host. Report links are assembled from trusted pipeline constants, not this.
+const escapeHtml = (s) =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 function band(v) {
   if (v == null) return "na";
   if (v >= 80) return "good";
@@ -181,7 +186,12 @@ fs.mkdirSync(outDir, { recursive: true });
 const haveFrontend = copyReport(frontendCov, path.join(outDir, "frontend"), "frontend");
 const haveBackend = hasBackend ? copyReport(jacocoHtml, path.join(outDir, "backend"), "backend") : false;
 
-const metaBits = [branch && `branch <code>${branch}</code>`, commit && `commit <code>${commit.slice(0, 8)}</code>`]
+const eBuildId = escapeHtml(buildId);
+const eProjectName = escapeHtml(projectName);
+const metaBits = [
+  branch && `branch <code>${escapeHtml(branch)}</code>`,
+  commit && `commit <code>${escapeHtml(commit.slice(0, 8))}</code>`,
+]
   .filter(Boolean)
   .join(" &middot; ");
 
@@ -219,8 +229,8 @@ function renderPage(linkBase, newTab) {
     </section>`;
   };
   const footer = newTab
-    ? `<footer>Sign-in required &middot; build ${buildId} &middot; reports kept per build.</footer>`
-    : `<footer>Generated for build ${buildId}. Reports are kept per build.</footer>`;
+    ? `<footer>Sign-in required &middot; build ${eBuildId} &middot; reports kept per build.</footer>`
+    : `<footer>Generated for build ${eBuildId}. Reports are kept per build.</footer>`;
   // The DevOps tab is a sanitized mirror that can't be the real thing, so its primary action is a clear
   // launcher to the full interactive report (charts, trends, native drill-downs) on the hosted site.
   const cta = newTab
@@ -231,8 +241,8 @@ function renderPage(linkBase, newTab) {
   const crumb =
     !newTab && project
       ? `<nav class="crumbs"><a href="https://coverage.lasernet.dev/">Home</a>` +
-        `<span class="sep">&rsaquo;</span><a href="https://coverage.lasernet.dev/#${project}">${projectName}</a>` +
-        `<span class="sep">&rsaquo;</span><span class="cur">build ${buildId}</span></nav>`
+        `<span class="sep">&rsaquo;</span><a href="https://coverage.lasernet.dev/#${project}">${eProjectName}</a>` +
+        `<span class="sep">&rsaquo;</span><span class="cur">build ${eBuildId}</span></nav>`
       : "";
   const cards = [card("Frontend", "Vitest &middot; React/TypeScript", frontend, "frontend/index.html", haveFrontend)];
   if (hasBackend) cards.push(card("Backend", "JaCoCo &middot; aggregate", backend, "backend/index.html", haveBackend));
@@ -331,7 +341,7 @@ function renderPage(linkBase, newTab) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Code coverage &middot; build ${buildId}</title>
+<title>Code coverage &middot; build ${eBuildId}</title>
 <style>${newTab ? tabCss : hostedCss}</style>
 </head>
 <body>
@@ -339,7 +349,7 @@ function renderPage(linkBase, newTab) {
     ${crumb}
     <p class="eyebrow">Lasernet &middot; Engineering</p>
     <h1>Code coverage</h1>
-    <p class="sub">Build ${buildId}${metaBits ? " &middot; " + metaBits : ""}</p>
+    <p class="sub">Build ${eBuildId}${metaBits ? " &middot; " + metaBits : ""}</p>
     ${mainContent}
     ${statCaption}
     ${cta}
