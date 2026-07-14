@@ -9,6 +9,7 @@ import SideDrawerTabbedPageObj from "playwright/pagemodels/SideDrawerTabbedPageO
 import SidePanelPageObj from "playwright/pagemodels/SidePanelPageObj"
 import InputPageObj from "../pagemodels/InputPageObj"
 import SegmentedControlPageObj from "../pagemodels/SegmentedControlPageObj"
+import TablePageObj from "../pagemodels/TablePageObj"
 
 type Fixtures = {
   /* Page Objects */
@@ -22,6 +23,7 @@ type Fixtures = {
   sidePanelPage: SidePanelPageObj
   inputPage: InputPageObj
   segmentedControlPage: SegmentedControlPageObj
+  tablePage: TablePageObj
 }
 
 /**
@@ -81,7 +83,12 @@ export const test = base.extend<Fixtures>({
     const segmentedControlPageObj = new SegmentedControlPageObj(page)
     await segmentedControlPageObj.goto()
     await use(segmentedControlPageObj)
-  }
+  },
+  tablePage: async ({ page }, use) => {
+    const tablePageObj = new TablePageObj(page)
+    await tablePageObj.goto()
+    await use(tablePageObj)
+  },
 })
 
 // We export expect here so we can import both from this file
