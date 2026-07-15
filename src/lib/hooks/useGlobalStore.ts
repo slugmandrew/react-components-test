@@ -23,8 +23,8 @@ type GlobalStore = {
   setCurrentAppName: (appName: string) => void
   sidebarExpanded: boolean
   setSidebarExpanded: (expanded: boolean) => void
-  activeHeaderPanel: string | undefined
-  setActiveHeaderPanel: (panel: string | undefined) => void
+  activeTopPanel: string | undefined
+  setActiveTopPanel: (panel: string | undefined) => void
   activeLeftPanel: string | undefined
   setActiveLeftPanel: (panel: string | undefined) => void
   activeRightPanel: string | undefined
@@ -39,15 +39,15 @@ export const useGlobalStore = create<GlobalStore>((set) => ({
   setCurrentUser: (userInfo: UserInfo) => set(() => ({ currentUser: userInfo })),
   // App Info
   currentAppName: undefined,
-  setCurrentAppName: (appName: string) => set(() => ({currentAppName: appName})),
+  setCurrentAppName: (appName: string) => set(() => ({ currentAppName: appName })),
   // AppLayout Sidebar
   sidebarExpanded: false,
   setSidebarExpanded: (expanded: boolean) => set(() => ({ sidebarExpanded: expanded })),
   // Header Panel
-  activeHeaderPanel: undefined,
-  setActiveHeaderPanel: (panel: string | undefined) => {
-    console.log("Setting active header panel to:", panel)
-    set(() => ({ activeHeaderPanel: panel }))
+  activeTopPanel: undefined,
+  setActiveTopPanel: (panel: string | undefined) => {
+    console.log("Setting active top panel to:", panel)
+    set(() => ({ activeTopPanel: panel }))
   },
   // Left Panel
   activeLeftPanel: undefined,
@@ -63,7 +63,7 @@ export const useGlobalStore = create<GlobalStore>((set) => ({
   },
 
   pinnedPanel: {
-    header: undefined,
+    top: undefined,
     left: undefined,
     right: undefined,
   },

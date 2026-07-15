@@ -213,8 +213,8 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                   onClick={expand}
                   className={classes.floatingButton}
                   mod={{ expanded }}>
-                  <Tooltip label={"Expand Panel"}>
-                    <Icon name={"arrow-left-from-line"} aria-label={"Expand Panel"} />
+                  <Tooltip label={"Expand"}>
+                    <Icon name={"arrow-left-from-line"} aria-label={"Expand document preview panel"} />
                   </Tooltip>
                 </ThemeIcon>
               </>

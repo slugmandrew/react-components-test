@@ -1,5 +1,5 @@
-import React, { FC, ReactNode } from "react"
-import { Affix, Box, CloseButton, Divider, Group, Paper, Text, Transition } from "@mantine/core"
+import { FC, ReactNode, RefObject, useRef } from "react"
+import { Affix, Box, Divider, Group, Paper, Text, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
 import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
@@ -58,15 +58,29 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
-  const align = location === "header" ? "right" : location
+  const align = location === "top" ? "right" : location
+
+  const xButtonRef = useRef<HTMLButtonElement | null>(null)
 
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
-  const zIndex = location === "header" ? 112 : location === "left" ? 111 : 110
+  const zIndex = location === "top" ? 112 : location === "left" ? 111 : 110
   return (
     <Affix position={{ top: 0, right: 0 }} zIndex={zIndex}>
-      <Transition mounted={opened} transition={align === "right" ? "slide-left" : "slide-right"} duration={250} timingFunction="ease" keepMounted={keepMounted}>
+      <Transition
+        mounted={opened}
+        transition={align === "right" ? "slide-left" : "slide-right"}
+        duration={250}
+        timingFunction="ease"
+        keepMounted={keepMounted}
+        onEnter={() => focusCloseButton(xButtonRef)}>
         {(transitionStyles) => (
-          <Paper className={classes.drawer} style={transitionStyles} mod={{ align }} data-testid={`side-drawer-${location}`}>
+          <Paper
+            className={classes.drawer}
+            style={transitionStyles}
+            mod={{ align }}
+            data-testid={`side-drawer-${location}`}
+            aria-label={`Edit ${title}`}
+            onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
             <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
                 {isStringTitle ? (
@@ -96,6 +110,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                     size={"md"}
                     onClick={() => (onClose ? onClose() : close())}
                     aria-label={"Close"}
+                    ref={xButtonRef}
                   />
                 </Group>
               </Group>
@@ -113,4 +128,24 @@ export const SideDrawer: FC<SideDrawerProps> = ({
       </Transition>
     </Affix>
   )
+}
+
+// Shift focus to close button when drawer opens to improve accessibility and logical focus order
+function focusCloseButton(ref: RefObject<HTMLButtonElement>) {
+  if (!ref.current) {
+    return
+  }
+
+  ref.current.focus()
+}
+
+function useHandleEscapeKeyClose(onClose: (() => void | undefined) | undefined, close: () => void) {
+  const activeElement = document.activeElement as HTMLElement | null
+  const popupIsOpen = activeElement?.hasAttribute("data-expanded")
+
+  if (popupIsOpen) {
+    return
+  }
+
+  onClose ? onClose() : close()
 }

@@ -1,6 +1,7 @@
 import { useGlobalStore } from "./useGlobalStore"
 import { SideDrawerLocation } from "../../global/types"
 import { useCallback, useMemo } from "react"
+import { useFocusReturn } from "@mantine/hooks"
 
 /**
  * Convenience hook for using the global store to manage side panels.
@@ -15,25 +16,25 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
 
   const opened = useMemo(() => {
     const activePanel = {
-      header: store.activeHeaderPanel,
+      top: store.activeTopPanel,
       left: store.activeLeftPanel,
       right: store.activeRightPanel,
     }[region]
 
     return activePanel === name || store.pinnedPanel[region] === name
-  }, [region, store.pinnedPanel, store.activeHeaderPanel, store.activeLeftPanel, store.activeRightPanel])
+  }, [region, store.pinnedPanel, store.activeTopPanel, store.activeLeftPanel, store.activeRightPanel])
 
   const setActivePanel = useCallback<(panel: string | undefined) => void>(
     (panel) => {
       const setter = {
-        header: store.setActiveHeaderPanel,
+        top: store.setActiveTopPanel,
         left: store.setActiveLeftPanel,
         right: store.setActiveRightPanel,
       }[region]
 
       setter(panel)
     },
-    [region, store.setActiveHeaderPanel, store.setActiveLeftPanel, store.setActiveRightPanel],
+    [region, store.setActiveTopPanel, store.setActiveLeftPanel, store.setActiveRightPanel],
   )
 
   const pinned = useMemo(() => store.pinnedPanel[region] === name, [store.pinnedPanel, name])
@@ -50,9 +51,16 @@ export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
     }
   }, [opened, pinned, setActivePanel])
 
+  // Ensure focus is returned when drawer closes. shouldReturnFocus is true by default, setting it explicitly for clarity, however
+  const returnFocus = useFocusReturn({
+    opened: opened,
+    shouldReturnFocus: true,
+  })
+
   const close = useCallback(() => {
     if (!pinned) {
       setActivePanel(undefined)
+      returnFocus()
     }
   }, [pinned, setActivePanel])
 

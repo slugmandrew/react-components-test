@@ -22,7 +22,7 @@ export class SidePanelObj extends ConfirmablePanelObj {
     this.Header = this.root.getByTestId("side-panel-header")
     this.Body = this.root.getByTestId("side-panel-body")
     this.Footer = this.root.getByTestId("side-panel-footer")
-    this.ExpandButton = this.Rail.getByRole("button", { name: "Expand panel", exact: true })
+    this.ExpandButton = this.Rail.getByRole("button", { name: "Expand search query panel", exact: true })
     this.CollapseButton = this.Header.getByRole("button", { name: "Collapse panel", exact: true })
   }
 

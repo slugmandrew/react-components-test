@@ -1,4 +1,4 @@
-import { AriaAttributes, forwardRef, ForwardRefExoticComponent } from "react"
+import { AriaAttributes, forwardRef } from "react"
 import { ActionIcon as MantineActionIcon, Tooltip } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
@@ -25,7 +25,7 @@ export type ActionIconProps = AriaAttributes & {
  * @param disabled Whether the icon should be disabled. Defaults to false
  * @param tooltip The tooltip to display on hover
  */
-export const ActionIcon: ForwardRefExoticComponent<ActionIconProps> = forwardRef<HTMLButtonElement, ActionIconProps>(
+export const ActionIcon = forwardRef<HTMLButtonElement, ActionIconProps>(
   ({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, tooltip, ...rest }, ref) => {
     return (
       <Tooltip label={tooltip} disabled={!tooltip}>

@@ -1,11 +1,13 @@
 import { Title as MantineTitle } from "@mantine/core"
-import { FC } from "react"
+import { FC, useLayoutEffect, useRef } from "react"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import classes from "./Title.module.css"
 
 export type TitleProps = {
   children: string
+  /** Sets tabIndex to -1 so the title can receive programmatic focus without entering the tab order. */
+  autoFocusTitle?: boolean
   highlight?: string | number
   icon?: FormpipeIcon
   firstMatch?: boolean
@@ -49,19 +51,29 @@ const splitTitleFromIndex = (title: string, highlight: number) =>
 /**
  * Title component with highlighting feature
  * @param children - The title text
+ * @param autoFocusTitle - Boolean which determines if the title can receive programmatic focus.
  * @param highlight - The text to highlight, or the index of a word to highlight
  * @param icon - The iconType to display next to the title
  * @param firstMatch - Whether the first word should be highlighted or all matches
  * @param matchCase - Whether the matching should be case-sensitive
  * @param subtitle - If the title is a subtitle
  */
-export const Title: FC<TitleProps> = ({ children, icon, highlight, firstMatch = true, matchCase = false, subtitle = false }) => {
+export const Title: FC<TitleProps> = ({ children, autoFocusTitle, icon, highlight, firstMatch = true, matchCase = false, subtitle = false }) => {
   // If an icon is provided, build the icon component
   const iconComponent = icon ? (
     <span style={{ marginRight: subtitle ? 10 : 15 }}>
       <Icon name={icon} size={"2xs"} />
     </span>
   ) : null
+
+  const titleRef = useRef<HTMLHeadingElement>(null)
+
+  useLayoutEffect(() => {
+    if (autoFocusTitle) {
+      const title = titleRef.current
+      title?.focus()
+    }
+  }, [])
 
   // Either just return the children, split the title from the index, or split the title from the word
   const textComponent = !highlight
@@ -71,9 +83,11 @@ export const Title: FC<TitleProps> = ({ children, icon, highlight, firstMatch = 
       : splitTitleFromWord(children, firstMatch, matchCase, highlight)
 
   return (
-    <MantineTitle classNames={classes} order={subtitle ? 2 : 1} title={children}>
+    <MantineTitle classNames={classes} order={subtitle ? 2 : 1} title={children} tabIndex={autoFocusTitle ? -1 : undefined} ref={titleRef}>
       {iconComponent}
       {textComponent}
     </MantineTitle>
   )
 }
+
+Title.displayName = "Title"

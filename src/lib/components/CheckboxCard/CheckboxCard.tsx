@@ -75,6 +75,7 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
             }}
             onChange={handleChange}
             disabled={disabled}
+            tabIndex={-1}
           />
           <div>
             <label htmlFor={name} className={classes.label}>

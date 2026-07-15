@@ -11,6 +11,7 @@ import { Icon } from "../Icon/Icon"
 
 export type PageHeaderProps = {
   title: string
+  autoFocusTitle?: boolean
   highlight: string | number
   description?: string
   leftSection?: ReactNode[]
@@ -26,11 +27,13 @@ export type PageHeaderProps = {
  * On mobile viewports the right section is affixed to the bottom of the page and is only visible when the user
  * scrolls to the top of the page, or scrolls back up.
  */
-export const PageHeader: FC<PageHeaderProps> = (props) => {
+export const PageHeader: FC<PageHeaderProps> = ({ ...props }) => {
   const isMobile = useIsMobile()
+  const autoFocusTitle = props.autoFocusTitle ?? true
 
   const newProps: PageHeaderProps = {
     ...props,
+    autoFocusTitle,
     leftSection: wrapNodeList(props.leftSection),
     rightSection: wrapNodeList(props.rightSection),
   }
@@ -38,9 +41,9 @@ export const PageHeader: FC<PageHeaderProps> = (props) => {
   return isMobile ? <MobileLayout {...newProps} /> : <DesktopLayout {...newProps} />
 }
 
-const MobileLayout: FC<PageHeaderProps> = ({ title, highlight, description, leftSection, rightSection, secondaryActions }) => {
+const MobileLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions }) => {
   const [scroll] = useWindowScroll()
-  const { sidebarExpanded, activeHeaderPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
+  const { sidebarExpanded, activeTopPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
   const atTopOfPage = scroll.y === 0
   const prevScrollY = useRef(scroll.y)
   const [isScrollingUp, setIsScrollingUp] = useState(false)
@@ -54,14 +57,16 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, highlight, description, left
     prevScrollY.current = scroll.y
   }, [scroll.y])
 
-  const isAnyPanelActive = !!activeLeftPanel || !!activeRightPanel || !!activeHeaderPanel
+  const isAnyPanelActive = !!activeLeftPanel || !!activeRightPanel || !!activeTopPanel
 
   const mounted = (atTopOfPage || isScrollingUp) && !isAnyPanelActive && !sidebarExpanded
 
   return (
     <Stack gap={"xs"}>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-        <Title highlight={highlight}>{title}</Title>
+        <Title highlight={highlight} autoFocusTitle={autoFocusTitle}>
+          {title}
+        </Title>
         {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={true} />}
       </Group>
 
@@ -85,12 +90,14 @@ const MobileLayout: FC<PageHeaderProps> = ({ title, highlight, description, left
   )
 }
 
-const DesktopLayout: FC<PageHeaderProps> = ({ title, highlight, description, leftSection, rightSection, secondaryActions }) => {
+const DesktopLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions }) => {
   return (
     <Stack>
       <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
         <Flex direction={"row"} gap={"sm"}>
-          <Title highlight={highlight}>{title}</Title>
+          <Title highlight={highlight} autoFocusTitle={autoFocusTitle}>
+            {title}
+          </Title>
           {leftSection && (
             <Group justify={"stretch"} wrap={"nowrap"}>
               <Divider orientation="vertical" />
