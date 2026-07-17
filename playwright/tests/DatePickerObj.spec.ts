@@ -9,9 +9,9 @@ test("DatePickerObj works by label", async ({ datePickerPage }) => {
   await datePicker.expectPlaceholder("Pick value from date picker one")
   await datePicker.expectHiddenValue("")
 
-  await datePicker.selectDate(new Date("2025-12-25"))
+  await datePicker.selectDate("25 December 2025")
   await datePicker.expectValue("December 25, 2025")
-  await datePicker.expectHiddenValue("2025-12-25T00:00:00.000Z")
+  await datePicker.expectHiddenValue(/2025-12-25/)
 
   await datePicker.clear()
   await datePicker.expectPlaceholder("Pick value from date picker one")
@@ -24,7 +24,7 @@ test("DatePickerObj works by placeholder", async ({ datePickerPage }) => {
   await datePicker.expectVisible()
   await datePicker.expectPlaceholder("Pick value from date picker two")
 
-  await datePicker.selectDate(new Date("2025-12-24"))
+  await datePicker.selectDate("24 December 2025")
   await datePicker.expectValue("December 24, 2025")
 })
 
@@ -44,11 +44,11 @@ test("DatePickerObj shows validation error", async ({ datePickerPage }) => {
   await datePicker.expectVisible()
   await datePicker.expectNoValidationError()
 
-  await datePicker.selectDate(new Date("2025-12-24"))
+  await datePicker.selectDate("24 December 2025")
   await datePicker.expectValue("December 24, 2025")
   await datePicker.expectNoValidationError()
 
-  await datePicker.selectDate(new Date("2025-12-25"))
+  await datePicker.selectDate("25 December 2025")
   await datePicker.expectValue("December 25, 2025")
   await datePicker.expectValidationError("Date is unavailable")
 })

@@ -97,11 +97,9 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
 
   /**
    * Selects a date from the open calendar by its accessible day label.
-   * Pass a Date to use Mantine's default day label format, for example "25 December 2025".
+   * Mantine's default day label format is, for example, "25 December 2025".
    */
-  async selectDate(date: Date | string): Promise<void> {
-    const dateLabel = typeof date === "string" ? date : DatePickerObj.formatDateLabel(date)
-
+  async selectDate(dateLabel: string): Promise<void> {
     await this.open()
 
     const dropdown = await this.getDropdown()
@@ -252,14 +250,6 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
     }
 
     this.stableLocatorsResolved = true
-  }
-
-  private static formatDateLabel(date: Date): string {
-    return new Intl.DateTimeFormat("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }).format(date)
   }
 
   private static escapeCssString(value: string): string {
