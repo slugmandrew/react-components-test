@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Box, Title } from "@mantine/core"
 import { Header } from "./Header"
 import { MockBreadcrumbs, MockHeaderActions, MockHeaderSignIn, MockRouterProvider, MockLink, mockLinkPropName, MockLinkProps } from "../../../storybook/mocks"

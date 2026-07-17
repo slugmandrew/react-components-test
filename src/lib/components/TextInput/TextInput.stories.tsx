@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react"
-import { expect, userEvent, within } from "@storybook/test"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, within } from "storybook/test"
 import { TextInput } from "@mantine/core"
 
 const meta = {
@@ -35,6 +35,8 @@ export const Default: Story = {
     const canvas = within(canvasElement)
     const emailInput = canvas.getByLabelText("Formpipe Text Input", {
       selector: "input",
+      // Substring match: Mantine appends an aria-hidden " *" required indicator to the label text
+      exact: false,
     })
 
     await userEvent.type(emailInput, "Formpipe Text Input Default", {
@@ -59,6 +61,8 @@ export const Disabled: Story = {
     const canvas = within(canvasElement)
     const emailInput = canvas.getByLabelText("Formpipe Text Input", {
       selector: "input",
+      // Substring match: Mantine appends an aria-hidden " *" required indicator to the label text
+      exact: false,
     })
 
     await userEvent.type(emailInput, "Formpipe Text Input Default", {

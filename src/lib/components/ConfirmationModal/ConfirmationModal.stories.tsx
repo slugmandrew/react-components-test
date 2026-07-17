@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ConfirmationModal } from "./ConfirmationModal"
-import { expect, fn, screen, userEvent, waitForElementToBeRemoved, within } from "@storybook/test"
+import { expect, fn, screen, userEvent, waitForElementToBeRemoved, within } from "storybook/test"
 import { MultiSelect, Stack, TextInput } from "@mantine/core"
 import { useState } from "react"
 import { Button } from "../Button/Button"

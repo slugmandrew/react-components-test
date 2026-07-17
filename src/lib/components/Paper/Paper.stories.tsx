@@ -1,5 +1,5 @@
 import React, { ReactNode } from "react"
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Paper } from "./Paper"
 import { Flex, Group, Stack, Text } from "@mantine/core"
 import { lengthControl, spacingControl, textOptions } from "../../../storybook/mixins"

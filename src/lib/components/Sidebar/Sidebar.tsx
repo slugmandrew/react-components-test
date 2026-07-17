@@ -5,6 +5,7 @@ import { Collapse, Divider, Flex, Group, List, ListItem, Popover, ScrollArea, St
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { useShallow } from "zustand/react/shallow"
 import { useDesktopSidebarExpandedStorage } from "../../hooks/useDesktopSidebarExpandedStorage"
 import { FormpipeSidebarItem } from "../../../global/types"
 import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
@@ -50,7 +51,7 @@ export type SidebarProps<T> = {
  * sub menu items that are provided will be ignored.
  */
 export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bottomLinkItem }: SidebarProps<T>) => {
-  const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore((state) => [state.sidebarExpanded, state.setSidebarExpanded])
+  const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded, state.setSidebarExpanded]))
   const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
   const [popoverOpen, setPopoverOpen] = useState<string>()
   const isMobile = useIsMobile()
@@ -80,7 +81,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
 
   return (
     <Flex w={isExpanded ? "100%" : 59} className={classes.root}>
-      <List style={{ overflow: "hidden" }}>
+      <List listStyleType="none" style={{ overflow: "hidden" }}>
         <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={isExpanded ? 10 : 5}>
           {items.map((navItem: FormpipeSidebarItem) => (
             <Fragment key={`${navItem.label}_${navItem.path}`}>
@@ -138,7 +139,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                       {navItem.label}
                     </Text>
                     {navItem.subItems?.length && (
-                      <List pt={5}>
+                      <List listStyleType="none" pt={5}>
                         {navItem.subItems?.map((subItem) => (
                           <LinkComponent key={subItem.path} {...({ [linkPropName]: subItem.path } as T)}>
                             <ListItem
@@ -168,7 +169,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
               </Popover>
               {/** Submenu list items, only rendered when sidebar is expanded */}
               {isExpanded && navItem.subItems?.length && (
-                <Collapse in={isMobile || isCurrentRoute(navItem) || isParentOfCurrentRoute(navItem)} className={classes.subMenu}>
+                <Collapse expanded={isMobile || isCurrentRoute(navItem) || isParentOfCurrentRoute(navItem)} className={classes.subMenu}>
                   {navItem.subItems.map((subItem) => (
                     <LinkComponent key={subItem.path} {...({ [linkPropName]: subItem.path } as T)} style={{ textDecoration: "none" }}>
                       <ListItem
@@ -203,7 +204,7 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
           {bottomLinkItem && (
             <Tooltip label={bottomLinkItem.label} position={"right"} disabled={isMobile || desktopSidebarExpanded} ml={"-15px"}>
               <LinkComponent {...({ [linkPropName]: bottomLinkItem.path } as T)} style={{ textDecoration: "none" }}>
-                <List>
+                <List listStyleType="none">
                   <ListItem
                     icon={
                       bottomLinkItem.icon ? (

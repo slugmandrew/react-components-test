@@ -1,6 +1,6 @@
-import { Meta, StoryObj } from "@storybook/react"
+import { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionCard, ActionCardProps } from "./ActionCard"
-import { fn } from "@storybook/test"
+import { fn } from "storybook/test"
 import { Group, Stack } from "@mantine/core"
 import { iconControl } from "../../../storybook/mixins"
 import React from "react"

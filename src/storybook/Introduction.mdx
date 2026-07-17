@@ -1,12 +1,14 @@
-import { Meta } from "@storybook/blocks"
+import { Meta } from "@storybook/addon-docs/blocks"
 import LasernetLight from "./assets/lasernet-logo-lockup-red-black.svg"
 import LasernetDark from "./assets/lasernet-logo-lockup-red-white.svg"
 import DarkModeScreenshot from "./assets/toolbar-darkmode.png"
 import PreviewScreenshot from "./assets/toolbar-preview.png"
-import { useDarkMode } from "storybook-dark-mode"
+import { useDarkMode } from "@vueless/storybook-dark-mode"
 import packageJson from "../../package.json"
 
 <Meta title="React Component Library" />
+
+export const Wrapper = ({ children }) => <div className="wrapper">{children}</div>
 
 export const Logo = () => {
   const isDark = useDarkMode();
@@ -20,16 +22,10 @@ export const Logo = () => {
   );
 };
 
-<style>
-  {`
-    .lasernet-logo {
-      float: right;
-      width: 300px;
-    }
-  `}
-</style>
-
 export const Version = () => packageJson.version
+
+
+<div className="intro-docs">
 
 <Logo />
 
@@ -112,3 +108,5 @@ Contact the Frontend team if you need assistance.
 ## Version <Version />
 
 The current version of this library is: <Version />
+
+</div>

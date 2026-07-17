@@ -1,6 +1,6 @@
-import { fn } from "@storybook/test"
+import { fn } from "storybook/test"
 import { ListCard } from "./ListCard"
-import { Meta, StoryObj } from "@storybook/react"
+import { Meta, StoryObj } from "@storybook/react-vite"
 import { iconControl } from "../../../storybook/mixins"
 
 /**

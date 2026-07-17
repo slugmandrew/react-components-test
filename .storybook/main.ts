@@ -9,24 +9,14 @@ const config: StorybookConfig = {
 
   staticDirs: ["../src/public"],
 
-  /** Configure addons, which provide additional functionality */
-  addons: [
-    "@storybook/addon-links",
-    "@storybook/addon-essentials",
-    "@storybook/addon-interactions",
-    "storybook-dark-mode",
-    {
-      name: "@storybook/addon-storysource",
-      options: {
-        rule: {
-          include: ["../src"],
-        },
-        loaderOptions: {
-          injectStoryParameters: true,
-        },
-      },
-    },
-  ],
+  /**
+   * Configure addons, which provide additional functionality.
+   * Storybook 9+ consolidated links/essentials (controls, actions, viewport,
+   * backgrounds, toolbars, measure, outline, docs) and interactions into core,
+   * so they no longer need to be listed here. addon-storysource was removed in
+   * v10 — its source view is provided by the built-in Code Panel.
+   */
+  addons: ["@storybook/addon-docs", "@vueless/storybook-dark-mode", "@storybook/addon-vitest"],
 
   /** Setup Vite as our framework */
   framework: {
@@ -36,6 +26,6 @@ const config: StorybookConfig = {
   docs: {
     defaultName: "Documentation",
   },
-  logLevel: 'none',
+  logLevel: "none",
 }
 export default config

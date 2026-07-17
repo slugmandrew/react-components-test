@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react"
-import { expect, userEvent, within } from "@storybook/test"
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, within } from "storybook/test"
 import { Box } from "@mantine/core"
 import { Sidebar } from "./Sidebar"
 import { sidebarNavItems } from "../../../storybook/mixins"

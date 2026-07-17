@@ -21,7 +21,8 @@ export class SelectObj extends BaseSelectObj {
    */
   static getByLabel(page: Page, label: string, container?: Container): SelectObj {
     const scope = container ?? page
-    const input = scope.getByRole("textbox", { name: label, exact: true })
+    // Mantine 9 exposes the Select target with role="combobox" (was an implicit "textbox" in Mantine 7)
+    const input = scope.getByRole("combobox", { name: label, exact: true })
     return new SelectObj(page, input)
   }
 

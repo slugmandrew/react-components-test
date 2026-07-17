@@ -1,6 +1,6 @@
 import { Button, Group, Stepper } from "@mantine/core"
 import { sizeControl } from "../../../storybook/mixins"
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 
 const meta = {

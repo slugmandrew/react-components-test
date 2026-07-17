@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react"
+import { Meta, StoryObj } from "@storybook/react-vite"
 import { Stack, Text } from "@mantine/core"
 import { Button } from "../Button/Button"
 import { SidePanel } from "./SidePanel"

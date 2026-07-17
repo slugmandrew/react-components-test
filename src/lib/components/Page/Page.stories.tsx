@@ -1,6 +1,6 @@
 import { Page } from "components/Page/Page"
 import { Button } from "components/Button/Button"
-import { Meta, StoryObj } from "@storybook/react"
+import { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionIcon } from "components/ActionIcon/ActionIcon"
 import { SidePanel } from "../SidePanel/SidePanel"
 import { Box, Group, Stack, Text } from "@mantine/core"

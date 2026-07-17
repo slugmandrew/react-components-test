@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Center, Group, Stack } from "@mantine/core"
-import { fn } from "@storybook/test"
+import { fn } from "storybook/test"
 import { FC, useState } from "react"
 import { CheckboxCard, CheckboxCardProps } from "./CheckboxCard"
 import { CheckboxCardGroup } from "../CheckboxCardGroup/CheckboxCardGroup"

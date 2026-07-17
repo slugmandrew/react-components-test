@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react"
+import type { Meta, StoryObj } from "@storybook/react-vite"
 import { InfoModal } from "./InfoModal"
-import { fn } from "@storybook/test"
+import { fn } from "storybook/test"
 import { CopyButton } from "@mantine/core"
 import { Button } from "../Button/Button"
 import { useState } from "react"
