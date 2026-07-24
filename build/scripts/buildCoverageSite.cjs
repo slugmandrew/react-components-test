@@ -28,6 +28,8 @@
  *     --build-id     <id>
  *     --base-url     https://coverage.lasernet.dev
  *     [--branch <name>] [--commit <sha>]
+ *     [--collection-url <url> --team-project <name> --repository <name>]
+ *     [--pr-id <id>] [--source-version-message <text>]
  */
 
 const fs = require("fs");
@@ -52,6 +54,11 @@ const branch = args["branch"] || "";
 const commit = args["commit"] || "";
 const project = args["project"] || "";
 const projectName = args["project-name"] || project; // display label for the breadcrumb; falls back to slug
+const collectionUrl = args["collection-url"] || "";
+const teamProject = args["team-project"] || "";
+const repository = args["repository"] || "";
+const prId = args["pr-id"] || "";
+const sourceVersionMessage = args["source-version-message"] || "";
 // Optional: also emit a variant for the Azure DevOps Code Coverage tab. That tab renders HTML in a
 // JS-stripped sandbox and has no local frontend/backend dirs, so its buttons must be ABSOLUTE links
 // to the hosted reports (opened in a new tab).
@@ -132,6 +139,33 @@ const ratio = (mm) => (mm.covered == null ? "" : `${mm.covered.toLocaleString()}
 // the authenticated coverage host. Report links are assembled from trusted pipeline constants, not this.
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+function azureDevOpsLinks() {
+  if (!collectionUrl || !teamProject || !/^\d+$/.test(String(buildId))) return {};
+  try {
+    const collection = new URL(collectionUrl);
+    if (collection.protocol !== "https:" || collection.username || collection.password) {
+      console.warn("WARN: Azure DevOps collection URL must be an HTTPS URL without credentials; source links omitted");
+      return {};
+    }
+    collection.search = "";
+    collection.hash = "";
+    const root = collection.toString().replace(/\/$/, "");
+    const projectPath = encodeURIComponent(teamProject);
+    const buildUrl = `${root}/${projectPath}/_build/results?buildId=${encodeURIComponent(buildId)}`;
+    // PR builds expose System.PullRequest.PullRequestId directly. The later master build does not,
+    // so recover the ID from either merge subject Azure Repos commonly generates.
+    const mergedPr = sourceVersionMessage.match(/^(?:Merged PR|Merge pull request) (\d+)(?::|\s|$)/i);
+    const effectivePrId = /^\d+$/.test(prId) ? prId : mergedPr ? mergedPr[1] : "";
+    const pullRequestUrl =
+      repository && effectivePrId
+        ? `${root}/${projectPath}/_git/${encodeURIComponent(repository)}/pullrequest/${encodeURIComponent(effectivePrId)}`
+        : "";
+    return { buildUrl, pullRequestUrl, effectivePrId };
+  } catch {
+    console.warn("WARN: invalid Azure DevOps collection URL; source links omitted");
+    return {};
+  }
+}
 function band(v) {
   if (v == null) return "na";
   if (v >= 80) return "good";
@@ -189,6 +223,7 @@ const haveBackend = hasBackend ? copyReport(jacocoHtml, path.join(outDir, "backe
 
 const eBuildId = escapeHtml(buildId);
 const eProjectName = escapeHtml(projectName);
+const { buildUrl, pullRequestUrl, effectivePrId } = azureDevOpsLinks();
 const metaBits = [
   branch && `branch <code>${escapeHtml(branch)}</code>`,
   commit && `commit <code>${escapeHtml(commit.slice(0, 8))}</code>`,
@@ -245,6 +280,15 @@ function renderPage(linkBase, newTab) {
         `<span class="sep">&rsaquo;</span><a href="https://coverage.lasernet.dev/#${project}">${eProjectName}</a>` +
         `<span class="sep">&rsaquo;</span><span class="cur">build ${eBuildId}</span></nav>`
       : "";
+  const sourceLinks =
+    !newTab && buildUrl
+      ? `<nav class="source-links" aria-label="Build provenance">` +
+        `<a href="${escapeHtml(buildUrl)}" target="_blank" rel="noopener noreferrer">Pipeline run &rarr;</a>` +
+        (pullRequestUrl
+          ? `<a href="${escapeHtml(pullRequestUrl)}" target="_blank" rel="noopener noreferrer">Pull request #${escapeHtml(effectivePrId)} &rarr;</a>`
+          : "") +
+        `</nav>`
+      : "";
   const cards = [card("Frontend", "Vitest &middot; React/TypeScript", frontend, "frontend/index.html", haveFrontend)];
   if (hasBackend) cards.push(card("Backend", "JaCoCo &middot; aggregate", backend, "backend/index.html", haveBackend));
   // Tab: a single key stat (headline LINE %) per tier as an SVG donut - deliberately not the full metric
@@ -288,6 +332,10 @@ function renderPage(linkBase, newTab) {
   h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.02; font-weight: 640; letter-spacing: -.02em; margin: 0 0 .3rem; text-wrap: balance; }
   .sub { color: var(--muted); margin: 0 0 2.5rem; font-size: 1.02rem; }
   .sub code { font-family: var(--mono); color: var(--text); background: var(--surface-2); padding: .05rem .35rem; border-radius: 5px; font-size: .85em; }
+  .source-links { display: flex; flex-wrap: wrap; gap: .65rem; margin: -1.4rem 0 2.5rem; }
+  .source-links a { border: 1px solid var(--line); border-radius: 8px; padding: .45rem .7rem; text-decoration: none;
+                    font-family: var(--mono); font-size: .72rem; letter-spacing: .03em; background: var(--surface); }
+  .source-links a:hover { border-color: var(--accent); }
   .crumbs { font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; color: var(--faint); margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
   .crumbs a { color: var(--accent); text-decoration: none; }
   .crumbs a:hover { text-decoration: underline; }
@@ -351,6 +399,7 @@ function renderPage(linkBase, newTab) {
     <p class="eyebrow">Lasernet &middot; Engineering</p>
     <h1>Code coverage</h1>
     <p class="sub">Build ${eBuildId}${metaBits ? " &middot; " + metaBits : ""}</p>
+    ${sourceLinks}
     ${mainContent}
     ${statCaption}
     ${cta}
