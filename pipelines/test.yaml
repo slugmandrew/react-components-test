@@ -89,6 +89,7 @@ stages:
               echo "Coverage path prefix: $COVPREFIX (branch $BUILD_SOURCEBRANCH)"
               NODE="$(command -v node || true)"
               if [ -z "$NODE" ]; then echo "No node; skipping coverage site."; exit 0; fi
+              SOURCE_VERSION_MESSAGE="$(git log -1 --pretty=%s "$BUILD_SOURCEVERSION" 2>/dev/null || true)"
               "$NODE" "$(Build.SourcesDirectory)/build/scripts/buildCoverageSite.cjs" \
                 --frontend-cov "$(Build.SourcesDirectory)/coverage" \
                 --out          "$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)" \
@@ -97,7 +98,12 @@ stages:
                 --base-url     "https://coverage.lasernet.dev/$COVPREFIX" \
                 --project      "components" \
                 --project-name "React Components" \
-                --branch "$(Build.SourceBranchName)" --commit "$(Build.SourceVersion)"
+                --branch "$(Build.SourceBranchName)" --commit "$(Build.SourceVersion)" \
+                --collection-url "$(System.CollectionUri)" \
+                --team-project  "$(System.TeamProject)" \
+                --repository    "$(Build.Repository.Name)" \
+                --pr-id         "$(System.PullRequest.PullRequestId)" \
+                --source-version-message "$SOURCE_VERSION_MESSAGE"
             displayName: 'Assemble coverage site'
             condition: succeededOrFailed()
             continueOnError: true
