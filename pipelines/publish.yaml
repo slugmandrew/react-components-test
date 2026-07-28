@@ -52,7 +52,12 @@ stages:
             inputs:
               workingFile: "$(Build.SourcesDirectory)/.npmrc"
 
-          - script: npm publish
+          - script: |
+              if [ "$(isMaster)" = "True" ]; then
+                npm publish
+              else
+                npm publish --tag dev
+              fi
             displayName: 'Publish'
 
           # Only deploy docs for an actual master release.
