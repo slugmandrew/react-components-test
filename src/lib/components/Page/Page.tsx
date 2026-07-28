@@ -1,7 +1,9 @@
 import { FC, ReactNode } from "react"
 import { Box, Stack } from "@mantine/core"
 import { useDocumentTitle } from "@mantine/hooks"
-import { FormpipeSize, PageHeader, PageHeaderProps, useGlobalStore } from "../../main"
+import { FormpipeSize } from "../../../global/types"
+import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { PageHeader, PageHeaderProps } from "../PageHeader/PageHeader"
 import classes from "./Page.module.css"
 
 export type PageProps = {
