@@ -1,6 +1,9 @@
 pool: 'Frontend' # Specified in each job, but here for informational purposes
 
-trigger: none
+trigger:
+  branches:
+    include:
+      - master
 
 variables:
   isMaster: $[eq(variables['Build.SourceBranch'], 'refs/heads/master')]
