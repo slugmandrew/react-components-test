@@ -11,6 +11,7 @@ export const Routes = {
     SideDrawerTabbed: "/playwright-showcase/side-drawer-tabbed",
     SidePanel: "/playwright-showcase/side-panel",
     // Inputs
+    DatePicker: "/playwright-showcase/date-picker",
     Input: "/playwright-showcase/input",
     Select: "/playwright-showcase/select",
     SegmentedControl: "/playwright-showcase/segmented-control",

@@ -10,6 +10,7 @@ import SidePanelPageObj from "playwright/pagemodels/SidePanelPageObj"
 import InputPageObj from "../pagemodels/InputPageObj"
 import SegmentedControlPageObj from "../pagemodels/SegmentedControlPageObj"
 import TablePageObj from "../pagemodels/TablePageObj"
+import DatePickerPageObj from "../pagemodels/DatePickerPageObj"
 
 type Fixtures = {
   /* Page Objects */
@@ -21,6 +22,7 @@ type Fixtures = {
   sideDrawerPage: SideDrawerPageObj
   sideDrawerTabbedPage: SideDrawerTabbedPageObj
   sidePanelPage: SidePanelPageObj
+  datePickerPage: DatePickerPageObj
   inputPage: InputPageObj
   segmentedControlPage: SegmentedControlPageObj
   tablePage: TablePageObj
@@ -73,6 +75,11 @@ export const test = base.extend<Fixtures>({
     const sidePanelPageObj = new SidePanelPageObj(page)
     await sidePanelPageObj.goto()
     await use(sidePanelPageObj)
+  },
+  datePickerPage: async ({ page }, use) => {
+    const datePickerPageObj = new DatePickerPageObj(page)
+    await datePickerPageObj.goto()
+    await use(datePickerPageObj)
   },
   inputPage: async ({ page }, use) => {
     const inputPageObj = new InputPageObj(page)

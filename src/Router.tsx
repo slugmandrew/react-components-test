@@ -14,6 +14,7 @@ import { SideDrawerTabbedPage } from "./pages/showcase/SideDrawerTabbedPage"
 import { SidePanelPage } from "./pages/showcase/SidePanelPage"
 import { InputPage } from "./pages/showcase/InputPage"
 import { SegmentedControlPage } from "./pages/showcase/SegmentedControlPage"
+import { DatePickerPage } from "./pages/showcase/DatePickerPage"
 
 export const Router: FC = () => {
   return (
@@ -29,6 +30,7 @@ export const Router: FC = () => {
       <Route path={Routes.PlaywrightShowcase.SideDrawerTabbed} component={SideDrawerTabbedPage} />
       <Route path={Routes.PlaywrightShowcase.SidePanel} component={SidePanelPage} />
       {/* Inputs */}
+      <Route path={Routes.PlaywrightShowcase.DatePicker} component={DatePickerPage} />
       <Route path={Routes.PlaywrightShowcase.Input} component={InputPage} />
       <Route path={Routes.PlaywrightShowcase.Select} component={SelectPage} />
       <Route path={Routes.PlaywrightShowcase.MultiSelect} component={MultiSelectPage} />
