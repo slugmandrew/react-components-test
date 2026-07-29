@@ -7,6 +7,7 @@ export default class TablePageObj extends BasePageObj {
   readonly EmptyTable: TableObj
   readonly SortableTable: TableObj
   readonly SelectableTable: TableObj
+  readonly SecondarySelectableTable: TableObj
   readonly PaginatedTable: TableObj
 
   constructor(page: Page) {
@@ -14,7 +15,9 @@ export default class TablePageObj extends BasePageObj {
     this.BasicTable = new TableObj(this.getShowcaseSection("Basic table"))
     this.EmptyTable = new TableObj(this.getShowcaseSection("Empty table"))
     this.SortableTable = new TableObj(this.getShowcaseSection("Sortable table"))
-    this.SelectableTable = new TableObj(this.getShowcaseSection("Selectable table"))
+    const selectableTableSection = this.getShowcaseSection("Selectable table")
+    this.SelectableTable = new TableObj(selectableTableSection)
+    this.SecondarySelectableTable = new TableObj(selectableTableSection, 1)
     this.PaginatedTable = new TableObj(this.getShowcaseSection("Paginated table"))
   }
 

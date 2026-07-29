@@ -1,10 +1,11 @@
-import { test } from "../fixtures/CustomTest"
+import { expect, test } from "../fixtures/CustomTest"
 
 test("TableObj works for basic table content", async ({ tablePage }) => {
   const table = tablePage.BasicTable
 
   await table.expectVisible()
   await table.expectHeaders("ID", "Name", "Role", "Score")
+  await expect(table.getHeader(1)).toHaveText("Name")
   await table.expectCaption("Basic people")
   await table.expectRowCount(3)
   await table.expectCellText(0, 1, "Charlie")
@@ -43,11 +44,21 @@ test("TableObj works for selectable rows", async ({ tablePage }) => {
   await table.clickRow(1)
   await table.expectSelectedRowCount(1)
   await table.getRow(1).expectSelected()
+  await table.getSelectedRow().expectColumnText(2, "Alice")
 
   await table.clickRow(2)
   await table.expectSelectedRowCount(1)
   await table.getRow(1).expectNotSelected()
   await table.getRow(2).expectSelected()
+})
+
+test("TableObj scopes selected rows to the current table", async ({ tablePage }) => {
+  const firstTable = tablePage.SelectableTable
+  const secondTable = tablePage.SecondarySelectableTable
+
+  await secondTable.clickRow(0)
+  await secondTable.getSelectedRow().expectColumnText(2, "Charlie")
+  await firstTable.getSelectedRow().expectNotVisible()
 })
 
 test("TableObj works for pagination controls", async ({ tablePage }) => {

@@ -19,6 +19,8 @@ const people: ShowcasePerson[] = [
   { id: "5", name: "Evan", role: "Engineer", score: 29 },
 ]
 
+const showcasePeople = people.slice(0, 3)
+
 const columnHelper = createColumnHelper<ShowcasePerson>()
 
 const columns = [
@@ -41,7 +43,7 @@ const SortableTable: FC = () => {
     manualSorting: false,
   }
 
-  return <Table columns={columns} data={people.slice(0, 3)} caption="Sortable people" sorting={sorting} />
+  return <Table columns={columns} data={showcasePeople} caption="Sortable people" sorting={sorting} />
 }
 
 const selectionColumn: ColumnDef<ShowcasePerson> = {
@@ -52,7 +54,11 @@ const selectionColumn: ColumnDef<ShowcasePerson> = {
   cell: ({ row }) => <Checkbox checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} />,
 }
 
-const SelectableTable: FC = () => {
+type SelectableTableProps = {
+  caption: string
+}
+
+const SelectableTable: FC<SelectableTableProps> = ({ caption }) => {
   const [rowSelectionState, setRowSelectionState] = useState<RowSelectionState>({})
 
   const selection: TableProps<ShowcasePerson>["selection"] = {
@@ -64,7 +70,7 @@ const SelectableTable: FC = () => {
     getRowId: (row) => row.id,
   }
 
-  return <Table columns={columns} data={people.slice(0, 3)} caption="Selectable people" selection={selection} />
+  return <Table columns={columns} data={showcasePeople} caption={caption} selection={selection} />
 }
 
 const PaginatedTable: FC = () => {
@@ -105,7 +111,7 @@ export const TablePage: FC = () => {
       }}>
       <Stack gap="xl">
         <TableShowcaseSection label="Basic table">
-          <Table columns={columns} data={people.slice(0, 3)} caption="Basic people" />
+          <Table columns={columns} data={showcasePeople} caption="Basic people" />
         </TableShowcaseSection>
         <TableShowcaseSection label="Empty table">
           <Table columns={columns} data={[]} caption="Empty people" />
@@ -114,7 +120,8 @@ export const TablePage: FC = () => {
           <SortableTable />
         </TableShowcaseSection>
         <TableShowcaseSection label="Selectable table">
-          <SelectableTable />
+          <SelectableTable caption="Selectable people" />
+          <SelectableTable caption="Other selectable people" />
         </TableShowcaseSection>
         <TableShowcaseSection label="Paginated table">
           <PaginatedTable />
