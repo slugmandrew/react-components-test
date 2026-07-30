@@ -1057,13 +1057,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource-variable/lexend@npm:5.0.20":
-  version: 5.0.20
-  resolution: "@fontsource-variable/lexend@npm:5.0.20"
-  checksum: 10/961f3093a78c470ab1ca0ca2fa834ba167522acce04b9e13dc95faea27183d872ecbe636e2da734565603f32fbdd2ec36b71249ac557372c8ae1b5dfcb6c616a
-  languageName: node
-  linkType: hard
-
 "@fontsource/dm-mono@npm:5.2.7":
   version: 5.2.7
   resolution: "@fontsource/dm-mono@npm:5.2.7"
@@ -1077,9 +1070,7 @@ __metadata:
   dependencies:
     "@faker-js/faker": "npm:^8.4.1"
     "@fontsource-variable/dm-sans": "npm:5.1.1"
-    "@fontsource-variable/lexend": "npm:5.0.20"
     "@fontsource/dm-mono": "npm:5.2.7"
-    "@fortawesome/fontawesome-pro": "npm:7.2.0"
     "@fortawesome/fontawesome-svg-core": "npm:7.2.0"
     "@fortawesome/react-fontawesome": "npm:3.3.1"
     "@fortawesome/sharp-regular-svg-icons": "npm:7.2.0"
@@ -1138,6 +1129,9 @@ __metadata:
     react: 19.2.7
     react-dom: 19.2.7
     zustand: 5.0.14
+  peerDependenciesMeta:
+    "@playwright/test":
+      optional: true
   languageName: unknown
   linkType: soft
 
@@ -1145,13 +1139,6 @@ __metadata:
   version: 7.2.0
   resolution: "@fortawesome/fontawesome-common-types@npm:7.2.0"
   checksum: 10/db10ca0b4ceed3226a477a7d424ae1ccb2d65cf0dd868bdc767978a6234b2d30b85197b1f4665e8b6333bdc05a204ed6d154844261e071679c5af6b1d2ebbf06
-  languageName: node
-  linkType: hard
-
-"@fortawesome/fontawesome-pro@npm:7.2.0":
-  version: 7.2.0
-  resolution: "@fortawesome/fontawesome-pro@npm:7.2.0"
-  checksum: 10/b60c1259bee08d1ac00edd834fcf684bdde2384ace780a6966e5e81bed144f18c387287bd17e48358b424bfcc847b86335d20e79a0b8ec94beb6bdaccd0fe504
   languageName: node
   linkType: hard
 
