@@ -2,6 +2,8 @@ import { expect, Locator, Page } from "@playwright/test"
 import { Container, WrappedLocator } from "./WrappedLocator"
 import { HasValidation } from "./HasValidation"
 
+type CalendarDirection = "next" | "previous"
+
 /**
  * Page Object Model for Mantine DatePickerInput controls.
  */
@@ -21,7 +23,7 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
   hover: Locator["hover"]
 
   private constructor(page: Page, input: Locator) {
-    const root = input.locator("xpath=ancestor::*[contains(@class,'mantine-DatePickerInput-root')][1]")
+    const root = DatePickerObj.getRootLocator(input)
     super(root, "DatePicker")
 
     this.page = page
@@ -104,6 +106,53 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
 
     const dropdown = await this.getDropdown()
     await dropdown.getByRole("button", { name: dateLabel, exact: true }).click()
+  }
+
+  /**
+   * Sets the time on a DateTimePicker by its HH:mm value.
+   * The date picker must be a DateTimePicker and a date must already be selected.
+   */
+  async setTime(time: string): Promise<void> {
+    const match = /^(\d{2}):(\d{2})$/.exec(time.trim())
+    if (!match) {
+      throw new Error(`${this.name} time must use HH:mm format`)
+    }
+
+    await this.open()
+
+    const dropdown = await this.getDropdown()
+    const timeInputs = dropdown.locator("input:not([type='hidden'])")
+    await expect(timeInputs.nth(1), `${this.name} should contain hour and minute inputs`).toBeVisible()
+    await timeInputs.nth(0).fill(match[1])
+    await timeInputs.nth(1).fill(match[2])
+  }
+
+  /**
+   * Moves the visible calendar forward by one month.
+   */
+  async goToNextMonth(): Promise<void> {
+    await this.navigateMonths("next")
+  }
+
+  /**
+   * Moves the visible calendar backward by one month.
+   */
+  async goToPreviousMonth(): Promise<void> {
+    await this.navigateMonths("previous")
+  }
+
+  /**
+   * Moves the visible calendar forward by one year.
+   */
+  async goToNextYear(): Promise<void> {
+    await this.navigateMonths("next", 12)
+  }
+
+  /**
+   * Moves the visible calendar backward by one year.
+   */
+  async goToPreviousYear(): Promise<void> {
+    await this.navigateMonths("previous", 12)
   }
 
   /**
@@ -244,12 +293,29 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
 
     if (inputId) {
       this.inputLocator = this.page.locator(`[id="${DatePickerObj.escapeCssString(inputId)}"]`)
-      this.rootLocator = this.inputLocator.locator("xpath=ancestor::*[contains(@class,'mantine-DatePickerInput-root')][1]")
+      this.rootLocator = DatePickerObj.getRootLocator(this.inputLocator)
       this.hiddenInputLocator = this.rootLocator.locator("xpath=following-sibling::input[@type='hidden'][1]")
       this.clearButtonLocator = this.rootLocator.locator(".mantine-InputClearButton-root")
     }
 
     this.stableLocatorsResolved = true
+  }
+
+  private async navigateMonths(direction: CalendarDirection, months = 1): Promise<void> {
+    await this.open()
+
+    const dropdown = await this.getDropdown()
+    const control = dropdown.locator(`[data-month-level] [data-direction="${direction}"]`).first()
+
+    await expect(control, `${this.name} should show a ${direction} month control`).toBeVisible()
+
+    for (let index = 0; index < months; index += 1) {
+      await control.click()
+    }
+  }
+
+  private static getRootLocator(input: Locator): Locator {
+    return input.locator("xpath=ancestor::*[contains(@class,'mantine-DatePickerInput-root') or contains(@class,'mantine-DateTimePicker-root')][1]")
   }
 
   private static escapeCssString(value: string): string {
