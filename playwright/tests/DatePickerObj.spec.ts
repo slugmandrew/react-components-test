@@ -62,8 +62,8 @@ test("DatePickerObj can set time on a DateTimePicker", async ({ datePickerPage }
   const datePicker = datePickerPage.DateTimePicker
 
   await datePicker.selectDate("25 December 2025")
-  await datePicker.setTime("14:30")
-  await datePicker.expectValue("25/12/2025 14:30")
+  await datePicker.setTime("12:47:15")
+  await datePicker.expectValue("25/12/2025 12:47:15")
 })
 
 test("DatePickerObj shows validation error", async ({ datePickerPage }) => {

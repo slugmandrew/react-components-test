@@ -109,22 +109,25 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
   }
 
   /**
-   * Sets the time on a DateTimePicker by its HH:mm value.
+   * Sets the time on a DateTimePicker by its HH:mm:ss value.
    * The date picker must be a DateTimePicker and a date must already be selected.
    */
   async setTime(time: string): Promise<void> {
-    const match = /^(\d{2}):(\d{2})$/.exec(time.trim())
-    if (!match) {
-      throw new Error(`${this.name} time must use HH:mm format`)
-    }
+    const [hours, minutes, seconds] = time.split(":")
 
     await this.open()
 
     const dropdown = await this.getDropdown()
-    const timeInputs = dropdown.locator("input:not([type='hidden'])")
-    await expect(timeInputs.nth(1), `${this.name} should contain hour and minute inputs`).toBeVisible()
-    await timeInputs.nth(0).fill(match[1])
-    await timeInputs.nth(1).fill(match[2])
+    await expect(dropdown, `${this.name} dropdown`).toBeVisible()
+
+    const timeInputs = dropdown.getByRole("spinbutton")
+    const hourInput = timeInputs.nth(0)
+    const minInput = timeInputs.nth(1)
+    const secInput = timeInputs.nth(2)
+
+    await hourInput.fill(hours)
+    await minInput.fill(minutes)
+    await secInput.fill(seconds)
   }
 
   /**

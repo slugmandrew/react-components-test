@@ -26,7 +26,7 @@ export const DatePickerPage: FC = () => {
         clearable
         error={validatedDate === unavailableDate ? "Date is unavailable" : null}
       />
-      <DateTimePicker label="Date Time Picker" defaultValue={`${defaultDate} 09:00`} />
+      <DateTimePicker label="Date Time Picker" defaultValue={`${defaultDate} 09:00`} withSeconds />
       <DatePickerInput label="Disabled Date Picker" value={unavailableDate} disabled />
     </Page>
   )
