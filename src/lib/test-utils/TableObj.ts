@@ -1,13 +1,14 @@
-import { expect, Locator } from "@playwright/test"
+import { expect, Locator, Page } from "@playwright/test"
 import { Container, WrappedLocator } from "./WrappedLocator"
+import { PanelObj } from "../testing"
 
 export class TableObj extends WrappedLocator {
-  private readonly container: Container
+  private readonly container: Page
   private readonly containerRoot: Locator
   private readonly tableHead: Locator
   private readonly tableBody: Locator
 
-  constructor(container: Container, index = 0) {
+  constructor(container: Page, index = 0) {
     super(container.getByRole("table").nth(index), "Table")
     this.container = container
     this.containerRoot = TableObj.isLocator(container) ? container : container.locator("body")
@@ -16,11 +17,15 @@ export class TableObj extends WrappedLocator {
   }
 
   getRow = (index: number): RowObj => {
-    return new RowObj(this.tableBody.getByRole("row").nth(index), "Table Row")
+    return new RowObj(this.container, this.tableBody.getByRole("row").nth(index), "Table Row")
   }
 
   getSelectedRow = (index = 0): RowObj => {
-    return new RowObj(this.tableBody.locator("tr[data-selected='true']").nth(index), "Selected Table Row")
+    return new RowObj(this.container, this.tableBody.locator("tr[data-selected='true']").nth(index), "Selected Table Row")
+  }
+
+  getRowCount = (): Promise<number> => {
+    return this.tableBody.getByRole("row").count()
   }
 
   getHeader = (index: number): Locator => {
@@ -29,6 +34,10 @@ export class TableObj extends WrappedLocator {
 
   getHeaderByText = (text: string): Locator => {
     return this.tableHead.getByRole("columnheader").filter({ hasText: new RegExp(`^\\s*${TableObj.escapeRegex(text)}\\s*$`) })
+  }
+
+  getHeaderCount = (): Promise<number> => {
+    return this.tableHead.getByRole("columnheader").count()
   }
 
   getRows = (): Locator => {
@@ -109,7 +118,7 @@ export class TableObj extends WrappedLocator {
   }
 }
 
-export class RowObj extends WrappedLocator {
+export class RowObj extends PanelObj {
   getColumn = (index: number): Locator => {
     return this.root.getByRole("cell").nth(index)
   }

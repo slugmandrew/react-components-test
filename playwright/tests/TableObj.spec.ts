@@ -5,6 +5,7 @@ test("TableObj works for basic table content", async ({ tablePage }) => {
 
   await table.expectVisible()
   await table.expectHeaders("ID", "Name", "Role", "Score")
+  expect(await table.getHeaderCount()).toBe(4)
   await expect(table.getHeader(1)).toHaveText("Name")
   await table.expectCaption("Basic people")
   await table.expectRowCount(3)

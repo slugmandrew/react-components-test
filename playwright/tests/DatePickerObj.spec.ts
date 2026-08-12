@@ -38,6 +38,34 @@ test("DatePickerObj can be opened and closed", async ({ datePickerPage }) => {
   await datePicker.expectClosed()
 })
 
+test("DatePickerObj can navigate between months and years", async ({ datePickerPage }) => {
+  const datePicker = datePickerPage.DatePickerByLabel
+
+  await datePicker.goToNextMonth()
+  await datePicker.selectDate("15 January 2026")
+  await datePicker.expectValue("January 15, 2026")
+
+  await datePicker.goToPreviousMonth()
+  await datePicker.selectDate("20 December 2025")
+  await datePicker.expectValue("December 20, 2025")
+
+  await datePicker.goToNextYear()
+  await datePicker.selectDate("20 December 2026")
+  await datePicker.expectValue("December 20, 2026")
+
+  await datePicker.goToPreviousYear()
+  await datePicker.selectDate("20 December 2025")
+  await datePicker.expectValue("December 20, 2025")
+})
+
+test("DatePickerObj can set time on a DateTimePicker", async ({ datePickerPage }) => {
+  const datePicker = datePickerPage.DateTimePicker
+
+  await datePicker.selectDate("25 December 2025")
+  await datePicker.setTime("12:47:15")
+  await datePicker.expectValue("25/12/2025 12:47:15")
+})
+
 test("DatePickerObj shows validation error", async ({ datePickerPage }) => {
   const datePicker = datePickerPage.DatePickerWithValidation
 
