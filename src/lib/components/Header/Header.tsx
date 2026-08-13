@@ -10,8 +10,8 @@ import { wrapNodeList } from "../../../utils/nodes"
  * @param LinkComponent - component to be used for logo link
  * @param linkPropName - "path" prop name of passed Link component (e.g. Next.js' Link uses "href")
  * @param logoLinkPath - route path that should be navigated to on logo click
- * @param logoLightModeSrc - application logo component to be displayed right of Formpipe "crest" logo in "light mode"
- * @param logoDarkModeSrc - application logo component to be displayed right of Formpipe "crest" logo in "dark mode"
+ * @param logoLightModeSrc - customer logo image to replace the default branding in light mode
+ * @param logoDarkModeSrc - customer logo image to replace the default branding in dark mode
  * @param title - a fallback component to display in place of application logo if not provided
  * @param rightSection - optional component to be rendered on the right hand side of the header
  * @param leftSection - optional component to be rendered on the left hand side of the header, right of logo & title
@@ -37,11 +37,9 @@ export type HeaderProps<T> = {
  * Sidebar for details).
  *
  * It is expected that the consuming application will pass both light and dark mode logo sources. These sources *ideally*
- * should be .svg format - all sizing and positioning is then handled by the Header component. If either, or both, logo
- * sources are **not** used, a "title" component can be passed instead as a fallback. Logo sources will take
- * precedence if a combination of options are passed (i.e. a light logo source is passed, no dark logo source, and
- * a title component - this would result in the light logo source being rendered in light mode and the title
- * fallback component being rendered in dark mode).
+ * should be .svg format - all sizing and positioning is then handled by the Header component. A supplied logo replaces
+ * the complete default crest-and-title branding for its color mode. If a source is omitted or cannot be loaded, the
+ * default crest and optional title are rendered as a fallback for that color mode.
  */
 export const Header = <T,>({
   logoLightModeSrc,

@@ -20,7 +20,7 @@ const meta = {
   argTypes: {
     logoLightModeSrc: {
       control: { type: "select" },
-      description: 'Logo image to be displayed right of Formpipe "crest" logo in light mode',
+      description: "Customer logo image that replaces the default branding in light mode",
       options: ["None", "DMLightModeLogo", "PortalLightModeLogo"],
       mapping: {
         None: undefined,
@@ -34,7 +34,7 @@ const meta = {
     },
     logoDarkModeSrc: {
       control: { type: "select" },
-      description: 'Logo image to be displayed right of Formpipe "crest" logo in dark mode',
+      description: "Customer logo image that replaces the default branding in dark mode",
       options: ["None", "DMDarkModeLogo"],
       mapping: {
         None: undefined,
