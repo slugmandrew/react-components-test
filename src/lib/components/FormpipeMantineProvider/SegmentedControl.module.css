@@ -6,6 +6,8 @@
   padding: 0;
   /* Gap between buttons*/
   gap: 1rem;
+  /* Stop radius cutting things off */
+  border-radius: 0;
 }
 
 .label {
@@ -13,6 +15,7 @@
 
   /* Unselected buttons appear the same as outline buttons */
   border: 1px solid var(--surface-color) !important;
+  border-radius: var(--mantine-radius-sm) !important;
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
 
   &[data-active="true"] {
@@ -37,6 +40,8 @@
 }
 
 .indicator {
+  border-radius: var(--mantine-radius-sm) !important;
+
   /* Selected button is the standard solid purple */
   background-color: var(--surface-color) !important;
 

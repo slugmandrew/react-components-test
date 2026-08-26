@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@mantine/core"
+import { SegmentedControl, Stack, Tooltip, Text } from "@mantine/core"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, waitFor, within } from "storybook/test"
 
@@ -46,11 +46,11 @@ export const FullWidth: Story = {
   },
 }
 
- export const Disabled: Story = {
-   args: {
-     disabled: true,
-   },
- }
+export const Disabled: Story = {
+  args: {
+    disabled: true,
+  },
+}
 
 export const PartlyDisabled: Story = {
   args: {
@@ -101,5 +101,46 @@ export const ExtraLarge: Story = {
   args: {
     data: ["One", "Two", "Three"],
     size: "xl",
+  },
+}
+
+export const MultiLine: Story = {
+  args: {
+    orientation: "vertical",
+    data: [
+      {
+        value: "None",
+        label: (
+          <Stack gap={0} w={"100%"}>
+            <Text fw={700} size={"lg"}>
+              None
+            </Text>
+            <Text size={"sm"}>Documents will be kept indefinitely</Text>
+          </Stack>
+        ),
+      },
+      {
+        value: "DOCUMENT_DEFINITION_WIDE",
+        label: (
+          <Stack gap={0} w={"100%"}>
+            <Text fw={700} size={"lg"}>
+              Fixed Time Period
+            </Text>
+            <Text size={"sm"}>Deleted after a specified period of time</Text>
+          </Stack>
+        ),
+      },
+      {
+        value: "DOCUMENT_SPECIFIC",
+        label: (
+          <Stack gap={0}>
+            <Text fw={700} size={"lg"}>
+              Per-document
+            </Text>
+            <Text size={"sm"}>Deleted on a specific date, which is stored in a date key</Text>
+          </Stack>
+        ),
+      },
+    ],
   },
 }
