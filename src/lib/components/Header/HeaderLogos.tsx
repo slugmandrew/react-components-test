@@ -37,7 +37,7 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkMod
         <Image p={"sm"} src={activeLogoSrc} h={50} w={"auto"} fit={"contain"} alt={logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
       ) : (
         <>
-          <Image p={"sm"} src={isLightMode ? LasernetLogoLightMode : LasernetLogoDarkMode} h={50} w={"auto"} fit={"contain"} alt="Formpipe crest logo" />
+          <Image p={"sm"} src={isLightMode ? LasernetLogoLightMode : LasernetLogoDarkMode} h={50} w={"auto"} fit={"contain"} alt="Lasernet logo" />
           {title}
         </>
       )}
