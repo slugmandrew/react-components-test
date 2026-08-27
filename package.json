@@ -1,6 +1,6 @@
 {
   "name": "@formpipe/react-components",
-  "version": "0.103.0",
+  "version": "0.104.0",
   "publishConfig": {
     "registry": "https://pkgs.dev.azure.com/LasernetGroup/_packaging/frontend-libraries/npm/registry/"
   },
