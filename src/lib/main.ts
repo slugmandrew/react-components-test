@@ -19,7 +19,7 @@ export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeTog
 export { ConfirmationModal } from "./components/ConfirmationModal/ConfirmationModal"
 export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"
 export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/FormpipeMantineProvider"
-export { Header, type HeaderProps } from "./components/Header/Header"
+export { Header, type CustomLogoConfig, type HeaderProps } from "./components/Header/Header"
 export { Icon, type IconProps } from "./components/Icon/Icon"
 export { IconStack, type IconStackProps } from "./components/IconStack/IconStack"
 export { InfoCard, type InfoCardProps } from "./components/InfoCard/InfoCard"

@@ -1,40 +1,50 @@
 "use client"
 
-import { FC, ReactNode } from "react"
+import { FC, ReactNode, useState } from "react"
 import { Group, Image, useComputedColorScheme } from "@mantine/core"
 import LasernetLogoLightMode from "../../../public/lasernet-logo-symbol-red.svg"
 import LasernetLogoDarkMode from "../../../public/lasernet-logo-symbol-white.svg"
 import { useIsMobile } from "../../hooks/useIsMobile"
 
 /**
- * Header Logos props
- * @param logoLightModeSrc - application logo component to be displayed right of Formpipe "crest" logo in "light mode"
- * @param logoDarkModeSrc - application logo component to be displayed right of Formpipe "crest" logo in "dark mode"
- * @param title - a fallback component to display in place of application logo if not provided
+ * CustomLogoConfig
+ * @param logoLightModeSrc - customer logo image to replace the default branding in light mode
+ * @param logoDarkModeSrc - customer logo image to replace the default branding in dark mode
  * @param logoAlt - alt text for the application logo (accessibility)
  */
-export type HeaderLogoProps = {
-  logoLightModeSrc?: string
-  logoDarkModeSrc?: string
-  title?: ReactNode
-  logoAlt?: string
+export type CustomLogoConfig = {
+  logoLightModeSrc: string
+  logoDarkModeSrc: string
+  logoAlt: string
 }
 
 /**
- * Header Logos component that is used for rendering the Formpipe "crest" logo and either passed application logo
- * or passed title component
+ * Header branding is either a complete custom-logo configuration or the default Lasernet logo with a product title.
  */
-export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkModeSrc, title, logoAlt }) => {
+export type HeaderLogoProps = { customConfig: CustomLogoConfig; title?: never } | { customConfig?: never; title: ReactNode }
+
+/**
+ * Renders custom branding for the active color mode, or the default Lasernet crest and product title.
+ * A custom logo that fails to load falls back to the Lasernet crest.
+ */
+export const HeaderLogos: FC<HeaderLogoProps> = ({ customConfig, title }) => {
   const colorScheme = useComputedColorScheme()
   const isLightMode = colorScheme === "light"
-  const isDarkMode = !isLightMode
   const isMobile = useIsMobile()
+  const activeLogoSrc = customConfig && (isLightMode ? customConfig.logoLightModeSrc : customConfig.logoDarkModeSrc)
+  const [failedLogoSrc, setFailedLogoSrc] = useState<string>()
+  const showCustomerLogo = customConfig !== undefined && activeLogoSrc !== failedLogoSrc
 
   return (
     <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }}>
-      <Image p={"sm"} src={isDarkMode ? LasernetLogoDarkMode : LasernetLogoLightMode} h={50} w={"auto"} fit={"contain"} alt="Formpipe crest logo" />
-      {logoLightModeSrc && isLightMode ? <Image p={0} src={logoLightModeSrc} fit={"contain"} h={18} w={"auto"} alt={logoAlt} /> : isLightMode && title}
-      {logoDarkModeSrc && isDarkMode ? <Image p={0} src={logoDarkModeSrc} fit={"contain"} h={18} w={"auto"} alt={logoAlt} /> : isDarkMode && title}
+      {showCustomerLogo && customConfig ? (
+        <Image p={"sm"} src={activeLogoSrc} h={50} w={"auto"} fit={"contain"} alt={customConfig.logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
+      ) : (
+        <>
+          <Image p={"sm"} src={isLightMode ? LasernetLogoLightMode : LasernetLogoDarkMode} h={50} w={"auto"} fit={"contain"} alt="Lasernet logo" />
+          {title}
+        </>
+      )}
     </Group>
   )
 }

@@ -10,38 +10,21 @@ const meta = {
   title: "Formpipe/Header",
   component: Header,
   args: {
-    logoLightModeSrc: DMLogoLightMode,
-    logoDarkModeSrc: DMLogoDarkMode,
+    customConfig: {
+      logoLightModeSrc: DMLogoLightMode,
+      logoDarkModeSrc: DMLogoDarkMode,
+      logoAlt: "Formpipe Logo",
+    },
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
     logoLinkPath: "/",
-    logoAlt: "Formpipe Logo",
   },
   argTypes: {
-    logoLightModeSrc: {
-      control: { type: "select" },
-      description: 'Logo image to be displayed right of Formpipe "crest" logo in light mode',
-      options: ["None", "DMLightModeLogo", "PortalLightModeLogo"],
-      mapping: {
-        None: undefined,
-        DMLightModeLogo: DMLogoLightMode,
-        PortalLightModeLogo: PortalLogoLightMode,
-      },
+    customConfig: {
+      control: "object",
+      description: "Complete light-mode, dark-mode, and accessible-label configuration for custom branding",
       table: {
-        type: { summary: "ReactNode" },
-        category: "Customisable",
-      },
-    },
-    logoDarkModeSrc: {
-      control: { type: "select" },
-      description: 'Logo image to be displayed right of Formpipe "crest" logo in dark mode',
-      options: ["None", "DMDarkModeLogo"],
-      mapping: {
-        None: undefined,
-        DMDarkModeLogo: DMLogoDarkMode,
-      },
-      table: {
-        type: { summary: "ReactNode" },
+        type: { summary: "CustomLogoConfig" },
         category: "Customisable",
       },
     },
@@ -63,12 +46,6 @@ const meta = {
     },
     logoLinkPath: {
       description: "Route path string to where logo link should navigate to",
-      table: {
-        category: "Customisable",
-      },
-    },
-    logoAlt: {
-      description: "Image alt text for the application logo (accessibility)",
       table: {
         category: "Customisable",
       },
@@ -137,12 +114,13 @@ type Story = StoryObj<typeof Header<MockLinkProps>>
  */
 export const Default: Story = {
   args: {
-    logoLightModeSrc: "PortalLightModeLogo",
-    logoDarkModeSrc: "DMDarkModeLogo",
+    customConfig: {
+      logoLightModeSrc: PortalLogoLightMode,
+      logoDarkModeSrc: DMLogoDarkMode,
+      logoAlt: "Lasernet.online Logo",
+    },
     leftSection: "MockBreadcrumbs",
     rightSection: MockHeaderActions,
-    title: "MockTitleComponent",
-    logoAlt: "Lasernet.online Logo",
   },
 }
 
@@ -151,12 +129,13 @@ export const Default: Story = {
  */
 export const WithRightSection: Story = {
   args: {
-    logoLightModeSrc: "DMLightModeLogo",
-    logoDarkModeSrc: "DMDarkModeLogo",
+    customConfig: {
+      logoLightModeSrc: DMLogoLightMode,
+      logoDarkModeSrc: DMLogoDarkMode,
+      logoAlt: "Keep Logo",
+    },
     leftSection: "None",
     rightSection: MockHeaderActions,
-    title: "None",
-    logoAlt: "Keep Logo",
   },
 }
 
@@ -165,11 +144,12 @@ export const WithRightSection: Story = {
  */
 export const WithLeftSection: Story = {
   args: {
-    logoLightModeSrc: "DMLightModeLogo",
-    logoDarkModeSrc: "DMDarkModeLogo",
+    customConfig: {
+      logoLightModeSrc: DMLogoLightMode,
+      logoDarkModeSrc: DMLogoDarkMode,
+      logoAlt: "Keep Logo",
+    },
     leftSection: "MockBreadcrumbs",
-    title: "None",
-    logoAlt: "Keep Logo",
   },
 }
 
@@ -178,11 +158,9 @@ export const WithLeftSection: Story = {
  */
 export const FallbackTitleComponent: Story = {
   args: {
-    logoLightModeSrc: "None",
-    logoDarkModeSrc: "None",
+    customConfig: undefined,
     leftSection: "MockBreadcrumbs",
     rightSection: MockHeaderActions,
     title: "MockTitleComponent",
-    logoAlt: "Fallback Title Logo",
   },
 }
