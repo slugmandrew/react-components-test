@@ -7,34 +7,38 @@ import LasernetLogoDarkMode from "../../../public/lasernet-logo-symbol-white.svg
 import { useIsMobile } from "../../hooks/useIsMobile"
 
 /**
- * Header Logos props
+ * CustomLogoConfig
  * @param logoLightModeSrc - customer logo image to replace the default branding in light mode
  * @param logoDarkModeSrc - customer logo image to replace the default branding in dark mode
- * @param title - a fallback component to display in place of application logo if not provided
  * @param logoAlt - alt text for the application logo (accessibility)
  */
-export type HeaderLogoProps = {
-  logoLightModeSrc?: string
-  logoDarkModeSrc?: string
-  title?: ReactNode
-  logoAlt?: string
+export type CustomLogoConfig = {
+  logoLightModeSrc: string
+  logoDarkModeSrc: string
+  logoAlt: string
 }
 
 /**
- * Renders a customer logo for the active color mode, falling back to the default crest and title.
+ * Header branding is either a complete custom-logo configuration or the default Lasernet logo with a product title.
  */
-export const HeaderLogos: FC<HeaderLogoProps> = ({ logoLightModeSrc, logoDarkModeSrc, title, logoAlt }) => {
+export type HeaderLogoProps = { customConfig: CustomLogoConfig; title?: never } | { customConfig?: never; title: ReactNode }
+
+/**
+ * Renders custom branding for the active color mode, or the default Lasernet crest and product title.
+ * A custom logo that fails to load falls back to the Lasernet crest.
+ */
+export const HeaderLogos: FC<HeaderLogoProps> = ({ customConfig, title }) => {
   const colorScheme = useComputedColorScheme()
   const isLightMode = colorScheme === "light"
   const isMobile = useIsMobile()
-  const activeLogoSrc = isLightMode ? logoLightModeSrc : logoDarkModeSrc
+  const activeLogoSrc = customConfig && (isLightMode ? customConfig.logoLightModeSrc : customConfig.logoDarkModeSrc)
   const [failedLogoSrc, setFailedLogoSrc] = useState<string>()
-  const showCustomerLogo = activeLogoSrc && activeLogoSrc !== failedLogoSrc
+  const showCustomerLogo = customConfig !== undefined && activeLogoSrc !== failedLogoSrc
 
   return (
     <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }}>
-      {showCustomerLogo ? (
-        <Image p={"sm"} src={activeLogoSrc} h={50} w={"auto"} fit={"contain"} alt={logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
+      {showCustomerLogo && customConfig ? (
+        <Image p={"sm"} src={activeLogoSrc} h={50} w={"auto"} fit={"contain"} alt={customConfig.logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
       ) : (
         <>
           <Image p={"sm"} src={isLightMode ? LasernetLogoLightMode : LasernetLogoDarkMode} h={50} w={"auto"} fit={"contain"} alt="Lasernet logo" />

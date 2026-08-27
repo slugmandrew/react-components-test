@@ -386,8 +386,11 @@ const meta = {
             LinkComponent={MockLink}
             linkPropName={mockLinkPropName}
             logoLinkPath={"/home"}
-            logoLightModeSrc={MockLogoLightMode}
-            logoDarkModeSrc={MockLogoDarkMode}
+            customConfig={{
+              logoLightModeSrc: MockLogoLightMode,
+              logoDarkModeSrc: MockLogoDarkMode,
+              logoAlt: "Formpipe logo",
+            }}
             rightSection={MockHeaderSignIn}
             showHamburger={false}
           />
