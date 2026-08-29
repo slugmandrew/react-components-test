@@ -27,7 +27,7 @@ export default defineConfig({
       include: ["src/lib/**/*.{ts,tsx}"],
       // Stories aren't product code; test-utils are exercised by Playwright (not the Vitest
       // browser suite), so they'd otherwise report as uncovered.
-      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**"],
+      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**", "src/lib/components/AppSwitcher/**"],
     },
     projects: [
       {

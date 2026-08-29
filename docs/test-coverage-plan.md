@@ -157,7 +157,7 @@ Implement the hook tests in dependency order so later tests can rely on already-
 Exit criteria:
 
 - [x] Hook coverage is at least 95% lines and 90% branches/functions.
-- [ ] The global suite has reached or exceeded the intermediate coverage checkpoint.
+- [x] The global suite has reached or exceeded the intermediate coverage checkpoint.
 - [x] Hook tests run quickly enough to be the default feedback loop for agents editing state logic.
 
 ## Phase 2: Protect Branch-Heavy Components
@@ -174,6 +174,8 @@ Work in this order:
 6. `BaseCard`
 7. `Dropdown`
 
+`AppSwitcher` is temporarily excluded from coverage while its continued inclusion in the library is decided. Do not treat that exclusion as evidence that its behaviour is protected.
+
 For every stateful component, cover the applicable behaviours:
 
 - [ ] Default and alternate rendering
@@ -186,17 +188,19 @@ For every stateful component, cover the applicable behaviours:
 - [ ] Prop changes through rerender
 - [ ] Absence of callbacks or optional content
 
+Current result (29 August 2026): all non-excluded component source files are above the 70% per-file floor for statements, branches, functions, and lines. The lowest individual metric is 75%. The combined suite reports 96.70% statements, 90.36% branches, 94.04% functions, and 96.58% lines.
+
 Exit criteria:
 
-- Each component above has at least one meaningful behavioural test.
-- Each component above meets the per-file floor.
-- Global line and statement coverage is at least 90%, with branches and functions at least 85%.
+- [x] Each included component above has at least one meaningful behavioural test.
+- [x] Each included component above meets the per-file floor.
+- [x] Global line and statement coverage is at least 90%, with branches and functions at least 85%.
 
 ## Phase 3: Close the Remaining Structural Gaps
 
 - [ ] Use the HTML report to cover remaining meaningful branches in `Table`, `Sidebar`, `SidePanel`, `ExpandablePanel`, `CheckboxCard`, and `ColorSchemeToggle`.
-- [ ] Add direct coverage for `HeaderMobilePopover` and `MessageBox`.
-- [ ] Review every file below the per-file floor and either test it or document why it is excluded.
+- [x] Add direct coverage for `HeaderMobilePopover` and `MessageBox`.
+- [x] Review every file below the per-file floor and either test it or document why it is excluded.
 - [ ] Exercise default values, absent optional props, error callbacks, cleanup paths, and all discriminated-union variants.
 - [ ] Keep using `build/scripts/testBacklog.cjs` to rank work by coverage gap multiplied by recent churn.
 

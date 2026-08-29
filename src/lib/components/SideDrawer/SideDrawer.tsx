@@ -131,7 +131,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
 }
 
 // Shift focus to close button when drawer opens to improve accessibility and logical focus order
-function focusCloseButton(ref: RefObject<HTMLButtonElement>) {
+function focusCloseButton(ref: RefObject<HTMLButtonElement | null>) {
   if (!ref.current) {
     return
   }

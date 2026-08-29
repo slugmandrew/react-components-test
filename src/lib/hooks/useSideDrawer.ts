@@ -9,7 +9,7 @@ import { useFocusReturn } from "@mantine/hooks"
  * Usage: `const { opened, toggle, close } = useSideDrawer("my-drawer", "right")`
  *
  * @param name The name of the side panel.
- * @param region The region of the side panel. Can be "header", "left", or "right".
+ * @param region The region of the side panel. Can be "top", "left", or "right".
  */
 export const useSideDrawer = (name: string, region: SideDrawerLocation) => {
   const store = useGlobalStore()

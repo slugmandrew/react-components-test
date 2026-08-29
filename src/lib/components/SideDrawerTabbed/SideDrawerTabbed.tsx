@@ -198,6 +198,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                 </Paper>
                 {/* Floating Button */}
                 <ThemeIcon
+                  role="button"
+                  aria-label="Expand document preview panel"
+                  tabIndex={0}
                   style={{
                     visibility: isButtonVisible ? "visible" : "hidden",
                     // position based on readiness and panel expansion
@@ -211,10 +214,16 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                   radius="xl"
                   size="lg"
                   onClick={expand}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      expand()
+                    }
+                  }}
                   className={classes.floatingButton}
                   mod={{ expanded }}>
                   <Tooltip label={"Expand"}>
-                    <Icon name={"arrow-left-from-line"} aria-label={"Expand document preview panel"} />
+                    <Icon name={"arrow-left-from-line"} />
                   </Tooltip>
                 </ThemeIcon>
               </>
