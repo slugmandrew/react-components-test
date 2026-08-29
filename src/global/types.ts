@@ -96,7 +96,7 @@ export type FormpipeInputVariant = "default" | "outline" | "filled" | "unstyled"
  */
 export type FormpipeNotification = {
   id: string
-  title: string
+  title?: string
   message: string | string[]
   variant: FormpipeNotificationVariant
   loading?: boolean

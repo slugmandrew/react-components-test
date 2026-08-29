@@ -8,13 +8,13 @@ import { InfoModal } from "components/InfoModal/InfoModal"
  *
  * This could be replaced eventually with Mantine's modal manager, but will improve confirms for now.
  */
-export function useConfirmModal(): { confirm: (message: string, action: () => void, customCancel: () => void) => void; confirmModal: ReactNode } {
+export function useConfirmModal(): { confirm: (message: string, action: () => void, customCancel?: () => void) => void; confirmModal: ReactNode } {
   const [message, setMessage] = useState<string>()
   const [action, setAction] = useState<() => void>()
   const [customCancel, setCustomCancel] = useState<() => void>()
 
   const confirm = useCallback(
-    (message: string, action: () => void, customCancel: () => void) => {
+    (message: string, action: () => void, customCancel?: () => void) => {
       setMessage(message)
       setAction(() => action)
       setCustomCancel(() => customCancel)

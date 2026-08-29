@@ -2,6 +2,8 @@
 
 This repository uses multiple feedback loops because the published component code and the exported testing helpers are both first-class products.
 
+The staged work to raise coverage and regression confidence is tracked in [Test Coverage and Confidence Plan](./test-coverage-plan.md).
+
 ## Testing Layers
 
 ### Vitest
