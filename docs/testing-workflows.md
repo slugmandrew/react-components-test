@@ -36,7 +36,8 @@ Coverage is available in three deliberately different views:
 
 - `yarn test:coverage:components` measures component source reached by the direct tests and writes to `coverage-components`.
 - `yarn test:coverage:storybook` measures the same component source reached through stories in Chromium and writes to `coverage-storybook`.
-- `yarn test:coverage` runs both Vitest projects and writes the combined report to `coverage`; this remains the report consumed by CI and the coverage-site tooling.
+- `yarn test:coverage` runs both Vitest projects and writes the combined diagnostic report to `coverage`.
+- `yarn test:coverage:publish` produces both the combined report and the direct component report. CI publishes `coverage-components` as the headline report while retaining the combined report as the whole-library input to the test backlog.
 
 The isolated reports use the same `src/lib/components` denominator, so they show the contribution and gaps of each layer without conflating them. The combined report remains useful for overall regression risk, but it should not be interpreted as proof that every covered line has a focused behavioural assertion.
 

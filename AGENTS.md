@@ -69,6 +69,7 @@ yarn test:storybook
 yarn test:coverage:components
 yarn test:coverage:storybook
 yarn test:coverage
+yarn test:coverage:publish
 yarn storybook
 yarn playwright-test
 yarn playwright-test-ui

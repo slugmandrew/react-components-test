@@ -1,4 +1,4 @@
-pool: 'Frontend' # Specified in each job, but here for informational purposes
+pool: "Frontend" # Specified in each job, but here for informational purposes
 
 trigger:
   branches:
@@ -10,7 +10,7 @@ variables:
   # PublishCodeCoverageResults@1 otherwise runs ReportGenerator on the Cobertura XML and discards our
   # custom 'reportDirectory' (coverage-tab), showing the standard report instead of our landing page.
   # Disabling autogeneration makes the task publish coverage-tab as-is.
-  disable.coverage.autogenerate: 'true'
+  disable.coverage.autogenerate: "true"
 
 stages:
   - stage: build_components_package
@@ -33,13 +33,13 @@ stages:
           # Reuse-mode (Stateful) agents can accumulate state across jobs; a quick disk report per run
           # gives ongoing visibility into headroom on the OS disk (/) and the data disk (/mnt/storage).
           - script: df -h / /mnt/storage/sdc 2>/dev/null || df -h
-            displayName: 'Report disk usage'
+            displayName: "Report disk usage"
             condition: succeededOrFailed()
             continueOnError: true
 
           - task: Cache@2
             inputs:
-              key: 'yarn | $(Agent.OS) | yarn.lock'
+              key: "yarn | $(Agent.OS) | yarn.lock"
               restoreKeys: |
                 yarn | $(Agent.OS)
                 yarn
@@ -47,37 +47,37 @@ stages:
             displayName: Cache .yarn/cache
 
           - task: UseNode@1
-            displayName: 'Use Node.js 24.x'
+            displayName: "Use Node.js 24.x"
             inputs:
-              version: '24.x'
+              version: "24.x"
 
           - script: yarn install --immutable --mode=skip-build
             env:
               FONTAWESOME_NPM_AUTH_TOKEN: $(FONTAWESOME_NPM_AUTH_TOKEN)
-            displayName: 'Install dependencies (skip build)'
+            displayName: "Install dependencies (skip build)"
 
           - script: yarn playwright install
-            displayName: 'Install playwright browsers'
+            displayName: "Install playwright browsers"
 
           # Redirect Node/Chromium/coverage temp to the data disk (Agent.TempDirectory lives under
           # /mnt/storage/sdc/_work). The browser + V8 coverage run spills ~18GB of transient data that
           # otherwise lands in /tmp on the small OS disk and fills it mid-run. timeoutInMinutes bounds
           # the step so a disk-full condition fails fast instead of hanging.
-          - script: yarn test:coverage
-            displayName: 'Run unit tests with coverage'
+          - script: yarn test:coverage:publish
+            displayName: "Run tests and direct component coverage"
             timeoutInMinutes: 15
             env:
               TMPDIR: $(Agent.TempDirectory)
               TEMP: $(Agent.TempDirectory)
               TMP: $(Agent.TempDirectory)
 
-          # Publish the raw Vitest coverage as a pipeline artifact
+          # Publish direct component coverage as the headline Vitest artifact.
           - task: PublishPipelineArtifact@1
-            displayName: 'Publish coverage'
+            displayName: "Publish coverage"
             inputs:
-              targetPath: 'coverage'
-              artifact: 'coverage'
-              publishLocation: 'pipeline'
+              targetPath: "coverage-components"
+              artifact: "coverage"
+              publishLocation: "pipeline"
             condition: succeededOrFailed()
 
           # Assemble the per-build coverage site. Frontend-only library, so no --jacoco-html
@@ -94,7 +94,7 @@ stages:
               if [ -z "$NODE" ]; then echo "No node; skipping coverage site."; exit 0; fi
               SOURCE_VERSION_MESSAGE="$(git log -1 --pretty=%s "$BUILD_SOURCEVERSION" 2>/dev/null || true)"
               "$NODE" "$(Build.SourcesDirectory)/build/scripts/buildCoverageSite.cjs" \
-                --frontend-cov "$(Build.SourcesDirectory)/coverage" \
+                --frontend-cov "$(Build.SourcesDirectory)/coverage-components" \
                 --out          "$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)" \
                 --tab-out      "$(Build.SourcesDirectory)/coverage-tab" \
                 --build-id     "$(Build.BuildId)" \
@@ -107,11 +107,13 @@ stages:
                 --repository    "$(Build.Repository.Name)" \
                 --pr-id         "$(System.PullRequest.PullRequestId)" \
                 --source-version-message "$SOURCE_VERSION_MESSAGE"
-            displayName: 'Assemble coverage site'
+            displayName: "Assemble coverage site"
             condition: succeededOrFailed()
             continueOnError: true
 
-          # Rank "what to test next" ((1 - coverage) x churn) into the build folder, so it publishes with
+          # Rank "what to test next" from the whole-library combined report rather than the component-only
+          # headline report, so hooks and other shipped lib files remain eligible for the backlog.
+          # The ranked output publishes with
           # the report and feeds the Coverage Hub's backlog panel. The ranked table is also printed to
           # this build's log for anyone to consult. See build/scripts/testBacklog.cjs.
           - script: |
@@ -123,18 +125,18 @@ stages:
                 --src src \
                 --coverage-summary "$(Build.SourcesDirectory)/coverage/coverage-summary.json" \
                 --json-out "$out/backlog.json" --top 40
-            displayName: 'Generate test backlog'
+            displayName: "Generate test backlog"
             condition: succeededOrFailed()
             continueOnError: true
 
           # Upload the site to the coverage host (nginx serves the 'reports' Azure File share),
           # making it available at https://coverage.lasernet.dev/components/<buildId>/.
           - task: AzureCLI@2
-            displayName: 'Publish coverage site to coverage.lasernet.dev'
+            displayName: "Publish coverage site to coverage.lasernet.dev"
             condition: succeededOrFailed()
             continueOnError: true
             inputs:
-              azureSubscription: 'azureserviceconnection'
+              azureSubscription: "azureserviceconnection"
               scriptType: bash
               scriptLocation: inlineScript
               inlineScript: |
@@ -163,31 +165,31 @@ stages:
 
           # Show the coverage landing page in the Azure DevOps Code Coverage tab
           - task: PublishCodeCoverageResults@1
-            displayName: 'Show coverage landing page in Code Coverage tab'
+            displayName: "Show coverage landing page in Code Coverage tab"
             condition: succeededOrFailed()
             continueOnError: true
             inputs:
-              codeCoverageTool: 'Cobertura'
-              summaryFileLocation: '$(Build.SourcesDirectory)/coverage/cobertura-coverage.xml'
-              reportDirectory: '$(Build.SourcesDirectory)/coverage-tab'
+              codeCoverageTool: "Cobertura"
+              summaryFileLocation: "$(Build.SourcesDirectory)/coverage-components/cobertura-coverage.xml"
+              reportDirectory: "$(Build.SourcesDirectory)/coverage-tab"
               failIfCoverageEmpty: false
 
           # Add the coverage summary to the Azure DevOps build summary
           - script: |
               s="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)/coverage-summary.md"
               [ -f "$s" ] && echo "##vso[task.uploadsummary]$s" || echo "no summary"
-            displayName: 'Add coverage summary to build'
+            displayName: "Add coverage summary to build"
             condition: succeededOrFailed()
             continueOnError: true
 
           # Append this build's data point to components/history.json (the Coverage Hub trend series).
           # Master only - feature/PR builds get a per-build report but must not pollute the trend.
           - task: AzureCLI@2
-            displayName: 'Append coverage history point (master only)'
+            displayName: "Append coverage history point (master only)"
             condition: and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
             continueOnError: true
             inputs:
-              azureSubscription: 'azureserviceconnection'
+              azureSubscription: "azureserviceconnection"
               scriptType: bash
               scriptLocation: inlineScript
               inlineScript: |
@@ -211,26 +213,26 @@ stages:
                 fi
 
           - script: yarn build
-            displayName: 'Build project'
+            displayName: "Build project"
 
           - script: yarn playwright-test
-            displayName: 'Run Playwright tests'
+            displayName: "Run Playwright tests"
 
           # Publish the Playwright test results
           - task: PublishTestResults@2
-            displayName: 'Publish Playwright test results'
+            displayName: "Publish Playwright test results"
             inputs:
-              testResultsFormat: 'JUnit'
+              testResultsFormat: "JUnit"
               testResultsFiles: $(System.DefaultWorkingDirectory)/test-results/results.xml
               failTaskOnFailedTests: true
-              testRunTitle: 'Playwright Tests'
+              testRunTitle: "Playwright Tests"
             condition: succeededOrFailed()
 
           # Publish the Playwright report
           - task: PublishPipelineArtifact@1
-            displayName: 'Publish Playwright report'
+            displayName: "Publish Playwright report"
             inputs:
               targetPath: $(System.DefaultWorkingDirectory)/playwright-report
               artifact: playwright-report-$(Build.BuildId)
-              publishLocation: 'pipeline'
+              publishLocation: "pipeline"
             condition: succeededOrFailed()

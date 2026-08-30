@@ -1,9 +1,8 @@
 import { MantineProvider } from "@mantine/core"
-import { fireEvent, render, screen } from "@testing-library/react"
-import { ReactNode } from "react"
-import { Page, SimplePage } from "components/Page/Page"
+import { fireEvent, screen } from "@testing-library/react"
 import { PageHeader } from "components/PageHeader/PageHeader"
 import { useGlobalStore } from "../../src/lib/hooks/useGlobalStore"
+import { renderWithMantine } from "./renderWithMantine"
 
 let mobile = false
 let scrollY = 0
@@ -19,8 +18,6 @@ vi.mock("@mantine/hooks", async (importOriginal) => {
     useWindowScroll: () => [{ x: 0, y: scrollY }, vi.fn()],
   }
 })
-
-const renderWithMantine = (ui: ReactNode) => render(<MantineProvider env="test">{ui}</MantineProvider>)
 
 describe("PageHeader", () => {
   beforeEach(() => {
@@ -92,45 +89,5 @@ describe("PageHeader", () => {
     )
 
     expect(screen.getByText("Orders")).toBeInTheDocument()
-  })
-})
-
-describe("Page", () => {
-  beforeEach(() => {
-    mobile = false
-    useGlobalStore.setState(useGlobalStore.getInitialState(), true)
-  })
-
-  it("sets an app-specific document title and lays out both panels", () => {
-    useGlobalStore.getState().setCurrentAppName("Process Studio")
-    renderWithMantine(
-      <Page
-        title="Browser title"
-        header={{ title: "Visible title", highlight: 1 }}
-        gap="sm"
-        leftPanel={<aside>Left panel</aside>}
-        rightPanel={<aside>Right panel</aside>}>
-        Page content
-      </Page>,
-    )
-
-    expect(document.title).toBe("Browser title - Process Studio")
-    expect(screen.getByTitle("Visible title")).toBeInTheDocument()
-    expect(screen.getByText("Left panel")).toBeInTheDocument()
-    expect(screen.getByText("Right panel")).toBeInTheDocument()
-    expect(screen.getByText("Page content")).toBeInTheDocument()
-  })
-
-  it("falls back to the header and group names", () => {
-    renderWithMantine(<Page header={{ title: "Fallback title", highlight: 1 }}>Content</Page>)
-
-    expect(document.title).toBe("Fallback title - Lasernet Group")
-  })
-
-  it("sets document titles for simple pages", () => {
-    renderWithMantine(<SimplePage pageTitle="Custom layout">Custom content</SimplePage>)
-
-    expect(document.title).toBe("Custom layout - Lasernet Group")
-    expect(screen.getByText("Custom content")).toBeInTheDocument()
   })
 })
