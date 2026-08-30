@@ -17,25 +17,26 @@ This repository is the shared React component foundation for Formpipe products. 
 - [src/lib/main.ts](/home/drew/projects/react-components/src/lib/main.ts): public library exports
 - [src/lib/testing.ts](/home/drew/projects/react-components/src/lib/testing.ts): public testing export surface
 - [vite.config.ts](/home/drew/projects/react-components/vite.config.ts): library build config and multi-entry packaging
+- [vitest.config.ts](/home/drew/projects/react-components/vitest.config.ts): direct unit/component and Storybook browser test projects
 - [playwright.config.ts](/home/drew/projects/react-components/playwright.config.ts): Playwright config; starts `yarn start`
-- [.storybook/test-runner.ts](/home/drew/projects/react-components/.storybook/test-runner.ts): Storybook snapshot behavior and known disabled cases
 
 ## Mental Model
 
-There are two complementary testing layers:
+There are three complementary testing layers:
 
-- Storybook validates component states, stories, and snapshots close to the component source
+- Direct component tests validate state, callbacks, rerenders, and edge cases quickly in jsdom
+- Storybook validates browser rendering, stories, and browser-specific interactions close to the component source
 - Playwright validates richer integration behavior through the sandbox app, often using exported page-object style helpers from `src/lib/test-utils`
 
-That pairing is intentional. If you change a component interaction pattern, check whether the related test utility, showcase page, and Playwright spec should move too.
+That layering is intentional. If you change a component interaction pattern, check whether its direct test, story, related test utility, showcase page, and Playwright spec should move too.
 
 ## How To Trace A Feature
 
 For a component:
 
 1. Start in `src/lib/components/<ComponentName>`
-2. Check nearby `*.stories.tsx`
-3. Check `__snapshots__` if Storybook snapshot output exists
+2. Search `tests/components` for direct behavioural coverage
+3. Check nearby `*.stories.tsx` for browser rendering and `play` interactions
 4. Search `src/lib/test-utils` for a matching `*Obj` helper
 5. Search `playwright/pagemodels` and `playwright/tests` for integration coverage
 6. Search `src/pages/showcase` for the sandbox page used by Playwright
@@ -50,10 +51,10 @@ For a hook or utility:
 ## Safe Change Checklist
 
 - Keep the public export surface intentional; update entrypoints only when needed
-- Prefer colocated stories for component behavior changes
+- Prefer direct component tests for state and callback behaviour; use Storybook `play` tests when browser behaviour is material
 - Preserve or update accessible selectors and interaction contracts used by test helpers
 - If Playwright relies on a sandbox page, keep routes and showcase pages stable
-- Refresh Storybook snapshots only when the visual/output change is intended
+- Do not update legacy Storybook snapshots until an active snapshot workflow is restored
 - Avoid changing shared provider behavior casually; `FormpipeMantineProvider` sits near the root of both consumer apps and the sandbox app
 
 ## Commands
@@ -62,9 +63,13 @@ For a hook or utility:
 yarn start
 yarn build
 yarn test
+yarn test:unit
+yarn test:components
+yarn test:storybook
+yarn test:coverage:components
+yarn test:coverage:storybook
+yarn test:coverage
 yarn storybook
-yarn test-storybook
-yarn test-storybook:update
 yarn playwright-test
 yarn playwright-test-ui
 ```
@@ -72,9 +77,9 @@ yarn playwright-test-ui
 ## Notes For Agents
 
 - `yarn start` runs the sandbox app on Vite's default local server, and Playwright expects it at `http://localhost:5173` unless `LOCALHOST_URL` is set
-- Storybook snapshot tests require Storybook running on port `6006`
+- `yarn test:storybook` manages its own headless browser run; a separate Storybook server is not required
 - The live Storybook is available at [components.lasernet.dev](https://components.lasernet.dev/) and is useful as a comparison point for debugging or behavior checks
-- Snapshots are stored near components, usually in `src/lib/components/<Component>/__snapshots__`
+- Legacy snapshots may exist near components, but there is currently no snapshot generation or update command
 - The repo uses Yarn 4
 - The worktree may already contain valuable user changes; inspect before editing and avoid unrelated cleanup
 

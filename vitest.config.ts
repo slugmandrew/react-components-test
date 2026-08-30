@@ -12,13 +12,6 @@ const dirname = typeof __dirname !== "undefined" ? __dirname : path.dirname(file
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   test: {
-    // Retry a failed test a couple of times before giving up. The Storybook browser project is
-    // occasionally flaky on CI — a one-off Chromium page hiccup on a single story file, a different
-    // one each run — despite disk and memory being healthy. A retry lets a transient failure recover
-    // instead of failing the whole build. (We deliberately do NOT set fileParallelism: false here:
-    // forcing every story through one long-lived browser session made it crash late in the run;
-    // letting Vitest spread files across fresh browser instances is more stable.)
-    retry: 2,
     coverage: {
       provider: "v8",
       // json-summary -> coverage-summary.json (consumed by build/scripts/buildCoverageSite.cjs),
@@ -33,6 +26,7 @@ export default defineConfig({
       {
         extends: true,
         test: {
+          name: "unit",
           globals: true,
           environment: "jsdom",
           setupFiles: ["./tests/setup.ts"],
@@ -50,6 +44,9 @@ export default defineConfig({
         ],
         test: {
           name: "storybook",
+          // The browser project occasionally encounters a transient Chromium page failure on CI.
+          // Deterministic unit and component tests deliberately do not inherit these retries.
+          retry: 2,
           browser: {
             enabled: true,
             headless: true,

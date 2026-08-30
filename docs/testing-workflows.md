@@ -6,9 +6,13 @@ The staged work to raise coverage and regression confidence is tracked in [Test 
 
 ## Testing Layers
 
-### Vitest
+### Direct component tests
 
-Run `yarn test` for the unit-style test suite configured through `vitest.config.ts`.
+Run `yarn test:components` for the fast jsdom component tests under `tests/components`.
+
+These tests are the primary regression layer for component logic: callback payloads, controlled and uncontrolled state, rerenders, disabled behaviour, and branch-heavy edge cases.
+
+Run `yarn test:unit` when component and hook changes should be checked together. These deterministic tests do not use the Storybook browser project's retry policy.
 
 ### Storybook
 
@@ -20,13 +24,21 @@ Storybook serves three purposes here:
 
 - Component documentation
 - Fast isolated development
-- Snapshot and interaction validation through the Storybook test runner
+- Browser rendering and interaction validation through the Storybook Vitest project
 
-Run `yarn test-storybook` while Storybook is running. If a visual or rendered markup change is intentional, refresh snapshots with `yarn test-storybook:update`.
+Run `yarn test:storybook` for the Storybook browser project. It starts and manages headless Chromium itself; a separately running Storybook server is not required. `yarn test-storybook` remains as a compatibility alias.
 
-Snapshot output is generally stored alongside the component under `src/lib/components/<Component>/__snapshots__`.
+Legacy snapshot files may still exist beside components, but there is currently no snapshot generation, comparison, or update command. Treat them as historical artifacts until an active visual-regression workflow is chosen.
 
-Known disabled snapshot cases live in [.storybook/test-runner.ts](/home/drew/projects/react-components/.storybook/test-runner.ts).
+### Coverage reports
+
+Coverage is available in three deliberately different views:
+
+- `yarn test:coverage:components` measures component source reached by the direct tests and writes to `coverage-components`.
+- `yarn test:coverage:storybook` measures the same component source reached through stories in Chromium and writes to `coverage-storybook`.
+- `yarn test:coverage` runs both Vitest projects and writes the combined report to `coverage`; this remains the report consumed by CI and the coverage-site tooling.
+
+The isolated reports use the same `src/lib/components` denominator, so they show the contribution and gaps of each layer without conflating them. The combined report remains useful for overall regression risk, but it should not be interpreted as proof that every covered line has a focused behavioural assertion.
 
 ### Sandbox App
 

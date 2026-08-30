@@ -29,5 +29,7 @@ stats.html
 
 # Coverage output (raw report + assembled site for coverage.lasernet.dev)
 /coverage/
+/coverage-components/
+/coverage-storybook/
 /coverage-site/
 /coverage-tab/

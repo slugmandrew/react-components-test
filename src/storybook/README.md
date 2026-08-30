@@ -1,23 +1,16 @@
-# Storybook Developer Instructions
+# Storybook developer instructions
 
 To run the Storybook development server:
+
 1. Run `yarn storybook` 
 2. Storybook should start on port 6006
 
-## Storybook Snapshots
+## Browser tests
 
-<mark><b>To perform snapshot testing, there must be an instance of Storybook running on port 6006.</b></mark>
+Run `yarn test:storybook` to render all stories and execute their `play` functions in managed headless Chromium. A separately running Storybook server is not required. `yarn test-storybook` is retained as a compatibility alias.
 
-Snapshot testing is performed as part of the built-in [Test Runner](https://storybook.js.org/docs/writing-tests/test-runner), which turns all stories into
-executable tests.
+Run `yarn test:coverage:storybook` for the isolated Storybook contribution to component coverage. Its report is written to `coverage-storybook`.
 
-To run the `snapshots` test, as part of the Test Runner, run `yarn test-storybook`. This will generate snapshots
-for all stories in the `lib` directory.
+## Snapshots
 
-Snapshots are used to verify that the storybook components are rendering correctly. If you make a change to a component,
-you will need to update the snapshot accordingly. The updated snapshot can then be reviewed as part of the PR review
-process.
-
-The Storybook snapshots are stored in the `./lib/components/[component name]/__snapshots__/` directory,
-of each component.
-
+Legacy snapshot files may exist under component `__snapshots__` directories, but the repository currently has no snapshot generation, comparison, or update command. Do not update those files until an active visual-regression workflow is introduced and documented.

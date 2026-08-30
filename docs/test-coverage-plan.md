@@ -57,11 +57,11 @@ Use the narrowest layer that can verify the contract accurately:
 | ------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Pure functions and store transitions                          | Vitest                                                               |
 | Hooks and state orchestration                                 | Vitest with `renderHook` and required providers                      |
-| Isolated component behaviour                                  | Storybook `play` tests in Chromium                                   |
-| Rendering a component edge case that is awkward in Storybook  | Testing Library component test                                       |
+| Component state, callbacks, rerenders, and edge cases          | Testing Library component tests                                      |
+| Browser rendering, portals, focus, and responsive interaction | Storybook `play` tests in Chromium                                   |
 | Routing, app-shell orchestration, and exported `*Obj` helpers | Sandbox Playwright tests                                             |
 | CSS and layout regressions                                    | Visual regression tests                                              |
-| Roles, names, keyboard access, and common accessibility rules | Storybook interaction assertions plus automated accessibility checks |
+| Roles, names, keyboard access, and common accessibility rules | Component tests, plus Storybook where browser behaviour is material   |
 | Public exports and generic/type contracts                     | Build, declaration, and type-contract tests                          |
 | Built-package consumption                                     | Consumer smoke test importing from `dist`                            |
 
@@ -69,14 +69,14 @@ A separate `.test.tsx` file is not inherently more valuable than a story test. T
 
 ## Phase 0: Make the Signal Trustworthy
 
-- [ ] Name the currently unnamed jsdom Vitest project `unit`.
-- [ ] Add narrow scripts for unit, Storybook, and full coverage runs so agents can get a fast first signal.
-- [ ] Scope `retry: 2` to the Storybook browser project. Do not retry deterministic unit tests.
+- [x] Name the currently unnamed jsdom Vitest project `unit`.
+- [x] Add narrow scripts for unit, component, Storybook, and full coverage runs so agents can get a fast first signal.
+- [x] Scope `retry: 2` to the Storybook browser project. Do not retry deterministic unit tests.
 - [ ] Add changed-line and changed-branch coverage reporting without making it blocking yet.
 - [ ] Retain `src/lib/test-utils/**` as an explicit coverage exclusion because its contract is exercised through Playwright.
 - [ ] Exclude only files that contain no meaningful executable behaviour; every exclusion must include a reason in configuration.
 - [ ] Remove `tests/dummy.test.ts` once the real unit suite is established.
-- [ ] Correct `docs/testing-workflows.md`: the documented `test-storybook:update` script and `.storybook/test-runner.ts` snapshot workflow do not currently exist.
+- [x] Correct `docs/testing-workflows.md`: the documented `test-storybook:update` script and `.storybook/test-runner.ts` snapshot workflow do not currently exist.
 - [ ] Decide and document the active visual-regression workflow rather than implying that snapshots are already running.
 - [ ] Make `yarn build` or a dedicated command explicitly verify TypeScript and generated declarations.
 
@@ -162,7 +162,7 @@ Exit criteria:
 
 ## Phase 2: Protect Branch-Heavy Components
 
-Prefer adding assertions to existing stories so documentation scenarios become executable contracts. Add focused Testing Library tests only where browser stories would be cumbersome or unclear.
+Use focused Testing Library tests as the primary behavioural contract. Add Storybook `play` assertions when the browser environment is material—for example portals, focus management, responsive interactions, or a documented visual state. Avoid duplicating the same callback and state assertions in both layers.
 
 Work in this order:
 
