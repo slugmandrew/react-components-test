@@ -55,21 +55,22 @@
   "scripts": {
     "start": "vite dev",
     "build": "vite build",
-    "test": "node --test build/scripts/buildCoverageSite.test.cjs && vitest run",
-    "test:coverage-site": "node --test build/scripts/buildCoverageSite.test.cjs",
+    "test": "yarn test:coverage-site && vitest run",
+    "test:coverage-site": "node --test build/scripts/*.test.cjs",
     "test:unit": "vitest run --project=unit",
     "test:components": "vitest run --project=unit tests/components",
     "test:storybook": "vitest run --project=storybook",
     "test-storybook": "yarn test:storybook",
     "test:coverage": "vitest run --coverage",
     "test:coverage:components": "vitest run --project=unit tests/components --coverage --coverage.include='src/lib/components/**/*.{ts,tsx}' --coverage.reportsDirectory=coverage-components",
-    "test:coverage:storybook": "vitest run --project=storybook --coverage --coverage.include='src/lib/components/**/*.{ts,tsx}' --coverage.reportsDirectory=coverage-storybook",
-    "test:coverage:publish": "yarn test:coverage && yarn test:coverage:components",
+    "test:coverage:storybook": "node build/scripts/runCoverage.cjs storybook",
+    "test:coverage:publish": "node build/scripts/runCoverage.cjs all",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "playwright-install": "playwright install",
     "playwright-test": "playwright test",
-    "playwright-test-ui": "playwright test --ui"
+    "playwright-test-ui": "playwright test --ui",
+    "test:coverage:unit": "node build/scripts/runCoverage.cjs unit"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.1.1",

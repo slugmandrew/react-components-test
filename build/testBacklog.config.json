@@ -1,6 +1,12 @@
 {
   "// docs": "Controls which frontend files appear in the test backlog (build/scripts/testBacklog.cjs). Patterns are relative to the app's src dir: a trailing '/' matches a directory, '*'/'**' are globs, anything else is an exact file. 'include' is an allowlist (a file must match it to be ranked); 'exclude' removes files. Universal excludes (tests, stories, .d.ts, index) are always applied.",
-  "// rationale": "This is a component library: the shipped code lives under lib/, so only lib/ is worth unit-testing. pages/, App.tsx, Router.tsx, main.tsx etc. are the showcase harness that exercises components via Playwright. lib/test-utils are Playwright page-objects, covered by e2e.",
-  "include": ["lib/"],
-  "exclude": ["test-utils/"]
+  "// rationale": "Published library code and the utilities imported by components are eligible. Sandbox-only code is excluded. lib/test-utils are verified through Playwright.",
+  "include": [
+    "lib/",
+    "utils/strings.ts",
+    "utils/nodes.tsx"
+  ],
+  "exclude": [
+    "test-utils/"
+  ]
 }

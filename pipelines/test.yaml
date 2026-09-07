@@ -63,25 +63,44 @@ stages:
           # /mnt/storage/sdc/_work). The browser + V8 coverage run spills ~18GB of transient data that
           # otherwise lands in /tmp on the small OS disk and fills it mid-run. timeoutInMinutes bounds
           # the step so a disk-full condition fails fast instead of hanging.
-          - script: yarn test:coverage:publish
-            displayName: "Run tests and direct component coverage"
+          - script: yarn test:coverage-site
+            displayName: "Validate coverage reporting"
+
+          - script: yarn test:coverage:unit
+            displayName: "Run direct unit/component coverage"
+            condition: succeededOrFailed()
+            timeoutInMinutes: 10
+            env:
+              TMPDIR: $(Agent.TempDirectory)
+              TEMP: $(Agent.TempDirectory)
+              TMP: $(Agent.TempDirectory)
+
+          - script: yarn test:coverage:storybook
+            displayName: "Run Storybook browser coverage"
+            condition: succeededOrFailed()
             timeoutInMinutes: 15
             env:
               TMPDIR: $(Agent.TempDirectory)
               TEMP: $(Agent.TempDirectory)
               TMP: $(Agent.TempDirectory)
 
-          # Publish direct component coverage as the headline Vitest artifact.
           - task: PublishPipelineArtifact@1
-            displayName: "Publish coverage"
+            displayName: "Publish direct coverage"
             inputs:
-              targetPath: "coverage-components"
+              targetPath: "coverage-unit"
               artifact: "coverage"
               publishLocation: "pipeline"
             condition: succeededOrFailed()
 
-          # Assemble the per-build coverage site. Frontend-only library, so no --jacoco-html
-          # (the script renders a single Frontend card).
+          - task: PublishPipelineArtifact@1
+            displayName: "Publish Storybook coverage"
+            inputs:
+              targetPath: "coverage-storybook"
+              artifact: "coverage-storybook"
+              publishLocation: "pipeline"
+            condition: succeededOrFailed()
+
+          # Assemble independently named streams; skipped/failed runs have null metrics.
           - script: |
               # Master builds are the permanent record at components/<id>/; every other build is
               # quarantined under components/pr/<id>/ so a future retention job can expire the ephemeral
@@ -93,8 +112,9 @@ stages:
               NODE="$(command -v node || true)"
               if [ -z "$NODE" ]; then echo "No node; skipping coverage site."; exit 0; fi
               SOURCE_VERSION_MESSAGE="$(git log -1 --pretty=%s "$BUILD_SOURCEVERSION" 2>/dev/null || true)"
+              "$NODE" "$(Build.SourcesDirectory)/build/scripts/runCoverage.cjs" prepare || exit 1
               "$NODE" "$(Build.SourcesDirectory)/build/scripts/buildCoverageSite.cjs" \
-                --frontend-cov "$(Build.SourcesDirectory)/coverage-components" \
+                --streams "$(Build.SourcesDirectory)/.coverage-results/streams.json" \
                 --out          "$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)" \
                 --tab-out      "$(Build.SourcesDirectory)/coverage-tab" \
                 --build-id     "$(Build.BuildId)" \
@@ -111,19 +131,17 @@ stages:
             condition: succeededOrFailed()
             continueOnError: true
 
-          # Rank "what to test next" from the whole-library combined report rather than the component-only
-          # headline report, so hooks and other shipped lib files remain eligible for the backlog.
-          # The ranked output publishes with
-          # the report and feeds the Coverage Hub's backlog panel. The ranked table is also printed to
-          # this build's log for anyone to consult. See build/scripts/testBacklog.cjs.
+          # Rank direct coverage gaps across components, hooks and shipped utilities.
+          # A failed direct run must not replace the last valid backlog.
           - script: |
               NODE="$(command -v node || true)"
               [ -n "$NODE" ] || { echo "No node; skipping backlog."; exit 0; }
+              "$NODE" "$(Build.SourcesDirectory)/build/scripts/runCoverage.cjs" backlog-ready || { echo "No successful direct coverage; skipping backlog."; exit 0; }
               out="$(Build.SourcesDirectory)/coverage-site/$(Build.BuildId)"
               mkdir -p "$out"
               "$NODE" "$(Build.SourcesDirectory)/build/scripts/testBacklog.cjs" \
                 --src src \
-                --coverage-summary "$(Build.SourcesDirectory)/coverage/coverage-summary.json" \
+                --coverage-summary "$(Build.SourcesDirectory)/coverage-unit/coverage-summary.json" \
                 --json-out "$out/backlog.json" --top 40
             displayName: "Generate test backlog"
             condition: succeededOrFailed()
@@ -170,7 +188,7 @@ stages:
             continueOnError: true
             inputs:
               codeCoverageTool: "Cobertura"
-              summaryFileLocation: "$(Build.SourcesDirectory)/coverage-components/cobertura-coverage.xml"
+              summaryFileLocation: "$(Build.SourcesDirectory)/coverage-unit/cobertura-coverage.xml"
               reportDirectory: "$(Build.SourcesDirectory)/coverage-tab"
               failIfCoverageEmpty: false
 

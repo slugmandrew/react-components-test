@@ -6,6 +6,14 @@ Raise automated-test coverage far enough that agents can change this shared comp
 
 The goal is not merely to execute every line. Tests must fail when a public behaviour, interaction contract, exported type, accessibility contract, or integration surface changes unexpectedly.
 
+## Reporting migration (September 2026)
+
+CI now publishes direct whole-library coverage and Storybook browser execution separately.
+The direct stream includes hooks, AppSwitcher and shared component utilities; it feeds the backlog.
+The original combined baseline below is historical and is not comparable to this new scope.
+See [Testing Workflows](./testing-workflows.md) for commands, failure semantics and test ownership.
+Numeric gates remain future work after assertion review and a baseline on this scope.
+
 ## Baseline
 
 Baseline captured on `task/75076-code-coverage` on 29 August 2026:
@@ -174,7 +182,7 @@ Work in this order:
 6. `BaseCard`
 7. `Dropdown`
 
-`AppSwitcher` is temporarily excluded from coverage while its continued inclusion in the library is decided. Do not treat that exclusion as evidence that its behaviour is protected.
+`AppSwitcher` is included in the new reporting scope so its untested logic remains visible while its future is decided.
 
 For every stateful component, cover the applicable behaviours:
 

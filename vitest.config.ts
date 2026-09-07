@@ -17,10 +17,10 @@ export default defineConfig({
       // json-summary -> coverage-summary.json (consumed by build/scripts/buildCoverageSite.cjs),
       // cobertura -> cobertura-coverage.xml (Azure DevOps Code Coverage tab), html -> the hosted report.
       reporter: ["text", "json", "html", "cobertura", "json-summary"],
-      include: ["src/lib/**/*.{ts,tsx}"],
+      include: ["src/lib/**/*.{ts,tsx}", "src/utils/strings.ts", "src/utils/nodes.tsx"],
       // Stories aren't product code; test-utils are exercised by Playwright (not the Vitest
       // browser suite), so they'd otherwise report as uncovered.
-      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**", "src/lib/components/AppSwitcher/**"],
+      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**"],
     },
     projects: [
       {

@@ -22,6 +22,7 @@
  *
  * Usage:
  *   node buildCoverageSite.js \
+ *     [--streams <json-file>] # opt-in named reports; replaces legacy input flags
  *     --frontend-cov <dir>      # Vitest coverage dir (contains index.html + coverage-summary.json)
  *     [--jacoco-html <dir>]     # JaCoCo aggregate HTML dir; OMIT for a frontend-only repo (single card)
  *     --out          <dir>      # output dir to assemble (typically .../coverage-site/<buildId>)
@@ -190,7 +191,7 @@ function donutSvg(pct, tierLabel) {
     <circle cx="82" cy="74" r="${r}" fill="none" stroke="${hex}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${arc.toFixed(1)} ${(C - arc).toFixed(1)}" transform="rotate(-90 82 74)"/>
     <text x="82" y="78" text-anchor="middle" font-family="${mono}" font-size="30" font-weight="700" fill="${hex}">${num}</text>
     <text x="82" y="98" text-anchor="middle" font-family="${mono}" font-size="11" letter-spacing="1.5" fill="#8d9ab6">LINES</text>
-    <text x="82" y="158" text-anchor="middle" font-family="${mono}" font-size="13" letter-spacing="2" fill="#e8ecf7">${tierLabel.toUpperCase()}</text>
+    <text x="82" y="158" text-anchor="middle" font-family="${mono}" font-size="13" letter-spacing="2" fill="#e8ecf7">${tierLabel.length <= 18 ? tierLabel.toUpperCase() : "COVERAGE"}</text>
   </svg>`;
 }
 
@@ -213,13 +214,43 @@ function copyReport(srcDir, destDir, tier) {
 /* ---------- build ----------
  * Backend is optional: omit --jacoco-html for a frontend-only repo and the backend card, report
  * copy, summary row and log line are all skipped (the page renders a single Frontend card). */
-const hasBackend = !!jacocoHtml;
-const frontend = readFrontend(frontendCov);
-const backend = hasBackend ? readBackend(jacocoHtml) : null;
-
+const namedStreams = !!args["streams"];
+function reportDefinitions() {
+  if (!namedStreams) return [
+    { id: "frontend", label: "Frontend", format: "vitest", directory: frontendCov },
+    ...(jacocoHtml ? [{ id: "backend", label: "Backend", format: "jacoco", directory: jacocoHtml }] : []),
+  ];
+  if (frontendCov || jacocoHtml) throw new Error("--streams cannot be combined with legacy report arguments");
+  const configPath = path.resolve(args["streams"]);
+  const config = JSON.parse(fs.readFileSync(configPath, "utf8"));
+  if (!config || !Array.isArray(config.streams) || !config.streams.length) throw new Error("streams must be a non-empty array");
+  const seen = new Set();
+  return config.streams.map(stream => {
+    if (!stream || typeof stream.id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(stream.id) || stream.id.length > 64 || ["id", "date", "commit", "branch", "constructor", "prototype"].includes(stream.id) || seen.has(stream.id)) {
+      throw new Error("stream IDs must be unique safe slugs of at most 64 characters");
+    }
+    seen.add(stream.id);
+    for (const field of ["label", "scope", "directory"]) {
+      if (typeof stream[field] !== "string" || !stream[field].trim()) throw new Error(`stream ${stream.id} requires ${field}`);
+    }
+    if (!["vitest", "jacoco"].includes(stream.format)) throw new Error(`unsupported format for ${stream.id}`);
+    if (stream.status !== undefined && !["complete", "failed"].includes(stream.status)) throw new Error(`invalid status for ${stream.id}`);
+    return { ...stream, directory: path.resolve(path.dirname(configPath), stream.directory) };
+  });
+}
+// Validate the entire configuration before creating output or copying reports.
+const definitions = reportDefinitions();
+const reports = definitions.map(definition => {
+  const data = definition.format === "jacoco" ? readBackend(definition.directory) : readFrontend(definition.directory);
+  for (const metric of METRICS) if (namedStreams && data[metric].total === 0) data[metric] = { ...data[metric], pct: null };
+  const valid = METRICS.every(metric => data[metric].total === 0 || (Number.isFinite(data[metric].pct) && data[metric].pct >= 0 && data[metric].pct <= 100))
+    && METRICS.some(metric => Number.isFinite(data[metric].pct));
+  const status = definition.status === "failed" ? "failed" : valid ? "complete" : "unavailable";
+  return { ...definition, data: namedStreams && status !== "complete" ? Object.fromEntries(METRICS.map(m => [m, NA])) : data,
+    status, folder: namedStreams ? `streams/${definition.id}` : definition.id };
+});
 fs.mkdirSync(outDir, { recursive: true });
-const haveFrontend = copyReport(frontendCov, path.join(outDir, "frontend"), "frontend");
-const haveBackend = hasBackend ? copyReport(jacocoHtml, path.join(outDir, "backend"), "backend") : false;
+for (const report of reports) report.available = copyReport(report.directory, path.join(outDir, report.folder), report.id);
 
 const eBuildId = escapeHtml(buildId);
 const eProjectName = escapeHtml(projectName);
@@ -289,20 +320,21 @@ function renderPage(linkBase, newTab) {
           : "") +
         `</nav>`
       : "";
-  const cards = [card("Frontend", "Vitest &middot; React/TypeScript", frontend, "frontend/index.html", haveFrontend)];
-  if (hasBackend) cards.push(card("Backend", "JaCoCo &middot; aggregate", backend, "backend/index.html", haveBackend));
+  const cards = reports.map(r => card(escapeHtml(r.label),
+    namedStreams ? `${escapeHtml(r.scope)} &middot; ${r.format === "vitest" ? "Vitest" : "JaCoCo"} &middot; ${r.status}`
+      : r.format === "vitest" ? "Vitest &middot; React/TypeScript" : "JaCoCo &middot; aggregate",
+    r.data, `${r.folder}/index.html`, r.available));
   // Tab: a single key stat (headline LINE %) per tier as an SVG donut - deliberately not the full metric
   // grid, so it reads as a distinct glance-and-go rather than a lesser copy of the hosted page. Plus a
   // small text caption that carries the numbers (and covered/total) as a fallback if the sanitizer drops
   // the SVG. Hosted: the full responsive card grid, unchanged.
-  const donuts = [donutSvg(frontend.lines ? frontend.lines.pct : null, "Frontend")];
-  if (hasBackend) donuts.push(donutSvg(backend.lines ? backend.lines.pct : null, "Backend"));
+  const donuts = reports.map(r => donutSvg(r.data.lines.pct, escapeHtml(r.label)));
   const tabStat =
     donuts.length > 1
-      ? `<table class="tabtiers"><tr>${donuts.map((d) => `<td>${d}</td>`).join("")}</tr></table>`
+      ? `<table class="tabtiers">${donuts.map((d, i) => `${i % 2 === 0 ? "<tr>" : ""}<td>${d}</td>${i % 2 === 1 || i === donuts.length - 1 ? "</tr>" : ""}`).join("")}</table>`
       : `<div class="stat-one">${donuts[0]}</div>`;
   const cap = (label, d) => `${label} <b>${fmtPct(d.lines ? d.lines.pct : null)}</b>${d.lines && ratio(d.lines) ? ` (${ratio(d.lines)})` : ""}`;
-  const capText = [cap("Frontend", frontend)].concat(hasBackend ? [cap("Backend", backend)] : []).join(" &nbsp;&middot;&nbsp; ");
+  const capText = reports.map(r => cap(escapeHtml(r.label) + (namedStreams ? ` (${r.status})` : ""), r.data)).join(" &nbsp;&middot;&nbsp; ");
   const statCaption = newTab ? `<p class="statcaption">${capText} &mdash; lines coverage</p>` : "";
   const mainContent = newTab ? tabStat : `<div class="tiers">\n${cards.join("\n")}\n    </div>`;
   // Hosted page (real browser): the full Coverage Hub design language - ink palette + radial-glow
@@ -417,7 +449,7 @@ if (tabOut) {
   // Bundle the full native reports into the tab dir too. PublishCodeCoverageResults@1 publishes this
   // whole dir as the "Code Coverage Report" build artifact, so it now contains the actual reports
   // (downloadable), not just the landing page. The tab itself still only renders index.html.
-  for (const sub of ["frontend", "backend"]) {
+  for (const sub of reports.map(r => r.folder)) {
     const src = path.join(outDir, sub);
     if (fs.existsSync(src)) fs.cpSync(src, path.join(tabOut, sub), { recursive: true });
   }
@@ -428,8 +460,8 @@ if (tabOut) {
 const link = `${baseUrl}/${buildId}/`;
 const mdRow = (tier, d) =>
   `| ${tier} | ${fmtPct(d.lines.pct)} | ${fmtPct(d.branches.pct)} | ${fmtPct(d.functions.pct)} | ${fmtPct(d.statements.pct)} |`;
-const mdRows = [mdRow("Frontend (Vitest)", frontend)];
-if (hasBackend) mdRows.push(mdRow("Backend (JaCoCo)", backend));
+const mdText = value => escapeHtml(value).replace(/\|/g, "&#124;").replace(/[\r\n]/g, " ");
+const mdRows = reports.map(r => mdRow(`${mdText(r.label)} (${r.format === "vitest" ? "Vitest" : "JaCoCo"}${namedStreams ? `; ${r.status}` : ""})`, r.data));
 const md = `## Code coverage
 
 | Tier | Lines | Branches | Functions | Statements |
@@ -454,9 +486,13 @@ const stats = {
   date: new Date().toISOString(),
   branch,
   commit: commit ? commit.slice(0, 7) : "",
-  frontend: pcts(frontend),
 };
-if (hasBackend) stats.backend = pcts(backend);
+if (namedStreams) {
+  stats.schemaVersion = 2;
+  stats.streams = Object.fromEntries(reports.map(r => [r.id, { ...pcts(r.data), label: r.label, scope: r.scope, status: r.status }]));
+} else {
+  for (const report of reports) stats[report.id] = pcts(report.data);
+}
 if (project) stats.project = project;
 fs.writeFileSync(path.join(outDir, "stats.json"), JSON.stringify(stats, null, 2) + "\n");
 
@@ -465,7 +501,6 @@ const line = (tier, d) =>
   `${tier.padEnd(18)} lines ${fmtPct(d.lines.pct).padStart(6)}  branches ${fmtPct(d.branches.pct).padStart(6)}` +
   `  functions ${fmtPct(d.functions.pct).padStart(6)}  statements ${fmtPct(d.statements.pct).padStart(6)}`;
 console.log("Code coverage summary:");
-console.log("  " + line("Frontend (Vitest)", frontend));
-if (hasBackend) console.log("  " + line("Backend (JaCoCo)", backend));
+for (const r of reports) console.log("  " + line(`${r.label} (${r.format === "vitest" ? "Vitest" : "JaCoCo"}${namedStreams ? `; ${r.status}` : ""})`, r.data));
 console.log(`Assembled coverage site at: ${outDir}`);
 console.log(`Will be available at: ${link}`);

@@ -54,6 +54,7 @@ yarn test
 yarn test:unit
 yarn test:components
 yarn test:storybook
+yarn test:coverage:unit
 yarn test:coverage:components
 yarn test:coverage:storybook
 yarn test:coverage

@@ -33,3 +33,6 @@ stats.html
 /coverage-storybook/
 /coverage-site/
 /coverage-tab/
+
+/coverage-unit/
+/.coverage-results/
