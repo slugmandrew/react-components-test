@@ -233,6 +233,11 @@ function reportDefinitions() {
     for (const field of ["label", "scope", "directory"]) {
       if (typeof stream[field] !== "string" || !stream[field].trim()) throw new Error(`stream ${stream.id} requires ${field}`);
     }
+    // Optional short label for the compact SVG donut (Azure DevOps Code Coverage tab), where the full
+    // label is too long to fit and would otherwise fall back to a generic "COVERAGE" caption.
+    if (stream.tabLabel !== undefined && (typeof stream.tabLabel !== "string" || !stream.tabLabel.trim())) {
+      throw new Error(`stream ${stream.id} tabLabel must be a non-empty string`);
+    }
     if (!["vitest", "jacoco"].includes(stream.format)) throw new Error(`unsupported format for ${stream.id}`);
     if (stream.status !== undefined && !["complete", "failed"].includes(stream.status)) throw new Error(`invalid status for ${stream.id}`);
     return { ...stream, directory: path.resolve(path.dirname(configPath), stream.directory) };
@@ -328,7 +333,7 @@ function renderPage(linkBase, newTab) {
   // grid, so it reads as a distinct glance-and-go rather than a lesser copy of the hosted page. Plus a
   // small text caption that carries the numbers (and covered/total) as a fallback if the sanitizer drops
   // the SVG. Hosted: the full responsive card grid, unchanged.
-  const donuts = reports.map(r => donutSvg(r.data.lines.pct, escapeHtml(r.label)));
+  const donuts = reports.map(r => donutSvg(r.data.lines.pct, escapeHtml(r.tabLabel || r.label)));
   const tabStat =
     donuts.length > 1
       ? `<table class="tabtiers">${donuts.map((d, i) => `${i % 2 === 0 ? "<tr>" : ""}<td>${d}</td>${i % 2 === 1 || i === donuts.length - 1 ? "</tr>" : ""}`).join("")}</table>`

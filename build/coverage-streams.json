@@ -3,6 +3,7 @@
     {
       "id": "direct-v1",
       "label": "Direct unit/component",
+      "tabLabel": "Component",
       "scope": "react-components-library-v1",
       "format": "vitest",
       "directory": "../coverage-unit"
@@ -10,6 +11,7 @@
     {
       "id": "storybook-v1",
       "label": "Storybook browser execution",
+      "tabLabel": "Storybook",
       "scope": "react-components-library-v1",
       "format": "vitest",
       "directory": "../coverage-storybook"
