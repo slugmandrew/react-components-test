@@ -93,7 +93,7 @@ A separate `.test.tsx` file is not inherently more valuable than a story test. T
 - [ ] Add changed-line and changed-branch coverage reporting without making it blocking yet.
 - [x] Retain `src/lib/test-utils/**` as an explicit coverage exclusion because its contract is exercised through Playwright.
 - [x] Exclude only files that contain no meaningful executable behaviour; every exclusion must include a reason in configuration.
-- [ ] Remove `tests/dummy.test.ts` once the real unit suite is established.
+- [x] Remove `tests/dummy.test.ts` once the real unit suite is established.
 - [x] Correct `docs/testing-workflows.md`: the documented `test-storybook:update` script and `.storybook/test-runner.ts` snapshot workflow do not currently exist.
 - [ ] Decide and document the active visual-regression workflow rather than implying that snapshots are already running.
 - [ ] Make `yarn build` or a dedicated command explicitly verify TypeScript and generated declarations.
