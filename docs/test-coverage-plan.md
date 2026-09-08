@@ -12,11 +12,28 @@ CI now publishes direct whole-library coverage and Storybook browser execution s
 The direct stream includes hooks, AppSwitcher and shared component utilities; it feeds the backlog.
 The original combined baseline below is historical and is not comparable to this new scope.
 See [Testing Workflows](./testing-workflows.md) for commands, failure semantics and test ownership.
-Numeric gates remain future work after assertion review and a baseline on this scope.
+A baseline on the new per-stream scope now exists (see below); numeric gates remain future work, deferred to Phase 6 pending assertion review.
 
 ## Baseline
 
-Baseline captured on `task/75076-code-coverage` on 29 August 2026:
+### Current baseline — direct stream (September 2026)
+
+The direct unit/component stream is the gating scope and the source for the backlog. Captured on `task/75076-code-coverage` on 8 September 2026 (`yarn test:coverage:unit`):
+
+| Metric     | Covered | Total | Percentage |
+| ---------- | ------: | ----: | ---------: |
+| Lines      |     598 |   640 |     93.43% |
+| Statements |     646 |   694 |     93.08% |
+| Branches   |     655 |   736 |     88.99% |
+| Functions  |     231 |   254 |     90.94% |
+
+The Storybook browser-execution stream is published separately as a render/smoke signal and is not a gate. Captured the same day (`yarn test:coverage:storybook`): 62.42% lines (427 / 684), 61.96% statements, 63.45% branches, 50.39% functions. Stories with `play` assertions additionally provide behavioural coverage.
+
+Against the final hard floor (95/95/90/90), the direct stream is short on lines (+1.6pts), statements (+1.9pts) and branches (+1.0pt); functions already clear it. Closing that gap is the remaining Phase 3 work.
+
+### Original combined baseline (historical)
+
+The figures below predate the September 2026 reporting split, when a single report combined the jsdom Vitest project with the Storybook browser project. They are retained for context only and are not comparable to the current per-stream scope. Captured on 29 August 2026:
 
 | Metric     | Covered | Total | Percentage |
 | ---------- | ------: | ----: | ---------: |
@@ -25,27 +42,20 @@ Baseline captured on `task/75076-code-coverage` on 29 August 2026:
 | Branches   |     466 |   731 |     63.74% |
 | Functions  |     126 |   250 |     50.40% |
 
-The current report combines the jsdom Vitest project with the Storybook Vitest browser project. All Storybook stories therefore provide render/smoke coverage, while stories with `play` assertions additionally provide behavioural coverage.
-
-The largest structural gap is in `src/lib/hooks`:
-
-| Metric    | Covered | Total | Percentage |
-| --------- | ------: | ----: | ---------: |
-| Lines     |      40 |   154 |     25.97% |
-| Branches  |       7 |    63 |     11.11% |
-| Functions |      16 |    66 |     24.24% |
-
-To reach 95% globally from this baseline requires approximately 215 additional covered lines, 229 additional covered branches, and 112 additional covered functions.
+At that baseline the largest structural gap was `src/lib/hooks` (25.97% lines, 11.11% branches, 24.24% functions). That gap has since been closed by the Phase 1 hook suite.
 
 ## Targets
 
-These are progress checkpoints while the suite is being built, not CI gates. Coverage thresholds and the ratchet are deliberately introduced only in the final phase, once the measurements are trustworthy and the substantive test coverage exists.
+These are progress checkpoints for the gating direct stream while the suite is being built, not CI gates. Coverage thresholds and the ratchet are deliberately introduced only in the final phase, once the measurements are trustworthy and the substantive test coverage exists.
 
-| Stage                   | Lines | Statements | Branches | Functions |
-| ----------------------- | ----: | ---------: | -------: | --------: |
-| Baseline                |   63% |        63% |      63% |       50% |
-| Intermediate checkpoint |   80% |        80% |      75% |       75% |
-| Final hard floor        |   95% |        95% |      90% |       90% |
+| Stage                        | Lines | Statements | Branches | Functions |
+| ---------------------------- | ----: | ---------: | -------: | --------: |
+| Baseline (historical, combined) |   63% |        63% |      63% |       50% |
+| Intermediate checkpoint      |   80% |        80% |      75% |       75% |
+| Direct stream (8 Sep 2026)   |   93% |        93% |      89% |       91% |
+| Final hard floor             |   95% |        95% |      90% |       90% |
+
+The direct stream is past the intermediate checkpoint and approaching the final hard floor; only lines, statements and branches remain below it.
 
 Additional final gates:
 
@@ -81,8 +91,8 @@ A separate `.test.tsx` file is not inherently more valuable than a story test. T
 - [x] Add narrow scripts for unit, component, Storybook, and full coverage runs so agents can get a fast first signal.
 - [x] Scope `retry: 2` to the Storybook browser project. Do not retry deterministic unit tests.
 - [ ] Add changed-line and changed-branch coverage reporting without making it blocking yet.
-- [ ] Retain `src/lib/test-utils/**` as an explicit coverage exclusion because its contract is exercised through Playwright.
-- [ ] Exclude only files that contain no meaningful executable behaviour; every exclusion must include a reason in configuration.
+- [x] Retain `src/lib/test-utils/**` as an explicit coverage exclusion because its contract is exercised through Playwright.
+- [x] Exclude only files that contain no meaningful executable behaviour; every exclusion must include a reason in configuration.
 - [ ] Remove `tests/dummy.test.ts` once the real unit suite is established.
 - [x] Correct `docs/testing-workflows.md`: the documented `test-storybook:update` script and `.storybook/test-runner.ts` snapshot workflow do not currently exist.
 - [ ] Decide and document the active visual-regression workflow rather than implying that snapshots are already running.
@@ -196,7 +206,7 @@ For every stateful component, cover the applicable behaviours:
 - [ ] Prop changes through rerender
 - [ ] Absence of callbacks or optional content
 
-Current result (29 August 2026): all non-excluded component source files are above the 70% per-file floor for statements, branches, functions, and lines. The lowest individual metric is 75%. The combined suite reports 96.70% statements, 90.36% branches, 94.04% functions, and 96.58% lines.
+Current result (direct stream, 8 September 2026): all non-excluded component source files remain above the 70% per-file floor for statements, branches, functions, and lines. The direct unit/component stream reports 93.08% statements, 88.99% branches, 90.94% functions, and 93.43% lines. The earlier combined-suite figures (96.58% lines) predate the September reporting split and are no longer directly comparable.
 
 Exit criteria:
 
