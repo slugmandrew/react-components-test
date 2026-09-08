@@ -30,7 +30,7 @@ describe("ExpandablePanel", () => {
       <ExpandablePanel
         title="Processing"
         subtitle="Three queued"
-        icon="gear"
+        icon="gears"
         toggleOpenOnGrid
         collapseOnClickAway
         panelCentreContent={<span>Running</span>}
@@ -59,7 +59,7 @@ describe("ExpandablePanel", () => {
         showCheckbox
         isChecked
         onCheckboxChange={onCheckboxChange}
-        actions={[{ label: "Run", icon: "play", callback: action }]}>
+        actions={[{ label: "Run", icon: "arrow-right", callback: action }]}>
         Locked details
       </ExpandablePanel>,
     )

@@ -23,7 +23,7 @@ const Link = ({ href, children, onClick, ...props }: LinkProps) => (
 )
 
 const items: FormpipeSidebarItem[] = [
-  { label: "Home", path: "/", icon: "house" },
+  { label: "Home", path: "/", icon: "house-chimney" },
   { label: "Reports", path: "/reports" },
   {
     label: "Teams",
@@ -36,7 +36,7 @@ const items: FormpipeSidebarItem[] = [
   { label: "Account", path: "/account" },
 ]
 
-const bottomLinkItem: FormpipeSidebarItem = { label: "Settings", path: "/settings", icon: "gear", subItems: [{ label: "Ignored", path: "/ignored" }] }
+const bottomLinkItem: FormpipeSidebarItem = { label: "Settings", path: "/settings", icon: "gears", subItems: [{ label: "Ignored", path: "/ignored" }] }
 
 const renderSidebar = (activePath = "/reports", extra?: { bottomLinkItem?: FormpipeSidebarItem }) =>
   render(

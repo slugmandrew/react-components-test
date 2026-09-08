@@ -96,7 +96,7 @@ A separate `.test.tsx` file is not inherently more valuable than a story test. T
 - [x] Remove `tests/dummy.test.ts` once the real unit suite is established.
 - [x] Correct `docs/testing-workflows.md`: the documented `test-storybook:update` script and `.storybook/test-runner.ts` snapshot workflow do not currently exist.
 - [ ] Decide and document the active visual-regression workflow rather than implying that snapshots are already running.
-- [ ] Make `yarn build` or a dedicated command explicitly verify TypeScript and generated declarations.
+- [x] Make `yarn build` or a dedicated command explicitly verify TypeScript and generated declarations. `yarn typecheck` (`tsc -p tsconfig.typecheck.json`) now runs as part of `yarn build`, which both CI pipelines invoke; it covers all of `src` except `*.stories.tsx`. Extending the gate to stories, `tests/`, and `playwright/` is follow-up: those carry pre-existing type errors (a MultiSelect story generic, Playwright `Page`/`Locator` mixups, a font side-effect import).
 
 Exit criteria:
 
