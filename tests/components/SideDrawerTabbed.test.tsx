@@ -46,6 +46,7 @@ describe("SideDrawerTabbed", () => {
         location="right"
         tabs={tabs}
         expandable
+        expandLabel="Expand document preview panel"
         mainTabControl={<button>Selection control</button>}
         onTabChange={onTabChange}
       />,
@@ -93,6 +94,6 @@ describe("SideDrawerTabbed", () => {
 
     expect(useGlobalStore.getState().pinnedPanel.right).toBeUndefined()
     expect(screen.queryByRole("button", { name: "Pin" })).not.toBeInTheDocument()
-    expect(screen.getByLabelText("Expand document preview panel")).toHaveStyle({ visibility: "hidden" })
+    expect(screen.getByLabelText("Expand panel")).toHaveStyle({ visibility: "hidden" })
   })
 })

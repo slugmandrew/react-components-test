@@ -18,14 +18,14 @@ export class SideDrawerTabbedObj {
     this.PrimaryTabs = page.getByTestId(`side-drawer-${location}-tabs`)
     this.PrimaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-primary`))
     this.SecondaryPanel = new SideDrawerObj(page, page.getByTestId(`side-drawer-${location}-secondary`))
-    this.ExpandButton = page.getByLabel("Expand document preview panel")
+    this.ExpandButton = page.getByLabel("Expand panel")
     this.PinButton = this.PrimaryPanel.Header.getByRole("button", { name: "Pin" })
   }
 
   /**
    * Get a side drawer tabbed object by its location.
    * @param page The Playwright page object
-   * @param location The location of the side drawer: "right", "left", or "header"
+   * @param location The location of the side drawer: "top", "left", or "right"
    * @returns A SideDrawerTabbedObj representing the side drawer
    */
   static getByPosition(page: Page, location: SideDrawerLocation) {

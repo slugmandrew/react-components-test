@@ -38,7 +38,7 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
     { checked, externalChecked = false, externalCheckedIcon = "minus", defaultChecked, value, label, description, disabled, modified, onChange },
     ref,
   ) => {
-    const [isChecked, setIsChecked] = useState(defaultChecked ?? checked)
+    const [isChecked, setIsChecked] = useState(defaultChecked ?? checked ?? false)
 
     useEffect(() => {
       if (checked !== undefined) {
