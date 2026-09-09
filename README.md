@@ -51,9 +51,15 @@ The library is built with Vite in library mode (see [vite.config.ts](vite.config
 yarn start
 yarn build
 yarn test
+yarn test:unit
+yarn test:components
+yarn test:storybook
+yarn test:coverage:unit
+yarn test:coverage:components
+yarn test:coverage:storybook
+yarn test:coverage
+yarn test:coverage:publish
 yarn storybook
-yarn test-storybook
-yarn test-storybook:update
 yarn playwright-test
 yarn playwright-test-ui
 ```

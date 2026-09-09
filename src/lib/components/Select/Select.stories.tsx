@@ -32,12 +32,12 @@ const meta = {
       </Stack>
     ),
   ],
-} satisfies Meta<typeof Select>
+} satisfies Meta<typeof Select<string>>
 
 export default meta
-type Story = StoryObj<typeof Select>
+type Story = StoryObj<typeof Select<string>>
 
-const SelectWithState: FC<SelectProps> = (args) => {
+const SelectWithState: FC<SelectProps<string>> = (args) => {
   const [value, setValue] = useState<string | null>(pageData[0])
   return <Select {...args} value={value} onChange={setValue} />
 }

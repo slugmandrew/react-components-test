@@ -35,13 +35,15 @@ export type CheckboxCardProps = {
  */
 export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, CheckboxCardProps>(
   (
-    { checked = false, externalChecked = false, externalCheckedIcon = "minus", defaultChecked, value, label, description, disabled, modified, onChange },
+    { checked, externalChecked = false, externalCheckedIcon = "minus", defaultChecked, value, label, description, disabled, modified, onChange },
     ref,
   ) => {
-    const [isChecked, setIsChecked] = useState(defaultChecked ?? checked)
+    const [isChecked, setIsChecked] = useState(defaultChecked ?? checked ?? false)
 
     useEffect(() => {
-      setIsChecked(checked)
+      if (checked !== undefined) {
+        setIsChecked(checked)
+      }
     }, [checked])
 
     // Unique name to link the label to the checkbox
@@ -67,7 +69,7 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
           <Checkbox
             value={value}
             indeterminate={externalChecked}
-            icon={({ indeterminate, ...others }) => <Icon {...others} name={checked ? "check" : indeterminate ? externalCheckedIcon : "check"} />}
+            icon={({ indeterminate, ...others }) => <Icon {...others} name={isChecked ? "check" : indeterminate ? externalCheckedIcon : "check"} />}
             ref={ref}
             checked={isChecked}
             onClick={(event) => {

@@ -1,0 +1,99 @@
+import { act, fireEvent, screen } from "@testing-library/react"
+import { SideDrawerTabbed } from "components/SideDrawerTabbed/SideDrawerTabbed"
+import { useGlobalStore } from "../../src/lib/hooks/useGlobalStore"
+import { renderWithMantine } from "./renderWithMantine"
+
+let mobile = false
+let tablet = false
+let widescreen = false
+
+vi.mock("../../src/lib/hooks/useIsMobile", () => ({ useIsMobile: () => mobile }))
+vi.mock("../../src/lib/hooks/useIsTablet", () => ({ useIsTablet: () => tablet }))
+vi.mock("../../src/lib/hooks/useIsWidescreen", () => ({ useIsWidescreen: () => widescreen }))
+
+describe("SideDrawerTabbed", () => {
+  const tabs = [
+    {
+      id: "preview",
+      title: "Preview",
+      content: <span>Document preview</span>,
+      footer: { content: "Preview footer", subtle: true },
+    },
+    {
+      id: "properties",
+      title: "Properties",
+      content: <span>Document properties</span>,
+      footer: { content: "Properties footer" },
+    },
+  ]
+
+  beforeEach(() => {
+    mobile = false
+    tablet = false
+    widescreen = false
+    useGlobalStore.setState(useGlobalStore.getInitialState(), true)
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => vi.useRealTimers())
+
+  it("changes tabs, expands both panels, and collapses back", () => {
+    const onTabChange = vi.fn((changeTab: () => void) => changeTab())
+    useGlobalStore.getState().setActiveRightPanel("documents")
+    renderWithMantine(
+      <SideDrawerTabbed
+        name="documents"
+        location="right"
+        tabs={tabs}
+        expandable
+        expandLabel="Expand document preview panel"
+        mainTabControl={<button>Selection control</button>}
+        onTabChange={onTabChange}
+      />,
+    )
+
+    act(() => vi.runOnlyPendingTimers())
+    fireEvent.click(screen.getByRole("button", { name: "Properties Tab" }))
+    expect(onTabChange).toHaveBeenCalledOnce()
+    expect(screen.getByText("Document properties")).toBeInTheDocument()
+    expect(screen.getByText("Properties footer")).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Expand document preview panel" }))
+    act(() => vi.runOnlyPendingTimers())
+    expect(screen.getByTestId("side-drawer-right-secondary")).toHaveTextContent("Document preview")
+
+    fireEvent.keyDown(screen.getByRole("button", { name: "Expand document preview panel" }), { key: "Enter" })
+    act(() => vi.runOnlyPendingTimers())
+    expect(screen.getByTestId("side-drawer-right-primary")).toHaveTextContent("Document preview")
+  })
+
+  it("pins, unpins, and delegates closing", () => {
+    const onClose = vi.fn((close: () => void) => close())
+    useGlobalStore.getState().setActiveLeftPanel("inspector")
+    renderWithMantine(<SideDrawerTabbed name="inspector" location="left" tabs={tabs} pinnable onClose={onClose} />)
+
+    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    expect(useGlobalStore.getState().pinnedPanel.left).toBe("inspector")
+    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    expect(useGlobalStore.getState().pinnedPanel.left).toBeUndefined()
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }))
+    expect(onClose).toHaveBeenCalledOnce()
+    expect(useGlobalStore.getState().activeLeftPanel).toBeUndefined()
+  })
+
+  it("unpins and hides expansion controls on compact screens", () => {
+    mobile = true
+    tablet = true
+    useGlobalStore.setState({
+      activeRightPanel: "documents",
+      pinnedPanel: { top: undefined, left: undefined, right: "documents" },
+    })
+
+    renderWithMantine(<SideDrawerTabbed name="documents" location="right" tabs={tabs} expandable pinnable />)
+
+    expect(useGlobalStore.getState().pinnedPanel.right).toBeUndefined()
+    expect(screen.queryByRole("button", { name: "Pin" })).not.toBeInTheDocument()
+    expect(screen.getByLabelText("Expand panel")).toHaveStyle({ visibility: "hidden" })
+  })
+})

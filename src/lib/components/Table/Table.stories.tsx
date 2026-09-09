@@ -1,5 +1,5 @@
 import React, { FC, useState } from "react"
-import { Meta, StoryContext, StoryFn, StoryObj } from "@storybook/react-vite"
+import { Meta, StoryObj } from "@storybook/react-vite"
 import {
   ColumnDef,
   ColumnPinningState,
@@ -161,7 +161,7 @@ const meta = {
     },
   },
   decorators: [
-    (Story: StoryFn, context: StoryContext) => {
+    (Story, context) => {
       return context.args?.fullWidth ? (
         <Story />
       ) : (
@@ -621,7 +621,7 @@ export const FullWidth: Story = {
     autoColumnWidth: true,
   },
   decorators: [
-    (Story: StoryFn) => (
+    (Story) => (
       <Flex h={600} w={"100%"}>
         <Story />
       </Flex>

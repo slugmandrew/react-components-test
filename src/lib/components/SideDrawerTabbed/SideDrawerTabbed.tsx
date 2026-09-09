@@ -22,6 +22,7 @@ export type SideDrawerTabbedProps = {
   location: SideDrawerLocation
   tabs: SideDrawerTab[]
   expandable?: boolean
+  expandLabel?: string
   pinnable?: boolean
   keepMounted?: boolean
   onTabChange?: (changeTabCallback: () => void) => void
@@ -38,6 +39,7 @@ export type SideDrawerTabbedProps = {
  * @param location The location of the side drawer. This is used to register the drawer with the global store.
  * @param tabs The tabs to display in the side drawer.
  * @param expandable Whether the side drawer should be expandable. Defaults to false.
+ * @param expandLabel Accessible label for the floating expand button. Defaults to "Expand panel".
  * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  * @param mainTabControl Optional additional content to show only on the 'main' visible tab (it doesn't show on the expanded tab). Appears above the tab contents.
@@ -49,6 +51,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
   location,
   tabs,
   expandable,
+  expandLabel = "Expand panel",
   pinnable,
   keepMounted,
   mainTabControl,
@@ -198,6 +201,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                 </Paper>
                 {/* Floating Button */}
                 <ThemeIcon
+                  role="button"
+                  aria-label={expandLabel}
+                  tabIndex={isButtonVisible && opened && buttonReady ? 0 : -1}
                   style={{
                     visibility: isButtonVisible ? "visible" : "hidden",
                     // position based on readiness and panel expansion
@@ -211,10 +217,16 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                   radius="xl"
                   size="lg"
                   onClick={expand}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault()
+                      expand()
+                    }
+                  }}
                   className={classes.floatingButton}
                   mod={{ expanded }}>
                   <Tooltip label={"Expand"}>
-                    <Icon name={"arrow-left-from-line"} aria-label={"Expand document preview panel"} />
+                    <Icon name={"arrow-left-from-line"} />
                   </Tooltip>
                 </ThemeIcon>
               </>

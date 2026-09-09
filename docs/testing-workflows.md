@@ -2,11 +2,17 @@
 
 This repository uses multiple feedback loops because the published component code and the exported testing helpers are both first-class products.
 
+The staged work to raise coverage and regression confidence is tracked in [Test Coverage and Confidence Plan](./test-coverage-plan.md).
+
 ## Testing Layers
 
-### Vitest
+### Direct component tests
 
-Run `yarn test` for the unit-style test suite configured through `vitest.config.ts`.
+Run `yarn test:components` for the fast jsdom component tests under `tests/components`.
+
+These tests are the primary regression layer for component logic: callback payloads, controlled and uncontrolled state, rerenders, disabled behaviour, and branch-heavy edge cases.
+
+Run `yarn test:unit` when component and hook changes should be checked together. These deterministic tests do not use the Storybook browser project's retry policy.
 
 ### Storybook
 
@@ -18,13 +24,45 @@ Storybook serves three purposes here:
 
 - Component documentation
 - Fast isolated development
-- Snapshot and interaction validation through the Storybook test runner
+- Browser rendering and interaction validation through the Storybook Vitest project
 
-Run `yarn test-storybook` while Storybook is running. If a visual or rendered markup change is intentional, refresh snapshots with `yarn test-storybook:update`.
+Run `yarn test:storybook` for the Storybook browser project. It starts and manages headless Chromium itself; a separately running Storybook server is not required. `yarn test-storybook` remains as a compatibility alias.
 
-Snapshot output is generally stored alongside the component under `src/lib/components/<Component>/__snapshots__`.
+Legacy snapshot files may still exist beside components, but there is currently no snapshot generation, comparison, or update command. Treat them as historical artifacts until an active visual-regression workflow is chosen.
 
-Known disabled snapshot cases live in [.storybook/test-runner.ts](/home/drew/projects/react-components/.storybook/test-runner.ts).
+### Coverage reports
+
+CI publishes two named streams, each running once:
+
+- `yarn test:coverage:unit` runs all direct component and hook tests, writes `coverage-unit`, and is the headline coverage report and backlog input.
+- `yarn test:coverage:storybook` runs stories in Chromium and writes `coverage-storybook`. Its coverage is diagnostic; its tests must still pass.
+- `yarn test:coverage:publish` runs both independently and exits unsuccessfully if either fails, while retaining both reports.
+- `yarn test:coverage:components` remains a component-only local diagnostic in `coverage-components`.
+- `yarn test:coverage` remains an optional combined diagnostic in `coverage`; CI does not use it.
+
+The two published streams use the same explicit scope: executable `src/lib` source, plus
+`src/utils/strings.ts` and `src/utils/nodes.tsx` imported by library components. Stories and
+Playwright testing helpers are excluded. AppSwitcher is measured, including any untested logic.
+Sandbox-only `src/utils/files.ts` is outside this scope. Browser/jsdom transforms may produce
+different instrumented totals, so do not subtract or average the percentages.
+
+`build/coverage-streams.json` defines `direct-v1` and `storybook-v1`, both with scope
+`react-components-library-v1`. The runner records success only after a zero exit code, removes
+stale reports before running, and prepares `.coverage-results/streams.json` with absolute report
+paths. Missing/interrupted/failed suite statuses become failed streams with null published metrics.
+CI generates a backlog only after a successful direct run. Coverage publishing remains best-effort;
+test failures remain blocking. Existing coverage thresholds are unchanged by this reporting migration.
+
+The live Hub must support named streams before adoption. The ready-to-activate project descriptor
+is `keep-server/build/coverage-hub/components-streams.json` in the orchestration workspace.
+After deploying compatible Hub code and verifying a named producer build, replace only the
+Components entry in `projects.json` with that descriptor. Keep/Manage entries remain unchanged.
+Old frontend history is retained, not relabelled as direct coverage.
+
+Give each behavioural contract one primary home: direct tests for state, callback payloads,
+rerenders and edge cases; Storybook plays for browser-specific behaviour; sandbox Playwright for
+composition and exported testing helpers. Documentation stories need not duplicate direct assertions.
+A sound browser test does not require a jsdom duplicate merely to raise the direct percentage.
 
 ### Sandbox App
 
@@ -57,7 +95,7 @@ When updating a component with meaningful UI or interaction changes, expect to t
 - Component implementation in `src/lib/components`
 - Public exports in `src/lib/main.ts`
 - Stories beside the component
-- Storybook snapshots
+- Representative visual fixtures, when an active visual workflow exists
 - Exported test utility in `src/lib/test-utils`
 - Sandbox showcase page in `src/pages/showcase`
 - Playwright page model and spec
@@ -79,7 +117,7 @@ Not every change requires every layer, but agents should check them deliberately
 
 1. Update the component
 2. Review stories for changed states, args, and interactions
-3. Review snapshots for intended changes
+3. Review representative visual states; legacy snapshots are inactive
 4. Check whether any `*Obj` helper or page model assumes old markup or behavior
 5. Run the narrowest relevant tests, then broader coverage if the surface is shared widely
 

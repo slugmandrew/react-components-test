@@ -2,7 +2,7 @@ import { Checkbox, Group, JsonInput, NumberInput, Stack, TextInput, Title } from
 import { useForm } from "@mantine/form"
 import { DatePickerInput } from "@mantine/dates"
 import React, { FC, useState } from "react"
-import { FormMode, FormValidateInput } from "@mantine/form/lib/types"
+import { FormMode, FormValidateInput } from "@mantine/form"
 import { onePerson, Person } from "../../../../storybook/mixins"
 import { CheckboxCard } from "../../CheckboxCard/CheckboxCard"
 import { Button } from "../../Button/Button"
@@ -40,7 +40,6 @@ const MF: FC<{ mode: FormMode }> = ({ mode }) => {
       <NumberInput label={"Favourite Number"} {...form.getInputProps("favouriteNumber")} />
       <TextInput label={"Email"} {...form.getInputProps("email")} />
       <TextInput label={"Bio"} {...form.getInputProps("bio")} />
-      {/* CheckboxCard doesn't seem to work in uncontrolled mode. */}
       <CheckboxCard label={"Available?"} {...form.getInputProps("available", { type: "checkbox" })} />
       <Checkbox label={"Available?"} {...form.getInputProps("available", { type: "checkbox" })} />
       <Group justify={"space-between"}>

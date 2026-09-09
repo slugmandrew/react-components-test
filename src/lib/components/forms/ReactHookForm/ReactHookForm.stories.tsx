@@ -52,7 +52,7 @@ const RHF = () => {
       <Controller
         control={control}
         name={"available"}
-        render={({ field }) => <CheckboxCard {...field} value={"available"} stacked checked={field.value} label={"Available?"} />}
+        render={({ field }) => <CheckboxCard {...field} value={"available"} checked={field.value} label={"Available?"} />}
       />
       <Controller
         control={control}

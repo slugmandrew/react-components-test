@@ -12,27 +12,22 @@ const dirname = typeof __dirname !== "undefined" ? __dirname : path.dirname(file
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
   test: {
-    // Retry a failed test a couple of times before giving up. The Storybook browser project is
-    // occasionally flaky on CI — a one-off Chromium page hiccup on a single story file, a different
-    // one each run — despite disk and memory being healthy. A retry lets a transient failure recover
-    // instead of failing the whole build. (We deliberately do NOT set fileParallelism: false here:
-    // forcing every story through one long-lived browser session made it crash late in the run;
-    // letting Vitest spread files across fresh browser instances is more stable.)
-    retry: 2,
     coverage: {
       provider: "v8",
       // json-summary -> coverage-summary.json (consumed by build/scripts/buildCoverageSite.cjs),
       // cobertura -> cobertura-coverage.xml (Azure DevOps Code Coverage tab), html -> the hosted report.
       reporter: ["text", "json", "html", "cobertura", "json-summary"],
-      include: ["src/lib/**/*.{ts,tsx}"],
+      include: ["src/lib/**/*.{ts,tsx}", "src/utils/strings.ts", "src/utils/nodes.tsx"],
       // Stories aren't product code; test-utils are exercised by Playwright (not the Vitest
-      // browser suite), so they'd otherwise report as uncovered.
-      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**"],
+      // browser suite), so they'd otherwise report as uncovered. AppSwitcher is currently unused
+      // and kept only for reference, so it is excluded rather than tested; revisit if it returns.
+      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**", "src/lib/components/AppSwitcher/**"],
     },
     projects: [
       {
         extends: true,
         test: {
+          name: "unit",
           globals: true,
           environment: "jsdom",
           setupFiles: ["./tests/setup.ts"],
@@ -50,6 +45,9 @@ export default defineConfig({
         ],
         test: {
           name: "storybook",
+          // The browser project occasionally encounters a transient Chromium page failure on CI.
+          // Deterministic unit and component tests deliberately do not inherit these retries.
+          retry: 2,
           browser: {
             enabled: true,
             headless: true,

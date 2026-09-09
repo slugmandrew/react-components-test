@@ -19,7 +19,7 @@ type UseSideDrawerWithDirtyStateReturn = {
  * Custom hook that expands on useSideDrawer to include dirty state handling for forms within the side drawer.
  *
  * @param sideDrawerName The name of the side panel.
- * @param region The region of the side panel. Can be "header", "left", or "right".
+ * @param region The region of the side panel. Can be "top", "left", or "right".
  *
  * @returns An object with the following properties:
  * - opened - Whether the drawer is open or not.
