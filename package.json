@@ -54,7 +54,7 @@
   ],
   "scripts": {
     "start": "vite dev",
-    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "typecheck": "tsc -p tsconfig.typecheck.json && tsc -p tests/tsconfig.json",
     "build": "yarn typecheck && vite build",
     "test": "yarn test:coverage-site && vitest run",
     "test:coverage-site": "node --test build/scripts/*.test.cjs",

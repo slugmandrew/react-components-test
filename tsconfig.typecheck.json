@@ -7,6 +7,5 @@
     "ignoreDeprecations": "6.0",
     "skipLibCheck": true
   },
-  "include": ["src"],
-  "exclude": ["src/**/*.stories.tsx"]
+  "include": ["src"]
 }

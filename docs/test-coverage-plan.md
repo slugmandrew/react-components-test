@@ -9,7 +9,7 @@ The goal is not merely to execute every line. Tests must fail when a public beha
 ## Reporting migration (September 2026)
 
 CI now publishes direct whole-library coverage and Storybook browser execution separately.
-The direct stream includes hooks, AppSwitcher and shared component utilities; it feeds the backlog.
+The direct stream includes hooks and shared component utilities; it feeds the backlog. `AppSwitcher` is currently unused and kept only for reference, so it is excluded from coverage (see `vitest.config.ts`) rather than tested.
 The original combined baseline below is historical and is not comparable to this new scope.
 See [Testing Workflows](./testing-workflows.md) for commands, failure semantics and test ownership.
 A baseline on the new per-stream scope now exists (see below); numeric gates remain future work, deferred to Phase 6 pending assertion review.
@@ -18,18 +18,18 @@ A baseline on the new per-stream scope now exists (see below); numeric gates rem
 
 ### Current baseline — direct stream (September 2026)
 
-The direct unit/component stream is the gating scope and the source for the backlog. Captured on `task/75076-code-coverage` on 8 September 2026 (`yarn test:coverage:unit`):
+The direct unit/component stream is the gating scope and the source for the backlog. Captured on `task/75076-code-coverage` on 9 September 2026 (`yarn test:coverage:unit`), with the unused `AppSwitcher` excluded:
 
 | Metric     | Covered | Total | Percentage |
 | ---------- | ------: | ----: | ---------: |
-| Lines      |     598 |   640 |     93.43% |
-| Statements |     646 |   694 |     93.08% |
-| Branches   |     655 |   736 |     88.99% |
-| Functions  |     231 |   254 |     90.94% |
+| Lines      |     598 |   608 |     98.35% |
+| Statements |     646 |   659 |     98.02% |
+| Branches   |     661 |   721 |     91.67% |
+| Functions  |     231 |   238 |     97.05% |
 
-The Storybook browser-execution stream is published separately as a render/smoke signal and is not a gate. Captured the same day (`yarn test:coverage:storybook`): 62.42% lines (427 / 684), 61.96% statements, 63.45% branches, 50.39% functions. Stories with `play` assertions additionally provide behavioural coverage.
+The Storybook browser-execution stream is published separately as a render/smoke signal and is not a gate. Captured the same day (`yarn test:coverage:storybook`), also with `AppSwitcher` excluded: 64.57% lines (421 / 652), 64.09% statements, 65.04% branches, 53.36% functions. Stories with `play` assertions additionally provide behavioural coverage.
 
-Against the final hard floor (95/95/90/90), the direct stream is short on lines (+1.6pts), statements (+1.9pts) and branches (+1.0pt); functions already clear it. Closing that gap is the remaining Phase 3 work.
+The direct stream now clears the final hard floor (95/95/90/90) on every metric. Remaining Phase 3 work is about assertion quality and closing per-file gaps rather than raising the headline percentages.
 
 ### Original combined baseline (historical)
 
@@ -52,10 +52,10 @@ These are progress checkpoints for the gating direct stream while the suite is b
 | ---------------------------- | ----: | ---------: | -------: | --------: |
 | Baseline (historical, combined) |   63% |        63% |      63% |       50% |
 | Intermediate checkpoint      |   80% |        80% |      75% |       75% |
-| Direct stream (8 Sep 2026)   |   93% |        93% |      89% |       91% |
+| Direct stream (9 Sep 2026)   |   98% |        98% |      92% |       97% |
 | Final hard floor             |   95% |        95% |      90% |       90% |
 
-The direct stream is past the intermediate checkpoint and approaching the final hard floor; only lines, statements and branches remain below it.
+The direct stream now clears the final hard floor on every metric. The floor is not yet enforced in CI (Phase 6); the numbers above are the achieved standing, not a gate.
 
 Additional final gates:
 
@@ -96,7 +96,7 @@ A separate `.test.tsx` file is not inherently more valuable than a story test. T
 - [x] Remove `tests/dummy.test.ts` once the real unit suite is established.
 - [x] Correct `docs/testing-workflows.md`: the documented `test-storybook:update` script and `.storybook/test-runner.ts` snapshot workflow do not currently exist.
 - [ ] Decide and document the active visual-regression workflow rather than implying that snapshots are already running.
-- [x] Make `yarn build` or a dedicated command explicitly verify TypeScript and generated declarations. `yarn typecheck` (`tsc -p tsconfig.typecheck.json`) now runs as part of `yarn build`, which both CI pipelines invoke; it covers all of `src` except `*.stories.tsx`. Extending the gate to stories, `tests/`, and `playwright/` is follow-up: those carry pre-existing type errors (a MultiSelect story generic, Playwright `Page`/`Locator` mixups, a font side-effect import).
+- [x] Make `yarn build` or a dedicated command explicitly verify TypeScript and generated declarations. `yarn typecheck` (`tsc -p tsconfig.typecheck.json && tsc -p tests/tsconfig.json`) now runs as part of `yarn build`, which both CI pipelines invoke. It covers all of `src` (including stories) and the root `tests/` folder. `playwright/` is not yet gated: `TablePageObj` passes a `Locator` where `TableObj` expects a `Page` — a real fix to the exported testing API, tracked as follow-up.
 
 Exit criteria:
 
@@ -185,14 +185,13 @@ Use focused Testing Library tests as the primary behavioural contract. Add Story
 Work in this order:
 
 1. `SideDrawerTabbed`
-2. `AppSwitcher`
-3. `SideDrawer`
-4. `PageHeader`
-5. `NotificationDrawer`
-6. `BaseCard`
-7. `Dropdown`
+2. `SideDrawer`
+3. `PageHeader`
+4. `NotificationDrawer`
+5. `BaseCard`
+6. `Dropdown`
 
-`AppSwitcher` is included in the new reporting scope so its untested logic remains visible while its future is decided.
+`AppSwitcher` was previously kept in scope while its future was decided. It is now confirmed unused and retained only for reference, so it is excluded from coverage in `vitest.config.ts`. Re-include and test it if it is ever brought back into use.
 
 For every stateful component, cover the applicable behaviours:
 
@@ -206,7 +205,7 @@ For every stateful component, cover the applicable behaviours:
 - [ ] Prop changes through rerender
 - [ ] Absence of callbacks or optional content
 
-Current result (direct stream, 8 September 2026): all non-excluded component source files remain above the 70% per-file floor for statements, branches, functions, and lines. The direct unit/component stream reports 93.08% statements, 88.99% branches, 90.94% functions, and 93.43% lines. The earlier combined-suite figures (96.58% lines) predate the September reporting split and are no longer directly comparable.
+Current result (direct stream, 9 September 2026): all non-excluded component source files remain above the 70% per-file floor for statements, branches, functions, and lines. With the unused `AppSwitcher` excluded, the direct unit/component stream reports 98.02% statements, 91.67% branches, 97.05% functions, and 98.35% lines. The earlier combined-suite figures (96.58% lines) predate the September reporting split and are no longer directly comparable.
 
 Exit criteria:
 

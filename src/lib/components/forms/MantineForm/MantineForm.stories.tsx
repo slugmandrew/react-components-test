@@ -2,7 +2,7 @@ import { Checkbox, Group, JsonInput, NumberInput, Stack, TextInput, Title } from
 import { useForm } from "@mantine/form"
 import { DatePickerInput } from "@mantine/dates"
 import React, { FC, useState } from "react"
-import { FormMode, FormValidateInput } from "@mantine/form/lib/types"
+import { FormMode, FormValidateInput } from "@mantine/form"
 import { onePerson, Person } from "../../../../storybook/mixins"
 import { CheckboxCard } from "../../CheckboxCard/CheckboxCard"
 import { Button } from "../../Button/Button"

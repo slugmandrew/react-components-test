@@ -19,8 +19,9 @@ export default defineConfig({
       reporter: ["text", "json", "html", "cobertura", "json-summary"],
       include: ["src/lib/**/*.{ts,tsx}", "src/utils/strings.ts", "src/utils/nodes.tsx"],
       // Stories aren't product code; test-utils are exercised by Playwright (not the Vitest
-      // browser suite), so they'd otherwise report as uncovered.
-      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**"],
+      // browser suite), so they'd otherwise report as uncovered. AppSwitcher is currently unused
+      // and kept only for reference, so it is excluded rather than tested; revisit if it returns.
+      exclude: ["src/lib/**/*.stories.tsx", "src/lib/test-utils/**", "src/lib/components/AppSwitcher/**"],
     },
     projects: [
       {

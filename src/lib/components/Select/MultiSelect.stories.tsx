@@ -30,12 +30,12 @@ const meta = {
       </Stack>
     ),
   ],
-} satisfies Meta<typeof MultiSelect>
+} satisfies Meta<typeof MultiSelect<string>>
 
 export default meta
-type Story = StoryObj<typeof MultiSelect>
+type Story = StoryObj<typeof MultiSelect<string>>
 
-const SelectWithState: FC<MultiSelectProps> = (args) => {
+const SelectWithState: FC<MultiSelectProps<string>> = (args) => {
   const [value, setValue] = useState<string[]>([])
   return <MultiSelect {...args} value={value} onChange={setValue} />
 }
