@@ -2,7 +2,7 @@
   "streams": [
     {
       "id": "direct-v1",
-      "label": "Direct unit/component",
+      "label": "Component",
       "tabLabel": "Component",
       "scope": "react-components-library-v1",
       "format": "vitest",
@@ -10,7 +10,7 @@
     },
     {
       "id": "storybook-v1",
-      "label": "Storybook browser execution",
+      "label": "Storybook",
       "tabLabel": "Storybook",
       "scope": "react-components-library-v1",
       "format": "vitest",
