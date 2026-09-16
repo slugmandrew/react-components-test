@@ -24,9 +24,15 @@
  *   - a Vitest coverage-summary.json (produced by the coverage run)
  *   - git history (churn over the last N months)
  *
+ * When Vitest runs from a copied source tree (e.g. Maven copies src/main/react into target/sources and
+ * runs there), the coverage-summary keys point at that copied tree while we enumerate/churn the original
+ * --src tree, so a repo-relative join misses and every file reads 0%. Pass --coverage-src to name the src
+ * root the coverage keys are rooted at; keys are re-anchored onto --src before joining. Omit it (or set it
+ * equal to --src) when Vitest runs in place (manage, react-components) and nothing is re-anchored.
+ *
  * Usage:
  *   node testBacklog.cjs \
- *     [--src src] [--coverage-summary coverage/coverage-summary.json] \
+ *     [--src src] [--coverage-summary coverage/coverage-summary.json] [--coverage-src <dir>] \
  *     [--repo-root <dir>] [--top 40] [--months 12] \
  *     [--config build/testBacklog.config.json]  # per-repo include/exclude (see below) \
  *     [--out <test-backlog.md>] [--json-out <backlog.json>] [--json]
@@ -50,6 +56,9 @@ const months = parseInt(getFlag("months", "12"), 10)
 const repoRootArg = getFlag("repo-root", "")
 const repoRoot = path.resolve(repoRootArg || execSync("git rev-parse --show-toplevel").toString().trim())
 const srcDir = path.resolve(repoRoot, getFlag("src", "src"))
+// The src root the coverage-summary paths are rooted at; defaults to --src (Vitest ran in place). When it
+// differs (Vitest ran from a copied tree), coverage keys are re-anchored from here onto --src before the join.
+const coverageSrc = path.resolve(repoRoot, getFlag("coverage-src", getFlag("src", "src")))
 const summaryPath = path.resolve(repoRoot, getFlag("coverage-summary", "coverage/coverage-summary.json"))
 const coverageDir = path.dirname(summaryPath)
 const mdOut = path.resolve(repoRoot, getFlag("out", path.join(coverageDir, "test-backlog.md")))
@@ -134,11 +143,23 @@ else console.warn(`⚠  source dir not found: ${srcRel}`)
 // ---- 2. Load coverage summary (optional but recommended) --------------------
 /** @type {Record<string, { pct: number, fns: number | null }>} rel -> coverage info */
 const coverage = {}
+// Re-anchor a coverage-summary key onto the enumerated --src tree. When --coverage-src differs from --src
+// (Vitest ran from a copied tree) and the key sits under it, rewrite its prefix so the repo-relative key
+// matches the enumerated file; otherwise fall back to the original repo-relative mapping (a no-op default).
+const remapCoverageKey = (key) => {
+  if (coverageSrc !== srcDir) {
+    const keyAbs = path.resolve(repoRoot, key)
+    if (keyAbs === coverageSrc || keyAbs.startsWith(coverageSrc + path.sep)) {
+      return toRel(path.join(srcDir, path.relative(coverageSrc, keyAbs)))
+    }
+  }
+  return toRel(key)
+}
 if (fs.existsSync(summaryPath)) {
   const summary = JSON.parse(fs.readFileSync(summaryPath, "utf8"))
   for (const [key, data] of Object.entries(summary)) {
     if (key === "total") continue
-    coverage[toRel(key)] = {
+    coverage[remapCoverageKey(key)] = {
       pct: data.lines && typeof data.lines.pct === "number" ? data.lines.pct : 0,
       // functions.total === 0 means the file is type-declarations / bare constants — nothing
       // executable to unit-test. We drop those so the list stays actionable.
