@@ -1,0 +1,236 @@
+import { ReactNode } from "react"
+import { MantineProvider } from "@mantine/core"
+import { fireEvent, screen, waitFor } from "@testing-library/react"
+import { DocumentViewer } from "components/DocumentViewer/DocumentViewer"
+import { renderWithMantine } from "./renderWithMantine"
+
+const mocks = vi.hoisted(() => ({
+  pdfPageCount: 3,
+  resetTransform: vi.fn(),
+  toast: vi.fn(),
+  zoomIn: vi.fn(),
+  zoomOut: vi.fn(),
+}))
+
+vi.mock("react-pdf", () => ({
+  Document: ({
+    children,
+    file,
+    onLoadError,
+    onLoadSuccess,
+  }: {
+    children: ReactNode
+    file: Blob
+    onLoadError: (error: Error) => void
+    onLoadSuccess: (result: { numPages: number }) => void
+  }) => (
+    <section data-testid="pdf-document" data-file-size={file.size}>
+      <button onClick={() => onLoadSuccess({ numPages: mocks.pdfPageCount })}>Finish loading PDF</button>
+      <button onClick={() => onLoadError(new Error("Unreadable PDF"))}>Fail loading PDF</button>
+      {children}
+    </section>
+  ),
+  Page: ({ pageNumber, width }: { pageNumber: number; width: number }) => <output data-testid="pdf-page" data-page-number={pageNumber} data-width={width} />,
+  pdfjs: { GlobalWorkerOptions: { workerSrc: "" } },
+}))
+
+vi.mock("../../src/lib/hooks/useToast", () => ({ useToast: () => ({ toast: mocks.toast }) }))
+
+vi.mock("react-zoom-pan-pinch", () => ({
+  TransformComponent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  TransformWrapper: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  useControls: () => ({
+    resetTransform: mocks.resetTransform,
+    zoomIn: mocks.zoomIn,
+    zoomOut: mocks.zoomOut,
+  }),
+}))
+
+beforeEach(() => {
+  vi.clearAllMocks()
+  mocks.pdfPageCount = 3
+  observedWidth = 720
+  vi.stubGlobal("ResizeObserver", TestResizeObserver)
+  vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(() => ({ width: observedWidth }) as DOMRect)
+})
+afterEach(() => vi.restoreAllMocks())
+afterAll(() => vi.unstubAllGlobals())
+
+let observedWidth = 720
+
+class TestResizeObserver implements ResizeObserver {
+  constructor(private readonly callback: ResizeObserverCallback) {}
+  disconnect = vi.fn()
+  observe = (target: Element) => this.callback([{ contentRect: { width: observedWidth } as DOMRectReadOnly, target } as ResizeObserverEntry], this)
+  unobserve = vi.fn()
+}
+
+describe("DocumentViewer", () => {
+  it.each(["application/octet-stream", "IMAGE/BMP; charset=binary", "image/tiff"])('explains that "%s" cannot be previewed', (contentType) => {
+    renderWithMantine(<DocumentViewer data={new Blob(["unsupported"])} contentType={contentType} />)
+
+    expect(screen.getByRole("alert")).toHaveTextContent("No preview available")
+    expect(screen.getByRole("alert")).toHaveTextContent("No preview is available for files of this type.")
+  })
+
+  it.each(["image/png", "image/jpg", "image/jpeg", "image/gif", "image/x-icon", "image/vnd.microsoft.icon"])(
+    'previews supported image type "%s"',
+    (contentType) => {
+      const createObjectURL = vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:document-preview")
+      const revokeObjectURL = vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined)
+      const data = new Blob(["image"], { type: contentType })
+
+      const { unmount } = renderWithMantine(<DocumentViewer data={data} contentType={`${contentType}; charset=binary`} />)
+
+      expect(screen.getByAltText("A preview of the document")).toHaveAttribute("src", "blob:document-preview")
+      expect(createObjectURL).toHaveBeenCalledWith(data)
+
+      fireEvent.click(screen.getByRole("button", { name: "Zoom out" }))
+      fireEvent.click(screen.getByRole("button", { name: "Fit to window" }))
+      fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
+
+      expect(mocks.zoomOut).toHaveBeenCalledOnce()
+      expect(mocks.resetTransform).toHaveBeenCalledOnce()
+      expect(mocks.zoomIn).toHaveBeenCalledOnce()
+
+      unmount()
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:document-preview")
+    },
+  )
+
+  it.each([
+    ["text/html; charset=utf-8", '<script>alert("XSS")</script><a href="https://example.com">Safe text</a>'],
+    ["image/svg+xml", '<svg onload="alert(1)"><a xlink:href="https://example.com"><text>Safe SVG</text></a></svg>'],
+  ])('sanitises and isolates markup for "%s"', async (contentType, markup) => {
+    renderWithMantine(<DocumentViewer data={new Blob([markup], { type: contentType })} contentType={contentType} />)
+
+    const iframe = screen.getByTitle("Document preview") as HTMLIFrameElement
+    expect(iframe).toHaveAttribute("sandbox", "allow-same-origin")
+
+    await waitFor(() => expect(iframe.contentDocument?.body.textContent).toContain("Safe"))
+    expect(iframe.contentDocument?.querySelector("script")).toBeNull()
+    expect(iframe.contentDocument?.querySelector("[onload]")).toBeNull()
+    expect(iframe.contentDocument?.querySelector("[href], [xlink\\:href]")).toBeNull()
+  })
+
+  it("pretty-prints valid XML as inert text", async () => {
+    const xml = '<?xml version="1.0"?><root><item id="1">value</item><empty /></root>'
+    renderWithMantine(<DocumentViewer data={new Blob([xml])} contentType="application/vnd.formpipe+xml; charset=utf-8" />)
+
+    const preview = await screen.findByLabelText("XML document preview")
+    expect(preview.textContent).toBe('<?xml version="1.0"?>\n<root>\n  <item id="1">value</item>\n  <empty/>\n</root>')
+    expect(preview.querySelector("root")).toBeNull()
+  })
+
+  it("escapes XML values and preserves comments while pretty-printing mixed content", async () => {
+    const xml = '<root title="&quot;&amp;"><!--note--><child>Tom &amp; Jerry</child> tail &amp; more</root>'
+    renderWithMantine(<DocumentViewer data={new Blob([xml])} contentType="application/xml" />)
+
+    const preview = await screen.findByLabelText("XML document preview")
+    expect(preview.textContent).toBe('<root title="&quot;&amp;">\n  <!--note-->\n  <child>Tom &amp; Jerry</child>\n  tail &amp; more\n</root>')
+  })
+
+  it("shows malformed XML unchanged and explains empty XML", async () => {
+    const malformed = "<root><item></root>"
+    const { rerender } = renderWithMantine(<DocumentViewer data={new Blob([malformed])} contentType="text/xml" />)
+
+    expect(await screen.findByLabelText("XML document preview")).toHaveTextContent(malformed)
+
+    rerender(
+      <MantineProvider env="test">
+        <DocumentViewer data={new Blob(["   "])} contentType="application/xml" />
+      </MantineProvider>,
+    )
+    expect(await screen.findByRole("alert")).toHaveTextContent("The XML document is empty.")
+  })
+
+  it.each(["text/html", "application/xml"])('shows a read error for "%s"', async (contentType) => {
+    vi.spyOn(FileReader.prototype, "readAsText").mockImplementation(function (this: FileReader) {
+      this.onerror?.(new ProgressEvent("error") as ProgressEvent<FileReader>)
+    })
+
+    renderWithMantine(<DocumentViewer data={new Blob(["unreadable"])} contentType={contentType} />)
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("The document could not be read.")
+  })
+
+  it("sizes a PDF to its container and pages through it", async () => {
+    const onPdfLoadSuccess = vi.fn()
+    renderWithMantine(<DocumentViewer data={new Blob(["pdf"])} contentType="application/pdf; charset=binary" onPdfLoadSuccess={onPdfLoadSuccess} />)
+
+    expect(await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })).toHaveAttribute("data-width", "720")
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+
+    expect(onPdfLoadSuccess).toHaveBeenCalledOnce()
+    expect(screen.getByText("Page 1 of 3")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
+
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }))
+    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }))
+    expect(screen.getByText("Page 3 of 3")).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
+  })
+
+  it("waits for a positive container width before rendering a PDF page", async () => {
+    observedWidth = 0
+    renderWithMantine(<DocumentViewer data={new Blob(["pdf"])} contentType="application/pdf" />)
+
+    expect(screen.queryByTestId("pdf-page")).not.toBeInTheDocument()
+  })
+
+  it("disables both PDF controls for a single-page document", async () => {
+    mocks.pdfPageCount = 1
+    renderWithMantine(<DocumentViewer data={new Blob(["pdf"])} contentType="application/pdf" />)
+
+    await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
+  })
+
+  it("uses the supplied PDF error callback instead of a toast", async () => {
+    const onPdfLoadError = vi.fn()
+    renderWithMantine(<DocumentViewer data={new Blob(["pdf"])} contentType="application/pdf" onPdfLoadError={onPdfLoadError} />)
+
+    await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })
+    fireEvent.click(screen.getByRole("button", { name: "Fail loading PDF" }))
+
+    expect(onPdfLoadError).toHaveBeenCalledWith(expect.objectContaining({ message: "Unreadable PDF" }))
+    expect(mocks.toast).not.toHaveBeenCalled()
+  })
+
+  it("shows an error toast when PDF loading fails without a callback", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(1_788_000_000_000)
+    renderWithMantine(<DocumentViewer data={new Blob(["pdf"])} contentType="application/pdf" />)
+
+    await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })
+    fireEvent.click(screen.getByRole("button", { name: "Fail loading PDF" }))
+
+    expect(mocks.toast).toHaveBeenCalledWith({
+      id: "error-loading-pdf-1788000000000",
+      message: "An error occurred while loading the PDF",
+      timestamp: 1_788_000_000_000,
+      title: "Error loading PDF",
+      variant: "error",
+    })
+  })
+
+  it("resets PDF paging when the document changes", async () => {
+    const { rerender } = renderWithMantine(<DocumentViewer data={new Blob(["first"])} contentType="application/pdf" />)
+    await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }))
+    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
+
+    rerender(
+      <MantineProvider env="test">
+        <DocumentViewer data={new Blob(["second"])} contentType="application/pdf" />
+      </MantineProvider>,
+    )
+
+    await waitFor(() => expect(screen.getByTestId("pdf-page")).toHaveAttribute("data-page-number", "1"))
+    expect(screen.queryByText(/Page 1 of/)).not.toBeInTheDocument()
+  })
+})

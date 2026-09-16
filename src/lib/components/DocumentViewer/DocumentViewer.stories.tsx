@@ -1,0 +1,129 @@
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, userEvent, waitFor, within } from "storybook/test"
+import { DocumentViewer } from "./DocumentViewer"
+import DummyPDF from "../../../storybook/assets/dummy.pdf"
+import DummySinglePagePDF from "../../../storybook/assets/dummySinglePage.pdf"
+import DummyGIF from "../../../storybook/assets/dummy.gif"
+import DummyICO from "../../../storybook/assets/Formpipe.ico"
+import DummyJPEG from "../../../storybook/assets/Formpipe.jpeg"
+import DummyJPG from "../../../storybook/assets/Formpipe.jpg"
+import DummyPNG from "../../../storybook/assets/Formpipe.png"
+import DummyHTML from "../../../storybook/assets/dummy.html?raw"
+import DummySVG from "../../../storybook/assets/Formpipe.svg?raw"
+
+const meta = {
+  title: "Formpipe/DocumentViewer",
+  component: DocumentViewer,
+  args: {
+    data: new Blob(),
+    contentType: "application/octet-stream",
+  },
+  argTypes: {
+    data: { control: false },
+    contentType: { control: false },
+    onPdfLoadError: { control: false },
+    onPdfLoadSuccess: { control: false },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ height: 600, margin: "0 auto", width: 700 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  render: (args, { loaded }) => <DocumentViewer {...args} data={(loaded.data as Blob | undefined) ?? args.data} />,
+} satisfies Meta<typeof DocumentViewer>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+const blobLoader = (url: string) => async () => ({ data: await fetch(url).then((response) => response.blob()) })
+
+export const PDF: Story = {
+  args: { contentType: "application/pdf" },
+  loaders: [blobLoader(DummyPDF)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.findByText("Page 1 of 2", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "Next page" }))
+    await expect(canvas.findByText("Page 2 of 2")).resolves.toBeInTheDocument()
+  },
+}
+
+export const PDFSinglePage: Story = {
+  args: { contentType: "application/pdf" },
+  loaders: [blobLoader(DummySinglePagePDF)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.findByText("Page 1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await expect(canvas.getByRole("button", { name: "Previous page" })).toBeDisabled()
+    await expect(canvas.getByRole("button", { name: "Next page" })).toBeDisabled()
+  },
+}
+
+export const PDFLoadFailed: Story = {
+  args: { contentType: "application/pdf", data: new Blob(["Invalid PDF data"], { type: "application/pdf" }) },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).findByText("Failed to load PDF file.", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+  },
+}
+
+export const HTML: Story = {
+  args: { contentType: "text/html; charset=utf-8", data: new Blob([DummyHTML], { type: "text/html" }) },
+  play: async ({ canvasElement }) => {
+    const iframe = within(canvasElement).getByTitle("Document preview") as HTMLIFrameElement
+    await waitFor(() => expect(iframe.contentDocument?.body.textContent?.trim()).not.toBe(""))
+    await expect(iframe.contentDocument?.querySelector("script")).toBeNull()
+  },
+}
+
+export const SVG: Story = {
+  args: { contentType: "image/svg+xml", data: new Blob([DummySVG], { type: "image/svg+xml" }) },
+  play: async ({ canvasElement }) => {
+    const iframe = within(canvasElement).getByTitle("Document preview") as HTMLIFrameElement
+    await waitFor(() => expect(iframe.contentDocument?.querySelector("svg")).toBeInTheDocument())
+  },
+}
+
+export const XML: Story = {
+  args: { contentType: "application/xml", data: new Blob(['<?xml version="1.0"?><jobs><job id="75337"><status>Ready</status></job></jobs>']) },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).findByLabelText("XML document preview")).resolves.toHaveTextContent("Ready")
+  },
+}
+
+export const MalformedXML: Story = {
+  args: { contentType: "text/xml", data: new Blob(["<jobs><job></jobs>"]) },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).findByLabelText("XML document preview")).resolves.toHaveTextContent("<jobs><job></jobs>")
+  },
+}
+
+const imageStory = (contentType: string, url: string): Story => ({
+  args: { contentType },
+  loaders: [blobLoader(url)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.findByAltText("A preview of the document")).resolves.toBeInTheDocument()
+    await expect(canvas.getByRole("button", { name: "Zoom out" })).toBeEnabled()
+    await expect(canvas.getByRole("button", { name: "Fit to window" })).toBeEnabled()
+    await expect(canvas.getByRole("button", { name: "Zoom in" })).toBeEnabled()
+  },
+})
+
+export const PNG = imageStory("image/png", DummyPNG)
+export const JPG = imageStory("image/jpg", DummyJPG)
+export const JPEG = imageStory("image/jpeg", DummyJPEG)
+export const GIF = imageStory("image/gif", DummyGIF)
+export const ICO = imageStory("image/x-icon", DummyICO)
+
+const unsupportedStory = (contentType: string): Story => ({
+  args: { contentType, data: new Blob(["unsupported"]) },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("alert")).toHaveTextContent("No preview is available for files of this type.")
+  },
+})
+
+export const BMP = unsupportedStory("image/bmp")
+export const TIFF = unsupportedStory("image/tiff")
+export const Unsupported = unsupportedStory("application/octet-stream")

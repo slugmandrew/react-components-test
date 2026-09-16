@@ -34,6 +34,7 @@
     "./Button.css": "./dist/lib/components/Button/Button.css",
     "./CheckboxCard.css": "./dist/lib/components/CheckboxCard/CheckboxCard.css",
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
+    "./DocumentViewer.css": "./dist/lib/components/DocumentViewer/DocumentViewer.css",
     "./ExpandablePanel.css": "./dist/lib/components/ExpandablePanel/ExpandablePanel.css",
     "./InfoCard.css": "./dist/lib/components/InfoCard/InfoCard.css",
     "./ListCard.css": "./dist/lib/components/ListCard/ListCard.css",
@@ -55,7 +56,7 @@
   "scripts": {
     "start": "vite dev",
     "typecheck": "tsc -p tsconfig.typecheck.json && tsc -p tests/tsconfig.json",
-    "build": "yarn typecheck && vite build",
+    "build": "yarn typecheck && vite build && node build/scripts/assertDocumentViewerBuild.cjs",
     "test": "yarn test:coverage-site && vitest run",
     "test:coverage-site": "node --test build/scripts/*.test.cjs",
     "test:unit": "vitest run --project=unit",
@@ -83,8 +84,12 @@
     "@mantine/notifications": "9.4.0",
     "@tanstack/react-table": "8.19.3",
     "dayjs": "1.11.12",
+    "dompurify": "3.2.6",
+    "pdfjs-dist": "5.4.296",
     "react": "19.2.7",
     "react-dom": "19.2.7",
+    "react-pdf": "10.4.1",
+    "react-zoom-pan-pinch": "3.6.1",
     "zustand": "5.0.14"
   },
   "peerDependencies": {

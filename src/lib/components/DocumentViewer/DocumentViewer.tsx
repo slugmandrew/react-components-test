@@ -1,0 +1,131 @@
+import { FC, lazy, PropsWithChildren, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { Box, Group, Stack, UnstyledButton } from "@mantine/core"
+import { TransformComponent, TransformWrapper, useControls } from "react-zoom-pan-pinch"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { MessageBox } from "../MessageBox/MessageBox"
+import classes from "./DocumentViewer.module.css"
+import { MarkupViewer, XmlViewer } from "./MarkupViewer"
+
+const PdfViewer = lazy(() => import("./PdfViewer").then(({ PdfViewer: Component }) => ({ default: Component })))
+
+export type DocumentViewerProps = {
+  data: Blob
+  contentType: string
+  onPdfLoadError?: (error: Error) => void
+  onPdfLoadSuccess?: () => void
+}
+
+type DocumentKind = "pdf" | "image" | "html" | "svg" | "xml" | "other"
+
+function documentKind(contentType: string): DocumentKind {
+  const mimeType = contentType.split(";", 1)[0].trim().toLowerCase()
+  switch (mimeType) {
+    case "application/pdf":
+      return "pdf"
+    case "text/html":
+      return "html"
+    case "image/svg+xml":
+      return "svg"
+    case "text/xml":
+    case "application/xml":
+      return "xml"
+    case "image/png":
+    case "image/jpg":
+    case "image/jpeg":
+    case "image/gif":
+    case "image/x-icon":
+    case "image/vnd.microsoft.icon":
+      return "image"
+    default:
+      return mimeType.endsWith("+xml") ? "xml" : "other"
+  }
+}
+
+const FloatingButtonPanel: FC<PropsWithChildren> = ({ children }) => (
+  <Group gap={0} className={classes.floatingButtonPanel}>
+    {children}
+  </Group>
+)
+
+const ImageControls: FC = () => {
+  const { zoomIn, zoomOut, resetTransform } = useControls()
+
+  return (
+    <FloatingButtonPanel>
+      <ActionIcon
+        aria-label="Zoom out"
+        icon="magnifying-glass-minus"
+        matchFormSize
+        onClick={() => zoomOut(0.2)}
+        size="sm"
+        tooltip="Zoom out"
+        variant="subtle"
+      />
+      <UnstyledButton aria-label="Fit to window" className={classes.centralButton} onClick={() => resetTransform()}>
+        Fit to window
+      </UnstyledButton>
+      <ActionIcon aria-label="Zoom in" icon="magnifying-glass-plus" matchFormSize onClick={() => zoomIn(0.2)} size="sm" tooltip="Zoom in" variant="subtle" />
+    </FloatingButtonPanel>
+  )
+}
+
+const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
+  const objectUrl = useMemo(() => URL.createObjectURL(data), [data])
+
+  useEffect(() => {
+    return () => URL.revokeObjectURL(objectUrl)
+  }, [objectUrl])
+
+  return (
+    <Box className={classes.imageViewer}>
+      <TransformWrapper centerOnInit centerZoomedOut limitToBounds minScale={0.5} wheel={{ disabled: true }}>
+        <TransformComponent wrapperClass={classes.transformWrapper} contentClass={classes.transformContent}>
+          <img alt="A preview of the document" className={classes.image} src={objectUrl} />
+        </TransformComponent>
+        <ImageControls />
+      </TransformWrapper>
+    </Box>
+  )
+}
+
+/** Renders a browser preview for a supported document type. */
+export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onPdfLoadError, onPdfLoadSuccess }) => {
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(0)
+  const kind = documentKind(contentType)
+
+  useLayoutEffect(() => {
+    const container = containerRef.current
+    if (!container) return
+
+    const updateWidth = (nextWidth: number) => setWidth(Math.max(0, Math.floor(nextWidth)))
+    updateWidth(container.getBoundingClientRect().width || container.clientWidth)
+    const observer = new ResizeObserver(([entry]) => updateWidth(entry.contentRect.width))
+    observer.observe(container)
+    return () => observer.disconnect()
+  }, [])
+
+  let preview
+  if (kind === "image") preview = <ImageViewer data={data} />
+  else if (kind === "html" || kind === "svg") preview = <MarkupViewer blob={data} contentType={contentType.split(";", 1)[0]} />
+  else if (kind === "xml") preview = <XmlViewer blob={data} />
+  else if (kind === "pdf") {
+    preview = (
+      <Suspense fallback={null}>
+        <PdfViewer data={data} onLoadError={onPdfLoadError} onLoadSuccess={onPdfLoadSuccess} width={width} />
+      </Suspense>
+    )
+  } else {
+    preview = (
+      <Stack align="center">
+        <MessageBox title="No preview available">No preview is available for files of this type.</MessageBox>
+      </Stack>
+    )
+  }
+
+  return (
+    <div className={classes.viewer} data-testid="document-preview" ref={containerRef}>
+      {preview}
+    </div>
+  )
+}
