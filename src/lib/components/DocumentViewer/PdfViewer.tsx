@@ -50,7 +50,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({ data, onLoadError, onLoadSuccess
   if (width <= 0) return null
 
   return (
-    <Flex align="center" className={classes.pdfViewer} direction="column" justify="center">
+    <Flex align="center" className={classes.pdfViewer} direction="column" justify="flex-start">
       <Document file={data} loading="" noData="No preview available" onLoadError={handleLoadError} onLoadSuccess={handleLoadSuccess}>
         <Page loading="" pageNumber={pageNumber} renderAnnotationLayer={false} renderMode="canvas" renderTextLayer={false} width={width} />
       </Document>

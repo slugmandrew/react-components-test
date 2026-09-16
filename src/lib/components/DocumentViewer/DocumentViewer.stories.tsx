@@ -10,6 +10,7 @@ import DummyJPG from "../../../storybook/assets/Formpipe.jpg"
 import DummyPNG from "../../../storybook/assets/Formpipe.png"
 import DummyHTML from "../../../storybook/assets/dummy.html?raw"
 import DummySVG from "../../../storybook/assets/Formpipe.svg?raw"
+import classes from "./DocumentViewer.module.css"
 
 const meta = {
   title: "Formpipe/DocumentViewer",
@@ -26,7 +27,18 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div style={{ height: 600, margin: "0 auto", width: 700 }}>
+      <div
+        data-testid="document-viewer-frame"
+        style={{
+          border: "1px solid var(--mantine-color-default-border)",
+          boxSizing: "border-box",
+          height: 480,
+          margin: "0 auto",
+          maxWidth: "100%",
+          overflow: "hidden",
+          resize: "both",
+          width: 700,
+        }}>
         <Story />
       </div>
     ),
@@ -54,10 +66,24 @@ export const PDFSinglePage: Story = {
   args: { contentType: "application/pdf" },
   loaders: [blobLoader(DummySinglePagePDF)],
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.findByText("Page 1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
-    await expect(canvas.getByRole("button", { name: "Previous page" })).toBeDisabled()
-    await expect(canvas.getByRole("button", { name: "Next page" })).toBeDisabled()
+    const storyCanvas = within(canvasElement)
+    await expect(storyCanvas.findByText("Page 1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await expect(storyCanvas.getByRole("button", { name: "Previous page" })).toBeDisabled()
+    await expect(storyCanvas.getByRole("button", { name: "Next page" })).toBeDisabled()
+
+    const frame = storyCanvas.getByTestId("document-viewer-frame")
+    const scrollArea = frame.querySelector(`.${classes.pdfViewer}`) as HTMLElement
+    const renderedPage = () => frame.querySelector("canvas") as HTMLCanvasElement
+    await waitFor(() => expect(scrollArea.scrollHeight).toBeGreaterThan(scrollArea.clientHeight))
+    await expect(renderedPage().getBoundingClientRect().top).toBeGreaterThanOrEqual(scrollArea.getBoundingClientRect().top)
+
+    scrollArea.scrollTop = 100
+    scrollArea.dispatchEvent(new Event("scroll"))
+    await expect(scrollArea.scrollTop).toBe(100)
+
+    const initialPageWidth = renderedPage().getBoundingClientRect().width
+    frame.style.width = "480px"
+    await waitFor(() => expect(renderedPage().getBoundingClientRect().width).toBeLessThan(initialPageWidth))
   },
 }
 

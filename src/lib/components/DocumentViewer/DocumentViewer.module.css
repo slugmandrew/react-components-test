@@ -23,6 +23,7 @@
 
 .pdfViewer {
   height: 100%;
+  overflow: auto;
   width: 100%;
 }
 
