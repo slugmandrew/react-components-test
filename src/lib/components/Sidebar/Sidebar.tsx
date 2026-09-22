@@ -93,7 +93,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                       !navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))
                     : popoverOpen === navItem.label
                 }
-                position={"right-start"}>
+                position={"right-start"}
+                offset={0}>
                 {/** Popover targets for each menu list item */}
                 <Tooltip
                   label={navItem.label}
@@ -133,7 +134,6 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
                     onMouseLeave={() => setPopoverOpen(undefined)}
                     visibleFrom={"sm"}
                     p={"0 0 10px 0"}
-                    ml={"-32px"}
                     data-testid={`${navItem.label}-popover-menu-dropdown`}>
                     <Text size={"sm"} fw={700} pt={10} px={20}>
                       {navItem.label}

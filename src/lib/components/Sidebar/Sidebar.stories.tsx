@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, userEvent, within } from "storybook/test"
+import { expect, userEvent, waitFor, within } from "storybook/test"
 import { Box } from "@mantine/core"
 import { Sidebar } from "./Sidebar"
 import { sidebarNavItems } from "../../../storybook/mixins"
@@ -152,6 +152,30 @@ export const WithMenuScroll: Story = {
  * With Sub Menu
  */
 export const WithSubMenu: Story = {
+  beforeEach: () => {
+    localStorage.removeItem("formpipe-sidebar-expanded")
+    return () => localStorage.removeItem("formpipe-sidebar-expanded")
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const body = within(canvasElement.ownerDocument.body)
+    const item = canvas.getByTestId("Profile-menu-item")
+    const sidebar = item.closest("ul")!.parentElement!
+
+    const checkSubmenuPosition = async () => {
+      await userEvent.hover(item)
+      const dropdown = await body.findByTestId("Profile-popover-menu-dropdown")
+      await waitFor(() => {
+        expect(dropdown).toBeVisible()
+        expect(Math.abs(dropdown.getBoundingClientRect().left - sidebar.getBoundingClientRect().right)).toBeLessThanOrEqual(1)
+      })
+      await userEvent.unhover(item)
+    }
+
+    await checkSubmenuPosition()
+    await userEvent.click(canvas.getByTestId("icon-arrow-right-from-line"))
+    await checkSubmenuPosition()
+  },
   args: {
     items: sidebarNavItems.slice(0, 5),
     LinkComponent: MockLink,
