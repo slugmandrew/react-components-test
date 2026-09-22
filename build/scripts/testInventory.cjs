@@ -134,6 +134,15 @@ for (const def of suiteDefs) {
   console.log(`${def.label}: ${passed} passed / ${t.tests} (from ${files.length} report${files.length === 1 ? "" : "s"})`)
 }
 
+// No suites parsed (e.g. a build failed before any test reports were produced) — do NOT write an output
+// file. The pipelines guard the upload on the file's existence, so writing an empty inventory here would
+// overwrite the last good <slug>/tests.json on the share and blank out the hub's counts. Leaving it
+// unwritten preserves whatever was last published.
+if (suites.length === 0) {
+  console.warn(`No suites parsed — not writing ${toRel(outPath)}; the last published inventory is left untouched.`)
+  process.exit(0)
+}
+
 const payload = { generated: new Date().toISOString(), suites }
 if (buildId) payload.buildId = String(buildId)
 
