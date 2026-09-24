@@ -254,3 +254,26 @@ stages:
               artifact: playwright-report-$(Build.BuildId)
               publishLocation: "pipeline"
             condition: succeededOrFailed()
+
+          # Parse the Playwright JUnit results into components/tests.json (raw passing count) for the
+          # Coverage Hub's "Integration tests" panel. Master only; a side-channel, never part of coverage.
+          # See build/scripts/testInventory.cjs.
+          - task: AzureCLI@2
+            displayName: "Publish integration-test inventory (master only)"
+            condition: and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+            continueOnError: true
+            inputs:
+              azureSubscription: "azureserviceconnection"
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: |
+                set -euo pipefail
+                NODE="$(command -v node || true)"
+                [ -n "$NODE" ] || { echo "No node; skipping inventory."; exit 0; }
+                tests="$(Build.SourcesDirectory)/tests.json"
+                "$NODE" "$(Build.SourcesDirectory)/build/scripts/testInventory.cjs" \
+                  --repo-root "$(Build.SourcesDirectory)" --build-id "$(Build.BuildId)" --out "$tests"
+                [ -f "$tests" ] || { echo "No tests.json; skipping."; exit 0; }
+                az storage file upload --account-name stkeepcoverage --auth-mode login --backup-intent \
+                  --share-name reports --path "components/tests.json" --source "$tests" -o none
+                echo "Updated https://coverage.lasernet.dev/components/tests.json"

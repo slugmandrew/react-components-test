@@ -1,0 +1,6 @@
+{
+  "// docs": "Integration/e2e suites surfaced on the Coverage Hub (build/scripts/testInventory.cjs). `reports` are JUnit XML globs resolved relative to --base (default: repo root). The component Playwright job writes test-results/results.xml. Counts are raw passing test cases, published to components/tests.json — a side-channel, never part of coverage.",
+  "suites": [
+    { "id": "components-e2e", "label": "Playwright e2e", "reports": ["test-results/results.xml"] }
+  ]
+}
