@@ -4,7 +4,7 @@ import { renderWithMantine } from "./renderWithMantine"
 
 describe("SectionHeading", () => {
   it("renders its heading content", () => {
-    renderWithMantine(<SectionHeading>Recent activity</SectionHeading>)
+    renderWithMantine(<SectionHeading order={2}>Recent activity</SectionHeading>)
     expect(screen.getByText("Recent activity")).toBeInTheDocument()
   })
 })
