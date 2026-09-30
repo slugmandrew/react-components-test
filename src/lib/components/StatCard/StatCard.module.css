@@ -1,4 +1,8 @@
 .title {
+  /*style the title like a h2*/
+  font-family: var(--mantine-font-family-headings);
+  font-weight: var(--mantine-h2-font-weight);
+
   font-size: 3.2rem;
   color: var(--surface-color);
   line-height: 1;

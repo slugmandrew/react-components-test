@@ -1,5 +1,5 @@
 import React, { FC, useId } from "react"
-import { Group, Text, Title } from "@mantine/core"
+import { Group, Text } from "@mantine/core"
 import classes from "./StatCard.module.css"
 import { FormpipeIcon } from "../../../global/types"
 import { kebabCase } from "../../../utils/strings"
@@ -31,9 +31,9 @@ export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText
       onClick={onClick}
       topSection={
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-          <Title id={valueId} order={2} className={classes.title}>
+          <Text component={"span"} className={classes.title} id={labelId}>
             {text}
-          </Title>
+          </Text>
           {icon && <Icon name={icon} />}
         </Group>
       }

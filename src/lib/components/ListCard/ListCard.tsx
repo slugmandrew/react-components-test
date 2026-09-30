@@ -1,5 +1,5 @@
-import { FC } from "react"
-import { Group, Text, Title, Tooltip } from "@mantine/core"
+import React, { FC } from "react"
+import { Group, Text, Tooltip } from "@mantine/core"
 import classes from "./ListCard.module.css"
 import { BaseCard, CommonCardProps } from "../BaseCard/BaseCard"
 import { FormpipeIcon } from "../../../global/types"
@@ -35,9 +35,9 @@ export const ListCard: FC<ListCardProps> = ({ text, icon, tooltip, secondaryText
     }
     {...rest}>
     <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-      <Title order={4} className={classes.title}>
+      <Text component={"span"} className={classes.title}>
         {text}
-      </Title>
+      </Text>
       {icon && (
         <Tooltip label={tooltip} disabled={!tooltip}>
           <Icon name={icon} />

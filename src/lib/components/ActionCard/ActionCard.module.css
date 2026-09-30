@@ -3,8 +3,15 @@
   https://blog.logrocket.com/ways-truncate-text-css/#webkit-line-clamp-multi-line-text-truncation
 */
 .title {
+  /*style the title like a h3*/
+  font-family: var(--mantine-font-family-headings);
+  font-size: var(--mantine-h3-font-size);
+  line-height: var(--mantine-h3-line-height);
+  font-weight: var(--mantine-h3-font-weight);
+
   flex: 1;
   min-width: 0;
+
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;

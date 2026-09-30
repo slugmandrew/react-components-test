@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from "react"
-import { Title } from "@mantine/core"
+import { Title, Text } from "@mantine/core"
 
 /**
  * SectionHeading component for displaying semantically correct section headings with consistent styling.
