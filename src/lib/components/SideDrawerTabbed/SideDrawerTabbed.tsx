@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, useCallback, useEffect, useMemo, useState } from "react"
+import React, { FC, ReactNode, RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Affix, Box, Divider, Group, Paper, Stack, ThemeIcon, Tooltip, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsTablet } from "../../hooks/useIsTablet"
@@ -137,26 +137,34 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
   const currentTabs = useMemo(() => tabs.slice(expanded ? 1 : 0), [tabs, expanded])
   const firstTab = useMemo(() => tabs[0], [tabs])
 
+  const firstTabRef = useRef<HTMLButtonElement | null>(null)
+
   return (
     <>
       {/* Main Panel. z-index is always 110 as the AppShell defaults to 100 / 101 */}
       <Affix zIndex={110}>
-        <Transition mounted={opened} {...animationProps} keepMounted={keepMounted}>
+        <Transition mounted={opened} {...animationProps} keepMounted={keepMounted} onEnter={() => focusFirstTab(firstTabRef)}>
           {(transitionStyles) => {
             const visibleTab = currentTabs.find((tab) => tab.id === activeTab)
             return (
               <>
-                <Paper className={classes.mainDrawer} style={transitionStyles} data-testid={`side-drawer-${location}-primary`} mod={{ expanded }}>
+                <Paper
+                  className={classes.mainDrawer}
+                  style={transitionStyles}
+                  data-testid={`side-drawer-${location}-primary`}
+                  mod={{ expanded }}
+                  onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
                     <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
                       <Group gap={0} className={classes.tabList} data-testid={`side-drawer-${location}-tabs`}>
-                        {currentTabs.map((tab) => (
+                        {currentTabs.map((tab, i) => (
                           <UnstyledButton
                             key={tab.id}
                             onClick={() => changeTab(tab.id)}
                             className={classes.tab}
                             mod={{ selected: activeTab === tab.id }}
-                            aria-label={`${tab.title} Tab`}>
+                            aria-label={`${tab.title} Tab`}
+                            ref={i === 0 ? firstTabRef : undefined}>
                             {tab.title}
                           </UnstyledButton>
                         ))}
@@ -177,7 +185,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                         icon={"xmark"}
                         size={"md"}
                         onClick={onClose ? () => onClose(close) : close}
-                        aria-label={"Close"}
+                        aria-label={"Close drawer"}
                       />
                     </Group>
                   </Box>
@@ -277,4 +285,24 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
       </Affix>
     </>
   )
+}
+
+// Shift focus to first tab when drawer opens to improve accessibility and logical focus order
+function focusFirstTab(ref: RefObject<HTMLButtonElement | null>) {
+  if (!ref.current) {
+    return
+  }
+
+  ref.current.focus()
+}
+
+function useHandleEscapeKeyClose(onClose: ((closeCallback: () => void) => void) | undefined, close: () => void) {
+  const activeElement = document.activeElement as HTMLElement | null
+  const popupIsOpen = activeElement?.hasAttribute("data-expanded")
+
+  if (popupIsOpen) {
+    return
+  }
+
+  onClose ? onClose(close) : close()
 }

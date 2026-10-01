@@ -1,5 +1,5 @@
 import { FC, ReactNode, RefObject, useRef } from "react"
-import { Affix, Box, Divider, Group, Paper, Text, Transition } from "@mantine/core"
+import { Affix, Box, Divider, Group, Paper, Title, Transition } from "@mantine/core"
 import classes from "./SideDrawer.module.css"
 import { SideDrawerSection, SideDrawerLocation } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
@@ -52,15 +52,12 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   // Register the drawer with the global store
   const { opened, close, pinned, pin, unpin } = useSideDrawer(name, location)
 
-  // Helper to check if title is a string
-  const isStringTitle = typeof title === "string"
-
   // prevent double scrollbars when the side drawer is open
   useLockBodyScroll(opened)
 
   const align = location === "top" ? "right" : location
 
-  const xButtonRef = useRef<HTMLButtonElement | null>(null)
+  const headingRef = useRef<HTMLHeadingElement | null>(null)
 
   // z-index of the AppShell is 100, so we need to set the z-index of the side drawers to be higher than that
   const zIndex = location === "top" ? 112 : location === "left" ? 111 : 110
@@ -72,10 +69,11 @@ export const SideDrawer: FC<SideDrawerProps> = ({
         duration={250}
         timingFunction="ease"
         keepMounted={keepMounted}
-        onEnter={() => focusCloseButton(xButtonRef)}>
+        onEnter={() => focusDrawerHeading(headingRef)}>
         {(transitionStyles) => (
           <Paper
             className={classes.drawer}
+            role={"region"}
             style={transitionStyles}
             mod={{ align }}
             data-testid={`side-drawer-${location}`}
@@ -83,13 +81,9 @@ export const SideDrawer: FC<SideDrawerProps> = ({
             onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
             <Box className={classes.header} data-testid={"side-drawer-header"} mod={{ subtle: subtleHeader }}>
               <Group justify={"space-between"} p={"md"} px={isMobile ? "md" : "lg"}>
-                {isStringTitle ? (
-                  <Text pt={5} fz="md" fw={700}>
-                    {title}
-                  </Text>
-                ) : (
-                  title
-                )}
+                <Title order={2} className={classes.title} ref={headingRef} tabIndex={-1}>
+                  {title}
+                </Title>
                 <Group gap={"xs"}>
                   {headerContent}
                   {headerContent && <Divider orientation={"vertical"} mx={"sm"} />}
@@ -109,8 +103,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                     disabled={pinned}
                     size={"md"}
                     onClick={() => (onClose ? onClose() : close())}
-                    aria-label={"Close"}
-                    ref={xButtonRef}
+                    aria-label={"Close side drawer"}
                   />
                 </Group>
               </Group>
@@ -130,8 +123,8 @@ export const SideDrawer: FC<SideDrawerProps> = ({
   )
 }
 
-// Shift focus to close button when drawer opens to improve accessibility and logical focus order
-function focusCloseButton(ref: RefObject<HTMLButtonElement | null>) {
+// Shift focus to title when drawer opens to improve accessibility and logical focus order
+function focusDrawerHeading(ref: RefObject<HTMLHeadingElement | null>) {
   if (!ref.current) {
     return
   }
