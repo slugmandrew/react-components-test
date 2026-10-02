@@ -10,7 +10,7 @@ import { ActionIcon } from "../ActionIcon/ActionIcon"
 type SideDrawerProps = {
   name: string
   location?: SideDrawerLocation
-  title: string | ReactNode
+  title: string
   keepMounted?: boolean
   // We don't use SideDrawerSection as we always want to render a header because it includes the close button and title
   headerContent?: ReactNode

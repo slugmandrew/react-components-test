@@ -31,7 +31,7 @@ export const StatCard: FC<StatCardProps> = ({ text, icon, onClick, secondaryText
       onClick={onClick}
       topSection={
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-          <Text component={"span"} className={classes.title} id={labelId}>
+          <Text component={"span"} className={classes.title} id={valueId}>
             {text}
           </Text>
           {icon && <Icon name={icon} />}

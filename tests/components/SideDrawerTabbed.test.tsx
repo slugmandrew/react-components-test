@@ -90,7 +90,7 @@ describe("SideDrawerTabbed", () => {
     fireEvent.click(screen.getByRole("button", { name: "Pin" }))
     expect(useGlobalStore.getState().pinnedPanel.left).toBeUndefined()
 
-    fireEvent.click(screen.getByRole("button", { name: "Close" }))
+    fireEvent.click(screen.getByRole("button", { name: "Close side drawer" }))
     expect(onClose).toHaveBeenCalledOnce()
     expect(useGlobalStore.getState().activeLeftPanel).toBeUndefined()
   })

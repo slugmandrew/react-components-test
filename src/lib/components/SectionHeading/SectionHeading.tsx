@@ -8,7 +8,7 @@ import { Title, Text } from "@mantine/core"
  */
 
 export const SectionHeading: FC<{ children: ReactNode; order?: 2 | 3 | 4 | 5 | 6 }> = ({ children, order }) => (
-  <Title order={order ? order : 2} size={"sm"} fw={"bold"} styles={{ root: { letterSpacing: "0.1rem", textTransform: "uppercase" } }}>
+  <Title order={order ? order : 2} size={"sm"} fw={"bold"} styles={{ root: { textTransform: "uppercase" } }}>
     {children}
   </Title>
 )

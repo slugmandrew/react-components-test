@@ -39,7 +39,7 @@ export const InfoCard: FC<InfoCardProps> = ({ text, secondaryText, tooltip, icon
         onClick={onClick}
         topSection={
           <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-            <Text component={"span"} className={classes.title} id={labelId}>
+            <Text component={"span"} className={classes.title} id={valueId}>
               {text}
             </Text>
             {icon && <Icon name={icon} />}

@@ -10,7 +10,7 @@ export class ModalObj extends ConfirmablePanelObj {
   readonly Heading: Locator
 
   constructor(page: Page, root: Locator) {
-    super(page, root, "Modal")
+    super(page, root, "modal")
     this.Heading = this.root.getByRole("heading")
   }
 

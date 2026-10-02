@@ -1,5 +1,6 @@
 import { Locator, Page, expect } from "@playwright/test"
 import { ConfirmablePanelObj } from "./ConfirmablePanelObj"
+import { SideDrawerLocation } from "../../global/types"
 
 /**
  * A test utility class for interacting with side drawer components.
@@ -14,7 +15,7 @@ export class SideDrawerObj extends ConfirmablePanelObj {
   readonly ResetButton: Locator
 
   constructor(page: Page, root: Locator) {
-    super(page, root, "SideDrawer")
+    super(page, root, "side drawer")
     this.Header = this.root.getByTestId("side-drawer-header")
     this.Body = this.root.getByTestId("side-drawer-body")
     this.Footer = this.root.getByTestId("side-drawer-footer")
@@ -27,7 +28,7 @@ export class SideDrawerObj extends ConfirmablePanelObj {
    * @param position The position of the side drawer: "right", "left", or "header"
    * @returns A SideDrawerObj representing the side drawer
    */
-  static getByPosition(page: Page, position: "right" | "left" | "header") {
+  static getByPosition(page: Page, position: SideDrawerLocation) {
     const root = page.getByTestId(`side-drawer-${position}`)
     return new SideDrawerObj(page, root)
   }
