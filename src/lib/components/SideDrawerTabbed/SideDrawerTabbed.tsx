@@ -185,7 +185,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                         icon={"xmark"}
                         size={"md"}
                         onClick={onClose ? () => onClose(close) : close}
-                        aria-label={"Close drawer"}
+                        aria-label={"Close side drawer"}
                       />
                     </Group>
                   </Box>

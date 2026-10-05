@@ -65,8 +65,8 @@ export class BaseCardObj extends WrappedLocator {
   /**
    * Clicks the card root.
    */
-  click = async () => {
-    await this.root.click()
+  click = async (force: boolean = false) => {
+    await this.root.click({ force: force })
   }
 
   /**

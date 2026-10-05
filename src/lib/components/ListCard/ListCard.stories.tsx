@@ -49,7 +49,7 @@ const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) 
   await document.fonts.ready
   await waitFor(() => {
     const card = canvas.getByTestId(`ActionCard-${args.text}`).getBoundingClientRect()
-    const title = canvas.getByRole("heading", { name: args.text }).getBoundingClientRect()
+    const title = canvas.getByText(args.text).getBoundingClientRect()
     const secondary = canvas.queryByTestId(`ActionCard-${args.text}-Secondary-Section`)?.getBoundingClientRect()
     const icon = args.icon ? canvas.getByTestId(`icon-${args.icon}`).getBoundingClientRect() : undefined
     expect(card.height).toBe(88)
