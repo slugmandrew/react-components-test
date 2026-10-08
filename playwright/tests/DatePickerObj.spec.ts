@@ -58,6 +58,43 @@ test("DatePickerObj can navigate between months and years", async ({ datePickerP
   await datePicker.expectValue("December 20, 2025")
 })
 
+// The showcase pickers open on December 2025, whose grid runs from Monday 1 December to Sunday 4 January
+test("DatePickerObj selects dates outside the month shown", async ({ datePickerPage }) => {
+  const datePicker = datePickerPage.DatePickerByLabel
+
+  await datePicker.selectDate("30 November 2025")
+  await datePicker.expectValue("November 30, 2025")
+
+  await datePicker.selectDate("5 January 2026")
+  await datePicker.expectValue("January 5, 2026")
+
+  await datePicker.selectDate("20 March 2027")
+  await datePicker.expectValue("March 20, 2027")
+
+  await datePicker.selectDate("10 October 2024")
+  await datePicker.expectValue("October 10, 2024")
+})
+
+test("DatePickerObj selects a padding day in the month it belongs to", async ({ datePickerPage }) => {
+  const datePicker = datePickerPage.DatePickerByLabel
+
+  // Shown as an outside day in December's grid
+  await datePicker.selectDate("2 January 2026")
+  await datePicker.expectValue("January 2, 2026")
+
+  // Now open on January, whose grid starts on Monday 29 December
+  await datePicker.selectDate("31 December 2025")
+  await datePicker.expectValue("December 31, 2025")
+})
+
+test("DatePickerObj selects dates outside the month shown on a DateTimePicker", async ({ datePickerPage }) => {
+  const datePicker = datePickerPage.DateTimePicker
+
+  await datePicker.selectDate("30 November 2025")
+  await datePicker.setTime("12:47:15")
+  await datePicker.expectValue("30/11/2025 12:47:15")
+})
+
 test("DatePickerObj can set time on a DateTimePicker", async ({ datePickerPage }) => {
   const datePicker = datePickerPage.DateTimePicker
 

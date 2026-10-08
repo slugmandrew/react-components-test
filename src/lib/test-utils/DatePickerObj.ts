@@ -98,14 +98,20 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
   }
 
   /**
-   * Selects a date from the open calendar by its accessible day label.
+   * Selects a date from the calendar by its accessible day label, first moving the calendar to the month containing it.
    * Mantine's default day label format is, for example, "25 December 2025".
+   * Labels in any other format (another locale, or a custom getDayAriaLabel) are clicked in whichever month is shown.
    */
   async selectDate(dateLabel: string): Promise<void> {
     await this.open()
 
     const dropdown = await this.getDropdown()
-    await dropdown.getByRole("button", { name: dateLabel, exact: true }).click()
+    const day = dropdown.getByRole("button", { name: dateLabel, exact: true })
+    const inMonthDay = day.and(dropdown.locator("[data-month-level] button:not([data-outside])"))
+
+    if ((await inMonthDay.count()) === 0) await this.showMonthOf(dateLabel, dropdown)
+
+    await ((await inMonthDay.count()) > 0 ? inMonthDay.first() : day).click()
   }
 
   /**
@@ -316,6 +322,45 @@ export class DatePickerObj extends WrappedLocator implements HasValidation {
       await control.click()
     }
   }
+
+  private async showMonthOf(dateLabel: string, dropdown: Locator): Promise<void> {
+    const target = DatePickerObj.parseDayLabel(dateLabel)
+    if (!target) return
+
+    // The grid starts at most six days before the 1st, so its fifteenth day always belongs to the shown month,
+    // whatever the first day of the week, and whether or not outside days are disabled or hidden
+    const shownLabel = await dropdown.locator("[data-month-level]").first().locator("table button").nth(14).getAttribute("aria-label")
+    const shown = shownLabel ? DatePickerObj.parseDayLabel(shownLabel) : undefined
+    if (!shown) return
+
+    const months = (target.year - shown.year) * 12 + (target.month - shown.month)
+    if (months !== 0) await this.navigateMonths(months > 0 ? "next" : "previous", Math.abs(months))
+  }
+
+  /**
+   * Parses a day label in Mantine's default "D MMMM YYYY" English format, e.g. "25 December 2025".
+   * Returns undefined for labels in any other format.
+   */
+  private static parseDayLabel(label: string): { year: number; month: number } | undefined {
+    const match = /^(\d{1,2}) ([A-Za-z]+) (\d{4})$/.exec(label.trim())
+    const month = match ? DatePickerObj.monthNames.indexOf(match[2]) : -1
+    return match && month >= 0 ? { year: Number(match[3]), month } : undefined
+  }
+
+  private static readonly monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ]
 
   private static getRootLocator(input: Locator): Locator {
     return input.locator("xpath=ancestor::*[contains(@class,'mantine-DatePickerInput-root') or contains(@class,'mantine-DateTimePicker-root')][1]")
