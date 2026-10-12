@@ -1,8 +1,7 @@
 "use client"
 
-import { ComponentType, Fragment, useEffect, useState } from "react"
-import { Collapse, Divider, Flex, Group, List, ListItem, Popover, ScrollArea, Stack, Text, Tooltip } from "@mantine/core"
-import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { ComponentType, useEffect, useId, useRef, useState } from "react"
+import { ActionIcon, Collapse, Menu, NavLink, ScrollArea, Tooltip } from "@mantine/core"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { useShallow } from "zustand/react/shallow"
@@ -12,233 +11,237 @@ import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import classes from "./Sidebar.module.css"
 
-/**
- * Sidebar props
- * @prop items - List of menu and submenu items (nav links) to be rendered
- * @prop activePath - Currently active path used for active link indication styling
- * @prop LinkComponent - Generic link component type used, i.e. Next.js' "Link", React Router's "Link", etc
- * @prop linkPropName - Name of the prop that is used as the pathname for passed LinkComponent, i.e. "href", "to", etc
- * @prop bottomLinkItem - Optional link passed to enable custom button to be displayed at bottom of nav bar, e.g. link to a "System Settings" page
- */
+/** Router-agnostic navigation with a persistent desktop rail and a mobile drawer. */
 export type SidebarProps<T> = {
+  /** Sections navigate to their own path, or to their first sub-item when no path is provided. */
   items: FormpipeSidebarItem[]
   activePath: string
   LinkComponent: ComponentType<T>
   linkPropName: keyof T
+  /** Fixed footer link; subItems are ignored here. */
   bottomLinkItem?: FormpipeSidebarItem
 }
 
-/**
- * Generic Sidebar component used for displaying side navigation links. Sidebar can either be
- * collapsed or expanded, with sub menu behaviour changing between popover menu or sub menu list, respectively.
- *
- * Props are a set of custom arguments to enable the Sidebar to be used with any routing library. The sidebar
- * must be typed to coincide with the router "Link" component used (e.g. Next.js' "Link"), along with
- * being passed the link component itself and the name of the "path" prop of the passed LinkComponent (i.e. React
- * Router's Link uses "to", whereas Next.js' "Link" component uses "href").
- *
- * The nav items are passed as an array of type "FormpipeSidebarItem", and include all information for each sidebar
- * link to be rendered, including any sub menu links (*currently limited to only one level of sub menu items*). The
- * active path string is also passed, allowing for the currently active link to be styled accordingly.
- *
- * Two expansion mechanisms are used, one for desktop, that saves the users' expansion preference in local storage,
- * and one for mobile, that uses the global store hook to control the expansion state. By design, the sidebar will
- * automatically close on mobile when a link is clicked, whereas desktop will remain in its preference state.
- *
- * An optional bottom navigation link item is available for positioning a link at the bottom of the sidebar close to
- * the expand/collapse toggle button. It is intended for this to be used for things like "System Settings",
- * "Preferences", etc. This is of type "FormpipeSidebarItem", but this feature does not support sub menu items. Any
- * sub menu items that are provided will be ignored.
- */
-export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bottomLinkItem }: SidebarProps<T>) => {
-  const [mobileSidebarExpanded, setMobileSidebarExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded, state.setSidebarExpanded]))
-  const [desktopSidebarExpanded, setDesktopSidebarExpanded] = useDesktopSidebarExpandedStorage()
-  const [popoverOpen, setPopoverOpen] = useState<string>()
-  const isMobile = useIsMobile()
-  useLockBodyScroll(mobileSidebarExpanded)
+// Preserve support for applications that prepend a base path, without matching partial segments.
+function matchesPath(activePath: string, path?: string, descendants = false): boolean {
+  if (!path) return false
+  const current = activePath.split(/[?#]/)[0].replace(/\/$/, "") || "/"
+  const target = path.replace(/\/$/, "") || "/"
+  return current === target || (target !== "/" && (current.endsWith(target) || (descendants && current.includes(`${target}/`))))
+}
 
-  /**
-   * if there is a change in the active path, i.e. user has clicked a link, or device type, close
-   * the sidebar on mobile
-   */
-  useEffect(() => setMobileSidebarExpanded(false), [activePath, isMobile])
+const linkClasses = { root: classes.item, body: classes.linkBody, section: classes.linkSection }
 
-  function isCurrentRoute(navItem: FormpipeSidebarItem): boolean {
-    const navPath = navItem.path ?? ""
+function ItemIcon({ item }: { item: FormpipeSidebarItem }) {
+  return (
+    <span className={classes.icon} aria-hidden="true">
+      {item.icon ? <Icon name={item.icon} /> : <span className={classes.initial}>{item.label.slice(0, 1)}</span>}
+    </span>
+  )
+}
 
-    if (activePath == navPath) {
-      return true
-    } else {
-      return navPath.length > 0 && navPath !== "/" && activePath.endsWith(navPath)
-    }
+type SidebarItemProps<T> = Pick<SidebarProps<T>, "activePath" | "LinkComponent" | "linkPropName"> & {
+  item: FormpipeSidebarItem
+  expanded: boolean
+  onNavigate: () => void
+  footer?: boolean
+}
+
+function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropName, onNavigate, footer }: SidebarItemProps<T>) {
+  const children = footer ? undefined : item.subItems
+  const hasChildren = Boolean(children?.length)
+  const destination = item.path ?? children?.[0]?.path
+  const isLink = Boolean(destination)
+  const current = matchesPath(activePath, item.path, footer)
+  const childActive = children?.some((child) => matchesPath(activePath, child.path, true)) ?? false
+  const [opened, setOpened] = useState(current || childActive)
+  const [menuOpened, setMenuOpened] = useState(false)
+  const childrenId = useId()
+  const linkRef = useRef<HTMLElement>(null)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const focusMenuOnOpen = useRef(false)
+
+  useEffect(() => {
+    if (!menuOpened) focusMenuOnOpen.current = false
+  }, [menuOpened])
+
+  const focusFirstMenuItem = () => {
+    menuRef.current?.querySelector<HTMLElement>("[data-menu-item]:not([data-disabled])")?.focus()
+    focusMenuOnOpen.current = false
   }
 
-  function isParentOfCurrentRoute(navItem: FormpipeSidebarItem): boolean {
-    return navItem.subItems?.some((item) => isCurrentRoute(item) || (item.path && activePath.includes(item.path))) ?? false
-  }
+  useEffect(() => {
+    if (current || childActive) setOpened(true)
+    setMenuOpened(false)
+  }, [activePath, current, childActive, expanded])
 
-  const isExpanded = desktopSidebarExpanded || mobileSidebarExpanded
+  const link = (
+    <NavLink
+      ref={(element: HTMLAnchorElement | HTMLButtonElement | null) => {
+        linkRef.current = element
+      }}
+      classNames={linkClasses}
+      label={item.label}
+      leftSection={<ItemIcon item={item} />}
+      rightSection={
+        expanded && hasChildren ? (
+          <span className={classes.chevron} data-opened={opened || undefined} aria-hidden="true">
+            <Icon name="angle-right" />
+          </span>
+        ) : undefined
+      }
+      active={current || (!expanded && childActive)}
+      aria-current={current && isLink ? "page" : undefined}
+      aria-label={item.label}
+      data-collapsed={!expanded || undefined}
+      data-testid={`${item.label}-${footer ? "bottom-link-item" : "menu-item"}`}
+      component={isLink ? "a" : "button"}
+      type={isLink ? undefined : "button"}
+      disabled={!item.path && !hasChildren}
+      aria-expanded={expanded && hasChildren ? opened : undefined}
+      aria-controls={expanded && hasChildren ? childrenId : undefined}
+      onClick={() => {
+        if (expanded && hasChildren) setOpened((value) => !value)
+        if (isLink) onNavigate()
+      }}
+      onKeyDown={(event) => {
+        if (!hasChildren) return
+        if (expanded) {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft" || (event.key === " " && isLink)) {
+            event.preventDefault()
+            setOpened((value) => (event.key === " " ? !value : event.key === "ArrowRight"))
+          }
+        } else if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === " ") {
+          event.preventDefault()
+          if (menuOpened) focusFirstMenuItem()
+          else {
+            focusMenuOnOpen.current = true
+            setMenuOpened(true)
+          }
+        }
+      }}
+      renderRoot={isLink ? (props) => <LinkComponent {...({ [linkPropName]: destination } as T)} {...props} /> : undefined}
+    />
+  )
+
+  if (!expanded && hasChildren) {
+    return (
+      <div
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpened(false)
+        }}>
+        <Menu
+          opened={menuOpened}
+          onChange={setMenuOpened}
+          trigger="click-hover"
+          position="right-start"
+          // Keep DOM order for Tab; fixed positioning lets the panel escape the scroll container.
+          floatingStrategy="fixed"
+          withinPortal={false}
+          trapFocus={false}
+          returnFocus={false}
+          menuItemTabIndex={menuOpened ? 0 : -1}
+          loop={false}
+          onEnterTransitionEnd={() => {
+            if (focusMenuOnOpen.current) focusFirstMenuItem()
+          }}
+          withInitialFocusPlaceholder={false}
+          classNames={{ dropdown: classes.panel, item: classes.item }}>
+          <Menu.Target>{link}</Menu.Target>
+          <Menu.Dropdown ref={menuRef} inert={!menuOpened} data-testid={`${item.label}-popover-menu-dropdown`}>
+            <Menu.Label>{item.label}</Menu.Label>
+            {children?.map((child) => (
+              <Menu.Item
+                key={child.path ?? child.label}
+                leftSection={child.icon ? <ItemIcon item={child} /> : undefined}
+                data-active={matchesPath(activePath, child.path, true) || undefined}
+                aria-current={matchesPath(activePath, child.path) ? "page" : undefined}
+                data-testid={`${child.label}-popover-menu-item`}
+                disabled={!child.path}
+                onClick={onNavigate}
+                renderRoot={child.path ? (props) => <LinkComponent {...({ [linkPropName]: child.path } as T)} {...props} /> : undefined}>
+                {child.label}
+              </Menu.Item>
+            ))}
+          </Menu.Dropdown>
+        </Menu>
+      </div>
+    )
+  }
 
   return (
-    <Flex w={isExpanded ? "100%" : 59} className={classes.root}>
-      <List listStyleType="none" style={{ overflow: "hidden" }}>
-        <ScrollArea h={"100%"} scrollbars={"y"} scrollbarSize={isExpanded ? 10 : 5}>
-          {items.map((navItem: FormpipeSidebarItem) => (
-            <Fragment key={`${navItem.label}_${navItem.path}`}>
-              <Popover
-                opened={
-                  desktopSidebarExpanded
-                    ? popoverOpen === navItem.label &&
-                      activePath !== navItem.path &&
-                      !navItem.subItems?.some((item) => item.path === activePath || (item.path && activePath.includes(item.path)))
-                    : popoverOpen === navItem.label
-                }
-                position={"right-start"}
-                offset={0}>
-                {/** Popover targets for each menu list item */}
-                <Tooltip
-                  label={navItem.label}
-                  position={"right"}
-                  disabled={isMobile || desktopSidebarExpanded || Boolean(navItem.subItems?.length)}
-                  ml={"-30px"}>
-                  <Popover.Target>
-                    <LinkComponent {...({ [linkPropName]: navItem.path ?? navItem.subItems?.[0].path } as T)} style={{ textDecoration: "none" }}>
-                      <ListItem
-                        icon={
-                          navItem.icon ? (
-                            <Flex justify={"center"}>
-                              <Icon name={navItem.icon} />
-                            </Flex>
-                          ) : null
-                        }
-                        onMouseEnter={() => setPopoverOpen(navItem.label)}
-                        onMouseLeave={() => setPopoverOpen(undefined)}
-                        classNames={{
-                          item: classes.item,
-                          itemLabel: classes.itemLabel,
-                          itemIcon: classes.itemIcon,
-                        }}
-                        data-active={isCurrentRoute(navItem) || (!isExpanded && isParentOfCurrentRoute(navItem))}
-                        data-submenuheader={isExpanded && isParentOfCurrentRoute(navItem)}
-                        data-submenuhovered={popoverOpen === navItem.label}
-                        data-testid={`${navItem.label}-menu-item`}>
-                        {isExpanded ? navItem.label : null}
-                      </ListItem>
-                    </LinkComponent>
-                  </Popover.Target>
-                </Tooltip>
-                {/** Popover sub menu list items for respective menu item, only rendered on desktop */}
-                {navItem.subItems?.length && (
-                  <Popover.Dropdown
-                    onMouseEnter={() => setPopoverOpen(navItem.label)}
-                    onMouseLeave={() => setPopoverOpen(undefined)}
-                    visibleFrom={"sm"}
-                    p={"0 0 10px 0"}
-                    data-testid={`${navItem.label}-popover-menu-dropdown`}>
-                    <Text size={"sm"} fw={700} pt={10} px={20}>
-                      {navItem.label}
-                    </Text>
-                    {navItem.subItems?.length && (
-                      <List listStyleType="none" pt={5}>
-                        {navItem.subItems?.map((subItem) => (
-                          <LinkComponent key={subItem.path} {...({ [linkPropName]: subItem.path } as T)}>
-                            <ListItem
-                              icon={
-                                subItem.icon ? (
-                                  <Flex justify={"center"}>
-                                    <Icon name={subItem.icon} size={"sm"} />
-                                  </Flex>
-                                ) : null
-                              }
-                              onClick={() => setPopoverOpen(undefined)}
-                              classNames={{
-                                item: classes.popoverItem,
-                                itemLabel: classes.subItemLabel,
-                                itemIcon: classes.popoverItemIcon,
-                              }}
-                              data-active={isCurrentRoute(subItem)}
-                              data-testid={`${subItem.label}-popover-menu-item`}>
-                              {subItem.label}
-                            </ListItem>
-                          </LinkComponent>
-                        ))}
-                      </List>
-                    )}
-                  </Popover.Dropdown>
-                )}
-              </Popover>
-              {/** Submenu list items, only rendered when sidebar is expanded */}
-              {isExpanded && navItem.subItems?.length && (
-                <Collapse expanded={isMobile || isCurrentRoute(navItem) || isParentOfCurrentRoute(navItem)} className={classes.subMenu}>
-                  {navItem.subItems.map((subItem) => (
-                    <LinkComponent key={subItem.path} {...({ [linkPropName]: subItem.path } as T)} style={{ textDecoration: "none" }}>
-                      <ListItem
-                        icon={
-                          subItem.icon ? (
-                            <Flex justify={"center"}>
-                              <Icon name={subItem.icon} size={"sm"} />
-                            </Flex>
-                          ) : null
-                        }
-                        classNames={{
-                          item: classes.subMenuItem,
-                          itemLabel: classes.itemLabel,
-                          itemIcon: classes.itemIcon,
-                        }}
-                        data-active={isCurrentRoute(subItem)}
-                        data-testid={`${subItem.label}-sub-menu-item`}>
-                        {subItem.label}
-                      </ListItem>
-                    </LinkComponent>
-                  ))}
-                </Collapse>
-              )}
-            </Fragment>
-          ))}
-        </ScrollArea>
-      </List>
-      <Stack gap={0} mt={5}>
-        <Divider mx={isExpanded ? 20 : 7} />
-        <Group justify={bottomLinkItem ? "flex-start" : "flex-end"} gap={0}>
-          {/** Optional bottom link item area */}
-          {bottomLinkItem && (
-            <Tooltip label={bottomLinkItem.label} position={"right"} disabled={isMobile || desktopSidebarExpanded} ml={"-15px"}>
-              <LinkComponent {...({ [linkPropName]: bottomLinkItem.path } as T)} style={{ textDecoration: "none" }}>
-                <List listStyleType="none">
-                  <ListItem
-                    icon={
-                      bottomLinkItem.icon ? (
-                        <Flex justify={"center"}>
-                          <Icon name={bottomLinkItem.icon} size={"sm"} />
-                        </Flex>
-                      ) : null
-                    }
-                    classNames={{
-                      item: classes.item,
-                      itemLabel: classes.itemLabel,
-                      itemIcon: classes.itemIcon,
-                    }}
-                    w={mobileSidebarExpanded ? "100vw" : desktopSidebarExpanded ? "239px" : "65px"}
-                    data-active={bottomLinkItem.path && activePath.includes(bottomLinkItem.path)}
-                    data-testid={`${bottomLinkItem.label}-bottom-link-item`}>
-                    {desktopSidebarExpanded || mobileSidebarExpanded ? bottomLinkItem.label : null}
-                  </ListItem>
-                </List>
-              </LinkComponent>
-            </Tooltip>
-          )}
-          {/** Expand/collapse toggle, only rendered on desktop */}
-          <Flex justify={"flex-end"} py={10} px={13} visibleFrom={"md"}>
-            <Tooltip label={desktopSidebarExpanded ? "Collapse" : "Expand"} position={"right"} disabled={isMobile}>
-              <ActionIcon
-                icon={desktopSidebarExpanded ? "arrow-left-from-line" : "arrow-right-from-line"}
-                onClick={() => setDesktopSidebarExpanded(!desktopSidebarExpanded)}
-                variant="subtle"
+    <div className={classes.branch}>
+      <Tooltip label={item.label} position="right" disabled={expanded}>
+        {link}
+      </Tooltip>
+      {expanded && hasChildren && (
+        <Collapse expanded={opened} inert={!opened}>
+          <div
+            className={classes.children}
+            id={childrenId}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault()
+                event.stopPropagation()
+                setOpened(false)
+                linkRef.current?.focus()
+              }
+            }}>
+            {children?.map((child) => (
+              <NavLink
+                key={child.path ?? child.label}
+                classNames={linkClasses}
+                label={child.label}
+                leftSection={child.icon ? <ItemIcon item={child} /> : undefined}
+                active={matchesPath(activePath, child.path, true)}
+                aria-current={matchesPath(activePath, child.path) ? "page" : undefined}
+                data-testid={`${child.label}-sub-menu-item`}
+                tabIndex={opened ? undefined : -1}
+                disabled={!child.path}
+                onClick={onNavigate}
+                renderRoot={child.path ? (props) => <LinkComponent {...({ [linkPropName]: child.path } as T)} {...props} /> : undefined}
               />
-            </Tooltip>
-          </Flex>
-        </Group>
-      </Stack>
-    </Flex>
+            ))}
+          </div>
+        </Collapse>
+      )}
+    </div>
+  )
+}
+
+export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bottomLinkItem }: SidebarProps<T>) => {
+  const [mobileExpanded, setMobileExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded, state.setSidebarExpanded]))
+  const [desktopExpanded, setDesktopExpanded] = useDesktopSidebarExpandedStorage()
+  const isMobile = useIsMobile()
+  const expanded = desktopExpanded || mobileExpanded
+  useLockBodyScroll(mobileExpanded)
+
+  useEffect(() => setMobileExpanded(false), [activePath, isMobile, setMobileExpanded])
+
+  const itemProps = { activePath, LinkComponent, linkPropName, expanded, onNavigate: () => setMobileExpanded(false) }
+
+  return (
+    <nav className={classes.root} data-expanded={expanded || undefined} aria-label="Main navigation">
+      <ScrollArea className={classes.scrollArea} scrollbars="y" offsetScrollbars="y">
+        <div className={classes.items}>
+          {items.map((item) => (
+            <SidebarItem key={item.path ?? item.label} item={item} {...itemProps} />
+          ))}
+        </div>
+      </ScrollArea>
+      <div className={classes.footer}>
+        {bottomLinkItem && <SidebarItem item={bottomLinkItem} footer {...itemProps} />}
+        <Tooltip label={desktopExpanded ? "Collapse sidebar" : "Expand sidebar"} position="right">
+          <ActionIcon
+            className={classes.toggle}
+            variant="subtle"
+            aria-label={desktopExpanded ? "Collapse sidebar" : "Expand sidebar"}
+            aria-expanded={desktopExpanded}
+            onClick={() => setDesktopExpanded((value) => !value)}>
+            <Icon name={desktopExpanded ? "arrow-left-from-line" : "arrow-right-from-line"} />
+          </ActionIcon>
+        </Tooltip>
+      </div>
+    </nav>
   )
 }

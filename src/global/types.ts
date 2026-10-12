@@ -53,7 +53,7 @@ export type FormpipeLength = FormpipeRem | FormpipePercentage | FormpipePixel | 
  * and does not allow hex codes, etc.
  */
 
-export type FormpipeColor = "primary" | "secondary" | "navy" | "blue" | "teal" | "green" | "yellow" | "orange" | "red" | "pink" | "gray" | "dark"
+export type FormpipeColor = "petroleum" | "blue" | "teal" | "green" | "yellow" | "orange" | "red" | "pink" | "gray" | "dark" | "brown"
 
 /**
  * FormpipeVariant is a simple representation of a variant.

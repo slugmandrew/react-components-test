@@ -1,4 +1,4 @@
-import { FC, ReactNode } from "react"
+import { FC, ReactNode, useLayoutEffect, useRef } from "react"
 import { Box, Stack } from "@mantine/core"
 import { useDocumentTitle } from "@mantine/hooks"
 import { FormpipeSize } from "../../../global/types"
@@ -34,13 +34,30 @@ export type PageProps = {
  * @param children - Optional. Any additional page content.
  */
 export const Page: FC<PageProps> = ({ title, header, gap, leftPanel, rightPanel, children }) => {
+  const mainRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const main = mainRef.current
+    const pageHeader = main?.querySelector(":scope > [data-page-header]")
+    if (!main || !(pageHeader instanceof HTMLElement)) return
+
+    // Descendant sticky navigation follows the header throughout its size transition.
+    const updateOffset = () => main.style.setProperty("--page-sticky-offset", `${pageHeader.getBoundingClientRect().height}px`)
+    updateOffset()
+    const observer = new ResizeObserver(updateOffset)
+    observer.observe(pageHeader)
+    return () => {
+      observer.disconnect()
+      main.style.removeProperty("--page-sticky-offset")
+    }
+  }, [])
+
   const { currentAppName } = useGlobalStore()
   useDocumentTitle(`${title ?? header.title} - ${currentAppName ? currentAppName : "Lasernet Group"}`)
 
   return (
     <Box className={classes.layout}>
       {leftPanel}
-      <Stack className={classes.main} gap={gap ?? "lg"}>
+      <Stack ref={mainRef} className={classes.main} gap={gap ?? "lg"}>
         <PageHeader {...header} highlight={header.highlight ?? 1} />
         <Box className={classes.content}>{children}</Box>
       </Stack>
@@ -65,7 +82,7 @@ export const SimplePage: FC<SimplePage> = ({ pageTitle, children }) => {
   useDocumentTitle(`${pageTitle} - ${currentAppName ? currentAppName : "Lasernet Group"}`)
 
   return (
-    <Stack className={classes.main} gap={"lg"}>
+    <Stack className={classes.simple} gap={"lg"}>
       {children}
     </Stack>
   )

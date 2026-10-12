@@ -26,6 +26,8 @@
       "require": "./dist/lib/testing.cjs.js"
     },
     "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
+    "./ActionIcon.css": "./dist/lib/components/ActionIcon/ActionIcon.css",
+    "./PageHeader.css": "./dist/lib/components/PageHeader/PageHeader.css",
     "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
     "./AppSwitcher.css": "./dist/lib/components/AppSwitcher/AppSwitcher.css",
     "./BaseActionCard.css": "./dist/lib/components/BaseActionCard/BaseActionCard.css",

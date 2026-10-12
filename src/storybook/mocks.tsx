@@ -26,11 +26,14 @@ export type MockLinkProps = {
   href: string
 } & PropsWithChildren &
   React.AnchorHTMLAttributes<HTMLAnchorElement>
-export const MockLink: ForwardRefExoticComponent<MockLinkProps> = forwardRef<HTMLAnchorElement, MockLinkProps>(({ href, children, ...rest }, ref) => {
+export const MockLink: ForwardRefExoticComponent<MockLinkProps> = forwardRef<HTMLAnchorElement, MockLinkProps>(({ href, children, onClick, ...rest }, ref) => {
   const { navigate } = useMockRouter()
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    href?.length && navigate?.(href)
+    onClick?.(e)
+    if (!e.defaultPrevented) {
+      e.preventDefault()
+      href?.length && navigate?.(href)
+    }
   }
   return (
     <a ref={ref} onClick={handleClick} href={href} {...rest}>

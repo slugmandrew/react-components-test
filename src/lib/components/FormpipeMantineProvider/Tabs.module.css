@@ -58,10 +58,34 @@
   width: 100%;
   flex-wrap: nowrap;
 
+  &[data-sticky] {
+    position: sticky;
+    top: var(--page-sticky-offset, 0px);
+    z-index: 98;
+    background: var(--mantine-color-body);
+
+    .tab {
+      transition: font-size 250ms ease;
+
+      @media (min-width: $mantine-breakpoint-sm) {
+        font-size: var(--page-sticky-tab-font-size, 1.2rem);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
   /* Mobile view */
   @media (max-width: $mantine-breakpoint-sm) {
     gap: var(--mantine-spacing-xs);
+    padding-top: var(--mantine-spacing-xs);
     border-bottom: none;
+
+    &::before {
+      display: none;
+    }
     overflow-x: auto;
     overflow-y: hidden;
     /* hide scrollbars */

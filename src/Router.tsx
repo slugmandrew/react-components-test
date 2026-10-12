@@ -1,3 +1,4 @@
+import { HomePage } from "./pages/HomePage"
 import { FC } from "react"
 import { Route } from "wouter"
 import { Routes } from "./routes"
@@ -19,7 +20,7 @@ import { DatePickerPage } from "./pages/showcase/DatePickerPage"
 export const Router: FC = () => {
   return (
     <>
-      <Route path={Routes.Home}>Home</Route>
+      <Route path={Routes.Home} component={HomePage} />
       <Route path={Routes.PlaywrightShowcase.Main} component={PlaywrightShowcasePage} />
       {/* Cards */}
       <Route path={Routes.PlaywrightShowcase.ActionCard} component={ActionCardPage} />

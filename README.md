@@ -97,8 +97,9 @@ This repo deliberately keeps components and their testing helpers close together
 Consumers typically install the package and wrap their app in `FormpipeMantineProvider`:
 
 ```tsx
-import { Button, FormpipeMantineProvider } from "@formpipe/react-components";
 import "@formpipe/react-components/style.css";
+import "@formpipe/react-components/Button.css";
+import { Button, FormpipeMantineProvider } from "@formpipe/react-components";
 
 export function App() {
   return (
@@ -139,6 +140,51 @@ without rendering every page and stops when the document or query changes.
 These highlights are a visual aid: PDF text extraction can differ from server indexing,
 and words split within a PDF text-item boundary are not reassembled. Image-only scanned
 PDFs need an existing text layer for selection and highlighting; the viewer does not run OCR.
+
+### Sticky page headers
+
+`Page` owns its vertical scroll area and keeps `PageHeader` below the app bar.
+The header becomes compact after scrolling and restores its full size at the top.
+Mobile actions remain full size in a slide-up tray that hides on scroll-down and reappears on scroll-up or at the top; only the header text and spacing compact.
+The tray hides while navigation or a drawer is open and reserves space so it cannot cover the final page content. Side panels scroll independently.
+
+Load the provider stylesheet first, then component styles when consuming the built package:
+
+```tsx
+import "@formpipe/react-components/style.css";
+import "@formpipe/react-components/Page.css";
+import "@formpipe/react-components/PageHeader.css";
+import "@formpipe/react-components/Title.css";
+import "@formpipe/react-components/Button.css";
+import "@formpipe/react-components/ActionIcon.css";
+```
+
+`Button`, `ActionIcon`, and `Title` inherit compact sizing without being cloned or remounted.
+Custom controls can read `--page-header-button-height`, `--page-header-button-padding`,
+`--page-header-button-font-size`, and `--page-header-action-icon-size`, with their own normal-size fallbacks.
+Search inputs, selects, and Dropdown targets use `--page-header-input-height` and
+`--page-header-input-font-size` to compact with the buttons. Mobile controls retain their normal sizes.
+The desktop header stays on one row, truncating the title to make room for controls.
+Other custom controls keep their existing sizing unless they consume these properties.
+
+Standalone `PageHeader` also supports window scrolling. In a custom scroll container,
+set `--page-header-sticky-top` on the container to the required offset (usually `0px`).
+Sticky positioning requires the header's containing block to span the scrolling content.
+Very short pages retain the expanded header to avoid scrollbar flicker.
+
+### Sticky page tabs
+
+Use `<Tabs.List data-sticky>` to keep page-level navigation below the page header.
+`Page` supplies `--page-sticky-offset` from the header's measured height, including
+during its compact transition. Without a Page, the offset defaults to `0px` and
+can be supplied by the surrounding layout.
+
+Keep the tab list and panels together inside Page content, and let Page own vertical
+scrolling instead of wrapping each panel in a ScrollArea. Tabs remain in normal flow
+until they reach the header, then stick for the height of their containing Tabs.
+Omit `data-sticky` for ordinary tabs in cards, dialogs, or other local sections.
+
+See AppLayout's **With Sticky Tabs** and **With Sticky Tabs Mobile** stories.
 
 ### Icons
 

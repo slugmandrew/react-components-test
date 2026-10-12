@@ -1,0 +1,132 @@
+.root {
+  position: sticky;
+  top: var(--page-header-sticky-top, var(--app-shell-header-offset, 0px));
+  z-index: 99;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding: var(--mantine-spacing-lg);
+  background: var(--mantine-color-body);
+  border-bottom: 1px solid transparent;
+  --page-header-title-transition: font-size 250ms ease;
+  transition:
+    padding-block 250ms ease,
+    border-color 250ms ease;
+
+  &[data-with-description]:not([data-compact]) {
+    padding-bottom: var(--mantine-spacing-md);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --page-header-title-transition: none;
+    transition: none;
+  }
+
+  &[data-compact] {
+    --page-header-title-size: var(--mantine-font-size-lg);
+    --page-header-action-gap: var(--mantine-spacing-xs);
+    --page-header-divider-height: 24px;
+
+    padding-block: var(--mantine-spacing-xs);
+    border-bottom-color: var(--border-color, var(--mantine-color-default-border));
+  }
+
+  &[data-compact]:not([data-mobile]) {
+    --page-header-button-height: 30px;
+    --page-header-button-padding: 10px;
+    --page-header-button-font-size: var(--mantine-font-size-xs);
+    --page-header-action-icon-size: 30px;
+    --page-header-input-height: 30px;
+    --page-header-input-font-size: var(--mantine-font-size-xs);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: var(--page-header-action-gap, var(--mantine-spacing-sm));
+}
+
+.heading {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  gap: var(--page-header-action-gap, var(--mantine-spacing-sm));
+
+  > :first-child {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.leftSection,
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--page-header-action-gap, var(--mantine-spacing-sm));
+  min-width: 0;
+}
+
+.leftSection {
+  flex-shrink: 0;
+}
+
+.actions {
+  flex-shrink: 0;
+  justify-content: flex-end;
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+
+.divider {
+  align-self: center;
+  height: var(--page-header-divider-height, 36px);
+  transition: height 250ms ease;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.description {
+  flex: 0 0 auto;
+  padding-inline: var(--mantine-spacing-lg);
+  /* Cancel a parent Stack's gap: the header already supplies this spacing. */
+  margin-top: calc(-1 * var(--stack-gap, 0px));
+}
+
+@media (max-width: $mantine-breakpoint-sm) {
+  .heading {
+    flex: 1 1 0;
+    flex-wrap: wrap;
+  }
+
+  .leftSection {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .actions {
+    width: auto;
+  }
+}
+
+.mobileTray {
+  --page-header-action-gap: var(--mantine-spacing-sm);
+  padding-bottom: calc(var(--mantine-spacing-md) + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--border-color, var(--mantine-color-default-border));
+  background: var(--mantine-color-body);
+
+  /* Wrapper components such as Tooltip do not prevent full-width actions. */
+  :global(.mantine-Button-root) {
+    width: 100%;
+  }
+}

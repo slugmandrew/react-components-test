@@ -2,6 +2,7 @@ import { AriaAttributes, forwardRef } from "react"
 import { ActionIcon as MantineActionIcon, Tooltip } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
+import classes from "./ActionIcon.module.css"
 
 export type ActionIconProps = AriaAttributes & {
   icon: FormpipeIcon
@@ -29,7 +30,14 @@ export const ActionIcon = forwardRef<HTMLButtonElement, ActionIconProps>(
   ({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, tooltip, ...rest }, ref) => {
     return (
       <Tooltip label={tooltip} disabled={!tooltip}>
-        <MantineActionIcon ref={ref} variant={variant} size={matchFormSize ? `input-${size}` : size} onClick={onClick} disabled={disabled} {...rest}>
+        <MantineActionIcon
+          classNames={classes}
+          ref={ref}
+          variant={variant}
+          size={matchFormSize ? `input-${size}` : size}
+          onClick={onClick}
+          disabled={disabled}
+          {...rest}>
           <Icon size={"md"} name={icon} />
         </MantineActionIcon>
       </Tooltip>
