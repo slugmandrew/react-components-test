@@ -184,7 +184,13 @@ scrolling instead of wrapping each panel in a ScrollArea. Tabs remain in normal 
 until they reach the header, then stick for the height of their containing Tabs.
 Omit `data-sticky` for ordinary tabs in cards, dialogs, or other local sections.
 
-See AppLayout's **With Sticky Tabs** and **With Sticky Tabs Mobile** stories.
+The compact header casts a bottom shadow. Inside `Page`, that shadow transfers to
+sticky tabs only while they are pinned below the header, avoiding a double shadow.
+It returns to the header when the tab section leaves the sticky area. At the top
+of the page neither section casts a shadow; no additional consumer props are needed.
+
+See AppLayout's **With Sticky Tabs**, **With Sticky Tabs Mobile**, and
+**With Delayed Sticky Tabs** stories.
 
 ### Card secondary actions
 

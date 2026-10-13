@@ -13,6 +13,10 @@
     --page-sticky-tab-font-size: 1rem;
   }
 
+  &:has([role="tablist"][data-sticky][data-page-tabs-stuck]) {
+    --page-header-shadow: none;
+  }
+
   flex: 1 1 auto;
   min-width: min(100%, 360px);
   min-height: 0;
@@ -23,7 +27,8 @@
 .content {
   flex: 0 0 auto;
   min-width: 0;
-  padding-inline: var(--mantine-spacing-lg);
+  --page-content-padding-inline: var(--mantine-spacing-lg);
+  padding-inline: var(--page-content-padding-inline);
   padding-bottom: var(--mantine-spacing-lg);
 }
 

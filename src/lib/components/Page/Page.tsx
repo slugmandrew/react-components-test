@@ -35,17 +35,41 @@ export type PageProps = {
  */
 export const Page: FC<PageProps> = ({ title, header, gap, leftPanel, rightPanel, children }) => {
   const mainRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     const main = mainRef.current
     const pageHeader = main?.querySelector(":scope > [data-page-header]")
     if (!main || !(pageHeader instanceof HTMLElement)) return
 
     // Descendant sticky navigation follows the header throughout its size transition.
-    const updateOffset = () => main.style.setProperty("--page-sticky-offset", `${pageHeader.getBoundingClientRect().height}px`)
+    const updateTabs = () => {
+      const headerBottom = pageHeader.getBoundingClientRect().bottom
+      const tabs = main.querySelectorAll<HTMLElement>('[role="tablist"][data-sticky]')
+      const positions = Array.from(tabs, (tab) => ({ tab, bounds: tab.getBoundingClientRect() }))
+      for (const { tab, bounds } of positions) {
+        // Transfer the shadow only when visible tabs meet the header, including
+        // tabs which start farther down the page or leave at their container end.
+        const pinned = main.scrollTop > 0 && bounds.width > 0 && bounds.top <= headerBottom + 1 && bounds.bottom > headerBottom + 1
+        tab.toggleAttribute("data-page-tabs-stuck", pinned)
+      }
+    }
+    const updateOffset = () => {
+      main.style.setProperty("--page-sticky-offset", `${pageHeader.getBoundingClientRect().height}px`)
+      updateTabs()
+    }
     updateOffset()
     const observer = new ResizeObserver(updateOffset)
     observer.observe(pageHeader)
+    const content = contentRef.current
+    if (content) observer.observe(content)
+    // Tabs can mount or switch without changing the content's overall size.
+    const mutations = new MutationObserver(updateTabs)
+    if (content) mutations.observe(content, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-sticky", "hidden"] })
+    main.addEventListener("scroll", updateTabs, { passive: true })
     return () => {
+      main.removeEventListener("scroll", updateTabs)
+      mutations.disconnect()
+      main.querySelectorAll("[data-page-tabs-stuck]").forEach((tab) => tab.removeAttribute("data-page-tabs-stuck"))
       observer.disconnect()
       main.style.removeProperty("--page-sticky-offset")
     }
@@ -59,7 +83,9 @@ export const Page: FC<PageProps> = ({ title, header, gap, leftPanel, rightPanel,
       {leftPanel}
       <Stack ref={mainRef} className={classes.main} gap={gap ?? "lg"}>
         <PageHeader {...header} highlight={header.highlight ?? 1} />
-        <Box className={classes.content}>{children}</Box>
+        <Box ref={contentRef} className={classes.content}>
+          {children}
+        </Box>
       </Stack>
       {rightPanel}
     </Box>

@@ -181,6 +181,7 @@ export const StickyInPage: Story = {
 
     await waitFor(() => {
       expect(header).toHaveAttribute("data-compact")
+      expect(getComputedStyle(header).boxShadow).not.toBe("none")
       expect(header.getBoundingClientRect().top).toBeCloseTo(appBar.getBoundingClientRect().bottom, 0)
       expect(header.getBoundingClientRect().height).toBeLessThan(normalHeight)
       expect(parseFloat(getComputedStyle(heading).fontSize)).toBeLessThan(normalTitleSize)
@@ -499,7 +500,7 @@ export const StackedSecondaryAction: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "More page actions" }))
     const menuItem = await within(canvasElement.ownerDocument.body).findByRole("menuitem", { name: "Create search" })
     await waitFor(() => expect(within(menuItem).getByTestId("icon-magnifying-glass")).toBeVisible())
-    expect(within(menuItem).getByTestId("icon-circle-plus")).toBeVisible()
+    expect(within(menuItem).getByTestId("icon-plus")).toBeVisible()
     await userEvent.click(menuItem)
     expect(args.secondaryActions![0].onClick).toHaveBeenCalledOnce()
   },

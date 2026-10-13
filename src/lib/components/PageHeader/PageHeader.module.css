@@ -28,6 +28,7 @@
 
     padding-block: var(--mantine-spacing-xs);
     border-bottom-color: var(--border-color, var(--mantine-color-default-border));
+    box-shadow: var(--page-header-shadow, var(--mantine-shadow-md));
   }
 
   &[data-compact]:not([data-mobile]) {

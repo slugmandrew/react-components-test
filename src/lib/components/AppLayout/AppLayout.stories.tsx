@@ -785,6 +785,9 @@ export const WithStickyTabs: Story = {
     const normalTabFontSize = parseFloat(getComputedStyle(basic).fontSize)
     const mobile = header.hasAttribute("data-mobile")
     const checkPinned = () => {
+      expect(tabList).toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(tabList).boxShadow).not.toBe("none")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
       expect(header.getBoundingClientRect().top).toBeCloseTo(appBar.getBoundingClientRect().bottom, 0)
       expect(tabList.getBoundingClientRect().top).toBeCloseTo(header.getBoundingClientRect().bottom, 0)
       if (mobile) {
@@ -798,6 +801,8 @@ export const WithStickyTabs: Story = {
     }
 
     expect(tabList.getBoundingClientRect().top).toBeGreaterThan(header.getBoundingClientRect().bottom)
+    expect(getComputedStyle(header).boxShadow).toBe("none")
+    expect(getComputedStyle(tabList).boxShadow).toBe("none")
     await userEvent.type(field, " updated")
     scrollArea.scrollTop = 350
     await new Promise(requestAnimationFrame)
@@ -841,6 +846,9 @@ export const WithStickyTabs: Story = {
     await Promise.all(header.getAnimations({ subtree: true }).map((animation) => animation.finished))
     await waitFor(() => {
       expect(header).not.toHaveAttribute("data-compact")
+      expect(tabList).not.toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
+      expect(getComputedStyle(tabList).boxShadow).toBe("none")
       expect(header.getBoundingClientRect().height).toBeCloseTo(normalHeight, 0)
       expect(parseFloat(getComputedStyle(basic).fontSize)).toBeCloseTo(normalTabFontSize, 1)
       expect(tabList.getBoundingClientRect().height).toBeCloseTo(normalTabHeight, 0)
@@ -856,5 +864,65 @@ export const WithStickyTabsMobile: Story = {
   play: async (context) => {
     await waitFor(() => expect(context.canvasElement.querySelector("[data-page-header]")).toHaveAttribute("data-mobile"))
     await WithStickyTabs.play?.(context)
+  },
+}
+
+/** The header keeps its shadow until tabs farther down the page reach it. */
+export const WithDelayedStickyTabs: Story = {
+  ...WithStickyTabs,
+  args: {
+    ...WithStickyTabs.args,
+    children: (
+      <Page header={{ title: "Search settings", highlight: "settings", autoFocusTitle: false }}>
+        <Box h={300}>
+          <Text>Supplemental content before the tabs</Text>
+        </Box>
+        <Tabs defaultValue="details">
+          <Tabs.List data-sticky aria-label="Delayed navigation">
+            <Tabs.Tab value="details">Details</Tabs.Tab>
+            <Tabs.Tab value="access">Access</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value="details">
+            <Box h={1200}>Search details</Box>
+          </Tabs.Panel>
+          <Tabs.Panel value="access">
+            <Box h={1200}>Access settings</Box>
+          </Tabs.Panel>
+        </Tabs>
+        <Box h={800}>Content after the tabs</Box>
+      </Page>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const header = canvas.getByRole("heading", { name: /Search\s*settings/ }).closest("[data-page-header]")
+    const scrollArea = header?.parentElement
+    if (!(header instanceof HTMLElement) || !scrollArea) throw new Error("Missing Page scroll area")
+    const tabs = canvas.getByRole("tablist", { name: "Delayed navigation" })
+    scrollArea.scrollTop = 100
+    await waitFor(() => {
+      expect(header).toHaveAttribute("data-compact")
+      expect(getComputedStyle(header).boxShadow).not.toBe("none")
+      expect(getComputedStyle(tabs).boxShadow).toBe("none")
+    })
+    scrollArea.scrollTop = 500
+    await waitFor(() => {
+      expect(tabs).toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
+      expect(getComputedStyle(tabs).boxShadow).not.toBe("none")
+    })
+    // Once the entire tab container has scrolled away, the header owns the shadow again.
+    scrollArea.scrollTop = 1700
+    await waitFor(() => {
+      expect(tabs.getBoundingClientRect().bottom).toBeLessThanOrEqual(header.getBoundingClientRect().bottom)
+      expect(tabs).not.toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(header).boxShadow).not.toBe("none")
+    })
+    scrollArea.scrollTop = 0
+    await waitFor(() => {
+      expect(header).not.toHaveAttribute("data-compact")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
+      expect(getComputedStyle(tabs).boxShadow).toBe("none")
+    })
   },
 }
