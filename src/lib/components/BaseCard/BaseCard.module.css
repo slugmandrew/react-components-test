@@ -19,7 +19,7 @@
     }
 
     &:hover:not(:has(.actions:hover)) {
-      border-left-color: var(--surface-color);
+      border-left-color: var(--accent-color);
     }
 
     &:has(.content:focus-visible) {
