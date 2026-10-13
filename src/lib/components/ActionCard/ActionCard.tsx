@@ -17,7 +17,7 @@ export type ActionCardProps = CommonCardProps & {
 /**
  * ActionCard component with a primary action and list of secondary actions.
  * The primary action is called by clicking the card itself, which can also have an icon that appears in the top right.
- * The secondary actions are displayed in a kebab menu in the bottom right of the card.
+ * Secondary actions share the bottom row with the secondary text; mobile uses a menu.
  * The card incorporates all the features of BaseCard, including featured, disabled, and modified states.
  *
  * @param text The main text to display in the card.

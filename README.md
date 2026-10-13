@@ -186,6 +186,21 @@ Omit `data-sticky` for ordinary tabs in cards, dialogs, or other local sections.
 
 See AppLayout's **With Sticky Tabs** and **With Sticky Tabs Mobile** stories.
 
+### Card secondary actions
+
+Each `FormpipeMenuItem` now requires an `icon`, including PageHeader actions.
+Cards reveal tooltip-equipped icon buttons on desktop hover or keyboard focus,
+with their space always reserved. Touch devices keep actions visible, and mobile
+retains the labeled menu. ActionCard and ListCard share the existing
+bottom row with clipped secondary text, preserving their fixed heights.
+Custom BaseCard compositions can use `bottomSection` for this shared row.
+
+The card root is a section; its primary action is a separate native button so
+secondary buttons are never nested inside it. A BaseCard ref targets that primary
+button (null without a primary action). Tests should select the primary button by
+its accessible name or use `BaseCardObj.PrimaryAction`; `triggerSecondaryAction`
+handles both desktop icons and the mobile menu.
+
 ### Icons
 
 Use icons through the `Icon` component, passing a `name` from our curated subset:

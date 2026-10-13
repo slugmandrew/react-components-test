@@ -53,7 +53,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
               <Text fz={"sm"} className={classes.truncate} mih={30}>
                 {fullName}
               </Text>
-              <Group gap={"xs"} align={"center"} justify={"center"}>
+              <Group gap={"xs"} align={"center"} justify={"center"} wrap="nowrap" className={classes.groups}>
                 {groups.length < 4 ? (
                   groups.map((group) => (
                     <Badge color={"blue.5"} key={group}>
@@ -68,7 +68,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
                       </Badge>
                     ))}
                     <Tooltip label={`${groups.slice(2).join(", ")}.`} position={"top"} withArrow multiline maw={"18rem"}>
-                      <Badge color={"blue.5"} key={`${username}-groups-summary`}>
+                      <Badge color={"blue.5"} key={`${username}-groups-summary`} style={{ flexShrink: 0 }}>
                         {`${groups.slice(2).length} more`}
                       </Badge>
                     </Tooltip>

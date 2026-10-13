@@ -131,7 +131,7 @@ export type SideDrawerLocation = "top" | "left" | "right"
  * FormpipeMenuItem represents an item in a menu, with an icon, label, and onClick action.
  */
 export type FormpipeMenuItem = {
-  icon?: FormpipeIcon
+  icon: FormpipeIcon
   label: string
   onClick: () => void
 }

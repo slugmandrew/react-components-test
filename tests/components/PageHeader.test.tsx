@@ -14,7 +14,7 @@ describe("PageHeader", () => {
         rightSection={[<button key="save">Save</button>]}
         secondaryActions={[
           { label: "Archive", icon: "file-plus", onClick: secondaryAction },
-          { label: "Duplicate", onClick: vi.fn() },
+          { label: "Duplicate", icon: "copy", onClick: vi.fn() },
         ]}
       />,
     )

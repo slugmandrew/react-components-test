@@ -1,5 +1,4 @@
 import React, { forwardRef, ReactNode } from "react"
-import { Stack } from "@mantine/core"
 import classes from "./BaseActionCard.module.css"
 import { CommonCardProps, BaseCard } from "../BaseCard/BaseCard"
 
@@ -30,11 +29,8 @@ export type BaseActionCardProps = CommonCardProps & {
  */
 export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(({ topSection, bottomSection, ...rest }, ref) => {
   return (
-    <BaseCard ref={ref} classes={classes} {...rest}>
-      <Stack h="100%" justify={"space-between"} gap={"xs"}>
-        <div className={classes.topSection}>{topSection}</div>
-        <div className={classes.bottomSection}>{bottomSection}</div>
-      </Stack>
+    <BaseCard ref={ref} classes={classes} bottomSection={bottomSection} {...rest}>
+      <div className={classes.topSection}>{topSection}</div>
     </BaseCard>
   )
 })

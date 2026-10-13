@@ -1,5 +1,5 @@
 import { FC, ReactNode, useEffect, useRef, useState } from "react"
-import { Affix, Box, Card, Divider, Flex, Group, Menu, Space, Text, Transition } from "@mantine/core"
+import { Affix, Box, Card, Divider, Flex, Group, Menu, Text, Transition } from "@mantine/core"
 import { Title } from "../Title/Title"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { wrapNodeList } from "../../../utils/nodes"
@@ -163,7 +163,7 @@ const SecondaryActionsMenu: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => (
           key={index}
           leftSection={
             <Group w={16} align="center" justify="center">
-              {item.icon ? <Icon name={item.icon} /> : <Space w={12} />}
+              <Icon name={item.icon} />
             </Group>
           }
           onClick={(event) => {

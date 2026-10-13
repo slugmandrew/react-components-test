@@ -14,7 +14,6 @@
 }
 
 .secondaryText {
-  width: 90%;
   overflow: hidden;
   display: -webkit-box;
   -webkit-box-orient: vertical;

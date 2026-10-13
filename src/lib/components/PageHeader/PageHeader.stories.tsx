@@ -92,7 +92,7 @@ export const ComplexPage: Story = {
     secondaryActions: [
       { icon: "trash-can", label: "Delete", onClick: fn() },
       { icon: "info", label: "Information", onClick: fn() },
-      { label: "No Icon", onClick: fn() },
+      { icon: "copy", label: "Duplicate", onClick: fn() },
     ],
   },
 }
@@ -132,7 +132,7 @@ export const StickyInPage: Story = {
         </span>
       </Tooltip>,
     ],
-    secondaryActions: [{ label: "Export customer", onClick: fn() }],
+    secondaryActions: [{ icon: "arrow-down", label: "Export customer", onClick: fn() }],
   },
   render: (args) => (
     <AppLayout header={<Text p="sm">Application top bar</Text>} footer={<Text>Application footer</Text>}>

@@ -4,7 +4,7 @@ test("ActionCardObj works", async ({ actionCardPage }) => {
   const actionCard = actionCardPage.ActionCardOne
   await actionCard.expectVisible()
   await actionCard.expectEnabled() // Enabled means the card is not 'ghosted' visually (and also unclickable)
-  await actionCard.expectClickable() // Clickable means the card has role="button" (it has a primary action)
+  await actionCard.expectClickable() // Clickable means the card has a primary action button
   await actionCard.expectPrimaryText("Action Card 1")
   await actionCard.expectSecondaryText("This is the first action card.")
   await actionCard.expectNoSecondaryActions()

@@ -6,6 +6,8 @@ import { expect, Locator, Page } from "@playwright/test"
  */
 export class BaseCardObj extends WrappedLocator {
   readonly SecondaryActions: Locator
+  readonly PrimaryAction: Locator
+  readonly Actions: Locator
 
   constructor(
     private page: Page,
@@ -13,7 +15,9 @@ export class BaseCardObj extends WrappedLocator {
     name: string,
   ) {
     super(root, name)
-    this.SecondaryActions = this.root.getByLabel("Secondary Actions")
+    this.SecondaryActions = this.root.getByRole("button", { name: "Secondary Actions", exact: true })
+    this.PrimaryAction = this.root.locator("[data-card-primary-action]")
+    this.Actions = this.root.getByRole("group", { name: "Card actions", exact: true })
   }
 
   /**
@@ -39,15 +43,15 @@ export class BaseCardObj extends WrappedLocator {
   }
 
   /**
-   * Checks if the card is clickable, i.e. has role="button". Unclickable cards may still be enabled,
+   * Checks if the card has a native primary action button. Unclickable cards may still be enabled,
    * as they can have secondary actions, or be used for display only.
    * @param clickable - whether the card is expected to be clickable
    * @see expectNotClickable
    */
   expectClickable = async (clickable: boolean = true): Promise<void> => {
     clickable
-      ? await expect(this.root, `${this.name} should be clickable`).toHaveAttribute("role", "button")
-      : await expect(this.root, `${this.name} should not be clickable`).not.toHaveAttribute("role", "button")
+      ? await expect(this.PrimaryAction, `${this.name} should be clickable`).toBeVisible()
+      : await expect(this.PrimaryAction, `${this.name} should not be clickable`).toHaveCount(0)
   }
 
   /**
@@ -66,12 +70,16 @@ export class BaseCardObj extends WrappedLocator {
   }
 
   /**
-   * Triggers a secondary action by opening the secondary actions menu and clicking the specified item.
+   * Triggers a desktop icon action or its labeled mobile menu item.
    * @param label
    */
   triggerSecondaryAction = async (label: string) => {
-    await this.root.hover()
-    await this.SecondaryActions.click({ force: true })
+    const action = this.Actions.getByRole("button", { name: label, exact: true })
+    if (await action.isVisible()) {
+      await action.click()
+      return
+    }
+    await this.SecondaryActions.click()
     const menu = this.page.getByRole("menu")
     await expect(menu, `${this.name} secondary action menu should be open`).toBeVisible()
     const menuButton = menu.getByRole("menuitem", { name: label })
@@ -91,6 +99,6 @@ export class BaseCardObj extends WrappedLocator {
    */
   expectNoSecondaryActions = async () => {
     await this.root.hover()
-    await expect(this.SecondaryActions, `${this.name} should not have secondary actions`).not.toBeVisible()
+    await expect(this.Actions, `${this.name} should not have secondary actions`).not.toBeVisible()
   }
 }

@@ -183,3 +183,25 @@ export const UserCardGrid = () => (
     <UserCard {...(WithAvatar.args as UserCardProps)} />
   </CardGrid>
 )
+
+export const NarrowWithActions: Story = {
+  ...LotsOfGroups,
+  render: (args) => (
+    <div style={{ width: 320, maxWidth: "100%" }}>
+      <UserCard {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const actions = canvas.getByRole("group", { name: "Card actions" })
+    const actionBounds = actions.getBoundingClientRect()
+    const cardBounds = canvas.getByTestId("UserCard-john.doe").getBoundingClientRect()
+    expect(cardBounds.height).toBe(304)
+    for (const badge of canvasElement.querySelectorAll(".mantine-Badge-root")) {
+      const bounds = badge.getBoundingClientRect()
+      expect(bounds.bottom).toBeLessThan(actionBounds.top)
+      expect(bounds.left).toBeGreaterThan(cardBounds.left)
+      expect(bounds.right).toBeLessThan(cardBounds.right)
+    }
+  },
+}
