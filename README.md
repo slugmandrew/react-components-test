@@ -201,6 +201,27 @@ button (null without a primary action). Tests should select the primary button b
 its accessible name or use `BaseCardObj.PrimaryAction`; `triggerSecondaryAction`
 handles both desktop icons and the mobile menu.
 
+`ActionIconStack` has been removed. Use `ActionIcon` instead, rename the `icons`
+prop to `icon`, and rename each layer's `icon` field to `name`. The non-button
+`IconStack` component remains available.
+
+An action's `icon` accepts either an icon name or an `IconProps[]` stack, drawn
+in array order. The same shape works in `ActionIcon`, card actions, and PageHeader
+menus. Keep the accessible name on the button or menu item:
+
+```tsx
+const createSearch: FormpipeMenuItem = {
+  label: "Create search",
+  icon: [
+    { name: "magnifying-glass", transform: { size: 14, x: -2, y: 2 } },
+    { name: "circle-plus", transform: { size: 8, x: 5, y: -5 } },
+  ],
+  onClick: openCreateSearch,
+};
+
+<ActionIcon icon={createSearch.icon} aria-label={createSearch.label} onClick={createSearch.onClick} />;
+```
+
 ### Icons
 
 Use icons through the `Icon` component, passing a `name` from our curated subset:

@@ -312,7 +312,14 @@ export const SecondaryActions: Story = {
     ...LongSecondaryText.args,
     onClick: fn(),
     secondaryActions: [
-      { icon: "pen-to-square", label: "Edit", onClick: fn() },
+      {
+        icon: [
+          { name: "magnifying-glass", transform: { size: 14, x: -2, y: 2 } },
+          { name: "plus", transform: { size: 8, x: 5, y: -5 } },
+        ],
+        label: "Create search",
+        onClick: fn(),
+      },
       { icon: "copy", label: "Clone", onClick: fn() },
       { icon: "trash-can", label: "Delete", onClick: fn() },
     ],
@@ -329,6 +336,9 @@ export const SecondaryActions: Story = {
     const mobile = globals.viewport?.value === "iphonex"
     await waitFor(() => expect(within(actions).queryByRole("button", { name: "Secondary Actions" }) !== null).toBe(mobile))
     expect(canvasElement.querySelector("button button")).toBeNull()
+    if (!mobile) {
+      expect(within(actions).getByTestId("icon-circle-plus")).toBeInTheDocument()
+    }
 
     // The existing height must contain both clipped text and the action row.
     const card = canvas.getByTestId(`ActionCard-${args.text}`)
@@ -350,11 +360,12 @@ export const SecondaryActions: Story = {
       expect(within(actions).getByRole("button", { name: "Secondary Actions" })).toHaveFocus()
       await userEvent.keyboard("{Enter}")
       const menu = within(canvasElement.ownerDocument.body)
-      const edit = await menu.findByRole("menuitem", { name: "Edit" })
+      const edit = await menu.findByRole("menuitem", { name: "Create search" })
+      await waitFor(() => expect(within(edit).getByTestId("icon-circle-plus")).toBeVisible())
       edit.focus()
       await userEvent.keyboard("{Enter}")
     } else {
-      expect(within(actions).getByRole("button", { name: "Edit" })).toHaveFocus()
+      expect(within(actions).getByRole("button", { name: "Create search" })).toHaveFocus()
       await userEvent.keyboard(" ")
     }
     expect(args.secondaryActions![0].onClick).toHaveBeenCalledTimes(1)

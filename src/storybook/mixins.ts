@@ -26,21 +26,6 @@ export const iconControl: InputType = {
   },
 }
 
-// A small sample icons array you can reuse in stories
-export const sampleIcons = [
-  { icon: "rocket", size: "xs", transform: { y: -4, x: -7 } },
-  { icon: "crosshairs", size: "xs", transform: { y: 4, x: 6 } },
-]
-
-// A control for an array of icons (object control lets Storybook edit the array)
-export const iconsArrayControl: InputType = {
-  control: "object",
-  table: {
-    type: { summary: "FormpipeIcon[]" },
-    category: "Visual",
-  },
-}
-
 // A length control for use in stories where we require setting the height, width, etc.
 export const lengthControl: InputType = {
   control: "select",

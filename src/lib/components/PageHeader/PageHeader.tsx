@@ -4,7 +4,7 @@ import { Title } from "../Title/Title"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { wrapNodeList } from "../../../utils/nodes"
 import { FormpipeMenuItem } from "../../../global/types"
-import { Icon } from "../Icon/Icon"
+import { IconGraphic } from "../Icon/IconGraphic"
 import classes from "./PageHeader.module.css"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
@@ -163,7 +163,7 @@ const SecondaryActionsMenu: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => (
           key={index}
           leftSection={
             <Group w={16} align="center" justify="center">
-              <Icon name={item.icon} />
+              <IconGraphic icon={item.icon} />
             </Group>
           }
           onClick={(event) => {

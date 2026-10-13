@@ -5,7 +5,6 @@
 // Components
 export { ActionCard, type ActionCardProps } from "./components/ActionCard/ActionCard"
 export { ActionIcon, type ActionIconProps } from "./components/ActionIcon/ActionIcon"
-export { ActionIconStack } from "./components/ActionIconStack/ActionIconStack"
 export { AppLayout, type AppLayoutProps } from "./components/AppLayout/AppLayout"
 export { AppSwitcher } from "./components/AppSwitcher/AppSwitcher"
 export { BaseActionCard, type BaseActionCardProps } from "./components/BaseActionCard/BaseActionCard"

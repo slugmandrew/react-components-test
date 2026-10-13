@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, fn, waitFor, within } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { Select, Text, TextInput, Tooltip } from "@mantine/core"
 import { PageHeader } from "./PageHeader"
 import { Button } from "../Button/Button"
@@ -475,5 +475,32 @@ export const CentralControls: Story = {
     expect(canvas.getByRole("textbox", { name: "Search documents" })).toBe(search)
     expect(select).toHaveValue("Archived")
     expect(dropdown).toHaveTextContent("Processed")
+  },
+}
+
+export const StackedSecondaryAction: Story = {
+  args: {
+    title: "Saved searches",
+    highlight: "searches",
+    autoFocusTitle: false,
+    secondaryActions: [
+      {
+        icon: [
+          { name: "magnifying-glass", transform: { size: 14, x: -2, y: 2 } },
+          { name: "plus", transform: { size: 8, x: 5, y: -5 } },
+        ],
+        label: "Create search",
+        onClick: fn(),
+      },
+    ],
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "More page actions" }))
+    const menuItem = await within(canvasElement.ownerDocument.body).findByRole("menuitem", { name: "Create search" })
+    await waitFor(() => expect(within(menuItem).getByTestId("icon-magnifying-glass")).toBeVisible())
+    expect(within(menuItem).getByTestId("icon-circle-plus")).toBeVisible()
+    await userEvent.click(menuItem)
+    expect(args.secondaryActions![0].onClick).toHaveBeenCalledOnce()
   },
 }

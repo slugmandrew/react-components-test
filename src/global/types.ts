@@ -1,5 +1,6 @@
 import { icons } from "./icons"
 import { Dispatch, ReactNode, SetStateAction } from "react"
+import type { IconProps } from "../lib/components/Icon/Icon"
 
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
@@ -131,7 +132,7 @@ export type SideDrawerLocation = "top" | "left" | "right"
  * FormpipeMenuItem represents an item in a menu, with an icon, label, and onClick action.
  */
 export type FormpipeMenuItem = {
-  icon: FormpipeIcon
+  icon: FormpipeIcon | IconProps[]
   label: string
   onClick: () => void
 }

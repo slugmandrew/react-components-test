@@ -1,11 +1,12 @@
 import { AriaAttributes, forwardRef } from "react"
 import { ActionIcon as MantineActionIcon, Tooltip } from "@mantine/core"
 import { FormpipeIcon, FormpipeSize, FormpipeVariant } from "../../../global/types"
-import { Icon } from "../Icon/Icon"
+import type { IconProps } from "../Icon/Icon"
+import { IconGraphic } from "../Icon/IconGraphic"
 import classes from "./ActionIcon.module.css"
 
 export type ActionIconProps = AriaAttributes & {
-  icon: FormpipeIcon
+  icon: FormpipeIcon | IconProps[]
   onClick?: () => void
   size?: FormpipeSize
   matchFormSize?: boolean
@@ -17,7 +18,7 @@ export type ActionIconProps = AriaAttributes & {
 /**
  * ActionIcon component to display an icon with an optional click handler.
  *
- * @param icon The icon to display
+ * @param icon The icon name or array of icon layers to display
  * @param onClick The click handler
  * @param size The size of the icon. Defaults to "lg"
  * @param matchFormSize Whether the icon should match the size of a form element. Defaults to false
@@ -38,7 +39,7 @@ export const ActionIcon = forwardRef<HTMLButtonElement, ActionIconProps>(
           onClick={onClick}
           disabled={disabled}
           {...rest}>
-          <Icon size={"md"} name={icon} />
+          <IconGraphic icon={icon} />
         </MantineActionIcon>
       </Tooltip>
     )

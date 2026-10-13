@@ -2,7 +2,7 @@ import React, { AriaAttributes, forwardRef, ReactNode, useId } from "react"
 import { Box, BoxProps, Card, Group, Menu, Text, UnstyledButton } from "@mantine/core"
 import baseClasses from "./BaseCard.module.css"
 import cx from "clsx"
-import { Icon } from "../Icon/Icon"
+import { IconGraphic } from "../Icon/IconGraphic"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { FormpipeMenuItem } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
@@ -56,7 +56,7 @@ function SecondaryActions({ items }: { items: FormpipeMenuItem[] }) {
           </Menu.Target>
           <Menu.Dropdown>
             {items.map((item, index) => (
-              <Menu.Item key={index} miw={150} leftSection={<Icon name={item.icon} />} onClick={item.onClick} p="sm">
+              <Menu.Item key={index} miw={150} leftSection={<IconGraphic icon={item.icon} />} onClick={item.onClick} p="sm">
                 <Text size="sm">{item.label}</Text>
               </Menu.Item>
             ))}
