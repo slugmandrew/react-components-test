@@ -33,6 +33,7 @@ export { PageHeader, type PageHeaderProps } from "./components/PageHeader/PageHe
 export { Paper, type PaperProps } from "./components/Paper/Paper"
 export { SectionHeader } from "./components/SectionHeader/SectionHeader"
 export { SectionHeading } from "./components/SectionHeading/SectionHeading"
+export { SelectionActionBar, type SelectionActionBarProps, type SelectionAction } from "./components/SelectionActionBar/SelectionActionBar"
 export { Sidebar, type SidebarProps } from "./components/Sidebar/Sidebar"
 export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { SideDrawerTabbed } from "./components/SideDrawerTabbed/SideDrawerTabbed"

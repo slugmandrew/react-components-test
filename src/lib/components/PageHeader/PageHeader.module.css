@@ -23,7 +23,6 @@
 
   &[data-compact] {
     --page-header-title-size: var(--mantine-font-size-lg);
-    --page-header-action-gap: var(--mantine-spacing-xs);
     --page-header-divider-height: 24px;
 
     padding-block: var(--mantine-spacing-xs);
@@ -31,13 +30,22 @@
     box-shadow: var(--page-header-shadow, var(--mantine-shadow-md));
   }
 
+  &[data-compact]:not(:has([data-selection-action-bar])) {
+    --page-header-action-gap: var(--mantine-spacing-xs);
+  }
+
   &[data-compact]:not([data-mobile]) {
     --page-header-button-height: 30px;
-    --page-header-button-padding: 10px;
-    --page-header-button-font-size: var(--mantine-font-size-xs);
-    --page-header-action-icon-size: 30px;
+    --page-header-selection-bar-padding-block: 3px;
     --page-header-input-height: 30px;
-    --page-header-input-font-size: var(--mantine-font-size-xs);
+
+    /* Keep the selection bar's available width stable throughout compaction. */
+    &:not(:has([data-selection-action-bar])) {
+      --page-header-button-padding: 10px;
+      --page-header-button-font-size: var(--mantine-font-size-xs);
+      --page-header-action-icon-size: 30px;
+      --page-header-input-font-size: var(--mantine-font-size-xs);
+    }
   }
 }
 
@@ -47,6 +55,22 @@
   justify-content: space-between;
   flex-wrap: nowrap;
   gap: var(--page-header-action-gap, var(--mantine-spacing-sm));
+}
+
+.titleSection {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hiddenHeading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .heading {
@@ -130,4 +154,9 @@
   :global(.mantine-Button-root) {
     width: 100%;
   }
+}
+
+/* Contextual bars can yield width to the title and move excess actions into their menu. */
+.leftSection:has([data-selection-action-bar]) {
+  flex-shrink: 1;
 }

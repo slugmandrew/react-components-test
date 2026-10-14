@@ -14,6 +14,8 @@ export type PageHeaderProps = {
   autoFocusTitle?: boolean
   highlight: string | number
   description?: string
+  /** Replaces the title and left section, preserving right-hand actions and the mobile tray. The title remains accessible. */
+  titleSection?: ReactNode
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
   secondaryActions?: FormpipeMenuItem[]
@@ -30,8 +32,9 @@ export type PageHeaderProps = {
  * --page-header-button-padding and --page-header-button-font-size properties.
  * Use --page-header-sticky-top to override the offset in a custom scroll area.
  */
-export const PageHeader: FC<PageHeaderProps> = ({ title, autoFocusTitle = true, highlight, description, leftSection, rightSection, secondaryActions }) => {
+export const PageHeader: FC<PageHeaderProps> = ({ title, autoFocusTitle = true, highlight, description, titleSection, leftSection, rightSection, secondaryActions }) => {
   const isMobile = useIsMobile()
+  const hasTitleSection = !!titleSection
   const hideMobileActions = useGlobalStore((state) => state.sidebarExpanded || !!state.activeTopPanel || !!state.activeLeftPanel || !!state.activeRightPanel)
   const headerRef = useRef<HTMLDivElement>(null)
   const trayRef = useRef<HTMLDivElement>(null)
@@ -106,17 +109,18 @@ export const PageHeader: FC<PageHeaderProps> = ({ title, autoFocusTitle = true, 
         data-compact={compact || undefined}
         data-with-description={!!description || undefined}>
         <Box className={classes.row}>
-          <Box className={classes.heading}>
-            <Title highlight={highlight} autoFocusTitle={autoFocusTitle}>
+          <Box className={hasTitleSection ? classes.hiddenHeading : classes.heading}>
+            <Title highlight={highlight} autoFocusTitle={autoFocusTitle && !hasTitleSection}>
               {title}
             </Title>
-            {leftSection && (
+            {!hasTitleSection && leftSection && (
               <Box className={classes.leftSection}>
                 <Divider orientation="vertical" className={classes.divider} />
                 {wrapNodeList(leftSection)}
               </Box>
             )}
           </Box>
+          {hasTitleSection && <Box className={classes.titleSection}>{titleSection}</Box>}
           {(!isMobile && rightSection?.length) || secondaryActions?.length ? (
             <Box className={classes.actions}>
               {!isMobile && wrapNodeList(rightSection)}

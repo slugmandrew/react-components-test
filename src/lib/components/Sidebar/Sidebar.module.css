@@ -169,3 +169,14 @@
   max-width: calc(100vw - var(--sidebar-rail-width) - var(--mantine-spacing-xl));
   background: var(--sidebar-bg);
 }
+
+/* Pop-out children are secondary navigation, denser than the main rail items. */
+.panel .item {
+  min-height: 2rem;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
+  font-size: var(--mantine-font-size-xs);
+
+  .icon {
+    font-size: var(--mantine-font-size-sm);
+  }
+}

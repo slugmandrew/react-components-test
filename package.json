@@ -43,6 +43,7 @@
     "./NotificationDrawer.css": "./dist/lib/components/NotificationDrawer/NotificationDrawer.css",
     "./Page.css": "./dist/lib/components/Page/Page.css",
     "./Table.css": "./dist/lib/components/Table/Table.css",
+    "./SelectionActionBar.css": "./dist/lib/components/SelectionActionBar/SelectionActionBar.css",
     "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
     "./SideDrawerTabbed.css": "./dist/lib/components/SideDrawerTabbed/SideDrawerTabbed.css",

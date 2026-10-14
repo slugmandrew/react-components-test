@@ -192,6 +192,55 @@ of the page neither section casts a shadow; no additional consumer props are nee
 See AppLayout's **With Sticky Tabs**, **With Sticky Tabs Mobile**, and
 **With Delayed Sticky Tabs** stories.
 
+### Selection actions
+
+Use `SelectionActionBar` in `PageHeader.titleSection` for the current selection.
+The bar disappears when `selectedCount` is zero. The app owns the selection state,
+action callbacks, permissions, and any confirmation dialogs.
+
+```tsx
+import "@formpipe/react-components/SelectionActionBar.css";
+
+<Page
+  header={{
+    title: "Document Search",
+    highlight: "Document",
+    titleSection: selectedCount > 0 ? (
+      <SelectionActionBar
+        selectedCount={selectedCount}
+        selectionLabel={`${selectedCount} documents selected`}
+        onClear={clearSelection}
+        actions={actions}
+      />
+    ) : undefined,
+    rightSection: [<Button key="save" onClick={saveSearch}>Save search</Button>],
+  }}
+>
+  {content}
+</Page>
+```
+
+`titleSection` replaces the title and left section. Right-hand actions, secondary
+actions, and the mobile action tray remain available. The title remains available
+to screen readers; the description is unchanged. Pass `undefined` or `null` to
+restore the normal header. The bar stays at the title's usual left edge as the
+header shrinks. Only vertical padding changes in the bar: text, icons, gaps, and
+horizontal positions stay the same, so scrolling does not change which labels fit.
+
+All action labels appear when they fit in the available width. Otherwise every
+action switches to an icon with a tooltip; labels return when space increases.
+If even the icons cannot fit, remaining actions move into a labeled overflow menu.
+Mobile always uses icons with 44px touch targets and horizontal scrolling instead
+of an overflow menu. Its selection count is available to screen readers only.
+Sizing is automatic, including alongside page controls or side panels; no display
+mode needs configuring. The bar itself has no fixed or sticky positioning.
+
+Each action requires a stable `id`, `label`, `icon`, and `onClick`. Icons can be
+names or `IconProps[]` stacks. Optional `disabled`, `disabledReason`, and
+`destructive` props control availability and overflow-menu presentation.
+Override `selectionLabel`, `clearLabel`, `moreLabel`, and `ariaLabel` for localized text.
+See **Formpipe / SelectionActionBar** for desktop, mobile, resizing, and header stories.
+
 ### Card secondary actions
 
 Each `FormpipeMenuItem` now requires an `icon`, including PageHeader actions.
