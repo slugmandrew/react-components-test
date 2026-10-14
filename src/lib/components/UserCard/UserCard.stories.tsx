@@ -197,6 +197,12 @@ export const NarrowWithActions: Story = {
     const actionBounds = actions.getBoundingClientRect()
     const cardBounds = canvas.getByTestId("UserCard-john.doe").getBoundingClientRect()
     expect(cardBounds.height).toBe(304)
+    const primaryIcon = canvas.getByTestId("icon-user").getBoundingClientRect()
+    const buttons = within(actions).getAllByRole("button")
+    const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
+    expect(lastButton.width).toBe(28)
+    expect(lastButton.right).toBeLessThan(cardBounds.right)
+    expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
     for (const badge of canvasElement.querySelectorAll(".mantine-Badge-root")) {
       const bounds = badge.getBoundingClientRect()
       expect(bounds.bottom).toBeLessThan(actionBounds.top)
@@ -204,4 +210,9 @@ export const NarrowWithActions: Story = {
       expect(bounds.right).toBeLessThan(cardBounds.right)
     }
   },
+}
+
+export const NarrowWithActionsMobile: Story = {
+  ...NarrowWithActions,
+  globals: { viewport: { value: "iphonex", isRotated: false } },
 }

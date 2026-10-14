@@ -105,6 +105,9 @@
 .actions {
   flex-shrink: 0;
   margin-inline-start: auto;
+  /* Centre the last icon on the content edge's icon column, keeping the full
+     28px (size="md") button around its 1.25em Font Awesome icon. */
+  margin-inline-end: calc((1.25em - 28px) / 2);
 }
 
 /* Opacity preserves the actions' space and keeps them reachable by keyboard. */

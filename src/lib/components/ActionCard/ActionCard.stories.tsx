@@ -337,7 +337,7 @@ export const SecondaryActions: Story = {
     await waitFor(() => expect(within(actions).queryByRole("button", { name: "Secondary Actions" }) !== null).toBe(mobile))
     expect(canvasElement.querySelector("button button")).toBeNull()
     if (!mobile) {
-      expect(within(actions).getByTestId("icon-circle-plus")).toBeInTheDocument()
+      expect(within(actions).getByTestId("icon-plus")).toBeInTheDocument()
     }
 
     // The existing height must contain both clipped text and the action row.
@@ -349,6 +349,11 @@ export const SecondaryActions: Story = {
     expect(titleBounds.bottom).toBeLessThanOrEqual(actionBounds.top)
     expect(actionBounds.bottom).toBeLessThan(cardBounds.bottom)
     expect(actionBounds.right).toBeLessThan(cardBounds.right)
+    const primaryIcon = canvas.getByTestId(`icon-${args.icon}`).getBoundingClientRect()
+    const buttons = within(actions).getAllByRole("button")
+    const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
+    expect(lastButton.width).toBe(28)
+    expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
     const textBounds = canvas.getByText(args.secondaryText!).getBoundingClientRect()
     expect(textBounds.right).toBeLessThanOrEqual(actionBounds.left)
 
@@ -361,7 +366,7 @@ export const SecondaryActions: Story = {
       await userEvent.keyboard("{Enter}")
       const menu = within(canvasElement.ownerDocument.body)
       const edit = await menu.findByRole("menuitem", { name: "Create search" })
-      await waitFor(() => expect(within(edit).getByTestId("icon-circle-plus")).toBeVisible())
+      await waitFor(() => expect(within(edit).getByTestId("icon-plus")).toBeVisible())
       edit.focus()
       await userEvent.keyboard("{Enter}")
     } else {
