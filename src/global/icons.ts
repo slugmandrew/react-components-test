@@ -185,6 +185,7 @@ import {
   faWindowMinimize,
   faWindowRestore,
   faXmark,
+  faSliders,
 } from "@fortawesome/sharp-regular-svg-icons"
 import { library, type IconDefinition } from "@fortawesome/fontawesome-svg-core"
 
@@ -375,6 +376,7 @@ const iconDefinitions = {
   "sidebar-flip": faSidebarFlip,
   "sign-in": faSignIn,
   "slash": faSlash,
+  "sliders": faSliders,
   "sort": faSort,
   "sort-up": faSortUp,
   "sort-down": faSortDown,
