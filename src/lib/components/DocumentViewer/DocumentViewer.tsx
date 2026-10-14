@@ -3,14 +3,22 @@ import { Box, Group, Stack, UnstyledButton } from "@mantine/core"
 import { TransformComponent, TransformWrapper, useControls } from "react-zoom-pan-pinch"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { MessageBox } from "../MessageBox/MessageBox"
+import "react-pdf/dist/Page/TextLayer.css"
 import classes from "./DocumentViewer.module.css"
 import { MarkupViewer, XmlViewer } from "./MarkupViewer"
 
 const PdfViewer = lazy(() => import("./PdfViewer").then(({ PdfViewer: Component }) => ({ default: Component })))
 
+/** Search semantics shared with consumer applications, without an SDK dependency. */
+export type DocumentHighlightOperator = "ALL_WORDS" | "ANY_WORD" | "EXACT_PHRASE"
+
 export type DocumentViewerProps = {
   data: Blob
   contentType: string
+  /** PDF words to highlight. Exact phrases preserve their order and repeated words. */
+  highlightTerms?: readonly string[]
+  /** Defaults to whole-word highlighting; exact phrases can span text fragments and pages. */
+  highlightOperator?: DocumentHighlightOperator
   onPdfLoadError?: (error: Error) => void
   onPdfLoadSuccess?: () => void
 }
@@ -89,7 +97,7 @@ const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
 }
 
 /** Renders a browser preview for a supported document type. */
-export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onPdfLoadError, onPdfLoadSuccess }) => {
+export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onPdfLoadError, onPdfLoadSuccess, highlightTerms, highlightOperator }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const kind = documentKind(contentType)
@@ -112,7 +120,14 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
   else if (kind === "pdf") {
     preview = (
       <Suspense fallback={null}>
-        <PdfViewer data={data} onLoadError={onPdfLoadError} onLoadSuccess={onPdfLoadSuccess} width={width} />
+        <PdfViewer
+          highlightTerms={highlightTerms}
+          highlightOperator={highlightOperator}
+          data={data}
+          onLoadError={onPdfLoadError}
+          onLoadSuccess={onPdfLoadSuccess}
+          width={width}
+        />
       </Suspense>
     )
   } else {

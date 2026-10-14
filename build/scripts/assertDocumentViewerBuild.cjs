@@ -23,3 +23,9 @@ assert.match(
   "The public declarations must expose DocumentViewer and its PDF helpers",
 )
 assert.ok(packageJson.exports["./DocumentViewer.css"], "DocumentViewer.css must be publicly exported")
+
+assert.match(
+  readFileSync(join(distributionRoot, "lib/components/DocumentViewer/DocumentViewer.css"), "utf8"),
+  /\.textLayer\s*\{/,
+  "The public viewer stylesheet must include PDF text-layer positioning for selection and highlights",
+)

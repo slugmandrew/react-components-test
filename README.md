@@ -109,6 +109,37 @@ export function App() {
 }
 ```
 
+### Document previews
+
+`DocumentViewer` measures its container; give it a bounded height. PDFs use a continuous
+scrolling list and render canvases/text layers only near the viewport. The toolbar tracks
+the visible page and provides previous/next page, zoom, and fit-to-window controls.
+
+```tsx
+import { DocumentViewer } from "@formpipe/react-components";
+import "@formpipe/react-components/DocumentViewer.css";
+
+<div style={{ height: 600 }}>
+  <DocumentViewer
+    data={pdfBlob}
+    contentType="application/pdf"
+    highlightTerms={["pension", "payment"]}
+    highlightOperator="EXACT_PHRASE"
+  />
+</div>;
+```
+
+Search highlighting is optional. `ALL_WORDS` (the default) and `ANY_WORD` highlight each
+matching whole word; `EXACT_PHRASE` preserves word order and repetitions, including
+phrases across PDF text items or page boundaries. Matches are case-insensitive and
+Unicode-normalized. The navigator counts occurrences, focuses each match, and lets users
+hide highlighting while retaining selectable text. Match counting scans text sequentially
+without rendering every page and stops when the document or query changes.
+
+These highlights are a visual aid: PDF text extraction can differ from server indexing,
+and words split within a PDF text-item boundary are not reassembled. Image-only scanned
+PDFs need an existing text layer for selection and highlighting; the viewer does not run OCR.
+
 ### Icons
 
 Use icons through the `Icon` component, passing a `name` from our curated subset:

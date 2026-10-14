@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { DocumentViewer } from "./DocumentViewer"
+import SearchablePDF from "../../../storybook/assets/searchable.pdf"
 import DummyPDF from "../../../storybook/assets/dummy.pdf"
 import DummySinglePagePDF from "../../../storybook/assets/dummySinglePage.pdf"
 import DummyGIF from "../../../storybook/assets/dummy.gif"
@@ -72,7 +73,7 @@ export const PDFSinglePage: Story = {
     await expect(storyCanvas.getByRole("button", { name: "Next page" })).toBeDisabled()
 
     const frame = storyCanvas.getByTestId("document-viewer-frame")
-    const scrollArea = frame.querySelector(`.${classes.pdfViewer}`) as HTMLElement
+    const scrollArea = frame.querySelector(`.${classes.pdfViewport}`) as HTMLElement
     const renderedPage = () => frame.querySelector("canvas") as HTMLCanvasElement
     await waitFor(() => expect(scrollArea.scrollHeight).toBeGreaterThan(scrollArea.clientHeight))
     await expect(renderedPage().getBoundingClientRect().top).toBeGreaterThanOrEqual(scrollArea.getBoundingClientRect().top)
@@ -81,6 +82,7 @@ export const PDFSinglePage: Story = {
     scrollArea.dispatchEvent(new Event("scroll"))
     await expect(scrollArea.scrollTop).toBe(100)
 
+    await waitFor(() => expect(renderedPage().getBoundingClientRect().width).toBeGreaterThan(600))
     const initialPageWidth = renderedPage().getBoundingClientRect().width
     frame.style.width = "480px"
     await waitFor(() => expect(renderedPage().getBoundingClientRect().width).toBeLessThan(initialPageWidth))
@@ -153,3 +155,60 @@ const unsupportedStory = (contentType: string): Story => ({
 export const BMP = unsupportedStory("image/bmp")
 export const TIFF = unsupportedStory("image/tiff")
 export const Unsupported = unsupportedStory("application/octet-stream")
+
+/** Twelve pages with one phrase split across two text items on every page. */
+export const PDFContinuousScroll: Story = {
+  args: { contentType: "application/pdf" },
+  loaders: [blobLoader(SearchablePDF)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.findByText("Page 1 of 12", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    const viewport = canvas.getByRole("region", { name: "PDF pages" })
+    await waitFor(() => expect(viewport.querySelector(".react-pdf__Page__textContent")).not.toBeNull())
+    await expect(viewport.querySelectorAll("[data-pdf-page]")).toHaveLength(12)
+    await expect(viewport.querySelectorAll("canvas").length).toBeLessThan(12)
+    const lastPage = canvas.getByLabelText("PDF page 12")
+    lastPage.scrollIntoView({ block: "start" })
+    await waitFor(() => expect(canvas.getByText("Page 12 of 12")).toBeInTheDocument())
+    await waitFor(() => expect(lastPage.querySelector("canvas")).not.toBeNull())
+    await waitFor(() => expect(canvas.getByLabelText("PDF page 1").querySelector("canvas")).toBeNull())
+    await expect(canvas.getByRole("button", { name: "Next page" })).toBeDisabled()
+  },
+}
+
+export const PDFSearchHighlights: Story = {
+  args: { contentType: "application/pdf", highlightTerms: ["pension"], highlightOperator: "ANY_WORD" },
+  loaders: [blobLoader(SearchablePDF)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.findByText("24 matches", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
+    await waitFor(() => expect(canvasElement.querySelector(`mark.${classes.activeMatch}`)).not.toBeNull())
+    await expect(canvas.getByText("Match 1 of 24")).toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("switch", { name: "Highlight search words" }))
+    await waitFor(() => expect(canvasElement.querySelector("mark")).toBeNull())
+    await expect(canvasElement.querySelector(".react-pdf__Page__textContent")).not.toBeNull()
+  },
+}
+
+export const PDFExactPhrase: Story = {
+  args: { contentType: "application/pdf", highlightTerms: ["pension", "payment"], highlightOperator: "EXACT_PHRASE" },
+  loaders: [blobLoader(SearchablePDF)],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.findByText("12 matches", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
+    const firstPage = canvas.getByLabelText("PDF page 1")
+    await waitFor(() => expect(firstPage.querySelectorAll(`mark.${classes.activeMatch}`)).toHaveLength(2))
+    const viewport = canvas.getByRole("region", { name: "PDF pages" })
+    const mark = firstPage.querySelector("mark")!
+    await waitFor(() => {
+      expect(mark.getBoundingClientRect().top).toBeGreaterThanOrEqual(viewport.getBoundingClientRect().top)
+      expect(mark.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom)
+    })
+    await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
+    await expect(canvas.getByText("Match 2 of 12")).toBeInTheDocument()
+    await waitFor(() => expect(canvas.getByLabelText("PDF page 2").querySelectorAll(`mark.${classes.activeMatch}`)).toHaveLength(2))
+    await expect(canvas.getByText("Page 2 of 12")).toBeInTheDocument()
+  },
+}
