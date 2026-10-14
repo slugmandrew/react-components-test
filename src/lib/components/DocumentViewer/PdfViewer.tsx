@@ -5,6 +5,7 @@ import type { PDFDocumentProxy } from "pdfjs-dist"
 import type { DocumentViewerProps } from "./DocumentViewer"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { useToast } from "../../hooks/useToast"
+import { DocumentLoading } from "./DocumentLoading"
 import { LazyPdfPage } from "./LazyPdfPage"
 import { contentHighlightTerms, createPdfTextMatcher, highlightPdfSpans } from "./HighlightText"
 import { usePdfMatchCounts } from "./usePdfMatchCounts"
@@ -33,6 +34,9 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   const termsKey = contentHighlightTerms(highlightTerms?.join(" "), highlightOperator).join(" ")
   const textMatcher = useMemo(() => createPdfTextMatcher(termsKey.split(" "), highlightOperator), [termsKey, highlightOperator])
 
+  const [firstPageReady, setFirstPageReady] = useState(false)
+  const [loadFailed, setLoadFailed] = useState(false)
+  const loading = !firstPageReady && !loadFailed
   const [key, setKey] = useState(0)
   const [pdfZoom, setPdfZoom] = useState(1)
   const pdfViewport = useRef<HTMLDivElement>(null)
@@ -50,6 +54,8 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   }, [data, width])
 
   useLayoutEffect(() => {
+    setFirstPageReady(false)
+    setLoadFailed(false)
     setPdfZoom(1)
     setPageCount(0)
     setPageNumber(1)
@@ -135,6 +141,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
 
   // When we fail to load a PDF, show a notification or call a custom error function
   const runPdfLoadError = (error: Error): void => {
+    setLoadFailed(true)
     if (onPdfLoadError) onPdfLoadError(error)
     else {
       toast({
@@ -151,104 +158,103 @@ export const PdfViewer: FC<PdfViewerProps> = ({
 
   return (
     <Flex align={"center"} direction={"column"} className={classes.pdfLayout}>
-      {(pageCount > 0 || !!highlightTerms?.length) && (
-        <Group gap="xs" className={classes.pdfControls} role="toolbar" aria-label="PDF controls">
-          {pageCount > 0 && (
-            <>
-              <Group gap={0} wrap="nowrap" role="group" aria-label="PDF pagination">
+      <Group gap="xs" className={classes.pdfControls} role="toolbar" aria-label="PDF controls">
+        <Group gap={0} wrap="nowrap" role="group" aria-label="PDF pagination">
+          <ActionIcon
+            onClick={decrement}
+            icon={"arrow-left"}
+            disabled={loading || loadFailed || pageCount <= 1 || pageNumber === 1}
+            variant="subtle"
+            size={"sm"}
+            matchFormSize
+            tooltip={"Previous page"}
+            aria-label={"Previous page"}
+          />
+          <Text span className={classes.centralText} mod={{ hover: false }}>
+            {pageCount > 0 ? `Page ${pageNumber} of ${pageCount}` : "Page — of —"}
+          </Text>
+          <ActionIcon
+            onClick={increment}
+            icon={"arrow-right"}
+            disabled={loading || loadFailed || pageCount === 0 || pageNumber === pageCount}
+            variant="subtle"
+            size={"sm"}
+            matchFormSize
+            tooltip={"Next page"}
+            aria-label={"Next page"}
+          />
+        </Group>
+        <Group gap={0} wrap="nowrap" role="group" aria-label="PDF zoom">
+          <ActionIcon
+            icon="magnifying-glass-minus"
+            aria-label="Zoom out"
+            tooltip="Zoom out"
+            variant="subtle"
+            size="sm"
+            matchFormSize
+            disabled={loading || loadFailed || pdfZoom <= 0.5}
+            onClick={() => setPdfZoom((zoom) => Math.max(0.5, zoom - 0.25))}
+          />
+          <UnstyledButton className={classes.centralButton} disabled={loading || loadFailed} onClick={() => setPdfZoom(1)}>
+            Fit to window
+          </UnstyledButton>
+          <ActionIcon
+            icon="magnifying-glass-plus"
+            aria-label="Zoom in"
+            tooltip="Zoom in"
+            variant="subtle"
+            size="sm"
+            matchFormSize
+            disabled={loading || loadFailed || pdfZoom >= 2}
+            onClick={() => setPdfZoom((zoom) => Math.min(2, zoom + 0.25))}
+          />
+        </Group>
+        {!!highlightTerms?.length && (
+          <Group gap="sm" wrap="nowrap">
+            <Switch
+              disabled={loading || loadFailed}
+              label="Highlight search words"
+              checked={showHighlights}
+              onChange={(event) => setShowHighlights(event.currentTarget.checked)}
+            />
+            {highlighting && !!pdfDocument && (
+              <Group gap={0} wrap="nowrap" role="group" aria-label="Search matches">
                 <ActionIcon
-                  onClick={decrement}
-                  icon={"arrow-left"}
-                  disabled={pageCount === 1 || pageNumber === 1}
+                  onClick={goToPreviousMatch}
+                  icon={"angle-up"}
+                  disabled={loading || loadFailed || totalMatches === 0 || currentMatch <= 1}
                   variant="subtle"
                   size={"sm"}
                   matchFormSize
-                  tooltip={"Previous page"}
-                  aria-label={"Previous page"}
+                  tooltip={"Previous match"}
+                  aria-label={"Previous match"}
                 />
                 <Text span className={classes.centralText} mod={{ hover: false }}>
-                  Page {pageNumber} of {pageCount}
+                  {matchCountFailed
+                    ? "Unable to count matches"
+                    : !matchesCounted
+                      ? "Searching…"
+                      : totalMatches === 0
+                        ? "No matches"
+                        : currentMatch === 0
+                          ? `${totalMatches} ${totalMatches === 1 ? "match" : "matches"}`
+                          : `Match ${currentMatch} of ${totalMatches}`}
                 </Text>
                 <ActionIcon
-                  onClick={increment}
-                  icon={"arrow-right"}
-                  disabled={pageNumber === pageCount}
+                  onClick={goToNextMatch}
+                  icon={"angle-down"}
+                  disabled={loading || loadFailed || totalMatches === 0 || currentMatch >= totalMatches}
                   variant="subtle"
                   size={"sm"}
                   matchFormSize
-                  tooltip={"Next page"}
-                  aria-label={"Next page"}
+                  tooltip={"Next match"}
+                  aria-label={"Next match"}
                 />
               </Group>
-              <Group gap={0} wrap="nowrap" role="group" aria-label="PDF zoom">
-                <ActionIcon
-                  icon="magnifying-glass-minus"
-                  aria-label="Zoom out"
-                  tooltip="Zoom out"
-                  variant="subtle"
-                  size="sm"
-                  matchFormSize
-                  disabled={pdfZoom <= 0.5}
-                  onClick={() => setPdfZoom((zoom) => Math.max(0.5, zoom - 0.25))}
-                />
-                <UnstyledButton className={classes.centralButton} onClick={() => setPdfZoom(1)}>
-                  Fit to window
-                </UnstyledButton>
-                <ActionIcon
-                  icon="magnifying-glass-plus"
-                  aria-label="Zoom in"
-                  tooltip="Zoom in"
-                  variant="subtle"
-                  size="sm"
-                  matchFormSize
-                  disabled={pdfZoom >= 2}
-                  onClick={() => setPdfZoom((zoom) => Math.min(2, zoom + 0.25))}
-                />
-              </Group>
-            </>
-          )}
-          {!!highlightTerms?.length && (
-            <Group gap="sm" wrap="nowrap">
-              <Switch label="Highlight search words" checked={showHighlights} onChange={(event) => setShowHighlights(event.currentTarget.checked)} />
-              {highlighting && !!pdfDocument && (
-                <Group gap={0} wrap="nowrap" role="group" aria-label="Search matches">
-                  <ActionIcon
-                    onClick={goToPreviousMatch}
-                    icon={"angle-up"}
-                    disabled={totalMatches === 0 || currentMatch <= 1}
-                    variant="subtle"
-                    size={"sm"}
-                    matchFormSize
-                    tooltip={"Previous match"}
-                    aria-label={"Previous match"}
-                  />
-                  <Text span className={classes.centralText} mod={{ hover: false }}>
-                    {matchCountFailed
-                      ? "Unable to count matches"
-                      : !matchesCounted
-                        ? "Searching…"
-                        : totalMatches === 0
-                          ? "No matches"
-                          : currentMatch === 0
-                            ? `${totalMatches} ${totalMatches === 1 ? "match" : "matches"}`
-                            : `Match ${currentMatch} of ${totalMatches}`}
-                  </Text>
-                  <ActionIcon
-                    onClick={goToNextMatch}
-                    icon={"angle-down"}
-                    disabled={totalMatches === 0 || currentMatch >= totalMatches}
-                    variant="subtle"
-                    size={"sm"}
-                    matchFormSize
-                    tooltip={"Next match"}
-                    aria-label={"Next match"}
-                  />
-                </Group>
-              )}
-            </Group>
-          )}
-        </Group>
-      )}
+            )}
+          </Group>
+        )}
+      </Group>
       {data && (
         <div
           ref={pdfViewport}
@@ -257,12 +263,27 @@ export const PdfViewer: FC<PdfViewerProps> = ({
           onScroll={updateVisiblePage}
           tabIndex={0}
           role="region"
-          aria-label="PDF pages">
-          <Document key={key} loading={""} file={data} onLoadError={runPdfLoadError} onLoadSuccess={runPdfLoadSuccess} noData={"No preview available"}>
+          aria-label="PDF pages"
+          aria-busy={loading}>
+          {loading && (
+            <div className={classes.pdfLoading}>
+              <DocumentLoading />
+            </div>
+          )}
+          <Document
+            key={key}
+            loading={""}
+            file={data}
+            onLoadError={runPdfLoadError}
+            onSourceError={runPdfLoadError}
+            onLoadSuccess={runPdfLoadSuccess}
+            noData={"No preview available"}>
             {Array.from({ length: pageCount || 1 }, (_, index) => (
               <LazyPdfPage
                 key={index + 1}
                 pageNumber={index + 1}
+                onRenderSuccess={index === 0 ? () => setFirstPageReady(true) : undefined}
+                onRenderError={index === 0 ? runPdfLoadError : undefined}
                 width={viewportWidth * pdfZoom}
                 active={pageNumber === index + 1}
                 scrollRoot={pdfViewport}

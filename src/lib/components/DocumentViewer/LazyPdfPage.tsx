@@ -3,6 +3,8 @@ import { Page } from "react-pdf"
 import classes from "./DocumentViewer.module.css"
 
 type Props = {
+  onRenderSuccess?: () => void
+  onRenderError?: (error: Error) => void
   pageNumber: number
   width: number
   active: boolean
@@ -12,7 +14,17 @@ type Props = {
   renderText: (item: { str: string; itemIndex: number; pageNumber: number }) => string
 }
 
-export function LazyPdfPage({ pageNumber, width, active, scrollRoot, activeMatchIndex, highlighting, renderText }: Props): ReactElement {
+export function LazyPdfPage({
+  pageNumber,
+  width,
+  active,
+  scrollRoot,
+  activeMatchIndex,
+  highlighting,
+  renderText,
+  onRenderSuccess,
+  onRenderError,
+}: Props): ReactElement {
   const placeholder = useRef<HTMLDivElement>(null)
   const [nearViewport, setNearViewport] = useState(false)
   // Keep the measured aspect ratio when unloading a canvas; unknown pages start at A4.
@@ -59,7 +71,10 @@ export function LazyPdfPage({ pageNumber, width, active, scrollRoot, activeMatch
           renderTextLayer
           customTextRenderer={highlighting ? renderText : undefined}
           onRenderTextLayerSuccess={focusMatch}
-          loading={`Loading page ${pageNumber}…`}
+          loading={onRenderSuccess ? null : `Loading page ${pageNumber}…`}
+          onRenderSuccess={onRenderSuccess}
+          onRenderError={onRenderError}
+          onLoadError={onRenderError}
           onLoadSuccess={(page) => {
             const viewport = page.getViewport({ scale: 1 })
             setAspectRatio(viewport.height / viewport.width)

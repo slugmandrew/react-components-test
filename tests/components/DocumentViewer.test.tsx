@@ -30,7 +30,23 @@ vi.mock("react-pdf", () => ({
       {children}
     </section>
   ),
-  Page: ({ pageNumber, width }: { pageNumber: number; width: number }) => <output data-testid="pdf-page" data-page-number={pageNumber} data-width={width} />,
+  Page: ({
+    pageNumber,
+    width,
+    onRenderSuccess,
+    onRenderError,
+  }: {
+    pageNumber: number
+    width: number
+    onRenderSuccess?: () => void
+    onRenderError?: (error: Error) => void
+  }) => (
+    <div>
+      <span data-testid="pdf-page" data-page-number={pageNumber} data-width={width} />
+      <button onClick={onRenderSuccess}>Paint page {pageNumber}</button>
+      <button onClick={() => onRenderError?.(new Error("Page rendering failed"))}>Fail painting page {pageNumber}</button>
+    </div>
+  ),
   pdfjs: { GlobalWorkerOptions: { workerSrc: "" } },
 }))
 
@@ -160,6 +176,7 @@ describe("DocumentViewer", () => {
 
     expect(await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })).toHaveAttribute("data-width", "720")
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
 
     expect(onPdfLoadSuccess).toHaveBeenCalledOnce()
     expect(screen.getByText("Page 1 of 3")).toBeInTheDocument()
@@ -170,6 +187,34 @@ describe("DocumentViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
     expect(screen.getByText("Page 3 of 3")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
+  })
+
+  it("keeps the toolbar stable and shows loading until the first page is painted", async () => {
+    renderWithMantine(<DocumentViewer data={new Blob(["pdf"])} contentType="application/pdf" />)
+    const toolbar = await screen.findByRole("toolbar", { name: "PDF controls" })
+    expect(screen.getByRole("status")).toHaveTextContent("Loading document…")
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Zoom in" })).toBeDisabled()
+    expect(screen.getByText("Page — of —")).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    expect(screen.getByRole("status")).toBeInTheDocument()
+    expect(screen.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "true")
+    fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+    expect(screen.getByRole("toolbar", { name: "PDF controls" })).toBe(toolbar)
+    expect(screen.getByRole("button", { name: "Next page" })).toBeEnabled()
+    expect(screen.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "false")
+  })
+
+  it("stops loading when the first page cannot be painted", async () => {
+    const onPdfLoadError = vi.fn()
+    renderWithMantine(<DocumentViewer data={new Blob(["pdf"])} contentType="application/pdf" onPdfLoadError={onPdfLoadError} />)
+    await screen.findByRole("button", { name: "Finish loading PDF" })
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Fail painting page 1" }))
+    expect(screen.queryByRole("status")).not.toBeInTheDocument()
+    expect(onPdfLoadError).toHaveBeenCalledWith(expect.objectContaining({ message: "Page rendering failed" }))
   })
 
   it("waits for a positive container width before rendering a PDF page", async () => {
@@ -185,6 +230,7 @@ describe("DocumentViewer", () => {
 
     await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
 
     expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
     expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
@@ -221,6 +267,7 @@ describe("DocumentViewer", () => {
     const { rerender } = renderWithMantine(<DocumentViewer data={new Blob(["first"])} contentType="application/pdf" />)
     await screen.findByTestId("pdf-page", {}, { timeout: 5_000 })
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
     expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
 

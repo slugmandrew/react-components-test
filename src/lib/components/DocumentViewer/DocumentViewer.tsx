@@ -5,6 +5,7 @@ import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { MessageBox } from "../MessageBox/MessageBox"
 import "react-pdf/dist/Page/TextLayer.css"
 import classes from "./DocumentViewer.module.css"
+import { DocumentLoading } from "./DocumentLoading"
 import { MarkupViewer, XmlViewer } from "./MarkupViewer"
 
 const PdfViewer = lazy(() => import("./PdfViewer").then(({ PdfViewer: Component }) => ({ default: Component })))
@@ -119,7 +120,7 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
   else if (kind === "xml") preview = <XmlViewer blob={data} />
   else if (kind === "pdf") {
     preview = (
-      <Suspense fallback={null}>
+      <Suspense fallback={<DocumentLoading />}>
         <PdfViewer
           highlightTerms={highlightTerms}
           highlightOperator={highlightOperator}

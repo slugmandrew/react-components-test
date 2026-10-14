@@ -58,6 +58,7 @@ export const PDF: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.findByText("Page 1 of 2", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Next page" })).toBeEnabled())
     await userEvent.click(canvas.getByRole("button", { name: "Next page" }))
     await expect(canvas.findByText("Page 2 of 2")).resolves.toBeInTheDocument()
   },
@@ -69,6 +70,7 @@ export const PDFSinglePage: Story = {
   play: async ({ canvasElement }) => {
     const storyCanvas = within(canvasElement)
     await expect(storyCanvas.findByText("Page 1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await waitFor(() => expect(storyCanvas.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "false"))
     await expect(storyCanvas.getByRole("button", { name: "Previous page" })).toBeDisabled()
     await expect(storyCanvas.getByRole("button", { name: "Next page" })).toBeDisabled()
 
@@ -182,6 +184,7 @@ export const PDFSearchHighlights: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.findByText("24 matches", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Next match" })).toBeEnabled())
     await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
     await waitFor(() => expect(canvasElement.querySelector(`mark.${classes.activeMatch}`)).not.toBeNull())
     await expect(canvas.getByText("Match 1 of 24")).toBeInTheDocument()
@@ -197,6 +200,7 @@ export const PDFExactPhrase: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.findByText("12 matches", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Next match" })).toBeEnabled())
     await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
     const firstPage = canvas.getByLabelText("PDF page 1")
     await waitFor(() => expect(firstPage.querySelectorAll(`mark.${classes.activeMatch}`)).toHaveLength(2))
@@ -206,6 +210,7 @@ export const PDFExactPhrase: Story = {
       expect(mark.getBoundingClientRect().top).toBeGreaterThanOrEqual(viewport.getBoundingClientRect().top)
       expect(mark.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom)
     })
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Next match" })).toBeEnabled())
     await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
     await expect(canvas.getByText("Match 2 of 12")).toBeInTheDocument()
     await waitFor(() => expect(canvas.getByLabelText("PDF page 2").querySelectorAll(`mark.${classes.activeMatch}`)).toHaveLength(2))
