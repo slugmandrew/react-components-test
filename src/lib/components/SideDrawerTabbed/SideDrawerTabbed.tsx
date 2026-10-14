@@ -202,7 +202,8 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                 {/* Floating Button */}
                 <ThemeIcon
                   role="button"
-                  aria-label={expandLabel}
+                  aria-label={expanded ? "Collapse panel" : expandLabel}
+                  aria-expanded={expanded}
                   tabIndex={isButtonVisible && opened && buttonReady ? 0 : -1}
                   style={{
                     visibility: isButtonVisible ? "visible" : "hidden",
@@ -225,7 +226,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                   }}
                   className={classes.floatingButton}
                   mod={{ expanded }}>
-                  <Tooltip label={"Expand"}>
+                  <Tooltip label={expanded ? "Collapse" : "Expand"}>
                     <Icon name={"arrow-left-from-line"} />
                   </Tooltip>
                 </ThemeIcon>
@@ -234,8 +235,8 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
           }}
         </Transition>
       </Affix>
-      {/* Secondary Panel */}
-      <Affix zIndex={9}>
+      {/* Above the page header and app shell, just below the primary panel (110). */}
+      <Affix zIndex={109}>
         <Transition mounted={opened && expanded} {...animationProps} keepMounted={keepMounted}>
           {(transitionStyles) => {
             // This panel only ever shows the first tab in the list. Could be made more flexible later if desired, but K.I.S.S for now.

@@ -22,10 +22,14 @@ assert.match(
   /DocumentViewerProps[\s\S]+getPdfPage[\s\S]+renderPageAtScale[\s\S]+PdfPage/,
   "The public declarations must expose DocumentViewer and its PDF helpers",
 )
-assert.ok(packageJson.exports["./DocumentViewer.css"], "DocumentViewer.css must be publicly exported")
-
-assert.match(
-  readFileSync(join(distributionRoot, "lib/components/DocumentViewer/DocumentViewer.css"), "utf8"),
-  /\.textLayer\s*\{/,
-  "The public viewer stylesheet must include PDF text-layer positioning for selection and highlights",
-)
+assert.equal(packageJson.exports["./DocumentViewer.css"], "./styles/DocumentViewer.css", "Expose one stylesheet for the complete viewer")
+assert.ok(packageJson.files.includes("styles"), "The public viewer stylesheet must be included in the published package")
+const entryStyles = readFileSync(join(repositoryRoot, packageJson.exports["./DocumentViewer.css"]), "utf8")
+const styleFiles = [...entryStyles.matchAll(/@import "([^"]+)";/g)].map((match) => join(repositoryRoot, "styles", match[1]))
+assert.equal(styleFiles.length, 2, "The viewer entry must import its text-layer and layout styles")
+const viewerStyles = styleFiles.map((file) => readFileSync(file, "utf8")).join("\n")
+assert.match(viewerStyles, /\.textLayer\s*\{/, "The public viewer stylesheet must include PDF text-layer positioning")
+for (const rule of ["viewer", "pdfControls", "pdfLayout", "pdfViewport", "imageViewer", "markupFrame", "xmlPreview"]) {
+  assert.match(viewerStyles, new RegExp(`\\._${rule}_[^{]+\\{`), `The public viewer stylesheet must include ${rule} layout styles`)
+}
+assert.match(viewerStyles, /\._pdfViewport_[^{]+\{[^}]*overflow:\s*auto/, "PDF pages must scroll inside the viewer below its toolbar")

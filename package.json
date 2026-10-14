@@ -36,7 +36,7 @@
     "./Button.css": "./dist/lib/components/Button/Button.css",
     "./CheckboxCard.css": "./dist/lib/components/CheckboxCard/CheckboxCard.css",
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
-    "./DocumentViewer.css": "./dist/lib/components/DocumentViewer/DocumentViewer.css",
+    "./DocumentViewer.css": "./styles/DocumentViewer.css",
     "./ExpandablePanel.css": "./dist/lib/components/ExpandablePanel/ExpandablePanel.css",
     "./InfoCard.css": "./dist/lib/components/InfoCard/InfoCard.css",
     "./ListCard.css": "./dist/lib/components/ListCard/ListCard.css",
@@ -53,6 +53,7 @@
     "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css"
   },
   "files": [
+    "styles",
     "dist",
     "src"
   ],

@@ -2,6 +2,9 @@ import { act, fireEvent, screen } from "@testing-library/react"
 import { SideDrawerTabbed } from "components/SideDrawerTabbed/SideDrawerTabbed"
 import { useGlobalStore } from "../../src/lib/hooks/useGlobalStore"
 import { renderWithMantine } from "./renderWithMantine"
+import { registerIcons } from "../../src/global/icons"
+
+registerIcons()
 
 let mobile = false
 let tablet = false
@@ -58,13 +61,21 @@ describe("SideDrawerTabbed", () => {
     expect(screen.getByText("Document properties")).toBeInTheDocument()
     expect(screen.getByText("Properties footer")).toBeInTheDocument()
 
+    expect(screen.getByRole("button", { name: "Expand document preview panel" })).toHaveAttribute("aria-expanded", "false")
     fireEvent.click(screen.getByRole("button", { name: "Expand document preview panel" }))
     act(() => vi.runOnlyPendingTimers())
     expect(screen.getByTestId("side-drawer-right-secondary")).toHaveTextContent("Document preview")
 
-    fireEvent.keyDown(screen.getByRole("button", { name: "Expand document preview panel" }), { key: "Enter" })
+    const collapse = screen.getByRole("button", { name: "Collapse panel" })
+    expect(collapse).toHaveAttribute("aria-expanded", "true")
+    fireEvent.mouseEnter(collapse.querySelector("svg")!)
+    act(() => vi.runOnlyPendingTimers())
+    expect(screen.getByRole("tooltip")).toHaveTextContent("Collapse")
+    fireEvent.mouseLeave(collapse.querySelector("svg")!)
+    fireEvent.keyDown(collapse, { key: "Enter" })
     act(() => vi.runOnlyPendingTimers())
     expect(screen.getByTestId("side-drawer-right-primary")).toHaveTextContent("Document preview")
+    expect(screen.getByRole("button", { name: "Expand document preview panel" })).toHaveAttribute("aria-expanded", "false")
   })
 
   it("pins, unpins, and delegates closing", () => {
