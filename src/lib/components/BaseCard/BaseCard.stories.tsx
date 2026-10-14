@@ -1,9 +1,9 @@
 import { BaseCard } from "./BaseCard"
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { fn } from "storybook/test"
+import { expect, fn, waitFor, within } from "storybook/test"
 import squareCardClasses from "./SquareCard.module.css"
 import flexBasisClasses from "./FlexBasisCard.module.css"
-import { Group, SimpleGrid, Stack, Text, Title } from "@mantine/core"
+import { Box, Group, SimpleGrid, Stack, Text, Title, Tooltip } from "@mantine/core"
 import { textOptions } from "../../../storybook/mixins"
 import { Icon } from "../Icon/Icon"
 import React from "react"
@@ -258,5 +258,88 @@ export const NoteCard: Story = {
         <Text>{textOptions[2]}</Text>
       </Stack>
     ),
+  },
+}
+
+// Keep owns KeyIcon, HasErrors and ConstraintsIcons. These examples use the
+// library icons in their place and omit the optional FloatingButtons.
+const keepKeys = [
+  { keyName: "documentId", label: "Document ID", numeric: true, readOnly: true, required: false, error: false },
+  { keyName: "stringKey1", label: "String Key 1", numeric: false, readOnly: false, required: true, error: false },
+  { keyName: "stringKey3", label: "String Key 3", numeric: false, readOnly: false, required: false, error: true },
+]
+
+export const KeepKeyCards: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Keep-style key cards with informational indicators beside the label and a separate action area on the right. Set actionsPosition="end" to centre the heading across the full card height. Key types, validation errors and constraints use representative library icons; the optional Keep-only FloatingButtons are omitted.',
+      },
+    },
+  },
+  args: {
+    h: "5rem",
+    actionsPosition: "end",
+    active: false,
+    modified: false,
+  },
+  render: (args) => (
+    <Stack gap="md" w="100%">
+      {keepKeys.map(({ keyName, label, numeric, readOnly, required, error }) => (
+        <BaseCard {...args} key={keyName} aria-label={label} data-testid={`keep-key-${keyName}`}>
+          <Group h="100%" wrap="nowrap" miw={0}>
+            <Icon name={numeric ? "input-numeric" : "input-text"} />
+            <Group gap="md" wrap="nowrap" miw={0}>
+              <Title order={4} style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {label}
+              </Title>
+              {error && (
+                <Tooltip label="This key has validation errors">
+                  <Box component="span" c="red" role="img" aria-label="Has errors" style={{ flexShrink: 0 }}>
+                    <Icon name="circle-exclamation" />
+                  </Box>
+                </Tooltip>
+              )}
+              {readOnly && (
+                <Tooltip label="Read-only">
+                  <Box component="span" role="img" aria-label="Read-only" style={{ flexShrink: 0 }}>
+                    <Icon name="lock-keyhole" />
+                  </Box>
+                </Tooltip>
+              )}
+              {required && (
+                <Tooltip label="Required">
+                  <Box component="span" role="img" aria-label="Required" style={{ flexShrink: 0 }}>
+                    <Icon name="asterisk" />
+                  </Box>
+                </Tooltip>
+              )}
+            </Group>
+          </Group>
+        </BaseCard>
+      ))}
+    </Stack>
+  ),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await document.fonts.ready
+    if (args.actionsPosition !== "end") return
+
+    await waitFor(() => {
+      for (const { keyName, label } of keepKeys) {
+        const card = canvas.getByTestId(`keep-key-${keyName}`)
+        const bounds = card.getBoundingClientRect()
+        const heading = within(card).getByRole("heading", { name: label }).getBoundingClientRect()
+        expect(Math.abs(heading.top + heading.height / 2 - (bounds.top + bounds.height / 2))).toBeLessThan(1)
+
+        const actions = within(card).queryByRole("group", { name: "Card actions" })
+        if (actions) {
+          const actionBounds = actions.getBoundingClientRect()
+          expect(heading.right).toBeLessThanOrEqual(actionBounds.left)
+          expect(Math.abs(actionBounds.top + actionBounds.height / 2 - (bounds.top + bounds.height / 2))).toBeLessThan(1)
+        }
+      }
+    })
   },
 }

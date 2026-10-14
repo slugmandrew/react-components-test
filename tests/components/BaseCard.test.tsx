@@ -1,6 +1,6 @@
 import { MantineProvider } from "@mantine/core"
 import { fireEvent, screen } from "@testing-library/react"
-import { BaseCard } from "components/BaseCard/BaseCard"
+import { BaseCard, BaseCardProps } from "components/BaseCard/BaseCard"
 import { FormpipeMenuItem } from "../../src/global/types"
 import { renderWithMantine } from "./renderWithMantine"
 
@@ -8,6 +8,7 @@ let mobile = false
 vi.mock("../../src/lib/hooks/useIsMobile", () => ({ useIsMobile: () => mobile }))
 
 describe("BaseCard", () => {
+  const actionPositions: BaseCardProps["actionsPosition"][] = ["bottom", "end"]
   const actions = (): FormpipeMenuItem[] => [{ label: "Archive", icon: "file-plus", onClick: vi.fn() }]
   beforeEach(() => {
     mobile = false
@@ -31,15 +32,15 @@ describe("BaseCard", () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it("runs a desktop action without activating the card or nesting buttons", () => {
+  it.each(actionPositions)("runs a desktop action at %s without activating the card or nesting buttons", (actionsPosition) => {
     const onClick = vi.fn()
     const secondaryActions = actions()
     renderWithMantine(
-      <BaseCard onClick={onClick} secondaryActions={secondaryActions}>
+      <BaseCard onClick={onClick} secondaryActions={secondaryActions} actionsPosition={actionsPosition} bottomSection="Details">
         Record
       </BaseCard>,
     )
-    const primary = screen.getByRole("button", { name: "Record" })
+    const primary = screen.getByRole("button", { name: "Record Details" })
     const archive = screen.getByRole("button", { name: "Archive" })
     expect(primary).not.toContainElement(archive)
     expect(archive.parentElement?.closest("button")).toBeNull()
@@ -51,12 +52,12 @@ describe("BaseCard", () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it("runs a mobile menu action without activating the card", async () => {
+  it.each(actionPositions)("runs a mobile menu action at %s without activating the card", async (actionsPosition) => {
     mobile = true
     const onClick = vi.fn()
     const secondaryActions = actions()
     renderWithMantine(
-      <BaseCard onClick={onClick} secondaryActions={secondaryActions}>
+      <BaseCard onClick={onClick} secondaryActions={secondaryActions} actionsPosition={actionsPosition} bottomSection="Details">
         Record
       </BaseCard>,
     )

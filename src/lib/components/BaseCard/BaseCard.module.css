@@ -70,6 +70,25 @@
   outline: none;
 }
 
+.root[data-actions-position="end"] {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--mantine-spacing-sm);
+
+  .body {
+    justify-content: center;
+  }
+
+  .footerContent {
+    flex: none;
+  }
+
+  .actions {
+    align-self: center;
+  }
+}
+
 .footer {
   display: flex;
   flex-shrink: 0;
@@ -88,7 +107,7 @@
   margin-inline-start: auto;
 }
 
-/* Opacity preserves the row's space and keeps actions reachable by keyboard. */
+/* Opacity preserves the actions' space and keeps them reachable by keyboard. */
 @media (hover: hover) and (pointer: fine) {
   .actions:not([data-mobile]) {
     opacity: 0;

@@ -14,20 +14,23 @@ export type ListCardProps = CommonCardProps & {
 
 /**
  *  ListCard component extends BaseCard to display primary text, an optional icon, and secondary text.
- *  It fills its container and organizes content using a vertical stack layout.
+ *  It fills its container, with vertically centred content and secondary actions at the inline end.
  *  The card incorporates all the features of BaseCard, including featured, disabled, and modified states.
  */
 export const ListCard: FC<ListCardProps> = ({ text, icon, tooltip, secondaryText, ...rest }) => (
   <BaseCard
     classes={classes}
+    actionsPosition="end"
     data-testid={`ActionCard-${text}`}
     bottomSection={
-      <Text className={classes.secondaryText} data-testid={`ActionCard-${text}-Secondary-Section`}>
-        {secondaryText}
-      </Text>
+      secondaryText ? (
+        <Text className={classes.secondaryText} data-testid={`ActionCard-${text}-Secondary-Section`}>
+          {secondaryText}
+        </Text>
+      ) : undefined
     }
     {...rest}>
-    <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
+    <Group justify={"space-between"} align={"center"} wrap={"nowrap"}>
       <Title order={4} className={classes.title}>
         {text}
       </Title>

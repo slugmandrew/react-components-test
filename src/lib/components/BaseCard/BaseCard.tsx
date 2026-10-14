@@ -33,7 +33,9 @@ export type BaseCardProps = CommonCardProps &
   AriaAttributes & {
     classes?: CSSModuleClasses
     children: ReactNode
-    /** Content sharing the bottom row with secondary actions, such as clipped secondary text. */
+    /** Place actions below the content or beside it at the inline end. */
+    actionsPosition?: "bottom" | "end"
+    /** Secondary content, below the main content when actionsPosition is end. */
     bottomSection?: ReactNode
   }
 
@@ -73,22 +75,50 @@ function SecondaryActions({ items }: { items: FormpipeMenuItem[] }) {
 
 /**
  * Shared card foundation. The primary content is a native button when clickable;
- * secondary action buttons are siblings in the bottom row, never nested buttons.
+ * secondary action buttons are siblings below or beside it, never nested buttons.
  * Desktop icons appear on hover or focus; mobile actions use a visible labeled menu.
  * The forwarded ref targets the primary button (null for non-clickable cards).
  */
 export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
-  ({ onClick, featured = false, disabled = false, modified = false, active = false, classes, children, bottomSection, secondaryActions, ...rest }, ref) => {
+  (
+    {
+      onClick,
+      featured = false,
+      disabled = false,
+      modified = false,
+      active = false,
+      classes,
+      children,
+      bottomSection,
+      secondaryActions,
+      actionsPosition = "bottom",
+      ...rest
+    },
+    ref,
+  ) => {
     const clickable = !!onClick && !disabled
     const showActions = !disabled && !featured && !!secondaryActions?.length
     const contentId = useId()
     const footerId = useId()
-    const hasFooter = bottomSection != null || showActions
+    const actionsAtEnd = actionsPosition === "end"
+    const hasFooter = !actionsAtEnd && (bottomSection != null || showActions)
+    const secondaryContent = bottomSection != null && (
+      <div id={footerId} className={baseClasses.footerContent}>
+        {bottomSection}
+      </div>
+    )
+    const content = (
+      <>
+        {children}
+        {actionsAtEnd && secondaryContent}
+      </>
+    )
 
     return (
       <Card
         component="section"
         mod={{ clickable, modified, active, featured, disabled }}
+        data-actions-position={actionsPosition}
         classNames={mergeClassMaps(baseClasses, classes || {})}
         onClick={!disabled ? onClick : undefined}
         {...rest}>
@@ -99,27 +129,26 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
             className={baseClasses.content}
             data-card-primary-action=""
             aria-label={rest["aria-label"]}
-            aria-labelledby={rest["aria-labelledby"] ?? (rest["aria-label"] ? undefined : `${contentId}${bottomSection != null ? ` ${footerId}` : ""}`)}
+            aria-labelledby={
+              rest["aria-labelledby"] ?? (rest["aria-label"] ? undefined : `${contentId}${!actionsAtEnd && bottomSection != null ? ` ${footerId}` : ""}`)
+            }
             aria-describedby={rest["aria-describedby"]}>
             <Box id={contentId} className={baseClasses.body}>
-              {children}
+              {content}
             </Box>
           </UnstyledButton>
         ) : (
           <Box className={baseClasses.content}>
-            <Box className={baseClasses.body}>{children}</Box>
+            <Box className={baseClasses.body}>{content}</Box>
           </Box>
         )}
         {hasFooter && (
           <div className={baseClasses.footer}>
-            {bottomSection != null && (
-              <div id={footerId} className={baseClasses.footerContent}>
-                {bottomSection}
-              </div>
-            )}
+            {secondaryContent}
             {showActions && <SecondaryActions items={secondaryActions} />}
           </div>
         )}
+        {actionsAtEnd && showActions && <SecondaryActions items={secondaryActions} />}
       </Card>
     )
   },
