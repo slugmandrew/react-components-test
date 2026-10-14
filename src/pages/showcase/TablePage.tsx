@@ -56,9 +56,11 @@ const selectionColumn: ColumnDef<ShowcasePerson> = {
 
 type SelectableTableProps = {
   caption: string
+  enableDoubleClick?: boolean
 }
 
-const SelectableTable: FC<SelectableTableProps> = ({ caption }) => {
+const SelectableTable: FC<SelectableTableProps> = ({ caption, enableDoubleClick = false }) => {
+  const [openedPerson, setOpenedPerson] = useState<string>()
   const [rowSelectionState, setRowSelectionState] = useState<RowSelectionState>({})
 
   const selection: TableProps<ShowcasePerson>["selection"] = {
@@ -70,7 +72,18 @@ const SelectableTable: FC<SelectableTableProps> = ({ caption }) => {
     getRowId: (row) => row.id,
   }
 
-  return <Table columns={columns} data={showcasePeople} caption={caption} selection={selection} />
+  return (
+    <>
+      <Table
+        columns={columns}
+        data={showcasePeople}
+        caption={caption}
+        selection={selection}
+        onRowDoubleClick={enableDoubleClick ? (row) => setOpenedPerson(row.original.name) : undefined}
+      />
+      {enableDoubleClick && <output aria-label="Opened row">{openedPerson ?? "No row opened"}</output>}
+    </>
+  )
 }
 
 const PaginatedTable: FC = () => {
@@ -120,7 +133,7 @@ export const TablePage: FC = () => {
           <SortableTable />
         </TableShowcaseSection>
         <TableShowcaseSection label="Selectable table">
-          <SelectableTable caption="Selectable people" />
+          <SelectableTable caption="Selectable people" enableDoubleClick />
           <SelectableTable caption="Other selectable people" />
         </TableShowcaseSection>
         <TableShowcaseSection label="Paginated table">

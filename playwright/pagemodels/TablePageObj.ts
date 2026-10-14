@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test"
+import { Locator, Page } from "@playwright/test"
 import { TableObj } from "../../src/lib/testing"
 import { BasePageObj } from "./BasePageObj"
 
@@ -9,6 +9,7 @@ export default class TablePageObj extends BasePageObj {
   readonly SelectableTable: TableObj
   readonly SecondarySelectableTable: TableObj
   readonly PaginatedTable: TableObj
+  readonly OpenedRow: Locator
 
   constructor(page: Page) {
     super(page, "Table Showcase", "playwright-showcase/table")
@@ -18,6 +19,7 @@ export default class TablePageObj extends BasePageObj {
     const selectableTableSection = this.getShowcaseSection("Selectable table")
     this.SelectableTable = new TableObj(selectableTableSection)
     this.SecondarySelectableTable = new TableObj(selectableTableSection, 1)
+    this.OpenedRow = selectableTableSection.getByLabel("Opened row")
     this.PaginatedTable = new TableObj(this.getShowcaseSection("Paginated table"))
   }
 

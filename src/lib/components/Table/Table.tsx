@@ -8,6 +8,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   PaginationState,
+  Row,
   RowSelectionState,
   SortingState,
   Updater,
@@ -20,6 +21,9 @@ import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
+
+const isInteractiveRowTarget = (target: EventTarget | null): boolean =>
+  target instanceof Element && target.closest("input, button, a, label, select, textarea, [role='checkbox'], [role='button'], [role='link']") !== null
 
 export type TablePaginationProps = {
   state: PaginationState
@@ -43,6 +47,7 @@ export type TableSelectionProps<T> = {
   setRowSelectionState: (updater: Updater<RowSelectionState>) => void
   selectionColumn: ColumnDef<T>
   enableMultiRowSelection?: boolean
+  // Row clicks select one row, Ctrl/Cmd-click toggles, and Shift-click selects a visible range.
   enableClickToSelect?: boolean
   getRowId?: (row: T) => string
 }
@@ -69,6 +74,9 @@ export type TableProps<T> = {
   selection?: TableSelectionProps<T>
   // onRowClick is optional, to allow opening/redirection with context of the selected row
   onRowClick?: (id: T extends { id: infer U } ? U : never) => void
+  // Runs independently of click-to-select, after the two normal click events.
+  // Suppresses double-click word selection; dragging to select text is still supported.
+  onRowDoubleClick?: (row: Row<T>, event: ReactMouseEvent<HTMLTableRowElement>) => void
   // Visibility is optional, but if passed in, it *must* include everything
   visibility?: TableVisibilityProps
   // Pinning is optional, but if passed in, it *must* include everything
@@ -99,6 +107,7 @@ export type TableProps<T> = {
  * @param sorting - The sorting state and updater. Sorting can be automatic or manual, so ensure the manualSorting prop is set accordingly.
  * @param selection - The selection state and updater. If setting selection, ensure a column to allow selection is included in the columns prop.
  * @param onRowClick - A function to call when a row is clicked. The function should take the ID of the item T as an argument.
+ * @param onRowDoubleClick - Called with the row and mouse event on double-click, excluding interactive controls within the row.
  * @param visibility - The visibility state and updater. This allows columns to be hidden or shown.
  * @param pinning - The pinning state and updater. This allows columns to be pinned to the left or right.
  * @param caption - The text to display at the bottom of the table
@@ -117,6 +126,7 @@ export const Table = <T,>({
   sorting,
   selection,
   onRowClick,
+  onRowDoubleClick,
   visibility,
   pinning,
   caption,
@@ -130,6 +140,7 @@ export const Table = <T,>({
 }: TableProps<T>): ReactElement => {
   // Track whether we have just clicked, or clicked and moved
   const rowPointerDownRef = useRef<{ x: number; y: number } | null>(null)
+  const selectionAnchorRef = useRef<string | null>(null)
   // Store the column widths for resizing
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({})
   // Keep track of whether we are on the initial render (see useEffect below)
@@ -178,10 +189,25 @@ export const Table = <T,>({
   })
 
   const tableRef = useRef<HTMLTableElement>(null)
+  const rowCursor = onRowClick || onRowDoubleClick || selection?.enableClickToSelect ? "pointer" : "default"
 
-  const handleSelectableRowMouseDown = useCallback((event: ReactMouseEvent<HTMLTableRowElement>) => {
-    rowPointerDownRef.current = { x: event.clientX, y: event.clientY }
-  }, [])
+  // A new result set or page must not reuse an anchor from the previous view.
+  useEffect(() => {
+    selectionAnchorRef.current = null
+  }, [data, pagination?.state.pageIndex, pagination?.state.pageSize])
+
+  const handleRowMouseDown = useCallback(
+    (event: ReactMouseEvent<HTMLTableRowElement>) => {
+      rowPointerDownRef.current = { x: event.clientX, y: event.clientY }
+      // Prevent native word/range highlighting for row actions, while leaving ordinary
+      // mouse-down alone so dragging can still select text for copying.
+      const isRangeSelection = event.shiftKey && selection?.enableClickToSelect && selection.enableMultiRowSelection !== false
+      if (event.button === 0 && !isInteractiveRowTarget(event.target) && (isRangeSelection || (onRowDoubleClick && event.detail > 1))) {
+        event.preventDefault()
+      }
+    },
+    [onRowDoubleClick, selection?.enableClickToSelect, selection?.enableMultiRowSelection],
+  )
 
   const handleSelectableRowClick = useCallback(
     (rowId: string) => (event: ReactMouseEvent<HTMLTableRowElement>) => {
@@ -201,13 +227,39 @@ export const Table = <T,>({
         if (pointerMoved) return
       }
 
+      const allowsMultiSelection = selection.enableMultiRowSelection !== false
+      const isRangeSelection = event.shiftKey && allowsMultiSelection
       const currentTextSelection = window.getSelection()
-      if (currentTextSelection && !currentTextSelection.isCollapsed && currentTextSelection.toString().trim().length > 0) {
+      if (!isRangeSelection && currentTextSelection && !currentTextSelection.isCollapsed && currentTextSelection.toString().trim().length > 0) {
         return
       }
 
-      const isModifierSelection = (event.ctrlKey || event.metaKey) && selection.enableMultiRowSelection !== false
+      const isModifierSelection = (event.ctrlKey || event.metaKey) && allowsMultiSelection
+      let rangeRowIds: string[] | undefined
+      if (isRangeSelection) {
+        // Use the displayed row model: row.index reflects the input order, not sorting or pagination.
+        const rows = table.getRowModel().rows
+        const anchorIndex = rows.findIndex((row) => row.id === selectionAnchorRef.current)
+        const clickedIndex = rows.findIndex((row) => row.id === rowId)
+        if (anchorIndex >= 0 && clickedIndex >= 0) {
+          rangeRowIds = rows.slice(Math.min(anchorIndex, clickedIndex), Math.max(anchorIndex, clickedIndex) + 1).map((row) => row.id)
+        } else {
+          rangeRowIds = [rowId]
+          selectionAnchorRef.current = rowId
+        }
+      } else {
+        selectionAnchorRef.current = rowId
+      }
+
       selection.setRowSelectionState((currentSelection) => {
+        if (rangeRowIds) {
+          const nextSelection: RowSelectionState = isModifierSelection ? { ...currentSelection } : {}
+          rangeRowIds.forEach((id) => {
+            nextSelection[id] = true
+          })
+          return nextSelection
+        }
+
         if (isModifierSelection) {
           const nextSelection = { ...currentSelection }
           if (nextSelection[rowId]) {
@@ -221,7 +273,7 @@ export const Table = <T,>({
         return { [rowId]: true }
       })
     },
-    [selection],
+    [selection, table],
   )
 
   /**
@@ -313,12 +365,12 @@ export const Table = <T,>({
         position: isPinned ? "sticky" : "relative",
         zIndex: isPinned ? 1 : 0,
         width: "max-content",
-        cursor: isHeaderCell && sorting ? "pointer" : onRowClick ? "pointer" : "default"  ,
+        cursor: isHeaderCell && sorting ? "pointer" : rowCursor,
         padding: `${verticalPadding}px ${horizontalPadding}px`,
         ...widths,
       }
     },
-    [columnWidths],
+    [autoColumnWidth, columnWidths, horizontalSpacing, rowCursor, sorting, verticalSpacing],
   )
 
   /**
@@ -376,14 +428,17 @@ export const Table = <T,>({
                   const headerCellStyles = getCellStyles(column, true)
                   const internalDivStyles = getInternalDivStyles(column, initialRender)
                   return (
-                    <MantineTable.Th key={`${id}-${index}`} colSpan={header.colSpan} style={headerCellStyles} data-name={id} onClick={header.column.getToggleSortingHandler()}>
+                    <MantineTable.Th
+                      key={`${id}-${index}`}
+                      colSpan={header.colSpan}
+                      style={headerCellStyles}
+                      data-name={id}
+                      onClick={header.column.getToggleSortingHandler()}>
                       <>
                         {/* If sorting has been passed in, we render a sortable column */}
                         {sorting ? (
                           <Group wrap={"nowrap"}>
-                            <div style={internalDivStyles}>
-                              {flexRender(header.column.columnDef.header, header.getContext())}
-                            </div>
+                            <div style={internalDivStyles}>{flexRender(header.column.columnDef.header, header.getContext())}</div>
                             {{
                               asc: <Icon name={"arrow-up"} />,
                               desc: <Icon name={"arrow-down"} />,
@@ -425,7 +480,7 @@ export const Table = <T,>({
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
                   key={row.id ?? `row-${index}`}
-                  onMouseDown={selection?.enableClickToSelect ? handleSelectableRowMouseDown : undefined}
+                  onMouseDown={selection?.enableClickToSelect || onRowDoubleClick ? handleRowMouseDown : undefined}
                   onClick={
                     selection?.enableClickToSelect
                       ? handleSelectableRowClick(row.id)
@@ -436,6 +491,13 @@ export const Table = <T,>({
                             }
                           }
                         : undefined
+                  }
+                  onDoubleClick={
+                    onRowDoubleClick
+                      ? (event) => {
+                          if (!isInteractiveRowTarget(event.target)) onRowDoubleClick(row, event)
+                        }
+                      : undefined
                   }
                   data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => {

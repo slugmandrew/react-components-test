@@ -12,7 +12,7 @@ import {
   VisibilityState,
 } from "@tanstack/react-table"
 import { Checkbox, Flex } from "@mantine/core"
-import { expect, userEvent, within } from "storybook/test"
+import { expect, fn, userEvent, within } from "storybook/test"
 import { allPeople, Person, somePeople, spacingControl, unknownPeople } from "../../../storybook/mixins"
 import { Table, TableProps } from "./Table"
 
@@ -111,7 +111,8 @@ const meta = {
     },
     selection: {
       control: false,
-      description: "The selection configuration for the table. See the sub-items below for detail about each element.",
+      description:
+        "With click-to-select, click selects one row, Ctrl/Cmd-click toggles a row, Shift-click selects a visible range, and Ctrl/Cmd+Shift-click adds a range. Ranges require multi-row selection.",
       table: {
         type: {
           summary: "TableSelectionProps<T>",
@@ -120,10 +121,16 @@ const meta = {
             "setRowSelectionState: (updater: Updater<RowSelectionState>) => void\n" +
             "selectionColumn: ColumnDef<T>\n" +
             "enableRowSelection: true\n" +
-            "enableMultiRowSelection?: boolean",
+            "enableMultiRowSelection?: boolean\n" +
+            "enableClickToSelect?: boolean",
         },
         category: "State",
       },
+    },
+    onRowDoubleClick: {
+      control: false,
+      description:
+        "Called with the TanStack row and mouse event after the two click events, independently of click-to-select. Interactive controls are ignored.",
     },
     visibility: {
       control: false,
@@ -533,6 +540,121 @@ export const Selection: Story = {
     await user.click(bodyRows[4])
     expect(getSelectedRows()).toHaveLength(1)
     expect(bodyRows[4]).toHaveAttribute("data-selected", "true")
+  },
+}
+
+export const ShiftSelection: Story = {
+  render: (args) => <TableWithSelection {...args} />,
+  args: {
+    columns: allColumns,
+    data: somePeople,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Click a row, then Shift-click another to select the inclusive range. Further Shift-clicks extend or shrink that range from the same starting row. Ctrl/Cmd-click toggles a row and sets a new starting row; Ctrl/Cmd+Shift-click adds its range to the existing selection. Checkbox clicks continue to toggle individual rows.",
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const user = userEvent.setup()
+    const rows = canvas.getAllByRole("row").slice(1)
+    const selectedRows = () => rows.filter((row) => row.getAttribute("data-selected") === "true")
+
+    await user.click(rows[1])
+    await user.keyboard("{Shift>}")
+    await user.click(rows[4])
+    expect(selectedRows()).toEqual(rows.slice(1, 5))
+    const unselectedBackground = getComputedStyle(within(rows[0]).getAllByRole("cell")[0]).backgroundColor
+    for (const row of selectedRows()) {
+      for (const cell of within(row).getAllByRole("cell")) {
+        expect(getComputedStyle(cell).backgroundColor).not.toBe(unselectedBackground)
+      }
+    }
+    await user.click(rows[3])
+    expect(selectedRows()).toEqual(rows.slice(1, 4))
+    await user.keyboard("{/Shift}")
+
+    // The same range works upwards.
+    await user.click(rows[4])
+    await user.keyboard("{Shift>}")
+    await user.click(rows[1])
+    await user.keyboard("{/Shift}")
+    expect(selectedRows()).toEqual(rows.slice(1, 5))
+
+    // Keep the first range while adding a second, separate range.
+    await user.keyboard("{Control>}")
+    await user.click(rows[6])
+    await user.keyboard("{Shift>}")
+    await user.click(rows[7])
+    await user.keyboard("{/Shift}{/Control}")
+    expect(selectedRows()).toEqual([...rows.slice(1, 5), ...rows.slice(6, 8)])
+  },
+}
+
+const TableWithSortedSelection: FC<TableProps<Person>> = (args) => {
+  const { selection } = useSelectionState()
+  const { sorting } = useSortingState([{ id: "name", desc: true }])
+  return <Table<Person> {...args} selection={selection} sorting={sorting} />
+}
+
+export const ShiftSelectionSorted: Story = {
+  render: (args) => <TableWithSortedSelection {...args} />,
+  args: {
+    columns: allColumns,
+    data: somePeople,
+  },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Range selection follows the rows as displayed after sorting, and stays within the current page. A new result set or page resets the starting row.",
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const user = userEvent.setup()
+    const rows = canvas.getAllByRole("row").slice(1)
+
+    await user.click(rows[1])
+    await user.keyboard("{Shift>}")
+    await user.click(rows[4])
+    await user.keyboard("{/Shift}")
+    expect(rows.filter((row) => row.getAttribute("data-selected") === "true")).toEqual(rows.slice(1, 5))
+    expect(window.getSelection()?.toString()).toBe("")
+  },
+}
+
+export const DoubleClick: Story = {
+  render: (args) => <TableWithSelection {...args} />,
+  args: {
+    columns: allColumns,
+    data: somePeople,
+    onRowDoubleClick: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const user = userEvent.setup()
+    const row = canvas.getAllByRole("row")[2]
+    const cell = within(row).getAllByRole("cell")[2]
+
+    await user.click(cell)
+    expect(row).toHaveAttribute("data-selected", "true")
+    expect(args.onRowDoubleClick).not.toHaveBeenCalled()
+    await user.dblClick(cell)
+    expect(args.onRowDoubleClick).toHaveBeenCalledTimes(1)
+    expect(args.onRowDoubleClick).toHaveBeenCalledWith(
+      expect.objectContaining({ id: somePeople[1].id, original: somePeople[1] }),
+      expect.objectContaining({ type: "dblclick" }),
+    )
+    expect(row).toHaveAttribute("data-selected", "true")
+
+    await user.dblClick(within(row).getByRole("checkbox"))
+    expect(args.onRowDoubleClick).toHaveBeenCalledTimes(1)
+    expect(row).toHaveAttribute("data-selected", "true")
   },
 }
 

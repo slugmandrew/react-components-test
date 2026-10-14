@@ -38,8 +38,8 @@ table {
     background-color: light-dark(var(--lightest), var(--darker));
   }
 
-  &[data-selected="true"] {
-    background-color: light-dark(var(--lighter), var(--dark));
+  &[data-selected="true"] > td {
+    background-color: light-dark(var(--mantine-color-petroleum-0), var(--dark));
   }
 
   overflow: hidden;
