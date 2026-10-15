@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { fn } from "storybook/test"
+import { expect, fn, userEvent, within } from "storybook/test"
 import { UserCard, UserCardProps } from "./UserCard"
 import drPepper from "./../../images/pink-hair-girl.png"
 import { CardGrid } from "../CardGrid/CardGrid"
@@ -21,6 +21,14 @@ const meta = {
       description: "Whether the card is disabled",
       table: {
         category: "Toggles",
+      },
+    },
+    userActive: {
+      control: "boolean",
+      description: "Whether the user account is active. Deactivated accounts remain editable.",
+      table: {
+        category: "Toggles",
+        defaultValue: { summary: "true" },
       },
     },
     modified: {
@@ -64,6 +72,27 @@ export const Disabled: Story = {
     username: "disabled.user",
     fullName: "Dee Sabled",
     disabled: true,
+  },
+}
+
+export const DeactivatedUser: Story = {
+  args: {
+    ...Default.args,
+    username: "deactivated.user",
+    fullName: "Deactivated User",
+    userActive: false,
+    onClick: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const icon = canvas.getByRole("img", { name: "User is deactivated" })
+    await userEvent.hover(icon)
+    await expect(await within(canvasElement.ownerDocument.body).findByRole("tooltip")).toHaveTextContent("User is deactivated")
+    await userEvent.unhover(icon)
+    const card = canvas.getByRole("button", { name: "deactivated.user" })
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -144,6 +173,7 @@ export const UserCardGrid = () => (
     <UserCard {...(Default.args as UserCardProps)} />
     <UserCard {...(Admin.args as UserCardProps)} />
     <UserCard {...(Disabled.args as UserCardProps)} />
+    <UserCard {...(DeactivatedUser.args as UserCardProps)} />
     <UserCard {...(Modified.args as UserCardProps)} />
     <UserCard {...(NoFullName.args as UserCardProps)} />
     <UserCard {...(NoGroups.args as UserCardProps)} />

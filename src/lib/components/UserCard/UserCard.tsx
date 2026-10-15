@@ -11,6 +11,7 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
   isAdmin?: boolean
   groups?: string[]
   avatarUrl?: string
+  userActive?: boolean
 }
 
 /**
@@ -23,9 +24,11 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
  * @param groups An array of group names the user belongs to (optional).
  * @param onClick Action to perform when the card is clicked (optional).
  * @param avatarUrl Optional. The URL of the user's avatar image. If not provided, initials will be used.
+ * @param userActive Optional. Defaults to true. Deactivated users show a ban icon and tooltip while card interactions remain available.
  * @param rest Any other props to pass to the underlying BaseCard component from BaseCard.
  */
-export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, ...rest }) => {
+export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, userActive = true, ...rest }) => {
+  const tooltip = userActive ? undefined : "User is deactivated"
   const name = fullName ?? username
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
@@ -35,7 +38,9 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
       <Stack h={"100%"} justify={"space-between"}>
         <Stack align={"stretch"} gap={"sm"}>
           <Group justify={"flex-end"}>
-            <Icon name={isAdmin ? "crown" : "user"} />
+            <Tooltip label={tooltip} disabled={!tooltip}>
+              <Icon name={!userActive ? "ban" : isAdmin ? "crown" : "user"} aria-label={tooltip} aria-hidden={tooltip ? false : undefined} />
+            </Tooltip>
           </Group>
           <Group align={"flex-start"} justify={"center"}>
             <Avatar src={avatarUrl} key={name} name={name} size={100} color={"initials"} allowedInitialsColors={["primary", "secondary", "warm"]} />
