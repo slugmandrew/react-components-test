@@ -172,8 +172,8 @@ describe("Table", () => {
     fireEvent.touchEnd(document, { touches: [] })
     fireEvent.doubleClick(resizer)
 
-    expect(nameHeader).toHaveStyle({ position: "sticky", left: "-1px" })
-    expect(screen.getByRole("columnheader", { name: /Age/ })).toHaveStyle({ position: "sticky" })
+    expect(nameHeader).toHaveStyle({ position: "sticky", left: "0px" })
+    expect(screen.getByRole("columnheader", { name: /Age/ })).toHaveStyle({ position: "sticky", right: "0px" })
 
     fireEvent.click(screen.getByRole("button", { name: "Go to next page" }))
     expect(screen.getByText("3-3 of 3")).toBeInTheDocument()

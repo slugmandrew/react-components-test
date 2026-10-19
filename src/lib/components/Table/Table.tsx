@@ -188,6 +188,8 @@ export const Table = <T,>({
     onColumnPinningChange: pinning?.setPinningState,
   })
 
+  // The selection definition is always prepended, and its id is supplied by the consumer.
+  const selectionColumnId = selection ? table.getAllColumns()[0]?.id : undefined
   const tableRef = useRef<HTMLTableElement>(null)
   const rowCursor = onRowClick || onRowDoubleClick || selection?.enableClickToSelect ? "pointer" : "default"
 
@@ -360,8 +362,8 @@ export const Table = <T,>({
 
       return {
         boxShadow: isLastLeftPinnedColumn ? "-4px 0 4px -4px gray inset" : isFirstRightPinnedColumn ? "4px 0 4px -4px gray inset" : undefined,
-        left: isPinned === "left" ? `${pinnedStart - 1}px` : undefined,
-        right: isPinned === "right" ? `${column.getAfter("right") - 1}px` : undefined,
+        left: isPinned === "left" ? `${pinnedStart}px` : undefined,
+        right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
         position: isPinned ? "sticky" : "relative",
         zIndex: isPinned ? 1 : 0,
         width: "max-content",
@@ -435,10 +437,12 @@ export const Table = <T,>({
                       data-name={id}
                       onClick={header.column.getToggleSortingHandler()}>
                       <>
-                        {/* If sorting has been passed in, we render a sortable column */}
-                        {sorting ? (
+                        {/* Only sortable headers need the layout for a sort indicator. */}
+                        {sorting && column.getCanSort() ? (
                           <Group wrap={"nowrap"}>
-                            <div style={internalDivStyles}>{flexRender(header.column.columnDef.header, header.getContext())}</div>
+                            <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
+                              {flexRender(header.column.columnDef.header, header.getContext())}
+                            </div>
                             {{
                               asc: <Icon name={"arrow-up"} />,
                               desc: <Icon name={"arrow-down"} />,
@@ -446,7 +450,9 @@ export const Table = <T,>({
                           </Group>
                         ) : (
                           // Otherwise, we just render the header
-                          <div style={internalDivStyles}>{flexRender(header.column.columnDef.header, header.getContext())}</div>
+                          <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
+                            {flexRender(header.column.columnDef.header, header.getContext())}
+                          </div>
                         )}
                         {enableColumnResizing && (
                           <div
@@ -507,7 +513,9 @@ export const Table = <T,>({
                     return (
                       /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
                       <MantineTable.Td key={`${id}-${index}`} style={contentCellStyles}>
-                        <div style={internalDivStyles}>{flexRender(column.columnDef.cell, cell.getContext())}</div>
+                        <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
+                          {flexRender(column.columnDef.cell, cell.getContext())}
+                        </div>
                       </MantineTable.Td>
                     )
                   })}

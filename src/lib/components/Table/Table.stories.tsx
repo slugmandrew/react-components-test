@@ -11,7 +11,7 @@ import {
   Updater,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Checkbox, Flex } from "@mantine/core"
+import { Center, Checkbox, Flex } from "@mantine/core"
 import { expect, fn, userEvent, within } from "storybook/test"
 import { allPeople, Person, somePeople, spacingControl, unknownPeople } from "../../../storybook/mixins"
 import { Table, TableProps } from "./Table"
@@ -540,6 +540,167 @@ export const Selection: Story = {
     await user.click(bodyRows[4])
     expect(getSelectedRows()).toHaveLength(1)
     expect(bodyRows[4]).toHaveAttribute("data-selected", "true")
+  },
+}
+
+const renderingSelectionColumn: ColumnDef<Person> = {
+  // Consumers are free to choose the selection column id.
+  id: "row-controls",
+  minSize: 70,
+  maxSize: 70,
+  enableResizing: false,
+  header: ({ table }) => (
+    <Center>
+      <Checkbox
+        aria-label="Select all rows"
+        checked={table.getIsAllRowsSelected()}
+        indeterminate={table.getIsSomeRowsSelected()}
+        onChange={table.getToggleAllRowsSelectedHandler()}
+      />
+    </Center>
+  ),
+  cell: ({ row }) => (
+    <Center>
+      <Checkbox aria-label={`Select row ${row.id}`} checked={row.getIsSelected()} onChange={row.getToggleSelectedHandler()} />
+    </Center>
+  ),
+}
+
+const TableWithSelectionRendering: FC<TableProps<Person>> = (args) => {
+  const [state, setRowSelectionState] = useState<RowSelectionState>({})
+  const [pinning, setPinningState] = useState<ColumnPinningState>({ left: ["row-controls"], right: ["id"] })
+  const { sorting } = useSortingState([{ id: "name", desc: false }])
+
+  return (
+    <div data-testid="selection-viewport" style={{ width: 360, height: 280, overflow: "auto" }}>
+      {/* A selection action bar can change the table's position by a fraction of a pixel. */}
+      <div style={{ paddingTop: Object.values(state).some(Boolean) ? 0.6 : 0 }}>
+        <Table<Person>
+          {...args}
+          sorting={sorting}
+          selection={{ state, setRowSelectionState, selectionColumn: renderingSelectionColumn, enableMultiRowSelection: true }}
+          pinning={{ state: pinning, setPinningState }}
+        />
+      </div>
+    </div>
+  )
+}
+
+export const SelectionRendering: Story = {
+  render: (args) => <TableWithSelectionRendering {...args} />,
+  args: {
+    columns: [
+      { accessorKey: "name", header: "A long name column heading", minSize: 100, maxSize: 100 },
+      { accessorKey: "bio", header: "Biography", minSize: 360, maxSize: 360 },
+      { accessorKey: "id", header: "ID", minSize: 70, maxSize: 70 },
+    ],
+    data: somePeople.slice(0, 8).map((person) => ({ ...person, name: "A long document title that must remain truncated" })),
+    fullWidth: true,
+    autoColumnWidth: true,
+    stickyHeader: true,
+    enableColumnResizing: true,
+    horizontalSpacing: "xs",
+    verticalSpacing: "xs",
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const user = userEvent.setup()
+    const checkboxes = canvas.getAllByRole("checkbox")
+    const viewport = canvas.getByTestId("selection-viewport")
+    const scrollContainer = canvasElement.querySelector<HTMLElement>(".mantine-TableScrollContainer-scrollContainer")
+    if (!scrollContainer) throw new Error("Missing table scroll container")
+
+    const expectCellBorders = () => {
+      // Sticky cells must carry their own borders: a collapsed row border can be
+      // left behind or covered when a cell moves into its pinned position.
+      for (const row of canvasElement.querySelectorAll("tr")) {
+        const cells = Array.from(row.querySelectorAll("th, td"))
+        for (const [index, cell] of cells.entries()) {
+          const style = getComputedStyle(cell)
+          expect(style.borderBottomStyle).toBe("solid")
+          const lineWidth = parseFloat(style.borderBottomWidth)
+          expect(lineWidth).toBeGreaterThan(0)
+          expect(parseFloat(style.borderRightWidth)).toBe(lineWidth)
+          // Each boundary is drawn once, including the outside of the pinned columns.
+          expect(parseFloat(style.borderLeftWidth)).toBe(index === 0 ? lineWidth : 0)
+        }
+      }
+    }
+
+    const expectFocusRingFits = (checkbox: HTMLElement) => {
+      const inputStyle = getComputedStyle(checkbox)
+      expect(inputStyle.outlineStyle).not.toBe("none")
+      const outset = parseFloat(inputStyle.outlineWidth) + parseFloat(inputStyle.outlineOffset)
+      expect(outset).toBeGreaterThan(0)
+      const bounds = checkbox.getBoundingClientRect()
+      const cell = checkbox.closest("td, th")
+      if (!cell) throw new Error("Checkbox must be inside a table cell")
+      const cellBounds = cell.getBoundingClientRect()
+      expect(bounds.width).toBeGreaterThan(0)
+      expect(Math.abs(bounds.x + bounds.width / 2 - cellBounds.x - cellBounds.width / 2)).toBeLessThan(1)
+
+      // Check the actual paint area, allowing either unclipped ancestors or adequate padding.
+      for (let ancestor = checkbox.parentElement; ancestor && ancestor !== cell; ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor)
+        const clip = ancestor.getBoundingClientRect()
+        if (style.overflowX !== "visible") {
+          expect(clip.left).toBeLessThanOrEqual(bounds.left - outset)
+          expect(clip.right).toBeGreaterThanOrEqual(bounds.right + outset)
+        }
+        if (style.overflowY !== "visible") {
+          expect(clip.top).toBeLessThanOrEqual(bounds.top - outset)
+          expect(clip.bottom).toBeGreaterThanOrEqual(bounds.bottom + outset)
+        }
+      }
+    }
+
+    expectCellBorders()
+
+    // Exercise the select-all header and repeated changes to the surrounding layout.
+    checkboxes[0].focus()
+    await user.keyboard(" ")
+    expect(checkboxes[0]).toBeChecked()
+    expectFocusRingFits(checkboxes[0])
+    await user.keyboard(" ")
+    expect(checkboxes[0]).not.toBeChecked()
+    checkboxes[1].focus()
+    for (let index = 0; index < 3; index++) {
+      await user.keyboard(" ")
+      expectFocusRingFits(checkboxes[1])
+      expectCellBorders()
+    }
+    expect(checkboxes[1]).toBeChecked()
+
+    // Scrolling must keep the pinned control in place without cutting off its focus ring.
+    const before = checkboxes[5].getBoundingClientRect()
+    const rightPinnedCell = canvasElement.querySelector("tbody tr:nth-child(5) td:last-child")
+    if (!rightPinnedCell) throw new Error("Missing right-pinned cell")
+    const rightBefore = rightPinnedCell.getBoundingClientRect()
+    scrollContainer.scrollLeft = scrollContainer.scrollWidth
+    viewport.scrollTop = 70
+    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+    expect(scrollContainer.scrollLeft).toBeGreaterThan(0)
+    expect(viewport.scrollTop).toBeGreaterThan(0)
+    const after = checkboxes[5].getBoundingClientRect()
+    expect(Math.abs(after.x - before.x)).toBeLessThan(2)
+    expect(after.y).toBeLessThan(before.y)
+    expect(Math.abs(rightPinnedCell.getBoundingClientRect().x - rightBefore.x)).toBeLessThan(2)
+    const leftPinnedCell = checkboxes[5].closest("td")
+    if (!leftPinnedCell) throw new Error("Missing left-pinned cell")
+    const scrollBounds = scrollContainer.getBoundingClientRect()
+    // Negative offsets would clip the outside border at the viewport edge.
+    expect(leftPinnedCell.getBoundingClientRect().left).toBeGreaterThanOrEqual(scrollBounds.left)
+    expect(rightPinnedCell.getBoundingClientRect().right).toBeLessThanOrEqual(scrollBounds.right)
+    expectCellBorders()
+    checkboxes[5].focus()
+    await user.keyboard(" ")
+    expectFocusRingFits(checkboxes[5])
+
+    // Ordinary headers and cells must still truncate overflowing text.
+    for (const content of [canvas.getByText("A long name column heading"), canvas.getAllByText("A long document title that must remain truncated")[0]]) {
+      expect(content.scrollWidth).toBeGreaterThan(content.clientWidth)
+      expect(getComputedStyle(content).textOverflow).toBe("ellipsis")
+    }
   },
 }
 
