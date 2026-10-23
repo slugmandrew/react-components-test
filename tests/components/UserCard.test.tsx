@@ -23,11 +23,11 @@ describe("UserCard", () => {
 })
 
 describe("UserCard status icon", () => {
-  it.each([undefined, true])("shows user and admin icons when active (userActive: %s)", (userActive) => {
+  it.each([undefined, false])("shows user and admin icons when active (isDeactivated: %s)", (isDeactivated) => {
     renderWithMantine(
       <>
-        <UserCard username="user" userActive={userActive} />
-        <UserCard username="admin" isAdmin userActive={userActive} />
+        <UserCard username="user" isDeactivated={isDeactivated} />
+        <UserCard username="admin" isAdmin isDeactivated={isDeactivated} />
       </>,
     )
 
@@ -42,7 +42,7 @@ describe("UserCard status icon", () => {
       <UserCard
         username="disabled.user"
         isAdmin={isAdmin}
-        userActive={false}
+        isDeactivated
         onClick={onClick}
         secondaryActions={[{ icon: "lock-keyhole", label: "Reset password", onClick: onReset }]}
       />,
@@ -62,7 +62,7 @@ describe("UserCard status icon", () => {
 
   it("still disables card interactions when disabled is explicitly set", () => {
     const onClick = vi.fn()
-    renderWithMantine(<UserCard username="disabled.card" userActive={false} disabled onClick={onClick} />)
+    renderWithMantine(<UserCard username="disabled.card" isDeactivated disabled onClick={onClick} />)
 
     fireEvent.click(screen.getByTestId("UserCard-disabled.card"))
     expect(onClick).not.toHaveBeenCalled()

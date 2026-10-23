@@ -11,7 +11,7 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
   isAdmin?: boolean
   groups?: string[]
   avatarUrl?: string
-  userActive?: boolean
+  isDeactivated?: boolean
 }
 
 /**
@@ -24,11 +24,11 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
  * @param groups An array of group names the user belongs to (optional).
  * @param onClick Action to perform when the card is clicked (optional).
  * @param avatarUrl Optional. The URL of the user's avatar image. If not provided, initials will be used.
- * @param userActive Optional. Defaults to true. Deactivated users show a ban icon and tooltip while card interactions remain available.
+ * @param isDeactivated Optional. Defaults to false. Deactivated users show a ban icon and tooltip while card interactions remain available.
  * @param rest Any other props to pass to the underlying BaseCard component from BaseCard.
  */
-export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, userActive = true, ...rest }) => {
-  const tooltip = userActive ? undefined : "User is deactivated"
+export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, isDeactivated = false, ...rest }) => {
+  const tooltip = isDeactivated ? "User is deactivated" : undefined
   const name = fullName ?? username
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
@@ -39,7 +39,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
         <Stack align={"stretch"} gap={"sm"}>
           <Group justify={"flex-end"}>
             <Tooltip label={tooltip} disabled={!tooltip}>
-              <Icon name={!userActive ? "ban" : isAdmin ? "crown" : "user"} aria-label={tooltip} aria-hidden={tooltip ? false : undefined} />
+              <Icon name={isDeactivated ? "ban" : isAdmin ? "crown" : "user"} aria-label={tooltip} aria-hidden={tooltip ? false : undefined} />
             </Tooltip>
           </Group>
           <Group align={"flex-start"} justify={"center"}>

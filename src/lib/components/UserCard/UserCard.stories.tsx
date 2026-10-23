@@ -23,12 +23,12 @@ const meta = {
         category: "Toggles",
       },
     },
-    userActive: {
+    isDeactivated: {
       control: "boolean",
-      description: "Whether the user account is active. Deactivated accounts remain editable.",
+      description: "Whether the user account is deactivated. Deactivated accounts remain editable.",
       table: {
         category: "Toggles",
-        defaultValue: { summary: "true" },
+        defaultValue: { summary: "false" },
       },
     },
     modified: {
@@ -80,7 +80,7 @@ export const DeactivatedUser: Story = {
     ...Default.args,
     username: "deactivated.user",
     fullName: "Deactivated User",
-    userActive: false,
+    isDeactivated: true,
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
