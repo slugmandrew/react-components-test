@@ -45,6 +45,21 @@ The main entrypoint is defined in [src/lib/main.ts](src/lib/main.ts). Test utili
 
 The library is built with Vite in library mode (see [vite.config.ts](vite.config.ts)). Each component is emitted as its own entry point so consumers can import only what they need, and per-component CSS is code-split and exposed through the `exports` map in [package.json](package.json).
 
+## Node.js Setup
+
+Use Node.js 24.22.1 (pinned in .nvmrc and all pipelines) and the repository's Yarn 4.17.0.
+With nvm, run:
+
+```bash
+nvm install
+nvm use
+corepack enable
+yarn install --immutable
+```
+
+Node.js 24.22.1 is the minimum patched Node 24 release for the October 2026
+Brotli security update. Update .nvmrc and the pipeline pins together when adopting a newer patch.
+
 ## Common Commands
 
 ```bash
