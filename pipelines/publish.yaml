@@ -30,9 +30,12 @@ stages:
             displayName: Cache .yarn/cache
 
           - task: UseNode@1
-            displayName: 'Use Node.js 24.x'
+            displayName: 'Use Node.js 24.22.1'
             inputs:
-              version: '24.x'
+              version: '24.22.1'
+
+          - script: node -p "process.execPath + ' ' + process.version"
+            displayName: "Report Node.js runtime"
 
           - script: yarn install --immutable
             env:

@@ -16,11 +16,26 @@ stages:
         steps:
           - checkout: self
 
-          - task: AzureStaticWebApp@0
-            displayName: 'Build & Deploy Storybook'
+          - task: UseNode@1
+            displayName: 'Use Node.js 24.22.1'
             inputs:
-              app_build_command: 'yarn build-storybook'
-              output_location: 'storybook-static'
-              skip_app_build: false
-              is_static_export: true
+              version: '24.22.1'
+
+          - script: node -p "process.execPath + ' ' + process.version"
+            displayName: 'Report Node.js runtime'
+
+          - script: yarn install --immutable
+            env:
+              FONTAWESOME_NPM_AUTH_TOKEN: $(FONTAWESOME_NPM_AUTH_TOKEN)
+            displayName: 'Install dependencies'
+
+          - script: yarn build-storybook
+            displayName: 'Build Storybook'
+
+          - task: AzureStaticWebApp@0
+            displayName: 'Deploy Storybook'
+            inputs:
+              app_location: 'storybook-static'
+              output_location: ''
+              skip_app_build: true
               azure_static_web_apps_api_token: $(STORYBOOK_DEPLOYMENT_TOKEN)
