@@ -20,7 +20,7 @@
   }
 
   &[data-weekend="true"] {
-    color: var(--accent-color) !important;
+    color: var(--accent-text-color) !important;
 
     &[data-selected="true"] {
       color: light-dark(var(--mantine-color-white), var(--mantine-color-white)) !important;

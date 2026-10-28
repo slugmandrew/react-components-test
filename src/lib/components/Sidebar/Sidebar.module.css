@@ -6,11 +6,11 @@
   --sidebar-muted: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
   --sidebar-border: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
   --sidebar-hover: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
-  --sidebar-active-bg: light-dark(var(--mantine-color-petroleum-0), color-mix(in oklch, var(--mantine-primary-color-filled) 22%, var(--sidebar-bg)));
-  --sidebar-active-text: var(--mantine-color-petroleum-6);
+  --sidebar-active-bg: var(--active-bg);
+  --sidebar-active-text: var(--accent-text-color);
 
-  /* AppLayout reserves a 60px collapsed rail, including its 1px border. */
-  --sidebar-rail-width: 59px;
+  /* AppLayout reserves a 70px collapsed rail, including its 1px border. */
+  --sidebar-rail-width: 69px;
   --sidebar-item-size: calc(var(--sidebar-rail-width) - 2 * var(--mantine-spacing-sm));
 }
 
@@ -166,8 +166,7 @@
 }
 
 .panel {
-  --sidebar-active-text: light-dark(var(--mantine-color-petroleum-8), var(--mantine-color-petroleum-2));
-  min-width: 15rem;
+  min-width: 12rem;
   max-height: calc(100dvh - var(--mantine-spacing-lg));
   overflow-y: auto;
   box-shadow: var(--mantine-shadow-sm);
@@ -176,23 +175,27 @@
   background: var(--sidebar-bg);
 }
 
-/* Give floating navigation enough space to scan labels and distinguish icons. */
+/* Floating submenu rows are deliberately more compact than expanded navigation. */
 .panel .item {
-  min-height: 2.5rem;
-  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  min-height: 2rem;
+  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
   font-size: var(--mantine-font-size-sm);
 
   .icon {
-    font-size: var(--mantine-font-size-lg);
+    font-size: var(--mantine-font-size-md);
   }
 }
 
+.panel .item + .item {
+  margin-block-start: 4px;
+}
+
 .menuItemSection[data-position="left"] {
-  margin-inline-end: var(--mantine-spacing-md);
+  margin-inline-end: var(--mantine-spacing-sm);
 }
 
 .menuLabel {
-  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  padding: var(--mantine-spacing-sm);
   font-size: var(--mantine-font-size-sm);
   color: var(--sidebar-text);
 }

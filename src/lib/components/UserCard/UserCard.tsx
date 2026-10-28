@@ -41,7 +41,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
             </Tooltip>
           </Group>
           <Group align={"flex-start"} justify={"center"}>
-            <Avatar src={avatarUrl} key={name} name={name} size={100} color={"initials"} allowedInitialsColors={["petroleum", "blue", "brown"]} />
+            <Avatar src={avatarUrl} key={name} name={name} size={100} color="petroleum" />
           </Group>
           <Stack gap={"xs"} mah={80}>
             <Stack align={"center"} gap={"sm"}>
@@ -54,19 +54,19 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
               <Group gap={"xs"} align={"center"} justify={"center"} wrap="nowrap" className={classes.groups}>
                 {groups.length < 4 ? (
                   groups.map((group) => (
-                    <Badge color={"blue.5"} key={group}>
+                    <Badge color="petroleum" key={group}>
                       {group}
                     </Badge>
                   ))
                 ) : (
                   <>
                     {groups.slice(0, 2).map((group) => (
-                      <Badge color={"blue.5"} key={group}>
+                      <Badge color="petroleum" key={group}>
                         {group}
                       </Badge>
                     ))}
                     <Tooltip label={`${groups.slice(2).join(", ")}.`} position={"top"} withArrow multiline maw={"18rem"}>
-                      <Badge color={"blue.5"} key={`${username}-groups-summary`} style={{ flexShrink: 0 }}>
+                      <Badge color="petroleum" key={`${username}-groups-summary`} style={{ flexShrink: 0 }}>
                         {`${groups.slice(2).length} more`}
                       </Badge>
                     </Tooltip>

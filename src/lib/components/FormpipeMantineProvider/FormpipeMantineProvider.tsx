@@ -151,7 +151,7 @@ const colors: Record<string, MantineColorsTuple> = {
 }
 
 const formpipeTheme: MantineThemeOverride = {
-  primaryColor: "blue", // Mantine defaults to our action palette, not the accent palette.
+  primaryColor: "petroleum", // Shared and Mantine actions use the same brand palette.
   primaryShade: { light: 6, dark: 4 },
   colors: colors,
   fontFamily: "DM Sans Variable, Arial, sans-serif",
@@ -215,7 +215,7 @@ const formpipeTheme: MantineThemeOverride = {
     }),
     Highlight: Highlight.extend({
       defaultProps: {
-        color: "secondary",
+        color: "petroleum",
       },
     }),
     Tabs: Tabs.extend({
@@ -317,9 +317,16 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--brand-color-dark-brown": theme.other.brandColors.darkBrown,
   },
   light: {
+    ...Object.fromEntries(Object.keys(colors).map((color) => [`--mantine-color-${color}-outline-hover`, `var(--mantine-color-${color}-0)`])),
     // Mantine Styles
     "--mantine-color-text": "#222",
     "--mantine-color-body": "#fcfcfc",
+    "--accent-text-color": theme.colors.petroleum[8],
+    "--mantine-color-anchor": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-text": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-light-color": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-outline": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-filled-hover": theme.colors.petroleum[8],
     "--mantine-color-error": theme.colors.red[8],
     "--mantine-color-success": theme.colors.green[8],
     "--input-asterisk-color": theme.colors.petroleum[4],
@@ -341,24 +348,41 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--description-color": theme.colors.gray[7],
   },
   dark: {
+    // Mantine's darken() cannot parse our OKLCH ramps. Use existing theme shades
+    // directly for light variants instead of letting every tint become black.
+    ...Object.fromEntries(
+      Object.keys(colors).flatMap((color) => [
+        [`--mantine-color-${color}-light`, `var(--mantine-color-${color}-8)`],
+        [`--mantine-color-${color}-light-hover`, `var(--mantine-color-${color}-7)`],
+        [`--mantine-color-${color}-outline-hover`, `var(--mantine-color-${color}-9)`],
+      ]),
+    ),
     // Mantine Styles
     "--mantine-color-text": "#fff",
     "--mantine-color-body": theme.colors.dark[8],
+    "--accent-text-color": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-filled": theme.colors.petroleum[6],
+    "--mantine-color-petroleum-contrast": theme.white,
+    "--mantine-color-anchor": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-text": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-light-color": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-outline": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-filled-hover": theme.colors.petroleum[8],
     "--mantine-color-error": theme.colors.red[6],
     "--mantine-color-success": theme.colors.green[6],
     "--input-asterisk-color": theme.colors.petroleum[6],
     // Custom Styles
-    "--surface-color": theme.colors.blue[5],
-    "--surface-color-hover": theme.colors.blue[6],
+    "--surface-color": theme.colors.petroleum[6],
+    "--surface-color-hover": theme.colors.petroleum[8],
     "--accent-color": theme.colors.petroleum[6],
     "--muted-color": theme.colors.dark[6],
     "--muted-color-hover": theme.colors.dark[5],
     "--hover-bg": theme.colors.dark[6],
     "--modified-bg": theme.colors.dark[5],
-    "--active-bg": theme.colors.dark[9],
+    "--active-bg": theme.colors.petroleum[9],
     "--disabled-color": theme.colors.gray[6],
     "--disabled-bg-color": theme.colors.dark[6],
-    "--outline-color": theme.colors.blue[4],
+    "--outline-color": theme.colors.petroleum[4],
     "--error-color": theme.colors.red[6],
     "--success-color": theme.colors.green[6],
     "--border-color": theme.colors.dark[4],

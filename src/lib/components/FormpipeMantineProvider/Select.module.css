@@ -22,7 +22,7 @@
 .groupLabel {
   font-size: var(--mantine-font-size-sm) !important;
   font-weight: 700;
-  color: var(--surface-color) !important;
+  color: var(--accent-text-color) !important;
   padding: 0.5rem 1rem;
 
   &::after {

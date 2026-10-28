@@ -129,7 +129,7 @@
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in srgb, var(--mantine-color-white) 40%, transparent) transparent;
+    scrollbar-color: var(--mantine-color-gray-4) transparent;
     margin-inline-start: 0;
   }
 }

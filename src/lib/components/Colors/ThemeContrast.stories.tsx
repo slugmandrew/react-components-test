@@ -3,8 +3,12 @@ import { Anchor, Badge, Box, Button as MantineButton, Group, Stack, Text, TextIn
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { Button } from "../Button/Button"
+import { Sidebar } from "../Sidebar/Sidebar"
+import { Title } from "../Title/Title"
+import { MockLink, mockLinkPropName } from "../../../storybook/mocks"
 import { ActionCard } from "../ActionCard/ActionCard"
 
+/** Exercises rendered text and selection pairings in both colour schemes. */
 const ContrastExamples: FC = () => {
   const { setColorScheme } = useMantineColorScheme()
   return (
@@ -20,15 +24,16 @@ const ContrastExamples: FC = () => {
       <Text>Brand v1.2 — normal text must reach 4.5:1, including labels and placeholders.</Text>
       <Group>
         <Button data-contrast>Shared action</Button>
+        <MantineButton data-contrast>Default action</MantineButton>
         {(["blue", "petroleum", "teal"] as const).map((color) => (
           <MantineButton key={color} color={color} data-contrast>
             {color} action
           </MantineButton>
         ))}
-        <MantineButton color="blue" variant="outline" data-contrast>
+        <MantineButton color="petroleum" variant="outline" data-contrast>
           Outline action
         </MantineButton>
-        <MantineButton color="blue" variant="light" data-contrast>
+        <MantineButton color="petroleum" variant="light" data-contrast>
           Light action
         </MantineButton>
         <Anchor href="#contrast" data-contrast>
@@ -43,6 +48,15 @@ const ContrastExamples: FC = () => {
           Action surface
         </Box>
       </Group>
+      <Title highlight="Petroleum">Petroleum heading</Title>
+      <Box h={180} w={300}>
+        <Sidebar
+          items={[{ label: "Documents", path: "/documents", icon: "file" }]}
+          LinkComponent={MockLink}
+          linkPropName={mockLinkPropName}
+          activePath="/documents"
+        />
+      </Box>
       <ActionCard text="Featured action" secondaryText="Supporting text on a coloured card" featured />
       <Group>
         <TextInput label="Document reference" placeholder="Enter a reference" variant="outline" />
@@ -121,11 +135,78 @@ export const TextOnBrandColours: StoryObj<typeof meta> = {
         await userEvent.click(canvas.getByRole("button", { name: `${mode} mode` }))
         await waitFor(() => expect(document.documentElement).toHaveAttribute("data-mantine-color-scheme", mode.toLowerCase()))
         await waitFor(() => {
-          for (const element of canvasElement.querySelectorAll("[data-contrast], .mantine-Badge-label, [data-featured] h3, [data-featured] p")) {
+          for (const element of canvasElement.querySelectorAll(
+            "[data-contrast], .mantine-Badge-label, [data-featured] h3, [data-featured] p, .mantine-Title-root span[style], a[data-active]",
+          )) {
             expect(contrast(element), `${mode}: ${element.textContent}`).toBeGreaterThanOrEqual(4.5)
           }
           expect(contrast(canvas.getByPlaceholderText("Enter a reference"), "::placeholder"), `${mode}: placeholder`).toBeGreaterThanOrEqual(4.5)
         })
+        for (const name of ["Shared action", "Default action", "Outline action", "Light action"]) {
+          const action = canvas.getByRole("button", { name })
+          await userEvent.hover(action)
+          await waitFor(() => expect(contrast(action), `${mode}: ${name} hover`).toBeGreaterThanOrEqual(4.5))
+          await userEvent.unhover(action)
+        }
+      }
+    } finally {
+      await userEvent.click(canvas.getByRole("button", { name: `${originalScheme === "dark" ? "Dark" : "Light"} mode` }))
+    }
+  },
+}
+
+export const PetroleumActionsAndSelection: StoryObj<typeof meta> = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const originalScheme = document.documentElement.getAttribute("data-mantine-color-scheme")
+    try {
+      for (const mode of ["Light", "Dark"]) {
+        await userEvent.click(canvas.getByRole("button", { name: `${mode} mode` }))
+        await waitFor(() => expect(document.documentElement).toHaveAttribute("data-mantine-color-scheme", mode.toLowerCase()))
+        for (const name of ["Shared action", "Default action", "petroleum action", "Outline action", "Light action"]) {
+          const action = canvas.getByRole("button", { name })
+          await waitFor(() => expect(contrast(action), `${mode}: ${name}`).toBeGreaterThanOrEqual(4.5))
+          await userEvent.hover(action)
+          await waitFor(() => expect(contrast(action), `${mode}: ${name} hover`).toBeGreaterThanOrEqual(4.5))
+          await userEvent.unhover(action)
+        }
+        const selectedLink = canvas.getByRole("link", { name: "Documents" })
+        await waitFor(() => expect(contrast(selectedLink), `${mode}: selected sidebar item`).toBeGreaterThanOrEqual(7))
+        await userEvent.hover(selectedLink)
+        expect(contrast(selectedLink), `${mode}: selected sidebar hover`).toBeGreaterThanOrEqual(7)
+        await userEvent.unhover(selectedLink)
+        expect(contrast(canvas.getByRole("link", { name: "Document link" })), `${mode}: link`).toBeGreaterThanOrEqual(7)
+        const highlights = canvasElement.querySelectorAll(".mantine-Title-root span[style], [data-featured] h3, [data-featured] p")
+        expect(highlights.length).toBeGreaterThan(0)
+        for (const element of highlights) expect(contrast(element), `${mode}: ${element.textContent}`).toBeGreaterThanOrEqual(4.5)
+      }
+    } finally {
+      await userEvent.click(canvas.getByRole("button", { name: `${originalScheme === "dark" ? "Dark" : "Light"} mode` }))
+    }
+  },
+}
+
+export const StatusChipColours: StoryObj<typeof meta> = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const originalScheme = document.documentElement.getAttribute("data-mantine-color-scheme")
+    try {
+      for (const mode of ["Light", "Dark"]) {
+        await userEvent.click(canvas.getByRole("button", { name: `${mode} mode` }))
+        await waitFor(() => expect(document.documentElement).toHaveAttribute("data-mantine-color-scheme", mode.toLowerCase()))
+        const backgrounds = new Set<string>()
+        for (const label of ["Archived", "Needs review", "Processing"]) {
+          const text = canvas.getByText(label, { exact: true })
+          const badge = text.closest(".mantine-Badge-root")
+          if (!badge) throw new Error(`Missing badge for ${label}`)
+          const background = getComputedStyle(badge).backgroundColor
+          const rgb = channels(background)
+          // A readable label alone would pass even if all backgrounds became black.
+          expect(Math.max(...rgb.slice(0, 3)) - Math.min(...rgb.slice(0, 3)), `${mode}: ${label} colour`).toBeGreaterThan(20)
+          expect(contrast(text), `${mode}: ${label} text`).toBeGreaterThanOrEqual(7)
+          backgrounds.add(background)
+        }
+        expect(backgrounds.size, `${mode}: distinct status colours`).toBe(3)
       }
     } finally {
       await userEvent.click(canvas.getByRole("button", { name: `${originalScheme === "dark" ? "Dark" : "Light"} mode` }))

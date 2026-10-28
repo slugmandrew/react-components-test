@@ -215,7 +215,7 @@ export const HomePage: FC = () => {
           <Text>Recent upload activity</Text>
           <Group justify="space-between">
             <Text size="sm">Warehouse delivery note.pdf</Text>
-            <Badge color="blue" variant="light">
+            <Badge color="petroleum" variant="light">
               Processing
             </Badge>
           </Group>
