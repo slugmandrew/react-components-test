@@ -1,5 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, fn, userEvent, within } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { UserCard, UserCardProps } from "./UserCard"
 import drPepper from "./../../images/pink-hair-girl.png"
 import { CardGrid } from "../CardGrid/CardGrid"
@@ -117,13 +117,13 @@ export const LotsOfGroups: Story = {
     ...Default.args,
     groups: [
       "administrators",
-      "a-very-long-group-name-that-is-annoying-to-render",
       "users",
       "developers",
       "managers",
       "interns",
       "contractors",
       "guests",
+      "a-very-long-group-name-that-is-annoying-to-render",
       "support",
       "sales",
     ],
@@ -183,3 +183,70 @@ export const UserCardGrid = () => (
     <UserCard {...(WithAvatar.args as UserCardProps)} />
   </CardGrid>
 )
+
+export const NarrowWithActions: Story = {
+  ...LotsOfGroups,
+  render: (args) => (
+    <div style={{ width: 320, maxWidth: "100%" }}>
+      <UserCard {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await canvas.findByText(/^[0-9]+ more$/)
+    const actions = canvas.getByRole("group", { name: "Card actions" })
+    const actionBounds = actions.getBoundingClientRect()
+    const cardBounds = canvas.getByTestId("UserCard-john.doe").getBoundingClientRect()
+    expect(cardBounds.height).toBe(304)
+    const primaryIcon = canvas.getByTestId("icon-user").getBoundingClientRect()
+    const buttons = within(actions).getAllByRole("button")
+    const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
+    expect(lastButton.width).toBe(28)
+    expect(lastButton.right).toBeLessThan(cardBounds.right)
+    expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
+    for (const badge of canvasElement.querySelectorAll(".mantine-Badge-root")) {
+      const bounds = badge.getBoundingClientRect()
+      expect(bounds.bottom).toBeLessThan(actionBounds.top)
+      expect(bounds.left).toBeGreaterThan(cardBounds.left)
+      expect(bounds.right).toBeLessThan(cardBounds.right)
+    }
+  },
+}
+
+export const NarrowWithActionsMobile: Story = {
+  ...NarrowWithActions,
+  globals: { viewport: { value: "iphonex", isRotated: false } },
+}
+
+export const ResponsiveGroups: Story = {
+  args: { username: "group.member", groups: ["Authors", "Engineering", "Support", "Reviewers", "Managers", "Guests"] },
+  render: (args) => (
+    <div data-testid="resizable-card" style={{ width: 320 }}>
+      <UserCard {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const summary = await canvas.findByText(/^[0-9]+ more$/)
+    const initialHiddenCount = Number(summary.textContent?.split(" ")[0])
+    expect(initialHiddenCount).toBeGreaterThan(0)
+    const badges = Array.from(canvasElement.querySelectorAll(".mantine-Badge-root"))
+    const firstTop = badges[0].getBoundingClientRect().top
+    for (const badge of badges) {
+      expect(Math.abs(badge.getBoundingClientRect().top - firstTop)).toBeLessThan(1)
+    }
+    const visibleGroups = badges.filter((badge) => !badge.contains(summary)).map((badge) => badge.textContent)
+    expect(visibleGroups.length + initialHiddenCount).toBe(args.groups?.length)
+    await userEvent.hover(summary)
+    const tooltip = await within(canvasElement.ownerDocument.body).findByRole("tooltip")
+    for (const group of args.groups?.slice(visibleGroups.length) ?? []) {
+      expect(tooltip).toHaveTextContent(group)
+    }
+    await userEvent.unhover(summary)
+    canvas.getByTestId("resizable-card").style.width = "760px"
+    await waitFor(() => expect(canvas.queryByText(/^[0-9]+ more$/)).not.toBeInTheDocument())
+    for (const group of args.groups ?? []) expect(canvas.getByText(group)).toBeVisible()
+    canvas.getByTestId("resizable-card").style.width = "320px"
+    await waitFor(() => expect(canvas.getByText(`${initialHiddenCount} more`)).toBeVisible())
+  },
+}

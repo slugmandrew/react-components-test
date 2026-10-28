@@ -1,125 +1,181 @@
-import React, { FC, ReactNode, useEffect, useRef, useState } from "react"
-import { Affix, Box, Card, Divider, Flex, Group, Menu, Space, Stack, Text, Transition } from "@mantine/core"
-import { useWindowScroll } from "@mantine/hooks"
-import { useIsMobile } from "../../hooks/useIsMobile"
+import { FC, ReactNode, useEffect, useRef, useState } from "react"
+import { Affix, Box, Card, Divider, Flex, Group, Menu, Text, Transition } from "@mantine/core"
 import { Title } from "../Title/Title"
-import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { wrapNodeList } from "../../../utils/nodes"
 import { FormpipeMenuItem } from "../../../global/types"
-import { Icon } from "../Icon/Icon"
+import { IconGraphic } from "../Icon/IconGraphic"
+import classes from "./PageHeader.module.css"
+import { useIsMobile } from "../../hooks/useIsMobile"
+import { useGlobalStore } from "../../hooks/useGlobalStore"
 
 export type PageHeaderProps = {
   title: string
   autoFocusTitle?: boolean
   highlight: string | number
   description?: string
+  titleSection?: ReactNode
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
   secondaryActions?: FormpipeMenuItem[]
 }
 
 /**
- * PageHeader is a component that simplifies the creation of a page header, taking care of the layout and styling.
- * It is composed of a title, an optional description, and two optional sections
- * on the left and right which are used for actions and buttons.
+ * Keeps the title and actions visible while the page scrolls, with a compact
+ * appearance after scrolling. The supplemental description scrolls with the page.
+ * Page supplies a scroll area below the app bar.
+ * Mobile actions remain full size in a bottom tray that appears when scrolling up or at the top.
+ * Standalone headers stick below the AppShell header (or the viewport top).
  *
- * On mobile viewports the right section is affixed to the bottom of the page and is only visible when the user
- * scrolls to the top of the page, or scrolls back up.
+ * Custom controls can opt into the inherited --page-header-button-height,
+ * --page-header-button-padding and --page-header-button-font-size properties.
+ * Use --page-header-sticky-top to override the offset in a custom scroll area.
+ *
+ * @param title - Page heading, retained for accessibility when titleSection replaces its visible content.
+ * @param autoFocusTitle - Focus the heading on mount unless titleSection is supplied. Defaults to true.
+ * @param highlight - Text or one-based word index to highlight in the title.
+ * @param description - Optional supporting text that scrolls with the page.
+ * @param titleSection - Replaces the title and left section, preserving right-hand actions and the mobile tray. The title remains accessible.
+ * @param leftSection - Controls beside the title; hidden when titleSection is supplied.
+ * @param rightSection - Page actions, moved to a bottom tray on mobile.
+ * @param secondaryActions - Additional actions shown in the More page actions menu.
  */
-export const PageHeader: FC<PageHeaderProps> = ({ ...props }) => {
+export const PageHeader: FC<PageHeaderProps> = ({
+  title,
+  autoFocusTitle = true,
+  highlight,
+  description,
+  titleSection,
+  leftSection,
+  rightSection,
+  secondaryActions,
+}) => {
   const isMobile = useIsMobile()
-  const autoFocusTitle = props.autoFocusTitle ?? true
-
-  const newProps: PageHeaderProps = {
-    ...props,
-    autoFocusTitle,
-    leftSection: wrapNodeList(props.leftSection),
-    rightSection: wrapNodeList(props.rightSection),
-  }
-
-  return isMobile ? <MobileLayout {...newProps} /> : <DesktopLayout {...newProps} />
-}
-
-const MobileLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions }) => {
-  const [scroll] = useWindowScroll()
-  const { sidebarExpanded, activeTopPanel, activeLeftPanel, activeRightPanel } = useGlobalStore()
-  const atTopOfPage = scroll.y === 0
-  const prevScrollY = useRef(scroll.y)
-  const [isScrollingUp, setIsScrollingUp] = useState(false)
+  const hasTitleSection = !!titleSection
+  const hideMobileActions = useGlobalStore((state) => state.sidebarExpanded || !!state.activeTopPanel || !!state.activeLeftPanel || !!state.activeRightPanel)
+  const headerRef = useRef<HTMLDivElement>(null)
+  const trayRef = useRef<HTMLDivElement>(null)
+  const [compact, setCompact] = useState(false)
+  const [mobileActionsVisible, setMobileActionsVisible] = useState(true)
 
   useEffect(() => {
-    if (scroll.y < prevScrollY.current) {
-      setIsScrollingUp(true)
-    } else {
-      setIsScrollingUp(false)
+    const header = headerRef.current
+    if (!header) return
+
+    // Sticky positioning and compact detection must use the same scroll owner.
+    const scrollArea = getScrollArea(header)
+    const scrollTarget = scrollArea ?? window
+    // Header compaction must not look like an upward scroll to the tray.
+    const scrollElement = scrollArea ?? document.documentElement
+    const originalScrollAnchoring = scrollElement.style.overflowAnchor
+    scrollElement.style.overflowAnchor = "none"
+    let previousScrollTop = 0
+    const update = () => {
+      const scrollTop = scrollArea ? scrollArea.scrollTop : window.scrollY
+      const scrollRange = scrollArea ? scrollArea.scrollHeight - scrollArea.clientHeight : document.documentElement.scrollHeight - window.innerHeight
+
+      if (scrollTop === 0 || scrollTop !== previousScrollTop) {
+        setMobileActionsVisible(scrollTop === 0 || scrollTop < previousScrollTop)
+      }
+      previousScrollTop = scrollTop
+
+      // Hysteresis avoids flicker near the threshold. Short pages stay expanded
+      // if shrinking could remove their scrollbar and repeatedly reset scrollTop.
+      setCompact((wasCompact) => (wasCompact ? scrollTop > 0 : scrollTop > 24 && scrollRange > header.offsetHeight))
     }
-    prevScrollY.current = scroll.y
-  }, [scroll.y])
+    update()
+    scrollTarget.addEventListener("scroll", update, { passive: true })
+    window.addEventListener("resize", update)
+    return () => {
+      scrollTarget.removeEventListener("scroll", update)
+      window.removeEventListener("resize", update)
+      scrollElement.style.overflowAnchor = originalScrollAnchoring
+    }
+  }, [])
 
-  const isAnyPanelActive = !!activeLeftPanel || !!activeRightPanel || !!activeTopPanel
+  useEffect(() => {
+    const header = headerRef.current
+    const tray = trayRef.current
+    if (!isMobile || !header || !tray) return
 
-  const mounted = (atTopOfPage || isScrollingUp) && !isAnyPanelActive && !sidebarExpanded
+    // Reserve the tray's actual height so the last page content can scroll clear
+    // of it, including when actions wrap or the device safe area adds padding.
+    const scrollArea = getScrollArea(header) ?? document.body
+    const originalPadding = scrollArea.style.paddingBottom
+    const basePadding = getComputedStyle(scrollArea).paddingBottom
+    const reserveSpace = () => {
+      const height = tray.getBoundingClientRect().height
+      if (height > 0) scrollArea.style.paddingBottom = `calc(${basePadding} + ${height}px)`
+    }
+    const observer = new ResizeObserver(reserveSpace)
+    observer.observe(tray)
+    reserveSpace()
+    return () => {
+      observer.disconnect()
+      scrollArea.style.paddingBottom = originalPadding
+    }
+  }, [isMobile, !!rightSection?.length])
 
   return (
-    <Stack gap={"xs"}>
-      <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-        <Title highlight={highlight} autoFocusTitle={autoFocusTitle}>
-          {title}
-        </Title>
-        {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={true} />}
-      </Group>
-
-      {description && <Text>{description}</Text>}
-
-      {leftSection && <Stack>{leftSection}</Stack>}
-      <Affix position={{ bottom: 0, right: 0 }} w={"100%"}>
-        <Transition transition="slide-up" mounted={mounted && !!rightSection} keepMounted>
-          {(transitionStyles) => (
-            <Box style={transitionStyles}>
-              <Card w={"100%"} radius={0}>
-                <Flex gap={"sm"} direction={"column-reverse"}>
-                  {rightSection}
-                </Flex>
-              </Card>
+    <>
+      <Box
+        ref={headerRef}
+        className={classes.root}
+        data-page-header=""
+        data-mobile={isMobile || undefined}
+        data-compact={compact || undefined}
+        data-with-description={!!description || undefined}>
+        <Box className={classes.row}>
+          <Box className={hasTitleSection ? classes.hiddenHeading : classes.heading}>
+            <Title highlight={highlight} autoFocusTitle={autoFocusTitle && !hasTitleSection}>
+              {title}
+            </Title>
+            {!hasTitleSection && leftSection && (
+              <Box className={classes.leftSection}>
+                <Divider orientation="vertical" className={classes.divider} />
+                {wrapNodeList(leftSection)}
+              </Box>
+            )}
+          </Box>
+          {hasTitleSection && <Box className={classes.titleSection}>{titleSection}</Box>}
+          {(!isMobile && rightSection?.length) || secondaryActions?.length ? (
+            <Box className={classes.actions}>
+              {!isMobile && wrapNodeList(rightSection)}
+              {secondaryActions?.length ? <SecondaryActionsMenu items={secondaryActions} /> : null}
             </Box>
-          )}
-        </Transition>
-      </Affix>
-    </Stack>
+          ) : null}
+        </Box>
+        {isMobile && !!rightSection?.length && (
+          <Affix withinPortal={false} position={{ bottom: "var(--app-shell-footer-offset, 0px)", right: 0 }} w="100%">
+            <Transition transition="slide-up" mounted={mobileActionsVisible && !hideMobileActions} keepMounted>
+              {(transitionStyles) => (
+                <Card ref={trayRef} className={classes.mobileTray} style={transitionStyles} radius={0} data-page-header-actions="">
+                  <Flex gap="sm" direction="column-reverse">
+                    {wrapNodeList(rightSection)}
+                  </Flex>
+                </Card>
+              )}
+            </Transition>
+          </Affix>
+        )}
+      </Box>
+      {description && <Text className={classes.description}>{description}</Text>}
+    </>
   )
 }
 
-const DesktopLayout: FC<PageHeaderProps> = ({ title, autoFocusTitle, highlight, description, leftSection, rightSection, secondaryActions }) => {
-  return (
-    <Stack>
-      <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-        <Flex direction={"row"} gap={"sm"}>
-          <Title highlight={highlight} autoFocusTitle={autoFocusTitle}>
-            {title}
-          </Title>
-          {leftSection && (
-            <Group justify={"stretch"} wrap={"nowrap"}>
-              <Divider orientation="vertical" />
-              {leftSection}
-            </Group>
-          )}
-        </Flex>
-
-        <Group wrap={"nowrap"}>
-          {rightSection}
-          {secondaryActions && <SecondaryActionsMenu items={secondaryActions} mobile={false} />}
-        </Group>
-      </Group>
-      {description && <Text>{description}</Text>}
-    </Stack>
-  )
+function getScrollArea(header: HTMLElement) {
+  let parent = header.parentElement
+  while (parent && !/(auto|scroll|hidden|overlay)/.test(getComputedStyle(parent).overflowY)) {
+    parent = parent.parentElement
+  }
+  return parent
 }
 
-const SecondaryActionsMenu: FC<{ items: FormpipeMenuItem[]; mobile: boolean }> = ({ items, mobile }) => (
-  <Menu shadow={"md"} position={"bottom-end"}>
+const SecondaryActionsMenu: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => (
+  <Menu shadow="md" position="bottom-end">
     <Menu.Target>
-      <ActionIcon variant={"subtle"} size={mobile ? "xs" : "md"} matchFormSize icon={"ellipsis-vertical"} />
+      <ActionIcon variant="subtle" size="md" matchFormSize icon="ellipsis-vertical" aria-label="More page actions" />
     </Menu.Target>
     <Menu.Dropdown>
       {items.map((item, index) => (
@@ -127,16 +183,16 @@ const SecondaryActionsMenu: FC<{ items: FormpipeMenuItem[]; mobile: boolean }> =
           miw={150}
           key={index}
           leftSection={
-            <Group w={16} align={"center"} justify={"center"}>
-              {item.icon ? <Icon name={item.icon} /> : <Space w={12} />}
+            <Group w={16} align="center" justify="center">
+              <IconGraphic icon={item.icon} />
             </Group>
           }
           onClick={(event) => {
             event.stopPropagation()
             item.onClick()
           }}
-          p={"sm"}>
-          <Text size={"sm"} px={"sm"}>
+          p="sm">
+          <Text size="sm" px="sm">
             {item.label}
           </Text>
         </Menu.Item>

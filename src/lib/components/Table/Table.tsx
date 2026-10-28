@@ -1,4 +1,4 @@
-import { CSSProperties, MouseEvent as ReactMouseEvent, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { FC, CSSProperties, MouseEvent as ReactMouseEvent, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -8,6 +8,7 @@ import {
   getPaginationRowModel,
   getSortedRowModel,
   PaginationState,
+  Row,
   RowSelectionState,
   SortingState,
   Updater,
@@ -20,6 +21,9 @@ import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
 import { Icon } from "../Icon/Icon"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
+
+const isInteractiveRowTarget = (target: EventTarget | null): boolean =>
+  target instanceof Element && target.closest("input, button, a, label, select, textarea, [role='checkbox'], [role='button'], [role='link']") !== null
 
 export type TablePaginationProps = {
   state: PaginationState
@@ -58,30 +62,19 @@ export type TablePinningProps = {
 }
 
 export type TableProps<T> = {
-  // Standard Tanstack Table stuff
   columns: ColumnDef<T>[]
   data: T[]
-  // Pagination is optional, but if passed in, it *must* include everything except fullResultCount
   pagination?: TablePaginationProps
-  // Sorting is optional, but if passed in, it *must* include everything except manualSorting
   sorting?: TableSortingProps
-  // Selection is optional, but if passed in, it *must* include everything except enableMultiRowSelection
   selection?: TableSelectionProps<T>
-  // onRowClick is optional, to allow opening/redirection with context of the selected row
   onRowClick?: (id: T extends { id: infer U } ? U : never) => void
-  // Visibility is optional, but if passed in, it *must* include everything
+  onRowDoubleClick?: (row: Row<T>, event: ReactMouseEvent<HTMLTableRowElement>) => void
   visibility?: TableVisibilityProps
-  // Pinning is optional, but if passed in, it *must* include everything
   pinning?: TablePinningProps
-  // Text shown at the bottom of the table.
   caption?: string
-  // whether the table is full-width
   fullWidth?: boolean
-  // whether the table should allow resizing
   enableColumnResizing?: boolean
-  // whether the table should automatically set column width based on the content
   autoColumnWidth?: boolean
-  // A subset of Mantine's table props, to allow different visual styles
   verticalSpacing?: FormpipeSpacing
   horizontalSpacing?: FormpipeSpacing
   stickyHeader?: boolean
@@ -93,22 +86,44 @@ export type TableProps<T> = {
  *
  * Props are a mixture of Mantine props and Tanstack Table props.
  *
- * @param columns - The columns to display in the table. Must be ColumnDef<T>.
- * @param data - The data to display in the table. Must be of type T[]. If data is empty, the table will not render.
- * @param pagination - The pagination state and updater.
- * @param sorting - The sorting state and updater. Sorting can be automatic or manual, so ensure the manualSorting prop is set accordingly.
- * @param selection - The selection state and updater. If setting selection, ensure a column to allow selection is included in the columns prop.
- * @param onRowClick - A function to call when a row is clicked. The function should take the ID of the item T as an argument.
- * @param visibility - The visibility state and updater. This allows columns to be hidden or shown.
- * @param pinning - The pinning state and updater. This allows columns to be pinned to the left or right.
- * @param caption - The text to display at the bottom of the table
- * @param fullWidth - Whether the table should take up all available horizontal space. Defaults to true.
- * @param enableColumnResizing - Whether the table should allow resizing of columns. Defaults to false.
- * @param autoColumnWidth - Whether the table should automatically set column width based on the content. Defaults to false.
- * @param verticalSpacing - The vertical spacing between rows (MantineSpacing). Defaults to "md".
- * @param horizontalSpacing - The horizontal spacing between columns (MantineSpacing). Defaults to "md".
- * @param stickyHeader - Whether the header should be sticky (boolean). Defaults to false.
- * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
+ * @param columns - Data columns; the selection column is prepended automatically when selection is supplied.
+ * @param data - Rows to display; empty data retains the table structure and controls.
+ * @param pagination - Controlled pagination configuration; omit to show all rows.
+ * @param sorting - Controlled sorting configuration, supporting client or server sorting.
+ * @param selection - Controlled row selection with a separately supplied checkbox column.
+ * @param onRowClick - Receives the original row's id on clicks without text selection or dragging; supply data with an id property.
+ * @param onRowDoubleClick - Receives the row and mouse event after the two normal clicks; ignores interactive controls and preserves drag-to-select text.
+ * @param visibility - Controlled column visibility state and updater.
+ * @param pinning - Controlled left/right column pinning state and updater.
+ * @param caption - Optional caption below the table.
+ * @param fullWidth - Fill the available width. Defaults to true.
+ * @param enableColumnResizing - Allow manual column resizing. Defaults to false.
+ * @param autoColumnWidth - Measure initial content widths before fixing column sizes. Defaults to false.
+ * @param verticalSpacing - Vertical cell padding. Defaults to sm.
+ * @param horizontalSpacing - Horizontal cell padding. Defaults to sm.
+ * @param stickyHeader - Keep the header visible while scrolling. Defaults to false.
+ * @param isFetching - Display loading feedback during data fetching. Defaults to false.
+ * @param pagination.state - Controlled zero-based page index and page size.
+ * @param pagination.setPaginationState - Receives TanStack pagination updates.
+ * @param pagination.fullResultCount - Total row count for known-result pagination.
+ * @param pagination.manualPagination - Use server-provided page data instead of client-side pagination.
+ * @param pagination.nextPage - Next-page metadata for pagination with an unknown total.
+ * @param pagination.showPageSizeControls - Show the page-size selector. Defaults to true in Table.
+ * @param pagination.pageSizes - Available page-size choices; the current size is always included.
+ * @param sorting.state - Ordered list of sorted column IDs and directions.
+ * @param sorting.setSortingState - Receives TanStack sorting updates.
+ * @param sorting.manualSorting - Use externally sorted data rather than sorting rows locally.
+ * @param sorting.enableMultiSort - Allow more than one sorting column.
+ * @param selection.state - Selected row IDs mapped to their selected state.
+ * @param selection.setRowSelectionState - Receives TanStack selection updates; the consumer owns the state.
+ * @param selection.selectionColumn - Checkbox/control column prepended before data columns.
+ * @param selection.enableMultiRowSelection - Whether multiple rows may be selected.
+ * @param selection.enableClickToSelect - Enable row selection: click selects one, Ctrl/Cmd toggles, Shift selects the displayed range on the current page.
+ * @param selection.getRowId - Stable row identifier; prefer this over index IDs when data can change.
+ * @param visibility.state - Column visibility by column ID.
+ * @param visibility.setVisibilityState - Receives TanStack visibility updates.
+ * @param pinning.state - Column IDs pinned to the left or right edge.
+ * @param pinning.setPinningState - Receives TanStack pinning updates.
  */
 export const Table = <T,>({
   columns,
@@ -117,6 +132,7 @@ export const Table = <T,>({
   sorting,
   selection,
   onRowClick,
+  onRowDoubleClick,
   visibility,
   pinning,
   caption,
@@ -130,6 +146,7 @@ export const Table = <T,>({
 }: TableProps<T>): ReactElement => {
   // Track whether we have just clicked, or clicked and moved
   const rowPointerDownRef = useRef<{ x: number; y: number } | null>(null)
+  const selectionAnchorRef = useRef<string | null>(null)
   // Store the column widths for resizing
   const [columnWidths, setColumnWidths] = useState<Record<string, number>>({})
   // Keep track of whether we are on the initial render (see useEffect below)
@@ -177,10 +194,37 @@ export const Table = <T,>({
     onColumnPinningChange: pinning?.setPinningState,
   })
 
+  // The selection definition is always prepended, and its id is supplied by the consumer.
+  const selectionColumnId = selection ? table.getAllColumns()[0]?.id : undefined
   const tableRef = useRef<HTMLTableElement>(null)
+  const rowCursor = onRowClick || onRowDoubleClick || selection?.enableClickToSelect ? "pointer" : "default"
 
-  const handleSelectableRowMouseDown = useCallback((event: ReactMouseEvent<HTMLTableRowElement>) => {
-    rowPointerDownRef.current = { x: event.clientX, y: event.clientY }
+  // A new result set or page must not reuse an anchor from the previous view.
+  useEffect(() => {
+    selectionAnchorRef.current = null
+  }, [data, pagination?.state.pageIndex, pagination?.state.pageSize])
+
+  const handleRowMouseDown = useCallback(
+    (event: ReactMouseEvent<HTMLTableRowElement>) => {
+      rowPointerDownRef.current = { x: event.clientX, y: event.clientY }
+      // Prevent native word/range highlighting for row actions, while leaving ordinary
+      // mouse-down alone so dragging can still select text for copying.
+      const isRangeSelection = event.shiftKey && selection?.enableClickToSelect && selection.enableMultiRowSelection !== false
+      if (event.button === 0 && !isInteractiveRowTarget(event.target) && (isRangeSelection || (onRowDoubleClick && event.detail > 1))) {
+        event.preventDefault()
+      }
+    },
+    [onRowDoubleClick, selection?.enableClickToSelect, selection?.enableMultiRowSelection],
+  )
+
+  const isTextDrag = useCallback((event: ReactMouseEvent<HTMLTableRowElement>, isRangeSelection = false): boolean => {
+    const pointerDownPosition = rowPointerDownRef.current
+    rowPointerDownRef.current = null
+    if (pointerDownPosition && Math.hypot(event.clientX - pointerDownPosition.x, event.clientY - pointerDownPosition.y) > 4) {
+      return true
+    }
+    const textSelection = window.getSelection()
+    return !isRangeSelection && !!textSelection && !textSelection.isCollapsed && textSelection.toString().trim().length > 0
   }, [])
 
   const handleSelectableRowClick = useCallback(
@@ -192,22 +236,36 @@ export const Table = <T,>({
         return
       }
 
-      const pointerDownPosition = rowPointerDownRef.current
-      rowPointerDownRef.current = null
-      if (pointerDownPosition) {
-        const deltaX = event.clientX - pointerDownPosition.x
-        const deltaY = event.clientY - pointerDownPosition.y
-        const pointerMoved = Math.hypot(deltaX, deltaY) > 4
-        if (pointerMoved) return
+      const allowsMultiSelection = selection.enableMultiRowSelection !== false
+      const isRangeSelection = event.shiftKey && allowsMultiSelection
+      if (isTextDrag(event, isRangeSelection)) return
+
+      const isModifierSelection = (event.ctrlKey || event.metaKey) && allowsMultiSelection
+      let rangeRowIds: string[] | undefined
+      if (isRangeSelection) {
+        // Use the displayed row model: row.index reflects the input order, not sorting or pagination.
+        const rows = table.getRowModel().rows
+        const anchorIndex = rows.findIndex((row) => row.id === selectionAnchorRef.current)
+        const clickedIndex = rows.findIndex((row) => row.id === rowId)
+        if (anchorIndex >= 0 && clickedIndex >= 0) {
+          rangeRowIds = rows.slice(Math.min(anchorIndex, clickedIndex), Math.max(anchorIndex, clickedIndex) + 1).map((row) => row.id)
+        } else {
+          rangeRowIds = [rowId]
+          selectionAnchorRef.current = rowId
+        }
+      } else {
+        selectionAnchorRef.current = rowId
       }
 
-      const currentTextSelection = window.getSelection()
-      if (currentTextSelection && !currentTextSelection.isCollapsed && currentTextSelection.toString().trim().length > 0) {
-        return
-      }
-
-      const isModifierSelection = (event.ctrlKey || event.metaKey) && selection.enableMultiRowSelection !== false
       selection.setRowSelectionState((currentSelection) => {
+        if (rangeRowIds) {
+          const nextSelection: RowSelectionState = isModifierSelection ? { ...currentSelection } : {}
+          rangeRowIds.forEach((id) => {
+            nextSelection[id] = true
+          })
+          return nextSelection
+        }
+
         if (isModifierSelection) {
           const nextSelection = { ...currentSelection }
           if (nextSelection[rowId]) {
@@ -221,7 +279,7 @@ export const Table = <T,>({
         return { [rowId]: true }
       })
     },
-    [selection],
+    [selection, table, isTextDrag],
   )
 
   /**
@@ -254,9 +312,9 @@ export const Table = <T,>({
           const clientWidth = header.offsetWidth
           // name is stored as a data attribute on the header
           const columnName = header.getAttribute("data-name")
-          if (columnsWithoutWidths.includes(columnName!)) {
+          if (columnName && columnsWithoutWidths.includes(columnName)) {
             // set into our internal object
-            widths[columnName!] = clientWidth
+            widths[columnName] = clientWidth
           }
         })
         // set the column widths on our component state
@@ -308,17 +366,17 @@ export const Table = <T,>({
 
       return {
         boxShadow: isLastLeftPinnedColumn ? "-4px 0 4px -4px gray inset" : isFirstRightPinnedColumn ? "4px 0 4px -4px gray inset" : undefined,
-        left: isPinned === "left" ? `${pinnedStart - 1}px` : undefined,
-        right: isPinned === "right" ? `${column.getAfter("right") - 1}px` : undefined,
+        left: isPinned === "left" ? `${pinnedStart}px` : undefined,
+        right: isPinned === "right" ? `${column.getAfter("right")}px` : undefined,
         position: isPinned ? "sticky" : "relative",
         zIndex: isPinned ? 1 : 0,
         width: "max-content",
-        cursor: isHeaderCell && sorting ? "pointer" : onRowClick ? "pointer" : "default"  ,
+        cursor: isHeaderCell && sorting ? "pointer" : rowCursor,
         padding: `${verticalPadding}px ${horizontalPadding}px`,
         ...widths,
       }
     },
-    [columnWidths],
+    [autoColumnWidth, columnWidths, horizontalSpacing, rowCursor, sorting, verticalSpacing],
   )
 
   /**
@@ -373,25 +431,30 @@ export const Table = <T,>({
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
                 {headerGroup.headers.map((header, index) => {
                   const { column, id } = header
+                  const sortDirection = column.getIsSorted()
                   const headerCellStyles = getCellStyles(column, true)
                   const internalDivStyles = getInternalDivStyles(column, initialRender)
                   return (
-                    <MantineTable.Th key={`${id}-${index}`} colSpan={header.colSpan} style={headerCellStyles} data-name={id} onClick={header.column.getToggleSortingHandler()}>
+                    <MantineTable.Th
+                      key={`${id}-${index}`}
+                      colSpan={header.colSpan}
+                      style={headerCellStyles}
+                      data-name={id}
+                      onClick={header.column.getToggleSortingHandler()}>
                       <>
-                        {/* If sorting has been passed in, we render a sortable column */}
-                        {sorting ? (
+                        {/* Only sortable headers need the layout for a sort indicator. */}
+                        {sorting && column.getCanSort() ? (
                           <Group wrap={"nowrap"}>
-                            <div style={internalDivStyles}>
+                            <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
                               {flexRender(header.column.columnDef.header, header.getContext())}
                             </div>
-                            {{
-                              asc: <Icon name={"arrow-up"} />,
-                              desc: <Icon name={"arrow-down"} />,
-                            }[header.column.getIsSorted() as string] ?? null}
+                            {sortDirection && <Icon name={sortDirection === "asc" ? "arrow-up" : "arrow-down"} />}
                           </Group>
                         ) : (
                           // Otherwise, we just render the header
-                          <div style={internalDivStyles}>{flexRender(header.column.columnDef.header, header.getContext())}</div>
+                          <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
+                            {flexRender(header.column.columnDef.header, header.getContext())}
+                          </div>
                         )}
                         {enableColumnResizing && (
                           <div
@@ -425,17 +488,25 @@ export const Table = <T,>({
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
                   key={row.id ?? `row-${index}`}
-                  onMouseDown={selection?.enableClickToSelect ? handleSelectableRowMouseDown : undefined}
+                  onMouseDown={selection?.enableClickToSelect || onRowClick || onRowDoubleClick ? handleRowMouseDown : undefined}
                   onClick={
                     selection?.enableClickToSelect
                       ? handleSelectableRowClick(row.id)
                       : onRowClick
-                        ? () => {
+                        ? (event) => {
+                            if (isTextDrag(event)) return
                             if (typeof row.original === "object" && row.original !== null && "id" in row.original) {
                               onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
                             }
                           }
                         : undefined
+                  }
+                  onDoubleClick={
+                    onRowDoubleClick
+                      ? (event) => {
+                          if (!isInteractiveRowTarget(event.target)) onRowDoubleClick(row, event)
+                        }
+                      : undefined
                   }
                   data-selected={selection && row.getIsSelected()}>
                   {row.getVisibleCells().map((cell, index) => {
@@ -445,7 +516,9 @@ export const Table = <T,>({
                     return (
                       /* On the initial render, we want to set max-content on the content as well, and after that we just render the exact size */
                       <MantineTable.Td key={`${id}-${index}`} style={contentCellStyles}>
-                        <div style={internalDivStyles}>{flexRender(column.columnDef.cell, cell.getContext())}</div>
+                        <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
+                          {flexRender(column.columnDef.cell, cell.getContext())}
+                        </div>
                       </MantineTable.Td>
                     )
                   })}
@@ -494,18 +567,18 @@ type TableControlsProps = {
  *
  * Is rendered when the pagination prop is passed to the Table component.
  *
- * @param pageSize - The number of items per page
- * @param setPageSize - The function to set the number of items per page
- * @param pageIndex - The current page index
- * @param setPageIndex - The function to set the page index
- * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
- * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
- * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
- * @param showPageSizeControls - Whether the pageSize dropdown should render or not. Defaults to true.
- * @param pageSizes - The options for the page size dropdown
+ * @param pageSize - Number of rows per page.
+ * @param setPageSize - Updates the page size.
+ * @param pageIndex - Zero-based current page index.
+ * @param setPageIndex - Updates the zero-based page index.
+ * @param fullResultCount - Known total row count; omitted totals hide the count and disable last-page navigation.
+ * @param nextPage - Next-page metadata when the total row count is unknown.
+ * @param isFetching - Show loading feedback while data is fetched.
+ * @param showPageSizeControls - Whether to show the page-size selector; Table supplies true by default.
+ * @param pageSizes - Page-size choices, augmented with the current page size.
  */
 
-export const PaginationTableControls = ({
+export const PaginationTableControls: FC<TableControlsProps> = ({
   pageSize,
   setPageSize,
   pageIndex,
@@ -515,7 +588,7 @@ export const PaginationTableControls = ({
   isFetching,
   showPageSizeControls,
   pageSizes,
-}: TableControlsProps) => {
+}) => {
   // Pagination controls
   const currentPage = pageIndex + 1
 
@@ -644,7 +717,7 @@ type ColumnVisibilityProps<T> = {
  *
  * Shows all columns in a dropdown menu, with a checkmark or cross to indicate visibility. Columns that do not have visibility enabled are disabled.
  *
- * @param columns All columns in the table. Should be called with getAllLeafColumns() from the useReactTable hook.
+ * @param columns - Leaf columns from getAllLeafColumns(); omit the selection column when rendering its menu.
  */
 export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
   <Group>

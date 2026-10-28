@@ -1,0 +1,6 @@
+.root {
+  width: var(--page-header-action-icon-size, var(--ai-size));
+  height: var(--page-header-action-icon-size, var(--ai-size));
+  min-width: var(--page-header-action-icon-size, var(--ai-size));
+  min-height: var(--page-header-action-icon-size, var(--ai-size));
+}

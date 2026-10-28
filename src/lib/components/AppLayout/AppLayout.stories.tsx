@@ -1,6 +1,7 @@
 import { FC } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Box, Group, List, Stack, Text, TextInput, Title as MantineTitle } from "@mantine/core"
+import { expect, waitFor, within } from "storybook/test"
+import { Box, Group, List, Stack, Tabs, Text, TextInput } from "@mantine/core"
 import { PageHeaderProps } from "../PageHeader/PageHeader"
 import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
@@ -19,8 +20,8 @@ import {
   MockRouterProvider,
   useMockRouter,
 } from "../../../storybook/mocks"
-import MockLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
-import MockLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
+import MockLogoLightMode from "../../../storybook/assets/Lasernet-Archive-Logo-Primary-Dark.svg"
+import MockLogoDarkMode from "../../../storybook/assets/Lasernet-Archive-Logo-Off-White.svg"
 import { AppLayout } from "./AppLayout"
 import {
   GridExample3Items,
@@ -44,7 +45,7 @@ const MockFooter: FC = () => (
   </Group>
 )
 
-const DrawerContent = () => (
+const DrawerContent: FC = () => (
   <Stack gap={"md"}>
     {Array.from({ length: 25 }, (_, i) => (
       <Text ff={"monospace"}>Side Drawer Content {i + 1}</Text>
@@ -372,12 +373,11 @@ const meta = {
             LinkComponent={MockLink}
             linkPropName={mockLinkPropName}
             logoLinkPath={"/home"}
-            title={
-              <MantineTitle order={2} fz={"30px"} fw={500}>
-                Keep
-              </MantineTitle>
-            }
-            // leftSection={<MockBreadcrumbs />}
+            customConfig={{
+              logoLightModeSrc: MockLogoLightMode,
+              logoDarkModeSrc: MockLogoDarkMode,
+              logoAlt: "Lasernet Keep logo",
+            }}
             rightSection={MockHeaderActions}
           />
         ),
@@ -721,5 +721,208 @@ export const WithFormElements: Story = {
         </CheckboxCardGroup>
       </Page>
     ),
+  },
+}
+
+/** Page owns scrolling; the tab list stays in the content tree below the header. */
+export const WithStickyTabs: Story = {
+  parameters: { layout: "fullscreen" },
+  args: {
+    header: "MockHeaderActionIcons",
+    sidebar: "MockSidebar",
+    footer: "MockFooter",
+    children: (
+      <Page
+        header={{
+          title: "All documents",
+          highlight: "documents",
+          autoFocusTitle: false,
+          description: "Update and maintain the search configuration.",
+          rightSection: [<Button variant="outline">Cancel</Button>, <Button leftIcon={"floppy-disks"}>Save changes</Button>],
+        }}>
+        <Tabs defaultValue="basic">
+          <Tabs.List data-sticky aria-label="Search configuration">
+            <Tabs.Tab value="basic">Basic details</Tabs.Tab>
+            <Tabs.Tab value="settings">Settings</Tabs.Tab>
+            <Tabs.Tab value="query">Query</Tabs.Tab>
+            <Tabs.Tab value="results">Results</Tabs.Tab>
+            <Tabs.Tab value="access">Access</Tabs.Tab>
+          </Tabs.List>
+          {["basic", "settings", "query", "results", "access"].map((tab) => (
+            <Tabs.Panel key={tab} value={tab}>
+              <Stack>
+                <TextInput label={`${tab} label`} defaultValue="All documents" />
+                {Array.from({ length: 20 }, (_, index) => (
+                  <Box key={index} mih={90}>
+                    <Text fw={600}>
+                      {tab} section {index + 1}
+                    </Text>
+                    <Text>Configuration options and help for this section.</Text>
+                  </Box>
+                ))}
+                <Text>End of {tab} configuration</Text>
+              </Stack>
+            </Tabs.Panel>
+          ))}
+        </Tabs>
+      </Page>
+    ),
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement)
+    const header = canvas.getByRole("heading", { name: /All\s*documents/ }).closest("[data-page-header]")
+    const scrollArea = header?.parentElement
+    if (!(header instanceof HTMLElement) || !scrollArea) throw new Error("Missing Page scroll area")
+    const tabList = canvas.getByRole("tablist", { name: "Search configuration" })
+    const basic = canvas.getByRole("tab", { name: "Basic details" })
+    const settings = canvas.getByRole("tab", { name: "Settings" })
+    const field = canvas.getByRole("textbox", { name: "basic label" })
+    const save = canvas.getByRole("button", { name: "Save changes" })
+    const description = canvas.getByText("Update and maintain the search configuration.")
+    const appBar = canvas.getByRole("banner")
+    const normalHeight = header.getBoundingClientRect().height
+    const normalTabHeight = tabList.getBoundingClientRect().height
+    const normalTabFontSize = parseFloat(getComputedStyle(basic).fontSize)
+    const mobile = header.hasAttribute("data-mobile")
+    const checkPinned = () => {
+      expect(tabList).toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(tabList).boxShadow).not.toBe("none")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
+      expect(header.getBoundingClientRect().top).toBeCloseTo(appBar.getBoundingClientRect().bottom, 0)
+      expect(tabList.getBoundingClientRect().top).toBeCloseTo(header.getBoundingClientRect().bottom, 0)
+      if (mobile) {
+        expect(tabList.getBoundingClientRect().height).toBeCloseTo(normalTabHeight, 0)
+        expect(parseFloat(getComputedStyle(basic).fontSize)).toBe(normalTabFontSize)
+      } else {
+        expect(tabList.getBoundingClientRect().height).toBeLessThan(normalTabHeight)
+        expect(parseFloat(getComputedStyle(basic).fontSize)).toBeLessThan(normalTabFontSize)
+      }
+      expect(window.scrollY).toBe(0)
+    }
+
+    expect(tabList.getBoundingClientRect().top).toBeGreaterThan(header.getBoundingClientRect().bottom)
+    expect(getComputedStyle(header).boxShadow).toBe("none")
+    expect(getComputedStyle(tabList).boxShadow).toBe("none")
+    await userEvent.type(field, " updated")
+    scrollArea.scrollTop = 350
+    await new Promise(requestAnimationFrame)
+    await new Promise(requestAnimationFrame)
+    await waitFor(() => expect(header).toHaveAttribute("data-compact"))
+    // Allow the transition to finish even when the story opens in a background tab.
+    await Promise.all(header.getAnimations({ subtree: true }).map((animation) => animation.finished))
+    await waitFor(() => {
+      expect(header.getBoundingClientRect().height).toBeLessThan(normalHeight)
+      expect(description.getBoundingClientRect().bottom).toBeLessThan(header.getBoundingClientRect().top)
+      checkPinned()
+    })
+    await userEvent.click(settings)
+    expect(settings).toHaveAttribute("aria-selected", "true")
+    expect(canvas.getByRole("tabpanel")).toHaveAttribute("aria-labelledby", settings.id)
+    await waitFor(checkPinned)
+    await userEvent.click(basic)
+    expect(field).toHaveValue("All documents updated")
+
+    scrollArea.scrollTop = scrollArea.scrollHeight
+    // Let the bottom scroll event arrive before issuing the upward gesture.
+    await new Promise(requestAnimationFrame)
+    await new Promise(requestAnimationFrame)
+    await waitFor(checkPinned)
+    if (mobile) {
+      await waitFor(() => expect(save).not.toBeVisible())
+      scrollArea.scrollTop -= 10
+      await new Promise(requestAnimationFrame)
+      await new Promise(requestAnimationFrame)
+      await waitFor(() => expect(save).toBeVisible())
+      expect(tabList.scrollWidth).toBeGreaterThan(tabList.clientWidth)
+      expect(getComputedStyle(tabList, "::before").display).toBe("none")
+      expect(basic.getBoundingClientRect().top).toBeGreaterThan(header.getBoundingClientRect().bottom)
+    } else {
+      expect(save).toBeVisible()
+    }
+    await waitFor(checkPinned)
+    scrollArea.scrollTop = 0
+    await new Promise(requestAnimationFrame)
+    await new Promise(requestAnimationFrame)
+    await Promise.all(header.getAnimations({ subtree: true }).map((animation) => animation.finished))
+    await waitFor(() => {
+      expect(header).not.toHaveAttribute("data-compact")
+      expect(tabList).not.toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
+      expect(getComputedStyle(tabList).boxShadow).toBe("none")
+      expect(header.getBoundingClientRect().height).toBeCloseTo(normalHeight, 0)
+      expect(parseFloat(getComputedStyle(basic).fontSize)).toBeCloseTo(normalTabFontSize, 1)
+      expect(tabList.getBoundingClientRect().height).toBeCloseTo(normalTabHeight, 0)
+      expect(tabList.getBoundingClientRect().top).toBeGreaterThan(header.getBoundingClientRect().bottom)
+      expect(save).toBeVisible()
+    })
+  },
+}
+
+export const WithStickyTabsMobile: Story = {
+  ...WithStickyTabs,
+  globals: { viewport: { value: "iphonex", isRotated: false } },
+  play: async (context) => {
+    await waitFor(() => expect(context.canvasElement.querySelector("[data-page-header]")).toHaveAttribute("data-mobile"))
+    await WithStickyTabs.play?.(context)
+  },
+}
+
+/** The header keeps its shadow until tabs farther down the page reach it. */
+export const WithDelayedStickyTabs: Story = {
+  ...WithStickyTabs,
+  args: {
+    ...WithStickyTabs.args,
+    children: (
+      <Page header={{ title: "Search settings", highlight: "settings", autoFocusTitle: false }}>
+        <Box h={300}>
+          <Text>Supplemental content before the tabs</Text>
+        </Box>
+        <Tabs defaultValue="details">
+          <Tabs.List data-sticky aria-label="Delayed navigation">
+            <Tabs.Tab value="details">Details</Tabs.Tab>
+            <Tabs.Tab value="access">Access</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value="details">
+            <Box h={1200}>Search details</Box>
+          </Tabs.Panel>
+          <Tabs.Panel value="access">
+            <Box h={1200}>Access settings</Box>
+          </Tabs.Panel>
+        </Tabs>
+        <Box h={800}>Content after the tabs</Box>
+      </Page>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const header = canvas.getByRole("heading", { name: /Search\s*settings/ }).closest("[data-page-header]")
+    const scrollArea = header?.parentElement
+    if (!(header instanceof HTMLElement) || !scrollArea) throw new Error("Missing Page scroll area")
+    const tabs = canvas.getByRole("tablist", { name: "Delayed navigation" })
+    scrollArea.scrollTop = 100
+    await waitFor(() => {
+      expect(header).toHaveAttribute("data-compact")
+      expect(getComputedStyle(header).boxShadow).not.toBe("none")
+      expect(getComputedStyle(tabs).boxShadow).toBe("none")
+    })
+    scrollArea.scrollTop = 500
+    await waitFor(() => {
+      expect(tabs).toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
+      expect(getComputedStyle(tabs).boxShadow).not.toBe("none")
+    })
+    // Once the entire tab container has scrolled away, the header owns the shadow again.
+    scrollArea.scrollTop = 1700
+    await waitFor(() => {
+      expect(tabs.getBoundingClientRect().bottom).toBeLessThanOrEqual(header.getBoundingClientRect().bottom)
+      expect(tabs).not.toHaveAttribute("data-page-tabs-stuck")
+      expect(getComputedStyle(header).boxShadow).not.toBe("none")
+    })
+    scrollArea.scrollTop = 0
+    await waitFor(() => {
+      expect(header).not.toHaveAttribute("data-compact")
+      expect(getComputedStyle(header).boxShadow).toBe("none")
+      expect(getComputedStyle(tabs).boxShadow).toBe("none")
+    })
   },
 }

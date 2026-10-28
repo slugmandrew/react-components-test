@@ -58,10 +58,46 @@
   width: 100%;
   flex-wrap: nowrap;
 
+  &[data-sticky] {
+    /* Extend the surface to Page edges while preserving tab alignment. */
+    margin-inline: calc(-1 * var(--page-content-padding-inline, 0px));
+    padding-inline: var(--page-content-padding-inline, 0px);
+    width: calc(100% + 2 * var(--page-content-padding-inline, 0px));
+    position: sticky;
+    top: var(--page-sticky-offset, 0px);
+    z-index: 98;
+    background: var(--mantine-color-body);
+
+    &[data-page-tabs-stuck] {
+      box-shadow: var(--mantine-shadow-md);
+    }
+
+    @media (max-width: $mantine-breakpoint-sm) {
+      padding-bottom: var(--mantine-spacing-xs);
+    }
+
+    .tab {
+      transition: font-size 250ms ease;
+
+      @media (min-width: $mantine-breakpoint-sm) {
+        font-size: var(--page-sticky-tab-font-size, 1.2rem);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
   /* Mobile view */
   @media (max-width: $mantine-breakpoint-sm) {
     gap: var(--mantine-spacing-xs);
+    padding-top: var(--mantine-spacing-xs);
     border-bottom: none;
+
+    &::before {
+      display: none;
+    }
     overflow-x: auto;
     overflow-y: hidden;
     /* hide scrollbars */

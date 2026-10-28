@@ -10,7 +10,7 @@
     }
 
     &:focus-within {
-      outline: 2px solid var(--surface-color);
+      outline: 2px solid var(--outline-color);
       border-color: transparent !important;
       background-color: var(--hover-bg);
     }

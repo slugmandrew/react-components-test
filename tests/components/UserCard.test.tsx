@@ -5,8 +5,21 @@ import { registerIcons } from "../../src/global/icons"
 
 beforeAll(() => registerIcons())
 
+// jsdom has no layout; actual overflow and resizing are covered by Storybook.
+beforeEach(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  )
+})
+afterEach(() => vi.unstubAllGlobals())
+
 describe("UserCard", () => {
-  it("renders both group display modes and invokes its action", () => {
+  it("renders group labels and invokes its action", () => {
     const onClick = vi.fn()
     renderWithMantine(
       <>
@@ -17,7 +30,8 @@ describe("UserCard", () => {
 
     fireEvent.click(screen.getByTestId("UserCard-ada"))
     expect(onClick).toHaveBeenCalledOnce()
-    expect(screen.getByText("2 more")).toBeInTheDocument()
+    expect(screen.getByText("Authors")).toBeInTheDocument()
+    expect(screen.getByText("Reviewers")).toBeInTheDocument()
     expect(screen.getByText("Ada Lovelace")).toBeInTheDocument()
   })
 })
@@ -54,8 +68,7 @@ describe("UserCard status icon", () => {
     expect(within(card).queryByTestId("icon-crown")).not.toBeInTheDocument()
     fireEvent.click(card)
     expect(onClick).toHaveBeenCalledOnce()
-    fireEvent.click(within(card).getByLabelText("Secondary Actions"))
-    fireEvent.click(screen.getByText("Reset password"))
+    fireEvent.click(screen.getByRole("button", { name: "Reset password" }))
     expect(onReset).toHaveBeenCalledOnce()
     expect(onClick).toHaveBeenCalledOnce()
   })

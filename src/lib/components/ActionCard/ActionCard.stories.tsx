@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionCard, ActionCardProps } from "./ActionCard"
-import { fn } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { Group, Stack } from "@mantine/core"
 import { iconControl } from "../../../storybook/mixins"
 import React from "react"
@@ -33,14 +33,14 @@ const meta = {
     },
     secondaryText: {
       control: "text",
-      description: "The secondary text, shows on hover",
+      description: "The secondary text, shares the bottom row with actions",
       table: {
         category: "Secondary Action",
       },
     },
     secondaryActions: {
       control: false,
-      description: "The actions that go in the kebab menu",
+      description: "Icon actions on desktop, grouped in a menu on mobile",
       table: {
         category: "Secondary Action",
       },
@@ -306,3 +306,82 @@ export const ModifiedAndActiveGrid = () => (
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
   </CardGrid>
 )
+
+export const SecondaryActions: Story = {
+  args: {
+    ...LongSecondaryText.args,
+    onClick: fn(),
+    secondaryActions: [
+      {
+        icon: [
+          { name: "magnifying-glass", transform: { size: 14, x: -2, y: 2 } },
+          { name: "plus", transform: { size: 8, x: 5, y: -5 } },
+        ],
+        label: "Create search",
+        onClick: fn(),
+      },
+      { icon: "copy", label: "Clone", onClick: fn() },
+      { icon: "trash-can", label: "Delete", onClick: fn() },
+    ],
+  },
+  render: (args) => (
+    <div style={{ width: 320, maxWidth: "100%" }}>
+      <ActionCard {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement, args, globals }) => {
+    const canvas = within(canvasElement)
+    const primary = canvas.getByRole("button", { name: args.text })
+    const actions = canvas.getByRole("group", { name: "Card actions" })
+    const mobile = globals.viewport?.value === "iphonex"
+    await waitFor(() => expect(within(actions).queryByRole("button", { name: "Secondary Actions" }) !== null).toBe(mobile))
+    expect(canvasElement.querySelector("button button")).toBeNull()
+    if (!mobile) {
+      expect(within(actions).getByTestId("icon-plus")).toBeInTheDocument()
+    }
+
+    // The existing height must contain both clipped text and the action row.
+    const card = canvas.getByTestId(`ActionCard-${args.text}`)
+    const cardBounds = card.getBoundingClientRect()
+    const actionBounds = actions.getBoundingClientRect()
+    const titleBounds = canvas.getByRole("heading").getBoundingClientRect()
+    expect(cardBounds.height).toBe(128)
+    expect(titleBounds.bottom).toBeLessThanOrEqual(actionBounds.top)
+    expect(actionBounds.bottom).toBeLessThan(cardBounds.bottom)
+    expect(actionBounds.right).toBeLessThan(cardBounds.right)
+    const primaryIcon = canvas.getByTestId(`icon-${args.icon}`).getBoundingClientRect()
+    const buttons = within(actions).getAllByRole("button")
+    const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
+    expect(lastButton.width).toBe(28)
+    expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
+    if (!args.secondaryText) throw new Error("This story requires secondary text")
+    const textBounds = canvas.getByText(args.secondaryText).getBoundingClientRect()
+    expect(textBounds.right).toBeLessThanOrEqual(actionBounds.left)
+
+    primary.focus()
+    await userEvent.keyboard("{Enter}")
+    expect(args.onClick).toHaveBeenCalledTimes(1)
+    await userEvent.tab()
+    if (mobile) {
+      expect(within(actions).getByRole("button", { name: "Secondary Actions" })).toHaveFocus()
+      await userEvent.keyboard("{Enter}")
+      const menu = within(canvasElement.ownerDocument.body)
+      const edit = await menu.findByRole("menuitem", { name: "Create search" })
+      await waitFor(() => expect(within(edit).getByTestId("icon-plus")).toBeVisible())
+      edit.focus()
+      await userEvent.keyboard("{Enter}")
+    } else {
+      expect(within(actions).getByRole("button", { name: "Create search" })).toHaveFocus()
+      await userEvent.keyboard(" ")
+    }
+    const firstAction = args.secondaryActions?.[0]
+    if (!firstAction) throw new Error("This story requires a secondary action")
+    expect(firstAction.onClick).toHaveBeenCalledTimes(1)
+    expect(args.onClick).toHaveBeenCalledTimes(1)
+  },
+}
+
+export const SecondaryActionsMobile: Story = {
+  ...SecondaryActions,
+  globals: { viewport: { value: "iphonex", isRotated: false } },
+}

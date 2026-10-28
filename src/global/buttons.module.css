@@ -3,6 +3,7 @@
 .filled {
   &[data-variant="filled"] {
     background-color: var(--surface-color);
+    color: var(--mantine-color-white);
 
     &:hover {
       background-color: var(--surface-color-hover);

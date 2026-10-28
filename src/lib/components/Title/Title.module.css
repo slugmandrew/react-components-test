@@ -5,8 +5,10 @@
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
   outline: none;
+  font-size: var(--page-header-title-size, var(--title-fz));
+  transition: var(--page-header-title-transition, none);
 
   @media (max-width: $mantine-breakpoint-sm) {
-    font-size: var(--mantine-h3-font-size);
+    font-size: var(--page-header-title-size, var(--mantine-h3-font-size));
   }
 }

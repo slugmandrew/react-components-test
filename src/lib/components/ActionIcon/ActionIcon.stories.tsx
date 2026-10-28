@@ -1,3 +1,5 @@
+import { Group } from "@mantine/core"
+import { expect, fn, userEvent, within } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionIcon } from "./ActionIcon"
 import { iconControl, sizeControl, variantControl } from "../../../storybook/mixins"
@@ -106,4 +108,52 @@ export const ExtraLarge: Story = {
     icon: "lock-keyhole",
     size: "xl",
   },
+}
+
+export const StackedSearch: Story = {
+  argTypes: { icon: { control: "object", table: { type: { summary: "FormpipeIcon | IconProps[]" } } } },
+  args: {
+    icon: [
+      { name: "magnifying-glass", transform: { size: 14, x: -2, y: 2 } },
+      { name: "plus", transform: { size: 8, x: 5, y: -5 } },
+    ],
+    "aria-label": "Create search",
+    tooltip: "Create search",
+    onClick: fn(),
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const button = canvas.getByRole("button", { name: "Create search" })
+    expect(within(button).getByTestId("icon-magnifying-glass")).toBeVisible()
+    expect(within(button).getByTestId("icon-plus")).toBeVisible()
+    await userEvent.click(button)
+    expect(args.onClick).toHaveBeenCalledOnce()
+  },
+}
+
+export const StackedSearchSubtle: Story = {
+  ...StackedSearch,
+  args: { ...StackedSearch.args, variant: "subtle", size: "md" },
+}
+
+export const StackedSearchFilled: Story = {
+  ...StackedSearch,
+  args: { ...StackedSearch.args, variant: "filled" },
+}
+
+export const StackedSearchDisabled: Story = {
+  args: { ...StackedSearch.args, disabled: true },
+}
+
+export const StackedSearchSizes: Story = {
+  args: StackedSearch.args,
+  render: (args) => (
+    <Group>
+      <ActionIcon {...args} size="xs" />
+      <ActionIcon {...args} size="sm" />
+      <ActionIcon {...args} size="md" />
+      <ActionIcon {...args} size="lg" />
+      <ActionIcon {...args} size="xl" />
+    </Group>
+  ),
 }

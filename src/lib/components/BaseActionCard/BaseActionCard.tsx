@@ -1,5 +1,4 @@
-import React, { forwardRef, ReactNode } from "react"
-import { Stack } from "@mantine/core"
+import { forwardRef, ReactNode } from "react"
 import classes from "./BaseActionCard.module.css"
 import { CommonCardProps, BaseCard } from "../BaseCard/BaseCard"
 
@@ -13,8 +12,9 @@ export type BaseActionCardProps = CommonCardProps & {
  * It is built using BaseCard and used as the base for ActionCard and other similar components, and can also be used directly in projects
  * to provide common functionality and a consistent look and feel.
  *
- * @param topSection The content to display in the top section of the card. This is typically the main content of the card.
- * @param bottomSection Optional. The content to display in the bottom section of the card. This is typically secondary information or actions.
+ *
+ * @param topSection - Main card content, typically a heading and decorative icon.
+ * @param bottomSection - Optional supporting content in the footer beside secondary actions.
  *
  * @example
  * <BaseActionCard
@@ -30,11 +30,8 @@ export type BaseActionCardProps = CommonCardProps & {
  */
 export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(({ topSection, bottomSection, ...rest }, ref) => {
   return (
-    <BaseCard ref={ref} classes={classes} {...rest}>
-      <Stack h="100%" justify={"space-between"} gap={"xs"}>
-        <div className={classes.topSection}>{topSection}</div>
-        <div className={classes.bottomSection}>{bottomSection}</div>
-      </Stack>
+    <BaseCard ref={ref} classes={classes} bottomSection={bottomSection} {...rest}>
+      <div className={classes.topSection}>{topSection}</div>
     </BaseCard>
   )
 })

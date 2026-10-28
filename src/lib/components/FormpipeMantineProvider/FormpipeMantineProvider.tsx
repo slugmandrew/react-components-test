@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from "react"
+import { FC, ReactNode } from "react"
 import {
   ActionIcon,
   Checkbox,
@@ -9,6 +9,7 @@ import {
   Input,
   InputWrapper,
   MantineColorScheme,
+  MantineColorsTuple,
   MantineProvider,
   MantineThemeOverride,
   MultiSelect,
@@ -45,59 +46,113 @@ import stepperClasses from "./Stepper.module.css"
 // set up our icons globally
 registerIcons()
 
-export const colors = {
-  primary: [
-    "oklch(0.95 0.024 25.243)",
-    "oklch(0.877 0.062 25.243)",
-    "oklch(0.803 0.106 25.243)",
-    "oklch(0.73 0.157 25.243)",
-    "oklch(0.657 0.217 25.243)",
-    "oklch(0.583 0.224 25.243)",
-    "oklch(0.51 0.196 25.243)",
-    "oklch(0.437 0.168 25.243)",
-    "oklch(0.363 0.139 25.243)",
-    "oklch(0.29 0.111 25.243)",
+// Quiet precision: Mantine generator seeds, tuned to retain exact brand anchors
+// and usable contrast. See docs/theme-colours.md for roles and shade choices.
+const brandColors = {
+  petroleum: "#007b7b",
+  lightPetroleum: "#149a96",
+  navy: "#111d32",
+  darkTeal: "#034d4e",
+  slateGrey: "#434d59",
+  warmOffWhite: "#faf5eb",
+  lightGreen: "#ceebd9",
+  darkGreen: "#063721",
+  lightYellow: "#f8e1aa",
+  darkOlive: "#382c0d",
+  lightBlue: "#c8e8fe",
+  darkBlue: "#03324a",
+  beige: "#e9dccd",
+  darkBrown: "#30271d",
+}
+
+// prettier-ignore
+const colors: Record<string, MantineColorsTuple> = {
+  // Petroleum action scale, interpolated in OKLCH within sRGB.
+  // Brand anchors: Light Petroleum at 5, Petroleum at 6, Dark Teal at 8.
+  // Brand anchors are rounded to three decimals; exact hex values remain in brandColors.
+  petroleum: [
+    "oklch(0.97 0.014 191.489)",
+    "oklch(0.9 0.033 191.489)",
+    "oklch(0.83 0.055 191.489)",
+    "oklch(0.76 0.075 191.489)",
+    "oklch(0.69 0.094 191.489)",
+    "oklch(0.621 0.104 191.489)", // 5. Light Petroleum (#149A96)
+    "oklch(0.528 0.09 194.769)", // 6. Petroleum (#007B7B)
+    "oklch(0.455 0.077 195.554)",
+    "oklch(0.381 0.064 196.339)", // 8. Dark Teal (#034D4E)
+    "oklch(0.308 0.05 196.339)",
   ],
-  secondary: [
-    "oklch(0.95 0.026 245)",
-    "oklch(0.87 0.069 245)",
-    "oklch(0.79 0.114 245)",
-    "oklch(0.71 0.162 245)",
-    "oklch(0.63 0.159 245)",
-    "oklch(0.55 0.138 245)",
-    "oklch(0.47 0.118 245)",
-    "oklch(0.39 0.098 245)",
-    "oklch(0.31 0.078 245)",
-    "oklch(0.23 0.058 245)",
+  // Blue accent scale, interpolated in OKLCH within sRGB.
+  // Light Blue and Dark Blue share a hue; the final shade shifts towards Navy.
+  // Brand anchors are rounded to three decimals; exact hex values remain in brandColors.
+  blue: [
+    "oklch(0.97 0.015 238.052)",
+    "oklch(0.915 0.045 238.052)", // Light Blue (#C8E8FE)
+    "oklch(0.827 0.065 237.988)",
+    "oklch(0.739 0.085 237.924)",
+    "oklch(0.652 0.105 237.86)",
+    "oklch(0.564 0.118 237.796)",
+    "oklch(0.477 0.1 237.733)",
+    "oklch(0.389 0.082 237.669)",
+    "oklch(0.301 0.064 237.605)", // Dark Blue (#03324A)
+    "oklch(0.231 0.044 260.999)", // Navy (#111D32)
   ],
-  purple: [
-    "oklch(0.95 0.019 295)",
-    "oklch(0.861 0.054 295)",
-    "oklch(0.772 0.093 295)",
-    "oklch(0.683 0.134 295)",
-    "oklch(0.594 0.178 295)",
-    "oklch(0.506 0.198 295)",
-    "oklch(0.417 0.163 295)",
-    "oklch(0.328 0.128 295)",
-    "oklch(0.239 0.093 295)",
-    "oklch(0.15 0.059 295)",
+  // Neutral ramps also theme Mantine components that do not use our custom vars.
+  // gray: ["#f5f7f7", "#edf2f2", "#e2e8e9", "#d5dedf", "#afbcc2", "#79868e", "#65737e", brandColors.slateGrey, "#283849", brandColors.navy],
+  // Mantine dark shades run from light text to deep surfaces.
+  // navy: ["#f0f3fa", "#dee4ee", "#b9c6de", "#92a7cf", "#7185a3", "#4e6483", "#354c6b", "#263b56", "#1c2c44", brandColors.navy],
+  // blue: ["#ebf8fe", brandColors.lightBlue, "#abdbf4", "#7cc7f1", "#5bb7ed", "#3996ce", "#2279ad", "#12618e", "#074c70", brandColors.darkBlue],
+  // teal: ["#edfdfc", "#dcf8f7", "#b4f1ef", "#88d6cf", brandColors.lightPetroleum, "#078b88", brandColors.petroleum, "#006b6c", "#055c5d", brandColors.darkTeal],
+  // Light green to dark green: a consistent-hue OKLCH scale.
+  // Brand anchors are rounded to three decimals; exact hex values remain in brandColors.
+  green: [
+    "oklch(0.97 0.012 158.308)",
+    "oklch(0.914 0.039 158.308)", // Light Green (#CEEBD9)
+    "oklch(0.837 0.064 158.323)",
+    "oklch(0.76 0.087 158.338)",
+    "oklch(0.683 0.108 158.353)",
+    "oklch(0.606 0.115 158.368)",
+    "oklch(0.53 0.106 158.383)",
+    "oklch(0.453 0.093 158.398)",
+    "oklch(0.376 0.079 158.413)",
+    "oklch(0.299 0.064 158.428)", // Dark Green (#063721)
   ],
-  // secondary: ["#e8f7ff", "#dbe9f4", "#bbcfdf", "#98b4cb", "#7b9dba", "#678eb0", "#5c87ac", "#4b7597", "#3e6889", "#2d5a7b"],
-  navy: ["#ebeffe", "#d3daf8", "#a3b2f4", "#7087f1", "#4763ef", "#314cee", "#2741ef", "#1d33d5", "#152ebf", "#0627a7"],
-  blue: ["#ebf8ff", "#d6edfa", "#a7daf8", "#76c6f6", "#55b5f5", "#44abf5", "#3ba5f6", "#2f90db", "#2281c4", "#006fad"],
-  teal: ["#e2fffd", "#d2f8f6", "#aaeee9", "#7ee5dd", "#5bddd3", "#43d8cd", "#32d6c9", "#1ebdb1", "#02a99d", "#009389"],
-  green: ["#f4fde7", "#e8f8d4", "#d1f1aa", "#b9e97c", "#a3e256", "#96de3d", "#8fdc2f", "#7bc221", "#6cac18", "#5a9508"],
-  yellow: ["#fffbe0", "#fff6ca", "#ffed99", "#ffe362", "#ffda36", "#ffd518", "#ffd201", "#e3b900", "#caa500", "#ae8e00"],
-  orange: ["#fff2e4", "#ffe4cf", "#fcc79e", "#faa869", "#f98e3e", "#f87d22", "#f87412", "#dd6306", "#c55600", "#ac4800"],
-  red: ["#ffe8ee", "#ffd1d9", "#fba1b1", "#f66d86", "#f24261", "#f0274a", "#f0163e", "#d60530", "#c00029", "#a80021"],
-  pink: ["#ffe9f7", "#ffd3e6", "#f7a4c8", "#f173a9", "#eb498f", "#e92f7f", "#e82077", "#cf1165", "#ba075a", "#a3004d"],
-  warm: ["#fcf4ed", "#f5e7db", "#edccb0", "#e6b081", "#e0985a", "#dc8941", "#db8134", "#c26e27", "#ad6220", "#975317"],
+  // Light yellow to dark olive: a golden OKLCH scale.
+  // Brand anchors are rounded to three decimals; exact hex values remain in brandColors.
+  yellow: [
+    "oklch(0.97 0.025 87.947)",
+    "oklch(0.915 0.075 87.947)", // Light Yellow (#F8E1AA)
+    "oklch(0.838 0.102 87.92)",
+    "oklch(0.761 0.122 87.894)",
+    "oklch(0.684 0.127 87.868)",
+    "oklch(0.607 0.116 87.841)",
+    "oklch(0.53 0.099 87.815)",
+    "oklch(0.453 0.083 87.789)",
+    "oklch(0.376 0.066 87.762)",
+    "oklch(0.299 0.049 87.736)", // Dark Olive (#382C0D)
+  ],
+  // orange: ["#fff2e4", "#ffe4cf", "#fcc79e", "#faa869", "#f98e3e", "#f87d22", "#f87412", "#dd6306", "#c55600", "#ac4800"],
+  // red: ["#ffe8ee", "#ffd1d9", "#fba1b1", "#f66d86", "#f24261", "#f0274a", "#f0163e", "#d60530", "#c00029", "#a80021"],
+  // pink: ["#ffe9f7", "#ffd3e6", "#f7a4c8", "#f173a9", "#eb498f", "#e92f7f", "#e82077", "#cf1165", "#ba075a", "#a3004d"],
+  // Beige to dark brown: a muted, warm OKLCH scale.
+  // Brand anchors are rounded to three decimals; exact hex values remain in brandColors.
+  brown: [
+    "oklch(0.97 0.012 71.451)",
+    "oklch(0.901 0.025 71.451)", // Beige (#E9DCCD)
+    "oklch(0.823 0.031 71.231)",
+    "oklch(0.746 0.038 71.01)",
+    "oklch(0.668 0.044 70.789)",
+    "oklch(0.59 0.047 70.569)",
+    "oklch(0.513 0.047 70.348)",
+    "oklch(0.435 0.042 70.127)",
+    "oklch(0.357 0.033 69.907)",
+    "oklch(0.28 0.022 69.686)", // Dark Brown (#30271D)
+  ],
 }
 
 const formpipeTheme: MantineThemeOverride = {
-  primaryColor: "secondary",
-  primaryShade: 6,
-  // @ts-ignore it's easier to leave colors untyped, Mantine knows what it's doing.
+  primaryColor: "petroleum", // Shared and Mantine actions use the same brand palette.
+  primaryShade: { light: 6, dark: 4 },
   colors: colors,
   fontFamily: "DM Sans Variable, Arial, sans-serif",
   headings: {
@@ -107,7 +162,7 @@ const formpipeTheme: MantineThemeOverride = {
   fontFamilyMonospace: "DM Mono, Consolas, monospace",
   fontSmoothing: true,
   autoContrast: true, // automatically makes text black for lighter colours
-  luminanceThreshold: 0.4, // threshold for the above behaviour
+  luminanceThreshold: 0.4,
   spacing: {
     xs: "0.25rem",
     sm: "0.5rem",
@@ -130,20 +185,7 @@ const formpipeTheme: MantineThemeOverride = {
     xxl: "112.5em", // 1800px
   },
   other: {
-    // Here more for posterity than anything else.
-    brandColors: {
-      laserRed: "#fa4244",
-      warmGrey: "#fcf3eb",
-      darkRed: "#330e10",
-      lightGreen: "#e1fae1",
-      darkGreen: "#07362f",
-      lightBlue: "#c9e4f6",
-      darkBlue: "#132638",
-      lightYellow: "#fff1b7",
-      darkBrown: "#483815",
-      lightPurple: "#dad4ff",
-      darkPurple: "#170e40",
-    },
+    brandColors,
   },
 
   // Customise components globally
@@ -173,7 +215,7 @@ const formpipeTheme: MantineThemeOverride = {
     }),
     Highlight: Highlight.extend({
       defaultProps: {
-        color: "secondary",
+        color: "petroleum",
       },
     }),
     Tabs: Tabs.extend({
@@ -265,74 +307,110 @@ const formpipeTheme: MantineThemeOverride = {
   },
 }
 
-// Leaving this here for now as it will likely be useful later on
 const resolver: CSSVariablesResolver = (theme) => ({
   variables: {
-    "--brand-color-laser-red": theme.other.brandColors.laserRed,
-    "--brand-color-warm-grey": theme.other.brandColors.warmGrey,
-    "--brand-color-dark-red": theme.other.brandColors.darkRed,
     "--brand-color-light-green": theme.other.brandColors.lightGreen,
     "--brand-color-dark-green": theme.other.brandColors.darkGreen,
     "--brand-color-light-blue": theme.other.brandColors.lightBlue,
     "--brand-color-dark-blue": theme.other.brandColors.darkBlue,
     "--brand-color-light-yellow": theme.other.brandColors.lightYellow,
     "--brand-color-dark-brown": theme.other.brandColors.darkBrown,
-    "--brand-color-light-purple": theme.other.brandColors.lightPurple,
-    "--brand-color-dark-purple": theme.other.brandColors.darkPurple,
   },
   light: {
+    ...Object.fromEntries(Object.keys(colors).map((color) => [`--mantine-color-${color}-outline-hover`, `var(--mantine-color-${color}-0)`])),
     // Mantine Styles
     "--mantine-color-text": "#222",
+    "--mantine-color-dimmed": theme.colors.gray[7],
+    "--mantine-color-placeholder": theme.colors.gray[7],
     "--mantine-color-body": "#fcfcfc",
-    "--mantine-color-error": theme.colors.red[8],
+    "--accent-text-color": theme.colors.petroleum[6],
+    "--mantine-color-anchor": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-text": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-light-color": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-outline": theme.colors.petroleum[8],
+    "--mantine-color-petroleum-filled-hover": theme.colors.petroleum[8],
+    "--mantine-color-error": theme.colors.red[9],
     "--mantine-color-success": theme.colors.green[8],
-    "--input-asterisk-color": theme.colors.primary[4],
+    "--input-asterisk-color": theme.colors.petroleum[4],
     // Custom Styles
-    "--surface-color": theme.colors.secondary[7],
-    "--surface-color-hover": theme.colors.secondary[6],
-    "--accent-color": theme.colors.primary[4],
-    "--accent-color-hover": theme.colors.primary[5],
+    "--surface-color": theme.colors.petroleum[6],
+    "--surface-color-hover": theme.colors.petroleum[8],
+    "--accent-color": theme.colors.petroleum[6],
     "--muted-color": theme.colors.gray[2],
     "--muted-color-hover": theme.colors.gray[3],
     "--hover-bg": theme.colors.gray[1],
     "--modified-bg": theme.colors.gray[0],
-    "--active-bg": theme.colors.secondary[0],
+    "--active-bg": theme.colors.petroleum[0],
     "--disabled-color": theme.colors.gray[5],
     "--disabled-bg-color": theme.colors.gray[1],
-    "--outline-color": theme.colors.secondary[5],
-    "--error-color": theme.colors.red[8],
+    "--outline-color": theme.colors.petroleum[6],
+    "--error-color": theme.colors.red[9],
     "--success-color": theme.colors.green[8],
     "--border-color": theme.colors.gray[3],
     "--description-color": theme.colors.gray[7],
   },
   dark: {
+    // Mantine's darken() cannot parse our OKLCH ramps. Use existing theme shades
+    // directly for light variants instead of letting every tint become black.
+    ...Object.fromEntries(
+      Object.keys(colors).flatMap((color) => [
+        [`--mantine-color-${color}-light`, `var(--mantine-color-${color}-8)`],
+        [`--mantine-color-${color}-light-hover`, `var(--mantine-color-${color}-7)`],
+        [`--mantine-color-${color}-outline-hover`, `var(--mantine-color-${color}-9)`],
+      ]),
+    ),
     // Mantine Styles
     "--mantine-color-text": "#fff",
+    "--mantine-color-dimmed": theme.colors.dark[1],
+    "--mantine-color-placeholder": theme.colors.dark[1],
     "--mantine-color-body": theme.colors.dark[8],
+    "--accent-text-color": theme.colors.petroleum[2],
+    "--mantine-color-blue-filled": theme.colors.blue[6],
+    "--mantine-color-blue-filled-hover": theme.colors.blue[8],
+    "--mantine-color-blue-contrast": theme.white,
+    "--mantine-color-petroleum-filled": theme.colors.petroleum[6],
+    "--mantine-color-petroleum-contrast": theme.white,
+    "--mantine-color-anchor": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-text": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-light-color": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-outline": theme.colors.petroleum[2],
+    "--mantine-color-petroleum-filled-hover": theme.colors.petroleum[8],
     "--mantine-color-error": theme.colors.red[6],
-    "--mantine-color-success": theme.colors.green[6],
-    "--input-asterisk-color": theme.colors.primary[6],
+    "--mantine-color-success": theme.colors.green[4],
+    "--input-asterisk-color": theme.colors.petroleum[6],
     // Custom Styles
-    "--surface-color": theme.colors.secondary[5],
-    "--surface-color-hover": theme.colors.secondary[6],
-    "--accent-color": theme.colors.primary[6],
-    "--accent-color-hover": theme.colors.primary[6],
+    "--surface-color": theme.colors.petroleum[6],
+    "--surface-color-hover": theme.colors.petroleum[8],
+    "--accent-color": theme.colors.petroleum[6],
     "--muted-color": theme.colors.dark[6],
     "--muted-color-hover": theme.colors.dark[5],
     "--hover-bg": theme.colors.dark[6],
     "--modified-bg": theme.colors.dark[5],
-    "--active-bg": theme.colors.dark[9],
+    "--active-bg": theme.colors.petroleum[9],
     "--disabled-color": theme.colors.gray[6],
     "--disabled-bg-color": theme.colors.dark[6],
-    "--outline-color": theme.colors.secondary[4],
+    "--outline-color": theme.colors.petroleum[4],
     "--error-color": theme.colors.red[6],
-    "--success-color": theme.colors.green[6],
+    "--success-color": theme.colors.green[4],
     "--border-color": theme.colors.dark[4],
     "--description-color": theme.colors.gray[6],
   },
 })
 
-export const FormpipeMantineProvider: FC<{ defaultColorScheme?: MantineColorScheme; children: ReactNode }> = ({ defaultColorScheme, children }) => (
+type FormpipeMantineProviderProps = {
+  defaultColorScheme?: MantineColorScheme
+  children: ReactNode
+}
+
+/**
+ * Root theme provider for the shared component library and consuming applications.
+ * Loads library fonts/styles and registers icons; mounts one top-centre notification host.
+ * Place once near the application root so descendants share the same Mantine theme.
+ *
+ * @param defaultColorScheme - Initial colour scheme for both the initialisation script and provider. Defaults to auto.
+ * @param children - Application content receiving shared component defaults, theme tokens, and notifications.
+ */
+export const FormpipeMantineProvider: FC<FormpipeMantineProviderProps> = ({ defaultColorScheme, children }) => (
   <>
     <ColorSchemeScript defaultColorScheme={defaultColorScheme ?? "auto"} />
     <MantineProvider defaultColorScheme={defaultColorScheme ?? "auto"} theme={formpipeTheme} cssVariablesResolver={resolver}>

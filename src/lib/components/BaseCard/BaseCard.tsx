@@ -1,9 +1,11 @@
-import React, { forwardRef, ReactNode, useState } from "react"
-import { ActionIcon, BoxProps, Card, Group, Menu, Space, Text } from "@mantine/core"
+import { FC, AriaAttributes, forwardRef, ReactNode, useId } from "react"
+import { Box, BoxProps, Card, Group, Menu, Text, UnstyledButton } from "@mantine/core"
 import baseClasses from "./BaseCard.module.css"
 import cx from "clsx"
-import { Icon } from "../Icon/Icon"
+import { IconGraphic } from "../Icon/IconGraphic"
+import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { FormpipeMenuItem } from "../../../global/types"
+import { useIsMobile } from "../../hooks/useIsMobile"
 
 type ClassMap = Record<string, string | undefined>
 
@@ -27,92 +29,140 @@ export type CommonCardProps = {
 }
 
 export type BaseCardProps = CommonCardProps &
-  BoxProps & {
+  BoxProps &
+  AriaAttributes & {
     classes?: CSSModuleClasses
     children: ReactNode
+    actionsPosition?: "bottom" | "end"
+    bottomSection?: ReactNode
   }
 
+const SecondaryActions: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => {
+  const isMobile = useIsMobile()
+  return (
+    <Group
+      className={baseClasses.actions}
+      gap="xs"
+      wrap="nowrap"
+      role="group"
+      aria-label="Card actions"
+      data-card-actions=""
+      data-mobile={isMobile || undefined}
+      onClick={(event) => event.stopPropagation()}>
+      {isMobile ? (
+        <Menu shadow="md" position="bottom-end">
+          <Menu.Target>
+            <ActionIcon icon="ellipsis-vertical" aria-label="Secondary Actions" variant="subtle" size="md" />
+          </Menu.Target>
+          <Menu.Dropdown>
+            {items.map((item, index) => (
+              <Menu.Item key={index} miw={150} leftSection={<IconGraphic icon={item.icon} />} onClick={item.onClick} p="sm">
+                <Text size="sm">{item.label}</Text>
+              </Menu.Item>
+            ))}
+          </Menu.Dropdown>
+        </Menu>
+      ) : (
+        items.map((item, index) => (
+          <ActionIcon key={index} icon={item.icon} aria-label={item.label} tooltip={item.label} variant="subtle" size="md" onClick={item.onClick} />
+        ))
+      )}
+    </Group>
+  )
+}
+
 /**
- * BaseCard is designed to be extended by other card components, providing a consistent foundation.
- * It integrates various features at the base level, such as featured, disabled, modified, and a kebab menu.
- * To ensure accessibility, it uses a button element when clickable and a section element when not.
+ * Shared card foundation. The primary content is a native button when clickable;
+ * secondary action buttons are siblings below or beside it, never nested buttons.
+ * Desktop icons appear on hover or focus; mobile actions use a visible labeled menu.
+ * The forwarded ref targets the primary button (null for non-clickable cards).
+ * Additional BoxProps and ARIA attributes are passed to the section; accessible naming
+ * attributes also label the primary button. Secondary actions do not trigger onClick.
  *
- * @param onClick Optional. The function to call when the card is clicked. If not provided, the card will not be clickable. Also changes the card to use a button element for accessibility.
- * @param featured Optional. If true, the card will be styled as a featured (purple) card.
- * @param disabled Optional. If true, the card will be styled as disabled and will not be clickable.
- * @param modified Optional. If true, the card will be styled to indicate it has been modified.
- * @param secondaryActions - The actions that go in the kebab menu.
- * @param classes - Custom CSS classes to override default styles.
- * @param children - The content of the card.
- * @param rest - Other BoxProps to pass to the Card component.
+ * @param onClick - Primary card action. Omit for a display-only card; disabled cards never invoke it.
+ * @param featured - Use the featured appearance and hide secondary actions. Defaults to false.
+ * @param disabled - Disable the primary action, hide secondary actions, and use disabled styling. Defaults to false.
+ * @param modified - Apply modified styling independently of selection. Defaults to false.
+ * @param active - Apply active/selected styling. Defaults to false.
+ * @param secondaryActions - Labeled icon actions shown on desktop hover/focus, or in a mobile menu; hidden when disabled or featured.
+ * @param classes - Additional Mantine style classes merged with the base card classes.
+ * @param children - Main content; keep interactive controls outside the primary button when onClick is provided.
+ * @param actionsPosition - Place actions below the content or beside it at the inline end.
+ * @param bottomSection - Secondary content, below the main content when actionsPosition is end.
  *
  * @see BaseActionCard
  * @see UserCard
  */
 export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
-  ({ onClick, featured = false, disabled = false, modified = false, active = false, classes, children, secondaryActions, ...rest }, ref) => {
+  (
+    {
+      onClick,
+      featured = false,
+      disabled = false,
+      modified = false,
+      active = false,
+      classes,
+      children,
+      bottomSection,
+      secondaryActions,
+      actionsPosition = "bottom",
+      ...rest
+    },
+    ref,
+  ) => {
     const clickable = !!onClick && !disabled
-    const [opened, setOpened] = useState(false)
+    const showActions = !disabled && !featured && !!secondaryActions?.length
+    const contentId = useId()
+    const footerId = useId()
+    const actionsAtEnd = actionsPosition === "end"
+    const hasFooter = !actionsAtEnd && (bottomSection != null || showActions)
+    const secondaryContent = bottomSection != null && (
+      <div id={footerId} className={baseClasses.footerContent}>
+        {bottomSection}
+      </div>
+    )
+    const content = (
+      <>
+        {children}
+        {actionsAtEnd && secondaryContent}
+      </>
+    )
 
     return (
       <Card
-        ref={ref}
-        // only set type when it's actually a button
-        component={clickable ? "button" : "section"}
-        type={clickable ? "button" : undefined}
-        role={clickable ? "button" : undefined}
+        component="section"
         mod={{ clickable, modified, active, featured, disabled }}
+        data-actions-position={actionsPosition}
         classNames={mergeClassMaps(baseClasses, classes || {})}
         onClick={!disabled ? onClick : undefined}
         {...rest}>
-        {children}
-        {/* Kebab Menu */}
-        {!(disabled || featured) && secondaryActions && (
-          <Menu shadow="md" position={"bottom-start"} opened={opened} onChange={setOpened}>
-            <Menu.Target>
-              <ActionIcon
-                aria-label={"Secondary Actions"}
-                variant={"default"}
-                component={"div"}
-                className={baseClasses.hoverIcon}
-                tabIndex={0}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  setOpened(!opened)
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") {
-                    event.preventDefault()
-                    event.stopPropagation()
-                    setOpened(!opened)
-                  }
-                }}>
-                <Icon name={"ellipsis-vertical"} />
-              </ActionIcon>
-            </Menu.Target>
-            <Menu.Dropdown>
-              {secondaryActions.map((item, index) => (
-                <Menu.Item
-                  miw={150}
-                  key={index}
-                  leftSection={
-                    <Group w={24} align={"center"} justify={"center"}>
-                      {item.icon ? <Icon name={item.icon} /> : <Space w={12} />}
-                    </Group>
-                  }
-                  onClick={(event) => {
-                    event.stopPropagation()
-                    item.onClick()
-                  }}
-                  p={"sm"}>
-                  <Text size={"sm"} px={"sm"}>
-                    {item.label}
-                  </Text>
-                </Menu.Item>
-              ))}
-            </Menu.Dropdown>
-          </Menu>
+        {clickable ? (
+          <UnstyledButton
+            ref={ref}
+            type="button"
+            className={baseClasses.content}
+            data-card-primary-action=""
+            aria-label={rest["aria-label"]}
+            aria-labelledby={
+              rest["aria-labelledby"] ?? (rest["aria-label"] ? undefined : `${contentId}${!actionsAtEnd && bottomSection != null ? ` ${footerId}` : ""}`)
+            }
+            aria-describedby={rest["aria-describedby"]}>
+            <Box id={contentId} className={baseClasses.body}>
+              {content}
+            </Box>
+          </UnstyledButton>
+        ) : (
+          <Box className={baseClasses.content}>
+            <Box className={baseClasses.body}>{content}</Box>
+          </Box>
         )}
+        {hasFooter && (
+          <div className={baseClasses.footer}>
+            {secondaryContent}
+            {showActions && <SecondaryActions items={secondaryActions} />}
+          </div>
+        )}
+        {actionsAtEnd && showActions && <SecondaryActions items={secondaryActions} />}
       </Card>
     )
   },

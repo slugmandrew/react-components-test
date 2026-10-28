@@ -11,9 +11,20 @@ vi.mock("../../src/lib/hooks/useIsMobile", () => ({
 
 describe("Page", () => {
   beforeEach(() => {
+    // jsdom has no layout observer; browser stories exercise sticky positioning.
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        unobserve() {}
+        disconnect() {}
+      },
+    )
     mobile = false
     useGlobalStore.setState(useGlobalStore.getInitialState(), true)
   })
+
+  afterEach(() => vi.unstubAllGlobals())
 
   it("sets an app-specific document title and lays out both panels", () => {
     useGlobalStore.getState().setCurrentAppName("Process Studio")

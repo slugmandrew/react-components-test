@@ -26,6 +26,8 @@
       "require": "./dist/lib/testing.cjs.js"
     },
     "./style.css": "./dist/lib/components/FormpipeMantineProvider/FormpipeMantineProvider.css",
+    "./ActionIcon.css": "./dist/lib/components/ActionIcon/ActionIcon.css",
+    "./PageHeader.css": "./dist/lib/components/PageHeader/PageHeader.css",
     "./ActionCard.css": "./dist/lib/components/ActionCard/ActionCard.css",
     "./AppSwitcher.css": "./dist/lib/components/AppSwitcher/AppSwitcher.css",
     "./BaseActionCard.css": "./dist/lib/components/BaseActionCard/BaseActionCard.css",
@@ -34,12 +36,14 @@
     "./Button.css": "./dist/lib/components/Button/Button.css",
     "./CheckboxCard.css": "./dist/lib/components/CheckboxCard/CheckboxCard.css",
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",
+    "./DocumentViewer.css": "./styles/DocumentViewer.css",
     "./ExpandablePanel.css": "./dist/lib/components/ExpandablePanel/ExpandablePanel.css",
     "./InfoCard.css": "./dist/lib/components/InfoCard/InfoCard.css",
     "./ListCard.css": "./dist/lib/components/ListCard/ListCard.css",
     "./NotificationDrawer.css": "./dist/lib/components/NotificationDrawer/NotificationDrawer.css",
     "./Page.css": "./dist/lib/components/Page/Page.css",
     "./Table.css": "./dist/lib/components/Table/Table.css",
+    "./SelectionActionBar.css": "./dist/lib/components/SelectionActionBar/SelectionActionBar.css",
     "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
     "./SideDrawer.css": "./dist/lib/components/SideDrawer/SideDrawer.css",
     "./SideDrawerTabbed.css": "./dist/lib/components/SideDrawerTabbed/SideDrawerTabbed.css",
@@ -49,13 +53,14 @@
     "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css"
   },
   "files": [
+    "styles",
     "dist",
     "src"
   ],
   "scripts": {
     "start": "vite dev",
     "typecheck": "tsc -p tsconfig.typecheck.json && tsc -p tests/tsconfig.json",
-    "build": "yarn typecheck && vite build",
+    "build": "yarn typecheck && vite build && node build/scripts/assertDocumentViewerBuild.cjs",
     "test": "yarn test:coverage-site && vitest run",
     "test:coverage-site": "node --test build/scripts/*.test.cjs",
     "test:unit": "vitest run --project=unit",
@@ -83,8 +88,12 @@
     "@mantine/notifications": "9.4.0",
     "@tanstack/react-table": "8.19.3",
     "dayjs": "1.11.12",
+    "dompurify": "3.2.6",
+    "pdfjs-dist": "5.4.296",
     "react": "19.2.7",
     "react-dom": "19.2.7",
+    "react-pdf": "10.4.1",
+    "react-zoom-pan-pinch": "3.6.1",
     "zustand": "5.0.14"
   },
   "peerDependencies": {

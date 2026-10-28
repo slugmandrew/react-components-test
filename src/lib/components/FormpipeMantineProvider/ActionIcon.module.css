@@ -1,6 +1,8 @@
+@import "../../../global/buttons.module.css";
+
 .root {
   composes: animate from "../../../global/animation.module.css";
-  composes: filled from "../../../global/buttons.module.css";
-  composes: outline from "../../../global/buttons.module.css";
-  composes: subtle from "../../../global/buttons.module.css";
+  /* @import inlines these classes before CSS Modules resolves them. */
+  /*noinspection CssUnresolvedClassInComposesRule */
+  composes: filled outline subtle;
 }

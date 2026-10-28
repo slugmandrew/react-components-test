@@ -97,8 +97,9 @@ This repo deliberately keeps components and their testing helpers close together
 Consumers typically install the package and wrap their app in `FormpipeMantineProvider`:
 
 ```tsx
-import { Button, FormpipeMantineProvider } from "@formpipe/react-components";
 import "@formpipe/react-components/style.css";
+import "@formpipe/react-components/Button.css";
+import { Button, FormpipeMantineProvider } from "@formpipe/react-components";
 
 export function App() {
   return (
@@ -107,6 +108,173 @@ export function App() {
     </FormpipeMantineProvider>
   );
 }
+```
+
+### Document previews
+
+`DocumentViewer` measures its container; give it a bounded height. PDFs use a continuous
+scrolling list and render canvases/text layers only near the viewport. The toolbar tracks
+the visible page and provides previous/next page, zoom, and fit-to-window controls.
+
+```tsx
+import { DocumentViewer } from "@formpipe/react-components";
+import "@formpipe/react-components/DocumentViewer.css";
+
+<div style={{ height: 600 }}>
+  <DocumentViewer
+    data={pdfBlob}
+    contentType="application/pdf"
+    highlightTerms={["pension", "payment"]}
+    highlightOperator="EXACT_PHRASE"
+  />
+</div>;
+```
+
+Search highlighting is optional. `ALL_WORDS` (the default) and `ANY_WORD` highlight each
+matching whole word; `EXACT_PHRASE` preserves word order and repetitions, including
+phrases across PDF text items or page boundaries. Matches are case-insensitive and
+Unicode-normalized. The navigator counts occurrences, focuses each match, and lets users
+hide highlighting while retaining selectable text. Match counting scans text sequentially
+without rendering every page and stops when the document or query changes.
+
+These highlights are a visual aid: PDF text extraction can differ from server indexing,
+and words split within a PDF text-item boundary are not reassembled. Image-only scanned
+PDFs need an existing text layer for selection and highlighting; the viewer does not run OCR.
+
+### Sticky page headers
+
+`Page` owns its vertical scroll area and keeps `PageHeader` below the app bar.
+The header becomes compact after scrolling and restores its full size at the top.
+Mobile actions remain full size in a slide-up tray that hides on scroll-down and reappears on scroll-up or at the top; only the header text and spacing compact.
+The tray hides while navigation or a drawer is open and reserves space so it cannot cover the final page content. Side panels scroll independently.
+
+Load the provider stylesheet first, then component styles when consuming the built package:
+
+```tsx
+import "@formpipe/react-components/style.css";
+import "@formpipe/react-components/Page.css";
+import "@formpipe/react-components/PageHeader.css";
+import "@formpipe/react-components/Title.css";
+import "@formpipe/react-components/Button.css";
+import "@formpipe/react-components/ActionIcon.css";
+```
+
+`Button`, `ActionIcon`, and `Title` inherit compact sizing without being cloned or remounted.
+Custom controls can read `--page-header-button-height`, `--page-header-button-padding`,
+`--page-header-button-font-size`, and `--page-header-action-icon-size`, with their own normal-size fallbacks.
+Search inputs, selects, and Dropdown targets use `--page-header-input-height` and
+`--page-header-input-font-size` to compact with the buttons. Mobile controls retain their normal sizes.
+The desktop header stays on one row, truncating the title to make room for controls.
+Other custom controls keep their existing sizing unless they consume these properties.
+
+Standalone `PageHeader` also supports window scrolling. In a custom scroll container,
+set `--page-header-sticky-top` on the container to the required offset (usually `0px`).
+Sticky positioning requires the header's containing block to span the scrolling content.
+Very short pages retain the expanded header to avoid scrollbar flicker.
+
+### Sticky page tabs
+
+Use `<Tabs.List data-sticky>` to keep page-level navigation below the page header.
+`Page` supplies `--page-sticky-offset` from the header's measured height, including
+during its compact transition. Without a Page, the offset defaults to `0px` and
+can be supplied by the surrounding layout.
+
+Keep the tab list and panels together inside Page content, and let Page own vertical
+scrolling instead of wrapping each panel in a ScrollArea. Tabs remain in normal flow
+until they reach the header, then stick for the height of their containing Tabs.
+Omit `data-sticky` for ordinary tabs in cards, dialogs, or other local sections.
+
+The compact header casts a bottom shadow. Inside `Page`, that shadow transfers to
+sticky tabs only while they are pinned below the header, avoiding a double shadow.
+It returns to the header when the tab section leaves the sticky area. At the top
+of the page neither section casts a shadow; no additional consumer props are needed.
+
+See AppLayout's **With Sticky Tabs**, **With Sticky Tabs Mobile**, and
+**With Delayed Sticky Tabs** stories.
+
+### Selection actions
+
+Use `SelectionActionBar` in `PageHeader.titleSection` for the current selection.
+The bar disappears when `selectedCount` is zero. The app owns the selection state,
+action callbacks, permissions, and any confirmation dialogs.
+
+```tsx
+import "@formpipe/react-components/SelectionActionBar.css";
+
+<Page
+  header={{
+    title: "Document Search",
+    highlight: "Document",
+    titleSection: selectedCount > 0 ? (
+      <SelectionActionBar
+        selectedCount={selectedCount}
+        selectionLabel={`${selectedCount} documents selected`}
+        onClear={clearSelection}
+        actions={actions}
+      />
+    ) : undefined,
+    rightSection: [<Button key="save" onClick={saveSearch}>Save search</Button>],
+  }}
+>
+  {content}
+</Page>
+```
+
+`titleSection` replaces the title and left section. Right-hand actions, secondary
+actions, and the mobile action tray remain available. The title remains available
+to screen readers; the description is unchanged. Pass `undefined` or `null` to
+restore the normal header. The bar stays at the title's usual left edge as the
+header shrinks. Only vertical padding changes in the bar: text, icons, gaps, and
+horizontal positions stay the same, so scrolling does not change which labels fit.
+
+All action labels appear when they fit in the available width. Otherwise every
+action switches to an icon with a tooltip; labels return when space increases.
+If even the icons cannot fit, remaining actions move into a labeled overflow menu.
+Mobile always uses icons with 44px touch targets and horizontal scrolling instead
+of an overflow menu. Its selection count is available to screen readers only.
+Sizing is automatic, including alongside page controls or side panels; no display
+mode needs configuring. The bar itself has no fixed or sticky positioning.
+
+Each action requires a stable `id`, `label`, `icon`, and `onClick`. Icons can be
+names or `IconProps[]` stacks. Optional `disabled`, `disabledReason`, and
+`destructive` props control availability and overflow-menu presentation.
+Override `selectionLabel`, `clearLabel`, `moreLabel`, and `ariaLabel` for localized text.
+See **Formpipe / SelectionActionBar** for desktop, mobile, resizing, and header stories.
+
+### Card secondary actions
+
+Each `FormpipeMenuItem` now requires an `icon`, including PageHeader actions.
+Cards reveal tooltip-equipped icon buttons on desktop hover or keyboard focus,
+with their space always reserved. Touch devices keep actions visible, and mobile
+retains the labeled menu. ActionCard and ListCard share the existing
+bottom row with clipped secondary text, preserving their fixed heights.
+Custom BaseCard compositions can use `bottomSection` for this shared row.
+
+The card root is a section; its primary action is a separate native button so
+secondary buttons are never nested inside it. A BaseCard ref targets that primary
+button (null without a primary action). Tests should select the primary button by
+its accessible name or use `BaseCardObj.PrimaryAction`; `triggerSecondaryAction`
+handles both desktop icons and the mobile menu.
+
+`ActionIconStack` has been removed. Use `ActionIcon` instead, rename the `icons`
+prop to `icon`, and rename each layer's `icon` field to `name`. The non-button
+`IconStack` component remains available.
+
+An action's `icon` accepts either an icon name or an `IconProps[]` stack, drawn
+in array order. The same shape works in `ActionIcon`, card actions, and PageHeader
+menus. Keep the accessible name on the button or menu item:
+
+```tsx
+const createSearch: FormpipeMenuItem = {
+  label: "Create search",
+  icon: [
+    { name: "magnifying-glass", transform: { size: 14, x: -2, y: 2 } },
+    { name: "circle-plus", transform: { size: 8, x: 5, y: -5 } },
+  ],
+  onClick: openCreateSearch,
+};
+
+<ActionIcon icon={createSearch.icon} aria-label={createSearch.label} onClick={createSearch.onClick} />;
 ```
 
 ### Icons

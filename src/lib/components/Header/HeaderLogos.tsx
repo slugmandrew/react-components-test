@@ -38,7 +38,7 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ customConfig, title }) => {
   return (
     <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }}>
       {showCustomerLogo && customConfig ? (
-        <Image p={"sm"} src={activeLogoSrc} h={50} w={"auto"} fit={"contain"} alt={customConfig.logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
+        <Image p={"sm"} src={activeLogoSrc} h={40} w={"auto"} fit={"contain"} alt={customConfig.logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
       ) : (
         <>
           <Image p={"sm"} src={isLightMode ? LasernetLogoLightMode : LasernetLogoDarkMode} h={50} w={"auto"} fit={"contain"} alt="Lasernet logo" />

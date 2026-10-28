@@ -27,9 +27,7 @@ export class UserCardObj extends BaseCardObj {
    * @param text The text to search for within the user cards
    */
   static async findAllWithText(page: Page, text: string) {
-    const enabledCards = page.getByRole("button").filter({ hasText: text })
-    const disabledCards = page.getByRole("region").filter({ hasText: text })
-    const allCards = enabledCards.or(disabledCards)
+    const allCards = page.getByTestId(/^UserCard-/).filter({ hasText: text })
     const count = await allCards.count()
     const userCards: UserCardObj[] = []
     for (let i = 0; i < count; i++) {

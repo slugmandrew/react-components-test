@@ -1,7 +1,7 @@
 export const Routes = {
   Home: "/",
   PlaywrightShowcase: {
-    Main: "playwright-showcase/",
+    Main: "/playwright-showcase",
     // Cards
     ActionCard: "/playwright-showcase/action-card",
     UserCard: "/playwright-showcase/user-card",

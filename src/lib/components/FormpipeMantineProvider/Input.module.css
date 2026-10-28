@@ -1,33 +1,48 @@
 .wrapper {
-    width: 100%;
-    @media (min-width: $mantine-breakpoint-sm) {
-        max-width: 34rem;
-    }
+  /* Use PageHeader's compact height for the field and its icon spacing. */
+  --input-size: var(--page-header-input-height, var(--input-height));
+  --input-line-height: calc(var(--page-header-input-height, var(--input-height)) - calc(0.125rem * var(--mantine-scale)));
+  --input-padding: calc(var(--page-header-input-height, var(--input-height)) / 3);
+  --input-left-section-size: var(
+    --input-left-section-width,
+    calc(var(--page-header-input-height, var(--input-height)) - calc(0.125rem * var(--mantine-scale)))
+  );
+  --input-right-section-size: var(
+    --input-right-section-width,
+    calc(var(--page-header-input-height, var(--input-height)) - calc(0.125rem * var(--mantine-scale)))
+  );
 
-    :global(.mantine-Modal-body) &,
-    :global(.side-drawer-body) &,
-    :global(.side-panel-body) & {
-        max-width: none;
-    }
+  width: 100%;
+  @media (min-width: $mantine-breakpoint-sm) {
+    max-width: 34rem;
+  }
+
+  :global(.mantine-Modal-body) &,
+  :global(.side-drawer-body) &,
+  :global(.side-panel-body) & {
+    max-width: none;
+  }
 }
 
 .input {
-    composes: animate from "../../../global/animation.module.css";
+  composes: animate from "../../../global/animation.module.css";
+  min-height: var(--page-header-input-height, var(--input-height));
+  font-size: var(--page-header-input-font-size, var(--_input-fz, var(--input-fz, var(--mantine-font-size-md))));
 
-    /* Bits for time picker only */
+  /* Bits for time picker only */
 
-    &::-webkit-datetime-edit-hour-field,
-    &::-webkit-datetime-edit-minute-field,
-    &::-webkit-datetime-edit-second-field,
-    &::-webkit-datetime-edit-ampm-field {
-        &:focus {
-            color: var(--mantine-color-white);
-        }
+  &::-webkit-datetime-edit-hour-field,
+  &::-webkit-datetime-edit-minute-field,
+  &::-webkit-datetime-edit-second-field,
+  &::-webkit-datetime-edit-ampm-field {
+    &:focus {
+      color: var(--mantine-color-white);
     }
+  }
 
-    composes: outline from "../../../global/forms.module.css";
+  composes: outline from "../../../global/forms.module.css";
 }
 
 .section {
-    color: light-dark(var(--mantine-color-black), var(--mantine-color-gray-5));
+  color: light-dark(var(--mantine-color-black), var(--mantine-color-gray-5));
 }

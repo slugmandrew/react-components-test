@@ -1,5 +1,6 @@
 import { icons } from "./icons"
 import { Dispatch, ReactNode, SetStateAction } from "react"
+import { IconProps } from "../lib/components/Icon/Icon"
 
 /**
  * General-purpose types that serve as a custom API for all Formpipe components.
@@ -53,7 +54,7 @@ export type FormpipeLength = FormpipeRem | FormpipePercentage | FormpipePixel | 
  * and does not allow hex codes, etc.
  */
 
-export type FormpipeColor = "primary" | "secondary" | "navy" | "blue" | "teal" | "green" | "yellow" | "orange" | "red" | "pink" | "gray" | "dark"
+export type FormpipeColor = "petroleum" | "blue" | "teal" | "green" | "yellow" | "orange" | "red" | "pink" | "gray" | "dark" | "brown"
 
 /**
  * FormpipeVariant is a simple representation of a variant.
@@ -131,7 +132,8 @@ export type SideDrawerLocation = "top" | "left" | "right"
  * FormpipeMenuItem represents an item in a menu, with an icon, label, and onClick action.
  */
 export type FormpipeMenuItem = {
-  icon?: FormpipeIcon
+  /** Required artwork for an inline action or menu item; supports stacked layers. */
+  icon: FormpipeIcon | IconProps[]
   label: string
   onClick: () => void
 }

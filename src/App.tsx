@@ -1,8 +1,11 @@
+import { FC } from "react"
 import { Link, LinkProps, useLocation } from "wouter"
 import { AppLayout, AppSwitcher, ColorSchemeToggle, FormpipeSidebarItem, Header, NotificationDrawer, Sidebar } from "./lib/main"
 import { AccountDrawer } from "./pages/AccountDrawer"
 import { Routes } from "./routes"
 import { Router } from "./Router"
+import logoLightMode from "./assets/Lasernet-Archive-Logo-Primary-Dark.svg"
+import logoDarkMode from "./assets/Lasernet-Archive-Logo-Off-White.svg"
 
 /**
  * Mini app routes
@@ -22,53 +25,65 @@ const sidebarItems: FormpipeSidebarItem[] = [
       {
         label: "ActionCard",
         path: `${Routes.PlaywrightShowcase.ActionCard}`,
+        icon: "key",
       },
       {
         label: "UserCard",
         path: `${Routes.PlaywrightShowcase.UserCard}`,
+        icon: "key",
       },
       // Panels
       {
         label: "Modal",
         path: `${Routes.PlaywrightShowcase.Modal}`,
+        icon: "key",
       },
       {
         label: "SideDrawer",
         path: `${Routes.PlaywrightShowcase.SideDrawer}`,
+        icon: "key",
       },
       {
         label: "SideDrawerTabbed",
         path: `${Routes.PlaywrightShowcase.SideDrawerTabbed}`,
+        icon: "key",
       },
       {
         label: "SidePanel",
         path: `${Routes.PlaywrightShowcase.SidePanel}`,
+        icon: "key",
       },
       // Inputs
       {
         label: "DatePicker",
         path: `${Routes.PlaywrightShowcase.DatePicker}`,
+        icon: "key",
       },
       {
         label: "Input",
         path: `${Routes.PlaywrightShowcase.Input}`,
+        icon: "key",
       },
       {
         label: "Select",
         path: `${Routes.PlaywrightShowcase.Select}`,
+        icon: "key",
       },
       {
         label: "MultiSelect",
         path: `${Routes.PlaywrightShowcase.MultiSelect}`,
+        icon: "key",
       },
       {
         label: "SegmentedControl",
         path: `${Routes.PlaywrightShowcase.SegmentedControl}`,
+        icon: "key",
       },
       // Table
       {
         label: "Table",
         path: `${Routes.PlaywrightShowcase.Table}`,
+        icon: "key",
       },
     ],
   },
@@ -82,7 +97,7 @@ const sidebarItems: FormpipeSidebarItem[] = [
 /**
  * This mini app is useful for showcasing / testing components that require more than just storybook.
  */
-function App() {
+const App: FC = () => {
   const [location] = useLocation()
   return (
     <AppLayout
@@ -91,7 +106,11 @@ function App() {
           LinkComponent={Link}
           linkPropName={"href"}
           logoLinkPath={Routes.Home}
-          title={"Shared Components"}
+          customConfig={{
+            logoLightModeSrc: logoLightMode,
+            logoDarkModeSrc: logoDarkMode,
+            logoAlt: "Lasernet Archive home",
+          }}
           rightSection={[<ColorSchemeToggle />, <NotificationDrawer />, <AppSwitcher />, <AccountDrawer />]}
         />
       }

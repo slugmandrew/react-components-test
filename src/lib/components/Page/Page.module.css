@@ -1,23 +1,39 @@
 .layout {
-    display: flex;
-    align-items: stretch;
-    width: 100%;
-    height: calc(100dvh - 65px);
-    min-height: calc(100dvh - 65px);
-    overflow-x: auto;
-
-    @media (max-width: 768px) {
-        height: calc(100dvh - 45px);
-        min-height: calc(100dvh - 45px);
-    }
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: calc(100dvh - var(--app-shell-header-offset, 0px) - var(--app-shell-footer-offset, 0px));
+  overflow-x: auto;
 }
 
 .main {
-    flex: 1 1 auto;
-    min-width: min(100%, 360px);
-    padding: var(--mantine-spacing-lg);
+  --page-header-sticky-top: 0px;
+
+  &:has(> [data-page-header][data-compact]) {
+    --page-sticky-tab-font-size: 1rem;
+  }
+
+  &:has([role="tablist"][data-sticky][data-page-tabs-stuck]) {
+    --page-header-shadow: none;
+  }
+
+  flex: 1 1 auto;
+  min-width: min(100%, 360px);
+  min-height: 0;
+  overflow-y: auto;
+  overflow-anchor: none;
 }
 
 .content {
-    min-width: 0;
+  flex: 0 0 auto;
+  min-width: 0;
+  --page-content-padding-inline: var(--mantine-spacing-lg);
+  padding-inline: var(--page-content-padding-inline);
+  padding-bottom: var(--mantine-spacing-lg);
+}
+
+.simple {
+  flex: 1 1 auto;
+  min-width: min(100%, 360px);
+  padding: var(--mantine-spacing-lg);
 }

@@ -1,4 +1,4 @@
-table {
+.table {
   --light: var(--mantine-color-gray-0);
   --lighter: var(--mantine-color-gray-1);
   --lightest: var(--mantine-color-gray-0);
@@ -7,7 +7,46 @@ table {
   --darker: var(--mantine-color-dark-8);
   --darkest: var(--mantine-color-dark-9);
 
+  --table-cell-border: calc(0.0625rem * var(--mantine-scale)) solid var(--table-border-color);
+
   position: relative;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 0;
+
+  /* Collapsed row borders do not move with sticky cells. Give each cell its own
+     bottom/end border, drawing each grid line once, including the outside edges. */
+  .th,
+  .td {
+    border: 0;
+    border-inline-end: var(--table-cell-border);
+    border-bottom: var(--table-cell-border);
+
+    &:first-child {
+      border-inline-start: var(--table-cell-border);
+    }
+  }
+
+  .thead > tr:first-child > .th {
+    border-top: var(--table-cell-border);
+  }
+
+  .tr {
+    border-bottom: 0;
+  }
+
+  /* Mantine redraws collapsed sticky-header borders with shadows/pseudo-elements.
+     Real cell borders replace those; the inline pinned-column shadow still applies. */
+  .thead[data-sticky] {
+    &::before,
+    .th::before {
+      content: none;
+    }
+
+    .th {
+      box-shadow: none;
+    }
+  }
 }
 
 /* Set the text of the header and the rows */
@@ -20,13 +59,6 @@ table {
 .th {
   position: relative;
   background-color: light-dark(var(--lighter), var(--darker));
-
-  div,
-  div div {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 .tr {
@@ -38,17 +70,24 @@ table {
     background-color: light-dark(var(--lightest), var(--darker));
   }
 
-  &[data-selected="true"] {
-    background-color: light-dark(var(--lighter), var(--dark));
+  &[data-selected="true"] > td {
+    background-color: light-dark(var(--mantine-color-petroleum-0), var(--dark));
   }
 
+  white-space: nowrap;
+}
+
+/* Truncate the table's content wrapper without clipping descendants inside controls. */
+.cellContent {
+  min-width: 0;
   overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 
-  div {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+  /* Selection controls need room to paint borders and focus rings at fractional
+     positions after scrolling or a change in the surrounding layout. */
+  &[data-selection] {
+    overflow: visible;
   }
 }
 

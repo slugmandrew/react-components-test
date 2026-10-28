@@ -1,0 +1,172 @@
+.floatingButtonPanel {
+  background-color: var(--mantine-color-body);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  bottom: 0;
+  left: 50%;
+  opacity: 0.95;
+  overflow: hidden;
+  position: sticky;
+  transform: translateX(-50%);
+  transition: opacity 200ms ease-in-out;
+  width: max-content;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.viewer {
+  height: 100%;
+  width: 100%;
+}
+
+.centralText {
+  align-items: center;
+  display: flex;
+  font-size: 12px;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 120px;
+}
+
+.centralButton {
+  align-items: center;
+  display: flex;
+  font-size: 12px;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 120px;
+
+  &:hover {
+    background-color: var(--hover-bg);
+  }
+}
+
+.imageViewer {
+  height: 100%;
+  min-height: 300px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.transformWrapper {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.transformContent {
+  align-items: center;
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  width: 100%;
+}
+
+.image {
+  display: block;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+}
+
+.markupFrame {
+  border: 0;
+  height: 100%;
+  min-height: 300px;
+  width: 100%;
+}
+
+.xmlPreview {
+  background: var(--mantine-color-body);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0;
+  max-height: 100%;
+  overflow: auto;
+  padding: var(--mantine-spacing-md);
+  white-space: pre-wrap;
+  width: 100%;
+  word-break: break-word;
+}
+
+.pdfControls {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  justify-content: center;
+  background-color: var(--mantine-color-body);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 4px;
+  margin-bottom: 8px;
+}
+
+.highlightedPage :global(.react-pdf__Page__textContent) mark {
+  color: transparent;
+  background-color: rgba(255, 210, 0, 0.45);
+  padding: 0;
+  border-radius: 2px;
+  scroll-margin: 80px;
+}
+
+/* The match the user has navigated to stands out from the other highlights. */
+.highlightedPage :global(.react-pdf__Page__textContent) mark.activeMatch {
+  background-color: rgba(255, 140, 0, 0.75);
+  box-shadow: 0 0 0 2px rgba(255, 140, 0, 0.75);
+}
+
+.pdfViewport {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  position: relative;
+
+  & > :global(.react-pdf__Document) {
+    width: max-content;
+    margin-inline: auto;
+  }
+}
+
+.pdfViewer,
+.pdfLayout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pdfPageSlot {
+  position: relative;
+  margin-bottom: 16px;
+  background: white;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+}
+
+.pdfPagePlaceholder {
+  display: block;
+  padding: 16px;
+  color: #555;
+}
+
+.pdfLoading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--mantine-color-body);
+}
+
+.pdfViewport[aria-busy="true"] {
+  overflow: hidden;
+}

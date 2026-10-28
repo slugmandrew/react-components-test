@@ -1,106 +1,182 @@
+/* Shared with the portaled menu so every navigation item uses the same colours. */
+.root,
+.panel {
+  --sidebar-bg: light-dark(var(--mantine-color-white), var(--mantine-color-dark-7));
+  --sidebar-text: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
+  --sidebar-muted: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
+  --sidebar-border: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
+  --sidebar-hover: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
+  --sidebar-active-bg: var(--active-bg);
+  --sidebar-active-text: var(--accent-text-color);
+
+  /* AppLayout reserves a 70px collapsed rail, including its 1px border. */
+  --sidebar-rail-width: 69px;
+  --sidebar-item-size: calc(var(--sidebar-rail-width) - 2 * var(--mantine-spacing-sm));
+}
+
 .root {
-  background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-7));
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  overflow: hidden;
-}
-
-.itemWrapper {
-  padding-left: 5px;
-}
-
-.item {
-  border-left-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-7));
-  border-left-style: solid;
-  border-left-width: 4px;
-  cursor: pointer;
+  --sidebar-item-padding: var(--mantine-spacing-sm);
   display: flex;
-  font-weight: 500;
-  height: 55px;
-  padding: 15px 22px 15px 15px;
+  flex-direction: column;
+  width: var(--sidebar-rail-width);
+  height: 100%;
+  min-height: 0;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
 
-  &:hover {
-    background-color: light-dark(var(--mantine-color-gray-4), var(--mantine-color-dark-4));
-    border-left-color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-dark-2));
+  &[data-expanded] {
+    width: 100%;
+  }
+}
+
+.scrollArea {
+  --scrollarea-scrollbar-size: var(--mantine-spacing-sm);
+  flex: 1;
+  min-height: 0;
+}
+
+.items,
+.children {
+  display: grid;
+  gap: var(--mantine-spacing-xs);
+}
+
+.items,
+.footer {
+  padding-block: var(--mantine-spacing-sm);
+  padding-inline: var(--sidebar-item-padding);
+}
+
+.items {
+  /* The viewport already reserves the scrollbar gutter on this side. */
+  padding-inline-end: calc(var(--sidebar-item-padding) - var(--scrollarea-scrollbar-size));
+}
+
+/* Parents, inline children, footer links and floating menu items share this rule. */
+.item {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--sidebar-item-size);
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+  border-radius: var(--mantine-radius-default);
+  color: var(--sidebar-text);
+  text-decoration: none;
+
+  &:where(:hover, :focus-visible, [data-menu-active]):not(:disabled, [data-disabled]) {
+    background-color: var(--sidebar-hover);
   }
 
-  &[data-submenuhovered="true"] {
-    background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
-    border-left-color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-dark-2));
-    &:hover {
-      background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
+  &[data-active],
+  &[data-active]:hover,
+  &[data-active]:focus {
+    color: var(--sidebar-active-text);
+    background-color: var(--sidebar-active-bg);
+  }
+
+  &[data-collapsed] {
+    aspect-ratio: 1;
+    justify-content: center;
+    padding-inline: 0;
+
+    .linkBody {
+      display: none;
+    }
+
+    .linkSection {
+      margin: 0;
     }
   }
-
-  &[data-submenuheader="true"] {
-    background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-6));
-    border-left-color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-dark-2));
-    font-weight: 700;
-    &:hover {
-      background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-    }
-  }
-
-  &[data-active="true"] {
-    background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-    border-left-color: var(--accent-color);
-    font-weight: 700;
-
-    /*& svg {*/
-    /*  color: var(--surface-color);*/
-    /*}*/
-  }
 }
 
-.subMenuItem {
-  composes: item;
-  background-color: light-dark(var(--mantine-color-gray-1), var(--mantine-color-dark-6));
-  border-left-color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-dark-2));
-  font-size: 0.9rem;
-  height: 45px;
-  padding: 8px 22px 8px 15px;
+.root[data-expanded] .item {
+  /* Match the icon's centered position inside a collapsed square. */
+  padding-inline-start: calc((var(--sidebar-item-size) - var(--mantine-font-size-md)) / 2);
+}
+
+.root[data-expanded] .linkSection[data-position="left"] {
+  margin-inline-end: calc(var(--mantine-spacing-sm) + var(--mantine-spacing-xs));
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  font-size: var(--mantine-font-size-md);
+}
+
+.initial {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: var(--mantine-font-weight-medium);
+}
+
+.toggle {
+  flex-shrink: 0;
+  color: var(--sidebar-muted);
+
   &:hover {
-    background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-  }
-  &[data-active="true"] {
-    background-color: light-dark(var(--mantine-color-gray-3), var(--mantine-color-dark-4));
-    border-left-color: var(--accent-color);
-    font-weight: 700;
+    color: var(--sidebar-text);
+    background-color: var(--sidebar-hover);
   }
 }
 
-.itemIcon {
-  color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));
-  min-width: 20px;
-}
+.chevron {
+  display: inline-flex;
+  font-size: var(--mantine-font-size-xs);
 
-.itemLabel {
-  color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));
-  margin-left: 10px;
-}
-
-.popoverItem {
-  color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 500;
-  padding: 5px 20px;
-  border-left-width: 3px;
-  border-left-style: solid;
-  border-left-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
-  &:hover {
-    background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-    border-left-color: light-dark(var(--mantine-color-gray-5), var(--mantine-color-dark-2));
-  }
-  &[data-active="true"] {
-    background-color: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-4));
-    border-left-color: var(--accent-color);
-    font-weight: 600;
+  &[data-opened] {
+    transform: rotate(90deg);
   }
 }
 
-.popoverItemIcon {
-  color: light-dark(var(--mantine-color-gray-9), var(--mantine-color-gray-1));
-  min-width: 15px;
+.children {
+  margin-block: var(--mantine-spacing-xs);
+  margin-inline-start: var(--mantine-spacing-lg);
+  padding-inline-start: var(--mantine-spacing-xs);
+  border-inline-start: 1px solid var(--sidebar-border);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  border-top: 1px solid var(--sidebar-border);
+
+  .branch {
+    width: 100%;
+  }
+}
+
+.root[data-expanded] .footer {
+  flex-direction: row;
+
+  .branch {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.toggle {
+  @media (max-width: $mantine-breakpoint-md) {
+    display: none;
+  }
+}
+
+.panel {
+  max-height: calc(100dvh - var(--mantine-spacing-lg));
+  overflow-y: auto;
+  max-width: calc(100vw - var(--sidebar-rail-width) - var(--mantine-spacing-xl));
+}
+
+/* Match PageHeader's standard Menu.Item styling, adding only route selection. */
+.menuItem {
+  &[data-active],
+  &[data-active]:hover,
+  &[data-active]:focus {
+    color: var(--sidebar-active-text);
+    background-color: var(--sidebar-active-bg);
+  }
 }

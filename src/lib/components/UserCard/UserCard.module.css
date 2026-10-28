@@ -22,3 +22,15 @@
   overflow: hidden;
   white-space: nowrap;
 }
+
+/* Keep group badges within the content area above the reserved actions row. */
+.groups {
+  width: 100%;
+  min-width: 0;
+
+  justify-content: center;
+
+  & > * {
+    flex-shrink: 0;
+  }
+}
