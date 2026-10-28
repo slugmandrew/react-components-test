@@ -76,6 +76,8 @@ export class BaseCardObj extends WrappedLocator {
   triggerSecondaryAction = async (label: string) => {
     const action = this.Actions.getByRole("button", { name: label, exact: true })
     if (await action.isVisible()) {
+      // Desktop actions only accept pointer events while the card is hovered or focused.
+      await this.root.hover()
       await action.click()
       return
     }
