@@ -28,7 +28,7 @@ export type BaseModalProps = CommonModalProps & {
  */
 export const BaseModal: FC<BaseModalProps> = ({ title, opened, onClose, children, footer, size = "md" }) => {
   return (
-    <Modal.Root opened={opened} onClose={onClose} classNames={classes} size={size} data-testid={`${title}-modal`} centered>
+    <Modal.Root opened={opened} onClose={onClose} classNames={classes} size={size} data-testid={`${title}-modal`} centered closeOnClickOutside={false}>
       <Modal.Overlay />
       <Modal.Content>
         <Modal.Header>

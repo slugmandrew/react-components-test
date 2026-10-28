@@ -16,6 +16,8 @@ export { CheckboxCard, type CheckboxCardProps } from "./components/CheckboxCard/
 export { CheckboxCardGroup } from "./components/CheckboxCardGroup/CheckboxCardGroup"
 export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeToggle"
 export { ConfirmationModal } from "./components/ConfirmationModal/ConfirmationModal"
+export { CopyableTextInput, type CopyableTextInputProps } from "./components/CopyableTextInput/CopyableTextInput"
+export { CopyablePasswordInput, type CopyablePasswordInputProps } from "./components/CopyablePasswordInput/CopyablePasswordInput"
 export { DocumentViewer, type DocumentViewerProps, type DocumentHighlightOperator } from "./components/DocumentViewer/DocumentViewer"
 export { getPdfPage, renderPageAtScale, type PdfPage } from "./components/DocumentViewer/PdfWorker"
 export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"

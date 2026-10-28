@@ -1,5 +1,5 @@
 import { FC, useId } from "react"
-import { Avatar, Badge, Group, Stack, Text, Tooltip } from "@mantine/core"
+import { Avatar, Badge, Box, Group, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
 import classes from "./UserCard.module.css"
 import { BaseCard, BaseCardProps } from "../BaseCard/BaseCard"
 import { Icon } from "../Icon/Icon"
@@ -21,7 +21,7 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
  * @param username - Required username used for the card heading and test identifier.
  * @param fullName - Optional display name, also used to derive avatar initials.
  * @param isAdmin - Show an administrator icon instead of the user icon. Defaults to false.
- * @param groups - Group labels; four or more groups collapse to two badges and a summary. Defaults to an empty array.
+ * @param groups - Group labels displayed on one row; labels that do not fit collapse into an x more summary. Defaults to an empty array.
  * @param avatarUrl - Optional avatar image URL; otherwise initials are derived from fullName or username.
  * @param isDeactivated Optional. Defaults to false. Deactivated users show a ban icon and tooltip while card interactions remain available.
  */
@@ -41,7 +41,7 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
             </Tooltip>
           </Group>
           <Group align={"flex-start"} justify={"center"}>
-            <Avatar src={avatarUrl} key={name} name={name} size={100} color="petroleum" />
+            <Avatar src={avatarUrl} key={name} name={name} size={100} color={"initials"} allowedInitialsColors={["petroleum", "blue", "brown"]} />
           </Group>
           <Stack gap={"xs"} mah={80}>
             <Stack align={"center"} gap={"sm"}>
@@ -51,28 +51,24 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
               <Text fz={"sm"} className={classes.truncate} mih={30}>
                 {fullName}
               </Text>
-              <Group gap={"xs"} align={"center"} justify={"center"} wrap="nowrap" className={classes.groups}>
-                {groups.length < 4 ? (
-                  groups.map((group) => (
-                    <Badge color="petroleum" key={group}>
-                      {group}
-                    </Badge>
-                  ))
-                ) : (
-                  <>
-                    {groups.slice(0, 2).map((group) => (
-                      <Badge color="petroleum" key={group}>
-                        {group}
-                      </Badge>
-                    ))}
-                    <Tooltip label={`${groups.slice(2).join(", ")}.`} position={"top"} withArrow multiline maw={"18rem"}>
-                      <Badge color="petroleum" key={`${username}-groups-summary`} style={{ flexShrink: 0 }}>
-                        {`${groups.slice(2).length} more`}
-                      </Badge>
-                    </Tooltip>
-                  </>
+              <OverflowList
+                data={groups}
+                maxRows={1}
+                gap="xs"
+                className={classes.groups}
+                renderItem={(group) => (
+                  <Badge color="petroleum" key={group}>
+                    {group}
+                  </Badge>
                 )}
-              </Group>
+                renderOverflow={(hiddenGroups) => (
+                  <Box display="flex">
+                    <Tooltip label={`${hiddenGroups.join(", ")}.`} position="top" withArrow multiline maw="18rem">
+                      <Badge color="petroleum">{hiddenGroups.length} more</Badge>
+                    </Tooltip>
+                  </Box>
+                )}
+              />
             </Stack>
           </Stack>
         </Stack>
