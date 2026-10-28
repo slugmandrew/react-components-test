@@ -76,7 +76,10 @@ for (const colorScheme of ["light", "dark"] as const) {
       await firstCell.hover()
       await expect(firstCell).toHaveCSS("background-color", selectedBackground)
 
-      await table.getRow(2).getColumn(2).click({ modifiers: ["Shift"] })
+      await table
+        .getRow(2)
+        .getColumn(2)
+        .click({ modifiers: ["Shift"] })
       await page.mouse.move(0, 0)
       await table.expectSelectedRowCount(3)
       for (const cell of await table.getSelectedRows().getByRole("cell").all()) {
@@ -197,7 +200,11 @@ test("TableObj works for pagination controls", async ({ tablePage }) => {
 // ====================== [ HELPERS ] ======================
 
 async function selectTextByDragging(page: Page, text: Locator): Promise<void> {
-  // Scroll away from the sticky header, then wait for the text to stop moving.
+  await page.evaluate(() => document.fonts.ready.then(() => undefined))
+  // Scrolling compacts the sticky header asynchronously, even with reduced motion.
+  await text.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }))
+  await expect(page.locator("[data-page-header]")).toHaveAttribute("data-compact")
+  // Recenter after compaction so the drag stays clear of scroll-area edges.
   await text.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }))
   await text.hover()
   const bounds = await text.evaluate((element) => {
