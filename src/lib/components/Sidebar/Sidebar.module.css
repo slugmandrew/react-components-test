@@ -166,36 +166,17 @@
 }
 
 .panel {
-  min-width: 12rem;
   max-height: calc(100dvh - var(--mantine-spacing-lg));
   overflow-y: auto;
-  box-shadow: var(--mantine-shadow-sm);
   max-width: calc(100vw - var(--sidebar-rail-width) - var(--mantine-spacing-xl));
-  padding: var(--mantine-spacing-sm);
-  background: var(--sidebar-bg);
 }
 
-/* Floating submenu rows are deliberately more compact than expanded navigation. */
-.panel .item {
-  min-height: 2rem;
-  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
-  font-size: var(--mantine-font-size-sm);
-
-  .icon {
-    font-size: var(--mantine-font-size-md);
+/* Match PageHeader's standard Menu.Item styling, adding only route selection. */
+.menuItem {
+  &[data-active],
+  &[data-active]:hover,
+  &[data-active]:focus {
+    color: var(--sidebar-active-text);
+    background-color: var(--sidebar-active-bg);
   }
-}
-
-.panel .item + .item {
-  margin-block-start: 4px;
-}
-
-.menuItemSection[data-position="left"] {
-  margin-inline-end: var(--mantine-spacing-sm);
-}
-
-.menuLabel {
-  padding: var(--mantine-spacing-sm);
-  font-size: var(--mantine-font-size-sm);
-  color: var(--sidebar-text);
 }

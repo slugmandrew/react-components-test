@@ -1,7 +1,7 @@
 "use client"
 
-import { ComponentType, FC, useEffect, useId, useRef, useState } from "react"
-import { ActionIcon, Collapse, Menu, NavLink, ScrollArea, Tooltip } from "@mantine/core"
+import { ComponentType, Dispatch, FC, SetStateAction, useCallback, useEffect, useId, useRef, useState } from "react"
+import { ActionIcon, Collapse, Group, Menu, NavLink, ScrollArea, Text, Tooltip } from "@mantine/core"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { useShallow } from "zustand/react/shallow"
@@ -41,10 +41,12 @@ type SidebarItemProps<T> = Pick<SidebarProps<T>, "activePath" | "LinkComponent" 
   item: FormpipeSidebarItem
   expanded: boolean
   onNavigate: () => void
+  activeMenuId: string | null
+  setActiveMenuId: Dispatch<SetStateAction<string | null>>
   footer?: boolean
 }
 
-function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropName, onNavigate, footer }: SidebarItemProps<T>) {
+function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropName, onNavigate, activeMenuId, setActiveMenuId, footer }: SidebarItemProps<T>) {
   const children = footer ? undefined : item.subItems
   const hasChildren = Boolean(children?.length)
   const destination = item.path ?? children?.[0]?.path
@@ -52,8 +54,13 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
   const current = matchesPath(activePath, item.path, footer)
   const childActive = children?.some((child) => matchesPath(activePath, child.path, true)) ?? false
   const [opened, setOpened] = useState(current || childActive)
-  const [menuOpened, setMenuOpened] = useState(false)
   const childrenId = useId()
+  const menuOpened = activeMenuId === childrenId
+  // A delayed close from the previous menu must not close the newly active one.
+  const setMenuOpened = useCallback(
+    (value: boolean) => setActiveMenuId((active) => (value ? childrenId : active === childrenId ? null : active)),
+    [childrenId, setActiveMenuId],
+  )
   const linkRef = useRef<HTMLElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const focusMenuOnOpen = useRef(false)
@@ -70,7 +77,7 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
   useEffect(() => {
     if (current || childActive) setOpened(true)
     setMenuOpened(false)
-  }, [activePath, current, childActive, expanded])
+  }, [activePath, current, childActive, expanded, setMenuOpened])
 
   const link = (
     <NavLink
@@ -97,6 +104,12 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
       disabled={!item.path && !hasChildren}
       aria-expanded={expanded && hasChildren ? opened : undefined}
       aria-controls={expanded && hasChildren ? childrenId : undefined}
+      onMouseEnter={() => {
+        if (!expanded) setActiveMenuId(childrenId)
+      }}
+      onFocus={() => {
+        if (!expanded) setActiveMenuId((active) => (active === childrenId ? active : null))
+      }}
       onClick={() => {
         if (expanded && hasChildren) setOpened((value) => !value)
         if (isLink) onNavigate()
@@ -131,7 +144,9 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
           opened={menuOpened}
           onChange={setMenuOpened}
           trigger="click-hover"
+          openDelay={0}
           position="right-start"
+          shadow="md"
           // Keep DOM order for Tab; fixed positioning lets the panel escape the scroll container.
           floatingStrategy="fixed"
           withinPortal={false}
@@ -139,28 +154,52 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
           returnFocus={false}
           menuItemTabIndex={menuOpened ? 0 : -1}
           loop={false}
-          onEnterTransitionEnd={() => {
-            if (focusMenuOnOpen.current) focusFirstMenuItem()
-          }}
           withInitialFocusPlaceholder={false}
-          classNames={{ dropdown: classes.panel, item: classes.item, itemSection: classes.menuItemSection, label: classes.menuLabel }}>
+          classNames={{ dropdown: classes.panel, item: classes.menuItem }}>
           <Menu.Target>{link}</Menu.Target>
-          <Menu.Dropdown ref={menuRef} inert={!menuOpened} data-testid={`${item.label}-popover-menu-dropdown`}>
-            <Menu.Label>{item.label}</Menu.Label>
-            {children?.map((child) => (
-              <Menu.Item
-                key={child.path ?? child.label}
-                leftSection={child.icon ? <ItemIcon item={child} /> : undefined}
-                data-active={matchesPath(activePath, child.path, true) || undefined}
-                aria-current={matchesPath(activePath, child.path) ? "page" : undefined}
-                data-testid={`${child.label}-popover-menu-item`}
-                disabled={!child.path}
-                onClick={onNavigate}
-                renderRoot={child.path ? (props) => <LinkComponent {...({ [linkPropName]: child.path } as T)} {...props} /> : undefined}>
-                {child.label}
-              </Menu.Item>
-            ))}
-          </Menu.Dropdown>
+          {/* Preserve normal enter/leave transitions, but unmount a replaced panel immediately. */}
+          {(activeMenuId === null || menuOpened) && (
+            <Menu.Dropdown
+              ref={(element) => {
+                menuRef.current = element
+                if (element && focusMenuOnOpen.current) focusFirstMenuItem()
+              }}
+              inert={!menuOpened}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault()
+                  event.stopPropagation()
+                  linkRef.current?.focus()
+                  setMenuOpened(false)
+                }
+              }}
+              data-testid={`${item.label}-popover-menu-dropdown`}>
+              <Menu.Label>{item.label}</Menu.Label>
+              {children?.map((child) => (
+                <Menu.Item
+                  key={child.path ?? child.label}
+                  miw={150}
+                  p="sm"
+                  leftSection={
+                    child.icon ? (
+                      <Group w={16} align="center" justify="center">
+                        <Icon name={child.icon} />
+                      </Group>
+                    ) : undefined
+                  }
+                  data-active={matchesPath(activePath, child.path, true) || undefined}
+                  aria-current={matchesPath(activePath, child.path) ? "page" : undefined}
+                  data-testid={`${child.label}-popover-menu-item`}
+                  disabled={!child.path}
+                  onClick={onNavigate}
+                  renderRoot={child.path ? (props) => <LinkComponent {...({ [linkPropName]: child.path } as T)} {...props} /> : undefined}>
+                  <Text size="sm" px="sm">
+                    {child.label}
+                  </Text>
+                </Menu.Item>
+              ))}
+            </Menu.Dropdown>
+          )}
         </Menu>
       </div>
     )
@@ -209,6 +248,7 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
 /**
  * Router-agnostic navigation with a persisted desktop rail preference and a mobile drawer.
  * Collapsed groups expose hover/keyboard menus; expanded groups use inline sub-navigation.
+ * Collapsed menus fade on entry/exit; switching rail buttons immediately removes the previous panel.
  * Navigation closes the mobile drawer. The supplied link component owns routing.
  *
  * @param items - Sections navigate to their own path, or to their first sub-item when no path is provided.
@@ -220,13 +260,14 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
 export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bottomLinkItem }: SidebarProps<T>) => {
   const [mobileExpanded, setMobileExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded, state.setSidebarExpanded]))
   const [desktopExpanded, setDesktopExpanded] = useDesktopSidebarExpandedStorage()
+  const [activeMenuId, setActiveMenuId] = useState<string | null>(null)
   const isMobile = useIsMobile()
   const expanded = desktopExpanded || mobileExpanded
   useLockBodyScroll(mobileExpanded)
 
   useEffect(() => setMobileExpanded(false), [activePath, isMobile, setMobileExpanded])
 
-  const itemProps = { activePath, LinkComponent, linkPropName, expanded, onNavigate: () => setMobileExpanded(false) }
+  const itemProps = { activePath, LinkComponent, linkPropName, expanded, activeMenuId, setActiveMenuId, onNavigate: () => setMobileExpanded(false) }
 
   return (
     <nav className={classes.root} data-expanded={expanded || undefined} aria-label="Main navigation">
@@ -245,6 +286,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
             variant="subtle"
             aria-label={desktopExpanded ? "Collapse sidebar" : "Expand sidebar"}
             aria-expanded={desktopExpanded}
+            onMouseEnter={() => setActiveMenuId(null)}
+            onFocus={() => setActiveMenuId(null)}
             onClick={() => setDesktopExpanded((value) => !value)}>
             <Icon name={desktopExpanded ? "arrow-left-from-line" : "arrow-right-from-line"} />
           </ActionIcon>

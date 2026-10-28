@@ -264,3 +264,49 @@ export const ExpandedKeyboardNavigation: Story = {
     await expect(home).toHaveAttribute("aria-current", "page")
   },
 }
+
+/** Rapid rail switching must remove the previous panel without waiting for its close timer. */
+export const InstantMenuSwitching: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const profile = canvas.getByRole("link", { name: "Profile" })
+    const invoices = canvas.getByRole("link", { name: "Invoices" })
+    let previousPanel: HTMLElement | null = null
+    for (const target of [profile, invoices, profile, invoices]) {
+      await userEvent.hover(target)
+      if (previousPanel) expect(previousPanel).not.toBeInTheDocument()
+      const label = target.getAttribute("aria-label")
+      await waitFor(() => expect(canvas.getByTestId(`${label}-popover-menu-dropdown`)).toBeVisible())
+      previousPanel = canvas.getByTestId(`${label}-popover-menu-dropdown`)
+      expect(canvasElement.querySelectorAll('[data-testid$="-popover-menu-dropdown"]')).toHaveLength(1)
+    }
+    const dropdown = canvas.getByTestId("Invoices-popover-menu-dropdown")
+    await userEvent.hover(dropdown)
+    // Let the previous menu's delayed mouse-leave callback run.
+    await new Promise((resolve) => setTimeout(resolve, 150))
+    expect(dropdown).toBeVisible()
+    expect(canvasElement.querySelectorAll('[data-testid$="-popover-menu-dropdown"]')).toHaveLength(1)
+    await userEvent.hover(canvas.getByRole("link", { name: "Home" }))
+    expect(canvasElement.querySelectorAll('[data-testid$="-popover-menu-dropdown"]')).toHaveLength(0)
+    await userEvent.hover(profile)
+    await userEvent.hover(canvas.getByRole("link", { name: "System Settings" }))
+    expect(canvas.queryByRole("menu")).not.toBeInTheDocument()
+  },
+}
+
+/** Leaving a submenu normally keeps its exit transition, unlike switching rail buttons. */
+export const MenuLeaveTransition: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.hover(canvas.getByRole("link", { name: "Profile" }))
+    const dropdown = await canvas.findByTestId("Profile-popover-menu-dropdown")
+    await waitFor(() => expect(dropdown).toBeVisible())
+    await userEvent.hover(dropdown)
+    await waitFor(() => expect(getComputedStyle(dropdown).opacity).toBe("1"))
+    await userEvent.unhover(dropdown)
+    await waitFor(() => expect(dropdown).toHaveAttribute("inert"))
+    // Once closing has begun, the panel should still exist for its normal fade.
+    expect(dropdown).toBeInTheDocument()
+    await waitFor(() => expect(dropdown).not.toBeInTheDocument())
+  },
+}
