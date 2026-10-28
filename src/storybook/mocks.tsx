@@ -11,6 +11,7 @@ import { AppSwitcher } from "../lib/components/AppSwitcher/AppSwitcher"
  * Mock router context for simulating updates to the active path on mock link clicks
  */
 export const MockRouterContext: Context<{ activePath: string; navigate?: (path: string) => void }> = createContext({ activePath: "/" })
+/** Read the current story route and navigation callback from the nearest mock provider. */
 export const useMockRouter = () => useContext(MockRouterContext)
 export const MockRouterProvider: FC<{ activePath: string } & PropsWithChildren> = ({ activePath, children }) => {
   const [path, setPath] = useState(activePath)

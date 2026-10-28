@@ -1,8 +1,8 @@
-import { ReactElement, RefObject, useCallback, useEffect, useRef, useState } from "react"
+import { FC, RefObject, useCallback, useEffect, useRef, useState } from "react"
 import { Page } from "react-pdf"
 import classes from "./DocumentViewer.module.css"
 
-type Props = {
+type LazyPdfPageProps = {
   onRenderSuccess?: () => void
   onRenderError?: (error: Error) => void
   pageNumber: number
@@ -14,7 +14,22 @@ type Props = {
   renderText: (item: { str: string; itemIndex: number; pageNumber: number }) => string
 }
 
-export function LazyPdfPage({
+/**
+ * Render active pages and pages within 600px of the viewport, preserving layout with
+ * a measured-aspect-ratio placeholder when the canvas is unloaded. Restores the active
+ * search highlight after rendering or zooming; disconnects its observer on unmount.
+ *
+ * @param onRenderSuccess - Called when the page canvas finishes rendering.
+ * @param onRenderError - Receives page-load or canvas-render errors.
+ * @param pageNumber - One-based PDF page number.
+ * @param width - Rendered page width in pixels, including the viewer zoom.
+ * @param active - Render this page even when outside the observed viewport.
+ * @param scrollRoot - Scrollable viewer element used as the intersection observer root.
+ * @param activeMatchIndex - Zero-based document-wide match to highlight and scroll into view.
+ * @param highlighting - Enable custom search highlight rendering without disabling text selection.
+ * @param renderText - Render an extracted text item as escaped HTML with optional highlight markup.
+ */
+export const LazyPdfPage: FC<LazyPdfPageProps> = ({
   pageNumber,
   width,
   active,
@@ -24,7 +39,7 @@ export function LazyPdfPage({
   renderText,
   onRenderSuccess,
   onRenderError,
-}: Props): ReactElement {
+}) => {
   const placeholder = useRef<HTMLDivElement>(null)
   const [nearViewport, setNearViewport] = useState(false)
   // Keep the measured aspect ratio when unloading a canvas; unknown pages start at A4.

@@ -125,7 +125,7 @@ export const StackedSearch: Story = {
     const canvas = within(canvasElement)
     const button = canvas.getByRole("button", { name: "Create search" })
     expect(within(button).getByTestId("icon-magnifying-glass")).toBeVisible()
-    expect(within(button).getByTestId("plus")).toBeVisible()
+    expect(within(button).getByTestId("icon-plus")).toBeVisible()
     await userEvent.click(button)
     expect(args.onClick).toHaveBeenCalledOnce()
   },

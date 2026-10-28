@@ -14,7 +14,6 @@ export type PageHeaderProps = {
   autoFocusTitle?: boolean
   highlight: string | number
   description?: string
-  /** Replaces the title and left section, preserving right-hand actions and the mobile tray. The title remains accessible. */
   titleSection?: ReactNode
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
@@ -31,8 +30,26 @@ export type PageHeaderProps = {
  * Custom controls can opt into the inherited --page-header-button-height,
  * --page-header-button-padding and --page-header-button-font-size properties.
  * Use --page-header-sticky-top to override the offset in a custom scroll area.
+ *
+ * @param title - Page heading, retained for accessibility when titleSection replaces its visible content.
+ * @param autoFocusTitle - Focus the heading on mount unless titleSection is supplied. Defaults to true.
+ * @param highlight - Text or one-based word index to highlight in the title.
+ * @param description - Optional supporting text that scrolls with the page.
+ * @param titleSection - Replaces the title and left section, preserving right-hand actions and the mobile tray. The title remains accessible.
+ * @param leftSection - Controls beside the title; hidden when titleSection is supplied.
+ * @param rightSection - Page actions, moved to a bottom tray on mobile.
+ * @param secondaryActions - Additional actions shown in the More page actions menu.
  */
-export const PageHeader: FC<PageHeaderProps> = ({ title, autoFocusTitle = true, highlight, description, titleSection, leftSection, rightSection, secondaryActions }) => {
+export const PageHeader: FC<PageHeaderProps> = ({
+  title,
+  autoFocusTitle = true,
+  highlight,
+  description,
+  titleSection,
+  leftSection,
+  rightSection,
+  secondaryActions,
+}) => {
   const isMobile = useIsMobile()
   const hasTitleSection = !!titleSection
   const hideMobileActions = useGlobalStore((state) => state.sidebarExpanded || !!state.activeTopPanel || !!state.activeLeftPanel || !!state.activeRightPanel)

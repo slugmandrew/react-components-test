@@ -1,10 +1,11 @@
+import { FC } from "react"
 import { Anchor, Badge, Box, Button as MantineButton, Group, Stack, Text, TextInput, useMantineColorScheme } from "@mantine/core"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { Button } from "../Button/Button"
 import { ActionCard } from "../ActionCard/ActionCard"
 
-const ContrastExamples = () => {
+const ContrastExamples: FC = () => {
   const { setColorScheme } = useMantineColorScheme()
   return (
     <Stack p="lg" bg="var(--mantine-color-body)">
@@ -19,15 +20,15 @@ const ContrastExamples = () => {
       <Text>Brand v1.2 — normal text must reach 4.5:1, including labels and placeholders.</Text>
       <Group>
         <Button data-contrast>Shared action</Button>
-        {(["primary", "secondary", "teal"] as const).map((color) => (
+        {(["blue", "petroleum", "teal"] as const).map((color) => (
           <MantineButton key={color} color={color} data-contrast>
             {color} action
           </MantineButton>
         ))}
-        <MantineButton color="primary" variant="outline" data-contrast>
+        <MantineButton color="blue" variant="outline" data-contrast>
           Outline action
         </MantineButton>
-        <MantineButton color="primary" variant="light" data-contrast>
+        <MantineButton color="blue" variant="light" data-contrast>
           Light action
         </MantineButton>
         <Anchor href="#contrast" data-contrast>
@@ -35,10 +36,10 @@ const ContrastExamples = () => {
         </Anchor>
       </Group>
       <Group>
-        <Box p="md" bg="var(--accent-color)" c="var(--accent-contrast-color)" data-contrast>
+        <Box p="md" bg="var(--accent-color)" c="white" data-contrast>
           Accent surface
         </Box>
-        <Box p="md" bg="var(--surface-color)" c="var(--surface-contrast-color)" data-contrast>
+        <Box p="md" bg="var(--surface-color)" c="white" data-contrast>
           Action surface
         </Box>
       </Group>
@@ -76,8 +77,15 @@ export default meta
 // Read rendered sRGB colours, compositing translucent variant backgrounds over
 // their ancestors. These tests exercise the provider and Mantine's CSS together.
 const channels = (color: string) => {
-  if (!/^rgba?\(/.test(color)) throw new Error(`Expected computed sRGB colour, received ${color}`)
-  return (color.match(/[\d.]+/g) ?? []).map(Number)
+  // Canvas resolves browser-supported CSS colours (including OKLCH) into sRGB pixels.
+  const canvas = document.createElement("canvas")
+  canvas.width = canvas.height = 1
+  const context = canvas.getContext("2d", { willReadFrequently: true })
+  if (!context) throw new Error("A 2D context is required to measure colour contrast")
+  context.fillStyle = color
+  context.fillRect(0, 0, 1, 1)
+  const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data
+  return [red, green, blue, alpha / 255]
 }
 
 const luminance = (rgb: number[]) =>

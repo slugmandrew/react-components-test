@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react"
-import type { PDFDocumentProxy } from "pdfjs-dist"
+import { PDFDocumentProxy } from "pdfjs-dist"
 import { matchPdfPages, PdfPageHighlights, PdfTextMatcher } from "./HighlightText"
 
 type MatchCounts = { counts: number[] | null; highlights?: PdfPageHighlights[]; failed: boolean }
 
-/** Scan one page at a time without rendering it; discard results when the file or query changes. */
+/**
+ * Extract PDF text one page at a time and map matches back to each text-layer fragment.
+ * @param pdf Loaded PDF document, or null while loading.
+ * @param matcher Shared matcher for counting and highlighting; memoize to avoid rescanning.
+ * @param enabled Whether to scan. Disabling clears counts and invalidates pending results.
+ * @returns Null counts while idle/scanning, per-page counts and highlights on success,
+ * or failed=true on extraction errors. Cross-page phrases count on their starting page.
+ * Cleanup discards stale results on dependency changes/unmount; it does not cancel PDF.js work already in flight.
+ */
 export function usePdfMatchCounts(pdf: PDFDocumentProxy | null, matcher: PdfTextMatcher, enabled: boolean): MatchCounts {
   const [result, setResult] = useState<MatchCounts>({ counts: null, failed: false })
 

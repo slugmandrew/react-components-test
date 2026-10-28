@@ -1,4 +1,4 @@
-import React, { AriaAttributes, forwardRef, ReactNode, useId } from "react"
+import { FC, AriaAttributes, forwardRef, ReactNode, useId } from "react"
 import { Box, BoxProps, Card, Group, Menu, Text, UnstyledButton } from "@mantine/core"
 import baseClasses from "./BaseCard.module.css"
 import cx from "clsx"
@@ -33,13 +33,11 @@ export type BaseCardProps = CommonCardProps &
   AriaAttributes & {
     classes?: CSSModuleClasses
     children: ReactNode
-    /** Place actions below the content or beside it at the inline end. */
     actionsPosition?: "bottom" | "end"
-    /** Secondary content, below the main content when actionsPosition is end. */
     bottomSection?: ReactNode
   }
 
-function SecondaryActions({ items }: { items: FormpipeMenuItem[] }) {
+const SecondaryActions: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => {
   const isMobile = useIsMobile()
   return (
     <Group
@@ -78,6 +76,22 @@ function SecondaryActions({ items }: { items: FormpipeMenuItem[] }) {
  * secondary action buttons are siblings below or beside it, never nested buttons.
  * Desktop icons appear on hover or focus; mobile actions use a visible labeled menu.
  * The forwarded ref targets the primary button (null for non-clickable cards).
+ * Additional BoxProps and ARIA attributes are passed to the section; accessible naming
+ * attributes also label the primary button. Secondary actions do not trigger onClick.
+ *
+ * @param onClick - Primary card action. Omit for a display-only card; disabled cards never invoke it.
+ * @param featured - Use the featured appearance and hide secondary actions. Defaults to false.
+ * @param disabled - Disable the primary action, hide secondary actions, and use disabled styling. Defaults to false.
+ * @param modified - Apply modified styling independently of selection. Defaults to false.
+ * @param active - Apply active/selected styling. Defaults to false.
+ * @param secondaryActions - Labeled icon actions shown on desktop hover/focus, or in a mobile menu; hidden when disabled or featured.
+ * @param classes - Additional Mantine style classes merged with the base card classes.
+ * @param children - Main content; keep interactive controls outside the primary button when onClick is provided.
+ * @param actionsPosition - Place actions below the content or beside it at the inline end.
+ * @param bottomSection - Secondary content, below the main content when actionsPosition is end.
+ *
+ * @see BaseActionCard
+ * @see UserCard
  */
 export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
   (

@@ -180,7 +180,9 @@ describe("Table", () => {
     fireEvent.click(screen.getByRole("button", { name: "Go to first page" }))
     expect(screen.getByText("Margaret")).toBeInTheDocument()
 
-    const visibilityButton = screen.getAllByRole("button").find((button) => !button.getAttribute("aria-label"))!
+    const visibilityButton = screen.getAllByRole("button").find((button) => !button.getAttribute("aria-label"))
+
+    if (!visibilityButton) throw new Error("Expected visibilityButton to exist")
     fireEvent.click(visibilityButton)
     expect(screen.getByRole("menuitem", { name: "Name" })).toHaveAttribute("data-disabled", "true")
     fireEvent.click(screen.getByRole("menuitem", { name: "Age" }))
@@ -191,8 +193,11 @@ describe("Table", () => {
     const changed = vi.fn()
     renderWithMantine(<StatefulTable onSelectionChange={changed} />)
 
-    const adaRow = screen.getByText("Ada").closest("tr")!
-    const graceRow = screen.getByText("Grace").closest("tr")!
+    const adaRow = screen.getByText("Ada").closest("tr")
+
+    if (!adaRow) throw new Error("Expected adaRow to exist")
+    const graceRow = screen.getByText("Grace").closest("tr")
+    if (!graceRow) throw new Error("Expected graceRow to exist")
 
     fireEvent.mouseDown(adaRow, { clientX: 10, clientY: 10 })
     fireEvent.click(adaRow, { clientX: 10, clientY: 10 })
@@ -304,16 +309,19 @@ describe("Table", () => {
 
   it("does not select after dragging or while text is selected", () => {
     renderWithMantine(<StatefulTable onRowDoubleClick={vi.fn()} />)
-    const adaRow = screen.getByText("Ada").closest("tr")!
+    const adaRow = screen.getByText("Ada").closest("tr")
+    if (!adaRow) throw new Error("Expected adaRow to exist")
 
     fireEvent.mouseDown(adaRow, { clientX: 0, clientY: 0 })
     fireEvent.click(adaRow, { clientX: 10, clientY: 0 })
     expect(adaRow).toHaveAttribute("data-selected", "false")
 
-    const selectionSpy = vi.spyOn(window, "getSelection").mockReturnValue({ isCollapsed: false, toString: () => "Ada" } as Selection)
+    const selection = window.getSelection()
+    if (!selection) throw new Error("Selection API is unavailable")
+    selection.selectAllChildren(screen.getByText("Ada"))
     fireEvent.click(adaRow)
     expect(adaRow).toHaveAttribute("data-selected", "false")
-    selectionSpy.mockRestore()
+    selection.removeAllRanges()
   })
 
   it.each<{ name: string; props: Partial<TableProps<Person>>; cursor: string }>([
@@ -387,20 +395,23 @@ describe("Table", () => {
   it("calls double-click independently of the two click-to-select events", () => {
     const onRowDoubleClick = vi.fn()
     renderWithMantine(<StatefulTable onRowDoubleClick={onRowDoubleClick} />)
-    const row = screen.getByText("Grace").closest("tr")!
+    const row = screen.getByText("Grace").closest("tr")
+    if (!row) throw new Error("Expected row to exist")
 
     fireEvent.click(row, { detail: 1 })
     expect(row).toHaveAttribute("data-selected", "true")
     expect(onRowDoubleClick).not.toHaveBeenCalled()
     fireEvent.click(row, { detail: 2 })
     // A native double-click can select cell text; that must not suppress activation.
-    const textSelection = vi.spyOn(window, "getSelection").mockReturnValue({ isCollapsed: false, toString: () => "Grace" } as Selection)
+    const textSelection = window.getSelection()
+    if (!textSelection) throw new Error("Selection API is unavailable")
+    textSelection.selectAllChildren(screen.getByText("Grace"))
     try {
       fireEvent.doubleClick(row, { detail: 2 })
       expect(row).toHaveAttribute("data-selected", "true")
       expect(onRowDoubleClick).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ id: "grace", original: data[1] }), expect.anything())
     } finally {
-      textSelection.mockRestore()
+      textSelection.removeAllRanges()
     }
   })
 
@@ -461,7 +472,8 @@ describe("Table", () => {
       actions.push(`double-click:${row.original.id}`)
     })
     renderWithMantine(<Table columns={columns} data={data} onRowClick={onRowClick} onRowDoubleClick={onRowDoubleClick} />)
-    const row = screen.getByText("Grace").closest("tr")!
+    const row = screen.getByText("Grace").closest("tr")
+    if (!row) throw new Error("Expected row to exist")
 
     fireEvent.click(row, { detail: 1 })
     fireEvent.click(row, { detail: 2 })

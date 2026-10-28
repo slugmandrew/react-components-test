@@ -1,4 +1,4 @@
-import { CSSProperties, MouseEvent as ReactMouseEvent, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { FC, CSSProperties, MouseEvent as ReactMouseEvent, ReactElement, useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   Column,
   ColumnDef,
@@ -47,7 +47,6 @@ export type TableSelectionProps<T> = {
   setRowSelectionState: (updater: Updater<RowSelectionState>) => void
   selectionColumn: ColumnDef<T>
   enableMultiRowSelection?: boolean
-  // Row clicks select one row, Ctrl/Cmd-click toggles, and Shift-click selects a visible range.
   enableClickToSelect?: boolean
   getRowId?: (row: T) => string
 }
@@ -63,33 +62,19 @@ export type TablePinningProps = {
 }
 
 export type TableProps<T> = {
-  // Standard Tanstack Table stuff
   columns: ColumnDef<T>[]
   data: T[]
-  // Pagination is optional, but if passed in, it *must* include everything except fullResultCount
   pagination?: TablePaginationProps
-  // Sorting is optional, but if passed in, it *must* include everything except manualSorting
   sorting?: TableSortingProps
-  // Selection is optional, but if passed in, it *must* include everything except enableMultiRowSelection
   selection?: TableSelectionProps<T>
-  // onRowClick is optional, to allow opening/redirection with context of the selected row
   onRowClick?: (id: T extends { id: infer U } ? U : never) => void
-  // Runs independently of click-to-select, after the two normal click events.
-  // Suppresses double-click word selection; dragging to select text is still supported.
   onRowDoubleClick?: (row: Row<T>, event: ReactMouseEvent<HTMLTableRowElement>) => void
-  // Visibility is optional, but if passed in, it *must* include everything
   visibility?: TableVisibilityProps
-  // Pinning is optional, but if passed in, it *must* include everything
   pinning?: TablePinningProps
-  // Text shown at the bottom of the table.
   caption?: string
-  // whether the table is full-width
   fullWidth?: boolean
-  // whether the table should allow resizing
   enableColumnResizing?: boolean
-  // whether the table should automatically set column width based on the content
   autoColumnWidth?: boolean
-  // A subset of Mantine's table props, to allow different visual styles
   verticalSpacing?: FormpipeSpacing
   horizontalSpacing?: FormpipeSpacing
   stickyHeader?: boolean
@@ -101,23 +86,44 @@ export type TableProps<T> = {
  *
  * Props are a mixture of Mantine props and Tanstack Table props.
  *
- * @param columns - The columns to display in the table. Must be ColumnDef<T>.
- * @param data - The data to display in the table. Must be of type T[]. If data is empty, the table will not render.
- * @param pagination - The pagination state and updater.
- * @param sorting - The sorting state and updater. Sorting can be automatic or manual, so ensure the manualSorting prop is set accordingly.
- * @param selection - The selection state and updater. If setting selection, ensure a column to allow selection is included in the columns prop.
- * @param onRowClick - A function to call when a row is clicked. The function should take the ID of the item T as an argument.
- * @param onRowDoubleClick - Called with the row and mouse event on double-click, excluding interactive controls within the row.
- * @param visibility - The visibility state and updater. This allows columns to be hidden or shown.
- * @param pinning - The pinning state and updater. This allows columns to be pinned to the left or right.
- * @param caption - The text to display at the bottom of the table
- * @param fullWidth - Whether the table should take up all available horizontal space. Defaults to true.
- * @param enableColumnResizing - Whether the table should allow resizing of columns. Defaults to false.
- * @param autoColumnWidth - Whether the table should automatically set column width based on the content. Defaults to false.
- * @param verticalSpacing - The vertical spacing between rows (MantineSpacing). Defaults to "md".
- * @param horizontalSpacing - The horizontal spacing between columns (MantineSpacing). Defaults to "md".
- * @param stickyHeader - Whether the header should be sticky (boolean). Defaults to false.
- * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
+ * @param columns - Data columns; the selection column is prepended automatically when selection is supplied.
+ * @param data - Rows to display; empty data retains the table structure and controls.
+ * @param pagination - Controlled pagination configuration; omit to show all rows.
+ * @param sorting - Controlled sorting configuration, supporting client or server sorting.
+ * @param selection - Controlled row selection with a separately supplied checkbox column.
+ * @param onRowClick - Receives the original row's id on eligible clicks; supply data with an id property.
+ * @param onRowDoubleClick - Receives the row and mouse event after the two normal clicks; ignores interactive controls and preserves drag-to-select text.
+ * @param visibility - Controlled column visibility state and updater.
+ * @param pinning - Controlled left/right column pinning state and updater.
+ * @param caption - Optional caption below the table.
+ * @param fullWidth - Fill the available width. Defaults to true.
+ * @param enableColumnResizing - Allow manual column resizing. Defaults to false.
+ * @param autoColumnWidth - Measure initial content widths before fixing column sizes. Defaults to false.
+ * @param verticalSpacing - Vertical cell padding. Defaults to sm.
+ * @param horizontalSpacing - Horizontal cell padding. Defaults to sm.
+ * @param stickyHeader - Keep the header visible while scrolling. Defaults to false.
+ * @param isFetching - Display loading feedback during data fetching. Defaults to false.
+ * @param pagination.state - Controlled zero-based page index and page size.
+ * @param pagination.setPaginationState - Receives TanStack pagination updates.
+ * @param pagination.fullResultCount - Total row count for known-result pagination.
+ * @param pagination.manualPagination - Use server-provided page data instead of client-side pagination.
+ * @param pagination.nextPage - Next-page metadata for pagination with an unknown total.
+ * @param pagination.showPageSizeControls - Show the page-size selector. Defaults to true in Table.
+ * @param pagination.pageSizes - Available page-size choices; the current size is always included.
+ * @param sorting.state - Ordered list of sorted column IDs and directions.
+ * @param sorting.setSortingState - Receives TanStack sorting updates.
+ * @param sorting.manualSorting - Use externally sorted data rather than sorting rows locally.
+ * @param sorting.enableMultiSort - Allow more than one sorting column.
+ * @param selection.state - Selected row IDs mapped to their selected state.
+ * @param selection.setRowSelectionState - Receives TanStack selection updates; the consumer owns the state.
+ * @param selection.selectionColumn - Checkbox/control column prepended before data columns.
+ * @param selection.enableMultiRowSelection - Whether multiple rows may be selected.
+ * @param selection.enableClickToSelect - Enable row selection: click selects one, Ctrl/Cmd toggles, Shift selects the displayed range on the current page.
+ * @param selection.getRowId - Stable row identifier; prefer this over index IDs when data can change.
+ * @param visibility.state - Column visibility by column ID.
+ * @param visibility.setVisibilityState - Receives TanStack visibility updates.
+ * @param pinning.state - Column IDs pinned to the left or right edge.
+ * @param pinning.setPinningState - Receives TanStack pinning updates.
  */
 export const Table = <T,>({
   columns,
@@ -308,9 +314,9 @@ export const Table = <T,>({
           const clientWidth = header.offsetWidth
           // name is stored as a data attribute on the header
           const columnName = header.getAttribute("data-name")
-          if (columnsWithoutWidths.includes(columnName!)) {
+          if (columnName && columnsWithoutWidths.includes(columnName)) {
             // set into our internal object
-            widths[columnName!] = clientWidth
+            widths[columnName] = clientWidth
           }
         })
         // set the column widths on our component state
@@ -427,6 +433,7 @@ export const Table = <T,>({
               <MantineTable.Tr key={`${headerGroup.id}-${index}`}>
                 {headerGroup.headers.map((header, index) => {
                   const { column, id } = header
+                  const sortDirection = column.getIsSorted()
                   const headerCellStyles = getCellStyles(column, true)
                   const internalDivStyles = getInternalDivStyles(column, initialRender)
                   return (
@@ -443,10 +450,7 @@ export const Table = <T,>({
                             <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
                               {flexRender(header.column.columnDef.header, header.getContext())}
                             </div>
-                            {{
-                              asc: <Icon name={"arrow-up"} />,
-                              desc: <Icon name={"arrow-down"} />,
-                            }[header.column.getIsSorted() as string] ?? null}
+                            {sortDirection && <Icon name={sortDirection === "asc" ? "arrow-up" : "arrow-down"} />}
                           </Group>
                         ) : (
                           // Otherwise, we just render the header
@@ -564,18 +568,18 @@ type TableControlsProps = {
  *
  * Is rendered when the pagination prop is passed to the Table component.
  *
- * @param pageSize - The number of items per page
- * @param setPageSize - The function to set the number of items per page
- * @param pageIndex - The current page index
- * @param setPageIndex - The function to set the page index
- * @param fullResultCount - The total number of results. If omitted, the total will not be shown & last page button will be disabled
- * @param nextPage - The nextPage value from the metadata of an API response. Use in place of fullResultCount if the total number of pages/results is unknown.
- * @param isFetching - Whether data is currently being fetched to determine if loading overlay should display
- * @param showPageSizeControls - Whether the pageSize dropdown should render or not. Defaults to true.
- * @param pageSizes - The options for the page size dropdown
+ * @param pageSize - Number of rows per page.
+ * @param setPageSize - Updates the page size.
+ * @param pageIndex - Zero-based current page index.
+ * @param setPageIndex - Updates the zero-based page index.
+ * @param fullResultCount - Known total row count; omitted totals hide the count and disable last-page navigation.
+ * @param nextPage - Next-page metadata when the total row count is unknown.
+ * @param isFetching - Show loading feedback while data is fetched.
+ * @param showPageSizeControls - Whether to show the page-size selector; Table supplies true by default.
+ * @param pageSizes - Page-size choices, augmented with the current page size.
  */
 
-export const PaginationTableControls = ({
+export const PaginationTableControls: FC<TableControlsProps> = ({
   pageSize,
   setPageSize,
   pageIndex,
@@ -585,7 +589,7 @@ export const PaginationTableControls = ({
   isFetching,
   showPageSizeControls,
   pageSizes,
-}: TableControlsProps) => {
+}) => {
   // Pagination controls
   const currentPage = pageIndex + 1
 
@@ -714,7 +718,7 @@ type ColumnVisibilityProps<T> = {
  *
  * Shows all columns in a dropdown menu, with a checkmark or cross to indicate visibility. Columns that do not have visibility enabled are disabled.
  *
- * @param columns All columns in the table. Should be called with getAllLeafColumns() from the useReactTable hook.
+ * @param columns - Leaf columns from getAllLeafColumns(); omit the selection column when rendering its menu.
  */
 export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
   <Group>

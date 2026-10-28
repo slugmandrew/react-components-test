@@ -1,3 +1,4 @@
+import { FC } from "react"
 import { useMemo, useRef, useState } from "react"
 import { Anchor, Badge, Group, Select, Stack, Text, TextInput, Title } from "@mantine/core"
 import { ColumnDef, PaginationState, SortingState } from "@tanstack/react-table"
@@ -28,7 +29,7 @@ const statusColors: Record<DocumentStatus, string> = { Archived: "green", "Needs
 const formatDate = (date: string) =>
   new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(date))
 
-export const HomePage = () => {
+export const HomePage: FC = () => {
   const [query, setQuery] = useState("")
   const [status, setStatus] = useState<string | null>(null)
   const [sorting, setSorting] = useState<SortingState>([{ id: "updated", desc: true }])

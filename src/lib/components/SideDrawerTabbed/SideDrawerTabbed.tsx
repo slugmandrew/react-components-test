@@ -39,12 +39,13 @@ export type SideDrawerTabbedProps = {
  * @param location The location of the side drawer. This is used to register the drawer with the global store.
  * @param tabs The tabs to display in the side drawer.
  * @param expandable Whether the side drawer should be expandable. Defaults to false.
- * @param expandLabel Accessible label for the floating expand button. Defaults to "Expand panel".
  * @param pinnable Whether the side drawer should be pinnable. Defaults to false.
  * @param keepMounted Whether the side drawer should be kept mounted when closed.
  * @param mainTabControl Optional additional content to show only on the 'main' visible tab (it doesn't show on the expanded tab). Appears above the tab contents.
  * @param onTabChange Optional callback for when a tab change is requested. If provided, the callback for actioning the tab change is passed as a prop, so must be called `onTabChange:(changeTab) => if(condition) changeTab()`
  * @param onClose Optional callback for when the side drawer close action is requested. If provided, the callback for actioning the close is passed as a prop, so must be called `onClose:(closeMe) => if(condition) closeMe()`
+ *
+ * @param expandLabel - Accessible expand-button label; while expanded the button is named Collapse panel. Defaults to Expand panel.
  */
 export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
   name,

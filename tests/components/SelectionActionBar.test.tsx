@@ -35,6 +35,12 @@ describe("SelectionActionBar", () => {
       </MantineProvider>,
     )
     expect(screen.queryByRole("group", { name: "Selection actions" })).not.toBeInTheDocument()
+    rerender(
+      <MantineProvider env="test">
+        <SelectionActionBar selectedCount={1} onClear={onClear} actions={[]} />
+      </MantineProvider>,
+    )
+    expect(screen.getByRole("status")).toHaveTextContent("1 selected")
   })
 
   it("uses consumer-provided selection and control labels", () => {

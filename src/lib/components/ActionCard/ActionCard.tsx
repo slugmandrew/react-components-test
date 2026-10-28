@@ -1,4 +1,4 @@
-import React, { FC, useId } from "react"
+import { FC, useId } from "react"
 import { Group, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { FormpipeIcon } from "../../../global/types"
@@ -20,10 +20,10 @@ export type ActionCardProps = CommonCardProps & {
  * Secondary actions share the bottom row with the secondary text; mobile uses a menu.
  * The card incorporates all the features of BaseCard, including featured, disabled, and modified states.
  *
- * @param text The main text to display in the card.
- * @param icon Optional. The icon to display in the top right of the card.
- * @param tooltip Optional. The tooltip to display when hovering over the icon.
- * @param secondaryText Optional. The secondary text to display below the main text.
+ * @param text - Primary heading and accessible card label.
+ * @param icon - Optional decorative icon displayed at the top right.
+ * @param tooltip - Tooltip for the decorative icon; only applies when icon is provided.
+ * @param secondaryText - Optional supporting text shown beside the secondary actions.
  */
 export const ActionCard: FC<ActionCardProps> = ({ text, icon, tooltip, secondaryText, ...rest }) => {
   const autoId = useId()

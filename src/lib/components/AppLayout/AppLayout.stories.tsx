@@ -45,7 +45,7 @@ const MockFooter: FC = () => (
   </Group>
 )
 
-const DrawerContent = () => (
+const DrawerContent: FC = () => (
   <Stack gap={"md"}>
     {Array.from({ length: 25 }, (_, i) => (
       <Text ff={"monospace"}>Side Drawer Content {i + 1}</Text>

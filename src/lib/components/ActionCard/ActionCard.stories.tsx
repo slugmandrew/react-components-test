@@ -354,7 +354,8 @@ export const SecondaryActions: Story = {
     const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
     expect(lastButton.width).toBe(28)
     expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
-    const textBounds = canvas.getByText(args.secondaryText!).getBoundingClientRect()
+    if (!args.secondaryText) throw new Error("This story requires secondary text")
+    const textBounds = canvas.getByText(args.secondaryText).getBoundingClientRect()
     expect(textBounds.right).toBeLessThanOrEqual(actionBounds.left)
 
     primary.focus()
@@ -373,7 +374,9 @@ export const SecondaryActions: Story = {
       expect(within(actions).getByRole("button", { name: "Create search" })).toHaveFocus()
       await userEvent.keyboard(" ")
     }
-    expect(args.secondaryActions![0].onClick).toHaveBeenCalledTimes(1)
+    const firstAction = args.secondaryActions?.[0]
+    if (!firstAction) throw new Error("This story requires a secondary action")
+    expect(firstAction.onClick).toHaveBeenCalledTimes(1)
     expect(args.onClick).toHaveBeenCalledTimes(1)
   },
 }

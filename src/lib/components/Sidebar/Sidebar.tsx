@@ -1,6 +1,6 @@
 "use client"
 
-import { ComponentType, useEffect, useId, useRef, useState } from "react"
+import { ComponentType, FC, useEffect, useId, useRef, useState } from "react"
 import { ActionIcon, Collapse, Menu, NavLink, ScrollArea, Tooltip } from "@mantine/core"
 import { Icon } from "../Icon/Icon"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
@@ -11,14 +11,11 @@ import { useLockBodyScroll } from "../../hooks/useLockBodyScroll"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import classes from "./Sidebar.module.css"
 
-/** Router-agnostic navigation with a persistent desktop rail and a mobile drawer. */
 export type SidebarProps<T> = {
-  /** Sections navigate to their own path, or to their first sub-item when no path is provided. */
   items: FormpipeSidebarItem[]
   activePath: string
   LinkComponent: ComponentType<T>
   linkPropName: keyof T
-  /** Fixed footer link; subItems are ignored here. */
   bottomLinkItem?: FormpipeSidebarItem
 }
 
@@ -32,7 +29,7 @@ function matchesPath(activePath: string, path?: string, descendants = false): bo
 
 const linkClasses = { root: classes.item, body: classes.linkBody, section: classes.linkSection }
 
-function ItemIcon({ item }: { item: FormpipeSidebarItem }) {
+const ItemIcon: FC<{ item: FormpipeSidebarItem }> = ({ item }) => {
   return (
     <span className={classes.icon} aria-hidden="true">
       {item.icon ? <Icon name={item.icon} /> : <span className={classes.initial}>{item.label.slice(0, 1)}</span>}
@@ -146,7 +143,7 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
             if (focusMenuOnOpen.current) focusFirstMenuItem()
           }}
           withInitialFocusPlaceholder={false}
-          classNames={{ dropdown: classes.panel, item: classes.item }}>
+          classNames={{ dropdown: classes.panel, item: classes.item, itemSection: classes.menuItemSection, label: classes.menuLabel }}>
           <Menu.Target>{link}</Menu.Target>
           <Menu.Dropdown ref={menuRef} inert={!menuOpened} data-testid={`${item.label}-popover-menu-dropdown`}>
             <Menu.Label>{item.label}</Menu.Label>
@@ -209,6 +206,17 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
   )
 }
 
+/**
+ * Router-agnostic navigation with a persisted desktop rail preference and a mobile drawer.
+ * Collapsed groups expose hover/keyboard menus; expanded groups use inline sub-navigation.
+ * Navigation closes the mobile drawer. The supplied link component owns routing.
+ *
+ * @param items - Sections navigate to their own path, or to their first sub-item when no path is provided.
+ * @param activePath - Current route used to highlight matching sections and descendants.
+ * @param LinkComponent - Router link component that accepts the destination prop and standard anchor props.
+ * @param linkPropName - Destination prop name on LinkComponent, for example href or to.
+ * @param bottomLinkItem - Fixed footer link; subItems are ignored here.
+ */
 export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bottomLinkItem }: SidebarProps<T>) => {
   const [mobileExpanded, setMobileExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded, state.setSidebarExpanded]))
   const [desktopExpanded, setDesktopExpanded] = useDesktopSidebarExpandedStorage()

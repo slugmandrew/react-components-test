@@ -1,4 +1,4 @@
-import React, { forwardRef, ReactNode } from "react"
+import { forwardRef, ReactNode } from "react"
 import classes from "./BaseActionCard.module.css"
 import { CommonCardProps, BaseCard } from "../BaseCard/BaseCard"
 
@@ -12,8 +12,9 @@ export type BaseActionCardProps = CommonCardProps & {
  * It is built using BaseCard and used as the base for ActionCard and other similar components, and can also be used directly in projects
  * to provide common functionality and a consistent look and feel.
  *
- * @param topSection The content to display in the top section of the card. This is typically the main content of the card.
- * @param bottomSection Optional. The content to display in the bottom section of the card. This is typically secondary information or actions.
+ *
+ * @param topSection - Main card content, typically a heading and decorative icon.
+ * @param bottomSection - Optional supporting content in the footer beside secondary actions.
  *
  * @example
  * <BaseActionCard

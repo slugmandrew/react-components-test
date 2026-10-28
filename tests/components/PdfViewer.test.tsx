@@ -18,6 +18,8 @@ type PdfDocumentProps = {
 type PdfPageProps = {
   pageNumber: number
   width: number
+  onRenderSuccess?: () => void
+  onRenderError?: (error: Error) => void
   renderTextLayer: boolean
   customTextRenderer?: (item: { str: string; itemIndex: number; pageNumber: number }) => string
 }
@@ -27,7 +29,7 @@ const pageText = (pageNumber: number): string => mocks.pageTexts[pageNumber - 1]
 const mocks = vi.hoisted(() => ({
   pdfPageCount: 3,
   getPage: vi.fn<PdfProxy["getPage"]>(),
-  pageTexts: ["Pension statement"] as string[],
+  pageTexts: ["Pension statement"],
   toast: vi.fn(),
 }))
 
@@ -47,13 +49,15 @@ vi.mock("react-pdf", () => ({
       {children}
     </section>
   ),
-  Page: ({ pageNumber, width, renderTextLayer, customTextRenderer }: PdfPageProps) => (
+  Page: ({ pageNumber, width, renderTextLayer, customTextRenderer, onRenderSuccess, onRenderError }: PdfPageProps) => (
     <output
       data-testid="pdf-canvas"
       data-page-number={pageNumber}
       data-width={width}
       data-text-layer={renderTextLayer}
       data-highlight-html={customTextRenderer?.({ str: "Pension statement", itemIndex: 0, pageNumber })}>
+      <button onClick={onRenderSuccess}>Finish rendering page {pageNumber}</button>
+      <button onClick={() => onRenderError?.(new Error("Page render failed"))}>Fail rendering page {pageNumber}</button>
       {renderTextLayer && customTextRenderer && (
         // Render the highlighted text so match navigation can find the <mark> elements, as react-pdf would.
         <span
@@ -84,6 +88,7 @@ describe("PdfViewer", () => {
     renderPdf({ width: 600 })
     expect(screen.getByTestId("pdf-canvas").dataset.width).toBe("517")
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
     expect(screen.getByTestId("pdf-canvas").dataset.width).toBe("646.25")
     fireEvent.click(screen.getByRole("button", { name: "Fit to window" }))
@@ -93,6 +98,7 @@ describe("PdfViewer", () => {
   test("tracks scrolling pages with a toolbar before the scrolling document", () => {
     renderPdf()
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     const viewport = screen.getByRole("region", { name: "PDF pages" })
     const toolbar = screen.getByRole("toolbar", { name: "PDF controls" })
     expect(toolbar.compareDocumentPosition(viewport) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -111,6 +117,7 @@ describe("PdfViewer", () => {
   test("zooms PDF pages within limits, preserves highlights and resets to fit width", async () => {
     render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["pension"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     // Let the asynchronous match count settle before the synchronous zoom assertions.
     expect(await screen.findByText("3 matches")).toBeTruthy()
     const zoomIn = screen.getByRole<HTMLButtonElement>("button", { name: "Zoom in" })
@@ -134,6 +141,7 @@ describe("PdfViewer", () => {
     const file = new Blob(["pdf"])
     const { rerender } = render(<PdfViewer data={file} width={600} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
     rerender(
       <MantineProvider>
@@ -153,6 +161,7 @@ describe("PdfViewer", () => {
     render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["pension"]} />)
     expect(screen.getByTestId("pdf-canvas").dataset.highlightHtml).toBe("<mark>Pension</mark> statement")
     expect(screen.getByTestId("pdf-canvas").dataset.textLayer).toBe("true")
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     fireEvent.click(screen.getByRole("switch", { name: "Highlight search words" }))
     expect(screen.getByTestId("pdf-canvas").dataset.textLayer).toBe("true")
     expect(screen.getByTestId("pdf-canvas").dataset.highlightHtml).toBeUndefined()
@@ -168,6 +177,7 @@ describe("PdfViewer", () => {
     mocks.pageTexts = ["payment payment", "payment", ""]
     render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["payment"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
 
     expect(await screen.findByText("3 matches")).toBeTruthy()
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Previous match" }).disabled).toBe(true)
@@ -196,6 +206,7 @@ describe("PdfViewer", () => {
     mocks.getPage.mockRejectedValue(new Error("Unreadable page"))
     render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["pension"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
 
     expect(await screen.findByText("Unable to count matches")).toBeTruthy()
     expect(screen.queryByText("Searching…")).toBeNull()
@@ -207,6 +218,7 @@ describe("PdfViewer", () => {
     const file = new Blob(["pdf"])
     const { rerender } = render(<PdfViewer data={file} width={600} highlightTerms={["pension"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     expect(await screen.findByText("3 matches")).toBeTruthy()
     rerender(
       <MantineProvider>
@@ -227,6 +239,7 @@ describe("PdfViewer", () => {
     )
     const { rerender } = render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["pension"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     expect(screen.getByText("Searching…")).toBeTruthy()
     rerender(
       <MantineProvider>
@@ -244,6 +257,7 @@ describe("PdfViewer", () => {
     mocks.pageTexts = ["nothing relevant here"]
     render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["payment"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
 
     expect(await screen.findByText("No matches")).toBeTruthy()
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Next match" }).disabled).toBe(true)
@@ -253,6 +267,7 @@ describe("PdfViewer", () => {
   test("removes the match navigator when highlighting is switched off", async () => {
     render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["pension"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
 
     expect(await screen.findByRole("group", { name: "Search matches" })).toBeTruthy()
     fireEvent.click(screen.getByRole("switch", { name: "Highlight search words" }))
@@ -265,6 +280,7 @@ test("changing only the match type recounts and highlights complete phrases", as
   const file = new Blob(["pdf"])
   const { rerender } = render(<PdfViewer data={file} width={600} highlightTerms={["pension", "payment"]} highlightOperator={"ANY_WORD"} />)
   fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+  fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
   expect(await screen.findByText("4 matches")).toBeTruthy()
   rerender(
     <MantineProvider>
@@ -277,4 +293,41 @@ test("changing only the match type recounts and highlights complete phrases", as
   expect(marks[0].textContent).toBe("pension payment")
   fireEvent.click(screen.getByRole("button", { name: "Next match" }))
   expect(screen.getByText("Match 1 of 1")).toBeTruthy()
+})
+
+test("keeps controls disabled until the first page renders, then resets loading for a new file", () => {
+  const onLoadSuccess = vi.fn()
+  const { rerender } = render(<PdfViewer data={new Blob(["first"])} width={600} onLoadSuccess={onLoadSuccess} />)
+  const viewport = screen.getByRole("region", { name: "PDF pages" })
+  expect(viewport).toHaveAttribute("aria-busy", "true")
+  expect(screen.getByRole("button", { name: "Zoom in" })).toBeDisabled()
+  fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+  expect(onLoadSuccess).toHaveBeenCalledOnce()
+  expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
+  expect(viewport).toHaveAttribute("aria-busy", "true")
+
+  fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
+  expect(viewport).toHaveAttribute("aria-busy", "false")
+  expect(screen.getByRole("button", { name: "Next page" })).toBeEnabled()
+  expect(screen.queryByText("Loading document…")).not.toBeInTheDocument()
+
+  rerender(
+    <MantineProvider>
+      <PdfViewer data={new Blob(["second"])} width={600} />
+    </MantineProvider>,
+  )
+  expect(screen.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "true")
+  expect(screen.getByRole("button", { name: "Zoom in" })).toBeDisabled()
+})
+
+test("reports first-page render failures through the supplied callback and stops loading", () => {
+  const onLoadError = vi.fn()
+  render(<PdfViewer data={new Blob(["pdf"])} width={600} onLoadError={onLoadError} />)
+  fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+  fireEvent.click(screen.getByRole("button", { name: "Fail rendering page 1" }))
+  expect(onLoadError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ message: "Page render failed" }))
+  expect(mocks.toast).not.toHaveBeenCalled()
+  expect(screen.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "false")
+  expect(screen.getByRole("button", { name: "Zoom in" })).toBeDisabled()
+  expect(screen.queryByText("Loading document…")).not.toBeInTheDocument()
 })

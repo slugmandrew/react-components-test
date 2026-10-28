@@ -1,14 +1,13 @@
-import { useLayoutEffect, useRef, useState } from "react"
+import { FC, useLayoutEffect, useRef, useState } from "react"
 import { Menu, Tooltip, UnstyledButton } from "@mantine/core"
-import type { FormpipeIcon } from "../../../global/types"
-import type { IconProps } from "../Icon/Icon"
+import { FormpipeIcon } from "../../../global/types"
+import { IconProps } from "../Icon/Icon"
 import { IconGraphic } from "../Icon/IconGraphic"
 import { Icon } from "../Icon/Icon"
 import { useIsMobile } from "../../hooks/useIsMobile"
 import classes from "./SelectionActionBar.module.css"
 
 export type SelectionAction = {
-  /** Stable identity, also used to preserve focus when actions overflow. */
   id: string
   label: string
   icon: FormpipeIcon | IconProps[]
@@ -28,13 +27,25 @@ export type SelectionActionBarProps = {
   ariaLabel?: string
 }
 
-/** Contextual actions with no positioning of their own. Render in PageHeader.titleSection; labels automatically yield to icons when space is limited. */
-export function SelectionActionBar(props: SelectionActionBarProps) {
-  if (props.selectedCount <= 0) return null
-  return <VisibleSelectionActionBar {...props} />
-}
-
-function VisibleSelectionActionBar({
+/**
+ * Contextual actions with no positioning of their own. Render in PageHeader.titleSection; labels automatically yield to icons when space is limited.
+ *
+ * @param selectedCount - Number of selected items; zero or negative counts hide the bar.
+ * @param selectionLabel - Status text announced politely. Defaults to '<selectedCount> selected'.
+ * @param onClear - Clears the controlled selection when the clear button is clicked.
+ * @param actions - Ordered actions; desktop actions overflow into a menu when space is insufficient.
+ * @param clearLabel - Accessible name and tooltip for clearing selection. Defaults to Clear selection.
+ * @param moreLabel - Accessible name for the overflow trigger. Defaults to More actions.
+ * @param ariaLabel - Accessible name for the group. Defaults to Selection actions.
+ * @param actions[].id - Stable identity, also used to preserve focus when actions overflow.
+ * @param actions[].label - Visible action label and accessible name when compact.
+ * @param actions[].icon - Single icon or ordered layers for the action artwork.
+ * @param actions[].onClick - Invoked for enabled actions only.
+ * @param actions[].disabled - Keep the action discoverable but suppress its callback. Defaults to false.
+ * @param actions[].disabledReason - Explanation shown in the disabled action tooltip or overflow menu.
+ * @param actions[].destructive - Use destructive styling; does not add a confirmation step.
+ */
+export const SelectionActionBar: FC<SelectionActionBarProps> = ({
   selectedCount,
   selectionLabel = `${selectedCount} selected`,
   onClear,
@@ -42,7 +53,8 @@ function VisibleSelectionActionBar({
   clearLabel = "Clear selection",
   moreLabel = "More actions",
   ariaLabel = "Selection actions",
-}: SelectionActionBarProps) {
+}) => {
+  const hasSelection = selectedCount > 0
   const mobile = useIsMobile()
   const [labelsHidden, setLabelsHidden] = useState(false)
   const compact = mobile || labelsHidden
@@ -55,6 +67,13 @@ function VisibleSelectionActionBar({
   const [menuOpened, setMenuOpened] = useState(false)
 
   useLayoutEffect(() => {
+    if (!hasSelection) {
+      setLabelsHidden(false)
+      setVisibleCount(actions.length)
+      setMenuOpened(false)
+      restoreFocus.current = false
+      return
+    }
     const container = containerRef.current
     const root = rootRef.current
     const measure = measureRef.current
@@ -108,7 +127,7 @@ function VisibleSelectionActionBar({
     // Font loading and header compaction can change the measured action widths.
     for (const child of measure.children) observer.observe(child)
     return () => observer.disconnect()
-  }, [actions, mobile, selectionLabel])
+  }, [actions, mobile, selectionLabel, hasSelection])
 
   useLayoutEffect(() => {
     if (restoreFocus.current) {
@@ -117,6 +136,9 @@ function VisibleSelectionActionBar({
     }
     if (visibleCount >= actions.length) setMenuOpened(false)
   }, [visibleCount, actions.length])
+
+  // Keep hooks unconditional; visibility changes restart measurement and clear transient state.
+  if (!hasSelection) return null
 
   const overflow = actions.slice(visibleCount)
   const glyph = (action: SelectionAction, showLabel = !compact) => (

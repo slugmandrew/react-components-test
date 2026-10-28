@@ -18,20 +18,15 @@ export type PageProps = {
 /**
  * A Page component to be used at the top level of each page with all other content contained within it.
  * Is responsible for setting the Document Title, wrapping content with a Stack with consistent gap value and the Page Header.
- * Page should be used and preferred in most cases, however if custom rendering of a page header component is needed (DocumentDefinitionDetails page & GroupForm for example),
- * use BasePage instead.
- * @param title - The title of the Document / what is shown in the browser tab. This will also be displayed in the Page Header.
- * @param header - An object to define what goes into the Page Header with the following properties:
- *   - headerTitle - Optional. Used to override the value passed in to pageTitle. Use when you want different text in the Page Header vs the document title. E.G. Dashboard page.
- *   - autoFocusTitle - Optional. Determines whether the page title should be automatically focused when the page is rendered. Defaults to true.
- *   - highlight - Optional. Determines which part of the page title will be highlighted. If not defined will default to the second word in the title.
- *   - leftSection - Optional. An array of React nodes, E.G. buttons, that will render next to the page title.
- *   - rightSection - Optional. An array of React nodes, E.G. buttons, that will render on the far right of the page title.
- *   - secondaryActions - Optional. An array of menu items that will render in a kebab menu on the far right of the page title.
- * @param gap - Optional. The size of the gap given to the surrounding Mantine stack. Will default to "lg" if not provided.
- * @param leftPanel - Optional. In-flow panel rendered to the left of the page header and content.
- * @param rightPanel - Optional. In-flow panel rendered to the right of the page header and content.
- * @param children - Optional. Any additional page content.
+ * Prefer Page for the standard scroll layout; when a custom page header is needed,
+ * use SimplePage instead.
+ *
+ * @param header - Heading, description, and action configuration passed to PageHeader.
+ * @param title - Browser tab title override; defaults to header.title and does not change the visible heading.
+ * @param gap - Gap within the main page stack. Defaults to lg.
+ * @param leftPanel - Optional in-flow panel to the left of the scrolling page.
+ * @param rightPanel - Optional in-flow panel to the right of the scrolling page.
+ * @param children - Content beneath the sticky page header.
  */
 export const Page: FC<PageProps> = ({ title, header, gap, leftPanel, rightPanel, children }) => {
   const mainRef = useRef<HTMLDivElement>(null)
@@ -100,8 +95,9 @@ type SimplePage = {
 /**
  * A simple component for wrapping a custom page header component for purposes of setting the Document Title.
  * Prefer Page component where possible.
- * @param pageTitle - The title of the Document / what is shown in the browser tab.
- * @param children - Optional. Any additional page content.
+ *
+ * @param pageTitle - Browser tab title, suffixed with the current app name or Lasernet Group.
+ * @param children - Optional content including a custom header.
  */
 export const SimplePage: FC<SimplePage> = ({ pageTitle, children }) => {
   const { currentAppName } = useGlobalStore()

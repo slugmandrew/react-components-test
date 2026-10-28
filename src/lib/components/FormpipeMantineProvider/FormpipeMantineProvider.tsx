@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from "react"
+import { FC, ReactNode } from "react"
 import {
   ActionIcon,
   Checkbox,
@@ -366,7 +366,20 @@ const resolver: CSSVariablesResolver = (theme) => ({
   },
 })
 
-export const FormpipeMantineProvider: FC<{ defaultColorScheme?: MantineColorScheme; children: ReactNode }> = ({ defaultColorScheme, children }) => (
+type FormpipeMantineProviderProps = {
+  defaultColorScheme?: MantineColorScheme
+  children: ReactNode
+}
+
+/**
+ * Root theme provider for the shared component library and consuming applications.
+ * Loads library fonts/styles and registers icons; mounts one top-centre notification host.
+ * Place once near the application root so descendants share the same Mantine theme.
+ *
+ * @param defaultColorScheme - Initial colour scheme for both the initialisation script and provider. Defaults to auto.
+ * @param children - Application content receiving shared component defaults, theme tokens, and notifications.
+ */
+export const FormpipeMantineProvider: FC<FormpipeMantineProviderProps> = ({ defaultColorScheme, children }) => (
   <>
     <ColorSchemeScript defaultColorScheme={defaultColorScheme ?? "auto"} />
     <MantineProvider defaultColorScheme={defaultColorScheme ?? "auto"} theme={formpipeTheme} cssVariablesResolver={resolver}>

@@ -1,6 +1,6 @@
-import type { DocumentHighlightOperator } from "./DocumentViewer"
+import { DocumentHighlightOperator } from "./DocumentViewer"
 
-// A visual aid: PDF.js and database word breakers can differ.
+/** Normalize search words; exact phrases preserve order and duplicates. PDF.js and database word breakers may differ. */
 export function contentHighlightTerms(query?: string, operator?: DocumentHighlightOperator): string[] {
   const words =
     query
@@ -18,6 +18,7 @@ type Span = { start: number; end: number }
 export type PdfHighlightSpan = Span & { match: number }
 export type PdfPageHighlights = PdfHighlightSpan[][]
 
+/** Escape extracted text and add marks for ordered, non-overlapping spans with document-wide match IDs. */
 export function highlightPdfSpans(text: string, spans: readonly PdfHighlightSpan[]): string {
   let end = 0
   let html = ""

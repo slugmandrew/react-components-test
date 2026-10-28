@@ -1,9 +1,18 @@
-import type { FormpipeIcon } from "../../../global/types"
-import { Icon, type IconProps } from "./Icon"
+import { FC } from "react"
+import { FormpipeIcon } from "../../../global/types"
+import { Icon, IconProps } from "./Icon"
 import { IconStack } from "../IconStack/IconStack"
 
-/** Renders a single icon or stack without button or menu behavior. */
-export function IconGraphic({ icon }: { icon: FormpipeIcon | IconProps[] }) {
+type IconGraphicProps = {
+  icon: FormpipeIcon | IconProps[]
+}
+
+/**
+ * Renders a single icon or stack without button or menu behavior.
+ *
+ * @param icon - Icon name or ordered layers rendered from back to front.
+ */
+export const IconGraphic: FC<IconGraphicProps> = ({ icon }) => {
   if (!Array.isArray(icon)) return <Icon name={icon} />
 
   return (

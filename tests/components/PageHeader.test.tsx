@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { FC, useState } from "react"
 import { fireEvent, screen } from "@testing-library/react"
 import { PageHeader } from "components/PageHeader/PageHeader"
 import { renderWithMantine } from "./renderWithMantine"
@@ -32,7 +32,7 @@ describe("PageHeader", () => {
 
   it("replaces and restores the title section while preserving right-hand actions", () => {
     const saveAction = vi.fn()
-    function Example() {
+    const Example: FC = () => {
       const [replaced, setReplaced] = useState(false)
       return (
         <>
@@ -42,7 +42,11 @@ describe("PageHeader", () => {
             highlight="Customer"
             description="Review the customer"
             leftSection={[<button key="edit">Edit</button>]}
-            rightSection={[<button key="save" onClick={saveAction}>Save</button>]}
+            rightSection={[
+              <button key="save" onClick={saveAction}>
+                Save
+              </button>,
+            ]}
             secondaryActions={[{ label: "Archive", icon: "file-plus", onClick: vi.fn() }]}
             titleSection={replaced ? <button>Contextual action</button> : undefined}
           />

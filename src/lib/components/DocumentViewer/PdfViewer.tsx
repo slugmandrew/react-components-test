@@ -1,8 +1,8 @@
 import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Flex, Group, Switch, Text, UnstyledButton } from "@mantine/core"
 import { Document } from "react-pdf"
-import type { PDFDocumentProxy } from "pdfjs-dist"
-import type { DocumentViewerProps } from "./DocumentViewer"
+import { PDFDocumentProxy } from "pdfjs-dist"
+import { DocumentViewerProps } from "./DocumentViewer"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { useToast } from "../../hooks/useToast"
 import { DocumentLoading } from "./DocumentLoading"
@@ -20,6 +20,15 @@ type PdfViewerProps = Pick<DocumentViewerProps, "data" | "highlightTerms" | "hig
   onLoadSuccess?: () => void
 }
 
+/**
+ * PDF preview with lazy page rendering, zoom, pagination, and search-match navigation.
+ * A new Blob resets zoom, page position, and search state. Controls are disabled while
+ * the first page renders or after loading fails; highlight extraction errors are reported separately.
+ *
+ * @param width - Fallback viewport width in pixels. Non-positive values render no preview.
+ * @param onLoadError - Handles PDF source/load/first-page-render errors instead of the default error toast.
+ * @param onLoadSuccess - Called when document metadata loads; controls remain disabled until the first page renders.
+ */
 export const PdfViewer: FC<PdfViewerProps> = ({
   data,
   width,

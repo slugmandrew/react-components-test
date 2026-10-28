@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { FC, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { Box, Checkbox, Table, Text } from "@mantine/core"
@@ -14,6 +14,7 @@ const actions: SelectionAction[] = [
   { id: "download", label: "Download", icon: "download", onClick: fn() },
   { id: "hide", label: "Hide", icon: "eye-slash", onClick: fn() },
   { id: "edit", label: "Edit file", icon: "file-pen", onClick: fn(), disabled: true, disabledReason: "Select one editable document" },
+  { id: "delete", label: "Delete", icon: "trash-can", onClick: fn(), destructive: true },
 ]
 
 const meta = {
@@ -111,7 +112,8 @@ export const Mobile: Story = {
       expect(button.getBoundingClientRect().width).toBeGreaterThanOrEqual(44)
     }
     const deleteAction = canvas.getByRole("button", { name: "Delete" })
-    const actionRow = deleteAction.parentElement!
+    const actionRow = deleteAction.parentElement
+    if (!actionRow) throw new Error("Expected actionRow to exist")
     actionRow.scrollLeft = actionRow.scrollWidth
     await waitFor(() => expect(deleteAction.getBoundingClientRect().right).toBeLessThanOrEqual(actionRow.getBoundingClientRect().right + 1))
     await userEvent.click(deleteAction)
@@ -163,7 +165,7 @@ export const ResizeOverflow: Story = {
   },
 }
 
-function DocumentSelection({ rows = 40, withPreview = false }: { rows?: number; withPreview?: boolean }) {
+const DocumentSelection: FC<{ rows?: number; withPreview?: boolean }> = ({ rows = 40, withPreview = false }) => {
   const [previewOpen, setPreviewOpen] = useState(false)
   const [selected, setSelected] = useState<number[]>([])
   const [message, setMessage] = useState("")
@@ -275,8 +277,12 @@ export const InPageHeader: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const title = canvas.getByRole("heading", { name: /Document\s*Search/ })
-    const header = title.closest("[data-page-header]")!
-    const scroll = header.parentElement!
+    const header = title.closest("[data-page-header]")
+    if (!header) throw new Error("Expected header to exist")
+    const scroll = header.parentElement
+    if (!scroll) throw new Error("Expected scroll to exist")
+    const titleContainer = title.parentElement
+    if (!titleContainer) throw new Error("Expected a title container")
     const titleLeft = title.getBoundingClientRect().left
     const save = canvas.getByRole("button", { name: "Save search" })
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select document 1" }))
@@ -285,12 +291,13 @@ export const InPageHeader: Story = {
     const expandedHeight = bar.getBoundingClientRect().height
     if (!mobile) expect(expandedHeight).toBe(44)
     expect(canvas.getByRole("heading", { name: /Document\s*Search/ })).toBe(title)
-    expect(title.parentElement!.getBoundingClientRect().width).toBe(1)
+    expect(titleContainer.getBoundingClientRect().width).toBe(1)
     expect(canvas.getByRole("button", { name: "Save search" })).toBe(save)
     await waitFor(() => expect(save).toBeVisible())
     if (!mobile) expect(bar.getBoundingClientRect().right).toBeLessThanOrEqual(save.getBoundingClientRect().left)
     expect(bar.getBoundingClientRect().left).toBeCloseTo(titleLeft, 0)
-    const icon = within(bar).getByRole("button", { name: "Open" }).querySelector("svg")!
+    const icon = within(bar).getByRole("button", { name: "Open" }).querySelector("svg")
+    if (!icon) throw new Error("Expected icon to exist")
     const iconHeight = icon.getBoundingClientRect().height
     const checkLayout = captureHeaderLayout(bar, [save])
     scroll.scrollTop = 400
@@ -324,7 +331,7 @@ export const InPageHeader: Story = {
     await userEvent.click(within(bar).getByRole("button", { name: "Clear selection" }))
     expect(canvas.queryByRole("group", { name: "Selection actions" })).not.toBeInTheDocument()
     expect(canvas.getByRole("heading", { name: /Document\s*Search/ })).toBe(title)
-    expect(title.parentElement!.getBoundingClientRect().width).toBeGreaterThan(1)
+    expect(titleContainer.getBoundingClientRect().width).toBeGreaterThan(1)
     scroll.scrollTop = 0
     await waitFor(() => expect(canvas.getByRole("button", { name: "Save search" })).toBeVisible())
   },
@@ -342,7 +349,8 @@ export const ShortPage: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select document 1" }))
     const bar = canvas.getByRole("group", { name: "Selection actions" })
-    const header = bar.closest("[data-page-header]")!
+    const header = bar.closest("[data-page-header]")
+    if (!header) throw new Error("Expected header to exist")
     expect(header).not.toHaveAttribute("data-compact")
     expect(bar.getBoundingClientRect().height).toBe(44)
     expect(canvas.getByText("Document 1.pdf").getBoundingClientRect().top).toBeGreaterThan(header.getBoundingClientRect().bottom)
@@ -358,10 +366,13 @@ export const InPageHeaderWithPreview: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select document 1" }))
     const bar = canvas.getByRole("group", { name: "Selection actions" })
-    const header = bar.closest("[data-page-header]")!
-    const scroll = header.parentElement!
+    const header = bar.closest("[data-page-header]")
+    if (!header) throw new Error("Expected header to exist")
+    const scroll = header.parentElement
+    if (!scroll) throw new Error("Expected scroll to exist")
     const left = bar.getBoundingClientRect().left
-    const icon = within(bar).getByRole("button", { name: "Open" }).querySelector("svg")!
+    const icon = within(bar).getByRole("button", { name: "Open" }).querySelector("svg")
+    if (!icon) throw new Error("Expected icon to exist")
     const iconHeight = icon.getBoundingClientRect().height
     const checkLabels = (visible: boolean) => {
       for (const action of actions) {
@@ -391,5 +402,39 @@ export const InPageHeaderWithPreview: Story = {
       checkLabels(true)
       checkWideLayout()
     })
+  },
+}
+
+export const SelectionLifecycle: Story = {
+  render: (args) => {
+    const [selectedCount, setSelectedCount] = useState(0)
+    return (
+      <Box w={280}>
+        <Button onClick={() => setSelectedCount((count) => (count > 0 ? 0 : 1))}>Toggle selection</Button>
+        <SelectionActionBar {...args} selectedCount={selectedCount} selectionLabel="Selected documents" />
+      </Box>
+    )
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const body = within(canvasElement.ownerDocument.body)
+    const toggle = canvas.getByRole("button", { name: "Toggle selection" })
+    expect(canvas.queryByRole("group", { name: "Selection actions" })).not.toBeInTheDocument()
+
+    await userEvent.click(toggle)
+    await userEvent.click(await canvas.findByRole("button", { name: "More actions" }))
+    await body.findByRole("menu")
+    // Clear selection while focus remains in the open menu, without an outside click closing it first.
+    toggle.click()
+    await waitFor(() => expect(canvas.queryByRole("group", { name: "Selection actions" })).not.toBeInTheDocument())
+    await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument())
+
+    await userEvent.click(toggle)
+    // Stable actions and label must not prevent measurement from restarting.
+    const more = await canvas.findByRole("button", { name: "More actions" })
+    expect(body.queryByRole("menu")).not.toBeInTheDocument()
+    await userEvent.click(more)
+    await userEvent.click(await body.findByRole("menuitem", { name: "Download" }))
+    expect(args.actions[2].onClick).toHaveBeenCalledOnce()
   },
 }

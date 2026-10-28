@@ -1,4 +1,4 @@
-import React, { FC, useId } from "react"
+import { FC, useId } from "react"
 import { Avatar, Badge, Group, Stack, Text, Tooltip } from "@mantine/core"
 import classes from "./UserCard.module.css"
 import { BaseCard, BaseCardProps } from "../BaseCard/BaseCard"
@@ -18,14 +18,12 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
  * UserCard component  is a **flexible card** that displays user information including username, full name, admin status, groups, and avatar.
  * It extends BaseCard and includes features like click handling and secondary actions for delete, clone, etc.
  *
- * @param username The username of the user (required).
- * @param fullName The full name of the user (optional).
- * @param isAdmin Boolean indicating if the user has admin privileges (optional).
- * @param groups An array of group names the user belongs to (optional).
- * @param onClick Action to perform when the card is clicked (optional).
- * @param avatarUrl Optional. The URL of the user's avatar image. If not provided, initials will be used.
+ * @param username - Required username used for the card heading and test identifier.
+ * @param fullName - Optional display name, also used to derive avatar initials.
+ * @param isAdmin - Show an administrator icon instead of the user icon. Defaults to false.
+ * @param groups - Group labels; four or more groups collapse to two badges and a summary. Defaults to an empty array.
+ * @param avatarUrl - Optional avatar image URL; otherwise initials are derived from fullName or username.
  * @param isDeactivated Optional. Defaults to false. Deactivated users show a ban icon and tooltip while card interactions remain available.
- * @param rest Any other props to pass to the underlying BaseCard component from BaseCard.
  */
 export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, isDeactivated = false, ...rest }) => {
   const tooltip = isDeactivated ? "User is deactivated" : undefined

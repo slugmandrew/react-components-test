@@ -1,3 +1,4 @@
+import { FC } from "react"
 import { Link, LinkProps, useLocation } from "wouter"
 import { AppLayout, AppSwitcher, ColorSchemeToggle, FormpipeSidebarItem, Header, NotificationDrawer, Sidebar } from "./lib/main"
 import { AccountDrawer } from "./pages/AccountDrawer"
@@ -96,7 +97,7 @@ const sidebarItems: FormpipeSidebarItem[] = [
 /**
  * This mini app is useful for showcasing / testing components that require more than just storybook.
  */
-function App() {
+const App: FC = () => {
   const [location] = useLocation()
   return (
     <AppLayout

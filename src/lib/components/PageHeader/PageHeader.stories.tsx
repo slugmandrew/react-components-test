@@ -502,6 +502,8 @@ export const StackedSecondaryAction: Story = {
     await waitFor(() => expect(within(menuItem).getByTestId("icon-magnifying-glass")).toBeVisible())
     expect(within(menuItem).getByTestId("icon-plus")).toBeVisible()
     await userEvent.click(menuItem)
-    expect(args.secondaryActions![0].onClick).toHaveBeenCalledOnce()
+    const firstAction = args.secondaryActions?.[0]
+    if (!firstAction) throw new Error("This story requires a secondary action")
+    expect(firstAction.onClick).toHaveBeenCalledOnce()
   },
 }

@@ -44,7 +44,7 @@ const meta = {
       </div>
     ),
   ],
-  render: (args, { loaded }) => <DocumentViewer {...args} data={(loaded.data as Blob | undefined) ?? args.data} />,
+  render: (args, { loaded }) => <DocumentViewer {...args} data={loaded.data instanceof Blob ? loaded.data : args.data} />,
 } satisfies Meta<typeof DocumentViewer>
 
 export default meta
@@ -75,8 +75,12 @@ export const PDFSinglePage: Story = {
     await expect(storyCanvas.getByRole("button", { name: "Next page" })).toBeDisabled()
 
     const frame = storyCanvas.getByTestId("document-viewer-frame")
-    const scrollArea = frame.querySelector(`.${classes.pdfViewport}`) as HTMLElement
-    const renderedPage = () => frame.querySelector("canvas") as HTMLCanvasElement
+    const scrollArea = storyCanvas.getByRole("region", { name: "PDF pages" })
+    const renderedPage = () => {
+      const canvas = frame.querySelector("canvas")
+      if (!canvas) throw new Error("Expected a rendered PDF canvas")
+      return canvas
+    }
     await waitFor(() => expect(scrollArea.scrollHeight).toBeGreaterThan(scrollArea.clientHeight))
     await expect(renderedPage().getBoundingClientRect().top).toBeGreaterThanOrEqual(scrollArea.getBoundingClientRect().top)
 
@@ -205,7 +209,8 @@ export const PDFExactPhrase: Story = {
     const firstPage = canvas.getByLabelText("PDF page 1")
     await waitFor(() => expect(firstPage.querySelectorAll(`mark.${classes.activeMatch}`)).toHaveLength(2))
     const viewport = canvas.getByRole("region", { name: "PDF pages" })
-    const mark = firstPage.querySelector("mark")!
+    const mark = firstPage.querySelector("mark")
+    if (!mark) throw new Error("Expected mark to exist")
     await waitFor(() => {
       expect(mark.getBoundingClientRect().top).toBeGreaterThanOrEqual(viewport.getBoundingClientRect().top)
       expect(mark.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom)

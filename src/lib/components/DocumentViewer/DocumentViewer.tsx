@@ -16,9 +16,7 @@ export type DocumentHighlightOperator = "ALL_WORDS" | "ANY_WORD" | "EXACT_PHRASE
 export type DocumentViewerProps = {
   data: Blob
   contentType: string
-  /** PDF words to highlight. Exact phrases preserve their order and repeated words. */
   highlightTerms?: readonly string[]
-  /** Defaults to whole-word highlighting; exact phrases can span text fragments and pages. */
   highlightOperator?: DocumentHighlightOperator
   onPdfLoadError?: (error: Error) => void
   onPdfLoadSuccess?: () => void
@@ -97,7 +95,19 @@ const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
   )
 }
 
-/** Renders a browser preview for a supported document type. */
+/**
+ * Responsive document preview for PDF, raster images, HTML, SVG, and XML.
+ * PDFs load lazily and support zoom, continuous scrolling, and optional text highlighting.
+ * Unsupported MIME types show a fallback message. Image object URLs and resize observers
+ * are released when their preview is replaced or unmounted.
+ *
+ * @param data - Document bytes. Replace the Blob to open a different document.
+ * @param contentType - MIME type used to select the preview; parameters such as charset are ignored.
+ * @param highlightTerms - PDF words to highlight. Exact phrases preserve their order and repeated words.
+ * @param highlightOperator - Defaults to whole-word highlighting; exact phrases can span text fragments and pages.
+ * @param onPdfLoadError - Handles PDF source/load/render errors; overrides the default error toast.
+ * @param onPdfLoadSuccess - Called when PDF metadata loads, before the first page necessarily finishes rendering.
+ */
 export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onPdfLoadError, onPdfLoadSuccess, highlightTerms, highlightOperator }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)

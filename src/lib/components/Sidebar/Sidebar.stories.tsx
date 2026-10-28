@@ -117,7 +117,8 @@ export const WithMenuScroll: Story = {
     const profile = await canvas.findByRole("link", { name: "Profile Settings" })
     await userEvent.click(profile)
     await expect(profile).toHaveAttribute("aria-current", "page")
-    const viewport = canvas.getByRole("navigation").querySelector(".mantine-ScrollArea-viewport")!
+    const viewport = canvas.getByRole("navigation").querySelector(".mantine-ScrollArea-viewport")
+    if (!viewport) throw new Error("Expected viewport to exist")
     await waitFor(() => expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight))
   },
 }
