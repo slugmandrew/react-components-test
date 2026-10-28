@@ -86,6 +86,17 @@ const SelectableTable: FC<SelectableTableProps> = ({ caption, enableDoubleClick 
   )
 }
 
+const ClickableTable: FC = () => {
+  const [openedPerson, setOpenedPerson] = useState<string>()
+
+  return (
+    <>
+      <Table columns={columns} data={showcasePeople} caption="Clickable people" onRowClick={setOpenedPerson} />
+      <output aria-label="Clicked row">{openedPerson ?? "No row clicked"}</output>
+    </>
+  )
+}
+
 const PaginatedTable: FC = () => {
   const [paginationState, setPaginationState] = useState<PaginationState>({ pageIndex: 0, pageSize: 2 })
 
@@ -135,6 +146,9 @@ export const TablePage: FC = () => {
         <TableShowcaseSection label="Selectable table">
           <SelectableTable caption="Selectable people" enableDoubleClick />
           <SelectableTable caption="Other selectable people" />
+        </TableShowcaseSection>
+        <TableShowcaseSection label="Clickable table">
+          <ClickableTable />
         </TableShowcaseSection>
         <TableShowcaseSection label="Paginated table">
           <PaginatedTable />

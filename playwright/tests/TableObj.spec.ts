@@ -157,6 +157,20 @@ test("dragging still selects copyable text without selecting or opening a row", 
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("Charlie")
 })
 
+test("dragging text does not invoke onRowClick, but an ordinary click does", async ({ tablePage, page }) => {
+  const name = tablePage.ClickableTable.getRow(0).getColumn(1).getByText("Charlie", { exact: true })
+
+  await selectTextByDragging(page, name)
+
+  expect(await page.evaluate(() => window.getSelection()?.toString())).toBe("Charlie")
+  await expect(tablePage.ClickedRow).toHaveText("No row clicked")
+  await page.keyboard.press("ControlOrMeta+c")
+  await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe("Charlie")
+
+  await tablePage.ClickableTable.getRow(1).getColumn(1).getByText("Alice", { exact: true }).click()
+  await expect(tablePage.ClickedRow).toHaveText("2")
+})
+
 test("double-click still selects words when the table has no double-click action", async ({ tablePage, page }) => {
   const name = tablePage.SecondarySelectableTable.getRow(1).getColumn(2).getByText("Alice", { exact: true })
 
@@ -204,9 +218,12 @@ async function selectTextByDragging(page: Page, text: Locator): Promise<void> {
   // Scrolling compacts the sticky header asynchronously, even with reduced motion.
   await text.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }))
   await expect(page.locator("[data-page-header]")).toHaveAttribute("data-compact")
-  // Recenter after compaction so the drag stays clear of scroll-area edges.
-  await text.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }))
   await text.hover()
+  // Hover can scroll to an edge while checking actionability; center again afterwards.
+  await text.evaluate(async (element) => {
+    element.scrollIntoView({ block: "center", behavior: "instant" })
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+  })
   const bounds = await text.evaluate((element) => {
     const range = document.createRange()
     range.selectNodeContents(element)
@@ -214,8 +231,8 @@ async function selectTextByDragging(page: Page, text: Locator): Promise<void> {
     return { x, y, width, height }
   })
   const y = bounds.y + bounds.height / 2
-  await page.mouse.move(bounds.x, y)
+  await page.mouse.move(bounds.x + 1, y)
   await page.mouse.down()
-  await page.mouse.move(bounds.x + bounds.width, y, { steps: 10 })
+  await page.mouse.move(bounds.x + bounds.width - 1, y, { steps: 10 })
   await page.mouse.up()
 }

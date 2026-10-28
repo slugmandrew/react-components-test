@@ -91,7 +91,7 @@ export type TableProps<T> = {
  * @param pagination - Controlled pagination configuration; omit to show all rows.
  * @param sorting - Controlled sorting configuration, supporting client or server sorting.
  * @param selection - Controlled row selection with a separately supplied checkbox column.
- * @param onRowClick - Receives the original row's id on eligible clicks; supply data with an id property.
+ * @param onRowClick - Receives the original row's id on clicks without text selection or dragging; supply data with an id property.
  * @param onRowDoubleClick - Receives the row and mouse event after the two normal clicks; ignores interactive controls and preserves drag-to-select text.
  * @param visibility - Controlled column visibility state and updater.
  * @param pinning - Controlled left/right column pinning state and updater.
@@ -217,6 +217,16 @@ export const Table = <T,>({
     [onRowDoubleClick, selection?.enableClickToSelect, selection?.enableMultiRowSelection],
   )
 
+  const isTextDrag = useCallback((event: ReactMouseEvent<HTMLTableRowElement>, isRangeSelection = false): boolean => {
+    const pointerDownPosition = rowPointerDownRef.current
+    rowPointerDownRef.current = null
+    if (pointerDownPosition && Math.hypot(event.clientX - pointerDownPosition.x, event.clientY - pointerDownPosition.y) > 4) {
+      return true
+    }
+    const textSelection = window.getSelection()
+    return !isRangeSelection && !!textSelection && !textSelection.isCollapsed && textSelection.toString().trim().length > 0
+  }, [])
+
   const handleSelectableRowClick = useCallback(
     (rowId: string) => (event: ReactMouseEvent<HTMLTableRowElement>) => {
       if (!selection) return
@@ -226,21 +236,9 @@ export const Table = <T,>({
         return
       }
 
-      const pointerDownPosition = rowPointerDownRef.current
-      rowPointerDownRef.current = null
-      if (pointerDownPosition) {
-        const deltaX = event.clientX - pointerDownPosition.x
-        const deltaY = event.clientY - pointerDownPosition.y
-        const pointerMoved = Math.hypot(deltaX, deltaY) > 4
-        if (pointerMoved) return
-      }
-
       const allowsMultiSelection = selection.enableMultiRowSelection !== false
       const isRangeSelection = event.shiftKey && allowsMultiSelection
-      const currentTextSelection = window.getSelection()
-      if (!isRangeSelection && currentTextSelection && !currentTextSelection.isCollapsed && currentTextSelection.toString().trim().length > 0) {
-        return
-      }
+      if (isTextDrag(event, isRangeSelection)) return
 
       const isModifierSelection = (event.ctrlKey || event.metaKey) && allowsMultiSelection
       let rangeRowIds: string[] | undefined
@@ -281,7 +279,7 @@ export const Table = <T,>({
         return { [rowId]: true }
       })
     },
-    [selection, table],
+    [selection, table, isTextDrag],
   )
 
   /**
@@ -490,12 +488,13 @@ export const Table = <T,>({
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
                   key={row.id ?? `row-${index}`}
-                  onMouseDown={selection?.enableClickToSelect || onRowDoubleClick ? handleRowMouseDown : undefined}
+                  onMouseDown={selection?.enableClickToSelect || onRowClick || onRowDoubleClick ? handleRowMouseDown : undefined}
                   onClick={
                     selection?.enableClickToSelect
                       ? handleSelectableRowClick(row.id)
                       : onRowClick
-                        ? () => {
+                        ? (event) => {
+                            if (isTextDrag(event)) return
                             if (typeof row.original === "object" && row.original !== null && "id" in row.original) {
                               onRowClick?.(row.original.id as T extends { id: infer U } ? U : never)
                             }

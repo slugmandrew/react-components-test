@@ -484,6 +484,37 @@ describe("Table", () => {
     expect(onRowDoubleClick).toHaveBeenCalledTimes(1)
   })
 
+  it("does not invoke the row click action after dragging", () => {
+    const onRowClick = vi.fn()
+    renderWithMantine(<Table columns={columns} data={data} onRowClick={onRowClick} />)
+    const cell = screen.getByText("Ada")
+
+    fireEvent.mouseDown(cell, { clientX: 10, clientY: 10 })
+    fireEvent.click(cell, { clientX: 40, clientY: 10 })
+    expect(onRowClick).not.toHaveBeenCalled()
+
+    fireEvent.mouseDown(cell, { clientX: 10, clientY: 10 })
+    fireEvent.click(cell, { clientX: 10, clientY: 10 })
+    expect(onRowClick).toHaveBeenCalledExactlyOnceWith("ada")
+  })
+
+  it("does not invoke the row click action while text is selected", () => {
+    const onRowClick = vi.fn()
+    renderWithMantine(<Table columns={columns} data={data} onRowClick={onRowClick} />)
+    const cell = screen.getByText("Ada")
+    const range = document.createRange()
+    range.selectNodeContents(cell)
+    const selection = window.getSelection()
+    if (!selection) throw new Error("Expected browser text selection")
+    selection.addRange(range)
+    try {
+      fireEvent.click(cell)
+      expect(onRowClick).not.toHaveBeenCalled()
+    } finally {
+      selection.removeAllRanges()
+    }
+  })
+
   it("opens rows by their model id when selection is disabled", () => {
     const onRowClick = vi.fn()
     renderWithMantine(<Table columns={columns} data={data.slice(0, 1)} onRowClick={onRowClick} />)
