@@ -1,5 +1,3 @@
-"use client"
-
 import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
 import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex, Tooltip } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"

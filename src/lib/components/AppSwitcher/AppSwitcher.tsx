@@ -1,5 +1,3 @@
-"use client"
-
 import { FC, useEffect, useState } from "react"
 import { Anchor, Group, Popover, Stack, Text } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"

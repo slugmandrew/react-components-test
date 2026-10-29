@@ -1,5 +1,3 @@
-"use client"
-
 import { FC, ReactNode } from "react"
 import { Box, Popover } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"

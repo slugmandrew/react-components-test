@@ -1,5 +1,3 @@
-"use client"
-
 import { ComponentType, Dispatch, FC, SetStateAction, useCallback, useEffect, useId, useRef, useState } from "react"
 import { ActionIcon, Collapse, Group, Menu, NavLink, ScrollArea, Text, Tooltip } from "@mantine/core"
 import { Icon } from "../Icon/Icon"
