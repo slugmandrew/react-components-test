@@ -37,6 +37,7 @@ import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
 import { Page } from "components/Page/Page"
 import { SidePanel } from "components/SidePanel/SidePanel"
+import { Title } from "components/Title/Title"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -386,11 +387,7 @@ const meta = {
             LinkComponent={MockLink}
             linkPropName={mockLinkPropName}
             logoLinkPath={"/home"}
-            customConfig={{
-              logoLightModeSrc: MockLogoLightMode,
-              logoDarkModeSrc: MockLogoDarkMode,
-              logoAlt: "Formpipe logo",
-            }}
+            title={<Title subtitle={true}>Lasernet Archive</Title>}
             rightSection={MockHeaderSignIn}
             showHamburger={false}
           />

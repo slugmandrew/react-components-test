@@ -38,7 +38,7 @@
   }
 
   &[data-modified] {
-    box-shadow: 0 0 0.3rem 0 light-dark(var(--mantine-color-secondary-2), var(--mantine-color-secondary-4));
+    box-shadow: 0 0 0.3rem 0 light-dark(var(--mantine-color-petroleum-2), var(--mantine-color-petroleum-4));
   }
 
   &:hover {

@@ -1,5 +1,3 @@
-"use client"
-
 import { FC } from "react"
 import { Burger } from "@mantine/core"
 import { useGlobalStore } from "../../hooks/useGlobalStore"

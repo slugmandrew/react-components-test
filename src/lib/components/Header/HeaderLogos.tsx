@@ -1,9 +1,7 @@
-"use client"
-
 import { FC, ReactNode, useState } from "react"
 import { Group, Image, useComputedColorScheme } from "@mantine/core"
-import LasernetLogoLightMode from "../../../public/lasernet-logo-symbol-red.svg"
-import LasernetLogoDarkMode from "../../../public/lasernet-logo-symbol-white.svg"
+import LasernetLogoLightMode from "../../../public/Lasernet-Icon-Primary-Petroleum.svg"
+import LasernetLogoDarkMode from "../../../public/Lasernet-Icon-White.svg"
 import { useIsMobile } from "../../hooks/useIsMobile"
 
 /**
@@ -38,7 +36,7 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ customConfig, title }) => {
   return (
     <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }}>
       {showCustomerLogo && customConfig ? (
-        <Image p={"sm"} src={activeLogoSrc} h={40} w={"auto"} fit={"contain"} alt={customConfig.logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
+        <Image pl={"xs"} src={activeLogoSrc} h={30} w={"auto"} fit={"contain"} alt={customConfig.logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
       ) : (
         <>
           <Image p={"sm"} src={isLightMode ? LasernetLogoLightMode : LasernetLogoDarkMode} h={50} w={"auto"} fit={"contain"} alt="Lasernet logo" />
