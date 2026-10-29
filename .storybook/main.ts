@@ -26,6 +26,22 @@ const config: StorybookConfig = {
   docs: {
     defaultName: "Documentation",
   },
+  viteFinal: (config) => ({
+    ...config,
+    build: {
+      ...config.build,
+      rolldownOptions: {
+        ...config.build?.rolldownOptions,
+        experimental: {
+          ...config.build?.rolldownOptions?.experimental,
+          // Rolldown 1.1.3 drops React-PDF's displayWorkerWarning import when
+          // lazy barrels combine with Storybook's strictExecutionOrder wrapping.
+          // Keep this disabled until that combination passes a built PDF story.
+          lazyBarrel: false,
+        },
+      },
+    },
+  }),
   logLevel: "none",
 }
 export default config
