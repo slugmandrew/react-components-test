@@ -1,19 +1,19 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { Box, Title } from "@mantine/core"
+import { Box } from "@mantine/core"
 import { Header } from "./Header"
 import { MockBreadcrumbs, MockHeaderActions, MockHeaderSignIn, MockRouterProvider, MockLink, mockLinkPropName, MockLinkProps } from "../../../storybook/mocks"
-import DMLogoLightMode from "../../../storybook/assets/autoform-dm-symbol.svg"
-import DMLogoDarkMode from "../../../storybook/assets/autoform-dm-symbol-white.svg"
-import PortalLogoLightMode from "../../../storybook/assets/lasernet-online-symbol.jpg"
+import LasernetLogoLightMode from "../../../storybook/assets/Lasernet-Logo-Primary-Dark.svg"
+import LasernetLogoDarkMode from "../../../storybook/assets/Lasernet-Logo-Off-White.svg"
+import { Title } from "components/Title/Title"
 
 const meta = {
   title: "Formpipe/Header",
   component: Header,
   args: {
     customConfig: {
-      logoLightModeSrc: DMLogoLightMode,
-      logoDarkModeSrc: DMLogoDarkMode,
-      logoAlt: "Formpipe Logo",
+      logoLightModeSrc: LasernetLogoLightMode,
+      logoDarkModeSrc: LasernetLogoDarkMode,
+      logoAlt: "Lasernet Logo",
     },
     LinkComponent: MockLink,
     linkPropName: mockLinkPropName,
@@ -56,11 +56,7 @@ const meta = {
       options: ["None", "MockTitleComponent"],
       mapping: {
         None: undefined,
-        MockTitleComponent: (
-          <Title order={4} mt={3}>
-            Lasernet.components
-          </Title>
-        ),
+        MockTitleComponent: <Title subtitle>Components</Title>,
       },
       table: {
         type: { summary: "ReactNode" },
@@ -115,8 +111,8 @@ type Story = StoryObj<typeof Header<MockLinkProps>>
 export const Default: Story = {
   args: {
     customConfig: {
-      logoLightModeSrc: PortalLogoLightMode,
-      logoDarkModeSrc: DMLogoDarkMode,
+      logoLightModeSrc: LasernetLogoLightMode,
+      logoDarkModeSrc: LasernetLogoDarkMode,
       logoAlt: "Lasernet.online Logo",
     },
     leftSection: "MockBreadcrumbs",
@@ -130,8 +126,8 @@ export const Default: Story = {
 export const WithRightSection: Story = {
   args: {
     customConfig: {
-      logoLightModeSrc: DMLogoLightMode,
-      logoDarkModeSrc: DMLogoDarkMode,
+      logoLightModeSrc: LasernetLogoLightMode,
+      logoDarkModeSrc: LasernetLogoDarkMode,
       logoAlt: "Keep Logo",
     },
     leftSection: "None",
@@ -145,8 +141,8 @@ export const WithRightSection: Story = {
 export const WithLeftSection: Story = {
   args: {
     customConfig: {
-      logoLightModeSrc: DMLogoLightMode,
-      logoDarkModeSrc: DMLogoDarkMode,
+      logoLightModeSrc: LasernetLogoLightMode,
+      logoDarkModeSrc: LasernetLogoDarkMode,
       logoAlt: "Keep Logo",
     },
     leftSection: "MockBreadcrumbs",

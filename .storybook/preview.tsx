@@ -91,10 +91,10 @@ const preview: Preview = {
     // Themes the Storybook manager UI (sidebar + header) in sync with the toggle.
     darkMode: {
       // Override the default dark theme
-      dark: { ...themes.dark, appBg: "#132638" }, // 'Dark Blue'
+      dark: { ...themes.dark, appBg: "#03324a" }, // 'Dark Blue'
       // Override the default light theme (themes.light, not themes.normal — the
       // latter no longer carries light text colors in Storybook 10's theming)
-      light: { ...themes.light, appBg: "#fcf3eb" }, // 'Warm Grey'
+      light: { ...themes.light, appBg: "#faf5eb" }, // 'Warm Off White'
       stylePreview: true, // Ensures docs.css gets applied when toggling
     },
     docs: {
