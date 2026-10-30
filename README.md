@@ -1,6 +1,6 @@
-# Formpipe React Components
+# Lasernet React Components
 
-Shared React component library for Formpipe products. This repository contains:
+Shared React component library for Lasernet products. This repository contains:
 
 - The published component library and shared hooks in `src/lib`
 - Exported Playwright-oriented test utilities in `src/lib/test-utils`
@@ -97,16 +97,16 @@ This repo deliberately keeps components and their testing helpers close together
 Consumers typically install the package and wrap their app in `FormpipeMantineProvider`:
 
 ```tsx
-import "@formpipe/react-components/style.css";
-import "@formpipe/react-components/Button.css";
-import { Button, FormpipeMantineProvider } from "@formpipe/react-components";
+import "@formpipe/react-components/style.css"
+import "@formpipe/react-components/Button.css"
+import { Button, FormpipeMantineProvider } from "@formpipe/react-components"
 
 export function App() {
   return (
     <FormpipeMantineProvider>
       <Button>Example</Button>
     </FormpipeMantineProvider>
-  );
+  )
 }
 ```
 
@@ -117,17 +117,11 @@ scrolling list and render canvases/text layers only near the viewport. The toolb
 the visible page and provides previous/next page, zoom, and fit-to-window controls.
 
 ```tsx
-import { DocumentViewer } from "@formpipe/react-components";
-import "@formpipe/react-components/DocumentViewer.css";
-
-<div style={{ height: 600 }}>
-  <DocumentViewer
-    data={pdfBlob}
-    contentType="application/pdf"
-    highlightTerms={["pension", "payment"]}
-    highlightOperator="EXACT_PHRASE"
-  />
-</div>;
+import { DocumentViewer } from "@formpipe/react-components"
+import "@formpipe/react-components/DocumentViewer.css"
+;<div style={{ height: 600 }}>
+  <DocumentViewer data={pdfBlob} contentType="application/pdf" highlightTerms={["pension", "payment"]} highlightOperator="EXACT_PHRASE" />
+</div>
 ```
 
 Search highlighting is optional. `ALL_WORDS` (the default) and `ANY_WORD` highlight each
@@ -151,12 +145,12 @@ The tray hides while navigation or a drawer is open and reserves space so it can
 Load the provider stylesheet first, then component styles when consuming the built package:
 
 ```tsx
-import "@formpipe/react-components/style.css";
-import "@formpipe/react-components/Page.css";
-import "@formpipe/react-components/PageHeader.css";
-import "@formpipe/react-components/Title.css";
-import "@formpipe/react-components/Button.css";
-import "@formpipe/react-components/ActionIcon.css";
+import "@formpipe/react-components/style.css"
+import "@formpipe/react-components/Page.css"
+import "@formpipe/react-components/PageHeader.css"
+import "@formpipe/react-components/Title.css"
+import "@formpipe/react-components/Button.css"
+import "@formpipe/react-components/ActionIcon.css"
 ```
 
 `Button`, `ActionIcon`, and `Title` inherit compact sizing without being cloned or remounted.
@@ -199,23 +193,21 @@ The bar disappears when `selectedCount` is zero. The app owns the selection stat
 action callbacks, permissions, and any confirmation dialogs.
 
 ```tsx
-import "@formpipe/react-components/SelectionActionBar.css";
-
-<Page
+import "@formpipe/react-components/SelectionActionBar.css"
+;<Page
   header={{
     title: "Document Search",
     highlight: "Document",
-    titleSection: selectedCount > 0 ? (
-      <SelectionActionBar
-        selectedCount={selectedCount}
-        selectionLabel={`${selectedCount} documents selected`}
-        onClear={clearSelection}
-        actions={actions}
-      />
-    ) : undefined,
-    rightSection: [<Button key="save" onClick={saveSearch}>Save search</Button>],
-  }}
->
+    titleSection:
+      selectedCount > 0 ? (
+        <SelectionActionBar selectedCount={selectedCount} selectionLabel={`${selectedCount} documents selected`} onClear={clearSelection} actions={actions} />
+      ) : undefined,
+    rightSection: [
+      <Button key="save" onClick={saveSearch}>
+        Save search
+      </Button>,
+    ],
+  }}>
   {content}
 </Page>
 ```
@@ -239,7 +231,7 @@ Each action requires a stable `id`, `label`, `icon`, and `onClick`. Icons can be
 names or `IconProps[]` stacks. Optional `disabled`, `disabledReason`, and
 `destructive` props control availability and overflow-menu presentation.
 Override `selectionLabel`, `clearLabel`, `moreLabel`, and `ariaLabel` for localized text.
-See **Formpipe / SelectionActionBar** for desktop, mobile, resizing, and header stories.
+See **Lasernet / SelectionActionBar** for desktop, mobile, resizing, and header stories.
 
 ### Card secondary actions
 
@@ -272,9 +264,9 @@ const createSearch: FormpipeMenuItem = {
     { name: "circle-plus", transform: { size: 8, x: 5, y: -5 } },
   ],
   onClick: openCreateSearch,
-};
+}
 
-<ActionIcon icon={createSearch.icon} aria-label={createSearch.label} onClick={createSearch.onClick} />;
+;<ActionIcon icon={createSearch.icon} aria-label={createSearch.label} onClick={createSearch.onClick} />
 ```
 
 ### Icons
@@ -282,9 +274,8 @@ const createSearch: FormpipeMenuItem = {
 Use icons through the `Icon` component, passing a `name` from our curated subset:
 
 ```tsx
-import { Icon } from "@formpipe/react-components";
-
-<Icon name="circle-check" size="lg" />;
+import { Icon } from "@formpipe/react-components"
+;<Icon name="circle-check" size="lg" />
 ```
 
 Valid names are the `FormpipeIcon` union, derived from the keys of [src/global/icons.ts](src/global/icons.ts). To add an icon, import it into that file and add a keyed entry — no consumer changes are required.

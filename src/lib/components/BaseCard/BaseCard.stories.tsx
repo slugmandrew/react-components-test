@@ -9,7 +9,7 @@ import { Icon } from "../Icon/Icon"
 import React from "react"
 
 const meta = {
-  title: "Formpipe/Cards/BaseCard",
+  title: "Lasernet/Cards/BaseCard",
   component: BaseCard,
   argTypes: {
     onClick: {

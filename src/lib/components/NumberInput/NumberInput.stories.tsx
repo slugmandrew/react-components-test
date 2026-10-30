@@ -23,11 +23,11 @@ type Story = StoryObj<typeof NumberInput>
  */
 export const Default: Story = {
   args: {
-    label: "Formpipe Number Input",
+    label: "Lasernet Number Input",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const input = canvas.getByLabelText("Formpipe Number Input", {
+    const input = canvas.getByLabelText("Lasernet Number Input", {
       selector: "input",
     })
 
@@ -42,7 +42,7 @@ export const Default: Story = {
 
 export const Required: Story = {
   args: {
-    label: "Formpipe Number Input",
+    label: "Lasernet Number Input",
     required: true,
   },
 }
@@ -52,8 +52,8 @@ export const Required: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "Formpipe Number Input",
-    value: "Formpipe Number Input Disabled",
+    label: "Lasernet Number Input",
+    value: "Lasernet Number Input Disabled",
     disabled: true,
   },
 }
@@ -83,7 +83,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Number Input",
+    label: "Lasernet Number Input",
   },
 }
 
@@ -100,7 +100,7 @@ export const WithDescription: Story = {
 export const WithLabelAndDescription: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Number Input",
+    label: "Lasernet Number Input",
     description: "This is a test description sentence.",
   },
 }
@@ -108,7 +108,7 @@ export const WithLabelAndDescription: Story = {
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Number Input",
+    label: "Lasernet Number Input",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },

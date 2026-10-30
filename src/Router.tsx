@@ -17,6 +17,16 @@ import { InputPage } from "./pages/showcase/InputPage"
 import { SegmentedControlPage } from "./pages/showcase/SegmentedControlPage"
 import { DatePickerPage } from "./pages/showcase/DatePickerPage"
 
+import { LoadingSpinnerPage } from "./pages/showcase/LoadingSpinnerPage"
+import { SuspenseSpinnerPage } from "./pages/showcase/SuspenseSpinnerPage"
+import { ErrorReferencePage } from "./pages/showcase/ErrorReferencePage"
+import { NotFoundPage } from "./pages/showcase/NotFoundPage"
+import { ErrorDisplayPage } from "./pages/showcase/ErrorDisplayPage"
+import { BoundaryPage } from "./pages/showcase/BoundaryPage"
+import { AppStatusPage } from "./pages/showcase/AppStatusPage"
+import { ToggleButtonsPage } from "./pages/showcase/ToggleButtonsPage"
+import { QuickNavigationPage } from "./pages/showcase/QuickNavigationPage"
+
 export const Router: FC = () => {
   return (
     <>
@@ -31,6 +41,7 @@ export const Router: FC = () => {
       <Route path={Routes.PlaywrightShowcase.SideDrawerTabbed} component={SideDrawerTabbedPage} />
       <Route path={Routes.PlaywrightShowcase.SidePanel} component={SidePanelPage} />
       {/* Inputs */}
+      <Route path={Routes.PlaywrightShowcase.ToggleButtons} component={ToggleButtonsPage} />
       <Route path={Routes.PlaywrightShowcase.DatePicker} component={DatePickerPage} />
       <Route path={Routes.PlaywrightShowcase.Input} component={InputPage} />
       <Route path={Routes.PlaywrightShowcase.Select} component={SelectPage} />
@@ -38,6 +49,16 @@ export const Router: FC = () => {
       <Route path={Routes.PlaywrightShowcase.SegmentedControl} component={SegmentedControlPage} />
       {/* Table */}
       <Route path={Routes.PlaywrightShowcase.Table} component={TablePage} />
+      {/* Loading and errors */}
+      <Route path={Routes.PlaywrightShowcase.LoadingSpinner} component={LoadingSpinnerPage} />
+      <Route path={Routes.PlaywrightShowcase.SuspenseSpinner} component={SuspenseSpinnerPage} />
+      <Route path={Routes.PlaywrightShowcase.Boundary} component={BoundaryPage} />
+      <Route path={Routes.PlaywrightShowcase.NotFound} component={NotFoundPage} />
+      <Route path={Routes.PlaywrightShowcase.ErrorDisplay} component={ErrorDisplayPage} />
+      <Route path={Routes.PlaywrightShowcase.ErrorReference} component={ErrorReferencePage} />
+      <Route path={Routes.PlaywrightShowcase.AppStatus} component={AppStatusPage} />
+      {/* Navigation */}
+      <Route path={Routes.PlaywrightShowcase.QuickNavigation} component={QuickNavigationPage} />
       {/* Other Pages */}
       <Route path={Routes.NotificationsSystem} component={NotificationsSystem} />
     </>

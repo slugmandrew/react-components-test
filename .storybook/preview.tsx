@@ -38,7 +38,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        order: ["React Component Library", "Formpipe", "Mantine", "Examples"],
+        order: ["React Component Library", "Lasernet", "Mantine", "Examples"],
       },
     },
     controls: {
@@ -116,7 +116,7 @@ const preview: Preview = {
     },
   },
   /**
-   * Wrap all stories in the Formpipe Mantine theme provider and bridge the dark-mode toggle to Mantine.
+   * Wrap all stories in the Lasernet Mantine theme provider and bridge the dark-mode toggle to Mantine.
    */
   decorators: [
     (Story) => (

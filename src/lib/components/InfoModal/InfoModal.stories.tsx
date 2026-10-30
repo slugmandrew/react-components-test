@@ -8,7 +8,7 @@ import { useState } from "react"
 // @ts-ignore
 const meta = {
   component: InfoModal,
-  title: "Formpipe/Modals/InfoModal",
+  title: "Lasernet/Modals/InfoModal",
   args: {
     title: "Info Modal",
     opened: true,

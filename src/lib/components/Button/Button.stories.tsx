@@ -4,14 +4,14 @@ import { Button } from "./Button"
 import { iconControl, sizeControl, variantControl } from "../../../storybook/mixins"
 
 const meta = {
-  title: "Formpipe/Button",
+  title: "Lasernet/Button",
   component: Button,
   parameters: {
     layout: "centered",
   },
   args: {
     size: "md",
-    children: "Formpipe Button",
+    children: "Lasernet Button",
     variant: "outline",
     onClick: fn(),
   },

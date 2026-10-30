@@ -22,7 +22,7 @@ type Story = StoryObj<typeof DateTimePicker>
  */
 export const Default: Story = {
   args: {
-    label: "Formpipe Date Time Picker",
+    label: "Lasernet Date Time Picker",
     value: new Date(2001, 0, 1, 12, 30, 0),
   },
 }
@@ -32,7 +32,7 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "Formpipe Date Time Picker",
+    label: "Lasernet Date Time Picker",
     value: new Date(2001, 0, 1, 12, 30, 0),
     disabled: true,
   },
@@ -62,7 +62,7 @@ export const Error: Story = {
  */
 export const WithLabel: Story = {
   args: {
-    label: "Formpipe Date Time Picker",
+    label: "Lasernet Date Time Picker",
   },
 }
 
@@ -77,14 +77,14 @@ export const WithDescription: Story = {
 
 export const WithLabelAndDescription: Story = {
   args: {
-    label: "Formpipe Date Time Picker",
+    label: "Lasernet Date Time Picker",
     description: "This is a test description sentence.",
   },
 }
 
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
-    label: "Formpipe Date Time Picker",
+    label: "Lasernet Date Time Picker",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },

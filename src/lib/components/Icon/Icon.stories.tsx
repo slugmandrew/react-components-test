@@ -7,7 +7,7 @@ import { icons } from "../../../global/icons"
 import { FormpipeIcon } from "../../../global/types"
 
 const meta = {
-  title: "Formpipe/Icon",
+  title: "Lasernet/Icon",
   component: Icon,
   args: {
     name: "lock-keyhole",

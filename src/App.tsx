@@ -1,7 +1,7 @@
 import { FC } from "react"
 import { Link, LinkProps, useLocation } from "wouter"
 import { AppLayout, AppSwitcher, ColorSchemeToggle, FormpipeSidebarItem, Header, NotificationDrawer, Sidebar } from "./lib/main"
-import { AccountDrawer } from "./pages/AccountDrawer"
+import { DemoAccountDrawer } from "./pages/AccountDrawer"
 import { Routes } from "./routes"
 import { Router } from "./Router"
 import logoLightMode from "./assets/Lasernet-Archive-Logo-Primary-Dark.svg"
@@ -55,6 +55,11 @@ const sidebarItems: FormpipeSidebarItem[] = [
       },
       // Inputs
       {
+        label: "ToggleButtons",
+        path: Routes.PlaywrightShowcase.ToggleButtons,
+        icon: "key",
+      },
+      {
         label: "DatePicker",
         path: `${Routes.PlaywrightShowcase.DatePicker}`,
         icon: "key",
@@ -85,6 +90,47 @@ const sidebarItems: FormpipeSidebarItem[] = [
         path: `${Routes.PlaywrightShowcase.Table}`,
         icon: "key",
       },
+      // Loading, errors and navigation
+      {
+        label: "LoadingSpinner",
+        path: Routes.PlaywrightShowcase.LoadingSpinner,
+        icon: "key",
+      },
+      {
+        label: "SuspenseSpinner",
+        path: Routes.PlaywrightShowcase.SuspenseSpinner,
+        icon: "key",
+      },
+      {
+        label: "ErrorReference",
+        path: Routes.PlaywrightShowcase.ErrorReference,
+        icon: "key",
+      },
+      {
+        label: "NotFound",
+        path: Routes.PlaywrightShowcase.NotFound,
+        icon: "key",
+      },
+      {
+        label: "ErrorDisplay",
+        path: Routes.PlaywrightShowcase.ErrorDisplay,
+        icon: "key",
+      },
+      {
+        label: "Boundary",
+        path: Routes.PlaywrightShowcase.Boundary,
+        icon: "key",
+      },
+      {
+        label: "AppStatus",
+        path: Routes.PlaywrightShowcase.AppStatus,
+        icon: "key",
+      },
+      {
+        label: "QuickNavigation",
+        path: Routes.PlaywrightShowcase.QuickNavigation,
+        icon: "key",
+      },
     ],
   },
   {
@@ -111,7 +157,7 @@ const App: FC = () => {
             logoDarkModeSrc: logoDarkMode,
             logoAlt: "Lasernet Archive home",
           }}
-          rightSection={[<ColorSchemeToggle />, <NotificationDrawer />, <AppSwitcher />, <AccountDrawer />]}
+          rightSection={[<ColorSchemeToggle />, <NotificationDrawer />, <AppSwitcher />, <DemoAccountDrawer />]}
         />
       }
       sidebar={

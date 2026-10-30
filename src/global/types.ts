@@ -3,7 +3,7 @@ import { Dispatch, ReactNode, SetStateAction } from "react"
 import { IconProps } from "../lib/components/Icon/Icon"
 
 /**
- * General-purpose types that serve as a custom API for all Formpipe components.
+ * General-purpose types that serve as a custom API for all Lasernet components.
  *
  * The idea is to abstract away Mantine as a dependency,
  * so that we can swap it out for another library in the future.

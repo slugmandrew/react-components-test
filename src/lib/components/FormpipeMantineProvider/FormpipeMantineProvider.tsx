@@ -8,6 +8,7 @@ import {
   Highlight,
   Input,
   InputWrapper,
+  Loader,
   MantineColorScheme,
   MantineColorsTuple,
   MantineProvider,
@@ -190,6 +191,11 @@ const formpipeTheme: MantineThemeOverride = {
 
   // Customise components globally
   components: {
+    Loader: Loader.extend({
+      defaultProps: {
+        type: "bars",
+      },
+    }),
     ActionIcon: ActionIcon.extend({
       classNames: actionIconClasses,
     }),

@@ -4,7 +4,7 @@ import { Icon } from "../Icon/Icon"
 import { Group } from "@mantine/core"
 
 const meta = {
-  title: "Formpipe/IconStack",
+  title: "Lasernet/IconStack",
   component: IconStack,
   argTypes: {
     size: {

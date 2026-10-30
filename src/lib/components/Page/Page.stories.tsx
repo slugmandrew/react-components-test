@@ -8,7 +8,7 @@ import { Box, Group, Stack, Text } from "@mantine/core"
 type Story = StoryObj<typeof Page>
 
 export default {
-  title: "Formpipe/Page",
+  title: "Lasernet/Page",
   component: Page,
   parameters: {
     layout: "fullscreen",

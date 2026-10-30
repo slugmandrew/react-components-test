@@ -8,7 +8,7 @@ import { useDisclosure } from "@mantine/hooks"
 
 const meta = {
   component: ConfirmationModal,
-  title: "Formpipe/Modals/ConfirmationModal",
+  title: "Lasernet/Modals/ConfirmationModal",
   args: {
     title: "Confirmation Modal",
     opened: true,

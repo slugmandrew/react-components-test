@@ -1,10 +1,7 @@
 import { FC } from "react"
-import { Title } from "components/Title/Title"
+import { Redirect } from "wouter"
+import { Routes } from "../../routes"
 
 export const PlaywrightShowcasePage: FC = () => {
-  return (
-    <>
-      <Title>Playwright Showcase</Title>
-    </>
-  )
+  return <Redirect to={Routes.PlaywrightShowcase.ActionCard} replace />
 }

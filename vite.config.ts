@@ -43,6 +43,7 @@ export default defineConfig({
         "@mantine/form",
         "@mantine/hooks",
         "@mantine/notifications",
+        "@mantine/spotlight",
         // Other peer dependencies
         "dayjs",
         "zustand",

@@ -23,7 +23,7 @@ type Story = StoryObj<typeof FileInput>
  */
 export const Default: Story = {
   args: {
-    label: "Formpipe File Input",
+    label: "Lasernet File Input",
   },
 }
 
@@ -32,7 +32,7 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "Formpipe File Input",
+    label: "Lasernet File Input",
     disabled: true,
   },
 }
@@ -62,7 +62,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe File Input",
+    label: "Lasernet File Input",
   },
 }
 
@@ -79,7 +79,7 @@ export const WithDescription: Story = {
 export const WithLabelAndDescription: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe File Input",
+    label: "Lasernet File Input",
     description: "This is a test description sentence.",
   },
 }
@@ -87,7 +87,7 @@ export const WithLabelAndDescription: Story = {
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe File Input",
+    label: "Lasernet File Input",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },

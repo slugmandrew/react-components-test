@@ -3,7 +3,7 @@ import { SectionHeading } from "./SectionHeading"
 import { textOptions } from "../../../storybook/mixins"
 
 const meta = {
-  title: "Formpipe/SectionHeading",
+  title: "Lasernet/SectionHeading",
   component: SectionHeading,
   parameters: {
     layout: "centered",

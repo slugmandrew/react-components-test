@@ -9,7 +9,7 @@ import { Button } from "../Button/Button"
 /** Mock child component */
 const MockChild: ReactNode = (
   <Flex justify="center" direction="column">
-    <Text size="xl">Formpipe Expandable Panel Mock Content</Text>
+    <Text size="xl">Lasernet Expandable Panel Mock Content</Text>
     <Text size="sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Text>
   </Flex>
 )
@@ -52,7 +52,7 @@ const mockControlsCentreContent: ReactNode = (
   <Group>
     <Select data={["AND", "OR"]} defaultValue="AND" maw={100} />
     {mockActionButtons.map((actionButton: PanelAction) => (
-      <Button size="sm" variant="outline" aria-label={`Formpipe Expandable Panel-${actionButton.label}-panel-button`} leftIcon={actionButton.icon}>
+      <Button size="sm" variant="outline" aria-label={`Lasernet Expandable Panel-${actionButton.label}-panel-button`} leftIcon={actionButton.icon}>
         {actionButton.label}
       </Button>
     ))}
@@ -68,10 +68,10 @@ const mockTextCentreContent: ReactNode = (
 )
 
 const meta = {
-  title: "Formpipe/ExpandablePanel",
+  title: "Lasernet/ExpandablePanel",
   component: ExpandablePanel,
   args: {
-    title: "Formpipe Expandable Panel",
+    title: "Lasernet Expandable Panel",
     subtitle: "",
     isOpen: false,
     icon: undefined,
@@ -264,7 +264,7 @@ export const Disabled: Story = {
  */
 export const WithSubtitle: Story = {
   args: {
-    subtitle: "Formpipe Expandable Panel Subtitle",
+    subtitle: "Lasernet Expandable Panel Subtitle",
   },
 }
 
@@ -273,7 +273,7 @@ export const WithSubtitle: Story = {
  */
 export const LongTitle: Story = {
   args: {
-    title: "Formpipe Expandable Panel With An Extremely Long Title To See How The Component Renders",
+    title: "Lasernet Expandable Panel With An Extremely Long Title To See How The Component Renders",
   },
 }
 
@@ -282,9 +282,9 @@ export const LongTitle: Story = {
  */
 export const WithLongSubtitle: Story = {
   args: {
-    title: "Formpipe Expandable Panel With An Extremely Long Title To See How The Component Renders",
+    title: "Lasernet Expandable Panel With An Extremely Long Title To See How The Component Renders",
     subtitle:
-      "Formpipe Expandable Panel With An Extremely Long Subtitle To See How The Component Renders Formpipe Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
+      "Lasernet Expandable Panel With An Extremely Long Subtitle To See How The Component Renders Lasernet Expandable Panel With An Extremely Long Subtitle To See How The Component Renders",
   },
 }
 
@@ -293,7 +293,7 @@ export const WithLongSubtitle: Story = {
  */
 export const WithGridAreaOnClick: Story = {
   args: {
-    title: "Formpipe Expandable Panel With the an OnClick event in the grid area",
+    title: "Lasernet Expandable Panel With the an OnClick event in the grid area",
     toggleOpenOnGrid: true,
   },
 }

@@ -13,7 +13,7 @@ import { useGlobalStore } from "../../hooks/useGlobalStore"
 type Story = StoryObj<typeof PageHeader>
 
 export default {
-  title: "Formpipe/PageHeader",
+  title: "Lasernet/PageHeader",
   component: PageHeader,
 } satisfies Meta<typeof PageHeader>
 

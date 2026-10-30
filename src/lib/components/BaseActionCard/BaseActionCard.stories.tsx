@@ -4,7 +4,7 @@ import { fn, within } from "storybook/test"
 import { Title, Tooltip } from "@mantine/core"
 
 const meta = {
-  title: "Formpipe/Cards/BaseActionCard",
+  title: "Lasernet/Cards/BaseActionCard",
   component: BaseActionCard,
   argTypes: {
     onClick: {

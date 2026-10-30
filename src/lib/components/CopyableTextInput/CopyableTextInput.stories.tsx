@@ -1,7 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { CopyableTextInput } from "./CopyableTextInput"
 const meta = {
-  title: "Formpipe/CopyableTextInput",
+  title: "Lasernet/CopyableTextInput",
   component: CopyableTextInput,
   args: { label: "Client ID", value: "client-123456789" },
   decorators: [

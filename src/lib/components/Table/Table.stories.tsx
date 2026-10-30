@@ -53,7 +53,7 @@ const nestedColumns: GroupColumnDef<Person>[] = [
 // region Storybook Meta
 
 const meta = {
-  title: "Formpipe/Table",
+  title: "Lasernet/Table",
   component: Table,
   argTypes: {
     columns: {

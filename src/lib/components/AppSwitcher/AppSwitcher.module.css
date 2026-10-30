@@ -40,7 +40,7 @@
 .switcherLogo {
   width: 40px;
   padding-top: 4px;
-  content: light-dark(url("../../images/formpipe-symbol.svg"), url("../../images/formpipe-symbol-white.svg"));
+  content: light-dark(url("../../../public/Lasernet-Icon-Primary-Petroleum.svg"), url("../../../public/Lasernet-Icon-White.svg"));
 
   @media (max-width: $mantine-breakpoint-sm) {
     width: 20px;

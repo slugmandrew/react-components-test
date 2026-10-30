@@ -17,7 +17,7 @@ const operators: Option[] = [
 ]
 
 const meta = {
-  title: "Formpipe/Dropdown",
+  title: "Lasernet/Dropdown",
   component: Dropdown,
   parameters: {
     layout: "centered",

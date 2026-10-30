@@ -6,7 +6,7 @@ import { SidePanel } from "./SidePanel"
 type Story = StoryObj<typeof SidePanel>
 
 export default {
-  title: "Formpipe/SidePanel",
+  title: "Lasernet/SidePanel",
   component: SidePanel,
 } satisfies Meta<typeof SidePanel>
 
