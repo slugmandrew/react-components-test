@@ -1,7 +1,7 @@
-import { FC } from "react"
+import { FC, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, waitFor, within } from "storybook/test"
-import { Box, Group, List, Stack, Tabs, Text, TextInput } from "@mantine/core"
+import { Box, Group, List, Stack, Switch, Tabs, Text, TextInput } from "@mantine/core"
 import { PageHeaderProps } from "../PageHeader/PageHeader"
 import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
@@ -10,6 +10,7 @@ import { Sidebar } from "../Sidebar/Sidebar"
 import { SideDrawerTabbed } from "../SideDrawerTabbed/SideDrawerTabbed"
 import { sidebarNavItems } from "../../../storybook/mixins"
 import { SideDrawer } from "../SideDrawer/SideDrawer"
+import DummyPDF from "../../../storybook/assets/dummy.pdf"
 import {
   mockBottomLinkItem,
   MockHeaderActions,
@@ -38,6 +39,7 @@ import { useSideDrawer } from "../../hooks/useSideDrawer"
 import { Page } from "components/Page/Page"
 import { SidePanel } from "components/SidePanel/SidePanel"
 import { Title } from "components/Title/Title"
+import { DocumentViewer } from "components/DocumentViewer/DocumentViewer"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -102,6 +104,34 @@ const SideDrawerSimpleButton: FC = () => {
       <SideDrawer name={"simple"} location={"right"} title={"Side Drawer"}>
         <DrawerContent />
       </SideDrawer>
+    </Page>
+  )
+}
+
+const SideDrawerDocumentViewerButton: FC<{ data: Blob }> = ({ data }) => {
+  const { toggle } = useSideDrawer("simple", "right")
+  const [highlighting, setHighlighting] = useState(true)
+
+  return (
+    <Page header={{ ...MockPageHeaderProps }}>
+      <Button variant={"outline"} onClick={toggle}>
+        Open Document Viewer
+      </Button>
+      <Switch label={"Highlight search words"} checked={highlighting} onChange={(event) => setHighlighting(event.currentTarget.checked)} />
+      <SideDrawerTabbed
+        name={"simple"}
+        location={"right"}
+        tabs={[
+          {
+            id: "doc",
+            title: "Document Viewer",
+            content: <DocumentViewer data={data} contentType={"application/pdf"} highlightTerms={highlighting ? ["Formpipe"] : undefined} />,
+            removePadding: true,
+          },
+          { id: "other1", title: "Another Tab", content: <Text>This is just another tab. You had to look, didn't you?</Text> },
+          { id: "other2", title: "Another Tab", content: <Text>Seriously? There's nothing to see here.</Text> },
+        ]}
+      />
     </Page>
   )
 }
@@ -531,6 +561,29 @@ export const SideDrawerSimple: Story = {
     footer: "None",
     header: "MockHeaderActionIcons",
     children: <SideDrawerSimpleButton />,
+  },
+}
+
+export const SideDrawerWithDocumentViewer: Story = {
+  loaders: [
+    async () => ({
+      data: await fetch(DummyPDF).then((response) => response.blob()),
+    }),
+  ],
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+  },
+  render: (args, { loaded }) => {
+    if (!(loaded.data instanceof Blob)) {
+      throw new Error("Expected the PDF loader to return a Blob")
+    }
+    return (
+      <AppLayout {...args}>
+        <SideDrawerDocumentViewerButton data={loaded.data} />
+      </AppLayout>
+    )
   },
 }
 

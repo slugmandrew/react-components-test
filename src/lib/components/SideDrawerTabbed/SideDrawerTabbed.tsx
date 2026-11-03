@@ -15,6 +15,7 @@ export type SideDrawerTab = {
   title: string
   content: ReactNode
   footer?: SideDrawerSection
+  removePadding?: boolean
 }
 
 export type SideDrawerTabbedProps = {
@@ -44,8 +45,8 @@ export type SideDrawerTabbedProps = {
  * @param mainTabControl Optional additional content to show only on the 'main' visible tab (it doesn't show on the expanded tab). Appears above the tab contents.
  * @param onTabChange Optional callback for when a tab change is requested. If provided, the callback for actioning the tab change is passed as a prop, so must be called `onTabChange:(changeTab) => if(condition) changeTab()`
  * @param onClose Optional callback for when the side drawer close action is requested. If provided, the callback for actioning the close is passed as a prop, so must be called `onClose:(closeMe) => if(condition) closeMe()`
- *
  * @param expandLabel - Accessible expand-button label; while expanded the button is named Collapse panel. Defaults to Expand panel.
+ * @param removePadding Whether the side drawer should remove padding from its content. Defaults to false.
  */
 export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
   name,
@@ -186,7 +187,11 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                       <Divider m={0} />
                     </Stack>
                   )}
-                  <Box className={`${classes.body} side-drawer-body`} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+                  <Box
+                    className={`${classes.body} side-drawer-body`}
+                    h={"100%"}
+                    p={visibleTab?.removePadding ? 0 : isMobile ? "md" : "lg"}
+                    data-testid={"side-drawer-body"}>
                     {visibleTab?.content}
                   </Box>
                   {visibleTab?.footer && (
