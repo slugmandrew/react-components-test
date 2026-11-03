@@ -21,11 +21,13 @@ export type ListCardProps = CommonCardProps & {
  * @param icon - Optional decorative icon displayed at the top right.
  * @param tooltip - Tooltip for the decorative icon; only applies when icon is provided.
  * @param secondaryText - Optional supporting text shown beside the secondary actions.
+ * @param modified - Optional boolean to indicate if the card is in a modified state.
  */
-export const ListCard: FC<ListCardProps> = ({ text, icon, tooltip, secondaryText, ...rest }) => (
+export const ListCard: FC<ListCardProps> = ({ text, icon, tooltip, secondaryText, modified, ...rest }) => (
   <BaseCard
     classes={classes}
     data-testid={`ActionCard-${text}`}
+    modified={modified}
     bottomSection={
       secondaryText ? (
         <Text className={classes.secondaryText} data-testid={`ActionCard-${text}-Secondary-Section`}>
@@ -38,11 +40,18 @@ export const ListCard: FC<ListCardProps> = ({ text, icon, tooltip, secondaryText
       <Text component={"span"} className={classes.title}>
         {text}
       </Text>
-      {icon && (
-        <Tooltip label={tooltip} disabled={!tooltip}>
-          <Icon name={icon} />
-        </Tooltip>
-      )}
+      <Group>
+        {modified && (
+          <Tooltip label={`${text} has unsaved changes`}>
+            <Icon name={"circle-info"} />
+          </Tooltip>
+        )}
+        {icon && (
+          <Tooltip label={tooltip} disabled={!tooltip}>
+            <Icon name={icon} />
+          </Tooltip>
+        )}
+      </Group>
     </Group>
   </BaseCard>
 )

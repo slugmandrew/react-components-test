@@ -1,4 +1,4 @@
-import { expect, fn, waitFor, within } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { ListCard } from "./ListCard"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { iconControl } from "../../../storybook/mixins"
@@ -156,6 +156,16 @@ export const Disabled: Story = {
 export const Modified: Story = {
   args: {
     modified: true,
+    icon: undefined,
+    tooltip: undefined,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const modifiedIcon = canvas.getByTestId("icon-circle-info")
+
+    await expect(modifiedIcon).toBeVisible()
+    await userEvent.hover(modifiedIcon)
+    await expect(await within(canvasElement.ownerDocument.body).findByRole("tooltip")).toHaveTextContent(`${args.text} has unsaved changes`)
   },
 }
 
