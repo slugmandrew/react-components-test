@@ -85,3 +85,41 @@ export type { UseChangeHandlingReturn } from "./hooks/useChangeHandling"
 export type { RequestedStateSetter } from "./hooks/useRequestedState"
 export type { ErrorReferenceData } from "./components/ErrorReference/ErrorReference"
 export type { ToggleButtonOption } from "./components/ToggleButtons/ToggleButtons"
+
+// Collection browsing
+export {
+  Collection,
+  CollectionLayout,
+  CollectionPagination,
+  CollectionToolbar,
+  type CollectionProps,
+  type CollectionLayoutProps,
+  type CollectionPaginationProps,
+  type CollectionToolbarProps,
+} from "./components/Collection/Collection"
+export {
+  CollectionFilter,
+  CollectionSortControl,
+  CollectionViewControl,
+  CollectionDisplayOptions,
+  CollectionFeedback,
+  type ControlProps,
+  type CollectionFilterProps,
+  type CollectionSortControlProps,
+  type CollectionDisplayOptionsProps,
+} from "./components/Collection/CollectionControls"
+export { CollectionPreferences, type CollectionPreferencesProps } from "./components/Collection/CollectionPreferences"
+export { CollectionListRow, type CollectionListRowProps } from "./components/Collection/CollectionListRow"
+export { UserCollectionCard, type UserCollectionCardProps } from "./components/Collection/UserCollectionCard"
+export { useCollection, type CollectionOptions, type CollectionController, type CollectionGrouping } from "./hooks/useCollection"
+export {
+  namedCollection,
+  userCollection,
+  compareCollectionItems,
+  matchesCollectionItem,
+  filterCollectionTree,
+  clampCollectionPage,
+  type CollectionView,
+  type CollectionSort,
+  type CollectionAccessors,
+} from "./utils/collection"

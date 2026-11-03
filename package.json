@@ -50,6 +50,8 @@
     "./SidePanel.css": "./dist/lib/components/SidePanel/SidePanel.css",
     "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
     "./Title.css": "./dist/lib/components/Title/Title.css",
+    "./Collection.css": "./dist/lib/components/CollectionControls/CollectionControls.css",
+    "./CollectionListRow.css": "./dist/lib/components/CollectionListRow/CollectionListRow.css",
     "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css",
     "./QuickNavigation.css": "./dist/lib/components/QuickNavigation/QuickNavigation.css"
   },
@@ -130,6 +132,7 @@
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "16.3.2",
+    "@testing-library/user-event": "14.6.1",
     "@types/node": "^26.0.1",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
