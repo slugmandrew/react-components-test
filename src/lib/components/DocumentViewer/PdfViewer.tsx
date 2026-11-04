@@ -2,7 +2,7 @@ import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState 
 import { Box, Flex, Group, Switch, Text, Tooltip, UnstyledButton } from "@mantine/core"
 import { Document } from "react-pdf"
 import { PDFDocumentProxy } from "pdfjs-dist"
-import { DocumentViewerProps } from "./DocumentViewer"
+import { DocumentViewerProps, ZoomControls } from "./DocumentViewer"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { useToast } from "../../hooks/useToast"
 import { DocumentLoading } from "./DocumentLoading"
@@ -182,8 +182,8 @@ export const PdfViewer: FC<PdfViewerProps> = ({
 
   return (
     <Flex align={"center"} direction={"column"} className={classes.pdfLayout}>
-      <Group className={classes.pdfControls} role="toolbar" aria-label="PDF controls" p={"sm"}>
-        <Group gap={0} wrap="nowrap" aria-label="PDF pagination" className={classes.pdfSubControls}>
+      <Group className={classes.toolbar} role="toolbar" aria-label="PDF controls" justify={"space-between"}>
+        <Group gap={0} wrap="nowrap" aria-label="PDF pagination">
           <ActionIcon
             onClick={decrement}
             icon={"arrow-left"}
@@ -244,29 +244,16 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             )}
           </Group>
         )}
-        <Group gap={0} wrap="nowrap" role="group" aria-label="PDF zoom" className={classes.pdfSubControls}>
-          <ActionIcon
-            size={buttonSize}
-            icon="minus"
-            aria-label="Zoom out"
-            tooltip="Zoom out"
-            variant="subtle"
-            disabled={loading || loadFailed || pdfZoom <= 0.5}
-            onClick={() => setPdfZoom((zoom) => Math.max(0.5, zoom - 0.25))}
-          />
-          <UnstyledButton className={classes.fitWidthButton} disabled={loading || loadFailed} onClick={() => setPdfZoom(1)}>
-            Fit width
-          </UnstyledButton>
-          <ActionIcon
-            size={buttonSize}
-            icon="plus"
-            aria-label="Zoom in"
-            tooltip="Zoom in"
-            variant="subtle"
-            disabled={loading || loadFailed || pdfZoom >= 2}
-            onClick={() => setPdfZoom((zoom) => Math.min(2, zoom + 0.25))}
-          />
-        </Group>
+        <ZoomControls
+          size={buttonSize}
+          zoomInFunc={() => setPdfZoom((zoom) => Math.min(2, zoom + 0.25))}
+          zoomInDisabled={loading || loadFailed || pdfZoom >= 2}
+          zoomOutFunc={() => setPdfZoom((zoom) => Math.max(0.5, zoom - 0.25))}
+          zoomOutDisabled={loading || loadFailed || pdfZoom <= 0.5}
+          fitFunc={() => setPdfZoom(1)}
+          fitDisabled={loading || loadFailed}
+          fitText={"Fit width"}
+        />
       </Group>
       {data && (
         <div

@@ -7,6 +7,7 @@ import "react-pdf/dist/Page/TextLayer.css"
 import classes from "./DocumentViewer.module.css"
 import { DocumentLoading } from "./DocumentLoading"
 import { MarkupViewer, XmlViewer } from "./MarkupViewer"
+import { FormpipeSize } from "../../../global/types"
 
 const PdfViewer = lazy(() => import("./PdfViewer").then(({ PdfViewer: Component }) => ({ default: Component })))
 
@@ -48,31 +49,45 @@ function documentKind(contentType: string): DocumentKind {
   }
 }
 
-const FloatingButtonPanel: FC<PropsWithChildren> = ({ children }) => (
-  <Group gap={0} className={classes.floatingButtonPanel}>
-    {children}
-  </Group>
-)
+type ZoomControlsProps = {
+  size: FormpipeSize
+  zoomOutFunc: () => void
+  zoomOutDisabled?: boolean
+  zoomInFunc: () => void
+  zoomInDisabled?: boolean
+  fitFunc: () => void
+  fitDisabled?: boolean
+  fitText: string
+}
+
+export const ZoomControls: FC<ZoomControlsProps> = ({
+  size = "md",
+  zoomInFunc,
+  zoomInDisabled,
+  zoomOutFunc,
+  zoomOutDisabled,
+  fitFunc,
+  fitDisabled,
+  fitText,
+}) => {
+  return (
+    <Group gap={0} wrap="nowrap" role="group" aria-label="Zoom controls">
+      <ActionIcon size={size} icon="minus" aria-label="Zoom out" tooltip="Zoom out" variant="subtle" disabled={zoomOutDisabled} onClick={zoomOutFunc} />
+      <UnstyledButton className={classes.fitWidthButton} disabled={fitDisabled} onClick={fitFunc}>
+        {fitText}
+      </UnstyledButton>
+      <ActionIcon size={size} icon="plus" aria-label="Zoom in" tooltip="Zoom in" variant="subtle" disabled={zoomInDisabled} onClick={zoomInFunc} />
+    </Group>
+  )
+}
 
 const ImageControls: FC = () => {
   const { zoomIn, zoomOut, resetTransform } = useControls()
 
   return (
-    <FloatingButtonPanel>
-      <ActionIcon
-        aria-label="Zoom out"
-        icon="magnifying-glass-minus"
-        matchFormSize
-        onClick={() => zoomOut(0.2)}
-        size="sm"
-        tooltip="Zoom out"
-        variant="subtle"
-      />
-      <UnstyledButton aria-label="Fit to window" className={classes.centralButton} onClick={() => resetTransform()}>
-        Fit to window
-      </UnstyledButton>
-      <ActionIcon aria-label="Zoom in" icon="magnifying-glass-plus" matchFormSize onClick={() => zoomIn(0.2)} size="sm" tooltip="Zoom in" variant="subtle" />
-    </FloatingButtonPanel>
+    <Group className={classes.toolbar} justify={"center"}>
+      <ZoomControls size={"lg"} zoomOutFunc={() => zoomOut(0.2)} zoomInFunc={() => zoomIn(0.2)} fitFunc={() => resetTransform()} fitText={"Fit to window"} />
+    </Group>
   )
 }
 
@@ -85,11 +100,11 @@ const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
 
   return (
     <Box className={classes.imageViewer}>
-      <TransformWrapper centerOnInit centerZoomedOut limitToBounds minScale={0.5} wheel={{ disabled: true }}>
+      <TransformWrapper fitOnInit limitToBounds minScale={0.5} wheel={{ step: 0.001 }}>
+        <ImageControls />
         <TransformComponent wrapperClass={classes.transformWrapper} contentClass={classes.transformContent}>
           <img alt="A preview of the document" className={classes.image} src={objectUrl} />
         </TransformComponent>
-        <ImageControls />
       </TransformWrapper>
     </Box>
   )
