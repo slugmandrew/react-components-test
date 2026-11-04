@@ -58,10 +58,11 @@ export const PDF: Story = {
   loaders: [blobLoader(DummyPDF)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.findByText("1 of 2", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    const toolbar = within(await canvas.findByRole("toolbar", { name: "PDF controls" }))
+    await expect(toolbar.findByText("Page 1 of 5", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
     await waitFor(() => expect(canvas.getByRole("button", { name: "Next page" })).toBeEnabled())
     await userEvent.click(canvas.getByRole("button", { name: "Next page" }))
-    await expect(canvas.findByText("2 of 2")).resolves.toBeInTheDocument()
+    await expect(toolbar.findByText("Page 2 of 5")).resolves.toBeInTheDocument()
   },
 }
 
@@ -70,7 +71,7 @@ export const PDFSinglePage: Story = {
   loaders: [blobLoader(DummySinglePagePDF)],
   play: async ({ canvasElement }) => {
     const storyCanvas = within(canvasElement)
-    await expect(storyCanvas.findByText("1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await expect(storyCanvas.findByText("Page 1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
     await waitFor(() => expect(storyCanvas.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "false"))
     await expect(storyCanvas.getByRole("button", { name: "Previous page" })).toBeDisabled()
     await expect(storyCanvas.getByRole("button", { name: "Next page" })).toBeDisabled()
@@ -223,7 +224,7 @@ export const PDFContinuousScroll: Story = {
   loaders: [blobLoader(SearchablePDF)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.findByText("1 of 12", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await expect(canvas.findByText("Page 1 of 12", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
     const viewport = canvas.getByRole("region", { name: "PDF pages" })
     await waitFor(() => expect(viewport.querySelector(".react-pdf__Page__textContent")).not.toBeNull())
     await expect(viewport.querySelectorAll("[data-pdf-page]")).toHaveLength(12)
@@ -247,7 +248,7 @@ export const PDFSearchHighlights: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
     await waitFor(() => expect(canvasElement.querySelector(`mark.${classes.activeMatch}`)).not.toBeNull())
     await expect(canvas.getByText("Match 1 of 24")).toBeInTheDocument()
-    await userEvent.click(canvas.getByRole("switch", { name: "Highlight search words" }))
+    await userEvent.click(canvas.getByRole("button", { name: "Highlight search words" }))
     await waitFor(() => expect(canvasElement.querySelector("mark")).toBeNull())
     await expect(canvasElement.querySelector(".react-pdf__Page__textContent")).not.toBeNull()
   },
@@ -274,6 +275,6 @@ export const PDFExactPhrase: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
     await expect(canvas.getByText("Match 2 of 12")).toBeInTheDocument()
     await waitFor(() => expect(canvas.getByLabelText("PDF page 2").querySelectorAll(`mark.${classes.activeMatch}`)).toHaveLength(2))
-    await expect(canvas.getByText("2 of 12")).toBeInTheDocument()
+    await expect(canvas.getByText("Page 2 of 12")).toBeInTheDocument()
   },
 }

@@ -37,6 +37,7 @@ import { FormExample } from "../forms/Forms.stories"
 import { CheckboxCardGroup } from "../CheckboxCardGroup/CheckboxCardGroup"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { useSideDrawer } from "../../hooks/useSideDrawer"
+import { useGlobalStore } from "../../hooks/useGlobalStore"
 import { Page } from "components/Page/Page"
 import { SidePanel } from "components/SidePanel/SidePanel"
 import { Title } from "components/Title/Title"
@@ -652,6 +653,11 @@ export const SideDrawerWithDocumentViewerPDF: Story = {
 }
 
 export const SideDrawerWithDocumentViewerPNG: Story = {
+  beforeEach: () => {
+    useGlobalStore.getState().setActiveRightPanel(undefined)
+    // The interaction opens a global drawer; release it when leaving the story.
+    return () => useGlobalStore.getState().setActiveRightPanel(undefined)
+  },
   loaders: [
     async () => ({
       data: await fetch(BurlingtonAdvice).then((response) => response.blob()),
