@@ -23,11 +23,9 @@ export const DocumentPagination: FC<DocumentPaginationProps> = ({ documentsIds, 
         icon="arrow-left"
         onClick={prevFunc}
       />
-      <Stack gap={0} align="center" aria-live="polite" style={{ fontVariantNumeric: "tabular-nums" }}>
-        <Text size="md" fw={600}>
-          Document {currentDocumentIndex + 1} of {documentsIds.length}
-        </Text>
-      </Stack>
+      <Text size="md" fw={600}>
+        Document {currentDocumentIndex + 1} of {documentsIds.length}
+      </Text>
       <ActionIcon
         variant="subtle"
         size="lg"

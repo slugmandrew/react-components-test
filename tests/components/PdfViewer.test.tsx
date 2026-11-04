@@ -91,7 +91,7 @@ describe("PdfViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
     fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
     expect(screen.getByTestId("pdf-canvas").dataset.width).toBe("646.25")
-    fireEvent.click(screen.getByRole("button", { name: "Fit to window" }))
+    fireEvent.click(screen.getByRole("button", { name: "Fit width" }))
     expect(screen.getByTestId("pdf-canvas").dataset.width).toBe("517")
   })
 
@@ -107,11 +107,11 @@ describe("PdfViewer", () => {
     vi.spyOn(screen.getByLabelText("PDF page 2"), "getBoundingClientRect").mockReturnValue(new DOMRect(0, -84, 600, 800))
     viewport.scrollTop = 900
     fireEvent.scroll(viewport)
-    expect(screen.getByText("2 of 3")).toBeTruthy()
+    expect(screen.getByText("Page 2 of 3")).toBeTruthy()
     expect(screen.getByTestId("pdf-canvas").dataset.pageNumber).toBe("2")
     fireEvent.click(screen.getByRole("button", { name: "Previous page" }))
     expect(viewport.scrollTop).toBe(0)
-    expect(screen.getByText("1 of 3")).toBeTruthy()
+    expect(screen.getByText("Page 1 of 3")).toBeTruthy()
   })
 
   test("zooms PDF pages within limits, preserves highlights and resets to fit width", async () => {
@@ -133,7 +133,7 @@ describe("PdfViewer", () => {
     for (let i = 0; i < 8; i++) fireEvent.click(zoomOut)
     expect(zoomOut.disabled).toBe(true)
     expect(screen.getByTestId("pdf-canvas").dataset.width).toBe("300")
-    fireEvent.click(screen.getByRole("button", { name: "Fit to window" }))
+    fireEvent.click(screen.getByRole("button", { name: "Fit width" }))
     expect(screen.getByTestId("pdf-canvas").dataset.width).toBe("600")
   })
 
@@ -162,7 +162,7 @@ describe("PdfViewer", () => {
     expect(screen.getByTestId("pdf-canvas").dataset.highlightHtml).toBe("<mark>Pension</mark> statement")
     expect(screen.getByTestId("pdf-canvas").dataset.textLayer).toBe("true")
     fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
-    fireEvent.click(screen.getByRole("switch", { name: "Highlight search words" }))
+    fireEvent.click(screen.getByRole("button", { name: "Highlight search words" }))
     expect(screen.getByTestId("pdf-canvas").dataset.textLayer).toBe("true")
     expect(screen.getByTestId("pdf-canvas").dataset.highlightHtml).toBeUndefined()
   })
@@ -170,7 +170,7 @@ describe("PdfViewer", () => {
   test("keeps text selectable in ordinary previews without a highlight control", () => {
     renderPdf()
     expect(screen.getByTestId("pdf-canvas").dataset.textLayer).toBe("true")
-    expect(screen.queryByRole("switch", { name: "Highlight search words" })).toBeNull()
+    expect(screen.queryByRole("button", { name: "Highlight search words" })).toBeNull()
   })
 
   test("counts matches across pages and steps through them with next and previous", async () => {
@@ -264,14 +264,36 @@ describe("PdfViewer", () => {
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Previous match" }).disabled).toBe(true)
   })
 
-  test("removes the match navigator when highlighting is switched off", async () => {
+  test("disables match navigation while highlighting is off and restores it when enabled", async () => {
     render(<PdfViewer data={new Blob(["pdf"])} width={600} highlightTerms={["pension"]} />)
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
     fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
 
-    expect(await screen.findByRole("group", { name: "Search matches" })).toBeTruthy()
-    fireEvent.click(screen.getByRole("switch", { name: "Highlight search words" }))
-    expect(screen.queryByRole("group", { name: "Search matches" })).toBeNull()
+    expect(await screen.findByText("3 matches")).toBeInTheDocument()
+    const highlightToggle = screen.getByRole("button", { name: "Highlight search words" })
+    const previousMatch = screen.getByRole("button", { name: "Previous match" })
+    const nextMatch = screen.getByRole("button", { name: "Next match" })
+    expect(highlightToggle).toHaveAttribute("aria-pressed", "true")
+    fireEvent.click(nextMatch)
+    expect(screen.getByText("Match 1 of 3")).toBeInTheDocument()
+
+    fireEvent.click(highlightToggle)
+    expect(highlightToggle).toHaveAttribute("aria-pressed", "false")
+    expect(screen.getByRole("group", { name: "Search matches" })).toBeInTheDocument()
+    expect(previousMatch).toBeDisabled()
+    expect(nextMatch).toBeDisabled()
+    expect(screen.getByTestId("pdf-canvas").dataset.highlightHtml).toBeUndefined()
+    fireEvent.click(nextMatch)
+    expect(screen.getByText("3 matches")).toBeInTheDocument()
+
+    fireEvent.click(highlightToggle)
+    expect(highlightToggle).toHaveAttribute("aria-pressed", "true")
+    expect(nextMatch).toBeEnabled()
+    fireEvent.click(nextMatch)
+    expect(screen.getByText("Match 1 of 3")).toBeInTheDocument()
+    fireEvent.click(nextMatch)
+    expect(screen.getByText("Match 2 of 3")).toBeInTheDocument()
+    expect(previousMatch).toBeEnabled()
   })
 })
 test("changing only the match type recounts and highlights complete phrases", async () => {

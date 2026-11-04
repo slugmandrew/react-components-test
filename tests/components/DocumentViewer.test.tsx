@@ -132,7 +132,7 @@ describe("DocumentViewer", () => {
   it.each(["application/octet-stream", "IMAGE/BMP; charset=binary", "image/tiff"])('explains that "%s" cannot be previewed', (contentType) => {
     renderWithMantine(<DocumentViewer data={new Blob(["unsupported"])} contentType={contentType} />)
 
-    expect(screen.getByRole("alert")).toHaveTextContent("No preview available")
+    expect(screen.getByRole("alert")).toHaveTextContent(/No preview available/i)
     expect(screen.getByRole("alert")).toHaveTextContent("No preview is available for files of this type.")
   })
 
@@ -226,13 +226,13 @@ describe("DocumentViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
 
     expect(onPdfLoadSuccess).toHaveBeenCalledOnce()
-    expect(screen.getByText("1 of 3")).toBeInTheDocument()
+    expect(screen.getByText("Page 1 of 3")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
 
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(screen.getByText("2 of 3")).toBeInTheDocument()
+    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(screen.getByText("3 of 3")).toBeInTheDocument()
+    expect(screen.getByText("Page 3 of 3")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
   })
 
@@ -316,7 +316,7 @@ describe("DocumentViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
     fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(screen.getByText("2 of 3")).toBeInTheDocument()
+    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
 
     rerender(
       <MantineProvider env="test">

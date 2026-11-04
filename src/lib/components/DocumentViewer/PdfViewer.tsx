@@ -212,6 +212,8 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             <Tooltip label={"Toggle highlighting"}>
               <ActionIcon
                 icon={icons}
+                aria-label={"Highlight search words"}
+                aria-pressed={highlighting}
                 size={"md"}
                 disabled={loading || loadFailed}
                 variant={highlighting ? "outline" : "subtle"}
