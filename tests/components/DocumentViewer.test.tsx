@@ -1,4 +1,5 @@
 import { ReactNode } from "react"
+import { ReactZoomPanPinchState } from "react-zoom-pan-pinch"
 import { MantineProvider } from "@mantine/core"
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { DocumentViewer } from "components/DocumentViewer/DocumentViewer"
@@ -6,7 +7,7 @@ import { renderWithMantine } from "./renderWithMantine"
 
 const mocks = vi.hoisted(() => ({
   pdfPageCount: 3,
-  resetTransform: vi.fn(),
+  setTransform: vi.fn(),
   toast: vi.fn(),
   zoomIn: vi.fn(),
   zoomOut: vi.fn(),
@@ -55,8 +56,15 @@ vi.mock("../../src/lib/hooks/useToast", () => ({ useToast: () => ({ toast: mocks
 vi.mock("react-zoom-pan-pinch", () => ({
   TransformComponent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   TransformWrapper: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  useTransformComponent: <T,>(selector: (context: { state: ReactZoomPanPinchState }) => T) =>
+    selector({ state: { scale: 1, previousScale: 1, positionX: 0, positionY: 0 } }),
+  useTransformInit: vi.fn(),
   useControls: () => ({
-    resetTransform: mocks.resetTransform,
+    setTransform: mocks.setTransform,
+    instance: {
+      wrapperComponent: { clientWidth: 720, clientHeight: 426 },
+      contentComponent: { offsetWidth: 827, offsetHeight: 1171 },
+    },
     zoomIn: mocks.zoomIn,
     zoomOut: mocks.zoomOut,
   }),
@@ -102,11 +110,11 @@ describe("DocumentViewer", () => {
       expect(createObjectURL).toHaveBeenCalledWith(data)
 
       fireEvent.click(screen.getByRole("button", { name: "Zoom out" }))
-      fireEvent.click(screen.getByRole("button", { name: "Fit to window" }))
+      fireEvent.click(screen.getByRole("button", { name: "Reset zoom" }))
       fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
 
       expect(mocks.zoomOut).toHaveBeenCalledOnce()
-      expect(mocks.resetTransform).toHaveBeenCalledOnce()
+      expect(mocks.setTransform).toHaveBeenCalledWith(0, 0, 720 / 827, 200)
       expect(mocks.zoomIn).toHaveBeenCalledOnce()
 
       unmount()
@@ -179,13 +187,13 @@ describe("DocumentViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
 
     expect(onPdfLoadSuccess).toHaveBeenCalledOnce()
-    expect(screen.getByText("Page 1 of 3")).toBeInTheDocument()
+    expect(screen.getByText("1 of 3")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
 
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
+    expect(screen.getByText("2 of 3")).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(screen.getByText("Page 3 of 3")).toBeInTheDocument()
+    expect(screen.getByText("3 of 3")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
   })
 
@@ -269,7 +277,7 @@ describe("DocumentViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
     fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
+    expect(screen.getByText("2 of 3")).toBeInTheDocument()
 
     rerender(
       <MantineProvider env="test">
@@ -278,6 +286,6 @@ describe("DocumentViewer", () => {
     )
 
     await waitFor(() => expect(screen.getByTestId("pdf-page")).toHaveAttribute("data-page-number", "1"))
-    expect(screen.queryByText(/Page 1 of/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/1 of/)).not.toBeInTheDocument()
   })
 })

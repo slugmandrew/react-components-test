@@ -11,6 +11,7 @@ import { SideDrawerTabbed } from "../SideDrawerTabbed/SideDrawerTabbed"
 import { sidebarNavItems } from "../../../storybook/mixins"
 import { SideDrawer } from "../SideDrawer/SideDrawer"
 import DummyPDF from "../../../storybook/assets/dummy.pdf"
+import BurlingtonAdvice from "../../../storybook/assets/burlington-advice.png"
 import {
   mockBottomLinkItem,
   MockHeaderActions,
@@ -108,14 +109,14 @@ const SideDrawerSimpleButton: FC = () => {
   )
 }
 
-const SideDrawerDocumentViewerButton: FC<{ data: Blob }> = ({ data }) => {
+const SideDrawerDocumentViewerPDFButton: FC<{ data: Blob }> = ({ data }) => {
   const { toggle } = useSideDrawer("simple", "right")
   const [highlighting, setHighlighting] = useState(true)
 
   return (
     <Page header={{ ...MockPageHeaderProps }}>
       <Button variant={"outline"} onClick={toggle}>
-        Open Document Viewer
+        Open PDF Viewer
       </Button>
       <Switch label={"Highlight search words"} checked={highlighting} onChange={(event) => setHighlighting(event.currentTarget.checked)} />
       <SideDrawerTabbed
@@ -126,6 +127,32 @@ const SideDrawerDocumentViewerButton: FC<{ data: Blob }> = ({ data }) => {
             id: "doc",
             title: "Document Viewer",
             content: <DocumentViewer data={data} contentType={"application/pdf"} highlightTerms={highlighting ? ["Formpipe"] : undefined} />,
+            removePadding: true,
+          },
+          { id: "other1", title: "Another Tab", content: <Text>This is just another tab. You had to look, didn't you?</Text> },
+          { id: "other2", title: "Another Tab", content: <Text>Seriously? There's nothing to see here.</Text> },
+        ]}
+      />
+    </Page>
+  )
+}
+
+const SideDrawerDocumentViewerPNGButton: FC<{ data: Blob }> = ({ data }) => {
+  const { toggle } = useSideDrawer("simple", "right")
+
+  return (
+    <Page header={{ ...MockPageHeaderProps }}>
+      <Button variant={"outline"} onClick={toggle}>
+        Open Image Viewer
+      </Button>
+      <SideDrawerTabbed
+        name={"simple"}
+        location={"right"}
+        tabs={[
+          {
+            id: "doc",
+            title: "Document Viewer",
+            content: <DocumentViewer data={data} contentType={"image/png"} />,
             removePadding: true,
           },
           { id: "other1", title: "Another Tab", content: <Text>This is just another tab. You had to look, didn't you?</Text> },
@@ -564,7 +591,7 @@ export const SideDrawerSimple: Story = {
   },
 }
 
-export const SideDrawerWithDocumentViewer: Story = {
+export const SideDrawerWithDocumentViewerPDF: Story = {
   loaders: [
     async () => ({
       data: await fetch(DummyPDF).then((response) => response.blob()),
@@ -581,7 +608,30 @@ export const SideDrawerWithDocumentViewer: Story = {
     }
     return (
       <AppLayout {...args}>
-        <SideDrawerDocumentViewerButton data={loaded.data} />
+        <SideDrawerDocumentViewerPDFButton data={loaded.data} />
+      </AppLayout>
+    )
+  },
+}
+
+export const SideDrawerWithDocumentViewerPNG: Story = {
+  loaders: [
+    async () => ({
+      data: await fetch(BurlingtonAdvice).then((response) => response.blob()),
+    }),
+  ],
+  args: {
+    sidebar: "None",
+    footer: "None",
+    header: "MockHeaderActionIcons",
+  },
+  render: (args, { loaded }) => {
+    if (!(loaded.data instanceof Blob)) {
+      throw new Error("Expected the PDF loader to return a Blob")
+    }
+    return (
+      <AppLayout {...args}>
+        <SideDrawerDocumentViewerPNGButton data={loaded.data} />
       </AppLayout>
     )
   },

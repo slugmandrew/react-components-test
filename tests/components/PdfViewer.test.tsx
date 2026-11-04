@@ -107,11 +107,11 @@ describe("PdfViewer", () => {
     vi.spyOn(screen.getByLabelText("PDF page 2"), "getBoundingClientRect").mockReturnValue(new DOMRect(0, -84, 600, 800))
     viewport.scrollTop = 900
     fireEvent.scroll(viewport)
-    expect(screen.getByText("Page 2 of 3")).toBeTruthy()
+    expect(screen.getByText("2 of 3")).toBeTruthy()
     expect(screen.getByTestId("pdf-canvas").dataset.pageNumber).toBe("2")
     fireEvent.click(screen.getByRole("button", { name: "Previous page" }))
     expect(viewport.scrollTop).toBe(0)
-    expect(screen.getByText("Page 1 of 3")).toBeTruthy()
+    expect(screen.getByText("1 of 3")).toBeTruthy()
   })
 
   test("zooms PDF pages within limits, preserves highlights and resets to fit width", async () => {

@@ -9,6 +9,7 @@ import DummyICO from "../../../storybook/assets/Formpipe.ico"
 import DummyJPEG from "../../../storybook/assets/Formpipe.jpeg"
 import DummyJPG from "../../../storybook/assets/Formpipe.jpg"
 import DummyPNG from "../../../storybook/assets/Formpipe.png"
+import BurlingtonAdvice from "../../../storybook/assets/burlington-advice.png"
 import DummyHTML from "../../../storybook/assets/dummy.html?raw"
 import DummySVG from "../../../storybook/assets/Formpipe.svg?raw"
 import classes from "./DocumentViewer.module.css"
@@ -57,10 +58,10 @@ export const PDF: Story = {
   loaders: [blobLoader(DummyPDF)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.findByText("Page 1 of 2", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await expect(canvas.findByText("1 of 2", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
     await waitFor(() => expect(canvas.getByRole("button", { name: "Next page" })).toBeEnabled())
     await userEvent.click(canvas.getByRole("button", { name: "Next page" }))
-    await expect(canvas.findByText("Page 2 of 2")).resolves.toBeInTheDocument()
+    await expect(canvas.findByText("2 of 2")).resolves.toBeInTheDocument()
   },
 }
 
@@ -69,7 +70,7 @@ export const PDFSinglePage: Story = {
   loaders: [blobLoader(DummySinglePagePDF)],
   play: async ({ canvasElement }) => {
     const storyCanvas = within(canvasElement)
-    await expect(storyCanvas.findByText("Page 1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await expect(storyCanvas.findByText("1 of 1", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
     await waitFor(() => expect(storyCanvas.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "false"))
     await expect(storyCanvas.getByRole("button", { name: "Previous page" })).toBeDisabled()
     await expect(storyCanvas.getByRole("button", { name: "Next page" })).toBeDisabled()
@@ -138,14 +139,68 @@ const imageStory = (contentType: string, url: string): Story => ({
   loaders: [blobLoader(url)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.findByAltText("A preview of the document")).resolves.toBeInTheDocument()
-    await expect(canvas.getByRole("button", { name: "Zoom out" })).toBeEnabled()
-    await expect(canvas.getByRole("button", { name: "Fit to window" })).toBeEnabled()
+    const image = await canvas.findByAltText("A preview of the document")
+    const viewport = canvasElement.querySelector(".react-transform-wrapper")
+    if (!(image instanceof HTMLImageElement) || !viewport) throw new Error("Expected the image and its viewport")
+    const frame = canvas.getByTestId("document-viewer-frame")
+    const toolbar = canvas.getByRole("toolbar", { name: "Image controls" })
+    const fitButton = canvas.getByRole("button", { name: "Reset zoom" })
+
+    const expectFittedImage = () => {
+      const bounds = viewport.getBoundingClientRect()
+      const picture = image.getBoundingClientRect()
+      expect(image.naturalWidth).toBeGreaterThan(0)
+      expect(bounds.height).toBeGreaterThan(0)
+      expect(Math.abs(bounds.top - toolbar.getBoundingClientRect().bottom)).toBeLessThan(1)
+      expect(bounds.bottom).toBeLessThanOrEqual(frame.getBoundingClientRect().bottom)
+      expect(Math.abs(picture.left + picture.width / 2 - (bounds.left + bounds.width / 2))).toBeLessThan(1)
+      const expectedTop = bounds.top + Math.max(0, (bounds.height - picture.height) / 2)
+      expect(Math.abs(picture.top - expectedTop)).toBeLessThan(1)
+      expect(picture.width).toBeLessThanOrEqual(bounds.width + 1)
+      const fitScale = Math.min(1, bounds.width / image.naturalWidth)
+      expect(Math.abs(picture.width - image.naturalWidth * fitScale)).toBeLessThan(1)
+    }
+
+    await waitFor(expectFittedImage)
+    const fittedWidth = image.getBoundingClientRect().width
+    if (image.getBoundingClientRect().height > viewport.getBoundingClientRect().height) {
+      const initialTop = image.getBoundingClientRect().top
+      viewport.dispatchEvent(new WheelEvent("wheel", { deltaY: 80, bubbles: true, cancelable: true }))
+      await waitFor(() => {
+        expect(image.getBoundingClientRect().top).toBeLessThan(initialTop - 1)
+        expect(Math.abs(image.getBoundingClientRect().width - fittedWidth)).toBeLessThan(1)
+      })
+      await userEvent.click(fitButton)
+      await waitFor(expectFittedImage)
+    }
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }))
+    await waitFor(() => expect(image.getBoundingClientRect().width).toBeGreaterThan(fittedWidth + 1))
     await expect(canvas.getByRole("button", { name: "Zoom in" })).toBeEnabled()
+    await userEvent.click(fitButton)
+    await waitFor(() => {
+      expectFittedImage()
+      expect(Math.abs(image.getBoundingClientRect().width - fittedWidth)).toBeLessThan(1)
+    })
+
+    const originalWidth = frame.style.width
+    const originalHeight = frame.style.height
+    try {
+      frame.style.width = "360px"
+      frame.style.height = "240px"
+      await waitFor(() => expect(viewport.getBoundingClientRect().width).toBeLessThan(360))
+      await waitFor(expectFittedImage)
+    } finally {
+      frame.style.width = originalWidth
+      frame.style.height = originalHeight
+      await waitFor(expectFittedImage)
+    }
   },
 })
 
 export const PNG = imageStory("image/png", DummyPNG)
+
+/** Portrait customer scan using the default viewer size and automatic fit. */
+export const CustomerScan = imageStory("image/png", BurlingtonAdvice)
 export const JPG = imageStory("image/jpg", DummyJPG)
 export const JPEG = imageStory("image/jpeg", DummyJPEG)
 export const GIF = imageStory("image/gif", DummyGIF)
@@ -168,7 +223,7 @@ export const PDFContinuousScroll: Story = {
   loaders: [blobLoader(SearchablePDF)],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.findByText("Page 1 of 12", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
+    await expect(canvas.findByText("1 of 12", {}, { timeout: 15_000 })).resolves.toBeInTheDocument()
     const viewport = canvas.getByRole("region", { name: "PDF pages" })
     await waitFor(() => expect(viewport.querySelector(".react-pdf__Page__textContent")).not.toBeNull())
     await expect(viewport.querySelectorAll("[data-pdf-page]")).toHaveLength(12)
@@ -219,6 +274,6 @@ export const PDFExactPhrase: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Next match" }))
     await expect(canvas.getByText("Match 2 of 12")).toBeInTheDocument()
     await waitFor(() => expect(canvas.getByLabelText("PDF page 2").querySelectorAll(`mark.${classes.activeMatch}`)).toHaveLength(2))
-    await expect(canvas.getByText("Page 2 of 12")).toBeInTheDocument()
+    await expect(canvas.getByText("2 of 12")).toBeInTheDocument()
   },
 }

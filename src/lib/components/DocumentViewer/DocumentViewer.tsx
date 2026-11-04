@@ -1,6 +1,6 @@
-import { FC, lazy, PropsWithChildren, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
+import { FC, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
 import { Box, Group, Stack, UnstyledButton } from "@mantine/core"
-import { TransformComponent, TransformWrapper, useControls } from "react-zoom-pan-pinch"
+import { TransformComponent, TransformWrapper, useControls, useTransformComponent, useTransformInit } from "react-zoom-pan-pinch"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { MessageBox } from "../MessageBox/MessageBox"
 import "react-pdf/dist/Page/TextLayer.css"
@@ -81,12 +81,58 @@ export const ZoomControls: FC<ZoomControlsProps> = ({
   )
 }
 
+const imageMinScale = 0.1
+const imageMaxScale = 8
+
 const ImageControls: FC = () => {
-  const { zoomIn, zoomOut, resetTransform } = useControls()
+  const { zoomIn, zoomOut, setTransform, instance } = useControls()
+  const scale = useTransformComponent(({ state }) => state.scale)
+  const fitFrame = useRef(0)
+
+  const fitWidth = (animationTime = 200) => {
+    const viewport = instance.wrapperComponent
+    const content = instance.contentComponent
+    if (!viewport || !content || !content.offsetWidth || !viewport.clientWidth) return
+
+    const nextScale = Math.max(imageMinScale, Math.min(1, viewport.clientWidth / content.offsetWidth))
+    const x = (viewport.clientWidth - content.offsetWidth * nextScale) / 2
+    const y = Math.max(0, (viewport.clientHeight - content.offsetHeight * nextScale) / 2)
+    void setTransform(x, y, nextScale, animationTime)
+  }
+
+  // Fit after image loading and viewport resizing, once the library has updated its bounds.
+  useTransformInit(({ instance }) => {
+    const viewport = instance.wrapperComponent
+    const content = instance.contentComponent
+    if (!viewport || !content) return
+
+    const fit = () => {
+      cancelAnimationFrame(fitFrame.current)
+      fitFrame.current = requestAnimationFrame(() => {
+        fitWidth(0)
+      })
+    }
+    const observer = new ResizeObserver(fit)
+    observer.observe(viewport)
+    observer.observe(content)
+    fit()
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(fitFrame.current)
+    }
+  })
 
   return (
-    <Group className={classes.toolbar} justify={"center"}>
-      <ZoomControls size={"lg"} zoomOutFunc={() => zoomOut(0.2)} zoomInFunc={() => zoomIn(0.2)} fitFunc={() => resetTransform()} fitText={"Fit to window"} />
+    <Group className={classes.toolbar} justify={"center"} role={"toolbar"} aria-label={"Image controls"}>
+      <ZoomControls
+        size={"lg"}
+        zoomOutFunc={() => zoomOut(0.2)}
+        zoomOutDisabled={scale <= imageMinScale}
+        zoomInFunc={() => zoomIn(0.2)}
+        zoomInDisabled={scale >= imageMaxScale}
+        fitFunc={() => fitWidth()}
+        fitText={"Reset zoom"}
+      />
     </Group>
   )
 }
@@ -100,10 +146,17 @@ const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
 
   return (
     <Box className={classes.imageViewer}>
-      <TransformWrapper fitOnInit limitToBounds minScale={0.5} wheel={{ step: 0.001 }}>
+      <TransformWrapper
+        key={objectUrl}
+        centerZoomedOut
+        limitToBounds
+        minScale={imageMinScale}
+        maxScale={imageMaxScale}
+        wheel={{ disabled: true }}
+        trackPadPanning={{ disabled: false }}>
         <ImageControls />
         <TransformComponent wrapperClass={classes.transformWrapper} contentClass={classes.transformContent}>
-          <img alt="A preview of the document" className={classes.image} src={objectUrl} />
+          <img alt={"A preview of the document"} className={classes.image} src={objectUrl} />
         </TransformComponent>
       </TransformWrapper>
     </Box>
@@ -113,6 +166,10 @@ const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
 /**
  * Responsive document preview for PDF, raster images, HTML, SVG, and XML.
  * PDFs load lazily and support zoom, continuous scrolling, and optional text highlighting.
+ * Images fit the available width on load and resize, without upscaling.
+ * Tall images start at the top; shorter images are vertically centered.
+ * Wheel and trackpad scrolling pan the image; toolbar controls provide zoom.
+ * Manual zoom can exceed native size; replacing the Blob resets image zoom.
  * Unsupported MIME types show a fallback message. Image object URLs and resize observers
  * are released when their preview is replaced or unmounted.
  *
@@ -158,8 +215,8 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
     )
   } else {
     preview = (
-      <Stack align="center">
-        <MessageBox title="No preview available">No preview is available for files of this type.</MessageBox>
+      <Stack align="center" justify="center" h={"100%"}>
+        <MessageBox title="No Preview Available">No preview is available for files of this type.</MessageBox>
       </Stack>
     )
   }
