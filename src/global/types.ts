@@ -106,7 +106,7 @@ export type FormpipeNotification = {
 }
 
 /**
- * FormpipeSidebarItem is a simple representation of a sidebar nav link.
+ * FormpipeSidebarItem represents a sidebar link, or a pathless submenu disclosure when subItems are provided.
  */
 export type FormpipeSidebarItem = {
   icon?: FormpipeIcon

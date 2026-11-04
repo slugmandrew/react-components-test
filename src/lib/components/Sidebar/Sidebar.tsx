@@ -39,33 +39,34 @@ type SidebarItemProps<T> = Pick<SidebarProps<T>, "activePath" | "LinkComponent" 
   item: FormpipeSidebarItem
   expanded: boolean
   onNavigate: () => void
-  activeMenuId: string | null
-  setActiveMenuId: Dispatch<SetStateAction<string | null>>
+  activeItemId: string | null
+  setActiveItemId: Dispatch<SetStateAction<string | null>>
   footer?: boolean
 }
 
-function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropName, onNavigate, activeMenuId, setActiveMenuId, footer }: SidebarItemProps<T>) {
+function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropName, onNavigate, activeItemId, setActiveItemId, footer }: SidebarItemProps<T>) {
   const children = footer ? undefined : item.subItems
   const hasChildren = Boolean(children?.length)
-  const destination = item.path ?? children?.[0]?.path
+  const destination = item.path
   const isLink = Boolean(destination)
   const current = matchesPath(activePath, item.path, footer)
   const childActive = children?.some((child) => matchesPath(activePath, child.path, true)) ?? false
   const [opened, setOpened] = useState(current || childActive)
   const childrenId = useId()
-  const menuOpened = activeMenuId === childrenId
-  // A delayed close from the previous menu must not close the newly active one.
-  const setMenuOpened = useCallback(
-    (value: boolean) => setActiveMenuId((active) => (value ? childrenId : active === childrenId ? null : active)),
-    [childrenId, setActiveMenuId],
+  const itemActive = activeItemId === childrenId
+  const highlighted = expanded ? (activeItemId ? itemActive : current || childActive) : current || childActive || (hasChildren && itemActive)
+  // A delayed close from the previous item must not clear the newly active one.
+  const setItemActive = useCallback(
+    (value: boolean) => setActiveItemId((active) => (value ? childrenId : active === childrenId ? null : active)),
+    [childrenId, setActiveItemId],
   )
   const linkRef = useRef<HTMLElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
   const focusMenuOnOpen = useRef(false)
 
   useEffect(() => {
-    if (!menuOpened) focusMenuOnOpen.current = false
-  }, [menuOpened])
+    if (!itemActive) focusMenuOnOpen.current = false
+  }, [itemActive])
 
   const focusFirstMenuItem = () => {
     menuRef.current?.querySelector<HTMLElement>("[data-menu-item]:not([data-disabled])")?.focus()
@@ -74,8 +75,8 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
 
   useEffect(() => {
     if (current || childActive) setOpened(true)
-    setMenuOpened(false)
-  }, [activePath, current, childActive, expanded, setMenuOpened])
+    setItemActive(false)
+  }, [activePath, current, childActive, expanded, setItemActive])
 
   const link = (
     <NavLink
@@ -92,7 +93,7 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
           </span>
         ) : undefined
       }
-      active={current || (!expanded && childActive)}
+      active={highlighted}
       aria-current={current && isLink ? "page" : undefined}
       aria-label={item.label}
       data-collapsed={!expanded || undefined}
@@ -103,28 +104,33 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
       aria-expanded={expanded && hasChildren ? opened : undefined}
       aria-controls={expanded && hasChildren ? childrenId : undefined}
       onMouseEnter={() => {
-        if (!expanded) setActiveMenuId(childrenId)
+        if (!expanded) setActiveItemId(childrenId)
       }}
       onFocus={() => {
-        if (!expanded) setActiveMenuId((active) => (active === childrenId ? active : null))
+        if (!expanded) setActiveItemId((active) => (active === childrenId ? active : null))
       }}
       onClick={() => {
-        if (expanded && hasChildren) setOpened((value) => !value)
+        if (expanded && hasChildren) {
+          setOpened((value) => !value)
+          setItemActive(!opened)
+        }
         if (isLink) onNavigate()
       }}
       onKeyDown={(event) => {
         if (!hasChildren) return
         if (expanded) {
-          if (event.key === "ArrowRight" || event.key === "ArrowLeft" || (event.key === " " && isLink)) {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "Enter" || (event.key === " " && isLink)) {
             event.preventDefault()
-            setOpened((value) => (event.key === " " ? !value : event.key === "ArrowRight"))
+            const nextOpened = event.key === "Enter" || event.key === " " ? !opened : event.key === "ArrowRight"
+            setOpened(nextOpened)
+            setItemActive(nextOpened)
           }
-        } else if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === " ") {
+        } else if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
           event.preventDefault()
-          if (menuOpened) focusFirstMenuItem()
+          if (itemActive) focusFirstMenuItem()
           else {
             focusMenuOnOpen.current = true
-            setMenuOpened(true)
+            setItemActive(true)
           }
         }
       }}
@@ -136,11 +142,11 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
     return (
       <div
         onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpened(false)
+          if (!event.currentTarget.contains(event.relatedTarget)) setItemActive(false)
         }}>
         <Menu
-          opened={menuOpened}
-          onChange={setMenuOpened}
+          opened={itemActive}
+          onChange={setItemActive}
           trigger="click-hover"
           openDelay={0}
           position="right-start"
@@ -150,25 +156,25 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
           withinPortal={false}
           trapFocus={false}
           returnFocus={false}
-          menuItemTabIndex={menuOpened ? 0 : -1}
+          menuItemTabIndex={itemActive ? 0 : -1}
           loop={false}
           withInitialFocusPlaceholder={false}
           classNames={{ dropdown: classes.panel, item: classes.menuItem }}>
           <Menu.Target>{link}</Menu.Target>
           {/* Preserve normal enter/leave transitions, but unmount a replaced panel immediately. */}
-          {(activeMenuId === null || menuOpened) && (
+          {(activeItemId === null || itemActive) && (
             <Menu.Dropdown
               ref={(element) => {
                 menuRef.current = element
                 if (element && focusMenuOnOpen.current) focusFirstMenuItem()
               }}
-              inert={!menuOpened}
+              inert={!itemActive}
               onKeyDown={(event) => {
                 if (event.key === "Escape") {
                   event.preventDefault()
                   event.stopPropagation()
                   linkRef.current?.focus()
-                  setMenuOpened(false)
+                  setItemActive(false)
                 }
               }}
               data-testid={`${item.label}-popover-menu-dropdown`}>
@@ -249,7 +255,7 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
  * Collapsed menus fade on entry/exit; switching rail buttons immediately removes the previous panel.
  * Navigation closes the mobile drawer. The supplied link component owns routing.
  *
- * @param items - Sections navigate to their own path, or to their first sub-item when no path is provided.
+ * @param items - Sections with a path navigate to it; pathless sections with children act as submenu disclosure controls.
  * @param activePath - Current route used to highlight matching sections and descendants.
  * @param LinkComponent - Router link component that accepts the destination prop and standard anchor props.
  * @param linkPropName - Destination prop name on LinkComponent, for example href or to.
@@ -258,17 +264,17 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
 export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bottomLinkItem }: SidebarProps<T>) => {
   const [mobileExpanded, setMobileExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded, state.setSidebarExpanded]))
   const [desktopExpanded, setDesktopExpanded] = useDesktopSidebarExpandedStorage()
-  const [activeMenuId, setActiveMenuId] = useState<string | null>(null)
+  const [activeItemId, setActiveItemId] = useState<string | null>(null)
   const isMobile = useIsMobile()
   const expanded = desktopExpanded || mobileExpanded
   useLockBodyScroll(mobileExpanded)
 
   useEffect(() => setMobileExpanded(false), [activePath, isMobile, setMobileExpanded])
 
-  const itemProps = { activePath, LinkComponent, linkPropName, expanded, activeMenuId, setActiveMenuId, onNavigate: () => setMobileExpanded(false) }
+  const itemProps = { activePath, LinkComponent, linkPropName, expanded, activeItemId, setActiveItemId, onNavigate: () => setMobileExpanded(false) }
 
   return (
-    <nav className={classes.root} data-expanded={expanded || undefined} aria-label="Main navigation">
+    <div className={classes.root} data-expanded={expanded || undefined} data-testid="navigation-menu">
       <ScrollArea className={classes.scrollArea} scrollbars="y" offsetScrollbars="y">
         <div className={classes.items}>
           {items.map((item) => (
@@ -284,13 +290,13 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
             variant="subtle"
             aria-label={desktopExpanded ? "Collapse sidebar" : "Expand sidebar"}
             aria-expanded={desktopExpanded}
-            onMouseEnter={() => setActiveMenuId(null)}
-            onFocus={() => setActiveMenuId(null)}
+            onMouseEnter={() => setActiveItemId(null)}
+            onFocus={() => setActiveItemId(null)}
             onClick={() => setDesktopExpanded((value) => !value)}>
             <Icon name={desktopExpanded ? "arrow-left-from-line" : "arrow-right-from-line"} />
           </ActionIcon>
         </Tooltip>
       </div>
-    </nav>
+    </div>
   )
 }
