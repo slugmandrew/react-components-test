@@ -40,7 +40,7 @@
 
 .paginationText {
   composes: toolbarText;
-  min-width: 50px;
+  min-width: 80px;
 }
 
 .highlightText {

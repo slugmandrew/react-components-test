@@ -38,7 +38,7 @@ export { SectionHeading } from "./components/SectionHeading/SectionHeading"
 export { SelectionActionBar, type SelectionActionBarProps, type SelectionAction } from "./components/SelectionActionBar/SelectionActionBar"
 export { Sidebar, type SidebarProps } from "./components/Sidebar/Sidebar"
 export { SideDrawer } from "./components/SideDrawer/SideDrawer"
-export { SideDrawerTabbed } from "./components/SideDrawerTabbed/SideDrawerTabbed"
+export { SideDrawerTabbed, type SideDrawerTab, type SideDrawerTabbedProps } from "./components/SideDrawerTabbed/SideDrawerTabbed"
 export { SidePanel, type SidePanelProps } from "./components/SidePanel/SidePanel"
 export { StatCard, type StatCardProps } from "./components/StatCard/StatCard"
 export {

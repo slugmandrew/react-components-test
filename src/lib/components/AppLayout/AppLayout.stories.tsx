@@ -1,6 +1,6 @@
 import { FC, useState } from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { expect, waitFor, within } from "storybook/test"
+import { expect, userEvent, waitFor, within } from "storybook/test"
 import { Box, Group, List, Stack, Switch, Tabs, Text, TextInput } from "@mantine/core"
 import { PageHeaderProps } from "../PageHeader/PageHeader"
 import { Button } from "../Button/Button"
@@ -41,6 +41,7 @@ import { Page } from "components/Page/Page"
 import { SidePanel } from "components/SidePanel/SidePanel"
 import { Title } from "components/Title/Title"
 import { DocumentViewer } from "components/DocumentViewer/DocumentViewer"
+import { DocumentPagination } from "components/DocumentPagination/DocumentPagination"
 
 /** Mock footer */
 const MockFooter: FC = () => (
@@ -109,17 +110,27 @@ const SideDrawerSimpleButton: FC = () => {
   )
 }
 
+const exampleDocumentIds = ["123", "124", "125"]
+
 const SideDrawerDocumentViewerPDFButton: FC<{ data: Blob }> = ({ data }) => {
   const { toggle } = useSideDrawer("simple", "right")
   const [highlighting, setHighlighting] = useState(true)
 
+  const [currentDocumentIndex, setCurrentDocumentIndex] = useState(0)
+  const selectedDocumentId = exampleDocumentIds[currentDocumentIndex]
+  const previousDocument = () => setCurrentDocumentIndex((index) => Math.max(0, index - 1))
+  const nextDocument = () => setCurrentDocumentIndex((index) => Math.min(exampleDocumentIds.length - 1, index + 1))
+
   return (
     <Page header={{ ...MockPageHeaderProps }}>
-      <Button variant={"outline"} onClick={toggle}>
-        Open PDF Viewer
-      </Button>
-      <Switch label={"Highlight search words"} checked={highlighting} onChange={(event) => setHighlighting(event.currentTarget.checked)} />
+      <Group>
+        <Button variant={"outline"} onClick={toggle}>
+          Open PDF Viewer
+        </Button>
+        <Switch label={"Highlight search words"} checked={highlighting} onChange={(event) => setHighlighting(event.currentTarget.checked)} />
+      </Group>
       <SideDrawerTabbed
+        expandable
         name={"simple"}
         location={"right"}
         tabs={[
@@ -132,6 +143,16 @@ const SideDrawerDocumentViewerPDFButton: FC<{ data: Blob }> = ({ data }) => {
           { id: "other1", title: "Another Tab", content: <Text>This is just another tab. You had to look, didn't you?</Text> },
           { id: "other2", title: "Another Tab", content: <Text>Seriously? There's nothing to see here.</Text> },
         ]}
+        mainTabControl={
+          <DocumentPagination
+            documentsIds={exampleDocumentIds}
+            currentDocumentIndex={currentDocumentIndex}
+            prevFunc={previousDocument}
+            prevDisabled={currentDocumentIndex === 0}
+            nextFunc={nextDocument}
+            nextDisabled={currentDocumentIndex === exampleDocumentIds.length - 1}
+          />
+        }
       />
     </Page>
   )
@@ -139,6 +160,11 @@ const SideDrawerDocumentViewerPDFButton: FC<{ data: Blob }> = ({ data }) => {
 
 const SideDrawerDocumentViewerPNGButton: FC<{ data: Blob }> = ({ data }) => {
   const { toggle } = useSideDrawer("simple", "right")
+
+  const [currentDocumentIndex, setCurrentDocumentIndex] = useState(0)
+  const selectedDocumentId = exampleDocumentIds[currentDocumentIndex]
+  const previousDocument = () => setCurrentDocumentIndex((index) => Math.max(0, index - 1))
+  const nextDocument = () => setCurrentDocumentIndex((index) => Math.min(exampleDocumentIds.length - 1, index + 1))
 
   return (
     <Page header={{ ...MockPageHeaderProps }}>
@@ -151,13 +177,24 @@ const SideDrawerDocumentViewerPNGButton: FC<{ data: Blob }> = ({ data }) => {
         tabs={[
           {
             id: "doc",
-            title: "Document Viewer",
-            content: <DocumentViewer data={data} contentType={"image/png"} />,
+            title: `Document ${selectedDocumentId}`,
+            // Reuse the scan for each stub document; remount to reset its zoom and position.
+            content: <DocumentViewer key={selectedDocumentId} data={data} contentType={"image/png"} />,
             removePadding: true,
           },
           { id: "other1", title: "Another Tab", content: <Text>This is just another tab. You had to look, didn't you?</Text> },
           { id: "other2", title: "Another Tab", content: <Text>Seriously? There's nothing to see here.</Text> },
         ]}
+        mainTabControl={
+          <DocumentPagination
+            documentsIds={exampleDocumentIds}
+            currentDocumentIndex={currentDocumentIndex}
+            prevFunc={previousDocument}
+            prevDisabled={currentDocumentIndex === 0}
+            nextFunc={nextDocument}
+            nextDisabled={currentDocumentIndex === exampleDocumentIds.length - 1}
+          />
+        }
       />
     </Page>
   )
@@ -627,13 +664,40 @@ export const SideDrawerWithDocumentViewerPNG: Story = {
   },
   render: (args, { loaded }) => {
     if (!(loaded.data instanceof Blob)) {
-      throw new Error("Expected the PDF loader to return a Blob")
+      throw new Error("Expected the image loader to return a Blob")
     }
     return (
       <AppLayout {...args}>
         <SideDrawerDocumentViewerPNGButton data={loaded.data} />
       </AppLayout>
     )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Open Image Viewer" }))
+    const drawer = await within(canvasElement.ownerDocument.body).findByTestId("side-drawer-right-primary")
+    const panel = within(drawer)
+    const previous = panel.getByRole("button", { name: "Previous document" })
+    const next = panel.getByRole("button", { name: "Next document" })
+
+    await expect(panel.getByText("Document 1 of 3")).toBeInTheDocument()
+    await expect(previous).toBeDisabled()
+    await expect(next).toBeEnabled()
+    await userEvent.click(next)
+    await expect(panel.getByText("Document 2 of 3")).toBeInTheDocument()
+    await expect(panel.getByText("Document 124")).toBeInTheDocument()
+    await expect(previous).toBeEnabled()
+    await userEvent.click(next)
+    await expect(panel.getByText("Document 3 of 3")).toBeInTheDocument()
+    await expect(panel.getByText("Document 125")).toBeInTheDocument()
+    await expect(next).toBeDisabled()
+    await userEvent.click(previous)
+    await expect(panel.getByText("Document 2 of 3")).toBeInTheDocument()
+    await expect(next).toBeEnabled()
+    await userEvent.click(previous)
+    await expect(panel.getByText("Document 1 of 3")).toBeInTheDocument()
+    await expect(panel.getByText("Document 123")).toBeInTheDocument()
+    await expect(previous).toBeDisabled()
   },
 }
 

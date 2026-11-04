@@ -2,7 +2,7 @@ import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState 
 import { Box, Flex, Group, Switch, Text, Tooltip, UnstyledButton } from "@mantine/core"
 import { Document } from "react-pdf"
 import { PDFDocumentProxy } from "pdfjs-dist"
-import { DocumentViewerProps, ZoomControls } from "./DocumentViewer"
+import { DocumentViewerProps } from "./DocumentViewer"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { useToast } from "../../hooks/useToast"
 import { DocumentLoading } from "./DocumentLoading"
@@ -12,6 +12,7 @@ import { usePdfMatchCounts } from "./usePdfMatchCounts"
 import { configurePdfWorker } from "./configurePdfWorker"
 import classes from "./DocumentViewer.module.css"
 import { IconProps } from "components/Icon/Icon"
+import { ZoomControls } from "components/DocumentViewer/ZoomControls"
 
 configurePdfWorker()
 
@@ -194,7 +195,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             aria-label={"Previous page"}
           />
           <Text span className={classes.paginationText} mod={{ hover: false }}>
-            {pageCount > 0 ? `${pageNumber} of ${pageCount}` : "— of —"}
+            {pageCount > 0 ? `Page ${pageNumber} of ${pageCount}` : "Page — of —"}
           </Text>
           <ActionIcon
             onClick={increment}
@@ -222,7 +223,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
                 <ActionIcon
                   onClick={goToPreviousMatch}
                   icon={"angle-up"}
-                  disabled={loading || loadFailed || totalMatches === 0 || currentMatch <= 1}
+                  disabled={loading || loadFailed || !highlighting || totalMatches === 0 || currentMatch <= 1}
                   variant="subtle"
                   size={buttonSize}
                   tooltip={"Previous match"}
@@ -234,7 +235,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
                 <ActionIcon
                   onClick={goToNextMatch}
                   icon={"angle-down"}
-                  disabled={loading || loadFailed || totalMatches === 0 || currentMatch >= totalMatches}
+                  disabled={loading || loadFailed || !highlighting || totalMatches === 0 || currentMatch >= totalMatches}
                   variant="subtle"
                   size={buttonSize}
                   tooltip={"Next match"}

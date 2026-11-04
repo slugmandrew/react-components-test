@@ -146,7 +146,7 @@
 .floatingButton {
   cursor: pointer;
   position: fixed;
-  top: 161px;
+  top: 144px;
 
   background: var(--mantine-color-body);
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white));

@@ -1,13 +1,12 @@
-import { FC, lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { Box, Group, Stack, UnstyledButton } from "@mantine/core"
-import { TransformComponent, TransformWrapper, useControls, useTransformComponent, useTransformInit } from "react-zoom-pan-pinch"
-import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { FC, lazy, Suspense, useLayoutEffect, useRef, useState } from "react"
+import { Stack } from "@mantine/core"
 import { MessageBox } from "../MessageBox/MessageBox"
 import "react-pdf/dist/Page/TextLayer.css"
 import classes from "./DocumentViewer.module.css"
 import { DocumentLoading } from "./DocumentLoading"
-import { MarkupViewer, XmlViewer } from "./MarkupViewer"
-import { FormpipeSize } from "../../../global/types"
+import { MarkupViewer } from "./MarkupViewer"
+import { ImageViewer } from "components/DocumentViewer/ImageViewer"
+import { XmlViewer } from "components/DocumentViewer/XmlViewer"
 
 const PdfViewer = lazy(() => import("./PdfViewer").then(({ PdfViewer: Component }) => ({ default: Component })))
 
@@ -47,120 +46,6 @@ function documentKind(contentType: string): DocumentKind {
     default:
       return mimeType.endsWith("+xml") ? "xml" : "other"
   }
-}
-
-type ZoomControlsProps = {
-  size: FormpipeSize
-  zoomOutFunc: () => void
-  zoomOutDisabled?: boolean
-  zoomInFunc: () => void
-  zoomInDisabled?: boolean
-  fitFunc: () => void
-  fitDisabled?: boolean
-  fitText: string
-}
-
-export const ZoomControls: FC<ZoomControlsProps> = ({
-  size = "md",
-  zoomInFunc,
-  zoomInDisabled,
-  zoomOutFunc,
-  zoomOutDisabled,
-  fitFunc,
-  fitDisabled,
-  fitText,
-}) => {
-  return (
-    <Group gap={0} wrap="nowrap" role="group" aria-label="Zoom controls">
-      <ActionIcon size={size} icon="minus" aria-label="Zoom out" tooltip="Zoom out" variant="subtle" disabled={zoomOutDisabled} onClick={zoomOutFunc} />
-      <UnstyledButton className={classes.fitWidthButton} disabled={fitDisabled} onClick={fitFunc}>
-        {fitText}
-      </UnstyledButton>
-      <ActionIcon size={size} icon="plus" aria-label="Zoom in" tooltip="Zoom in" variant="subtle" disabled={zoomInDisabled} onClick={zoomInFunc} />
-    </Group>
-  )
-}
-
-const imageMinScale = 0.1
-const imageMaxScale = 8
-
-const ImageControls: FC = () => {
-  const { zoomIn, zoomOut, setTransform, instance } = useControls()
-  const scale = useTransformComponent(({ state }) => state.scale)
-  const fitFrame = useRef(0)
-
-  const fitWidth = (animationTime = 200) => {
-    const viewport = instance.wrapperComponent
-    const content = instance.contentComponent
-    if (!viewport || !content || !content.offsetWidth || !viewport.clientWidth) return
-
-    const nextScale = Math.max(imageMinScale, Math.min(1, viewport.clientWidth / content.offsetWidth))
-    const x = (viewport.clientWidth - content.offsetWidth * nextScale) / 2
-    const y = Math.max(0, (viewport.clientHeight - content.offsetHeight * nextScale) / 2)
-    void setTransform(x, y, nextScale, animationTime)
-  }
-
-  // Fit after image loading and viewport resizing, once the library has updated its bounds.
-  useTransformInit(({ instance }) => {
-    const viewport = instance.wrapperComponent
-    const content = instance.contentComponent
-    if (!viewport || !content) return
-
-    const fit = () => {
-      cancelAnimationFrame(fitFrame.current)
-      fitFrame.current = requestAnimationFrame(() => {
-        fitWidth(0)
-      })
-    }
-    const observer = new ResizeObserver(fit)
-    observer.observe(viewport)
-    observer.observe(content)
-    fit()
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(fitFrame.current)
-    }
-  })
-
-  return (
-    <Group className={classes.toolbar} justify={"center"} role={"toolbar"} aria-label={"Image controls"}>
-      <ZoomControls
-        size={"lg"}
-        zoomOutFunc={() => zoomOut(0.2)}
-        zoomOutDisabled={scale <= imageMinScale}
-        zoomInFunc={() => zoomIn(0.2)}
-        zoomInDisabled={scale >= imageMaxScale}
-        fitFunc={() => fitWidth()}
-        fitText={"Reset zoom"}
-      />
-    </Group>
-  )
-}
-
-const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
-  const objectUrl = useMemo(() => URL.createObjectURL(data), [data])
-
-  useEffect(() => {
-    return () => URL.revokeObjectURL(objectUrl)
-  }, [objectUrl])
-
-  return (
-    <Box className={classes.imageViewer}>
-      <TransformWrapper
-        key={objectUrl}
-        centerZoomedOut
-        limitToBounds
-        minScale={imageMinScale}
-        maxScale={imageMaxScale}
-        wheel={{ disabled: true }}
-        trackPadPanning={{ disabled: false }}>
-        <ImageControls />
-        <TransformComponent wrapperClass={classes.transformWrapper} contentClass={classes.transformContent}>
-          <img alt={"A preview of the document"} className={classes.image} src={objectUrl} />
-        </TransformComponent>
-      </TransformWrapper>
-    </Box>
-  )
 }
 
 /**

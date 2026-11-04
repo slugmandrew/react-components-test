@@ -257,7 +257,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                     </Group>
                   </Group>
                 </Box>
-                <Box className={classes.body} h={"100%"} p={isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
+                <Box className={classes.body} h={"100%"} p={firstTab?.removePadding ? 0 : isMobile ? "md" : "lg"} data-testid={"side-drawer-body"}>
                   {firstTab.content}
                 </Box>
                 {firstTab.footer && (
