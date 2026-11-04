@@ -1,7 +1,7 @@
-import { ReactNode } from "react"
+import { ReactNode, StrictMode } from "react"
 import { ReactZoomPanPinchState } from "react-zoom-pan-pinch"
 import { MantineProvider } from "@mantine/core"
-import { fireEvent, screen, waitFor } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { DocumentViewer } from "components/DocumentViewer/DocumentViewer"
 import { renderWithMantine } from "./renderWithMantine"
 
@@ -90,6 +90,45 @@ class TestResizeObserver implements ResizeObserver {
 }
 
 describe("DocumentViewer", () => {
+  it("keeps image URLs live through Strict Mode replay, replacement, and reopening", () => {
+    const liveUrls = new Set<string>()
+    const createdUrls: string[] = []
+    vi.spyOn(URL, "createObjectURL").mockImplementation(() => {
+      const url = `blob:preview-${createdUrls.length}`
+      createdUrls.push(url)
+      liveUrls.add(url)
+      return url
+    })
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation((url) => {
+      liveUrls.delete(url)
+    })
+    const first = new Blob(["first"], { type: "image/png" })
+    const second = new Blob(["second"], { type: "image/png" })
+    const preview = (data: Blob) => (
+      <StrictMode>
+        <MantineProvider env={"test"}>
+          <DocumentViewer data={data} contentType={"image/png"} />
+        </MantineProvider>
+      </StrictMode>
+    )
+    const imageUrl = () => screen.getByAltText("A preview of the document").getAttribute("src")
+    const { rerender, unmount } = render(preview(first))
+    const firstUrl = imageUrl()
+    expect(firstUrl).not.toBeNull()
+    expect([...liveUrls]).toEqual([firstUrl])
+    rerender(preview(first))
+    expect(imageUrl()).toBe(firstUrl)
+    rerender(preview(second))
+    expect(imageUrl()).not.toBe(firstUrl)
+    expect([...liveUrls]).toEqual([imageUrl()])
+    unmount()
+    expect(liveUrls.size).toBe(0)
+    const reopened = render(preview(first))
+    expect([...liveUrls]).toEqual([imageUrl()])
+    reopened.unmount()
+    expect(liveUrls.size).toBe(0)
+  })
+
   it.each(["application/octet-stream", "IMAGE/BMP; charset=binary", "image/tiff"])('explains that "%s" cannot be previewed', (contentType) => {
     renderWithMantine(<DocumentViewer data={new Blob(["unsupported"])} contentType={contentType} />)
 

@@ -1,4 +1,4 @@
-import { FC, useEffect, useMemo, useRef } from "react"
+import { FC, useEffect, useRef, useState } from "react"
 import { TransformComponent, TransformWrapper, useControls, useTransformComponent, useTransformInit } from "react-zoom-pan-pinch"
 import { Box, Group } from "@mantine/core"
 import classes from "components/DocumentViewer/DocumentViewer.module.css"
@@ -61,12 +61,22 @@ const ImageControls: FC = () => {
     </Group>
   )
 }
+/**
+ * Previews image bytes with zoom controls, owning a URL for each mounted Blob.
+ * @param data - Image bytes; replacing the Blob resets zoom and releases the previous URL.
+ */
 export const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
-  const objectUrl = useMemo(() => URL.createObjectURL(data), [data])
+  const [resource, setResource] = useState<{ data: Blob; url: string }>()
 
   useEffect(() => {
-    return () => URL.revokeObjectURL(objectUrl)
-  }, [objectUrl])
+    const url = URL.createObjectURL(data)
+    setResource({ data, url })
+    return () => URL.revokeObjectURL(url)
+  }, [data])
+
+  // Never render an old URL while the effect is replacing it for a new Blob.
+  const objectUrl = resource?.data === data ? resource.url : undefined
+  if (!objectUrl) return null
 
   return (
     <Box className={classes.imageViewer}>
