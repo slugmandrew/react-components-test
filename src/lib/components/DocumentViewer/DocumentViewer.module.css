@@ -21,7 +21,7 @@
 }
 
 .toolbar {
-  background: var(--mantine-color-white);
+  background: light-dark(var(--mantine-color-white), var(--mantine-color-dark-9));
   padding: var(--mantine-spacing-sm);
   flex-shrink: 0;
   width: 100%;
