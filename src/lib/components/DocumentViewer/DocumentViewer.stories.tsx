@@ -63,6 +63,18 @@ export const PDF: Story = {
     await waitFor(() => expect(canvas.getByRole("button", { name: "Next page" })).toBeEnabled())
     await userEvent.click(canvas.getByRole("button", { name: "Next page" }))
     await expect(toolbar.findByText("Page 2 of 5")).resolves.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "Previous page" }))
+    await expect(toolbar.findByText("Page 1 of 5")).resolves.toBeInTheDocument()
+    const page = canvas.getByLabelText("PDF page 1")
+    const initialWidth = page.getBoundingClientRect().width
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }))
+    await waitFor(() => expect(page.getBoundingClientRect().width).toBeGreaterThan(initialWidth))
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }))
+    await waitFor(() => expect(Math.abs(page.getBoundingClientRect().width - initialWidth)).toBeLessThan(1))
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }))
+    await waitFor(() => expect(page.getBoundingClientRect().width).toBeGreaterThan(initialWidth))
+    await userEvent.click(canvas.getByRole("button", { name: "Fit width" }))
+    await waitFor(() => expect(Math.abs(page.getBoundingClientRect().width - initialWidth)).toBeLessThan(1))
   },
 }
 
@@ -135,6 +147,27 @@ export const MalformedXML: Story = {
   },
 }
 
+export const XMLMixedContent: Story = {
+  args: {
+    contentType: "application/xml",
+    data: new Blob(['<root title="&quot;&amp;"> <!--note--><child>Tom &amp; Jerry</child> tail &amp; more<empty/></root>']),
+  },
+  play: async ({ canvasElement }) => {
+    const preview = await within(canvasElement).findByLabelText("XML document preview")
+    await expect(preview.textContent).toBe(
+      '<root title="&quot;&amp;">\n  <!--note-->\n  <child>Tom &amp; Jerry</child>\n  tail &amp; more\n  <empty/>\n</root>',
+    )
+    await expect(preview.querySelector("root")).toBeNull()
+  },
+}
+
+export const EmptyXML: Story = {
+  args: { contentType: "application/xml", data: new Blob(["   "]) },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).findByRole("alert")).resolves.toHaveTextContent("The XML document is empty.")
+  },
+}
+
 const imageStory = (contentType: string, url: string): Story => ({
   args: { contentType },
   loaders: [blobLoader(url)],
@@ -175,8 +208,22 @@ const imageStory = (contentType: string, url: string): Story => ({
       await waitFor(expectFittedImage)
     }
     await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }))
-    await waitFor(() => expect(image.getBoundingClientRect().width).toBeGreaterThan(fittedWidth + 1))
+    // Wait for the zoom animation to finish before measuring wheel-only movement.
+    await waitFor(async () => {
+      const width = image.getBoundingClientRect().width
+      expect(width).toBeGreaterThan(fittedWidth + 1)
+      await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+      expect(Math.abs(image.getBoundingClientRect().width - width)).toBeLessThan(0.01)
+    })
     await expect(canvas.getByRole("button", { name: "Zoom in" })).toBeEnabled()
+    if (image.getBoundingClientRect().width > viewport.getBoundingClientRect().width + 1) {
+      const zoomed = image.getBoundingClientRect()
+      viewport.dispatchEvent(new WheelEvent("wheel", { deltaX: 80, bubbles: true, cancelable: true }))
+      await waitFor(() => {
+        expect(image.getBoundingClientRect().left).toBeLessThan(zoomed.left - 1)
+        expect(Math.abs(image.getBoundingClientRect().width - zoomed.width)).toBeLessThan(1)
+      })
+    }
     await userEvent.click(fitButton)
     await waitFor(() => {
       expectFittedImage()
