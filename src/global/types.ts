@@ -129,6 +129,23 @@ export type SideDrawerSection = {
 export type SideDrawerLocation = "top" | "left" | "right"
 
 /**
+ * Shared content, actions and state flags for action cards and collection rows.
+ * Each component owns its layout and the visual treatment of these states.
+ */
+export type ActionItemProps = {
+  text: string
+  secondaryText?: string
+  icon?: FormpipeIcon
+  tooltip?: string
+  onClick?: () => void
+  secondaryActions?: FormpipeMenuItem[]
+  disabled?: boolean
+  featured?: boolean
+  active?: boolean
+  modified?: boolean
+}
+
+/**
  * FormpipeMenuItem represents an item in a menu, with an icon, label, and onClick action.
  */
 export type FormpipeMenuItem = {

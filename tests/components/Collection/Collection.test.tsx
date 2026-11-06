@@ -1,31 +1,39 @@
+import { SectionHeader } from "../../../src/lib/components/SectionHeader/SectionHeader"
 import { CheckboxCard, FormpipeMantineProvider } from "../../../src/lib/main"
 import { screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { Collection, CollectionLayout, CollectionPagination, CollectionToolbar } from "../../../src/lib/components/Collection/Collection"
-import { CollectionPreferences } from "../../../src/lib/components/Collection/CollectionPreferences"
+import { CollectionLayout, CollectionPagination } from "../../../src/lib/components/Collection/Collection"
+import { CollectionDisplayOptions, CollectionFilter } from "../../../src/lib/components/Collection/CollectionControls"
 import { useCollection } from "../../../src/lib/hooks/useCollection"
 import { FC, useState } from "react"
 import { render } from "./render"
-import { namedCollection } from "../../../src/lib/utils/collection"
+import { CollectionView, namedCollection } from "../../../src/lib/utils/collection"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 
 const items = Array.from({ length: 41 }, (_, i) => ({ name: `item-${i + 1}`, label: `Item ${i + 1}` }))
 type BrowserProps = {
   data?: typeof items
+  unpaged?: boolean
+  views?: boolean
+  defaultView?: CollectionView
   getGroupOrder?: (item: (typeof items)[number]) => number
 }
 
-const Browser: FC<BrowserProps> = ({ data = items, getGroupOrder }) => {
-  const collection = useCollection({ label: "definitions", id: "example", items: data, ...namedCollection, pageSize: 20, getGroupOrder })
+const Browser: FC<BrowserProps> = ({ data = items, getGroupOrder, unpaged = false, views = true, defaultView }) => {
+  const collection = useCollection({ label: "definitions", items: data, ...namedCollection, pageSize: unpaged ? undefined : 20, getGroupOrder, defaultView })
   return (
     <>
-      <CollectionToolbar collection={collection} />
-      <CollectionLayout view={collection.view}>
-        {collection.items.map((item) => (
-          <div key={item.name}>{item.label}</div>
-        ))}
-      </CollectionLayout>
-      <CollectionPagination collection={collection} />
+      <SectionHeader
+        leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+        rightSection={[<CollectionDisplayOptions key={"display"} {...collection} views={views} />]}
+      />
+      <CollectionLayout
+        {...collection}
+        getKey={(item) => item.name}
+        renderGridItem={(item) => <div data-testid={"grid-item"}>{item.label}</div>}
+        renderListItem={(item) => <div data-testid={"list-item"}>{item.label}</div>}
+      />
+      <CollectionPagination {...collection} />
     </>
   )
 }
@@ -45,7 +53,6 @@ async function sortDescending(user: ReturnType<typeof userEvent.setup>) {
 
 describe("collection browsing", () => {
   beforeEach(() => {
-    localStorage.clear()
     // Floating UI needs viewport geometry; jsdom does not perform layout.
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 200, 40))
     vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(1024)
@@ -54,11 +61,7 @@ describe("collection browsing", () => {
   afterEach(() => vi.restoreAllMocks())
   test("shows the full collection by default, including matches beyond the former page boundary", async () => {
     const user = userEvent.setup()
-    render(
-      <Collection id="unpaged" items={items} {...namedCollection} label="definitions">
-        {(visible) => visible.map((item) => <div key={item.name}>{item.label}</div>)}
-      </Collection>,
-    )
+    render(<Browser unpaged />)
     expect(screen.getAllByText(/^Item \d+$/)).toHaveLength(41)
     expect(screen.queryByLabelText("Collection pages")).toBeNull()
     await user.type(screen.getByLabelText("Filter definitions"), "item-41")
@@ -120,21 +123,23 @@ describe("collection browsing", () => {
     const user = userEvent.setup()
     const Selection: FC = () => {
       const [selected, setSelected] = useState(["item-1"])
+      const collection = useCollection({ label: "definitions", items, ...namedCollection, pageSize: 20 })
+      const renderItem = (item: (typeof items)[number]) => (
+        <CheckboxCard
+          label={item.label}
+          checked={selected.includes(item.name)}
+          onChange={(checked) => setSelected((current) => (checked ? [...current, item.name] : current.filter((name) => name !== item.name)))}
+        />
+      )
       return (
         <>
-          <output aria-label="Selection">{selected.join(",")}</output>
-          <Collection id="selection" items={items} {...namedCollection} label="definitions" pageSize={20}>
-            {(visible) =>
-              visible.map((item) => (
-                <CheckboxCard
-                  key={item.name}
-                  label={item.label}
-                  checked={selected.includes(item.name)}
-                  onChange={(checked) => setSelected((current) => (checked ? [...current, item.name] : current.filter((name) => name !== item.name)))}
-                />
-              ))
-            }
-          </Collection>
+          <output aria-label={"Selection"}>{selected.join(",")}</output>
+          <SectionHeader
+            leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+            rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
+          />
+          <CollectionLayout {...collection} getKey={(item) => item.name} renderGridItem={renderItem} renderListItem={renderItem} />
+          <CollectionPagination {...collection} />
         </>
       )
     }
@@ -149,97 +154,16 @@ describe("collection browsing", () => {
     await user.click(screen.getByRole("button", { name: "3" }))
     expect(screen.getByRole("checkbox", { name: "Item 41-CheckboxCard" }).getAttribute("aria-checked")).toBe("true")
   })
-  test("remembers presentation per user without persisting filter text to storage", async () => {
+  test.each(["grid", "list"] as const)("hiding view controls keeps the controller's %s view", async (defaultView) => {
     const user = userEvent.setup()
-    const first = render(
-      <CollectionPreferences username="alice">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    await user.type(screen.getByLabelText("Filter definitions"), "item-2")
-    await showOptions(user)
-    await user.click(await screen.findByRole("button", { name: "Toggle List View" }))
-    expect(Object.values(localStorage).join("")).not.toContain("item-2")
-    first.unmount()
-    const second = render(
-      <CollectionPreferences username="alice">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    await showOptions(user)
-    expect(screen.getByRole("button", { name: "Toggle List View" }).getAttribute("aria-pressed")).toBe("true")
-    expect(screen.getByLabelText<HTMLInputElement>("Filter definitions").value).toBe("")
-    second.unmount()
-    render(
-      <CollectionPreferences username="bob">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    await showOptions(user)
-    expect(screen.getByRole("button", { name: "Toggle Grid View" }).getAttribute("aria-pressed")).toBe("true")
-  })
-  test("isolates preferences and resets transient state when the application changes", async () => {
-    const user = userEvent.setup()
-    const { rerender } = render(
-      <CollectionPreferences username="alice" applicationId="first-app">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    await user.type(screen.getByLabelText("Filter definitions"), "item-2")
-    await showOptions(user)
-    await user.click(screen.getByRole("button", { name: "Toggle List View" }))
-    rerender(
-      <FormpipeMantineProvider>
-        <CollectionPreferences username="alice" applicationId="second-app">
-          <Browser />
-        </CollectionPreferences>
-      </FormpipeMantineProvider>,
-    )
-    expect(screen.getByLabelText<HTMLInputElement>("Filter definitions").value).toBe("")
-    await showOptions(user)
-    expect(screen.getByRole("button", { name: "Toggle Grid View" })).toHaveAttribute("aria-pressed", "true")
-    rerender(
-      <FormpipeMantineProvider>
-        <CollectionPreferences username="alice" applicationId="first-app">
-          <Browser />
-        </CollectionPreferences>
-      </FormpipeMantineProvider>,
-    )
-    await showOptions(user)
-    expect(screen.getByRole("button", { name: "Toggle List View" })).toHaveAttribute("aria-pressed", "true")
-    expect(screen.getByLabelText<HTMLInputElement>("Filter definitions").value).toBe("")
-  })
-  test("keeps a fixed list layout despite a remembered grid view, with filtering and sorting available", async () => {
-    const user = userEvent.setup()
-    const first = render(
-      <CollectionPreferences username="alice">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    await showOptions(user)
-    await user.click(await screen.findByRole("button", { name: "Toggle List View" }))
-    await user.click(screen.getByRole("button", { name: "Toggle Grid View" }))
-    first.unmount()
-    render(
-      <CollectionPreferences username="alice">
-        <Collection id="example" items={items} {...namedCollection} label="definitions" views={false}>
-          {(visible, view) => (
-            <section aria-label={`Rendered ${view}`}>
-              {visible.map((item) => (
-                <div key={item.name}>{item.label}</div>
-              ))}
-            </section>
-          )}
-        </Collection>
-      </CollectionPreferences>,
-    )
-    expect(screen.getByRole("region", { name: "Rendered list" })).toBeTruthy()
+    render(<Browser unpaged views={false} defaultView={defaultView} />)
+    expect(screen.getAllByTestId(`${defaultView}-item`)).toHaveLength(41)
     await showOptions(user)
     expect(screen.queryByRole("button", { name: "Toggle Grid View" })).toBeNull()
     expect(screen.queryByRole("button", { name: "Toggle List View" })).toBeNull()
     await sortDescending(user)
-    expect(screen.getByText("Item 41")).toBeTruthy()
+    expect(screen.getAllByTestId(`${defaultView}-item`)[0]).toHaveTextContent("Item 41")
     await user.type(screen.getByLabelText("Filter definitions"), "item-2")
-    expect(screen.getByRole("status").textContent).toBe("11 of 41 definitions")
+    expect(screen.getByRole("status")).toHaveTextContent("11 of 41 definitions")
   })
 })

@@ -1,3 +1,4 @@
+import { createRef } from "react"
 import { MantineProvider } from "@mantine/core"
 import { fireEvent, screen } from "@testing-library/react"
 import { BaseCard, BaseCardProps } from "components/BaseCard/BaseCard"
@@ -31,6 +32,31 @@ describe("BaseCard", () => {
     expect(disabledCard).toBeDisabled()
     fireEvent.click(disabledCard)
     expect(onClick).toHaveBeenCalledOnce()
+  })
+
+  it("keeps the forwarded ref on the primary button and clears it for non-clickable cards", () => {
+    const ref = createRef<HTMLButtonElement>()
+    const onClick = vi.fn()
+    const { rerender } = renderWithMantine(
+      <BaseCard ref={ref} onClick={onClick}>
+        Record
+      </BaseCard>,
+    )
+    expect(ref.current).toBe(screen.getByRole("button", { name: "Record" }))
+    rerender(
+      <MantineProvider env={"test"}>
+        <BaseCard ref={ref}>Record</BaseCard>
+      </MantineProvider>,
+    )
+    expect(ref.current).toBeNull()
+    rerender(
+      <MantineProvider env={"test"}>
+        <BaseCard ref={ref} onClick={onClick} disabled>
+          Record
+        </BaseCard>
+      </MantineProvider>,
+    )
+    expect(ref.current).toBeNull()
   })
 
   it.each(actionPositions)("runs a desktop action at %s without activating the card or nesting buttons", (actionsPosition) => {

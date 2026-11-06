@@ -1,18 +1,12 @@
 import React, { FC, useId } from "react"
 import { Group, Text, Tooltip, Title } from "@mantine/core"
 import classes from "./ActionCard.module.css"
-import { FormpipeIcon } from "../../../global/types"
+import { ActionItemProps } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
-import { CommonCardProps } from "../BaseCard/BaseCard"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
 
-export type ActionCardProps = CommonCardProps & {
-  text: string
-  icon?: FormpipeIcon
-  tooltip?: string
-  secondaryText?: string
-}
+export type ActionCardProps = ActionItemProps
 
 /**
  * ActionCard component with a primary action and list of secondary actions.

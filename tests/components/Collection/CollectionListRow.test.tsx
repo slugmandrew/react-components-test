@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event"
 import { render } from "./render"
 import { afterEach, describe, expect, test, vi } from "vitest"
 import { CollectionListRow } from "../../../src/lib/components/Collection/CollectionListRow"
-import { UserCollectionCard } from "../../../src/lib/components/Collection/UserCollectionCard"
+import { UserCollectionRow } from "../../../src/lib/components/Collection/UserCollectionRow"
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -18,9 +18,9 @@ describe("CollectionListRow actions", () => {
     const remove = vi.fn()
     render(
       <CollectionListRow
-        text="Invoice"
-        secondaryText="invoice"
-        icon="file"
+        text={"Invoice"}
+        secondaryText={"invoice"}
+        icon={"file"}
         onClick={open}
         secondaryActions={[
           { label: "Edit", icon: "pen-to-square", onClick: edit },
@@ -48,7 +48,7 @@ describe("CollectionListRow actions", () => {
     const user = userEvent.setup()
     const open = vi.fn()
     const edit = vi.fn()
-    render(<CollectionListRow text="Invoice" onClick={open} secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]} />)
+    render(<CollectionListRow text={"Invoice"} onClick={open} secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]} />)
     await user.tab()
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Invoice" }))
     await user.keyboard("{Enter}")
@@ -73,7 +73,7 @@ describe("CollectionListRow actions", () => {
     const user = userEvent.setup()
     const open = vi.fn()
     const edit = vi.fn()
-    render(<CollectionListRow text="Invoice" onClick={open} secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]} />)
+    render(<CollectionListRow text={"Invoice"} onClick={open} secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]} />)
     const menu = await screen.findByRole("button", { name: "Secondary Actions" })
     expect(screen.queryByRole("button", { name: "Edit" })).toBeNull()
     await user.click(menu)
@@ -87,9 +87,9 @@ describe("CollectionListRow actions", () => {
     const edit = vi.fn()
     render(
       <CollectionListRow
-        text="Restricted upload"
-        icon="ban"
-        tooltip="You do not have access to run this upload"
+        text={"Restricted upload"}
+        icon={"ban"}
+        tooltip={"You do not have access to run this upload"}
         secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]}
       />,
     )
@@ -102,11 +102,56 @@ describe("CollectionListRow actions", () => {
     const user = userEvent.setup()
     const open = vi.fn()
     const edit = vi.fn()
-    render(<CollectionListRow text="Invoice" disabled onClick={open} secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]} />)
+    render(<CollectionListRow text={"Invoice"} disabled onClick={open} secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]} />)
     expect(screen.queryByRole("button")).toBeNull()
+    expect(screen.getByTestId("CollectionRow-Invoice")).toHaveAttribute("aria-disabled", "true")
     await user.click(screen.getByText("Invoice"))
     expect(open).not.toHaveBeenCalled()
     expect(edit).not.toHaveBeenCalled()
+  })
+
+  test("hides featured secondary actions while retaining primary activation and state markers", async () => {
+    const user = userEvent.setup()
+    const open = vi.fn()
+    const edit = vi.fn()
+    render(
+      <CollectionListRow
+        text={"Invoice"}
+        active
+        modified
+        featured
+        onClick={open}
+        secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]}
+      />,
+    )
+    const row = screen.getByTestId("CollectionRow-Invoice")
+    expect(row).toHaveAttribute("data-active")
+    expect(row).toHaveAttribute("data-modified")
+    expect(row).toHaveAttribute("data-featured")
+    expect(screen.queryByRole("group", { name: "Card actions" })).toBeNull()
+    await user.click(screen.getByRole("button", { name: "Invoice" }))
+    expect(open).toHaveBeenCalledOnce()
+    expect(edit).not.toHaveBeenCalled()
+  })
+
+  test("keeps display-only content, custom leading content and full text accessible", () => {
+    render(
+      <CollectionListRow
+        text={"A long descriptive label"}
+        secondaryText={"A long supporting description"}
+        leading={<span>Custom leading</span>}
+        icon={"file"}
+        metadata={<span>Extra metadata</span>}
+        data-testid={"custom-row"}
+      />,
+    )
+    expect(screen.getByRole("region", { name: "A long descriptive label" })).toBe(screen.getByTestId("custom-row"))
+    expect(screen.getByTitle("A long descriptive label")).toBeVisible()
+    expect(screen.getByTitle("A long supporting description")).toBeVisible()
+    expect(screen.getByText("Custom leading")).toBeVisible()
+    expect(screen.getByText("Extra metadata")).toBeVisible()
+    expect(screen.queryByTestId("icon-file")).toBeNull()
+    expect(screen.queryByRole("button")).toBeNull()
   })
 
   test("retains user metadata and actions in list mode", async () => {
@@ -114,10 +159,9 @@ describe("CollectionListRow actions", () => {
     const open = vi.fn()
     const clone = vi.fn()
     render(
-      <UserCollectionCard
-        view="list"
-        username="alice"
-        fullName="Alice Smith"
+      <UserCollectionRow
+        username={"alice"}
+        fullName={"Alice Smith"}
         isAdmin
         groups={["Finance", "Operations"]}
         onClick={open}

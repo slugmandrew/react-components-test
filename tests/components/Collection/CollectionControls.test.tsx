@@ -1,9 +1,8 @@
 import { FormpipeMantineProvider } from "../../../src/lib/main"
 import { screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { CollectionFilter, CollectionDisplayOptions, CollectionFeedback } from "../../../src/lib/components/Collection/CollectionControls"
+import { CollectionFilter, CollectionDisplayOptions } from "../../../src/lib/components/Collection/CollectionControls"
 import { CollectionLayout, CollectionPagination } from "../../../src/lib/components/Collection/Collection"
-import { CollectionPreferences } from "../../../src/lib/components/Collection/CollectionPreferences"
 import { FC } from "react"
 import { CollectionGrouping, useCollection } from "../../../src/lib/hooks/useCollection"
 import { render } from "./render"
@@ -21,7 +20,6 @@ type BrowserProps = {
 const Browser: FC<BrowserProps> = ({ label = "definitions", availableGroupings = groupings }) => {
   const collection = useCollection({
     label,
-    id: "popover-example",
     items,
     ...namedCollection,
     pageSize: 20,
@@ -31,31 +29,30 @@ const Browser: FC<BrowserProps> = ({ label = "definitions", availableGroupings =
   return (
     <>
       <header>
-        <CollectionFilter collection={collection} />
+        <CollectionFilter {...collection} />
       </header>
       <main>
-        <CollectionDisplayOptions collection={collection} />
-        <CollectionFeedback collection={collection} />
-        <CollectionLayout view={collection.view}>
-          <ol aria-label="Results">
-            {collection.items.map((item) => (
-              <li key={item.name}>{item.label}</li>
-            ))}
-          </ol>
-        </CollectionLayout>
-        <CollectionPagination collection={collection} />
+        <CollectionDisplayOptions {...collection} />
+        <section aria-label={"Results"}>
+          <CollectionLayout
+            {...collection}
+            getKey={(item) => item.name}
+            renderGridItem={(item) => <div>{item.label}</div>}
+            renderListItem={(item) => <div>{item.label}</div>}
+          />
+        </section>
+        <CollectionPagination {...collection} />
       </main>
     </>
   )
 }
 const results = () =>
-  within(screen.getByRole("list", { name: "Results" }))
-    .getAllByRole("listitem")
+  within(screen.getByRole("region", { name: "Results" }))
+    .getAllByText(/^Item \d+$/)
     .map((item) => item.textContent)
 
 describe("detached collection controls", () => {
   beforeEach(() => {
-    localStorage.clear()
     vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 200, 40))
     vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(1024)
     vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(768)
@@ -89,7 +86,7 @@ describe("detached collection controls", () => {
     await user.type(screen.getByRole("textbox", { name: "Filter definitions" }), "item-2")
     rerender(
       <FormpipeMantineProvider>
-        <Browser label="documents" />
+        <Browser label={"documents"} />
       </FormpipeMantineProvider>,
     )
     expect(screen.getByRole("textbox", { name: "Filter documents" })).toBeTruthy()
@@ -113,54 +110,12 @@ describe("detached collection controls", () => {
     expect(results()[0]).toBe("Item 1")
     expect(screen.queryByRole("switch")).toBeNull()
   })
-  test("persists grouping with sort and view per user, but not the filter", async () => {
+  test("omits grouping controls when no choices are supplied", async () => {
     const user = userEvent.setup()
-    const first = render(
-      <CollectionPreferences username="alice">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    await user.type(screen.getByLabelText("Filter definitions"), "item-2")
-    await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
-    await user.click(await screen.findByRole("switch", { name: "Group by parity" }))
-    await user.click(screen.getByRole("combobox", { name: "Sort definitions" }))
-    await user.click(await screen.findByRole("option", { name: "Label Z–A" }))
-    await user.click(screen.getByRole("button", { name: "Toggle List View" }))
-    first.unmount()
-    const second = render(
-      <CollectionPreferences username="alice">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    expect(screen.getByLabelText<HTMLInputElement>("Filter definitions").value).toBe("")
-    expect(results()[0]).toBe("Item 41")
-    await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
-    expect((await screen.findByRole<HTMLInputElement>("switch", { name: "Group by parity" })).checked).toBe(false)
-    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Toggle List View" }).disabled).toBe(true)
-    second.unmount()
-    render(
-      <CollectionPreferences username="bob">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    expect(results()[0]).toBe("Item 2")
-  })
-  test("loads older preferences without grouping and safely ignores unavailable grouping values", () => {
-    const key = `formpipe.collection.v1:${JSON.stringify([window.location.origin, "default", "alice"])}:popover-example`
-    localStorage.setItem(key, JSON.stringify({ sort: "asc", view: "list" }))
-    const first = render(
-      <CollectionPreferences username="alice">
-        <Browser />
-      </CollectionPreferences>,
-    )
-    expect(results()[0]).toBe("Item 2")
-    first.unmount()
-    localStorage.setItem(key, JSON.stringify({ sort: "asc", view: "list", groupBy: "removed-group" }))
-    render(
-      <CollectionPreferences username="alice">
-        <Browser />
-      </CollectionPreferences>,
-    )
+    render(<Browser availableGroupings={[]} />)
     expect(results()[0]).toBe("Item 1")
+    await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
+    expect(screen.queryByRole("switch")).toBeNull()
+    expect(screen.queryByRole("combobox", { name: "Group by" })).toBeNull()
   })
 })

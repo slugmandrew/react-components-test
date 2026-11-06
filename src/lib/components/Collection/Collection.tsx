@@ -1,109 +1,139 @@
-import { Group, Pagination, Stack, Text } from "@mantine/core"
-import { CollectionFilter, CollectionDisplayOptions, CollectionFeedback } from "./CollectionControls"
-import { CollectionController, CollectionOptions, useCollection } from "../../hooks/useCollection"
-import { FC, ReactElement, ReactNode } from "react"
-import { CollectionView } from "../../utils/collection"
-import classes from "./Collection.module.css"
+import { Box, Group, Pagination, Stack, Text } from "@mantine/core"
+import { Button } from "../Button/Button"
+import { MessageBox } from "../MessageBox/MessageBox"
+import { CollectionController } from "../../hooks/useCollection"
+import { FC, Fragment, Key, ReactElement, ReactNode } from "react"
+import { CardGrid } from "../CardGrid/CardGrid"
 
-export type CollectionToolbarProps<T> = {
-  collection: CollectionController<T>
-  sortLabel?: string
-  views?: boolean
-  sortControl?: ReactNode
-  filterInHeader?: boolean
-  children?: ReactNode
+type CollectionFeedbackProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery" | "count" | "total">
+
+export type CollectionPaginationProps = Pick<CollectionController<unknown>, "page" | "pageSize" | "pages" | "count" | "setPage">
+
+export type CollectionLayoutGroup<T> = {
+  key: Key
+  heading: ReactNode
+  items: T[]
 }
 
-export type CollectionPaginationProps<T> = { collection: CollectionController<T> }
-
-export type CollectionLayoutProps = { view: CollectionView; children: ReactNode }
-
-export type CollectionProps<T> = CollectionOptions<T> & {
-  sortLabel?: string
-  views?: boolean
-  children: (items: T[], view: CollectionView) => ReactNode
+export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "view" | "label" | "query" | "setQuery" | "count" | "total"> & {
+  getKey: (item: T) => Key
+  renderGridItem: (item: T) => ReactNode
+  renderListItem: (item: T) => ReactNode
+  groups?: CollectionLayoutGroup<T>[]
 }
 
 /**
- * Combines filtering, display options and result feedback for one collection controller.
- * @param props.collection - Shared state and accessible label from useCollection.
- * @param props.sortLabel - Sorted field label; defaults to "Label".
- * @param props.views - Shows grid/list controls when true (the default).
- * @param props.sortControl - Optional replacement sort control forwarded to CollectionDisplayOptions.
- * @param props.filterInHeader - Hides this filter when the page renders CollectionFilter in its header
- * using the same controller. Defaults to false.
- * @param props.children - Additional display options rendered inside the popover.
+ * Presents one collection's results, filtered count and empty states independently of its controls.
+ * Maps visible items with stable keys into CardGrid's responsive container-based columns or a gapless Stack.
+ * Item renderers own card/row sizing and text presentation; layout does not override their styles.
+ * Owns no collection state; selection, permissions and actions stay with the caller.
+ * An empty source shows "No {label} yet." regardless of query. A nonempty source with no
+ * filter matches instead shows the clear-filter message. Creation actions belong outside the layout.
+ * @param items - Visible items after filtering, ordering and pagination.
+ * @param view - The controller's single effective grid/list view.
+ * @param label - Plural collection label used in result feedback.
+ * @param query - Current filter text.
+ * @param setQuery - Updates the query; the no-results action clears it.
+ * @param count - Total matching items across all pages and groups.
+ * @param total - Source item count before filtering.
+ * @param getKey - Stable, unique item key, independent of position or sort order.
+ * @param renderGridItem - Renders one grid item; only called in grid view.
+ * @param renderListItem - Renders one list item; only called in list view.
+ * Render callbacks can supply different content, props and actions for each presentation.
+ * @param groups - Optional ordered partitions of items, each with a stable key and
+ * caller-rendered heading. Partition the already paginated items, preserving their order.
+ * Empty groups are omitted. Use one layout for all groups so global feedback is shown exactly once.
  */
-export const CollectionToolbar = <T,>({
-  collection,
-  sortLabel = "Label",
-  views = true,
-  sortControl,
-  filterInHeader = false,
-  children,
-}: CollectionToolbarProps<T>): ReactElement => {
+export const CollectionLayout = <T,>({
+  items,
+  view,
+  label,
+  query,
+  setQuery,
+  count,
+  total,
+  getKey,
+  renderGridItem,
+  renderListItem,
+  groups,
+}: CollectionLayoutProps<T>): ReactElement => {
+  const renderItem = view === "grid" ? renderGridItem : renderListItem
+  const renderItems = (visibleItems: T[]) => {
+    const content = visibleItems.map((item) => <Fragment key={getKey(item)}>{renderItem(item)}</Fragment>)
+    return view === "grid" ? <CardGrid>{content}</CardGrid> : <Stack gap={0}>{content}</Stack>
+  }
   return (
-    <Stack gap="xs" className={classes.controls}>
-      <div className={classes.toolbar} role="group" aria-label={`${collection.label} controls`}>
-        {!filterInHeader && <CollectionFilter collection={collection} />}
-        <div className={classes.presentation}>
-          <CollectionDisplayOptions collection={collection} sortLabel={sortLabel} views={views} sortControl={sortControl}>
-            {children}
-          </CollectionDisplayOptions>
-        </div>
-      </div>
-      <CollectionFeedback collection={collection} />
+    <Stack>
+      <CollectionFeedback label={label} query={query} setQuery={setQuery} count={count} total={total} />
+      {total === 0 ? (
+        <Text size={"sm"} c={"dimmed"}>
+          No {label} yet.
+        </Text>
+      ) : (
+        count > 0 &&
+        (groups
+          ? groups
+              .filter((group) => group.items.length > 0)
+              .map((group) => (
+                <Stack key={group.key}>
+                  {group.heading}
+                  {renderItems(group.items)}
+                </Stack>
+              ))
+          : renderItems(items))
+      )}
     </Stack>
   )
 }
 
 /**
- * Lays out collection content as a responsive card grid or a single column of rows.
- * @param props.view - Layout mode; item rendering remains the caller's responsibility.
- * @param props.children - Cards or rows for the visible items.
- */
-export const CollectionLayout: FC<CollectionLayoutProps> = ({ view, children }) => {
-  return (
-    <div className={classes.layout} data-view={view}>
-      {children}
-    </div>
-  )
-}
-
-/**
  * Shows the visible item range and page selector only when pagination spans multiple pages.
- * @param props.collection - Controller supplying the clamped page, page size, counts and page setter.
+ * @param page - Clamped one-based current page.
+ * @param pageSize - Items per page; omit to hide pagination.
+ * @param pages - Number of available pages.
+ * @param count - Total matching items across all pages.
+ * @param setPage - Requests a page; the controller clamps it to the available range.
  */
-export const CollectionPagination = <T,>({ collection }: CollectionPaginationProps<T>): ReactElement | null => {
-  if (!collection.pageSize || collection.pages < 2) return null
+export const CollectionPagination: FC<CollectionPaginationProps> = ({ page, pageSize, pages, count, setPage }) => {
+  if (!pageSize || pages < 2) return null
   return (
-    <Group justify="space-between" mt="md">
-      <Text size="sm" c="dimmed">
-        Showing {(collection.page - 1) * collection.pageSize + 1}–{Math.min(collection.page * collection.pageSize, collection.count)} of {collection.count}
+    <Group justify={"space-between"} mt={"md"}>
+      <Text size={"sm"} c={"dimmed"}>
+        Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, count)} of {count}
       </Text>
-      <Pagination size="md" gap={4} siblings={0} value={collection.page} total={collection.pages} onChange={collection.setPage} aria-label="Collection pages" />
+      <Pagination size={"md"} gap={4} siblings={0} value={page} total={pages} onChange={setPage} aria-label={"Collection pages"} />
     </Group>
   )
 }
 
 /**
- * Composable collection shell with filtering, display controls, layout and pagination.
- * Entity forms and selection continue to be owned by the caller.
- * @param props - Collection identity, label, data, accessors and defaults described by useCollection.
- * @param props.sortLabel - Sorted field label; defaults to "Label".
- * @param props.views - Shows view controls by default. When false, renders defaultView or list
- * regardless of the saved view preference.
- * @param props.children - Renders the current page of items with the effective view.
- * @see useCollection
+ * Announces filtered counts and offers a clear action when a nonempty collection has no matches.
+ * Renders nothing for an empty source or a whitespace-only query; layout owns source-empty content.
+ * @param label - Plural result label.
+ * @param query - Current filter text; whitespace-only text is unfiltered.
+ * @param setQuery - Clears the query through the shared controller.
+ * @param count - Total matching items.
+ * @param total - Source item count before filtering.
  */
-export const Collection = <T,>({ sortLabel, pageSize, views = true, children, ...options }: CollectionProps<T>): ReactElement => {
-  const collection = useCollection({ ...options, pageSize })
-  const view = views ? collection.view : (options.defaultView ?? "list")
+const CollectionFeedback: FC<CollectionFeedbackProps> = ({ label, query, setQuery, count, total }) => {
+  if (total === 0 || !query.trim()) return null
   return (
-    <Stack>
-      <CollectionToolbar collection={collection} sortLabel={sortLabel} views={views} />
-      <CollectionLayout view={view}>{children(collection.items, view)}</CollectionLayout>
-      <CollectionPagination collection={collection} />
+    <Stack gap={"xs"}>
+      <Text size={"sm"} c={"dimmed"} role={"status"} aria-live={"polite"}>
+        {count} of {total} {label}
+      </Text>
+      {count === 0 && (
+        <MessageBox title={"No Results Found"}>
+          <Stack justify={"space-between"} gap={"md"}>
+            <Text>There are no {label} matching that search term.</Text>
+            <Box style={{ flexShrink: 0 }}>
+              <Button size={"sm"} variant={"outline"} leftIcon={"xmark"} onClick={() => setQuery("")}>
+                Clear filter
+              </Button>
+            </Box>
+          </Stack>
+        </MessageBox>
+      )}
     </Stack>
   )
 }

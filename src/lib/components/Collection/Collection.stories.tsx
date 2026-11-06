@@ -1,15 +1,17 @@
+import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { Group, Stack, Text, Title } from "@mantine/core"
+import { Stack, Text, Title } from "@mantine/core"
 import { FC, useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 import { ActionCard } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
-import { Collection, CollectionLayout, CollectionToolbar } from "./Collection"
-import { CollectionFilter } from "./CollectionControls"
+import { CollectionLayout, CollectionPagination } from "./Collection"
+import { CollectionDisplayOptions, CollectionFilter } from "./CollectionControls"
 import { CollectionListRow } from "./CollectionListRow"
-import { CollectionPreferences } from "./CollectionPreferences"
+import { UserCard } from "../UserCard/UserCard"
 import { useCollection } from "../../hooks/useCollection"
-import { CollectionView, namedCollection } from "../../utils/collection"
+import { FormpipeMenuItem } from "../../../global/types"
+import { namedCollection, userCollection } from "../../utils/collection"
 
 type ExampleItem = { name: string; label: string; type: "search" | "upload" }
 const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => ({
@@ -18,29 +20,43 @@ const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => ({
   type: index % 2 === 0 ? "search" : "upload",
 }))
 
-type ItemCardProps = { item: ExampleItem; view: CollectionView }
-
-/**
- * Chooses a card or plain row using the view supplied by the collection.
- * @param props.item - Example configuration.
- * @param props.view - Shared grid/list preference.
- */
-const ItemCard: FC<ItemCardProps> = ({ item, view }) => {
-  const Card = view === "grid" ? ActionCard : CollectionListRow
-  return <Card text={item.label} secondaryText={item.name} icon={item.type === "search" ? "magnifying-glass" : "upload"} />
+const itemRenderers = {
+  getKey: (item: ExampleItem) => item.name,
+  renderGridItem: (item: ExampleItem) => (
+    <ActionCard text={item.label} secondaryText={item.name} icon={item.type === "search" ? "magnifying-glass" : "upload"} />
+  ),
+  renderListItem: (item: ExampleItem) => (
+    <CollectionListRow
+      text={item.label}
+      secondaryText={item.name}
+      icon={item.type === "search" ? "magnifying-glass" : "upload"}
+      onClick={() => {
+        alert(`${item.label} clicked!`)
+      }}
+    />
+  ),
 }
 
-type BasicExampleProps = { pageSize?: number }
+type BasicExampleProps = { pageSize?: number; data?: ExampleItem[] }
 
 /**
- * Minimal use of the Collection shell; callers own item rendering and actions.
- * @param props.pageSize - Optional page size; omitted collections show every match.
+ * A page owns one controller and composes controls, item renderers and pagination.
+ * @param pageSize - Optional page size; omitted collections show every match.
+ * @param data - Example source data; defaults to the standard configurations.
  */
-const BasicExample: FC<BasicExampleProps> = ({ pageSize }) => (
-  <Collection id="storybook-basic" label="configurations" items={items} {...namedCollection} pageSize={pageSize}>
-    {(visible, view) => visible.map((item) => <ItemCard key={item.name} item={item} view={view} />)}
-  </Collection>
-)
+const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items }) => {
+  const collection = useCollection({ label: "configurations", items: data, ...namedCollection, pageSize })
+  return (
+    <Stack>
+      <SectionHeader
+        leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+        rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
+      />
+      <CollectionLayout {...collection} {...itemRenderers} />
+      <CollectionPagination {...collection} />
+    </Stack>
+  )
+}
 
 const meta = {
   title: "Formpipe/Collections/Collection",
@@ -51,7 +67,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Use Collection for a complete browsing surface, or useCollection with the exported controls when layout and grouping belong to the page. Configure the label once. Rendering, selection and domain actions remain with the caller. Import @formpipe/react-components/Collection.css and CollectionListRow.css alongside the normal library theme stylesheet.",
+          "Call useCollection once per page, compose the controls, and supply grid/list item renderers to CollectionLayout. All browsing state resets on unmount. Configure the label once. Rendering, selection and domain actions remain with the caller. Grid mode uses CardGrid container breakpoints and list mode uses Stack. Rows use plain Mantine layout and shared action buttons/menus. Import the provider stylesheet and styles for rendered cards and controls (including ActionIcon.css for row actions); no Collection, row or CardGrid stylesheet is needed.",
       },
     },
   },
@@ -65,7 +81,7 @@ export const Basic: Story = {
     docs: {
       description: {
         story:
-          "The smallest example: provide items, label/identity accessors and a render callback. Filtering, natural label sorting and grid/list controls share one state owner.",
+          "The smallest example: provide items, label/identity accessors and grid/list item renderers. Filtering, natural label sorting and grid/list controls share one state owner.",
       },
     },
   },
@@ -100,7 +116,6 @@ export const Paginated: Story = {
 /** Keeps grouping presentation in the page while the hook owns filtering and within-group sorting. */
 const GroupedExample: FC = () => {
   const collection = useCollection({
-    id: "storybook-grouped",
     label: "configurations",
     items,
     ...namedCollection,
@@ -116,19 +131,15 @@ const GroupedExample: FC = () => {
       : [{ label: "All configurations", items: collection.items }]
   return (
     <Stack>
-      <CollectionToolbar collection={collection} />
-      {groups
-        .filter((group) => group.items.length > 0)
-        .map((group) => (
-          <Stack key={group.label} component="section" aria-label={group.label}>
-            <Title order={3}>{group.label}</Title>
-            <CollectionLayout view={collection.view}>
-              {group.items.map((item) => (
-                <ItemCard key={item.name} item={item} view={collection.view} />
-              ))}
-            </CollectionLayout>
-          </Stack>
-        ))}
+      <SectionHeader
+        leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+        rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
+      />
+      <CollectionLayout
+        {...collection}
+        {...itemRenderers}
+        groups={groups.map((group) => ({ key: group.label, heading: <Title order={3}>{group.label}</Title>, items: group.items }))}
+      />
     </Stack>
   )
 }
@@ -146,6 +157,16 @@ export const OptionalGrouping: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole("heading", { name: "Searches" })).toBeVisible()
+    await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "invoice")
+    await expect(canvas.getAllByRole("status")).toHaveLength(1)
+    await expect(canvas.getByRole("status")).toHaveTextContent("24 of 24 configurations")
+    await userEvent.clear(canvas.getByRole("textbox", { name: "Filter configurations" }))
+    await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "no matches")
+    await expect(canvas.queryByRole("heading", { name: "Searches" })).not.toBeInTheDocument()
+    await expect(canvas.queryByRole("heading", { name: "Uploads" })).not.toBeInTheDocument()
+    await expect(canvas.getAllByRole("button", { name: "Clear filter" })).toHaveLength(1)
+    await userEvent.click(canvas.getByRole("button", { name: "Clear filter" }))
+    await expect(canvas.getByRole("heading", { name: "Searches" })).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
     const dialog = within(await within(document.body).findByRole("dialog", { name: "Display options for configurations" }))
     await userEvent.click(dialog.getByRole("switch", { name: "Group by type" }))
@@ -156,29 +177,48 @@ export const OptionalGrouping: Story = {
 
 /** Demonstrates a detached filter using the same controller as the body controls and results. */
 const HeaderFilterExample: FC = () => {
-  const collection = useCollection({ id: "storybook-header", label: "configurations", items, ...namedCollection })
+  const collection = useCollection({ label: "configurations", items, ...namedCollection })
   return (
     <Stack>
-      <Group component="header" justify="space-between">
-        <Title order={2}>Configurations</Title>
-        <CollectionFilter collection={collection} />
-      </Group>
-      <CollectionToolbar collection={collection} filterInHeader />
-      <CollectionLayout view={collection.view}>
-        {collection.items.map((item) => (
-          <ItemCard key={item.name} item={item} view={collection.view} />
-        ))}
-      </CollectionLayout>
+      <header>
+        <SectionHeader
+          leftSection={[
+            <Title key={"title"} order={2}>
+              Configurations
+            </Title>,
+          ]}
+          rightSection={[<CollectionFilter key={"filter"} {...collection} />]}
+        />
+      </header>
+      <aside aria-label={"Presentation controls"}>
+        <SectionHeader rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]} />
+      </aside>
+      <main aria-label={"Configuration results"}>
+        <CollectionLayout {...collection} {...itemRenderers} />
+      </main>
     </Stack>
   )
 }
 
 export const DetachedHeaderFilter: Story = {
   render: () => <HeaderFilterExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const results = within(canvas.getByRole("main", { name: "Configuration results" }))
+    await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "no matches")
+    await expect(results.getByRole("status")).toHaveTextContent("0 of 24 configurations")
+    await expect(results.getByText("There are no configurations matching that search term.")).toBeVisible()
+    await expect(within(canvas.getByRole("banner")).queryByRole("status")).not.toBeInTheDocument()
+    await expect(within(canvas.getByRole("complementary")).queryByRole("status")).not.toBeInTheDocument()
+    await userEvent.click(results.getByRole("button", { name: "Clear filter" }))
+    await expect(canvas.getByRole("textbox", { name: "Filter configurations" })).toHaveValue("")
+    await expect(results.getByText("Invoice search 1")).toBeVisible()
+  },
   parameters: {
     docs: {
       description: {
-        story: "Call useCollection once, then pass its controller to the header filter, body toolbar and results. filterInHeader prevents a duplicate filter.",
+        story:
+          "Call useCollection once and place search, display options and results independently. SectionHeader arranges controls; CollectionLayout keeps counts and empty messages beside the results.",
       },
     },
   },
@@ -187,22 +227,24 @@ export const DetachedHeaderFilter: Story = {
 /** Selection remains outside the collection so filtering and pagination do not discard it. */
 const SelectionExample: FC = () => {
   const [selected, setSelected] = useState<string[]>([])
+  const collection = useCollection({ label: "configurations", items, ...namedCollection, pageSize: 6 })
+  const renderItem = (item: ExampleItem) => (
+    <CheckboxCard
+      label={item.label}
+      value={item.name}
+      checked={selected.includes(item.name)}
+      onChange={(checked) => setSelected((current) => (checked ? [...current, item.name] : current.filter((name) => name !== item.name)))}
+    />
+  )
   return (
     <Stack>
-      <Text role="status">Selected: {selected.length}</Text>
-      <Collection id="storybook-selection" label="configurations" items={items} {...namedCollection} pageSize={6}>
-        {(visible) =>
-          visible.map((item) => (
-            <CheckboxCard
-              key={item.name}
-              label={item.label}
-              value={item.name}
-              checked={selected.includes(item.name)}
-              onChange={(checked) => setSelected((current) => (checked ? [...current, item.name] : current.filter((name) => name !== item.name)))}
-            />
-          ))
-        }
-      </Collection>
+      <Text role={"status"}>Selected: {selected.length}</Text>
+      <SectionHeader
+        leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+        rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
+      />
+      <CollectionLayout {...collection} getKey={itemRenderers.getKey} renderGridItem={renderItem} renderListItem={renderItem} />
+      <CollectionPagination {...collection} />
     </Stack>
   )
 }
@@ -221,18 +263,117 @@ export const WithSelection: Story = {
   },
 }
 
-export const SavedPreferences: Story = {
-  render: () => (
-    <CollectionPreferences applicationId="storybook-collections" username="demo-user">
-      <GroupedExample />
-    </CollectionPreferences>
-  ),
+/** Shows the standard empty-source message, including while a search is entered. */
+const EmptyExample: FC = () => {
+  const collection = useCollection<ExampleItem>({ label: "configurations", items: [], ...namedCollection })
+  return (
+    <Stack>
+      <SectionHeader
+        leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+        rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
+      />
+      <CollectionLayout {...collection} {...itemRenderers} />
+    </Stack>
+  )
+}
+
+export const EmptyCollection: Story = {
+  render: () => <EmptyExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "invoice")
+    await expect(canvas.getByText("No configurations yet.")).toBeVisible()
+    await expect(canvas.queryByRole("button", { name: "Clear filter" })).not.toBeInTheDocument()
+    await expect(canvas.queryByText("No Results Found")).not.toBeInTheDocument()
+    await expect(canvas.queryByText("Invoice search 1")).not.toBeInTheDocument()
+    await userEvent.clear(canvas.getByRole("textbox", { name: "Filter configurations" }))
+    await expect(canvas.getByText("No configurations yet.")).toBeVisible()
+  },
+}
+
+const longLabelItems: ExampleItem[] = [
+  {
+    name: "long-configuration",
+    label: "Invoice reconciliation configuration with a very long descriptive label for finance and operations teams",
+    type: "search",
+  },
+  { name: "unbroken-configuration", label: "UnbrokenConfigurationLabel".repeat(6), type: "upload" },
+]
+
+export const LongLabels: Story = {
+  args: { data: longLabelItems },
   parameters: {
     docs: {
-      description: {
-        story:
-          "Wrap an application's collection pages in CollectionPreferences. Sort, view and grouping persist per origin/applicationId/username; query and page persist only in the mounted provider session. Reload this story to see saved presentation preferences.",
-      },
+      description: { story: "CardGrid uses standard card sizing and truncation. List renderers retain full labels in their accessible name and title." },
     },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    for (const item of longLabelItems) {
+      await expect(canvas.getByRole("heading", { name: item.label })).toBeVisible()
+    }
+    await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
+    const dialog = within(await within(document.body).findByRole("dialog", { name: "Display options for configurations" }))
+    await userEvent.click(dialog.getByRole("button", { name: "Toggle List View" }))
+    await userEvent.keyboard("{Escape}")
+    for (const item of longLabelItems) {
+      await expect(canvas.getByRole("button", { name: item.label })).toBeVisible()
+      await expect(canvas.getByTitle(item.label)).toBeVisible()
+    }
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
+  },
+}
+
+/** Minimal row states expose data attributes without card decoration. */
+const RowStatesExample: FC = () => {
+  const [opened, setOpened] = useState("")
+  const [edited, setEdited] = useState("")
+  const actions: FormpipeMenuItem[] = [{ label: "Edit", icon: "pen-to-square", onClick: () => setEdited("Invoice") }]
+  return (
+    <Stack>
+      <CollectionListRow
+        text={"Invoice"}
+        secondaryText={"invoice"}
+        icon={"file"}
+        active
+        modified
+        onClick={() => setOpened("Invoice")}
+        secondaryActions={actions}
+      />
+      <CollectionListRow text={"Disabled invoice"} disabled onClick={() => setOpened("Disabled invoice")} secondaryActions={actions} />
+      <CollectionListRow text={"Featured invoice"} featured onClick={() => setOpened("Featured invoice")} secondaryActions={actions} />
+      <CollectionListRow text={"Display-only invoice"} secondaryText={"No primary action"} />
+      <Text>Opened: {opened || "none"}</Text>
+      <Text>Edited: {edited || "none"}</Text>
+    </Stack>
+  )
+}
+
+export const MinimalRows: Story = {
+  render: () => <RowStatesExample />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const row = within(canvas.getByTestId("CollectionRow-Invoice"))
+    await expect(canvas.getByTestId("CollectionRow-Invoice")).toHaveAttribute("data-active")
+    await expect(canvas.getByTestId("CollectionRow-Invoice")).toHaveAttribute("data-modified")
+    await expect(within(canvas.getByTestId("CollectionRow-Disabled invoice")).queryByRole("button")).not.toBeInTheDocument()
+    await expect(within(canvas.getByTestId("CollectionRow-Featured invoice")).queryByRole("group", { name: "Card actions" })).not.toBeInTheDocument()
+    const primary = row.getByRole("button", { name: "Invoice" })
+    primary.focus()
+    await userEvent.tab()
+    const menu = row.queryByRole("button", { name: "Secondary Actions" })
+    if (menu) {
+      await userEvent.keyboard("{Enter}")
+      await userEvent.click(await within(document.body).findByRole("menuitem", { name: "Edit" }))
+    } else {
+      await expect(row.getByRole("button", { name: "Edit" })).toHaveFocus()
+      await expect(row.getByRole("button", { name: "Edit" })).toBeVisible()
+      await userEvent.keyboard("{Enter}")
+    }
+    await expect(canvas.getByText("Edited: Invoice")).toBeVisible()
+    await expect(canvas.getByText("Opened: none")).toBeVisible()
+    primary.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(canvas.getByText("Opened: Invoice")).toBeVisible()
   },
 }

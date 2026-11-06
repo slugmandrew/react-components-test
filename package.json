@@ -50,8 +50,6 @@
     "./SidePanel.css": "./dist/lib/components/SidePanel/SidePanel.css",
     "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
     "./Title.css": "./dist/lib/components/Title/Title.css",
-    "./Collection.css": "./dist/lib/components/CollectionControls/CollectionControls.css",
-    "./CollectionListRow.css": "./dist/lib/components/CollectionListRow/CollectionListRow.css",
     "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css",
     "./QuickNavigation.css": "./dist/lib/components/QuickNavigation/QuickNavigation.css"
   },
