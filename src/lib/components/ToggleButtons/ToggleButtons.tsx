@@ -18,7 +18,7 @@ export type ToggleButtonsProps<T extends string> = {
 }
 
 /**
- * Controlled option-button group with an accessible pressed state.
+ * Controlled option-button group with an accessible pressed state. The selected option is disabled.
  *
  * @param value Currently selected option value.
  * @param options Available option values, labels, icons and disabled states.
@@ -35,7 +35,7 @@ export const ToggleButtons = <T extends string>({ value, options, onChange, labe
         variant={value === option.value ? "filled" : "outline"}
         leftIcon={option.icon}
         aria-pressed={value === option.value}
-        disabled={disabled || option.disabled}
+        disabled={disabled || option.disabled || value === option.value}
         onClick={() => {
           if (value !== option.value) onChange(option.value)
         }}>

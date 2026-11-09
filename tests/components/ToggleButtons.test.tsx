@@ -12,6 +12,8 @@ describe("ToggleButtons", () => {
   it("emits values and follows the controlled selection", () => {
     const onChange = vi.fn()
     const { rerender } = renderWithMantine(<ToggleButtons label="View" value="grid" options={options} onChange={onChange} />)
+    expect(screen.getByRole("button", { name: "Grid" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "List" })).toBeEnabled()
     fireEvent.click(screen.getByRole("button", { name: "Grid" }))
     expect(onChange).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole("button", { name: "List" }))
@@ -23,6 +25,9 @@ describe("ToggleButtons", () => {
       </MantineProvider>,
     )
     expect(screen.getByRole("button", { name: "List" })).toHaveAttribute("aria-pressed", "true")
+    expect(screen.getByRole("button", { name: "List" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Grid" })).toBeEnabled()
+    expect(screen.getByRole("button", { name: "Unavailable" })).toBeDisabled()
     fireEvent.click(screen.getByRole("button", { name: "Unavailable" }))
     expect(onChange).toHaveBeenCalledTimes(1)
   })
