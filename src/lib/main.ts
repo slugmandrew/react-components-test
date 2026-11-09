@@ -34,6 +34,7 @@ export { IconStack, type IconStackProps } from "./components/IconStack/IconStack
 export { InfoCard, type InfoCardProps } from "./components/InfoCard/InfoCard"
 export { InfoModal } from "./components/InfoModal/InfoModal"
 export { LoadingSpinner, type LoadingSpinnerProps } from "./components/LoadingSpinner/LoadingSpinner"
+export { ListItem, type ListItemProps } from "./components/ListItem/ListItem"
 export { MessageBox } from "./components/MessageBox/MessageBox"
 export { NotFound, type NotFoundProps } from "./components/NotFound/NotFound"
 export { NotificationDrawer } from "./components/NotificationDrawer/NotificationDrawer"
