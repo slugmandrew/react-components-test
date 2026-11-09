@@ -1,0 +1,31 @@
+.root {
+  composes: animate from "../../../global/animation.module.css";
+  text-align: start;
+  border: none;
+  border-left: 2px solid transparent;
+  box-shadow: none;
+  border-radius: 0;
+  gap: var(--mantine-spacing-xs);
+
+  &[data-clickable="true"] {
+    cursor: pointer;
+
+    &:hover {
+      background: var(--hover-bg);
+    }
+  }
+
+  &[data-modified] {
+    border-left-color: var(--accent-color);
+  }
+
+  &[data-active] {
+    background: var(--hover-bg);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    background-color: var(--disabled-bg-color);
+    color: var(--disabled-color);
+  }
+}
