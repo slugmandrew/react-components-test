@@ -4,7 +4,7 @@ import { MessageBox } from "../MessageBox/MessageBox"
 import { CollectionController } from "../../hooks/useCollection"
 import { FC, Fragment, Key, ReactElement, ReactNode } from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
-import { RowGrid } from "components/RowGrid/Row"
+import { RowGrid } from "../RowGrid/RowGrid"
 
 type CollectionFeedbackProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery" | "count" | "total">
 

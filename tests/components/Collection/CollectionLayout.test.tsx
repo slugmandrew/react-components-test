@@ -5,7 +5,7 @@ import { screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, test, vi } from "vitest"
 import { CollectionLayout } from "../../../src/lib/components/Collection/Collection"
-import { Row } from "components/RowGrid/Row"
+import { BaseItem } from "components/BaseItem/BaseItem"
 import { CollectionFilter, CollectionSortControl, CollectionViewControl } from "../../../src/lib/components/Collection/CollectionControls"
 import { FormpipeMantineProvider } from "../../../src/lib/main"
 import { render } from "./render"
@@ -53,9 +53,9 @@ describe("CollectionLayout", () => {
       getKey: (item: Item) => item.id,
       renderGridItem: (item: Item) => <EditableItem item={item} />,
       renderListItem: (item: Item) => (
-        <Row>
+        <BaseItem type={"item"}>
           <EditableItem item={item} />
-        </Row>
+        </BaseItem>
       ),
     }
     const { rerender } = render(<CollectionLayout {...feedback} items={items} view={view} {...props} />)

@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { BaseActionCard } from "./BaseActionCard"
-import { fn, within } from "storybook/test"
+import { expect, fn, userEvent, within } from "storybook/test"
 import { Title, Tooltip } from "@mantine/core"
 
 const meta = {
@@ -41,7 +41,10 @@ export const TwoTextSections: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -52,7 +55,10 @@ export const MultipleLines: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -63,7 +69,10 @@ export const LargeTopText: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -74,7 +83,10 @@ export const LargeBottomText: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -86,7 +98,10 @@ export const LargeTopAndBottomText: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 

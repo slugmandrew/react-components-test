@@ -2,7 +2,7 @@ import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { Stack, Text, Title } from "@mantine/core"
 import { FC, useState } from "react"
-import { expect, userEvent, within } from "storybook/test"
+import { expect, userEvent, waitFor, within } from "storybook/test"
 import { ActionCard } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { CollectionLayout, CollectionPagination } from "./Collection"
@@ -310,14 +310,14 @@ export const LongLabels: Story = {
   args: { data: longLabelItems },
   parameters: {
     docs: {
-      description: { story: "RowGrid sizes columns from their contents and scrolls horizontally for long labels. Each row retains the full label and title." },
+      description: { story: "List items retain their full accessible headings while long labels are constrained to the available width in both views." },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     for (const item of longLabelItems) {
       await expect(canvas.getByText(item.label)).toBeVisible()
-      await expect(canvas.getByTitle(item.label)).toBeVisible()
+      await expect(canvas.getByRole("heading", { name: item.label })).toBeVisible()
     }
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
     await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
@@ -351,12 +351,19 @@ export const MinimalRows: Story = {
   render: () => <RowStatesExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const row = within(canvas.getByTestId("CollectionRow-Invoice"))
-    await expect(canvas.getByTestId("CollectionRow-Invoice")).toHaveAttribute("data-active")
-    await expect(canvas.getByTestId("CollectionRow-Invoice")).toHaveAttribute("data-modified")
-    await expect(within(canvas.getByTestId("CollectionRow-Disabled invoice")).queryByRole("button")).not.toBeInTheDocument()
-    await expect(within(canvas.getByTestId("CollectionRow-Featured invoice")).queryByRole("group", { name: "Card actions" })).not.toBeInTheDocument()
-    const primary = row.getByRole("button", { name: "Invoice" })
+    const heading = canvas.getByRole("heading", { name: "Invoice" })
+    const primary = heading.closest("button")
+    if (!primary) throw new Error("The invoice list item must be clickable")
+    await expect(primary).toHaveAttribute("data-type", "item")
+    await expect(primary).toHaveAttribute("data-active")
+    await expect(primary).toHaveAttribute("data-modified")
+    const disabled = canvas.getByRole("heading", { name: "Disabled invoice" })
+    await expect(disabled.closest("button")).toBeNull()
+    await userEvent.click(disabled)
+    await expect(canvas.getByText("Opened: none")).toBeVisible()
+    const displayOnly = canvas.getByRole("heading", { name: "Display-only invoice" })
+    await expect(displayOnly.closest("button")).toBeNull()
+    const row = within(primary)
     primary.focus()
     await userEvent.tab()
     const menu = row.queryByRole("button", { name: "Secondary Actions" })
@@ -365,7 +372,7 @@ export const MinimalRows: Story = {
       await userEvent.click(await within(document.body).findByRole("menuitem", { name: "Edit" }))
     } else {
       await expect(row.getByRole("button", { name: "Edit" })).toHaveFocus()
-      await expect(row.getByRole("button", { name: "Edit" })).toBeVisible()
+      await waitFor(() => expect(row.getByRole("button", { name: "Edit" })).toBeVisible())
       await userEvent.keyboard("{Enter}")
     }
     await expect(canvas.getByText("Edited: Invoice")).toBeVisible()

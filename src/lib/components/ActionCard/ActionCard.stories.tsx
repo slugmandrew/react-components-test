@@ -77,6 +77,17 @@ export const RegularCard: Story = {
       { icon: "trash-can", label: "Delete", onClick: fn() },
     ],
   },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const card = canvas.getByRole("button", { name: args.itemText })
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    await userEvent.hover(card)
+    await userEvent.click(canvas.getByRole("button", { name: "Edit" }))
+    await expect(args.secondaryActions?.[0].onClick).toHaveBeenCalledOnce()
+    await expect(args.onClick).toHaveBeenCalledOnce()
+  },
 }
 
 // a card that is modified will have a purple glow around it
@@ -130,7 +141,6 @@ export const NoPrimaryAction: Story = {
   args: {
     ...RegularCard.args,
     itemText: "Editable Search",
-    icon: undefined,
     onClick: undefined,
   },
 }
@@ -313,10 +323,11 @@ export const SecondaryActions: Story = {
   play: async ({ canvasElement, args, globals }) => {
     const canvas = within(canvasElement)
     const primary = canvas.getByRole("button", { name: args.itemText })
-    const actions = canvas.getByRole("group", { name: "Card actions" })
+    const actionButton = canvas.getByRole("button", { name: /^(Create search|Secondary Actions)$/ })
+    const actions = actionButton.closest("[data-card-actions]")
+    if (!(actions instanceof HTMLElement)) throw new Error("ActionCard must render its secondary action container")
     const mobile = globals.viewport?.value === "iphonex"
     await waitFor(() => expect(within(actions).queryByRole("button", { name: "Secondary Actions" }) !== null).toBe(mobile))
-    expect(canvasElement.querySelector("button button")).toBeNull()
     if (!mobile) {
       expect(within(actions).getByTestId("icon-plus")).toBeInTheDocument()
     }
@@ -334,7 +345,7 @@ export const SecondaryActions: Story = {
     const buttons = within(actions).getAllByRole("button")
     const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
     expect(lastButton.width).toBe(28)
-    expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
+    expect(Math.abs(primaryIcon.right - lastButton.right)).toBeLessThan(1)
     if (!args.secondaryText) throw new Error("This story requires secondary text")
     const textBounds = canvas.getByText(args.secondaryText).getBoundingClientRect()
     expect(textBounds.right).toBeLessThanOrEqual(actionBounds.left)

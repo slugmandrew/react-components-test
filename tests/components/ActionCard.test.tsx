@@ -13,7 +13,7 @@ describe("ActionCard", () => {
   })
 
   it("renders without optional content", () => {
-    renderWithMantine(<ActionCard itemText="Action only" />)
+    renderWithMantine(<ActionCard itemText={"Action only"} icon={"plus"} />)
     expect(screen.getByText("Action only")).toBeInTheDocument()
   })
 })

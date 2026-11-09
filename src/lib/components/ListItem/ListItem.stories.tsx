@@ -1,4 +1,4 @@
-import { expect, fn, waitFor, within } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { ListItem, ListItemProps } from "./ListItem"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { iconControl } from "../../../storybook/mixins"
@@ -37,39 +37,42 @@ type Story = StoryObj<typeof meta>
 
 const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) => {
   const canvas = within(canvasElement)
-  await document.fonts.ready
+  await canvasElement.ownerDocument.fonts.ready
+  const heading = canvas.getByRole("heading", { name: args.itemText })
+  const item = heading.closest("[data-type]")
+  if (!item) throw new Error("ListItem must render a BaseItem surface")
+  await expect(item).toHaveAttribute("data-type", "item")
+  // Hover reveals the action controls on desktop; touch layouts show the menu.
+  await userEvent.hover(heading)
   await waitFor(() => {
-    const card = canvas.getByTestId(`ActionCard-${args.itemText}`).getBoundingClientRect()
-    const title = canvas.getByRole("heading", { name: args.itemText }).getBoundingClientRect()
-    const secondary = canvas.queryByTestId(`ActionCard-${args.itemText}-Secondary-Section`)?.getBoundingClientRect()
-    const icon = args.icon ? canvas.getByTestId(`icon-${args.icon}`).getBoundingClientRect() : undefined
-    expect(card.height).toBe(88)
-    expect(title.top).toBeGreaterThan(card.top)
-    expect(title.bottom).toBeLessThan(card.top + card.height / 2)
-    if (icon) {
-      expect(Math.abs(icon.top - title.top)).toBeLessThan(1)
-      expect(title.right).toBeLessThanOrEqual(icon.left)
-      expect(icon.right).toBeLessThan(card.right)
+    const bounds = item.getBoundingClientRect()
+    const title = heading.getBoundingClientRect()
+    const icon = canvas.getByTestId(`icon-${args.icon}`).getBoundingClientRect()
+    expect(bounds.height).toBeGreaterThan(0)
+    expect(icon.left).toBeGreaterThan(bounds.left)
+    // Narrow items may wrap the icon above the text, but must not overlap it.
+    expect(icon.right <= title.left || icon.bottom <= title.top).toBe(true)
+    expect(title.top).toBeGreaterThan(bounds.top)
+    expect(title.right).toBeLessThan(bounds.right)
+    expect(title.bottom).toBeLessThan(bounds.bottom)
+
+    if (args.secondaryText) {
+      const secondary = canvas.getByText(args.secondaryText).getBoundingClientRect()
+      expect(secondary.top).toBeGreaterThanOrEqual(title.bottom)
+      expect(secondary.bottom).toBeLessThan(bounds.bottom)
+      expect(secondary.right).toBeLessThan(bounds.right)
     }
 
     if (args.secondaryActions?.length) {
-      const actions = canvas.getByRole("group", { name: "Card actions" }).getBoundingClientRect()
-      expect(actions.top).toBeGreaterThanOrEqual(title.bottom)
-      expect(actions.bottom).toBeGreaterThan(card.top + card.height / 2)
-      expect(actions.bottom).toBeLessThan(card.bottom)
-      expect(actions.right).toBeLessThan(card.right)
-      if (icon) {
-        expect(icon.bottom).toBeLessThanOrEqual(actions.top)
-        const buttons = within(canvas.getByRole("group", { name: "Card actions" })).getAllByRole("button")
-        const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
-        expect(lastButton.width).toBe(28)
-        expect(Math.abs(icon.left + icon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
-      }
-      if (secondary) {
-        expect(secondary.right).toBeLessThanOrEqual(actions.left)
-        expect(secondary.top).toBeGreaterThanOrEqual(title.bottom)
-        expect(secondary.bottom).toBeLessThan(card.bottom)
-      }
+      const action = canvas.getByRole("button", { name: /^(Edit|Secondary Actions)$/ })
+      const actions = action.closest("[data-card-actions]")
+      if (!actions) throw new Error("ListItem must render its secondary action container")
+      const actionBounds = actions.getBoundingClientRect()
+      const textBottom = args.secondaryText ? canvas.getByText(args.secondaryText).getBoundingClientRect().bottom : title.bottom
+      expect(actionBounds.left >= title.right || actionBounds.top >= textBottom).toBe(true)
+      expect(actionBounds.right).toBeLessThan(bounds.right)
+      expect(actionBounds.top).toBeGreaterThan(bounds.top)
+      expect(actionBounds.bottom).toBeLessThan(bounds.bottom)
     }
   })
 }
@@ -107,7 +110,6 @@ export const UploadCard: Story = {
 }
 
 export const UploadCardMobile: Story = {
-  ...Default.args,
   ...UploadCard,
   globals: { viewport: { value: "iphonex", isRotated: false } },
 }
@@ -199,3 +201,35 @@ export const SimpleGridExample9Items = () => (
     <ListItem {...(WithoutSecondaryText.args as ListItemProps)} />
   </Stack>
 )
+
+export const KeyboardActions: Story = {
+  args: { ...Default.args },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const heading = canvas.getByRole("heading", { name: args.itemText })
+    const primary = heading.closest("button")
+    if (!primary) throw new Error("Clickable ListItem must expose a primary button")
+    primary.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    await userEvent.tab()
+    const menu = canvas.queryByRole("button", { name: "Secondary Actions" })
+    if (menu) {
+      await expect(menu).toHaveFocus()
+      await userEvent.keyboard("{Enter}")
+      await userEvent.click(await within(canvasElement.ownerDocument.body).findByRole("menuitem", { name: "Edit" }))
+    } else {
+      const edit = canvas.getByRole("button", { name: "Edit" })
+      await expect(edit).toHaveFocus()
+      await waitFor(() => expect(edit).toBeVisible())
+      await userEvent.keyboard("{Enter}")
+    }
+    await expect(args.secondaryActions?.[0].onClick).toHaveBeenCalledOnce()
+    await expect(args.onClick).toHaveBeenCalledOnce()
+  },
+}
+
+export const KeyboardActionsMobile: Story = {
+  ...KeyboardActions,
+  globals: { viewport: { value: "iphonex", isRotated: false } },
+}

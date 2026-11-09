@@ -1,6 +1,6 @@
 import { BaseItem } from "./BaseItem"
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { fn } from "storybook/test"
+import { expect, fn, userEvent, within } from "storybook/test"
 import squareCardClasses from "./SquareCard.module.css"
 import flexBasisClasses from "./FlexBasisCard.module.css"
 import { Group, SimpleGrid, Stack } from "@mantine/core"
@@ -53,6 +53,20 @@ export const Default: Story = {
   args: {
     children: "The base item starts with width at 100%, which we can override in child items.",
   },
+  play: async ({ canvasElement, args }) => {
+    const item = within(canvasElement).getByRole("button")
+    await expect(item).toHaveAttribute("data-type", args.type)
+    item.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    await userEvent.keyboard(" ")
+    await expect(args.onClick).toHaveBeenCalledTimes(2)
+  },
+}
+
+export const ListMode: Story = {
+  ...Default,
+  args: { ...Default.args, type: "item" },
 }
 
 export const NotClickable: Story = {
@@ -67,6 +81,17 @@ export const Disabled: Story = {
     children: "Disabled items can't have any actions associated.",
     disabled: true,
   },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.queryByRole("button")).not.toBeInTheDocument()
+    await userEvent.click(canvas.getByText(String(args.children)))
+    await expect(args.onClick).not.toHaveBeenCalled()
+  },
+}
+
+export const DisabledListMode: Story = {
+  ...Disabled,
+  args: { ...Disabled.args, type: "item" },
 }
 
 export const Modified: Story = {
