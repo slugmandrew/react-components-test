@@ -24,7 +24,7 @@ const CopyIcon: FC<CopyIconProps> = ({ copied, copy, value, autoCopy }) => {
 
   return (
     <ActionIcon
-      aria-label={copied ? "Text copied" : "Copy text"}
+      ariaLabel={copied ? "Text copied" : "Copy text"}
       tooltip={copied ? "Copied" : "Copy text"}
       variant={copied ? "filled" : "subtle"}
       onClick={copy}

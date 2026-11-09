@@ -94,7 +94,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                       size={"md"}
                       variant={pinned ? "filled" : "subtle"}
                       onClick={() => (pinned ? unpin() : pin())}
-                      aria-label={"Pin"}
+                      ariaLabel={"Pin"}
                     />
                   )}
                   <ActionIcon
@@ -103,7 +103,7 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                     disabled={pinned}
                     size={"md"}
                     onClick={() => (onClose ? onClose() : close())}
-                    aria-label={"Close side drawer"}
+                    ariaLabel={"Close side drawer"}
                   />
                 </Group>
               </Group>

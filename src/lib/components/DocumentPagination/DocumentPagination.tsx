@@ -17,7 +17,7 @@ export const DocumentPagination: FC<DocumentPaginationProps> = ({ documentsIds, 
       <ActionIcon
         variant="subtle"
         size="lg"
-        aria-label="Previous document"
+        ariaLabel="Previous document"
         tooltip="Previous document"
         disabled={prevDisabled}
         icon="arrow-left"
@@ -29,7 +29,7 @@ export const DocumentPagination: FC<DocumentPaginationProps> = ({ documentsIds, 
       <ActionIcon
         variant="subtle"
         size="lg"
-        aria-label="Next document"
+        ariaLabel="Next document"
         tooltip="Next document"
         disabled={nextDisabled}
         icon={"arrow-right"}

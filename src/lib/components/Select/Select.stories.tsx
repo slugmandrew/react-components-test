@@ -66,7 +66,7 @@ const SelectAndButtons: FC<SelectProps> = (args) => {
       <Button variant={"outline"} size={args.size as FormpipeSize}>
         Button of same size
       </Button>
-      <ActionIcon matchFormSize icon={"stars"} size={args.size as FormpipeSize} />
+      <ActionIcon matchFormSize icon={"stars"} size={args.size as FormpipeSize} ariaLabel={"Favourites"} />
     </Group>
   )
 }

@@ -35,9 +35,9 @@ export const FormpipeComponents: FC = () => {
         tabs={tabs}
         mainTabControl={
           <Group justify={"center"} align={"center"} py={"md"}>
-            <ActionIcon variant={"subtle"} icon={"arrow-left"} />
+            <ActionIcon variant={"subtle"} icon={"arrow-left"} ariaLabel={"Go to previous tab"} />
             Document 345345 - (1 of 2 selected)
-            <ActionIcon variant={"subtle"} icon={"arrow-right"} />
+            <ActionIcon variant={"subtle"} icon={"arrow-right"} ariaLabel={"Go to next tab"} />
           </Group>
         }
       />

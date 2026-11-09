@@ -176,7 +176,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                           size={"md"}
                           variant={pinned ? "filled" : "subtle"}
                           onClick={() => (pinned ? unpin() : pin())}
-                          aria-label={"Pin"}
+                          ariaLabel={"Pin"}
                         />
                       )}
                       <ActionIcon
@@ -185,7 +185,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                         icon={"xmark"}
                         size={"md"}
                         onClick={onClose ? () => onClose(close) : close}
-                        aria-label={"Close side drawer"}
+                        ariaLabel={"Close side drawer"}
                       />
                     </Group>
                   </Box>

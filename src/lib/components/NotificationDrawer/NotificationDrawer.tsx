@@ -38,7 +38,7 @@ export const NotificationDrawer: FC = () => {
   return (
     <>
       <Indicator size={6} offset={7} position="top-end" color={color} disabled={storedNotifications.length === 0}>
-        <ActionIcon variant="subtle" aria-label="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} tooltip={"Notifications"} />
+        <ActionIcon variant="subtle" ariaLabel="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} tooltip={"Notifications"} />
       </Indicator>
       <SideDrawer name={"notifications"} location={"top"} title={"Notifications"}>
         <Stack>
