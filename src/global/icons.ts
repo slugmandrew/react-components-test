@@ -186,6 +186,7 @@ import {
   faWindowRestore,
   faXmark,
   faSliders,
+  faHighlighter,
 } from "@fortawesome/sharp-regular-svg-icons"
 import { library, type IconDefinition } from "@fortawesome/fontawesome-svg-core"
 
@@ -336,6 +337,7 @@ const iconDefinitions = {
   "handshake": faHandshake,
   "hashtag": faHashtag,
   "heart": faHeart,
+  "highlighter": faHighlighter,
   "house-chimney": faHouseChimney,
   "id-card": faIdCard,
   "image": faImage,

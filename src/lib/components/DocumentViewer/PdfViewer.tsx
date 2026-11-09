@@ -1,5 +1,5 @@
 import { FC, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { Flex, Group, Switch, Text, UnstyledButton } from "@mantine/core"
+import { Box, Flex, Group, Switch, Text, Tooltip, UnstyledButton } from "@mantine/core"
 import { Document } from "react-pdf"
 import { PDFDocumentProxy } from "pdfjs-dist"
 import { DocumentViewerProps } from "./DocumentViewer"
@@ -11,6 +11,8 @@ import { contentHighlightTerms, createPdfTextMatcher, highlightPdfSpans } from "
 import { usePdfMatchCounts } from "./usePdfMatchCounts"
 import { configurePdfWorker } from "./configurePdfWorker"
 import classes from "./DocumentViewer.module.css"
+import { IconProps } from "components/Icon/Icon"
+import { ZoomControls } from "components/DocumentViewer/ZoomControls"
 
 configurePdfWorker()
 
@@ -39,7 +41,8 @@ export const PdfViewer: FC<PdfViewerProps> = ({
 }) => {
   const { toast } = useToast()
   const [showHighlights, setShowHighlights] = useState(true)
-  const highlighting = showHighlights && !!highlightTerms?.length
+  const hasHighlightTerms = !!highlightTerms?.length
+  const highlighting = showHighlights && hasHighlightTerms
   const termsKey = contentHighlightTerms(highlightTerms?.join(" "), highlightOperator).join(" ")
   const textMatcher = useMemo(() => createPdfTextMatcher(termsKey.split(" "), highlightOperator), [termsKey, highlightOperator])
 
@@ -80,7 +83,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   // Search match navigation. Counts come from the browser's own PDF text extraction so "Match X of N"
   // stays in lockstep with the <mark> elements the text layer actually renders and can be walked exactly.
   const [pdfDocument, setPdfDocument] = useState<PDFDocumentProxy | null>(null)
-  const { counts: matchPageCounts, highlights, failed: matchCountFailed } = usePdfMatchCounts(pdfDocument, textMatcher, highlighting)
+  const { counts: matchPageCounts, highlights, failed: matchCountFailed } = usePdfMatchCounts(pdfDocument, textMatcher, hasHighlightTerms)
   const renderHighlightedText = useCallback(
     ({ str, itemIndex, pageNumber }: { str: string; itemIndex: number; pageNumber: number }) =>
       highlights ? highlightPdfSpans(str, highlights[pageNumber - 1]?.[itemIndex] ?? []) : textMatcher.highlight(str),
@@ -165,21 +168,33 @@ export const PdfViewer: FC<PdfViewerProps> = ({
 
   if (width <= 0) return null
 
+  const buttonSize = "lg"
+
+  const icons: IconProps[] = highlighting ? [{ name: "highlighter" }] : [{ name: "highlighter" }, { name: "slash" }]
+
+  const matchLabel = (() => {
+    if (matchCountFailed) return "Unable to count matches"
+    if (!matchesCounted) return "Searching…"
+    if (totalMatches === 0) return "No matches"
+    if (currentMatch > 0) return `Match ${currentMatch} of ${totalMatches}`
+
+    return `${totalMatches} ${totalMatches === 1 ? "match" : "matches"}`
+  })()
+
   return (
     <Flex align={"center"} direction={"column"} className={classes.pdfLayout}>
-      <Group gap="xs" className={classes.pdfControls} role="toolbar" aria-label="PDF controls">
-        <Group gap={0} wrap="nowrap" role="group" aria-label="PDF pagination">
+      <Group className={classes.toolbar} role="toolbar" aria-label="PDF controls" justify={"space-between"}>
+        <Group gap={0} wrap="nowrap" aria-label="PDF pagination">
           <ActionIcon
             onClick={decrement}
             icon={"arrow-left"}
             disabled={loading || loadFailed || pageCount <= 1 || pageNumber === 1}
             variant="subtle"
-            size={"sm"}
-            matchFormSize
+            size={buttonSize}
             tooltip={"Previous page"}
             aria-label={"Previous page"}
           />
-          <Text span className={classes.centralText} mod={{ hover: false }}>
+          <Text span className={classes.paginationText} mod={{ hover: false }}>
             {pageCount > 0 ? `Page ${pageNumber} of ${pageCount}` : "Page — of —"}
           </Text>
           <ActionIcon
@@ -187,75 +202,44 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             icon={"arrow-right"}
             disabled={loading || loadFailed || pageCount === 0 || pageNumber === pageCount}
             variant="subtle"
-            size={"sm"}
-            matchFormSize
+            size={buttonSize}
             tooltip={"Next page"}
             aria-label={"Next page"}
           />
         </Group>
-        <Group gap={0} wrap="nowrap" role="group" aria-label="PDF zoom">
-          <ActionIcon
-            icon="magnifying-glass-minus"
-            aria-label="Zoom out"
-            tooltip="Zoom out"
-            variant="subtle"
-            size="sm"
-            matchFormSize
-            disabled={loading || loadFailed || pdfZoom <= 0.5}
-            onClick={() => setPdfZoom((zoom) => Math.max(0.5, zoom - 0.25))}
-          />
-          <UnstyledButton className={classes.centralButton} disabled={loading || loadFailed} onClick={() => setPdfZoom(1)}>
-            Fit to window
-          </UnstyledButton>
-          <ActionIcon
-            icon="magnifying-glass-plus"
-            aria-label="Zoom in"
-            tooltip="Zoom in"
-            variant="subtle"
-            size="sm"
-            matchFormSize
-            disabled={loading || loadFailed || pdfZoom >= 2}
-            onClick={() => setPdfZoom((zoom) => Math.min(2, zoom + 0.25))}
-          />
-        </Group>
         {!!highlightTerms?.length && (
           <Group gap="sm" wrap="nowrap">
-            <Switch
-              disabled={loading || loadFailed}
-              label="Highlight search words"
-              checked={showHighlights}
-              onChange={(event) => setShowHighlights(event.currentTarget.checked)}
-            />
-            {highlighting && !!pdfDocument && (
+            <Tooltip label={"Toggle highlighting"}>
+              <ActionIcon
+                icon={icons}
+                aria-label={"Highlight search words"}
+                aria-pressed={highlighting}
+                size={"md"}
+                disabled={loading || loadFailed}
+                variant={highlighting ? "outline" : "subtle"}
+                onClick={() => setShowHighlights(!showHighlights)}
+              />
+            </Tooltip>
+            {!!pdfDocument && (
               <Group gap={0} wrap="nowrap" role="group" aria-label="Search matches">
                 <ActionIcon
                   onClick={goToPreviousMatch}
                   icon={"angle-up"}
-                  disabled={loading || loadFailed || totalMatches === 0 || currentMatch <= 1}
+                  disabled={loading || loadFailed || !highlighting || totalMatches === 0 || currentMatch <= 1}
                   variant="subtle"
-                  size={"sm"}
-                  matchFormSize
+                  size={buttonSize}
                   tooltip={"Previous match"}
                   aria-label={"Previous match"}
                 />
-                <Text span className={classes.centralText} mod={{ hover: false }}>
-                  {matchCountFailed
-                    ? "Unable to count matches"
-                    : !matchesCounted
-                      ? "Searching…"
-                      : totalMatches === 0
-                        ? "No matches"
-                        : currentMatch === 0
-                          ? `${totalMatches} ${totalMatches === 1 ? "match" : "matches"}`
-                          : `Match ${currentMatch} of ${totalMatches}`}
+                <Text span className={classes.highlightText} mod={{ dimmed: !showHighlights }}>
+                  {matchLabel}
                 </Text>
                 <ActionIcon
                   onClick={goToNextMatch}
                   icon={"angle-down"}
-                  disabled={loading || loadFailed || totalMatches === 0 || currentMatch >= totalMatches}
+                  disabled={loading || loadFailed || !highlighting || totalMatches === 0 || currentMatch >= totalMatches}
                   variant="subtle"
-                  size={"sm"}
-                  matchFormSize
+                  size={buttonSize}
                   tooltip={"Next match"}
                   aria-label={"Next match"}
                 />
@@ -263,6 +247,16 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             )}
           </Group>
         )}
+        <ZoomControls
+          size={buttonSize}
+          zoomInFunc={() => setPdfZoom((zoom) => Math.min(2, zoom + 0.25))}
+          zoomInDisabled={loading || loadFailed || pdfZoom >= 2}
+          zoomOutFunc={() => setPdfZoom((zoom) => Math.max(0.5, zoom - 0.25))}
+          zoomOutDisabled={loading || loadFailed || pdfZoom <= 0.5}
+          fitFunc={() => setPdfZoom(1)}
+          fitDisabled={loading || loadFailed}
+          fitText={"Fit width"}
+        />
       </Group>
       {data && (
         <div

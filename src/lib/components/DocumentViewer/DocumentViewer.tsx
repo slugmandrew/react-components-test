@@ -1,12 +1,12 @@
-import { FC, lazy, PropsWithChildren, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { Box, Group, Stack, UnstyledButton } from "@mantine/core"
-import { TransformComponent, TransformWrapper, useControls } from "react-zoom-pan-pinch"
-import { ActionIcon } from "../ActionIcon/ActionIcon"
+import { FC, lazy, Suspense, useLayoutEffect, useRef, useState } from "react"
+import { Stack } from "@mantine/core"
 import { MessageBox } from "../MessageBox/MessageBox"
 import "react-pdf/dist/Page/TextLayer.css"
 import classes from "./DocumentViewer.module.css"
 import { DocumentLoading } from "./DocumentLoading"
-import { MarkupViewer, XmlViewer } from "./MarkupViewer"
+import { MarkupViewer } from "./MarkupViewer"
+import { ImageViewer } from "components/DocumentViewer/ImageViewer"
+import { XmlViewer } from "components/DocumentViewer/XmlViewer"
 
 const PdfViewer = lazy(() => import("./PdfViewer").then(({ PdfViewer: Component }) => ({ default: Component })))
 
@@ -48,56 +48,13 @@ function documentKind(contentType: string): DocumentKind {
   }
 }
 
-const FloatingButtonPanel: FC<PropsWithChildren> = ({ children }) => (
-  <Group gap={0} className={classes.floatingButtonPanel}>
-    {children}
-  </Group>
-)
-
-const ImageControls: FC = () => {
-  const { zoomIn, zoomOut, resetTransform } = useControls()
-
-  return (
-    <FloatingButtonPanel>
-      <ActionIcon
-        aria-label="Zoom out"
-        icon="magnifying-glass-minus"
-        matchFormSize
-        onClick={() => zoomOut(0.2)}
-        size="sm"
-        tooltip="Zoom out"
-        variant="subtle"
-      />
-      <UnstyledButton aria-label="Fit to window" className={classes.centralButton} onClick={() => resetTransform()}>
-        Fit to window
-      </UnstyledButton>
-      <ActionIcon aria-label="Zoom in" icon="magnifying-glass-plus" matchFormSize onClick={() => zoomIn(0.2)} size="sm" tooltip="Zoom in" variant="subtle" />
-    </FloatingButtonPanel>
-  )
-}
-
-const ImageViewer: FC<{ data: Blob }> = ({ data }) => {
-  const objectUrl = useMemo(() => URL.createObjectURL(data), [data])
-
-  useEffect(() => {
-    return () => URL.revokeObjectURL(objectUrl)
-  }, [objectUrl])
-
-  return (
-    <Box className={classes.imageViewer}>
-      <TransformWrapper centerOnInit centerZoomedOut limitToBounds minScale={0.5} wheel={{ disabled: true }}>
-        <TransformComponent wrapperClass={classes.transformWrapper} contentClass={classes.transformContent}>
-          <img alt="A preview of the document" className={classes.image} src={objectUrl} />
-        </TransformComponent>
-        <ImageControls />
-      </TransformWrapper>
-    </Box>
-  )
-}
-
 /**
  * Responsive document preview for PDF, raster images, HTML, SVG, and XML.
  * PDFs load lazily and support zoom, continuous scrolling, and optional text highlighting.
+ * Images fit the available width on load and resize, without upscaling.
+ * Tall images start at the top; shorter images are vertically centered.
+ * Wheel and trackpad scrolling pan the image; toolbar controls provide zoom.
+ * Manual zoom can exceed native size; replacing the Blob resets image zoom.
  * Unsupported MIME types show a fallback message. Image object URLs and resize observers
  * are released when their preview is replaced or unmounted.
  *
@@ -143,8 +100,8 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
     )
   } else {
     preview = (
-      <Stack align="center">
-        <MessageBox title="No preview available">No preview is available for files of this type.</MessageBox>
+      <Stack align="center" justify="center" h={"100%"}>
+        <MessageBox title="No Preview Available">No preview is available for files of this type.</MessageBox>
       </Stack>
     )
   }

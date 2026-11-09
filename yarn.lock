@@ -1110,7 +1110,7 @@ __metadata:
     react-dom: "npm:19.2.7"
     react-hook-form: "npm:7.80.0"
     react-pdf: "npm:10.4.1"
-    react-zoom-pan-pinch: "npm:3.6.1"
+    react-zoom-pan-pinch: "npm:4.2.0"
     rollup-plugin-visualizer: "npm:^7.0.1"
     storybook: "npm:^10.4.6"
     typescript: "npm:6.0.3"
@@ -8368,13 +8368,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-zoom-pan-pinch@npm:3.6.1":
-  version: 3.6.1
-  resolution: "react-zoom-pan-pinch@npm:3.6.1"
+"react-zoom-pan-pinch@npm:4.2.0":
+  version: 4.2.0
+  resolution: "react-zoom-pan-pinch@npm:4.2.0"
   peerDependencies:
     react: "*"
     react-dom: "*"
-  checksum: 10/9146aa5c427dd6d0c8a4ebe3db0c720718eef6262d1b4b36033ee433bc76a9c84e30ca91311211ab95446305d3e2813d9abc576d093efbf5562be984431896cb
+  checksum: 10/7ede5b5d01211a45c604921ffc4a660b9e0ecf72ea7d7d21e6b7ace7571b76e39a324169a3c2e8d624bad24a207513c2e775752acf458c1660368cba07510e67
   languageName: node
   linkType: hard
 

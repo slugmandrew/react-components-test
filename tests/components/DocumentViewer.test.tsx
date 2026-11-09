@@ -1,12 +1,13 @@
-import { ReactNode } from "react"
+import { ReactNode, StrictMode } from "react"
+import { ReactZoomPanPinchState } from "react-zoom-pan-pinch"
 import { MantineProvider } from "@mantine/core"
-import { fireEvent, screen, waitFor } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { DocumentViewer } from "components/DocumentViewer/DocumentViewer"
 import { renderWithMantine } from "./renderWithMantine"
 
 const mocks = vi.hoisted(() => ({
   pdfPageCount: 3,
-  resetTransform: vi.fn(),
+  setTransform: vi.fn(),
   toast: vi.fn(),
   zoomIn: vi.fn(),
   zoomOut: vi.fn(),
@@ -55,8 +56,15 @@ vi.mock("../../src/lib/hooks/useToast", () => ({ useToast: () => ({ toast: mocks
 vi.mock("react-zoom-pan-pinch", () => ({
   TransformComponent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
   TransformWrapper: ({ children }: { children: ReactNode }) => <div>{children}</div>,
+  useTransformComponent: <T,>(selector: (context: { state: ReactZoomPanPinchState }) => T) =>
+    selector({ state: { scale: 1, previousScale: 1, positionX: 0, positionY: 0 } }),
+  useTransformInit: vi.fn(),
   useControls: () => ({
-    resetTransform: mocks.resetTransform,
+    setTransform: mocks.setTransform,
+    instance: {
+      wrapperComponent: { clientWidth: 720, clientHeight: 426 },
+      contentComponent: { offsetWidth: 827, offsetHeight: 1171 },
+    },
     zoomIn: mocks.zoomIn,
     zoomOut: mocks.zoomOut,
   }),
@@ -82,10 +90,49 @@ class TestResizeObserver implements ResizeObserver {
 }
 
 describe("DocumentViewer", () => {
+  it("keeps image URLs live through Strict Mode replay, replacement, and reopening", () => {
+    const liveUrls = new Set<string>()
+    const createdUrls: string[] = []
+    vi.spyOn(URL, "createObjectURL").mockImplementation(() => {
+      const url = `blob:preview-${createdUrls.length}`
+      createdUrls.push(url)
+      liveUrls.add(url)
+      return url
+    })
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation((url) => {
+      liveUrls.delete(url)
+    })
+    const first = new Blob(["first"], { type: "image/png" })
+    const second = new Blob(["second"], { type: "image/png" })
+    const preview = (data: Blob) => (
+      <StrictMode>
+        <MantineProvider env={"test"}>
+          <DocumentViewer data={data} contentType={"image/png"} />
+        </MantineProvider>
+      </StrictMode>
+    )
+    const imageUrl = () => screen.getByAltText("A preview of the document").getAttribute("src")
+    const { rerender, unmount } = render(preview(first))
+    const firstUrl = imageUrl()
+    expect(firstUrl).not.toBeNull()
+    expect([...liveUrls]).toEqual([firstUrl])
+    rerender(preview(first))
+    expect(imageUrl()).toBe(firstUrl)
+    rerender(preview(second))
+    expect(imageUrl()).not.toBe(firstUrl)
+    expect([...liveUrls]).toEqual([imageUrl()])
+    unmount()
+    expect(liveUrls.size).toBe(0)
+    const reopened = render(preview(first))
+    expect([...liveUrls]).toEqual([imageUrl()])
+    reopened.unmount()
+    expect(liveUrls.size).toBe(0)
+  })
+
   it.each(["application/octet-stream", "IMAGE/BMP; charset=binary", "image/tiff"])('explains that "%s" cannot be previewed', (contentType) => {
     renderWithMantine(<DocumentViewer data={new Blob(["unsupported"])} contentType={contentType} />)
 
-    expect(screen.getByRole("alert")).toHaveTextContent("No preview available")
+    expect(screen.getByRole("alert")).toHaveTextContent(/No preview available/i)
     expect(screen.getByRole("alert")).toHaveTextContent("No preview is available for files of this type.")
   })
 
@@ -102,11 +149,11 @@ describe("DocumentViewer", () => {
       expect(createObjectURL).toHaveBeenCalledWith(data)
 
       fireEvent.click(screen.getByRole("button", { name: "Zoom out" }))
-      fireEvent.click(screen.getByRole("button", { name: "Fit to window" }))
+      fireEvent.click(screen.getByRole("button", { name: "Reset zoom" }))
       fireEvent.click(screen.getByRole("button", { name: "Zoom in" }))
 
       expect(mocks.zoomOut).toHaveBeenCalledOnce()
-      expect(mocks.resetTransform).toHaveBeenCalledOnce()
+      expect(mocks.setTransform).toHaveBeenCalledWith(0, 0, 720 / 827, 200)
       expect(mocks.zoomIn).toHaveBeenCalledOnce()
 
       unmount()
@@ -278,6 +325,6 @@ describe("DocumentViewer", () => {
     )
 
     await waitFor(() => expect(screen.getByTestId("pdf-page")).toHaveAttribute("data-page-number", "1"))
-    expect(screen.queryByText(/Page 1 of/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/1 of/)).not.toBeInTheDocument()
   })
 })
