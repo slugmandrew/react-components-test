@@ -2,6 +2,11 @@
   Truncate the title if it spans more than 3 lines
   https://blog.logrocket.com/ways-truncate-text-css/#webkit-line-clamp-multi-line-text-truncation
 */
+
+.root {
+
+}
+
 .title {
   flex: 1;
   min-width: 0;
@@ -17,4 +22,19 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
+}
+
+/* Opacity preserves the actions' space and keeps them reachable by keyboard. */
+@media (hover: hover) and (pointer: fine) {
+  .secondaryActions:not([data-mobile]) {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 125ms ease;
+  }
+
+  .root:hover .secondaryActions,
+  .root:focus-within .secondaryActions {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }

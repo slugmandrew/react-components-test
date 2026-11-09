@@ -5,6 +5,7 @@ import { ActionItemProps } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
+import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 
 export type ActionCardProps = ActionItemProps
 
@@ -19,20 +20,20 @@ export type ActionCardProps = ActionItemProps
  * @param tooltip - Tooltip for the decorative icon; only applies when icon is provided.
  * @param secondaryText - Optional supporting text shown beside the secondary actions.
  */
-export const ActionCard: FC<ActionCardProps> = ({ text, icon, tooltip, secondaryText, ...rest }) => {
+export const ActionCard: FC<ActionCardProps> = ({ itemText, icon, tooltip, secondaryText, ...rest }) => {
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
-  const labelId = `action-label-${kebabCase(text)}-${autoId}`
+  const labelId = `action-label-${kebabCase(itemText)}-${autoId}`
 
   return (
     <BaseActionCard
-      data-testid={`ActionCard-${text}`}
+      data-testid={`ActionCard-${itemText}`}
       aria-labelledby={labelId}
       {...rest}
       topSection={
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
           <Title order={3} component={"span"} className={classes.title} id={labelId}>
-            {text}
+            {itemText}
           </Title>
           {icon && (
             <Tooltip label={tooltip} disabled={!tooltip}>
@@ -42,7 +43,7 @@ export const ActionCard: FC<ActionCardProps> = ({ text, icon, tooltip, secondary
         </Group>
       }
       bottomSection={
-        <Group justify={"space-between"} data-testid={`ActionCard-${text}-Secondary-Section`} wrap={"nowrap"}>
+        <Group justify={"space-between"} data-testid={`ActionCard-${itemText}-Secondary-Section`} wrap={"nowrap"}>
           <Text className={classes.secondaryText}>{secondaryText}</Text>
         </Group>
       }

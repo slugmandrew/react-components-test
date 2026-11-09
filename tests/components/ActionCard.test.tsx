@@ -5,7 +5,7 @@ import { renderWithMantine } from "./renderWithMantine"
 describe("ActionCard", () => {
   it("renders optional content and invokes its action", () => {
     const onClick = vi.fn()
-    renderWithMantine(<ActionCard text="Create report" secondaryText="Start from scratch" icon="plus" tooltip="Create" onClick={onClick} />)
+    renderWithMantine(<ActionCard itemText="Create report" secondaryText="Start from scratch" icon="plus" tooltip="Create" onClick={onClick} />)
 
     fireEvent.click(screen.getByTestId("ActionCard-Create report"))
     expect(onClick).toHaveBeenCalledOnce()
@@ -13,7 +13,7 @@ describe("ActionCard", () => {
   })
 
   it("renders without optional content", () => {
-    renderWithMantine(<ActionCard text="Action only" />)
+    renderWithMantine(<ActionCard itemText="Action only" />)
     expect(screen.getByText("Action only")).toBeInTheDocument()
   })
 })

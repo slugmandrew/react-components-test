@@ -10,7 +10,7 @@ const meta = {
   title: "Lasernet/Cards/ActionCard",
   component: ActionCard,
   argTypes: {
-    text: {
+    itemText: {
       control: "text",
       description: "The main title text",
       table: {
@@ -45,13 +45,6 @@ const meta = {
         category: "Secondary Action",
       },
     },
-    featured: {
-      control: "boolean",
-      description: "Whether the card is a call to action",
-      table: {
-        category: "Toggles",
-      },
-    },
     disabled: {
       control: "boolean",
       description: "Whether the card is disabled",
@@ -74,7 +67,7 @@ type Story = StoryObj<typeof ActionCard>
 
 export const RegularCard: Story = {
   args: {
-    text: "Invoice Search",
+    itemText: "Invoice Search",
     icon: "arrow-right",
     secondaryText: "More Info",
     onClick: fn(),
@@ -86,23 +79,11 @@ export const RegularCard: Story = {
   },
 }
 
-// A card that is featured will have a purple background and white text
-export const FeaturedCard: Story = {
-  args: {
-    ...RegularCard.args,
-    icon: "plus",
-    featured: true,
-    text: "Featured Card",
-    secondaryText: undefined,
-    secondaryActions: undefined,
-  },
-}
-
 // a card that is modified will have a purple glow around it
 export const ModifiedCard: Story = {
   args: {
     ...RegularCard.args,
-    text: RegularCard.args?.text + " (Modified)",
+    itemText: RegularCard.args?.itemText + " (Modified)",
     modified: true,
   },
   play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
@@ -111,7 +92,7 @@ export const ModifiedCard: Story = {
 export const Active: Story = {
   args: {
     ...RegularCard.args,
-    text: RegularCard.args?.text + " (Active)",
+    itemText: RegularCard.args?.itemText + " (Active)",
     active: true,
   },
 }
@@ -119,7 +100,7 @@ export const Active: Story = {
 export const ModifiedAndActive: Story = {
   args: {
     ...RegularCard.args,
-    text: RegularCard.args?.text + " (Both)",
+    itemText: RegularCard.args?.itemText + " (Both)",
     modified: true,
     active: true,
   },
@@ -129,7 +110,7 @@ export const ModifiedAndActive: Story = {
 export const DisabledCard: Story = {
   args: {
     ...RegularCard.args,
-    text: "Disabled Search",
+    itemText: "Disabled Search",
     disabled: true,
   },
 }
@@ -138,7 +119,7 @@ export const WithTooltip: Story = {
   args: {
     ...RegularCard.args,
     onClick: undefined,
-    text: "Search with Tooltip",
+    itemText: "Search with Tooltip",
     icon: "ban",
     tooltip: "You do not have access to this search",
   },
@@ -148,7 +129,7 @@ export const WithTooltip: Story = {
 export const NoPrimaryAction: Story = {
   args: {
     ...RegularCard.args,
-    text: "Editable Search",
+    itemText: "Editable Search",
     icon: undefined,
     onClick: undefined,
   },
@@ -158,7 +139,7 @@ export const NoPrimaryAction: Story = {
 export const NoSecondaryAction: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search",
+    itemText: "Runnable Search",
     secondaryActions: undefined,
   },
 }
@@ -167,7 +148,7 @@ export const NoSecondaryAction: Story = {
 export const LongSecondaryActionText: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search",
+    itemText: "Runnable Search",
     secondaryActions: [
       { icon: "pen-to-square", label: "Edit", onClick: fn() },
       { icon: "copy", label: "Clone this search because you need a new one. Go on, why not?", onClick: fn() },
@@ -180,7 +161,7 @@ export const LongSecondaryActionText: Story = {
 export const LongText: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search, not editable",
+    itemText: "Runnable Search, not editable",
   },
 }
 
@@ -188,7 +169,7 @@ export const LongText: Story = {
 export const TruncatedText: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search, not editable, and is too big to fit on the card",
+    itemText: "Runnable Search, not editable, and is too big to fit on the card possibly depending on how long the title is",
   },
 }
 
@@ -203,7 +184,7 @@ export const LongSecondaryText: Story = {
 // A very minimal example with just a text
 export const MinimalContent: Story = {
   args: {
-    text: "Create new search",
+    itemText: "Create new search",
     icon: "arrow-right",
   },
 }
@@ -241,7 +222,7 @@ export const InGroup: Story = {
 // A nice way to get a view on how the cards look together
 export const GridExample3Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
   </CardGrid>
@@ -250,7 +231,7 @@ export const GridExample3Items = () => (
 // A nice way to get a view on how the cards look together
 export const GridExample6Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
@@ -262,7 +243,7 @@ export const GridExample6Items = () => (
 // A nice way to get a view on how the cards look together
 export const SimpleGridExample3Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
   </CardGrid>
@@ -271,7 +252,7 @@ export const SimpleGridExample3Items = () => (
 // A nice way to get a view on how the cards look together
 export const SimpleGridExample6Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
@@ -283,7 +264,7 @@ export const SimpleGridExample6Items = () => (
 // A nice way to get a view on how the cards look together
 export const SimpleGridExample9Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
@@ -331,7 +312,7 @@ export const SecondaryActions: Story = {
   ),
   play: async ({ canvasElement, args, globals }) => {
     const canvas = within(canvasElement)
-    const primary = canvas.getByRole("button", { name: args.text })
+    const primary = canvas.getByRole("button", { name: args.itemText })
     const actions = canvas.getByRole("group", { name: "Card actions" })
     const mobile = globals.viewport?.value === "iphonex"
     await waitFor(() => expect(within(actions).queryByRole("button", { name: "Secondary Actions" }) !== null).toBe(mobile))
@@ -341,7 +322,7 @@ export const SecondaryActions: Story = {
     }
 
     // The existing height must contain both clipped text and the action row.
-    const card = canvas.getByTestId(`ActionCard-${args.text}`)
+    const card = canvas.getByTestId(`ActionCard-${args.itemText}`)
     const cardBounds = card.getBoundingClientRect()
     const actionBounds = actions.getBoundingClientRect()
     const titleBounds = canvas.getByText(args.text).getBoundingClientRect()

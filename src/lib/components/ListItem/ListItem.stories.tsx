@@ -1,16 +1,18 @@
-import { expect, fn, userEvent, waitFor, within } from "storybook/test"
-import { ListCard } from "./ListCard"
+import { expect, fn, waitFor, within } from "storybook/test"
+import { ListItem, ListItemProps } from "./ListItem"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { iconControl } from "../../../storybook/mixins"
+import React from "react"
+import { Stack } from "@mantine/core"
 
 /**
  * ListCard is showcased here with some simple examples.
  */
 const meta = {
-  component: ListCard,
-  title: "Lasernet/Cards/ListCard",
+  component: ListItem,
+  title: "Lasernet/Cards/ListItem",
   argTypes: {
-    text: {
+    itemText: {
       control: "text",
       description: "The main title text",
     },
@@ -27,18 +29,7 @@ const meta = {
       table: { ...iconControl.table },
     },
   },
-  args: {
-    text: "List Card",
-    secondaryText: "This is some additional text",
-    icon: "circle-info",
-    onClick: fn(),
-    secondaryActions: [
-      { icon: "pen-to-square", label: "Edit", onClick: fn() },
-      { icon: "copy", label: "Clone", onClick: fn() },
-      { icon: "trash-can", label: "Delete", onClick: fn() },
-    ],
-  },
-} satisfies Meta<typeof ListCard>
+} satisfies Meta<typeof ListItem>
 
 export default meta
 
@@ -48,9 +39,9 @@ const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) 
   const canvas = within(canvasElement)
   await document.fonts.ready
   await waitFor(() => {
-    const card = canvas.getByTestId(`ActionCard-${args.text}`).getBoundingClientRect()
-    const title = canvas.getByText(args.text).getBoundingClientRect()
-    const secondary = canvas.queryByTestId(`ActionCard-${args.text}-Secondary-Section`)?.getBoundingClientRect()
+    const card = canvas.getByTestId(`ActionCard-${args.itemText}`).getBoundingClientRect()
+    const title = canvas.getByRole("heading", { name: args.itemText }).getBoundingClientRect()
+    const secondary = canvas.queryByTestId(`ActionCard-${args.itemText}-Secondary-Section`)?.getBoundingClientRect()
     const icon = args.icon ? canvas.getByTestId(`icon-${args.icon}`).getBoundingClientRect() : undefined
     expect(card.height).toBe(88)
     expect(title.top).toBeGreaterThan(card.top)
@@ -84,12 +75,24 @@ const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) 
 }
 
 export const Default: Story = {
+  args: {
+    itemText: "List Item",
+    secondaryText: "This is some additional text",
+    icon: "magnifying-glass",
+    onClick: fn(),
+    secondaryActions: [
+      { icon: "pen-to-square", label: "Edit", onClick: fn() },
+      { icon: "copy", label: "Clone", onClick: fn() },
+      { icon: "trash-can", label: "Delete", onClick: fn() },
+    ],
+  },
   play: checkLayout,
 }
 
 export const UploadCard: Story = {
   args: {
-    text: "Standard Document Upload",
+    ...Default.args,
+    itemText: "Standard Document Upload",
     secondaryText: "standard-document-upload",
     icon: "upload",
   },
@@ -104,17 +107,26 @@ export const UploadCard: Story = {
 }
 
 export const UploadCardMobile: Story = {
+  ...Default.args,
   ...UploadCard,
   globals: { viewport: { value: "iphonex", isRotated: false } },
 }
 
 export const WithoutSecondaryText: Story = {
-  args: { text: "Document ID", secondaryText: undefined },
+  args: {
+    ...Default.args,
+    itemText: "No Secondary Text",
+    secondaryText: undefined,
+  },
   play: checkLayout,
 }
 
-export const WithoutActions: Story = {
-  args: { secondaryText: undefined, secondaryActions: [] },
+export const WithoutSecondaryActions: Story = {
+  args: {
+    ...Default.args,
+    itemText: "No Secondary Actions",
+    secondaryActions: [],
+  },
   play: checkLayout,
 }
 
@@ -129,55 +141,61 @@ export const WithLongText: Story = {
   play: checkLayout,
   args: {
     ...Default.args,
-    text: "This is a very long title that should be truncated with an ellipsis if it exceeds the width of the card",
+    itemText: "This is a very long title that should be truncated with an ellipsis if it exceeds the width of the card",
     secondaryText: "This is some additional information that is also quite long and should be truncated with an ellipsis if it exceeds the width of the card",
   },
 }
 
 export const NotClickable: Story = {
   args: {
-    text: "Even if it has no main action, it can still have secondary ones.",
+    ...Default.args,
+    itemText: "Even if it has no main action, it can still have secondary ones.",
     onClick: undefined,
-  },
-}
-
-export const Featured: Story = {
-  args: {
-    featured: true,
   },
 }
 
 export const Disabled: Story = {
   args: {
+    ...Default.args,
     disabled: true,
   },
 }
 
 export const Modified: Story = {
   args: {
+    ...Default.args,
+    itemText: "Modified",
     modified: true,
-    icon: undefined,
-    tooltip: undefined,
-  },
-  play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
-    const modifiedIcon = canvas.getByTestId("icon-circle-info")
-
-    await expect(modifiedIcon).toBeVisible()
-    await userEvent.hover(modifiedIcon)
-    await expect(await within(canvasElement.ownerDocument.body).findByRole("tooltip")).toHaveTextContent(`${args.text} has unsaved changes`)
   },
 }
 
 export const Active: Story = {
   args: {
+    ...Default.args,
+    itemText: "Active",
     active: true,
   },
 }
 
 export const ModifiedAndActive: Story = {
   args: {
+    ...Default.args,
+    itemText: "Modified & Active",
     modified: true,
     active: true,
   },
 }
+
+export const SimpleGridExample9Items = () => (
+  <Stack gap={0}>
+    <ListItem {...(Default.args as ListItemProps)} />
+    <ListItem {...(UploadCard.args as ListItemProps)} />
+    <ListItem {...(Disabled.args as ListItemProps)} />
+    <ListItem {...(Modified.args as ListItemProps)} />
+    <ListItem {...(Active.args as ListItemProps)} />
+    <ListItem {...(ModifiedAndActive.args as ListItemProps)} />
+    <ListItem {...(WithLongText.args as ListItemProps)} />
+    <ListItem {...(WithoutSecondaryActions.args as ListItemProps)} />
+    <ListItem {...(WithoutSecondaryText.args as ListItemProps)} />
+  </Stack>
+)

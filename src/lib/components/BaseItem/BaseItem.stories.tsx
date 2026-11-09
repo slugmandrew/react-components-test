@@ -41,6 +41,7 @@ const meta = {
     },
   },
   args: {
+    type: "card",
     onClick: fn(),
   },
 } satisfies Meta<typeof BaseItem>
@@ -84,7 +85,7 @@ export const Active: Story = {
 
 export const ModifiedAndActive: Story = {
   args: {
-    children: "The modified and active props can be combined, so active should take precedence.",
+    children: "The modified and active props can be combined.",
     modified: true,
     active: true,
   },

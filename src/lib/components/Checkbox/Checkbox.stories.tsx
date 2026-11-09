@@ -7,7 +7,7 @@ import { Checkbox, Flex } from "@mantine/core"
  * We do not have our own Checkbox component as it is not needed. Simply using the Mantine checkbox will use the
  * correct styles, as set in the theme.
  */
-const meta = {
+const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
   title: "Mantine/Checkbox",
   parameters: {
@@ -30,7 +30,7 @@ const meta = {
       </Flex>
     ),
   ],
-} satisfies Meta<typeof Checkbox>
+}
 
 export default meta
 

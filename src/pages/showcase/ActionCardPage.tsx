@@ -15,9 +15,9 @@ export const ActionCardPage: FC = () => {
         description: "This is a showcase of the ActionCard component.",
       }}>
       <CardGrid>
-        <ActionCard text="Action Card 1" secondaryText="This is the first action card." onClick={() => toast("Action Card 1 clicked!")} icon={"star"} />
+        <ActionCard itemText="Action Card 1" secondaryText="This is the first action card." onClick={() => toast("Action Card 1 clicked!")} icon={"star"} />
         <ActionCard
-          text="Action Card 2"
+          itemText="Action Card 2"
           secondaryText="This is the second action card."
           onClick={() => toast("Action Card 2 clicked!")}
           icon={"star"}
@@ -27,14 +27,14 @@ export const ActionCardPage: FC = () => {
           ]}
         />
         <ActionCard
-          text="Action Card 3"
+          itemText="Action Card 3"
           secondaryText="This is the third action card."
           onClick={() => toast("Action Card 3 clicked!")}
           icon={"star"}
           disabled
         />
         <ActionCard
-          text="Action Card 4"
+          itemText="Action Card 4"
           secondaryText="This is the fourth action card."
           icon={"star"}
           secondaryActions={[

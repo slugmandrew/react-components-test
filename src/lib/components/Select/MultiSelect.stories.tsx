@@ -11,7 +11,7 @@ const groupedData = [
   { group: "Group 2", items: ["Option 4", "Option 5", "Option 6"] },
 ]
 
-const meta = {
+const meta: Meta<typeof MultiSelect<string>> = {
   title: "Mantine/MultiSelect",
   component: MultiSelect,
   parameters: {
@@ -30,7 +30,7 @@ const meta = {
       </Stack>
     ),
   ],
-} satisfies Meta<typeof MultiSelect<string>>
+}
 
 export default meta
 type Story = StoryObj<typeof MultiSelect<string>>

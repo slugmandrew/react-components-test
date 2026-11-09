@@ -14,13 +14,6 @@ const meta = {
         category: "Primary Action",
       },
     },
-    featured: {
-      control: "boolean",
-      description: "Whether the card is a call to action",
-      table: {
-        category: "Toggles",
-      },
-    },
     disabled: {
       control: "boolean",
       description: "Whether the card is disabled",
@@ -94,14 +87,6 @@ export const LargeTopAndBottomText: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-  },
-}
-
-// A card that is featured will have a purple background and white text
-export const FeaturedCard: Story = {
-  args: {
-    ...TwoTextSections.args,
-    featured: true,
   },
 }
 

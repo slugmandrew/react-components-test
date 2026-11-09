@@ -1,17 +1,20 @@
 import { FC, useId } from "react"
 import { Avatar, Badge, Box, Group, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
 import classes from "./UserCard.module.css"
-import { BaseCard, BaseCardProps } from "../BaseCard/BaseCard"
+import { BaseItem, BaseItemProps } from "../BaseItem/BaseItem"
 import { Icon } from "../Icon/Icon"
 import { kebabCase } from "../../../utils/strings"
+import { FormpipeMenuItem } from "../../../global/types"
+import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 
-export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
+export type UserCardProps = Omit<BaseItemProps, "type" | "children"> & {
   username: string
   fullName?: string
   isAdmin?: boolean
   groups?: string[]
   avatarUrl?: string
   isDeactivated?: boolean
+  secondaryActions?: FormpipeMenuItem[]
 }
 
 /**
@@ -22,18 +25,31 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
  * @param fullName - Optional display name, also used to derive avatar initials.
  * @param isAdmin - Show an administrator icon instead of the user icon. Defaults to false.
  * @param groups - Group labels displayed on one row; labels that do not fit collapse into an x more summary. Defaults to an empty array.
+ * @param onClick
  * @param avatarUrl - Optional avatar image URL; otherwise initials are derived from fullName or username.
  * @param isDeactivated Optional. Defaults to false. Deactivated users show a ban icon and tooltip while card interactions remain available.
+ * @param secondaryActions
+ * @param rest
  */
-export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, isDeactivated = false, ...rest }) => {
+export const UserCard: FC<UserCardProps> = ({
+  username,
+  fullName,
+  isAdmin,
+  groups = [],
+  onClick,
+  avatarUrl,
+  isDeactivated = false,
+  secondaryActions,
+  ...rest
+}) => {
   const tooltip = isDeactivated ? "User is deactivated" : undefined
   const name = fullName ?? username
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
   const labelId = `user-label-${kebabCase(name)}-${autoId}`
   return (
-    <BaseCard key={username} onClick={onClick} classes={classes} aria-labelledby={labelId} {...rest} data-testid={`UserCard-${username}`}>
-      <Stack h={"100%"} justify={"space-between"}>
+    <BaseItem type={"card"} key={username} onClick={onClick} classes={classes} aria-labelledby={labelId} {...rest} data-testid={`UserCard-${username}`}>
+      <Stack h={"100%"} justify={"space-between"} p={"md"}>
         <Stack align={"stretch"} gap={"sm"}>
           <Group justify={"flex-end"}>
             <Tooltip label={tooltip} disabled={!tooltip}>
@@ -72,7 +88,10 @@ export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, group
             </Stack>
           </Stack>
         </Stack>
+        <Group className={classes.secondaryActions} justify="flex-end">
+          {secondaryActions && <SecondaryActions items={secondaryActions} />}
+        </Group>
       </Stack>
-    </BaseCard>
+    </BaseItem>
   )
 }

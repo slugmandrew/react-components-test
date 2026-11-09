@@ -115,7 +115,7 @@ export const HomePage: FC = () => {
             </Title>
             <CardGrid>
               <ActionCard
-                text="All documents"
+                itemText="All documents"
                 icon="magnifying-glass"
                 secondaryText="Browse your document archive"
                 onClick={() => searchDocuments()}
@@ -125,7 +125,7 @@ export const HomePage: FC = () => {
                 ]}
               />
               <ActionCard
-                text="Needs review"
+                itemText="Needs review"
                 icon="file-circle-question"
                 secondaryText="2 documents waiting for your attention"
                 active={status === "Needs review"}

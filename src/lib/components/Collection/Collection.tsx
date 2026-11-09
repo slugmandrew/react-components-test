@@ -4,6 +4,7 @@ import { MessageBox } from "../MessageBox/MessageBox"
 import { CollectionController } from "../../hooks/useCollection"
 import { FC, Fragment, Key, ReactElement, ReactNode } from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
+import { RowGrid } from "components/RowGrid/Row"
 
 type CollectionFeedbackProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery" | "count" | "total">
 
@@ -24,7 +25,9 @@ export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "
 
 /**
  * Presents one collection's results, filtered count and empty states independently of its controls.
- * Maps visible items with stable keys into CardGrid's responsive container-based columns or a gapless Stack.
+ * Maps visible items with stable keys into CardGrid's responsive columns or RowGrid's shared content-sized columns.
+ * List renderers can return Row (including through a custom component) to align cells across visible items.
+ * Each group has its own RowGrid and sizes columns independently. Import Row.css for published list layouts.
  * Item renderers own card/row sizing and text presentation; layout does not override their styles.
  * Owns no collection state; selection, permissions and actions stay with the caller.
  * An empty source shows "No {label} yet." regardless of query. A nonempty source with no
@@ -60,7 +63,7 @@ export const CollectionLayout = <T,>({
   const renderItem = view === "grid" ? renderGridItem : renderListItem
   const renderItems = (visibleItems: T[]) => {
     const content = visibleItems.map((item) => <Fragment key={getKey(item)}>{renderItem(item)}</Fragment>)
-    return view === "grid" ? <CardGrid>{content}</CardGrid> : <Stack gap={0}>{content}</Stack>
+    return view === "grid" ? <CardGrid>{content}</CardGrid> : <RowGrid>{content}</RowGrid>
   }
   return (
     <Stack>

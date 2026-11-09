@@ -5,6 +5,7 @@ import { screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, test, vi } from "vitest"
 import { CollectionLayout } from "../../../src/lib/components/Collection/Collection"
+import { Row } from "components/RowGrid/Row"
 import { CollectionFilter, CollectionSortControl, CollectionViewControl } from "../../../src/lib/components/Collection/CollectionControls"
 import { FormpipeMantineProvider } from "../../../src/lib/main"
 import { render } from "./render"
@@ -47,17 +48,21 @@ describe("CollectionLayout", () => {
     expect(open).toHaveBeenCalledTimes(1)
   })
 
-  test("keeps item identity when the order changes", async () => {
+  test.each(["grid", "list"] as const)("keeps item identity when the order changes in %s view", async (view) => {
     const props = {
       getKey: (item: Item) => item.id,
       renderGridItem: (item: Item) => <EditableItem item={item} />,
-      renderListItem: (item: Item) => <EditableItem item={item} />,
+      renderListItem: (item: Item) => (
+        <Row>
+          <EditableItem item={item} />
+        </Row>
+      ),
     }
-    const { rerender } = render(<CollectionLayout {...feedback} items={items} view={"grid"} {...props} />)
+    const { rerender } = render(<CollectionLayout {...feedback} items={items} view={view} {...props} />)
     await userEvent.type(screen.getByRole("textbox", { name: "a" }), " edited")
     rerender(
       <FormpipeMantineProvider>
-        <CollectionLayout {...feedback} items={[...items].reverse()} view={"grid"} {...props} />
+        <CollectionLayout {...feedback} items={[...items].reverse()} view={view} {...props} />
       </FormpipeMantineProvider>,
     )
     expect(screen.getAllByRole("textbox").map((input) => input.getAttribute("aria-label"))).toEqual(["b", "a"])

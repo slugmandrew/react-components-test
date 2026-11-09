@@ -3,14 +3,14 @@ import { sizeControl } from "../../../storybook/mixins"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
 
-const meta = {
+const meta: Meta<typeof Stepper> = {
   title: "Mantine/Stepper",
   component: Stepper,
   argTypes: {
     size: sizeControl,
   },
   decorators: [(Story) => <Demo />],
-} satisfies Meta<typeof Stepper>
+}
 
 function Demo() {
   const [active, setActive] = useState(1)

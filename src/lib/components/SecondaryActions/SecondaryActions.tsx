@@ -20,7 +20,6 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
       className={className}
       gap={"xs"}
       wrap={"nowrap"}
-      role={"group"}
       aria-label={"Card actions"}
       data-card-actions={""}
       data-mobile={isMobile || undefined}

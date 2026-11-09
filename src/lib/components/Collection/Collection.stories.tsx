@@ -7,11 +7,10 @@ import { ActionCard } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { CollectionLayout, CollectionPagination } from "./Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "./CollectionControls"
-import { CollectionListRow } from "./CollectionListRow"
-import { UserCard } from "../UserCard/UserCard"
 import { useCollection } from "../../hooks/useCollection"
 import { FormpipeMenuItem } from "../../../global/types"
-import { namedCollection, userCollection } from "../../utils/collection"
+import { namedCollection } from "../../utils/collection"
+import { ListItem } from "components/ListItem/ListItem"
 
 type ExampleItem = { name: string; label: string; type: "search" | "upload" }
 const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => ({
@@ -23,16 +22,23 @@ const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => ({
 const itemRenderers = {
   getKey: (item: ExampleItem) => item.name,
   renderGridItem: (item: ExampleItem) => (
-    <ActionCard text={item.label} secondaryText={item.name} icon={item.type === "search" ? "magnifying-glass" : "upload"} />
+    <ActionCard itemText={item.label} secondaryText={item.name} icon={item.type === "search" ? "magnifying-glass" : "upload"} />
   ),
   renderListItem: (item: ExampleItem) => (
-    <CollectionListRow
-      text={item.label}
+    <ListItem
+      itemText={item.label}
       secondaryText={item.name}
       icon={item.type === "search" ? "magnifying-glass" : "upload"}
       onClick={() => {
         alert(`${item.label} clicked!`)
       }}
+      secondaryActions={[
+        {
+          icon: "trash-can",
+          onClick: () => alert(`${item.label} deleted!`),
+          label: "Delete",
+        },
+      ]}
     />
   ),
 }
@@ -45,7 +51,7 @@ type BasicExampleProps = { pageSize?: number; data?: ExampleItem[] }
  * @param data - Example source data; defaults to the standard configurations.
  */
 const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items }) => {
-  const collection = useCollection({ label: "configurations", items: data, ...namedCollection, pageSize })
+  const collection = useCollection({ label: "configurations", items: data, ...namedCollection, pageSize, defaultView: "list" })
   return (
     <Stack>
       <SectionHeader
@@ -67,7 +73,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Call useCollection once per page, compose the controls, and supply grid/list item renderers to CollectionLayout. All browsing state resets on unmount. Configure the label once. Rendering, selection and domain actions remain with the caller. Grid mode uses CardGrid container breakpoints and list mode uses Stack. Rows use plain Mantine layout and shared action buttons/menus. Import the provider stylesheet and styles for rendered cards and controls (including ActionIcon.css for row actions); no Collection, row or CardGrid stylesheet is needed.",
+          "Call useCollection once per page, compose the controls, and supply grid/list item renderers to CollectionLayout. All browsing state resets on unmount. Configure the label once. Rendering, selection and domain actions remain with the caller. Grid mode uses CardGrid container breakpoints and list mode uses RowGrid. Return Row from a list renderer to share content-sized columns; custom row components are supported. Column widths are independent per group. Import the provider stylesheet, Row.css and styles for rendered cards and controls (including ActionIcon.css for row actions).",
       },
     },
   },
@@ -304,21 +310,22 @@ export const LongLabels: Story = {
   args: { data: longLabelItems },
   parameters: {
     docs: {
-      description: { story: "CardGrid uses standard card sizing and truncation. List renderers retain full labels in their accessible name and title." },
+      description: { story: "RowGrid sizes columns from their contents and scrolls horizontally for long labels. Each row retains the full label and title." },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     for (const item of longLabelItems) {
-      await expect(canvas.getByRole("heading", { name: item.label })).toBeVisible()
+      await expect(canvas.getByText(item.label)).toBeVisible()
+      await expect(canvas.getByTitle(item.label)).toBeVisible()
     }
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
     await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
     const dialog = within(await within(document.body).findByRole("dialog", { name: "Display options for configurations" }))
-    await userEvent.click(dialog.getByRole("button", { name: "Toggle List View" }))
+    await userEvent.click(dialog.getByRole("button", { name: "Toggle Grid View" }))
     await userEvent.keyboard("{Escape}")
     for (const item of longLabelItems) {
-      await expect(canvas.getByRole("button", { name: item.label })).toBeVisible()
-      await expect(canvas.getByTitle(item.label)).toBeVisible()
+      await expect(canvas.getByRole("heading", { name: item.label })).toBeVisible()
     }
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
   },
@@ -331,18 +338,9 @@ const RowStatesExample: FC = () => {
   const actions: FormpipeMenuItem[] = [{ label: "Edit", icon: "pen-to-square", onClick: () => setEdited("Invoice") }]
   return (
     <Stack>
-      <CollectionListRow
-        text={"Invoice"}
-        secondaryText={"invoice"}
-        icon={"file"}
-        active
-        modified
-        onClick={() => setOpened("Invoice")}
-        secondaryActions={actions}
-      />
-      <CollectionListRow text={"Disabled invoice"} disabled onClick={() => setOpened("Disabled invoice")} secondaryActions={actions} />
-      <CollectionListRow text={"Featured invoice"} featured onClick={() => setOpened("Featured invoice")} secondaryActions={actions} />
-      <CollectionListRow text={"Display-only invoice"} secondaryText={"No primary action"} />
+      <ListItem icon={"file"} itemText={"Invoice"} secondaryText={"invoice"} active modified onClick={() => setOpened("Invoice")} secondaryActions={actions} />
+      <ListItem icon={"file"} itemText={"Disabled invoice"} disabled onClick={() => setOpened("Disabled invoice")} secondaryActions={actions} />
+      <ListItem icon={"file"} itemText={"Display-only invoice"} secondaryText={"No primary action"} />
       <Text>Opened: {opened || "none"}</Text>
       <Text>Edited: {edited || "none"}</Text>
     </Stack>

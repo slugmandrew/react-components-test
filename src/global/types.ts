@@ -1,6 +1,7 @@
 import { icons } from "./icons"
 import { Dispatch, ReactNode, SetStateAction } from "react"
 import { IconProps } from "../lib/components/Icon/Icon"
+import { BaseItemProps } from "components/BaseItem/BaseItem"
 
 /**
  * General-purpose types that serve as a custom API for all Lasernet components.
@@ -128,14 +129,8 @@ export type SideDrawerSection = {
  */
 export type SideDrawerLocation = "top" | "left" | "right"
 
-/**
- * Shared content, actions and state flags for action cards and collection rows.
- * Each component owns its layout and the visual treatment of these states.
- */
-export type ActionItemProps = {
-  text: string
+export type CommonCardProps = {
   secondaryText?: string
-  icon?: FormpipeIcon
   tooltip?: string
   onClick?: () => void
   secondaryActions?: FormpipeMenuItem[]
@@ -143,6 +138,15 @@ export type ActionItemProps = {
   featured?: boolean
   active?: boolean
   modified?: boolean
+}
+
+/**
+ * Shared content, actions and state flags for action cards and collection rows.
+ * Each component owns its layout and the visual treatment of these states.
+ */
+export type ActionItemProps = CommonCardProps & {
+  itemText: string
+  icon: FormpipeIcon
 }
 
 /**

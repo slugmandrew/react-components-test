@@ -1,6 +1,9 @@
 import { forwardRef, ReactNode } from "react"
 import classes from "./BaseActionCard.module.css"
-import { CommonCardProps, BaseCard } from "../BaseCard/BaseCard"
+import { BaseItem } from "components/BaseItem/BaseItem"
+import { Group, Stack } from "@mantine/core"
+import { ActionItemProps, CommonCardProps } from "../../../global/types"
+import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 
 export type BaseActionCardProps = CommonCardProps & {
   topSection: ReactNode
@@ -28,10 +31,16 @@ export type BaseActionCardProps = CommonCardProps & {
  * @see StatCard
  * @see CardGrid
  */
-export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(({ topSection, bottomSection, ...rest }, ref) => {
+export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(({ topSection, bottomSection, secondaryActions, ...rest }, ref) => {
   return (
-    <BaseCard ref={ref} classes={classes} bottomSection={bottomSection} {...rest}>
-      <div className={classes.topSection}>{topSection}</div>
-    </BaseCard>
+    <BaseItem type={"card"} ref={ref} classes={classes} {...rest}>
+      <Stack className={classes.wrapper} gap={"xs"}>
+        <div className={classes.topSection}>{topSection}</div>
+        <Group justify={"space-between"}>
+          <div className={classes.bottomSection}>{bottomSection}</div>
+          {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
+        </Group>
+      </Stack>
+    </BaseItem>
   )
 })

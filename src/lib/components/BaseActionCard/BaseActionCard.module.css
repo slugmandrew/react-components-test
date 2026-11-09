@@ -1,8 +1,8 @@
 /* .root.root here ensures this overrides any styles in BaseCard.module.css */
-.root.root {
+.root {
   @media (min-width: $mantine-breakpoint-sm) {
     flex: 1 0 25rem;
-    min-width: 20rem;
+    min-width: 16rem;
     max-width: 50rem;
   }
 
@@ -10,7 +10,29 @@
   max-height: 8rem;
 }
 
-.topSection {
-  width: 100%;
+.wrapper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--mantine-spacing-md);
+}
+
+.topSection, .bottomSection {
   text-align: start;
+}
+
+/* Opacity preserves the actions' space and keeps them reachable by keyboard. */
+@media (hover: hover) and (pointer: fine) {
+  .secondaryActions:not([data-mobile]) {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 125ms ease;
+  }
+
+  .root:hover .secondaryActions,
+  .root:focus-within .secondaryActions {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
