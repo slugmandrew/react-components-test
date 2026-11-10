@@ -12,23 +12,29 @@ import { FormpipeMenuItem } from "../../../global/types"
 import { namedCollection } from "../../utils/collection"
 import { ListItem } from "components/ListItem/ListItem"
 
-type ExampleItem = { name: string; label: string; type: "search" | "upload" }
-const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => ({
-  name: `configuration-${index + 1}`,
-  label: `${index % 2 === 0 ? "Invoice search" : "Invoice upload"} ${index + 1}`,
-  type: index % 2 === 0 ? "search" : "upload",
-}))
+type ExampleItem = { name: string; label: string; type: "search" | "upload" | "download" }
+const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => {
+  const type = index % 3 === 0 ? "search" : index % 3 === 1 ? "upload" : "download"
+  return {
+    name: `configuration-${index + 1}`,
+    label: `Invoice ${type} ${index + 1}`,
+    type,
+  }
+})
+
+const itemIcons = {
+  search: "magnifying-glass",
+  upload: "upload",
+  download: "download",
+} as const
 
 const itemRenderers = {
-  getKey: (item: ExampleItem) => item.name,
-  renderGridItem: (item: ExampleItem) => (
-    <ActionCard itemText={item.label} secondaryText={item.name} icon={item.type === "search" ? "magnifying-glass" : "upload"} />
-  ),
+  renderGridItem: (item: ExampleItem) => <ActionCard itemText={item.label} secondaryText={item.name} icon={itemIcons[item.type]} />,
   renderListItem: (item: ExampleItem) => (
     <ListItem
       itemText={item.label}
       secondaryText={item.name}
-      icon={item.type === "search" ? "magnifying-glass" : "upload"}
+      icon={itemIcons[item.type]}
       onClick={() => {
         alert(`${item.label} clicked!`)
       }}
@@ -95,7 +101,7 @@ export const Basic: Story = {
     const canvas = within(canvasElement)
     await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "configuration-24")
     await expect(canvas.getByRole("status")).toHaveTextContent("1 of 24 configurations")
-    await expect(canvas.getByText("Invoice upload 24")).toBeVisible()
+    await expect(canvas.getByText("Invoice download 24")).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Clear configurations filter" }))
     await expect(canvas.getByText("Invoice search 1")).toBeVisible()
   },
@@ -119,33 +125,35 @@ export const Paginated: Story = {
   },
 }
 
-/** Keeps grouping presentation in the page while the hook owns filtering and within-group sorting. */
-const GroupedExample: FC = () => {
+/** Declares group labels and membership once; the controller and layout handle the rest. */
+const GroupedExample: FC<BasicExampleProps> = ({ pageSize }) => {
   const collection = useCollection({
     label: "configurations",
     items,
     ...namedCollection,
-    groupings: [{ value: "type", label: "Type", getGroupOrder: (item) => (item.type === "search" ? 0 : 1) }],
+    pageSize,
+    groupings: [
+      {
+        value: "type",
+        label: "Type",
+        groups: [
+          { key: "search", label: "Searches" },
+          { key: "upload", label: "Uploads" },
+          { key: "download", label: "Downloads" },
+        ],
+        getGroupKey: (item) => item.type,
+      },
+    ],
     defaultGroupBy: "type",
   })
-  const groups =
-    collection.groupBy === "type"
-      ? [
-          { label: "Searches", items: collection.items.filter((item) => item.type === "search") },
-          { label: "Uploads", items: collection.items.filter((item) => item.type === "upload") },
-        ]
-      : [{ label: "All configurations", items: collection.items }]
   return (
     <Stack>
       <SectionHeader
         leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
-      <CollectionLayout
-        {...collection}
-        {...itemRenderers}
-        groups={groups.map((group) => ({ key: group.label, heading: <Title order={3}>{group.label}</Title>, items: group.items }))}
-      />
+      <CollectionLayout {...collection} {...itemRenderers} />
+      <CollectionPagination {...collection} />
     </Stack>
   )
 }
@@ -156,28 +164,71 @@ export const OptionalGrouping: Story = {
     docs: {
       description: {
         story:
-          "The page declares a type grouping and renders its headings. Turn Group by type off to display one mixed collection. Group order is independent of label sort direction.",
+          "Declare three ordered groups—Searches, Uploads and Downloads—and one getGroupKey function. The controller derives the groups and CollectionLayout renders their headings automatically. Turning grouping off shows a flat collection. Group order is independent of label sort direction.",
       },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByRole("heading", { name: "Searches" })).toBeVisible()
+    await expect(canvas.getByText("Searches", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Uploads", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Downloads", { exact: true })).toBeVisible()
     await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "invoice")
     await expect(canvas.getAllByRole("status")).toHaveLength(1)
     await expect(canvas.getByRole("status")).toHaveTextContent("24 of 24 configurations")
     await userEvent.clear(canvas.getByRole("textbox", { name: "Filter configurations" }))
     await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "no matches")
-    await expect(canvas.queryByRole("heading", { name: "Searches" })).not.toBeInTheDocument()
-    await expect(canvas.queryByRole("heading", { name: "Uploads" })).not.toBeInTheDocument()
+    await expect(canvas.queryByText("Searches", { exact: true })).not.toBeInTheDocument()
+    await expect(canvas.queryByText("Uploads", { exact: true })).not.toBeInTheDocument()
+    await expect(canvas.queryByText("Downloads", { exact: true })).not.toBeInTheDocument()
     await expect(canvas.getAllByRole("button", { name: "Clear filter" })).toHaveLength(1)
     await userEvent.click(canvas.getByRole("button", { name: "Clear filter" }))
-    await expect(canvas.getByRole("heading", { name: "Searches" })).toBeVisible()
+    await expect(canvas.getByText("Searches", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Uploads", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Downloads", { exact: true })).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
     const dialog = within(await within(document.body).findByRole("dialog", { name: "Display options for configurations" }))
     await userEvent.click(dialog.getByRole("switch", { name: "Group by type" }))
     await userEvent.keyboard("{Escape}")
-    await expect(canvas.getByRole("heading", { name: "All configurations" })).toBeVisible()
+    await expect(canvas.queryByText("Searches", { exact: true })).not.toBeInTheDocument()
+    await expect(canvas.queryByText("Uploads", { exact: true })).not.toBeInTheDocument()
+    await expect(canvas.queryByText("Downloads", { exact: true })).not.toBeInTheDocument()
+    await expect(canvas.getByText("Invoice search 1")).toBeVisible()
+    await expect(canvas.getByText("Invoice upload 2")).toBeVisible()
+    await expect(canvas.getByText("Invoice download 3")).toBeVisible()
+  },
+}
+
+export const GroupedPagination: Story = {
+  render: () => <GroupedExample pageSize={6} />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Pages count items across the whole collection. A group can span pages, with its heading repeated where needed. Page two crosses from Searches into Uploads; page three crosses from Uploads into Downloads.",
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByText("Searches", { exact: true })).toBeVisible()
+    await expect(canvas.queryByText("Uploads", { exact: true })).not.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "2" }))
+    await expect(canvas.getByText("Showing 7–12 of 24")).toBeVisible()
+    await expect(canvas.getByText("Searches", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Uploads", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Invoice search 19")).toBeVisible()
+    await expect(canvas.getByText("Invoice upload 2")).toBeVisible()
+    await expect(canvas.queryByText("Invoice search 1")).not.toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "3" }))
+    await expect(canvas.queryByText("Searches", { exact: true })).not.toBeInTheDocument()
+    await expect(canvas.getByText("Uploads", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Downloads", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Invoice download 3")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "4" }))
+    await expect(canvas.queryByText("Uploads", { exact: true })).not.toBeInTheDocument()
+    await expect(canvas.getByText("Downloads", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Invoice download 24")).toBeVisible()
   },
 }
 
@@ -249,7 +300,7 @@ const SelectionExample: FC = () => {
         leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
-      <CollectionLayout {...collection} getKey={itemRenderers.getKey} renderGridItem={renderItem} renderListItem={renderItem} />
+      <CollectionLayout {...collection} renderGridItem={renderItem} renderListItem={renderItem} />
       <CollectionPagination {...collection} />
     </Stack>
   )
@@ -260,12 +311,12 @@ export const WithSelection: Story = {
   parameters: { docs: { description: { story: "The consumer owns selected IDs. Selection survives filtering, paging and switching between grid and list." } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole("checkbox", { name: "Invoice search 1-CheckboxCard" }))
+    await userEvent.click(canvas.getByRole("checkbox", { name: "Invoice download 3-CheckboxCard" }))
     await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "configuration-24")
-    await userEvent.click(canvas.getByRole("checkbox", { name: "Invoice upload 24-CheckboxCard" }))
+    await userEvent.click(canvas.getByRole("checkbox", { name: "Invoice download 24-CheckboxCard" }))
     await expect(canvas.getByText("Selected: 2")).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Clear configurations filter" }))
-    await expect(canvas.getByRole("checkbox", { name: "Invoice search 1-CheckboxCard" })).toHaveAttribute("aria-checked", "true")
+    await expect(canvas.getByRole("checkbox", { name: "Invoice download 3-CheckboxCard" })).toHaveAttribute("aria-checked", "true")
   },
 }
 

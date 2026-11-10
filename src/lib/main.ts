@@ -88,13 +88,7 @@ export type { ErrorReferenceData } from "./components/ErrorReference/ErrorRefere
 export type { ToggleButtonOption } from "./components/ToggleButtons/ToggleButtons"
 
 // Collection browsing
-export {
-  CollectionLayout,
-  CollectionPagination,
-  type CollectionLayoutProps,
-  type CollectionPaginationProps,
-  type CollectionLayoutGroup,
-} from "./components/Collection/Collection"
+export { CollectionLayout, CollectionPagination, type CollectionLayoutProps, type CollectionPaginationProps } from "./components/Collection/Collection"
 export {
   CollectionFilter,
   CollectionSortControl,
@@ -105,7 +99,14 @@ export {
   type CollectionSortControlProps,
   type CollectionDisplayOptionsProps,
 } from "./components/Collection/CollectionControls"
-export { useCollection, type CollectionOptions, type CollectionController, type CollectionGrouping } from "./hooks/useCollection"
+export {
+  useCollection,
+  type CollectionOptions,
+  type CollectionController,
+  type CollectionGrouping,
+  type CollectionGroupDefinition,
+  type CollectionGroup,
+} from "./hooks/useCollection"
 export {
   namedCollection,
   userCollection,

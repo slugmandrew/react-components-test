@@ -18,8 +18,24 @@ const options: CollectionOptions<Item> = {
   pageSize: 2,
   defaultView: "list",
   groupings: [
-    { value: "group", label: "Group", getGroupOrder: (item) => item.group },
-    { value: "reverse-group", label: "Reverse group", getGroupOrder: (item) => -item.group },
+    {
+      value: "group",
+      label: "Group",
+      groups: [
+        { key: "0", label: "First" },
+        { key: "1", label: "Second" },
+      ],
+      getGroupKey: (item) => String(item.group),
+    },
+    {
+      value: "reverse-group",
+      label: "Reverse group",
+      groups: [
+        { key: "1", label: "Second" },
+        { key: "0", label: "First" },
+      ],
+      getGroupKey: (item) => String(item.group),
+    },
   ],
   defaultGroupBy: "group",
 }
@@ -72,10 +88,12 @@ describe("useCollection lifecycle", () => {
     expect(items).toEqual(original)
   })
 
-  test("supports fixed grouping when there are no selectable groups", () => {
-    const { result } = renderHook(() => useCollection({ ...options, groupings: [], getGroupOrder: (item) => item.group }))
+  test("returns a flat collection when no grouping schemes are supplied", () => {
+    const { result } = renderHook(() => useCollection({ ...options, groupings: undefined }))
     act(() => result.current.setSort("desc"))
-    expect(result.current.items.map((item) => item.name)).toEqual(["ten", "one"])
+    expect(result.current.items.map((item) => item.name)).toEqual(["ten", "four"])
+    expect(result.current.groups).toBeUndefined()
+    expect(result.current.getKey(items[0])).toBe("ten")
   })
 
   test("ignores unavailable grouping choices and defaults", () => {
@@ -132,5 +150,153 @@ describe("useCollection lifecycle", () => {
     expect(result.current.matches(items[1])).toBe(false)
     expect(result.current.compare(items[1], items[0])).toBeLessThan(0)
     expect(result.current.items).toEqual([items[0]])
+  })
+})
+
+describe("derived collection groups", () => {
+  test("partitions a global page across group boundaries and retains matching group counts", () => {
+    const { result } = renderHook(() => useCollection({ ...options, pageSize: 3 }))
+    expect(result.current.groups).toEqual([
+      { key: "0", label: "First", items: [items[2], items[0]], count: 2 },
+      { key: "1", label: "Second", items: [items[1]], count: 3 },
+    ])
+    expect(result.current.groups?.flatMap((group) => group.items)).toEqual(result.current.items)
+    act(() => result.current.setPage(2))
+    expect(result.current.groups).toEqual([{ key: "1", label: "Second", items: [items[3], items[4]], count: 3 }])
+    expect(result.current.items).toEqual([items[3], items[4]])
+    act(() => result.current.setQuery("one"))
+    expect(result.current.page).toBe(1)
+    expect(result.current.groups).toEqual([{ key: "0", label: "First", items: [items[2]], count: 1 }])
+    act(() => result.current.setQuery("absent"))
+    expect(result.current.groups).toEqual([])
+    expect(result.current.count).toBe(0)
+  })
+
+  test("turning grouping off returns all matches in label order and resets the page", () => {
+    const { result } = renderHook(() => useCollection({ ...options, pageSize: 3 }))
+    act(() => result.current.setPage(2))
+    act(() => result.current.setGroupBy("none"))
+    expect(result.current.groups).toBeUndefined()
+    expect(result.current.page).toBe(1)
+    expect(result.current.items).toEqual([items[2], items[1], items[3]])
+    act(() => result.current.setGroupBy("group"))
+    expect(result.current.groups?.map((group) => group.key)).toEqual(["0", "1"])
+  })
+
+  test("supports an explicitly declared catch-all group and classifies each matching item once", () => {
+    const getGroupKey = vi.fn((item: Item) => (item.name === "ten" ? "priority" : "other"))
+    const { result } = renderHook(() =>
+      useCollection({
+        ...options,
+        pageSize: 3,
+        groupings: [
+          {
+            value: "group",
+            label: "Group",
+            groups: [
+              { key: "priority", label: "Priority" },
+              { key: "other", label: "Other" },
+              { key: "empty", label: "Empty" },
+            ],
+            getGroupKey,
+          },
+        ],
+      }),
+    )
+    expect(getGroupKey).toHaveBeenCalledTimes(items.length)
+    expect(result.current.groups).toEqual([
+      { key: "priority", label: "Priority", items: [items[0]], count: 1 },
+      { key: "other", label: "Other", items: [items[2], items[1]], count: 4 },
+    ])
+    expect(result.current.filteredItems).toEqual([items[0], items[2], items[1], items[3], items[4]])
+    expect(result.current.count).toBe(items.length)
+    act(() => result.current.setPage(2))
+    expect(result.current.groups).toEqual([{ key: "other", label: "Other", items: [items[3], items[4]], count: 4 }])
+  })
+
+  test("rejects undeclared keys rather than silently inventing a group", () => {
+    expect(() =>
+      renderHook(() =>
+        useCollection({
+          ...options,
+          groupings: [
+            {
+              value: "group",
+              label: "Group",
+              groups: [{ key: "known", label: "Known" }],
+              getGroupKey: () => "unknown",
+            },
+          ],
+        }),
+      ),
+    ).toThrow('Unknown collection group key "unknown" in grouping "group". Declare the group or update getGroupKey.')
+  })
+
+  test("allows empty group definitions for an empty collection but rejects unclassified items", () => {
+    const emptyOptions: CollectionOptions<Item> = {
+      ...options,
+      items: [],
+      groupings: [{ value: "group", label: "Group", groups: [], getGroupKey: (item) => String(item.group) }],
+    }
+    const { result } = renderHook(() => useCollection(emptyOptions))
+    expect(result.current.groups).toEqual([])
+    expect(() => renderHook(() => useCollection({ ...emptyOptions, items }))).toThrow('Unknown collection group key "0"')
+  })
+
+  test("recomputes membership, labels and order when the selected definition changes", () => {
+    const { result, rerender } = renderHook((props) => useCollection(props), { initialProps: { ...options, pageSize: undefined } })
+    rerender({
+      ...options,
+      pageSize: undefined,
+      groupings: [
+        {
+          value: "group",
+          label: "Group",
+          groups: [
+            { key: "1", label: "Priority" },
+            { key: "0", label: "Remaining" },
+          ],
+          getGroupKey: (item) => (item.name === "ten" ? "1" : "0"),
+        },
+      ],
+    })
+    expect(result.current.groups).toEqual([
+      { key: "1", label: "Priority", items: [items[0]], count: 1 },
+      { key: "0", label: "Remaining", items: [items[2], items[1], items[3], items[4]], count: 4 },
+    ])
+    expect(result.current.filteredItems).toEqual(result.current.groups?.flatMap((group) => group.items))
+  })
+
+  test("keeps group keys stable when only the labels change", () => {
+    const { result, rerender } = renderHook((props) => useCollection(props), { initialProps: options })
+    rerender({
+      ...options,
+      groupings: options.groupings?.map((grouping) => ({
+        ...grouping,
+        groups: grouping.groups.map((group) => ({ ...group, label: `Renamed ${group.label}` })),
+      })),
+    })
+    expect(result.current.groups).toEqual([{ key: "0", label: "Renamed First", items: [items[2], items[0]], count: 2 }])
+  })
+
+  test("rejects duplicate group keys rather than duplicating or dropping items", () => {
+    expect(() =>
+      renderHook(() =>
+        useCollection({
+          ...options,
+          groupings: [
+            {
+              value: "group",
+              label: "Group",
+              groups: [
+                { key: "0", label: "First" },
+                { key: "0", label: "Duplicate" },
+              ],
+              getGroupKey: (item) => String(item.group),
+            },
+          ],
+        }),
+      ),
+    ).toThrow("Collection group keys must be unique within a grouping.")
   })
 })

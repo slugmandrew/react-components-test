@@ -4,7 +4,7 @@ import { screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { CollectionLayout, CollectionPagination } from "../../../src/lib/components/Collection/Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "../../../src/lib/components/Collection/CollectionControls"
-import { useCollection } from "../../../src/lib/hooks/useCollection"
+import { CollectionGrouping, useCollection } from "../../../src/lib/hooks/useCollection"
 import { FC, useState } from "react"
 import { render } from "./render"
 import { CollectionView, namedCollection } from "../../../src/lib/utils/collection"
@@ -16,11 +16,19 @@ type BrowserProps = {
   unpaged?: boolean
   views?: boolean
   defaultView?: CollectionView
-  getGroupOrder?: (item: (typeof items)[number]) => number
+  groupings?: CollectionGrouping<(typeof items)[number]>[]
 }
 
-const Browser: FC<BrowserProps> = ({ data = items, getGroupOrder, unpaged = false, views = true, defaultView }) => {
-  const collection = useCollection({ label: "definitions", items: data, ...namedCollection, pageSize: unpaged ? undefined : 20, getGroupOrder, defaultView })
+const Browser: FC<BrowserProps> = ({ data = items, groupings, unpaged = false, views = true, defaultView }) => {
+  const collection = useCollection({
+    label: "definitions",
+    items: data,
+    ...namedCollection,
+    pageSize: unpaged ? undefined : 20,
+    groupings,
+    defaultGroupBy: groupings?.[0]?.value,
+    defaultView,
+  })
   return (
     <>
       <SectionHeader
@@ -29,7 +37,6 @@ const Browser: FC<BrowserProps> = ({ data = items, getGroupOrder, unpaged = fals
       />
       <CollectionLayout
         {...collection}
-        getKey={(item) => item.name}
         renderGridItem={(item) => <div data-testid={"grid-item"}>{item.label}</div>}
         renderListItem={(item) => <div data-testid={"list-item"}>{item.label}</div>}
       />
@@ -99,7 +106,21 @@ describe("collection browsing", () => {
   })
   test("preserves group order when reversing labels and paginates after grouping", async () => {
     const user = userEvent.setup()
-    render(<Browser getGroupOrder={(item) => Number(item.name.split("-")[1]) % 2} />)
+    render(
+      <Browser
+        groupings={[
+          {
+            value: "parity",
+            label: "Parity",
+            groups: [
+              { key: "0", label: "Even" },
+              { key: "1", label: "Odd" },
+            ],
+            getGroupKey: (item) => String(Number(item.name.split("-")[1]) % 2),
+          },
+        ]}
+      />,
+    )
     await sortDescending(user)
     expect(screen.getByText("Item 40")).toBeTruthy()
     expect(screen.queryByText("Item 41")).toBeNull()
@@ -138,7 +159,7 @@ describe("collection browsing", () => {
             leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
             rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
           />
-          <CollectionLayout {...collection} getKey={(item) => item.name} renderGridItem={renderItem} renderListItem={renderItem} />
+          <CollectionLayout {...collection} renderGridItem={renderItem} renderListItem={renderItem} />
           <CollectionPagination {...collection} />
         </>
       )

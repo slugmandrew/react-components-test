@@ -1,26 +1,22 @@
-import { Box, Group, Pagination, Stack, Text } from "@mantine/core"
+import { Box, Group, Pagination, Stack, Text, Title } from "@mantine/core"
 import { Button } from "../Button/Button"
 import { MessageBox } from "../MessageBox/MessageBox"
-import { CollectionController } from "../../hooks/useCollection"
+import { CollectionController, CollectionGroup } from "../../hooks/useCollection"
 import { FC, Fragment, Key, ReactElement, ReactNode } from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
 import { RowGrid } from "../RowGrid/RowGrid"
+import { SectionHeading } from "components/SectionHeading/SectionHeading"
 
 type CollectionFeedbackProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery" | "count" | "total">
 
 export type CollectionPaginationProps = Pick<CollectionController<unknown>, "page" | "pageSize" | "pages" | "count" | "setPage">
 
-export type CollectionLayoutGroup<T> = {
-  key: Key
-  heading: ReactNode
-  items: T[]
-}
-
 export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "view" | "label" | "query" | "setQuery" | "count" | "total"> & {
   getKey: (item: T) => Key
   renderGridItem: (item: T) => ReactNode
   renderListItem: (item: T) => ReactNode
-  groups?: CollectionLayoutGroup<T>[]
+  groups?: CollectionGroup<T>[]
+  renderGroupHeader?: (group: CollectionGroup<T>) => ReactNode
 }
 
 /**
@@ -39,13 +35,15 @@ export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "
  * @param setQuery - Updates the query; the no-results action clears it.
  * @param count - Total matching items across all pages and groups.
  * @param total - Source item count before filtering.
- * @param getKey - Stable, unique item key, independent of position or sort order.
+ * @param getKey - Stable, unique item key, supplied by the controller from getId unless overridden.
  * @param renderGridItem - Renders one grid item; only called in grid view.
  * @param renderListItem - Renders one list item; only called in list view.
  * Render callbacks can supply different content, props and actions for each presentation.
- * @param groups - Optional ordered partitions of items, each with a stable key and
- * caller-rendered heading. Partition the already paginated items, preserving their order.
- * Empty groups are omitted. Use one layout for all groups so global feedback is shown exactly once.
+ * @param groups - Current-page groups derived by useCollection. Omit for the flat collection.
+ * Each group renders its label as a level-three heading by default. Empty groups are omitted.
+ * Use one layout for all groups so global feedback is shown exactly once.
+ * @param renderGroupHeader - Optional replacement for a group heading. Receives its key, label,
+ * current-page items and matching count across all pages.
  */
 export const CollectionLayout = <T,>({
   items,
@@ -59,6 +57,7 @@ export const CollectionLayout = <T,>({
   renderGridItem,
   renderListItem,
   groups,
+  renderGroupHeader,
 }: CollectionLayoutProps<T>): ReactElement => {
   const renderItem = view === "grid" ? renderGridItem : renderListItem
   const renderItems = (visibleItems: T[]) => {
@@ -79,7 +78,7 @@ export const CollectionLayout = <T,>({
               .filter((group) => group.items.length > 0)
               .map((group) => (
                 <Stack key={group.key}>
-                  {group.heading}
+                  {renderGroupHeader ? renderGroupHeader(group) : <SectionHeading>{group.label}</SectionHeading>}
                   {renderItems(group.items)}
                 </Stack>
               ))

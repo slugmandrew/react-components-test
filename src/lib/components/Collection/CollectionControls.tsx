@@ -127,7 +127,7 @@ export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, v
  * @param view - Current effective grid/list view.
  * @param setView - Updates the view.
  * @param groupBy - Current grouping value, or "none".
- * @param groupings - Available grouping values and labels; ordering callbacks stay in the controller.
+ * @param groupings - Available grouping values and labels; definitions and membership stay in the controller.
  * @param setGroupBy - Selects a grouping value, or "none" to disable selectable grouping.
  * @param views - Whether to show grid/list controls; defaults to true and does not change the current view.
  * @param sortLabel - Sorted field label forwarded to CollectionSortControl; defaults to "Label".

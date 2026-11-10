@@ -10,7 +10,17 @@ import { namedCollection } from "../../../src/lib/utils/collection"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 
 const items = Array.from({ length: 41 }, (_, i) => ({ name: `item-${i + 1}`, label: `Item ${i + 1}` }))
-const groupings = [{ value: "parity", label: "Parity", getGroupOrder: (item: (typeof items)[number]) => Number(item.name.split("-")[1]) % 2 }]
+const groupings: CollectionGrouping<(typeof items)[number]>[] = [
+  {
+    value: "parity",
+    label: "Parity",
+    groups: [
+      { key: "0", label: "Even" },
+      { key: "1", label: "Odd" },
+    ],
+    getGroupKey: (item) => String(Number(item.name.split("-")[1]) % 2),
+  },
+]
 
 type BrowserProps = {
   label?: string
@@ -34,12 +44,7 @@ const Browser: FC<BrowserProps> = ({ label = "definitions", availableGroupings =
       <main>
         <CollectionDisplayOptions {...collection} />
         <section aria-label={"Results"}>
-          <CollectionLayout
-            {...collection}
-            getKey={(item) => item.name}
-            renderGridItem={(item) => <div>{item.label}</div>}
-            renderListItem={(item) => <div>{item.label}</div>}
-          />
+          <CollectionLayout {...collection} renderGridItem={(item) => <div>{item.label}</div>} renderListItem={(item) => <div>{item.label}</div>} />
         </section>
         <CollectionPagination {...collection} />
       </main>
@@ -64,11 +69,14 @@ describe("detached collection controls", () => {
     expect(screen.queryByRole("status")).toBeNull()
     expect(screen.queryByLabelText("Sort definitions")).toBeNull()
     expect(results()[0]).toBe("Item 2")
+    expect(screen.getByRole("heading", { name: "Even" })).toBeVisible()
     await user.click(screen.getByRole("button", { name: "3" }))
     expect(results()).toEqual(["Item 41"])
+    expect(screen.getByRole("heading", { name: "Odd" })).toBeVisible()
     await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
     await user.click(await screen.findByRole("switch", { name: "Group by parity" }))
     expect(results()[0]).toBe("Item 1")
+    expect(screen.queryByRole("heading")).toBeNull()
     await user.click(screen.getByRole("combobox", { name: "Sort definitions" }))
     await user.click(await screen.findByRole("option", { name: "Label Z–A" }))
     expect(results()[0]).toBe("Item 41")
@@ -99,21 +107,38 @@ describe("detached collection controls", () => {
   test("selects between multiple grouping choices and ungrouped results", async () => {
     const user = userEvent.setup()
     render(
-      <Browser availableGroupings={[...groupings, { value: "last-first", label: "Last first", getGroupOrder: (item) => (item.name === "item-41" ? 0 : 1) }]} />,
+      <Browser
+        availableGroupings={[
+          ...groupings,
+          {
+            value: "last-first",
+            label: "Last first",
+            groups: [
+              { key: "last", label: "Last item" },
+              { key: "rest", label: "Remaining items" },
+            ],
+            getGroupKey: (item) => (item.name === "item-41" ? "last" : "rest"),
+          },
+        ]}
+      />,
     )
     await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
     await user.click(await screen.findByRole("combobox", { name: "Group by" }))
     await user.click(await screen.findByRole("option", { name: "Last first" }))
     expect(results()[0]).toBe("Item 41")
+    expect(screen.getByRole("heading", { name: "Last item" })).toBeVisible()
+    expect(screen.queryByRole("heading", { name: "Even" })).toBeNull()
     await user.click(screen.getByRole("combobox", { name: "Group by" }))
     await user.click(await screen.findByRole("option", { name: "None" }))
     expect(results()[0]).toBe("Item 1")
+    expect(screen.queryByRole("heading")).toBeNull()
     expect(screen.queryByRole("switch")).toBeNull()
   })
   test("omits grouping controls when no choices are supplied", async () => {
     const user = userEvent.setup()
     render(<Browser availableGroupings={[]} />)
     expect(results()[0]).toBe("Item 1")
+    expect(screen.queryByRole("heading")).toBeNull()
     await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
     expect(screen.queryByRole("switch")).toBeNull()
     expect(screen.queryByRole("combobox", { name: "Group by" })).toBeNull()

@@ -4,7 +4,7 @@ import { FC, useState } from "react"
 import { screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, test, vi } from "vitest"
-import { CollectionLayout } from "../../../src/lib/components/Collection/Collection"
+import { CollectionLayout, CollectionLayoutProps } from "../../../src/lib/components/Collection/Collection"
 import { BaseItem } from "components/BaseItem/BaseItem"
 import { CollectionFilter, CollectionSortControl, CollectionViewControl } from "../../../src/lib/components/Collection/CollectionControls"
 import { FormpipeMantineProvider } from "../../../src/lib/main"
@@ -106,20 +106,30 @@ test("standalone controls accept only their consumed fields", async () => {
   expect(setView).toHaveBeenCalledWith("list")
 })
 
-type ResultsExampleProps = { source?: Item[]; grouped?: boolean }
+type ResultsExampleProps = {
+  source?: Item[]
+  grouped?: boolean
+  view?: "grid" | "list"
+  renderGroupHeader?: CollectionLayoutProps<Item>["renderGroupHeader"]
+}
 
-const ResultsExample: FC<ResultsExampleProps> = ({ source = items, grouped = false }) => {
+const ResultsExample: FC<ResultsExampleProps> = ({ source = items, grouped = false, view = "grid", renderGroupHeader }) => {
   const collection = useCollection({
     label: "items",
     items: source,
     getLabel: (item) => item.label,
     getId: (item) => item.id,
+    defaultView: view,
+    defaultGroupBy: grouped ? "identity" : "none",
+    groupings: [
+      {
+        value: "identity",
+        label: "Identity",
+        groups: items.map((item) => ({ key: item.id, label: `${item.label} group` })),
+        getGroupKey: (item) => item.id,
+      },
+    ],
   })
-  const groups = items.map((item) => ({
-    key: item.id,
-    heading: <h2>{item.label} group</h2>,
-    items: collection.items.filter((visible) => visible.id === item.id),
-  }))
   return (
     <>
       <header>
@@ -128,10 +138,9 @@ const ResultsExample: FC<ResultsExampleProps> = ({ source = items, grouped = fal
       <main>
         <CollectionLayout
           {...collection}
-          getKey={(item) => item.id}
           renderGridItem={(item) => <p>{item.label}</p>}
           renderListItem={(item) => <p>{item.label}</p>}
-          groups={grouped ? groups : undefined}
+          renderGroupHeader={renderGroupHeader}
         />
       </main>
     </>
@@ -205,6 +214,38 @@ describe("collection result feedback", () => {
     render(<ResultsExample />)
     await userEvent.type(screen.getByRole("textbox", { name: "Filter items" }), "   ")
     expect(screen.queryByRole("status")).toBeNull()
+    expect(screen.getByText("Alpha")).toBeVisible()
+    expect(screen.getByText("Beta")).toBeVisible()
+  })
+})
+
+describe("automatic collection group presentation", () => {
+  test.each(["grid", "list"] as const)("renders default headings and each item once in %s view", (view) => {
+    render(<ResultsExample grouped view={view} />)
+    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["Alpha group", "Beta group"])
+    expect(screen.getAllByText("Alpha")).toHaveLength(1)
+    expect(screen.getAllByText("Beta")).toHaveLength(1)
+  })
+
+  test("allows custom headings to use group metadata and counts", () => {
+    render(
+      <ResultsExample
+        grouped
+        renderGroupHeader={(group) => (
+          <h2>
+            {group.label}: {group.items.length} visible / {group.count} matches
+          </h2>
+        )}
+      />,
+    )
+    expect(screen.getByRole("heading", { level: 2, name: "Alpha group: 1 visible / 1 matches" })).toBeVisible()
+    expect(screen.getByRole("heading", { level: 2, name: "Beta group: 1 visible / 1 matches" })).toBeVisible()
+    expect(screen.queryByRole("heading", { level: 3 })).toBeNull()
+  })
+
+  test("allows custom group headers to be omitted", () => {
+    render(<ResultsExample grouped renderGroupHeader={() => null} />)
+    expect(screen.queryByRole("heading")).toBeNull()
     expect(screen.getByText("Alpha")).toBeVisible()
     expect(screen.getByText("Beta")).toBeVisible()
   })
