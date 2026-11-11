@@ -1,16 +1,16 @@
 import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { Chip, Divider, Group, SimpleGrid, Stack, Text, Title } from "@mantine/core"
+import { Divider, Group, Stack, Text, Title } from "@mantine/core"
 import { FC, useState } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
-import { ActionCard } from "../ActionCard/ActionCard"
+import { ActionCard, ActionCardProps } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { CollectionLayout, CollectionPagination } from "./Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "./CollectionControls"
 import { useCollection } from "../../hooks/useCollection"
-import { ActionItemProps, FormpipeMenuItem } from "../../../global/types"
+import { FormpipeMenuItem } from "../../../global/types"
 import { CollectionDensity, CollectionView, namedCollection } from "../../utils/collection"
-import { ListItem } from "components/ListItem/ListItem"
+import { ListItem, ListItemProps } from "components/ListItem/ListItem"
 import { FeatureStatus, FeatureStatusGrid } from "components/FeatureStatus/FeatureStatus"
 import { ItemStat, ItemStatGroup } from "components/ItemStat/ItemStat"
 import { ItemDescription } from "components/ItemDescription/ItemDescription"
@@ -38,9 +38,7 @@ const descriptions = [
   "A download that allows you to do some really cool stuff! Now what happens when this is a really long description that needs to wrap to the next line?",
 ]
 
-const random = Math.floor(Math.random() * descriptions.length)
-
-const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionItemProps = (item: ExampleItem, density: CollectionDensity) => ({
+const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCardProps | ListItemProps = (item: ExampleItem, density: CollectionDensity) => ({
   onClick: () => {
     alert(`${item.label} clicked!`)
   },
