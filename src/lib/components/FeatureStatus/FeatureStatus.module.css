@@ -1,0 +1,28 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-sm)
+}
+
+.icon {
+  &[data-enabled="true"] {
+    color: var(--mantine-color-success);
+  }
+
+  &[data-enabled="false"] {
+    color: var(--mantine-color-dimmed);
+  }
+}
+
+.text {
+  font-size: 13px;
+  &[data-enabled="true"] {
+    font-weight: 500;
+    color: var(--mantine-color-text);
+  }
+
+  &[data-enabled="false"] {
+    font-weight: 400;
+    color: var(--mantine-color-dimmed);
+  }
+}

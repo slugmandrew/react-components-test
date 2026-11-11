@@ -170,7 +170,7 @@ describe("collection result feedback", () => {
     expect(main.getByRole("status")).toHaveTextContent("0 of 2 items")
     expect(main.getByText("There are no items matching that search term.")).toBeVisible()
     expect(main.queryByText("Alpha")).toBeNull()
-    expect(main.queryByRole("heading", { name: "Alpha group" })).toBeNull()
+    expect(main.queryByText("Alpha group", { exact: true })).toBeNull()
     expect(main.queryByText("No items yet.")).toBeNull()
     const clear = main.getByRole("button", { name: "Clear filter" })
     clear.focus()
@@ -179,7 +179,7 @@ describe("collection result feedback", () => {
     expect(main.queryByRole("status")).toBeNull()
     expect(main.getByText("Alpha")).toBeVisible()
     expect(main.getByText("Beta")).toBeVisible()
-    if (grouped) expect(main.getByRole("heading", { name: "Alpha group" })).toBeVisible()
+    if (grouped) expect(main.getByText("Alpha group", { exact: true })).toBeVisible()
   })
 
   test("announces one global count for multiple groups and omits empty group headings", async () => {
@@ -188,11 +188,11 @@ describe("collection result feedback", () => {
     await userEvent.type(input, "a")
     expect(screen.getAllByRole("status")).toHaveLength(1)
     expect(screen.getByRole("status")).toHaveTextContent("2 of 2 items")
-    expect(screen.getAllByRole("heading")).toHaveLength(2)
+    expect(screen.getAllByText(/^(Alpha|Beta) group$/)).toHaveLength(2)
     await userEvent.type(input, "lpha")
     expect(screen.getByRole("status")).toHaveTextContent("1 of 2 items")
-    expect(screen.getAllByRole("heading")).toHaveLength(1)
-    expect(screen.getByRole("heading", { name: "Alpha group" })).toBeVisible()
+    expect(screen.getAllByText(/^(Alpha|Beta) group$/)).toHaveLength(1)
+    expect(screen.getByText("Alpha group", { exact: true })).toBeVisible()
   })
 
   test.each([false, true])("shows the standard empty-source message before and during search (grouped: %s)", async (grouped) => {
@@ -222,7 +222,7 @@ describe("collection result feedback", () => {
 describe("automatic collection group presentation", () => {
   test.each(["grid", "list"] as const)("renders default headings and each item once in %s view", (view) => {
     render(<ResultsExample grouped view={view} />)
-    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual(["Alpha group", "Beta group"])
+    expect(screen.getAllByText(/^(Alpha|Beta) group$/).map((heading) => heading.textContent)).toEqual(["Alpha group", "Beta group"])
     expect(screen.getAllByText("Alpha")).toHaveLength(1)
     expect(screen.getAllByText("Beta")).toHaveLength(1)
   })

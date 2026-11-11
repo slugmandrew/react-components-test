@@ -1,5 +1,6 @@
 .root {
   composes: animate from "../../../global/animation.module.css";
+
   text-align: start;
   width: 100%;
   height: auto;
@@ -17,8 +18,9 @@
   }
 
   &[data-type="card"] {
-    box-shadow: var(--mantine-shadow-xs);
-    border-radius: var(--mantine-radius-sm);
+    box-shadow: none;
+    border-radius: var(--mantine-radius-lg);
+    border: 1px solid var(--border-color);
 
     &:hover:not([data-disabled]) {
       box-shadow: var(--mantine-shadow-sm);
@@ -33,6 +35,7 @@
 
   &[data-modified] {
     border-left-color: var(--accent-color);
+    border-left-width: 2px;
   }
 
   &[data-active] {
@@ -43,5 +46,20 @@
     cursor: not-allowed;
     background-color: var(--disabled-bg-color);
     color: var(--disabled-color);
+  }
+}
+
+.primaryAction {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--mantine-primary-color-filled);
+    outline-offset: -2px;
+    border-radius: inherit;
   }
 }

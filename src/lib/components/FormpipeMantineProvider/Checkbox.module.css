@@ -23,7 +23,7 @@
 }
 
 .error {
-  color: var(--error-color) !important;
+  color: var(--mantine-color-error) !important;
 }
 
 .indicator {

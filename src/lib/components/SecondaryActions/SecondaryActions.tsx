@@ -38,8 +38,8 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
           </Menu.Dropdown>
         </Menu>
       ) : (
-        items.map((item, index) => (
-          <ActionIcon key={index} icon={item.icon} aria-label={item.label} tooltip={item.label} variant={"subtle"} size={"md"} onClick={item.onClick} />
+        items.map(({ color, icon, label, onClick }, index) => (
+          <ActionIcon key={index} icon={icon} aria-label={label} tooltip={label} variant={"subtle"} size={"md"} onClick={onClick} />
         ))
       )}
     </Group>

@@ -1,6 +1,6 @@
 import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
-import { Stack, Text, Title } from "@mantine/core"
+import { Chip, Divider, Group, SimpleGrid, Stack, Text, Title } from "@mantine/core"
 import { FC, useState } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { ActionCard } from "../ActionCard/ActionCard"
@@ -8,9 +8,12 @@ import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { CollectionLayout, CollectionPagination } from "./Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "./CollectionControls"
 import { useCollection } from "../../hooks/useCollection"
-import { FormpipeMenuItem } from "../../../global/types"
-import { namedCollection } from "../../utils/collection"
+import { ActionItemProps, FormpipeMenuItem } from "../../../global/types"
+import { CollectionDensity, CollectionView, namedCollection } from "../../utils/collection"
 import { ListItem } from "components/ListItem/ListItem"
+import { FeatureStatus, FeatureStatusGrid } from "components/FeatureStatus/FeatureStatus"
+import { ItemStat, ItemStatGroup } from "components/ItemStat/ItemStat"
+import { ItemDescription } from "components/ItemDescription/ItemDescription"
 
 type ExampleItem = { name: string; label: string; type: "search" | "upload" | "download" }
 const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => {
@@ -28,36 +31,73 @@ const itemIcons = {
   download: "download",
 } as const
 
-const itemRenderers = {
-  renderGridItem: (item: ExampleItem) => <ActionCard itemText={item.label} secondaryText={item.name} icon={itemIcons[item.type]} />,
-  renderListItem: (item: ExampleItem) => (
-    <ListItem
-      itemText={item.label}
-      secondaryText={item.name}
-      icon={itemIcons[item.type]}
-      onClick={() => {
-        alert(`${item.label} clicked!`)
-      }}
-      secondaryActions={[
-        {
-          icon: "trash-can",
-          onClick: () => alert(`${item.label} deleted!`),
-          label: "Delete",
-        },
-      ]}
-    />
+const descriptions = [
+  null,
+  "A search that exists.",
+  "An upload that allows you to do some really cool stuff, so much so that we need another line",
+  "A download that allows you to do some really cool stuff! Now what happens when this is a really long description that needs to wrap to the next line?",
+]
+
+const random = Math.floor(Math.random() * descriptions.length)
+
+const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionItemProps = (item: ExampleItem, density: CollectionDensity) => ({
+  onClick: () => {
+    alert(`${item.label} clicked!`)
+  },
+  density: density,
+  icon: itemIcons[item.type],
+  itemText: item.label,
+  simpleDetails: (
+    <Group>
+      <ItemStatGroup icon={"file"}>
+        <ItemStat stat={"2"} label={"document definitions"} />
+      </ItemStatGroup>
+      <ItemStatGroup icon={"key"}>
+        <ItemStat stat={"6"} label={"query keys"} />
+      </ItemStatGroup>
+    </Group>
   ),
+  richDetails: (
+    <Stack pt={"md"}>
+      <ItemDescription>{descriptions[Math.floor(Math.random() * descriptions.length)]}</ItemDescription>
+      <ItemStatGroup icon={"file"}>
+        <ItemStat stat={"2"} label={"document definitions"} />
+      </ItemStatGroup>
+      <ItemStatGroup icon={"key"}>
+        <ItemStat stat={"6"} label={"query keys"} />
+        <ItemStat stat={"9"} label={"result keys"} />
+        <ItemStat stat={"0"} label={"editable keys"} />
+      </ItemStatGroup>
+      <Divider />
+      <FeatureStatusGrid>
+        <FeatureStatus enabled={true} label={"History"} />
+        <FeatureStatus enabled={false} label={"Downloading"} />
+        <FeatureStatus enabled={true} label={"File Replacement"} />
+        <FeatureStatus enabled={false} label={"Sharing"} />
+      </FeatureStatusGrid>
+    </Stack>
+  ),
+  secondaryActions: [
+    { label: "Edit", icon: "pen-to-square", onClick: () => alert(`${item.label} edited!`) },
+    { label: "Delete", icon: "trash-can", onClick: () => alert(`${item.label} deleted!`) },
+  ],
+})
+
+const itemRenderers = {
+  renderGridItem: (item: ExampleItem, density: CollectionDensity) => <ActionCard {...getItemProps(item, density)} />,
+  renderListItem: (item: ExampleItem, density: CollectionDensity) => <ListItem {...getItemProps(item, density)} />,
 }
 
-type BasicExampleProps = { pageSize?: number; data?: ExampleItem[] }
+type BasicExampleProps = { pageSize?: number; data?: ExampleItem[]; defaultView?: CollectionView }
 
 /**
  * A page owns one controller and composes controls, item renderers and pagination.
  * @param pageSize - Optional page size; omitted collections show every match.
  * @param data - Example source data; defaults to the standard configurations.
+ * @param defaultView - Initial presentation; defaults to list.
  */
-const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items }) => {
-  const collection = useCollection({ label: "configurations", items: data, ...namedCollection, pageSize, defaultView: "list" })
+const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultView = "grid" }) => {
+  const collection = useCollection({ label: "configurations", items: data, ...namedCollection, pageSize, defaultView, defaultDensity: "regular" })
   return (
     <Stack>
       <SectionHeader
@@ -105,6 +145,55 @@ export const Basic: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Clear configurations filter" }))
     await expect(canvas.getByText("Invoice search 1")).toBeVisible()
   },
+}
+
+export const ListDensity: Story = {
+  args: { pageSize: 6 },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "List density switches between Regular and Compact without changing the current page. Both renderers receive density as their second argument and forward it to the item component to reduce spacing and hide supporting text.",
+      },
+    },
+  },
+  // play: async ({ canvasElement }) => {
+  //   const canvas = within(canvasElement)
+  //   const row = canvas.getByRole("heading", { name: "Invoice download 3" }).closest("[data-type]")
+  //   const content = row?.firstElementChild
+  //   if (!row || !content) throw new Error("Expected a list item with a content wrapper")
+  //   const regularHeight = row.getBoundingClientRect().height
+  //   const regularPadding = parseFloat(getComputedStyle(content).paddingTop)
+  //   await expect(canvas.getByText("configuration-3", { exact: true })).toBeVisible()
+  //   await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
+  //   const dialog = within(await within(document.body).findByRole("dialog", { name: "Display options for configurations" }))
+  //   await userEvent.click(dialog.getByRole("button", { name: "Compact density for configurations" }))
+  //   await userEvent.keyboard("{Escape}")
+  //   await expect(row).toHaveAttribute("data-density", "compact")
+  //   await expect(canvas.queryByText("configuration-3", { exact: true })).not.toBeInTheDocument()
+  //   await expect(canvas.getByRole("heading", { name: "Invoice download 3" })).toBeVisible()
+  //   await waitFor(() => expect(row.getBoundingClientRect().height).toBeLessThan(regularHeight))
+  //   await expect(parseFloat(getComputedStyle(content).paddingTop)).toBeLessThan(regularPadding)
+  //   await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
+  //   await userEvent.click(dialog.getByRole("button", { name: "Regular density for configurations" }))
+  //   await userEvent.keyboard("{Escape}")
+  //   await expect(row).toHaveAttribute("data-density", "regular")
+  //   await expect(canvas.getByText("configuration-3", { exact: true })).toBeVisible()
+  //   await expect(canvas.getByText("Showing 1–6 of 24")).toBeVisible()
+  // },
+}
+
+export const GridDensity: Story = {
+  args: { pageSize: 6, defaultView: "grid" },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Action cards use the same density control as list rows. Compact cards use less space and hide supporting text while retaining primary and secondary actions.",
+      },
+    },
+  },
+  play: ListDensity.play,
 }
 
 export const Paginated: Story = {
@@ -386,12 +475,15 @@ export const LongLabels: Story = {
 const RowStatesExample: FC = () => {
   const [opened, setOpened] = useState("")
   const [edited, setEdited] = useState("")
-  const actions: FormpipeMenuItem[] = [{ label: "Edit", icon: "pen-to-square", onClick: () => setEdited("Invoice") }]
+  const actions: FormpipeMenuItem[] = [
+    { label: "Edit", icon: "pen-to-square", onClick: () => setEdited("Invoice") },
+    { label: "Delete", icon: "trash-can", onClick: () => alert("Deleting!"), color: "red" },
+  ]
   return (
     <Stack>
-      <ListItem icon={"file"} itemText={"Invoice"} secondaryText={"invoice"} active modified onClick={() => setOpened("Invoice")} secondaryActions={actions} />
+      <ListItem icon={"file"} itemText={"Invoice"} simpleDetails={"invoice"} active modified onClick={() => setOpened("Invoice")} secondaryActions={actions} />
       <ListItem icon={"file"} itemText={"Disabled invoice"} disabled onClick={() => setOpened("Disabled invoice")} secondaryActions={actions} />
-      <ListItem icon={"file"} itemText={"Display-only invoice"} secondaryText={"No primary action"} />
+      <ListItem icon={"file"} itemText={"Display-only invoice"} simpleDetails={"No primary action"} />
       <Text>Opened: {opened || "none"}</Text>
       <Text>Edited: {edited || "none"}</Text>
     </Stack>

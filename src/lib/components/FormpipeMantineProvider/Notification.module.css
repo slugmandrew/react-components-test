@@ -4,11 +4,11 @@
   }
 
   &[data-variant="success"] {
-    --icon-color: var(--success-color);
+    --icon-color: var(--mantine-color-success);
   }
 
   &[data-variant="error"] {
-    --icon-color: var(--error-color);
+    --icon-color: var(--mantine-color-error);
   }
 }
 

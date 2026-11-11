@@ -1,7 +1,8 @@
-import { Box, Group, Pagination, Stack, Text, Title } from "@mantine/core"
+import { Box, Group, Pagination, Stack, Text } from "@mantine/core"
 import { Button } from "../Button/Button"
 import { MessageBox } from "../MessageBox/MessageBox"
 import { CollectionController, CollectionGroup } from "../../hooks/useCollection"
+import { CollectionDensity } from "../../utils/collection"
 import { FC, Fragment, Key, ReactElement, ReactNode } from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
 import { RowGrid } from "../RowGrid/RowGrid"
@@ -13,8 +14,9 @@ export type CollectionPaginationProps = Pick<CollectionController<unknown>, "pag
 
 export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "view" | "label" | "query" | "setQuery" | "count" | "total"> & {
   getKey: (item: T) => Key
-  renderGridItem: (item: T) => ReactNode
-  renderListItem: (item: T) => ReactNode
+  renderGridItem: (item: T, density: CollectionDensity) => ReactNode
+  renderListItem: (item: T, density: CollectionDensity) => ReactNode
+  density?: CollectionDensity
   groups?: CollectionGroup<T>[]
   renderGroupHeader?: (group: CollectionGroup<T>) => ReactNode
 }
@@ -30,17 +32,19 @@ export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "
  * filter matches instead shows the clear-filter message. Creation actions belong outside the layout.
  * @param items - Visible items after filtering, ordering and pagination.
  * @param view - The controller's single effective grid/list view.
+ * @param density - Item density passed to both renderers; defaults to regular.
  * @param label - Plural collection label used in result feedback.
  * @param query - Current filter text.
  * @param setQuery - Updates the query; the no-results action clears it.
  * @param count - Total matching items across all pages and groups.
  * @param total - Source item count before filtering.
  * @param getKey - Stable, unique item key, supplied by the controller from getId unless overridden.
- * @param renderGridItem - Renders one grid item; only called in grid view.
- * @param renderListItem - Renders one list item; only called in list view.
+ * @param renderGridItem - Renders one grid item with the current density; only called in grid view.
+ * @param renderListItem - Renders one list item with the current density; only called in list view.
+ * Forward density to ActionCard or ListItem with density={density}. Existing one-argument renderers remain supported.
  * Render callbacks can supply different content, props and actions for each presentation.
  * @param groups - Current-page groups derived by useCollection. Omit for the flat collection.
- * Each group renders its label as a level-three heading by default. Empty groups are omitted.
+ * Each group renders its label using SectionHeading by default. Empty groups are omitted.
  * Use one layout for all groups so global feedback is shown exactly once.
  * @param renderGroupHeader - Optional replacement for a group heading. Receives its key, label,
  * current-page items and matching count across all pages.
@@ -48,6 +52,7 @@ export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "
 export const CollectionLayout = <T,>({
   items,
   view,
+  density = "regular",
   label,
   query,
   setQuery,
@@ -59,9 +64,10 @@ export const CollectionLayout = <T,>({
   groups,
   renderGroupHeader,
 }: CollectionLayoutProps<T>): ReactElement => {
-  const renderItem = view === "grid" ? renderGridItem : renderListItem
   const renderItems = (visibleItems: T[]) => {
-    const content = visibleItems.map((item) => <Fragment key={getKey(item)}>{renderItem(item)}</Fragment>)
+    const content = visibleItems.map((item) => (
+      <Fragment key={getKey(item)}>{view === "grid" ? renderGridItem(item, density) : renderListItem(item, density)}</Fragment>
+    ))
     return view === "grid" ? <CardGrid>{content}</CardGrid> : <RowGrid>{content}</RowGrid>
   }
   return (

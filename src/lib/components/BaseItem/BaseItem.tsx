@@ -1,4 +1,4 @@
-import { AriaAttributes, forwardRef, ReactNode, useId } from "react"
+import { AriaAttributes, forwardRef, ReactNode } from "react"
 import { BoxProps, Card } from "@mantine/core"
 import baseClasses from "./BaseItem.module.css"
 import { mergeClassMaps } from "../../utils/css"

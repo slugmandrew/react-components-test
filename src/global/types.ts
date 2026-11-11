@@ -2,6 +2,7 @@ import { icons } from "./icons"
 import { Dispatch, ReactNode, SetStateAction } from "react"
 import { IconProps } from "../lib/components/Icon/Icon"
 import { BaseItemProps } from "components/BaseItem/BaseItem"
+import { CollectionDensity } from "../lib/utils/collection"
 
 /**
  * General-purpose types that serve as a custom API for all Lasernet components.
@@ -130,7 +131,6 @@ export type SideDrawerSection = {
 export type SideDrawerLocation = "top" | "left" | "right"
 
 export type CommonCardProps = {
-  secondaryText?: string
   tooltip?: string
   onClick?: () => void
   secondaryActions?: FormpipeMenuItem[]
@@ -147,6 +147,7 @@ export type CommonCardProps = {
 export type ActionItemProps = CommonCardProps & {
   itemText: string
   icon: FormpipeIcon
+  density?: CollectionDensity
 }
 
 /**
@@ -157,6 +158,7 @@ export type FormpipeMenuItem = {
   icon: FormpipeIcon | IconProps[]
   label: string
   onClick: () => void
+  color?: FormpipeColor
 }
 
 export type StateSetter<T> = Dispatch<SetStateAction<T>>

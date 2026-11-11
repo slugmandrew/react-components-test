@@ -1,3 +1,4 @@
+export type CollectionDensity = "compact" | "regular"
 export type CollectionView = "grid" | "list"
 export type CollectionSort = "asc" | "desc"
 export type CollectionAccessors<T> = {

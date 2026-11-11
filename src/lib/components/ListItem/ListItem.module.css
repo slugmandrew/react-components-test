@@ -15,6 +15,7 @@
 
   &[data-modified] {
     border-left-color: var(--accent-color);
+    border-left-width: 2px;
   }
 
   &[data-active] {
@@ -24,9 +25,37 @@
   border-bottom: 1px solid var(--border-color);
 }
 
-.internalWrapper {
-  padding: var(--mantine-spacing-md);
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: 36px;
+  width: 36px;
+  padding: 6px;
+  background: light-dark(var(--mantine-color-petroleum-1), var(--mantine-color-petroleum-9));
+  border-radius: var(--mantine-radius-md);
 
+  &[data-density="compact"] {
+    padding: 4px;
+    height: 30px;
+    width: 30px;
+  }
+}
+
+.internalWrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) 1fr auto;
+
+
+  &[data-density="regular"] {
+    padding: var(--mantine-spacing-md);
+  }
+
+  &[data-density="compact"] {
+    padding: var(--mantine-spacing-sm);
+  }
 }
 
 /*
@@ -34,6 +63,7 @@
   https://blog.logrocket.com/ways-truncate-text-css/#webkit-line-clamp-multi-line-text-truncation
 */
 .title {
+  font-size: var(--mantine-h5-font-size);
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -49,11 +79,16 @@
   -webkit-line-clamp: 1;
 }
 
+/* Keep secondary actions above the invisible button layer. */
+.secondaryActions {
+  position: relative;
+  z-index: 2;
+}
 
 /* Opacity preserves the actions' space and keeps them reachable by keyboard. */
 @media (hover: hover) and (pointer: fine) {
   .secondaryActions:not([data-mobile]) {
-    opacity: 0;
+    opacity: 0.5;
     pointer-events: none;
     transition: opacity 125ms ease;
   }

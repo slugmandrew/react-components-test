@@ -1,0 +1,14 @@
+.itemDescription {
+  font-size: 13px;
+  color: var(--mantine-color-dimmed);
+
+  /* Reserve space for two lines here */
+  line-height: 1.5;
+  min-height: 3em;
+
+  /* Clamp to two lines */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

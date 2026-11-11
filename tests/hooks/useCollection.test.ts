@@ -300,3 +300,23 @@ describe("derived collection groups", () => {
     ).toThrow("Collection group keys must be unique within a grouping.")
   })
 })
+
+test("density defaults to regular and changes without resetting browsing state", () => {
+  const { result, rerender, unmount } = renderHook((props) => useCollection(props), { initialProps: options })
+  expect(result.current.density).toBe("regular")
+  act(() => {
+    result.current.setQuery("item")
+    result.current.setSort("desc")
+    result.current.setPage(2)
+    result.current.setDensity("compact")
+  })
+  expect(result.current).toMatchObject({ density: "compact", query: "item", sort: "desc", groupBy: "group", page: 2 })
+  act(() => result.current.setView("grid"))
+  rerender({ ...options, defaultDensity: "regular" })
+  expect(result.current).toMatchObject({ density: "compact", view: "grid", page: 2 })
+  act(() => result.current.setDensity("regular"))
+  expect(result.current).toMatchObject({ density: "regular", page: 2 })
+  unmount()
+  const next = renderHook(() => useCollection({ ...options, defaultDensity: "compact" }))
+  expect(next.result.current.density).toBe("compact")
+})

@@ -16,7 +16,7 @@ const meta = {
       control: "text",
       description: "The main title text",
     },
-    secondaryText: {
+    simpleDetails: {
       control: "text",
       description: "The secondary text, shows under the title",
     },
@@ -56,8 +56,8 @@ const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) 
     expect(title.right).toBeLessThan(bounds.right)
     expect(title.bottom).toBeLessThan(bounds.bottom)
 
-    if (args.secondaryText) {
-      const secondary = canvas.getByText(args.secondaryText).getBoundingClientRect()
+    if (typeof args.simpleDetails === "string") {
+      const secondary = canvas.getByText(args.simpleDetails).getBoundingClientRect()
       expect(secondary.top).toBeGreaterThanOrEqual(title.bottom)
       expect(secondary.bottom).toBeLessThan(bounds.bottom)
       expect(secondary.right).toBeLessThan(bounds.right)
@@ -68,7 +68,7 @@ const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) 
       const actions = action.closest("[data-card-actions]")
       if (!actions) throw new Error("ListItem must render its secondary action container")
       const actionBounds = actions.getBoundingClientRect()
-      const textBottom = args.secondaryText ? canvas.getByText(args.secondaryText).getBoundingClientRect().bottom : title.bottom
+      const textBottom = typeof args.simpleDetails === "string" ? canvas.getByText(args.simpleDetails).getBoundingClientRect().bottom : title.bottom
       expect(actionBounds.left >= title.right || actionBounds.top >= textBottom).toBe(true)
       expect(actionBounds.right).toBeLessThan(bounds.right)
       expect(actionBounds.top).toBeGreaterThan(bounds.top)
@@ -80,7 +80,7 @@ const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) 
 export const Default: Story = {
   args: {
     itemText: "List Item",
-    secondaryText: "This is some additional text",
+    simpleDetails: "This is some additional text",
     icon: "magnifying-glass",
     onClick: fn(),
     secondaryActions: [
@@ -96,7 +96,7 @@ export const UploadCard: Story = {
   args: {
     ...Default.args,
     itemText: "Standard Document Upload",
-    secondaryText: "standard-document-upload",
+    simpleDetails: "standard-document-upload",
     icon: "upload",
   },
   decorators: [
@@ -118,7 +118,7 @@ export const WithoutSecondaryText: Story = {
   args: {
     ...Default.args,
     itemText: "No Secondary Text",
-    secondaryText: undefined,
+    simpleDetails: undefined,
   },
   play: checkLayout,
 }
@@ -144,7 +144,7 @@ export const WithLongText: Story = {
   args: {
     ...Default.args,
     itemText: "This is a very long title that should be truncated with an ellipsis if it exceeds the width of the card",
-    secondaryText: "This is some additional information that is also quite long and should be truncated with an ellipsis if it exceeds the width of the card",
+    simpleDetails: "This is some additional information that is also quite long and should be truncated with an ellipsis if it exceeds the width of the card",
   },
 }
 

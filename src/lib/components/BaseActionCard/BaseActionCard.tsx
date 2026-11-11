@@ -2,12 +2,14 @@ import { forwardRef, ReactNode } from "react"
 import classes from "./BaseActionCard.module.css"
 import { BaseItem } from "components/BaseItem/BaseItem"
 import { Group, Stack } from "@mantine/core"
-import { ActionItemProps, CommonCardProps } from "../../../global/types"
+import { CommonCardProps } from "../../../global/types"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
+import { CollectionDensity } from "../../utils/collection"
 
 export type BaseActionCardProps = CommonCardProps & {
   topSection: ReactNode
   bottomSection?: ReactNode
+  density?: CollectionDensity
 }
 
 /**
@@ -18,6 +20,7 @@ export type BaseActionCardProps = CommonCardProps & {
  *
  * @param topSection - Main card content, typically a heading and decorative icon.
  * @param bottomSection - Optional supporting content in the footer beside secondary actions.
+ * @param density - Regular by default. Compact reduces minimum height and padding while allowing content and actions to fit.
  *
  * @example
  * <BaseActionCard
@@ -31,16 +34,26 @@ export type BaseActionCardProps = CommonCardProps & {
  * @see StatCard
  * @see CardGrid
  */
-export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(({ topSection, bottomSection, secondaryActions, ...rest }, ref) => {
-  return (
-    <BaseItem type={"card"} ref={ref} classes={classes} {...rest}>
-      <Stack className={classes.wrapper} gap={"xs"}>
-        <div className={classes.topSection}>{topSection}</div>
-        <Group justify={"space-between"}>
-          <div className={classes.bottomSection}>{bottomSection}</div>
-          {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
-        </Group>
-      </Stack>
-    </BaseItem>
-  )
-})
+export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(
+  ({ topSection, bottomSection, secondaryActions, density = "regular", ...rest }, ref) => {
+    return (
+      <BaseItem type={"card"} ref={ref} classes={classes} data-density={density} {...rest}>
+        <Stack className={classes.wrapper} gap={"xs"}>
+          <div className={classes.topSection}>{topSection}</div>
+
+          {density === "regular" ? (
+            <>
+              <div className={classes.bottomSection}>{bottomSection}</div>
+              {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
+            </>
+          ) : (
+            <Group mt={"xs"}>
+              <div className={classes.bottomSection}>{bottomSection}</div>
+              {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
+            </Group>
+          )}
+        </Stack>
+      </BaseItem>
+    )
+  },
+)

@@ -4,7 +4,7 @@ import { Icon } from "../Icon/Icon"
 import { Box, ButtonGroup, Select, Popover, Stack, Switch, Text, TextInput, TextInputProps } from "@mantine/core"
 import { CollectionController, CollectionGrouping } from "../../hooks/useCollection"
 import { FC, ReactNode, useRef } from "react"
-import { CollectionView } from "../../utils/collection"
+import { CollectionDensity, CollectionView } from "../../utils/collection"
 
 export type CollectionFilterProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery"> & {
   variant?: TextInputProps["variant"]
@@ -13,9 +13,10 @@ export type CollectionSortControlProps = Pick<CollectionController<unknown>, "la
   sortLabel?: string
 }
 export type CollectionViewControlProps = Pick<CollectionController<unknown>, "label" | "view" | "setView">
+export type CollectionDensityControlProps = Pick<CollectionController<unknown>, "label" | "density" | "setDensity">
 export type CollectionDisplayOptionsProps = Pick<
   CollectionController<unknown>,
-  "label" | "sort" | "setSort" | "view" | "setView" | "groupBy" | "setGroupBy"
+  "label" | "sort" | "setSort" | "view" | "setView" | "density" | "setDensity" | "groupBy" | "setGroupBy"
 > & {
   groupings: Pick<CollectionGrouping<unknown>, "value" | "label">[]
   views?: boolean
@@ -118,6 +119,50 @@ export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, v
 }
 
 /**
+ * Switches item density without resetting pagination. The selected button is disabled;
+ * focus moves to the containing group after activation, matching the view control.
+ * @param label - Plural collection label used for accessible names.
+ * @param density - Current effective item density.
+ * @param setDensity - Updates density for both grid and list renderers.
+ */
+export const CollectionDensityControl: FC<CollectionDensityControlProps> = ({ label, density, setDensity }) => {
+  const groupRef = useRef<HTMLDivElement>(null)
+  const changeDensity = (nextDensity: CollectionDensity) => {
+    setDensity(nextDensity)
+    groupRef.current?.focus()
+  }
+  return (
+    <Box ref={groupRef} tabIndex={-1}>
+      <Text size={"md"} fw={700} mb={4}>
+        Density
+      </Text>
+      <ButtonGroup aria-label={`${label} density`}>
+        <Button
+          size={"sm"}
+          fullWidth
+          variant={"outline"}
+          disabled={density === "regular"}
+          aria-label={`Regular density for ${label}`}
+          aria-pressed={density === "regular"}
+          onClick={() => changeDensity("regular")}>
+          Regular
+        </Button>
+        <Button
+          size={"sm"}
+          fullWidth
+          variant={"outline"}
+          disabled={density === "compact"}
+          aria-label={`Compact density for ${label}`}
+          aria-pressed={density === "compact"}
+          onClick={() => changeDensity("compact")}>
+          Compact
+        </Button>
+      </ButtonGroup>
+    </Box>
+  )
+}
+
+/**
  * Opens a focus-trapped display-options popover and returns focus to its trigger on close.
  * Presentation state stays in the shared controller. A single grouping becomes a switch;
  * multiple groupings become a selector, and no grouping control appears when none are declared.
@@ -126,6 +171,8 @@ export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, v
  * @param setSort - Updates the sort direction.
  * @param view - Current effective grid/list view.
  * @param setView - Updates the view.
+ * @param density - Current item density, shared by grid and list views. Available even when the view switcher is hidden.
+ * @param setDensity - Updates item density without resetting the current page.
  * @param groupBy - Current grouping value, or "none".
  * @param groupings - Available grouping values and labels; definitions and membership stay in the controller.
  * @param setGroupBy - Selects a grouping value, or "none" to disable selectable grouping.
@@ -140,6 +187,8 @@ export const CollectionDisplayOptions: FC<CollectionDisplayOptionsProps> = ({
   setSort,
   view,
   setView,
+  density,
+  setDensity,
   groupBy,
   groupings,
   setGroupBy,
@@ -152,9 +201,7 @@ export const CollectionDisplayOptions: FC<CollectionDisplayOptionsProps> = ({
   return (
     <Popover position={"bottom-end"} shadow={"md"} width={240} trapFocus returnFocus>
       <Popover.Target>
-        <Button leftIcon={"sliders"} variant={"subtle"} size={"md"} aria-label={`Display options for ${label}`}>
-          Display options
-        </Button>
+        <ActionIcon icon={"sliders"} variant={"subtle"} size={"lg"} aria-label={`Display options for ${label}`} tooltip={"Display options"} />
       </Popover.Target>
       <Popover.Dropdown aria-label={`Display options for ${label}`}>
         <Stack gap={"md"}>
@@ -163,6 +210,7 @@ export const CollectionDisplayOptions: FC<CollectionDisplayOptionsProps> = ({
           </Text>
           {sortControl ?? <CollectionSortControl label={label} sort={sort} setSort={setSort} sortLabel={sortLabel} />}
           {views && <CollectionViewControl label={label} view={view} setView={setView} />}
+          <CollectionDensityControl label={label} density={density} setDensity={setDensity} />
           {grouping ? (
             <Switch
               label={`Group by ${grouping.label.toLowerCase()}`}

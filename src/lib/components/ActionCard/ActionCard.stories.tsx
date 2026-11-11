@@ -31,7 +31,12 @@ const meta = {
         category: "Primary Action",
       },
     },
-    secondaryText: {
+    density: {
+      control: "inline-radio",
+      options: ["regular", "compact"],
+      description: "Compact reduces card spacing and shows simple details while retaining actions",
+    },
+    richDetails: {
       control: "text",
       description: "The secondary text, shares the bottom row with actions",
       table: {
@@ -69,7 +74,7 @@ export const RegularCard: Story = {
   args: {
     itemText: "Invoice Search",
     icon: "arrow-right",
-    secondaryText: "More Info",
+    richDetails: "More Info",
     onClick: fn(),
     secondaryActions: [
       { icon: "pen-to-square", label: "Edit", onClick: fn() },
@@ -88,6 +93,14 @@ export const RegularCard: Story = {
     await expect(args.secondaryActions?.[0].onClick).toHaveBeenCalledOnce()
     await expect(args.onClick).toHaveBeenCalledOnce()
   },
+}
+
+export const CompactCard: Story = {
+  args: {
+    ...RegularCard.args,
+    density: "compact",
+  },
+  play: RegularCard.play,
 }
 
 // a card that is modified will have a purple glow around it
@@ -187,7 +200,7 @@ export const TruncatedText: Story = {
 export const LongSecondaryText: Story = {
   args: {
     ...TruncatedText.args,
-    secondaryText: "You can click this card to perform a search, or click the icon to edit the search",
+    richDetails: "You can click this card to perform a search, or click the icon to edit the search",
   },
 }
 
@@ -346,8 +359,8 @@ export const SecondaryActions: Story = {
     const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
     expect(lastButton.width).toBe(28)
     expect(Math.abs(primaryIcon.right - lastButton.right)).toBeLessThan(1)
-    if (!args.secondaryText) throw new Error("This story requires secondary text")
-    const textBounds = canvas.getByText(args.secondaryText).getBoundingClientRect()
+    if (typeof args.richDetails !== "string") throw new Error("This story requires secondary text")
+    const textBounds = canvas.getByText(args.richDetails).getBoundingClientRect()
     expect(textBounds.right).toBeLessThanOrEqual(actionBounds.left)
 
     primary.focus()

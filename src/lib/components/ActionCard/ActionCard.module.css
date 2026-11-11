@@ -4,7 +4,7 @@
 */
 
 .root {
-
+  composes: animate from "../../../global/animation.module.css";
 }
 
 .title {
@@ -13,8 +13,33 @@
 
   overflow: hidden;
   display: -webkit-box;
+  font-size: var(--mantine-h4-font-size);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+
+  &[data-density="compact"] {
+    -webkit-line-clamp: 1;
+    font-size: var(--mantine-h5-font-size);
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  height: 36px;
+  width: 36px;
+  padding: 6px;
+  background: light-dark(var(--mantine-color-petroleum-1), var(--mantine-color-petroleum-9));
+  border-radius: var(--mantine-radius-md);
+
+  &[data-density="compact"] {
+    padding: 4px;
+    height: 30px;
+    width: 30px;
+  }
 }
 
 .secondaryText {
@@ -22,6 +47,12 @@
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
+}
+
+/* Keep secondary actions above the invisible button layer. */
+.secondaryActions {
+  position: relative;
+  z-index: 2;
 }
 
 /* Opacity preserves the actions' space and keeps them reachable by keyboard. */
@@ -34,7 +65,7 @@
 
   .root:hover .secondaryActions,
   .root:focus-within .secondaryActions {
-    opacity: 1;
+    opacity: 0.5;
     pointer-events: auto;
   }
 }

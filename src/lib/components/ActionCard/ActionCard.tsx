@@ -1,13 +1,15 @@
-import React, { FC, useId } from "react"
-import { Group, Text, Tooltip, Title } from "@mantine/core"
+import { FC, ReactNode, useId } from "react"
+import { Box, Group, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { ActionItemProps } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
-import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 
-export type ActionCardProps = ActionItemProps
+export type ActionCardProps = ActionItemProps & {
+  simpleDetails?: ReactNode
+  richDetails?: ReactNode
+}
 
 /**
  * ActionCard component with a primary action and list of secondary actions.
@@ -18,35 +20,38 @@ export type ActionCardProps = ActionItemProps
  * @param text - Primary heading and accessible card label.
  * @param icon - Optional decorative icon displayed at the top right.
  * @param tooltip - Tooltip for the decorative icon; only applies when icon is provided.
- * @param secondaryText - Optional supporting text shown beside the secondary actions.
+ * @param secondaryText - Optional supporting text shown beside the secondary actions in regular density.
+ * @param density - Regular by default. Compact hides supporting text and reduces card height and padding; actions remain available.
  */
-export const ActionCard: FC<ActionCardProps> = ({ itemText, icon, tooltip, secondaryText, ...rest }) => {
+export const ActionCard: FC<ActionCardProps> = ({ itemText, icon, tooltip, simpleDetails, richDetails, density = "regular", ...rest }) => {
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
   const labelId = `action-label-${kebabCase(itemText)}-${autoId}`
 
   return (
     <BaseActionCard
+      density={density}
       data-testid={`ActionCard-${itemText}`}
       aria-labelledby={labelId}
       {...rest}
       topSection={
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-          <Title order={3} component={"span"} className={classes.title} id={labelId}>
-            {itemText}
-          </Title>
-          {icon && (
-            <Tooltip label={tooltip} disabled={!tooltip}>
-              <Icon name={icon} />
-            </Tooltip>
-          )}
+          <Group justify={"space-between"} align={"center"} wrap={"nowrap"}>
+            {icon && (
+              <Tooltip label={tooltip} disabled={!tooltip}>
+                <Box className={classes.iconWrapper} mod={{ density }}>
+                  <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
+                </Box>
+              </Tooltip>
+            )}
+            <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }}>
+              {itemText}
+            </Title>
+          </Group>
+          <Icon name={"arrow-right"} size={"md"} />
         </Group>
       }
-      bottomSection={
-        <Group justify={"space-between"} data-testid={`ActionCard-${itemText}-Secondary-Section`} wrap={"nowrap"}>
-          <Text className={classes.secondaryText}>{secondaryText}</Text>
-        </Group>
-      }
+      bottomSection={density === "regular" ? richDetails : simpleDetails}
     />
   )
 }

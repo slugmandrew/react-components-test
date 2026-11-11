@@ -93,8 +93,10 @@ export {
   CollectionFilter,
   CollectionSortControl,
   CollectionViewControl,
+  CollectionDensityControl,
   CollectionDisplayOptions,
   type CollectionViewControlProps,
+  type CollectionDensityControlProps,
   type CollectionFilterProps,
   type CollectionSortControlProps,
   type CollectionDisplayOptionsProps,
@@ -115,6 +117,7 @@ export {
   filterCollectionTree,
   clampCollectionPage,
   type CollectionView,
+  type CollectionDensity,
   type CollectionSort,
   type CollectionAccessors,
 } from "./utils/collection"

@@ -187,6 +187,8 @@ import {
   faXmark,
   faSliders,
   faHighlighter,
+  faCirclePlus,
+  faCircleMinus,
 } from "@fortawesome/sharp-regular-svg-icons"
 import { library, type IconDefinition } from "@fortawesome/fontawesome-svg-core"
 
@@ -271,6 +273,8 @@ const iconDefinitions = {
   "circle-dashed": faCircleDashed,
   "circle-exclamation": faCircleExclamation,
   "circle-info": faCircleInfo,
+  "circle-plus": faCirclePlus,
+  "circle-minus": faCircleMinus,
   "circle-xmark": faCircleXmark,
   "clock": faClock,
   "clock-rotate-left": faClockRotateLeft,

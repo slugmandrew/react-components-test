@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useState } from "react"
-import { clampCollectionPage, CollectionAccessors, CollectionSort, CollectionView, compareCollectionItems, matchesCollectionItem } from "../utils/collection"
+import {
+  clampCollectionPage,
+  CollectionAccessors,
+  CollectionDensity,
+  CollectionSort,
+  CollectionView,
+  compareCollectionItems,
+  matchesCollectionItem,
+} from "../utils/collection"
 
 export type CollectionGroupDefinition = {
   key: string
@@ -22,12 +30,20 @@ export type CollectionOptions<T> = CollectionAccessors<T> & {
   label: string
   items: T[]
   defaultView?: CollectionView
+  defaultDensity?: CollectionDensity
   pageSize?: number
   groupings?: CollectionGrouping<T>[]
   defaultGroupBy?: string
 }
 
-export type CollectionState = { query: string; sort: CollectionSort; view: CollectionView; page: number; groupBy: string }
+export type CollectionState = {
+  query: string
+  sort: CollectionSort
+  view: CollectionView
+  density: CollectionDensity
+  page: number
+  groupBy: string
+}
 
 export type CollectionController<T> = CollectionState & {
   label: string
@@ -40,6 +56,7 @@ export type CollectionController<T> = CollectionState & {
   setQuery: (query: string) => void
   setSort: (sort: CollectionSort) => void
   setView: (view: CollectionView) => void
+  setDensity: (density: CollectionDensity) => void
   setPage: (page: number) => void
   groupings: CollectionGrouping<T>[]
   groups: CollectionGroup<T>[] | undefined
@@ -63,6 +80,7 @@ export type CollectionController<T> = CollectionState & {
  * @param options.getId - Stable identifier used for filtering, ascending sort tie-breaking and layout keys.
  * @param options.getSearchText - Optional additional searchable strings.
  * @param options.defaultView - Initial view; defaults to grid.
+ * @param options.defaultDensity - Initial item density shared by both views; defaults to regular. Density changes retain the current page.
  * @param options.pageSize - Positive page size; omit to return every matching item.
  * @param options.groupings - Selectable grouping schemes with unique values and display labels.
  * "none" is reserved for the flat collection. Each scheme declares groups with unique string keys
@@ -84,6 +102,7 @@ export function useCollection<T>({
   label,
   items,
   defaultView = "grid",
+  defaultDensity = "regular",
   pageSize,
   groupings = [],
   defaultGroupBy = "none",
@@ -93,6 +112,7 @@ export function useCollection<T>({
     query: "",
     sort: "asc",
     view: defaultView,
+    density: defaultDensity,
     page: 1,
     groupBy: defaultGroupBy,
   })
@@ -155,6 +175,7 @@ export function useCollection<T>({
     setSort: (sort: CollectionSort) => setState((current) => ({ ...current, sort, page: 1 })),
     setGroupBy: (next: string) => setState((current) => ({ ...current, groupBy: groupings.some((group) => group.value === next) ? next : "none", page: 1 })),
     setView: (view: CollectionView) => setState((current) => ({ ...current, view })),
+    setDensity: (density: CollectionDensity) => setState((current) => ({ ...current, density })),
     setPage: (next: number) => setState((current) => ({ ...current, page: pageSize ? clampCollectionPage(next, filteredItems.length, pageSize) : 1 })),
     matches: (item: T) => matchesCollectionItem(item, state.query, accessors),
     compare: (a: T, b: T) => compareCollectionItems(a, b, accessors, state.sort),
