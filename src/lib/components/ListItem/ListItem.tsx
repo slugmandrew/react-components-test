@@ -1,5 +1,5 @@
 import { FC, ReactNode } from "react"
-import { Box, Group, Stack, Text, Title } from "@mantine/core"
+import { Box, Group, Indicator, Stack, Text, Title } from "@mantine/core"
 import classes from "./ListItem.module.css"
 import { Icon } from "../Icon/Icon"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
@@ -22,13 +22,24 @@ export type ListItemProps = ActionItemProps & {
  * @param density - Regular by default. Compact reduces row padding and hides secondary text; primary text and actions remain available.
  * @param rest
  */
-export const ListItem: FC<ListItemProps> = ({ itemText, icon, accentColor, tooltip, simpleDetails, secondaryActions, density = "regular", ...rest }) => (
+export const ListItem: FC<ListItemProps> = ({
+  itemText,
+  icon,
+  accentColor,
+  tooltip,
+  modified,
+  simpleDetails,
+  secondaryActions,
+  density = "regular",
+  ...rest
+}) => (
   <BaseItem type={"item"} data-density={density} accentColor={accentColor} {...rest}>
     <Box className={classes.internalWrapper} mod={{ density }}>
       <Group>
         <Box className={classes.iconWrapper} mod={{ density }}>
           <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
         </Box>
+        {modified && <Indicator />}
         <Title order={4} className={classes.title}>
           {itemText}
         </Title>
