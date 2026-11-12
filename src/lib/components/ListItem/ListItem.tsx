@@ -1,13 +1,14 @@
 import { FC, ReactNode } from "react"
-import { Box, Group, Indicator, Stack, Text, Title } from "@mantine/core"
+import { Box, Group, Indicator, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ListItem.module.css"
 import { Icon } from "../Icon/Icon"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 import { BaseItem } from "components/BaseItem/BaseItem"
-import { ActionItemProps } from "../../../global/types"
+import { ActionItemProps, FormpipeIcon } from "../../../global/types"
 
 export type ListItemProps = ActionItemProps & {
   simpleDetails?: ReactNode
+  isDeactivated?: boolean
 }
 
 /**
@@ -31,20 +32,32 @@ export const ListItem: FC<ListItemProps> = ({
   simpleDetails,
   secondaryActions,
   density = "regular",
+  isDeactivated = false,
   ...rest
 }) => (
   <BaseItem type={"item"} data-density={density} accentColor={accentColor} {...rest}>
     <Box className={classes.internalWrapper} mod={{ density }}>
-      <Group>
-        <Box className={classes.iconWrapper} mod={{ density }}>
-          <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
-        </Box>
-        {modified && <Indicator />}
-        <Title order={4} className={classes.title}>
-          {itemText}
-        </Title>
+      <Group wrap={"nowrap"} pr={"md"}>
+        {typeof icon === "string" ? (
+          <Box className={classes.iconWrapper} mod={{ density }}>
+            <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
+          </Box>
+        ) : (
+          icon
+        )}
+        <Group wrap={"nowrap"}>
+          {modified && <Indicator />}
+          <Title order={4} className={classes.title}>
+            {itemText}
+          </Title>
+          {isDeactivated && (
+            <Tooltip label={tooltip} disabled={!tooltip}>
+              <Icon name={isDeactivated ? "ban" : "arrow-right"} size={"md"} />
+            </Tooltip>
+          )}
+        </Group>
       </Group>
-      {simpleDetails}
+      <div className={classes.simpleDetails}>{simpleDetails}</div>
       {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
     </Box>
   </BaseItem>

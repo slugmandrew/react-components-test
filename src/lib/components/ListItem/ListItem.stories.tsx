@@ -3,7 +3,7 @@ import { ListItem, ListItemProps } from "./ListItem"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { iconControl } from "../../../storybook/mixins"
 import React from "react"
-import { Stack } from "@mantine/core"
+import { Avatar, Stack } from "@mantine/core"
 
 /**
  * ListCard is showcased here with some simple examples.
@@ -185,6 +185,23 @@ export const ModifiedAndActive: Story = {
     itemText: "Modified & Active",
     modified: true,
     active: true,
+  },
+}
+
+// Can be used to pass in almost anything
+export const WithCustomIcon: Story = {
+  args: {
+    ...Default.args,
+    itemText: "Drew Spencer",
+    icon: <Avatar name={"Drew Spencer"} allowedInitialsColors={["blue"]} color={"initials"} />,
+  },
+}
+
+export const Deactivated: Story = {
+  args: {
+    ...Default.args,
+    isDeactivated: true,
+    tooltip: "You do not have access",
   },
 }
 

@@ -1,7 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionCard, ActionCardProps } from "./ActionCard"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
-import { Group, Stack } from "@mantine/core"
+import { Avatar, Group, Stack } from "@mantine/core"
 import { iconControl } from "../../../storybook/mixins"
 import React from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
@@ -73,7 +73,7 @@ type Story = StoryObj<typeof ActionCard>
 export const RegularCard: Story = {
   args: {
     itemText: "Invoice Search",
-    icon: "arrow-right",
+    icon: "file",
     richDetails: "More Info",
     onClick: fn(),
     secondaryActions: [
@@ -144,8 +144,17 @@ export const WithTooltip: Story = {
     ...RegularCard.args,
     onClick: undefined,
     itemText: "Search with Tooltip",
-    icon: "ban",
     tooltip: "You do not have access to this search",
+    isDeactivated: true,
+  },
+}
+
+// Can be used to pass in almost anything
+export const WithCustomIcon: Story = {
+  args: {
+    ...RegularCard.args,
+    itemText: "Drew Spencer",
+    icon: <Avatar name={"Drew Spencer"} allowedInitialsColors={["blue"]} color={"initials"} />,
   },
 }
 

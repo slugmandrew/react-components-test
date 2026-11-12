@@ -19,6 +19,7 @@
   font-size: var(--mantine-h4-font-size);
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  word-break: break-all;
 
   &[data-density="compact"] {
     -webkit-line-clamp: 1;

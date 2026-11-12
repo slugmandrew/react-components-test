@@ -1,5 +1,5 @@
 import { FC } from "react"
-import { Group, Menu, Text } from "@mantine/core"
+import { Group, Menu, Text, Tooltip } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { IconGraphic } from "../Icon/IconGraphic"
 import { FormpipeMenuItem } from "../../../global/types"
@@ -18,7 +18,7 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
   return (
     <Group
       className={className}
-      gap={"xs"}
+      gap={"sm"}
       wrap={"nowrap"}
       aria-label={"Card actions"}
       data-card-actions={""}
@@ -39,7 +39,11 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
         </Menu>
       ) : (
         items.map(({ color, icon, label, onClick }, index) => (
-          <ActionIcon key={index} icon={icon} aria-label={label} tooltip={label} variant={"subtle"} size={"md"} onClick={onClick} />
+          <Tooltip label={label}>
+            <div onClick={onClick}>
+              <IconGraphic key={index} icon={icon} aria-label={label} size={"md"} />
+            </div>
+          </Tooltip>
         ))
       )}
     </Group>

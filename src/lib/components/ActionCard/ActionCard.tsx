@@ -9,6 +9,7 @@ import { kebabCase } from "../../../utils/strings"
 export type ActionCardProps = ActionItemProps & {
   simpleDetails?: ReactNode
   richDetails?: ReactNode
+  isDeactivated?: boolean
 }
 
 /**
@@ -32,12 +33,12 @@ export const ActionCard: FC<ActionCardProps> = ({
   richDetails,
   modified,
   density = "regular",
+  isDeactivated = false,
   ...rest
 }) => {
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
   const labelId = `action-label-${kebabCase(itemText)}-${autoId}`
-  const theme = useMantineTheme()
 
   return (
     <BaseActionCard
@@ -49,19 +50,21 @@ export const ActionCard: FC<ActionCardProps> = ({
       topSection={
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
           <Group justify={"space-between"} align={"center"} wrap={"nowrap"}>
-            {icon && (
-              <Tooltip label={tooltip} disabled={!tooltip}>
-                <Box className={classes.iconWrapper} mod={{ density }}>
-                  <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
-                </Box>
-              </Tooltip>
+            {typeof icon === "string" ? (
+              <Box className={classes.iconWrapper} mod={{ density }}>
+                <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
+              </Box>
+            ) : (
+              icon
             )}
             {modified && <Indicator />}
             <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }}>
               {itemText}
             </Title>
           </Group>
-          <Icon name={"arrow-right"} size={"md"} />
+          <Tooltip label={tooltip} disabled={!tooltip}>
+            <Icon name={isDeactivated ? "ban" : "arrow-right"} size={"md"} />
+          </Tooltip>
         </Group>
       }
       bottomSection={density === "regular" ? richDetails : simpleDetails}

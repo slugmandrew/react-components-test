@@ -1,5 +1,5 @@
 import { icons } from "./icons"
-import { Dispatch, ReactNode, SetStateAction } from "react"
+import { Dispatch, ReactElement, ReactNode, SetStateAction } from "react"
 import { IconProps } from "../lib/components/Icon/Icon"
 import { BaseItemProps } from "components/BaseItem/BaseItem"
 import { CollectionDensity } from "../lib/utils/collection"
@@ -146,7 +146,7 @@ export type CommonCardProps = {
  */
 export type ActionItemProps = CommonCardProps & {
   itemText: string
-  icon: FormpipeIcon
+  icon: FormpipeIcon | ReactElement
   accentColor?: FormpipeColor
   density?: CollectionDensity
 }
