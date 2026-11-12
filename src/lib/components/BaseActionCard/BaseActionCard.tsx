@@ -2,7 +2,7 @@ import { forwardRef, ReactNode } from "react"
 import classes from "./BaseActionCard.module.css"
 import { BaseItem } from "components/BaseItem/BaseItem"
 import { Group, Stack } from "@mantine/core"
-import { CommonCardProps } from "../../../global/types"
+import { CommonCardProps, FormpipeColor } from "../../../global/types"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 import { CollectionDensity } from "../../utils/collection"
 
@@ -10,6 +10,7 @@ export type BaseActionCardProps = CommonCardProps & {
   topSection: ReactNode
   bottomSection?: ReactNode
   density?: CollectionDensity
+  accentColor?: FormpipeColor
 }
 
 /**
@@ -40,7 +41,6 @@ export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>
       <BaseItem type={"card"} ref={ref} classes={classes} data-density={density} {...rest}>
         <Stack className={classes.wrapper} gap={"xs"}>
           <div className={classes.topSection}>{topSection}</div>
-
           {density === "regular" ? (
             <>
               <div className={classes.bottomSection}>{bottomSection}</div>

@@ -22,8 +22,8 @@ export type ListItemProps = ActionItemProps & {
  * @param density - Regular by default. Compact reduces row padding and hides secondary text; primary text and actions remain available.
  * @param rest
  */
-export const ListItem: FC<ListItemProps> = ({ itemText, icon, tooltip, simpleDetails, secondaryActions, density = "regular", ...rest }) => (
-  <BaseItem type={"item"} data-density={density} {...rest}>
+export const ListItem: FC<ListItemProps> = ({ itemText, icon, accentColor, tooltip, simpleDetails, secondaryActions, density = "regular", ...rest }) => (
+  <BaseItem type={"item"} data-density={density} accentColor={accentColor} {...rest}>
     <Box className={classes.internalWrapper} mod={{ density }}>
       <Group>
         <Box className={classes.iconWrapper} mod={{ density }}>

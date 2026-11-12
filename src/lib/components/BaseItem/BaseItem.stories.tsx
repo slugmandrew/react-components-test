@@ -1,8 +1,9 @@
 import { BaseItem } from "./BaseItem"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, within } from "storybook/test"
-import squareCardClasses from "./SquareCard.module.css"
-import flexBasisClasses from "./FlexBasisCard.module.css"
+import squareCardClasses from "./Square.module.css"
+import flexBasisClasses from "./FlexBasis.module.css"
+import minHeightClasses from "./MinHeight.module.css"
 import { Group, SimpleGrid, Stack } from "@mantine/core"
 import { textOptions } from "../../../storybook/mixins"
 import React from "react"
@@ -43,6 +44,7 @@ const meta = {
   args: {
     type: "card",
     onClick: fn(),
+    classes: minHeightClasses,
   },
 } satisfies Meta<typeof BaseItem>
 

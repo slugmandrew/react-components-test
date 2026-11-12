@@ -147,6 +147,7 @@ export type CommonCardProps = {
 export type ActionItemProps = CommonCardProps & {
   itemText: string
   icon: FormpipeIcon
+  accentColor?: FormpipeColor
   density?: CollectionDensity
 }
 

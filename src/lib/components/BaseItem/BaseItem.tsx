@@ -2,6 +2,7 @@ import { AriaAttributes, forwardRef, ReactNode } from "react"
 import { BoxProps, Card } from "@mantine/core"
 import baseClasses from "./BaseItem.module.css"
 import { mergeClassMaps } from "../../utils/css"
+import { FormpipeColor } from "../../../global/types"
 
 export type BaseItemProps = {
   type: "card" | "item"
@@ -9,6 +10,7 @@ export type BaseItemProps = {
   disabled?: boolean
   active?: boolean
   modified?: boolean
+  accentColor?: FormpipeColor
 } & BoxProps &
   AriaAttributes & {
     classes?: CSSModuleClasses
@@ -30,7 +32,7 @@ export type BaseItemProps = {
  * @param children - Main content; keep interactive controls outside the primary button when onClick is provided.
  */
 export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
-  ({ type = "card", onClick, disabled = false, modified = false, active = false, children, classes, ...rest }, ref) => {
+  ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor, children, classes, ...rest }, ref) => {
     const clickable = !!onClick && !disabled
 
     // Use a different component depending on whether the item is clickable
@@ -43,6 +45,10 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
         classNames={mergeClassMaps(baseClasses, classes || {})}
         mod={{ clickable, modified, active, disabled, type }}
         onClick={!disabled ? onClick : undefined}
+        style={{
+          "--card-hover-color": `var(--mantine-color-${accentColor || "petroleum"}-0)`,
+          "--card-accent-color": `var(--mantine-color-${accentColor || "petroleum"}-1)`,
+        }}
         {...rest}>
         {children}
       </Card>

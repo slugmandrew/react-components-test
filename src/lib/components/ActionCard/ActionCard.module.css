@@ -3,7 +3,10 @@
   https://blog.logrocket.com/ways-truncate-text-css/#webkit-line-clamp-multi-line-text-truncation
 */
 
+
 .root {
+  /*--card-hover-color: var(--mantine-color-petroleum-0);*/
+  /*--card-accent-color: var(--mantine-color-petroleum-1);*/
   composes: animate from "../../../global/animation.module.css";
 }
 
@@ -32,7 +35,7 @@
   height: 36px;
   width: 36px;
   padding: 6px;
-  background: light-dark(var(--mantine-color-petroleum-1), var(--mantine-color-petroleum-9));
+  background: var(--card-accent-color);
   border-radius: var(--mantine-radius-md);
 
   &[data-density="compact"] {

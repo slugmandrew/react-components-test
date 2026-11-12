@@ -1,5 +1,5 @@
 import { FC, ReactNode, useId } from "react"
-import { Box, Group, Text, Title, Tooltip } from "@mantine/core"
+import { Box, Group, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { ActionItemProps } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
@@ -23,13 +23,15 @@ export type ActionCardProps = ActionItemProps & {
  * @param secondaryText - Optional supporting text shown beside the secondary actions in regular density.
  * @param density - Regular by default. Compact hides supporting text and reduces card height and padding; actions remain available.
  */
-export const ActionCard: FC<ActionCardProps> = ({ itemText, icon, tooltip, simpleDetails, richDetails, density = "regular", ...rest }) => {
+export const ActionCard: FC<ActionCardProps> = ({ itemText, icon, accentColor, tooltip, simpleDetails, richDetails, density = "regular", ...rest }) => {
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
   const labelId = `action-label-${kebabCase(itemText)}-${autoId}`
+  const theme = useMantineTheme()
 
   return (
     <BaseActionCard
+      accentColor={accentColor}
       density={density}
       data-testid={`ActionCard-${itemText}`}
       aria-labelledby={labelId}

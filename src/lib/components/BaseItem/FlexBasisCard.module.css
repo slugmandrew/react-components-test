@@ -1,8 +1,0 @@
-.root {
-  display: flex;
-  flex-direction: column;
-  flex-basis: 10rem;
-  min-width: 8rem;
-  max-width: 16rem;
-  text-align: start;
-}

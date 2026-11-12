@@ -13,7 +13,7 @@
     cursor: pointer;
 
     &:hover {
-      background: var(--hover-bg);
+      background: var(--card-hover-color);
     }
   }
 
@@ -23,7 +23,8 @@
     border: 1px solid var(--border-color);
 
     &:hover:not([data-disabled]) {
-      box-shadow: var(--mantine-shadow-sm);
+      /*box-shadow: var(--mantine-shadow-sm);*/
+      /*border-color: var(--mantine-color-gray-4);*/
     }
   }
 

@@ -1,7 +1,7 @@
 import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { Divider, Group, Stack, Text, Title } from "@mantine/core"
-import { FC, useState } from "react"
+import { FC, useMemo, useState } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { ActionCard, ActionCardProps } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
@@ -38,48 +38,51 @@ const descriptions = [
   "A download that allows you to do some really cool stuff! Now what happens when this is a really long description that needs to wrap to the next line?",
 ]
 
-const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCardProps | ListItemProps = (item: ExampleItem, density: CollectionDensity) => ({
-  onClick: () => {
-    alert(`${item.label} clicked!`)
-  },
-  density: density,
-  icon: itemIcons[item.type],
-  itemText: item.label,
-  simpleDetails: (
-    <Group>
-      <ItemStatGroup icon={"file"}>
-        <ItemStat stat={"2"} label={"document definitions"} />
-      </ItemStatGroup>
-      <ItemStatGroup icon={"key"}>
-        <ItemStat stat={"6"} label={"query keys"} />
-      </ItemStatGroup>
-    </Group>
-  ),
-  richDetails: (
-    <Stack pt={"md"}>
-      <ItemDescription>{descriptions[Math.floor(Math.random() * descriptions.length)]}</ItemDescription>
-      <ItemStatGroup icon={"file"}>
-        <ItemStat stat={"2"} label={"document definitions"} />
-      </ItemStatGroup>
-      <ItemStatGroup icon={"key"}>
-        <ItemStat stat={"6"} label={"query keys"} />
-        <ItemStat stat={"9"} label={"result keys"} />
-        <ItemStat stat={"0"} label={"editable keys"} />
-      </ItemStatGroup>
-      <Divider />
-      <FeatureStatusGrid>
-        <FeatureStatus enabled={true} label={"History"} />
-        <FeatureStatus enabled={false} label={"Downloading"} />
-        <FeatureStatus enabled={true} label={"File Replacement"} />
-        <FeatureStatus enabled={false} label={"Sharing"} />
-      </FeatureStatusGrid>
-    </Stack>
-  ),
-  secondaryActions: [
-    { label: "Edit", icon: "pen-to-square", onClick: () => alert(`${item.label} edited!`) },
-    { label: "Delete", icon: "trash-can", onClick: () => alert(`${item.label} deleted!`) },
-  ],
-})
+const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCardProps | ListItemProps = (item: ExampleItem, density: CollectionDensity) => {
+  return {
+    onClick: () => {
+      alert(`${item.label} clicked!`)
+    },
+    density: density,
+    icon: itemIcons[item.type],
+    accentColor: item.type === "search" ? "petroleum" : item.type === "upload" ? "brown" : "blue",
+    itemText: item.label,
+    simpleDetails: (
+      <Group>
+        <ItemStatGroup icon={"file"}>
+          <ItemStat stat={"2"} label={"document definitions"} />
+        </ItemStatGroup>
+        <ItemStatGroup icon={"key"}>
+          <ItemStat stat={"6"} label={"query keys"} />
+        </ItemStatGroup>
+      </Group>
+    ),
+    richDetails: (
+      <Stack pt={"md"}>
+        <ItemDescription>{descriptions[3]}</ItemDescription>
+        <ItemStatGroup icon={"file"}>
+          <ItemStat stat={"2"} label={"document definitions"} />
+        </ItemStatGroup>
+        <ItemStatGroup icon={"key"}>
+          <ItemStat stat={"6"} label={"query keys"} />
+          <ItemStat stat={"9"} label={"result keys"} />
+          <ItemStat stat={"0"} label={"editable keys"} />
+        </ItemStatGroup>
+        <Divider />
+        <FeatureStatusGrid>
+          <FeatureStatus enabled={true} label={"History"} />
+          <FeatureStatus enabled={false} label={"Downloading"} />
+          <FeatureStatus enabled={true} label={"File Replacement"} />
+          <FeatureStatus enabled={false} label={"Sharing"} />
+        </FeatureStatusGrid>
+      </Stack>
+    ),
+    secondaryActions: [
+      { label: "Edit", icon: "pen-to-square", onClick: () => alert(`${item.label} edited!`) },
+      { label: "Delete", icon: "trash-can", onClick: () => alert(`${item.label} deleted!`) },
+    ],
+  }
+}
 
 const itemRenderers = {
   renderGridItem: (item: ExampleItem, density: CollectionDensity) => <ActionCard {...getItemProps(item, density)} />,

@@ -34,7 +34,7 @@
   height: 36px;
   width: 36px;
   padding: 6px;
-  background: light-dark(var(--mantine-color-petroleum-1), var(--mantine-color-petroleum-9));
+  background: var(--card-accent-color);
   border-radius: var(--mantine-radius-md);
 
   &[data-density="compact"] {
