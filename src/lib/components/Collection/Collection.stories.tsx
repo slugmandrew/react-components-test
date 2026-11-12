@@ -98,7 +98,14 @@ type BasicExampleProps = { pageSize?: number; data?: ExampleItem[]; defaultView?
  * @param defaultView - Initial presentation; defaults to list.
  */
 const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultView = "grid" }) => {
-  const collection = useCollection({ label: "configurations", items: data, ...namedCollection, pageSize, defaultView, defaultDensity: "regular" })
+  const collection = useCollection({
+    label: "configurations",
+    items: data,
+    ...namedCollection,
+    pageSize,
+    defaultView,
+    defaultDensity: "regular",
+  })
   return (
     <Stack>
       <SectionHeader

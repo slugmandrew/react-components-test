@@ -345,6 +345,7 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--muted-color": theme.colors.gray[2],
     "--muted-color-hover": theme.colors.gray[3],
     "--hover-bg": theme.colors.petroleum[0],
+    "--card-hover-bg": theme.colors.gray[0],
     "--modified-bg": theme.colors.gray[0],
     "--active-bg": theme.colors.petroleum[0],
     "--disabled-color": theme.colors.gray[7],
@@ -389,7 +390,9 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--muted-color": theme.colors.dark[6],
     "--muted-color-hover": theme.colors.dark[5],
     "--hover-bg": theme.colors.dark[6],
-    "--modified-bg": theme.colors.dark[3],
+    "--card-hover-bg": theme.colors.dark[5],
+    "--modified-bg": theme.colors.dark[5],
+
     "--active-bg": theme.colors.petroleum[9],
     "--disabled-color": theme.colors.gray[6],
     "--disabled-bg-color": theme.colors.dark[6],
