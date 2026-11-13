@@ -4,7 +4,6 @@
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
   font-weight: 600;
   font-size: var(--page-header-input-font-size, var(--mantine-font-size-sm));
-  border-radius: var(--mantine-radius-sm);
 
   composes: outline from "../../../global/forms.module.css";
 }

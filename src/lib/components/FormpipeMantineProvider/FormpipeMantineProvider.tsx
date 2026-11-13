@@ -172,7 +172,7 @@ const formpipeTheme: MantineThemeOverride = {
     xl: "4rem",
     xxl: "8rem",
   },
-  defaultRadius: "sm", // 4px
+  defaultRadius: "md", // 6px
   white: "#fff",
   black: "#222",
   cursorType: "pointer",
