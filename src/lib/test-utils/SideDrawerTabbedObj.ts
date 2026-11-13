@@ -55,7 +55,7 @@ export class SideDrawerTabbedObj {
    * @param tabName The name of the tab to switch to
    */
   switchTab = async (tabName: string) => {
-    await this.PrimaryTabs.getByRole("button", { name: tabName }).click()
+    await this.PrimaryTabs.getByRole("tab", { name: tabName }).click()
   }
 
   /**

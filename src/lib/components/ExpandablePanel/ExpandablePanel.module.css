@@ -4,9 +4,23 @@
   justify-content: flex-start;
 }
 
+.title {
+  /*style the title like a h5*/
+  font-family: var(--mantine-font-family-headings);
+  font-size: var(--mantine-h5-font-size);
+  line-height: var(--mantine-h5-line-height);
+  font-weight: var(--mantine-h5-font-weight);
+}
+
 .subtitle {
   font-weight: 400;
   color: light-dark(var(--mantine-color-dark-1), var(--mantine-color-dark-9));
+
+  /*style the title like a h6*/
+  font-family: var(--mantine-font-family-headings);
+  font-size: var(--mantine-h6-font-size);
+  line-height: var(--mantine-h6-line-height);
+  font-weight: var(--mantine-h6-font-weight);
 }
 
 .actionIcon,
@@ -26,4 +40,28 @@
 
 .actionItemIcon {
   min-width: 20px;
+}
+.header {
+  position: relative;
+}
+
+.gridToggle {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--mantine-spacing-xs);
 }

@@ -110,7 +110,8 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
     },
     ref,
   ) => {
-    const clickable = !!onClick && !disabled
+    const actionable = !!onClick
+    const clickable = actionable && !disabled
     const showActions = !disabled && !featured && !!secondaryActions?.length
     const contentId = useId()
     const footerId = useId()
@@ -136,10 +137,11 @@ export const BaseCard = forwardRef<HTMLButtonElement, BaseCardProps>(
         classNames={mergeClassMaps(baseClasses, classes || {})}
         onClick={!disabled ? onClick : undefined}
         {...rest}>
-        {clickable ? (
+        {actionable ? (
           <UnstyledButton
             ref={ref}
             type="button"
+            disabled={disabled}
             className={baseClasses.content}
             data-card-primary-action=""
             aria-label={rest["aria-label"]}

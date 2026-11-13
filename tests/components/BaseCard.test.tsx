@@ -14,7 +14,7 @@ describe("BaseCard", () => {
     mobile = false
   })
 
-  it("uses button semantics only for an enabled primary action", () => {
+  it("preserves primary button semantics when the action is disabled", () => {
     const onClick = vi.fn()
     const { rerender } = renderWithMantine(<BaseCard onClick={onClick}>Open record</BaseCard>)
     fireEvent.click(screen.getByRole("button", { name: "Open record" }))
@@ -27,8 +27,9 @@ describe("BaseCard", () => {
         </BaseCard>
       </MantineProvider>,
     )
-    expect(screen.queryByRole("button", { name: "Disabled record" })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByText("Disabled record"))
+    const disabledCard = screen.getByRole("button", { name: "Disabled record" })
+    expect(disabledCard).toBeDisabled()
+    fireEvent.click(disabledCard)
     expect(onClick).toHaveBeenCalledOnce()
   })
 

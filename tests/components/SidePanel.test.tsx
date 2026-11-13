@@ -10,10 +10,14 @@ describe("SidePanel", () => {
         Filter content
       </SidePanel>,
     )
-    fireEvent.click(screen.getByRole("button", { name: "Collapse panel" }))
+    const collapse = screen.getByRole("button", { name: "Collapse Filters" })
+    expect(collapse).toHaveAttribute("aria-expanded", "true")
+    fireEvent.click(collapse)
     expect(screen.getByTestId("side-panel-left")).toHaveAttribute("data-collapsed")
     expect(onCollapsedChange).toHaveBeenCalledWith(true)
-    fireEvent.click(screen.getByRole("button", { name: "Expand search query panel" }))
+    const expand = screen.getByRole("button", { name: "Expand Filters" })
+    expect(expand).toHaveAttribute("aria-expanded", "false")
+    fireEvent.click(expand)
     expect(screen.getByTestId("side-panel-left")).not.toHaveAttribute("data-collapsed")
     expect(onCollapsedChange).toHaveBeenCalledWith(false)
   })
@@ -33,7 +37,7 @@ describe("SidePanel", () => {
       </SidePanel>,
     )
     const panel = screen.getByTestId("side-panel-right")
-    fireEvent.click(screen.getByRole("button", { name: "Expand search query panel" }))
+    fireEvent.click(screen.getByRole("button", { name: "Expand Inspect" }))
     expect(panel).toHaveAttribute("data-collapsed")
     expect(onCollapsedChange).toHaveBeenCalledWith(false)
     expect(within(panel).getByText("Inspect")).toBeInTheDocument()

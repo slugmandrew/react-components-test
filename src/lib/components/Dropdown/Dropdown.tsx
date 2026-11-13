@@ -49,7 +49,7 @@ export const Dropdown = <T extends Option>({ name, label, description, value, on
           }
           combobox.closeDropdown()
         }}>
-        <Combobox.Target>
+        <Combobox.Target targetType="button" withExpandedAttribute>
           <InputBase
             variant={variant}
             classNames={classes}
@@ -59,6 +59,7 @@ export const Dropdown = <T extends Option>({ name, label, description, value, on
             size={size}
             component="button"
             type="button"
+            aria-label={label ?? name ?? selectedOption?.label ?? "Options"}
             pointer
             rightSection={<Icon name={"angle-down"} />}
             rightSectionPointerEvents="none"
@@ -69,7 +70,12 @@ export const Dropdown = <T extends Option>({ name, label, description, value, on
         <Combobox.Dropdown>
           <Combobox.Options>
             {data.map((item, index) => (
-              <Combobox.Option value={item.value} key={index} className={classes.option}>
+              <Combobox.Option
+                value={item.value}
+                key={index}
+                className={classes.option}
+                selected={item.value === theValue}
+                aria-selected={item.value === theValue}>
                 {item.label}
               </Combobox.Option>
             ))}

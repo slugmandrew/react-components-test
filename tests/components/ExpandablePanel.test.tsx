@@ -18,7 +18,7 @@ describe("ExpandablePanel", () => {
         Delivery details
       </ExpandablePanel>,
     )
-    fireEvent.click(screen.getByRole("checkbox"))
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Delivery" }))
     fireEvent.click(screen.getByLabelText("Delivery-Refresh-panel-action"))
     expect(onCheckboxChange).toHaveBeenCalledWith(true)
     expect(action).toHaveBeenCalledOnce()
@@ -38,8 +38,13 @@ describe("ExpandablePanel", () => {
         Job details
       </ExpandablePanel>,
     )
-    fireEvent.click(screen.getByText("Processing"))
-    expect(screen.getByLabelText("Processing-panel-content")).toHaveAttribute("aria-hidden", "false")
+    const gridToggle = screen.getByRole("button", { name: "Expand Processing panel header" })
+    expect(gridToggle).toHaveAttribute("aria-expanded", "false")
+    fireEvent.click(gridToggle)
+    const region = screen.getByRole("region", { hidden: true })
+    expect(region).toHaveAttribute("aria-label", "Processing")
+    expect(region).toHaveAttribute("aria-hidden", "false")
+    expect(screen.getByRole("button", { name: "Collapse Processing" })).toHaveAttribute("aria-expanded", "true")
     fireEvent.click(screen.getByLabelText("Processing-Retry-panel-action"))
     expect(action).toHaveBeenCalledOnce()
     fireEvent.click(screen.getByLabelText("Processing-panel-popover-action"))
@@ -63,10 +68,10 @@ describe("ExpandablePanel", () => {
         Locked details
       </ExpandablePanel>,
     )
-    expect(screen.getByLabelText("Locked-panel-content")).toBeVisible()
-    fireEvent.click(screen.getByRole("checkbox"))
+    expect(screen.getByRole("region", { name: "Locked" })).toBeVisible()
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select Locked" }))
     fireEvent.click(screen.getByLabelText("Locked-Run-panel-action"))
-    fireEvent.click(screen.getByLabelText("Locked-panel-button"))
+    fireEvent.click(screen.getByRole("button", { name: "Collapse Locked" }))
     expect(action).not.toHaveBeenCalled()
     expect(onCheckboxChange).toHaveBeenCalledWith(false)
 
@@ -77,6 +82,8 @@ describe("ExpandablePanel", () => {
         </ExpandablePanel>
       </MantineProvider>,
     )
-    expect(screen.getByLabelText("Locked-panel-content")).toHaveAttribute("aria-hidden", "true")
+    const region = screen.getByRole("region", { hidden: true })
+    expect(region).toHaveAttribute("aria-label", "Locked")
+    expect(region).toHaveAttribute("aria-hidden", "true")
   })
 })

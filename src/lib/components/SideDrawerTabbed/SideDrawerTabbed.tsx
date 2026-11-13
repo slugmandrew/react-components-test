@@ -1,4 +1,4 @@
-import React, { FC, ReactNode, RefObject, useCallback, useEffect, useMemo, useRef, useState } from "react"
+import React, { FC, ReactNode, RefObject, useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { Affix, Box, Divider, Group, Paper, Stack, ThemeIcon, Tooltip, Transition, UnstyledButton } from "@mantine/core"
 import classes from "./SideDrawerTabbed.module.css"
 import { useIsTablet } from "../../hooks/useIsTablet"
@@ -87,6 +87,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
   // Some extra state to manage the button animations:
   const [buttonExpanded, setButtonExpanded] = useState(false) // Used to add a slight delay to the expand animation
   const [buttonReady, setButtonReady] = useState(false) // Used to ensure the button slides out when the drawer is opened
+  const tabsId = useId()
+  const panelId = `${tabsId}-panel`
+  const tabId = (id: string) => `${tabsId}-tab-${tabs.findIndex((tab) => tab.id === id)}`
 
   const changeTab = useCallback(
     (newTab: string) => {
@@ -156,14 +159,17 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                   onKeyDown={(e) => (e.key === "Escape" ? useHandleEscapeKeyClose(onClose, close) : null)}>
                   <Box className={classes.header} data-testid={"side-drawer-header"}>
                     <Group justify={"space-between"} px={isMobile ? "sm" : "md"} wrap={"nowrap"} gap="xs">
-                      <Group gap={0} className={classes.tabList} data-testid={`side-drawer-${location}-tabs`}>
+                      <Group gap={0} className={classes.tabList} role="tablist" aria-label={`${name} tabs`} data-testid={`side-drawer-${location}-tabs`}>
                         {currentTabs.map((tab, i) => (
                           <UnstyledButton
                             key={tab.id}
+                            id={tabId(tab.id)}
+                            role="tab"
+                            aria-selected={activeTab === tab.id}
+                            aria-controls={panelId}
                             onClick={() => changeTab(tab.id)}
                             className={classes.tab}
                             mod={{ selected: activeTab === tab.id }}
-                            aria-label={`${tab.title} Tab`}
                             ref={i === 0 ? firstTabRef : undefined}>
                             {tab.title}
                           </UnstyledButton>
@@ -176,7 +182,7 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                           size={"md"}
                           variant={pinned ? "filled" : "subtle"}
                           onClick={() => (pinned ? unpin() : pin())}
-                          ariaLabel={"Pin"}
+                          ariaLabel={pinned ? "Unpin panel" : "Pin panel"}
                         />
                       )}
                       <ActionIcon
@@ -196,6 +202,9 @@ export const SideDrawerTabbed: FC<SideDrawerTabbedProps> = ({
                     </Stack>
                   )}
                   <Box
+                    id={panelId}
+                    role="tabpanel"
+                    aria-labelledby={visibleTab ? tabId(visibleTab.id) : undefined}
                     className={`${classes.body} side-drawer-body`}
                     h={"100%"}
                     p={visibleTab?.removePadding ? 0 : isMobile ? "md" : "lg"}

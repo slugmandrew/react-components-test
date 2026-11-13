@@ -89,12 +89,13 @@ export const SideDrawer: FC<SideDrawerProps> = ({
                   {headerContent && <Divider orientation={"vertical"} mx={"sm"} />}
                   {pinnable && (
                     <ActionIcon
-                      tooltip={pinned ? "Unpin this panel" : "Pin this panel"}
+                      tooltip={pinned ? "Unpin" : "Pin"}
                       icon={pinned ? "thumbtack-slash" : "thumbtack"}
                       size={"md"}
                       variant={pinned ? "filled" : "subtle"}
                       onClick={() => (pinned ? unpin() : pin())}
-                      ariaLabel={"Pin"}
+                      ariaLabel={pinned ? "Unpin" : "Pin"}
+                      aria-pressed={pinned}
                     />
                   )}
                   <ActionIcon

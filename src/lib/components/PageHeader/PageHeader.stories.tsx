@@ -429,7 +429,7 @@ export const CentralControls: Story = {
     if (!(header instanceof HTMLElement) || !scrollArea) throw new Error("Missing header")
     const search = canvas.getByRole("textbox", { name: "Search documents" })
     const select = canvas.getByRole("combobox", { name: "Document status" })
-    const dropdown = canvas.getByRole("button", { name: "All documents" })
+    const dropdown = canvas.getByRole("combobox", { name: "All documents" })
     const save = canvas.getByRole("button", { name: "Save search" })
     const outside = canvas.getByRole("textbox", { name: "Outside search" })
     const controls = [search, select, dropdown]

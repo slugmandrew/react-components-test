@@ -21,13 +21,16 @@ describe("NotificationDrawer", () => {
     localStorage.setItem("formpipe-notifications", JSON.stringify(notifications))
     renderWithMantine(<NotificationDrawer />)
 
-    fireEvent.click(screen.getByRole("button", { name: "Notification Drawer" }))
+    const trigger = screen.getByRole("button", { name: "Notifications" })
+    expect(trigger).toHaveAttribute("aria-expanded", "false")
+    fireEvent.click(trigger)
+    expect(trigger).toHaveAttribute("aria-expanded", "true")
     expect(useGlobalStore.getState().activeTopPanel).toBe("notifications")
     expect(screen.queryByText("Loading")).not.toBeInTheDocument()
     expect(screen.getByText("First line")).toBeInTheDocument()
 
     const notificationCard = screen.getByText("New error").closest(".mantine-Card-root")!
-    fireEvent.click(within(notificationCard as HTMLElement).getByRole("button"))
+    fireEvent.click(within(notificationCard as HTMLElement).getByRole("button", { name: "Dismiss New error notification" }))
     expect(screen.queryByText("New error")).not.toBeInTheDocument()
   })
 
@@ -35,7 +38,7 @@ describe("NotificationDrawer", () => {
     localStorage.setItem("formpipe-notifications", JSON.stringify(notifications.slice(0, 1)))
     const { rerender } = renderWithMantine(<NotificationDrawer />)
 
-    fireEvent.click(screen.getByRole("button", { name: "Notification Drawer" }))
+    fireEvent.click(screen.getByRole("button", { name: "Notifications" }))
     fireEvent.click(screen.getByRole("button", { name: "Mark all as read" }))
     expect(screen.getByText("No notifications 🌞")).toBeInTheDocument()
 

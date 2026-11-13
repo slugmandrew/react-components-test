@@ -10,14 +10,22 @@ describe("Dropdown", () => {
       { value: "paused", label: "Paused" },
     ]
     renderWithMantine(<Dropdown label="Status" data={data} onChange={onChange} />)
-    const target = screen.getByRole("button", { name: /Status/ })
+    const target = screen.getByRole("combobox", { name: "Status" })
     fireEvent.click(target)
     fireEvent.click(screen.getByRole("option", { name: "Active" }))
     expect(onChange).toHaveBeenLastCalledWith(data[0])
     expect(target).toHaveTextContent("Active")
     fireEvent.click(target)
-    fireEvent.click(screen.getByRole("option", { name: "Active" }))
+    const selectedOption = screen.getByRole("option", { name: "Active" })
+    expect(selectedOption).toHaveAttribute("aria-selected", "true")
+    fireEvent.click(selectedOption)
     expect(onChange).toHaveBeenLastCalledWith(undefined)
     expect(target).not.toHaveTextContent("Active")
+  })
+
+  it("uses the selected option as the name when no label or field name is supplied", () => {
+    renderWithMantine(<Dropdown data={[{ value: "all", label: "All documents" }]} value={{ value: "all", label: "All documents" }} />)
+
+    expect(screen.getByRole("combobox", { name: "All documents" })).toBeInTheDocument()
   })
 })

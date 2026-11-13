@@ -38,7 +38,15 @@ export const NotificationDrawer: FC = () => {
   return (
     <>
       <Indicator size={6} offset={7} position="top-end" color={color} disabled={storedNotifications.length === 0}>
-        <ActionIcon variant="subtle" ariaLabel="Notification Drawer" icon={"bell"} onClick={toggle} data-selected={opened} tooltip={"Notifications"} />
+        <ActionIcon
+          variant="subtle"
+          ariaLabel="Notifications"
+          aria-expanded={opened}
+          icon={"bell"}
+          onClick={toggle}
+          data-selected={opened}
+          tooltip={"Notifications"}
+        />
       </Indicator>
       <SideDrawer name={"notifications"} location={"top"} title={"Notifications"}>
         <Stack>
@@ -81,7 +89,7 @@ const CustomNotification: FC<FormpipeNotification> = ({ id, variant, message, ti
               </Text>
             </Group>
           </Group>
-          <CloseButton size={"sm"} onClick={clearNotification} />
+          <CloseButton aria-label={`Dismiss ${title} notification`} size={"sm"} onClick={clearNotification} />
         </Group>
 
         <Group justify={"space-between"} align={"flex-end"}>

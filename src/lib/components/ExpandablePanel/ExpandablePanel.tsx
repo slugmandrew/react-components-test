@@ -1,5 +1,5 @@
-import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode } from "react"
-import { Box, Title, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex, Tooltip } from "@mantine/core"
+import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode, useId } from "react"
+import { Box, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex, Tooltip, UnstyledButton } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import classes from "./ExpandablePanel.module.css"
 import { FormpipeIcon, FormpipeLength } from "../../../global/types"
@@ -74,6 +74,8 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   const [popoverOpened, { close: closePopover, toggle: togglePopover }] = useDisclosure(false)
   const [popoverControl, setPopoverControl] = useState<HTMLElement | null>(null)
   const [popoverDropdown, setPopoverDropdown] = useState<HTMLElement | null>(null)
+  const panelId = useId()
+  const titleId = `${panelId}-title`
   const ref = useClickOutside(() => (collapseOnClickAway ? close() : null))
   useClickOutside(() => closePopover(), null, [popoverControl, popoverDropdown])
 
@@ -98,36 +100,64 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
   }
 
   return (
-    <Card ref={ref} w={width} shadow="md">
-      <Grid grow align={"center"} onClick={toggleOpenOnGrid ? toggle : undefined} style={{ cursor: toggleOpenOnGrid ? "pointer" : "default" }}>
-        {showCheckbox && (
-          <Grid.Col span="content" style={{ maxWidth: "35px" }}>
-            <Checkbox checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
-          </Grid.Col>
+    <Card ref={ref} w={width} shadow="md" className={classes.root}>
+      <Box className={classes.header}>
+        {toggleOpenOnGrid && (
+          <UnstyledButton
+            type="button"
+            className={classes.gridToggle}
+            aria-label={`${opened ? "Collapse" : "Expand"} ${title} panel header`}
+            aria-expanded={opened}
+            aria-controls={panelId}
+            disabled={disabled}
+            onClick={toggle}
+          />
         )}
-        {icon && (
-          <Grid.Col span="content" style={{ maxWidth: "35px" }}>
-            <Icon name={icon} size="sm" />
-          </Grid.Col>
-        )}
-        <Grid.Col span="content">
-          <Title order={5}>{title}</Title>
-          {subtitle && (
-            <Title order={6} className={classes.subtitle}>
-              {subtitle}
-            </Title>
+        <Grid grow align={"center"} className={classes.grid}>
+          {showCheckbox && (
+            <Grid.Col span="content" style={{ maxWidth: "35px", pointerEvents: "auto" }}>
+              <Checkbox aria-label={`Select ${title}`} checked={isChecked} onChange={handleSelectChange} disabled={disabled} size="14px" p={4} />
+            </Grid.Col>
           )}
-        </Grid.Col>
-        {panelCentreContent && <Grid.Col span="content">{panelCentreContent}</Grid.Col>}
-        <Grid.Col span="content">
-          <Flex justify="flex-end" direction="row" gap="sm">
-            {actions.length > 0 &&
-              actions.map((action: PanelAction) => (
-                <Box visibleFrom={"sm"}>
-                  {showActionTooltips ? (
-                    <Tooltip label={action.label}>
+          {icon && (
+            <Grid.Col span="content" style={{ maxWidth: "35px" }}>
+              <Icon name={icon} size="sm" />
+            </Grid.Col>
+          )}
+          <Grid.Col span="content">
+            <Text id={titleId} className={classes.title}>
+              {title}
+            </Text>
+            {subtitle && <Text className={classes.subtitle}>{subtitle}</Text>}
+          </Grid.Col>
+          {panelCentreContent && (
+            <Grid.Col span="content" style={{ pointerEvents: "auto" }}>
+              {panelCentreContent}
+            </Grid.Col>
+          )}
+          <Grid.Col span="content" style={{ pointerEvents: "auto" }}>
+            <Flex justify="flex-end" direction="row" gap="sm">
+              {actions.length > 0 &&
+                actions.map((action: PanelAction) => (
+                  <Box key={action.label} visibleFrom={"sm"}>
+                    {showActionTooltips ? (
+                      <Tooltip label={action.label}>
+                        <ActionIcon
+                          key={action.label}
+                          title={undefined}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            action.callback()
+                          }}
+                          variant="subtle"
+                          aria-label={`${title}-${action.label}-panel-action`}
+                          disabled={disabled}
+                          className={classes.actionIcon}>
+                          <Icon name={action.icon} size="sm" />
+                        </ActionIcon>
+                      </Tooltip>
+                    ) : (
                       <ActionIcon
-                        key={action.label}
                         title={undefined}
                         onClick={(e) => {
                           e.stopPropagation()
@@ -139,65 +169,56 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
                         className={classes.actionIcon}>
                         <Icon name={action.icon} size="sm" />
                       </ActionIcon>
-                    </Tooltip>
-                  ) : (
-                    <ActionIcon
-                      title={undefined}
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        action.callback()
-                      }}
-                      variant="subtle"
-                      aria-label={`${title}-${action.label}-panel-action`}
-                      disabled={disabled}
-                      className={classes.actionIcon}>
-                      <Icon name={action.icon} size="sm" />
-                    </ActionIcon>
-                  )}
+                    )}
+                  </Box>
+                ))}
+              <ActionIcon
+                onClick={toggle}
+                variant="subtle"
+                aria-label={`${opened ? "Collapse" : "Expand"} ${title}`}
+                aria-expanded={opened}
+                aria-controls={panelId}
+                disabled={disabled}
+                className={classes.actionIcon}>
+                <Icon name={opened ? "angle-up" : "angle-down"} size="sm" />
+              </ActionIcon>
+              {actions.length > 0 && (
+                <Box hiddenFrom={"sm"}>
+                  <Popover opened={popoverOpened} closeOnClickOutside position="bottom" withArrow shadow="md">
+                    <Popover.Target ref={setPopoverControl}>
+                      <ActionIcon
+                        onClick={togglePopover}
+                        variant="subtle"
+                        aria-label={`${title}-panel-popover-action`}
+                        disabled={disabled}
+                        className={classes.actionIcon}>
+                        <Icon name={"ellipsis-vertical"} size="sm" />
+                      </ActionIcon>
+                    </Popover.Target>
+                    <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`} hiddenFrom={"sm"}>
+                      <List listStyleType="none" spacing="xs">
+                        {actions.map((action) => (
+                          <ListItem key={action.label} className={classes.actionItem}>
+                            <UnstyledButton type="button" className={classes.actionButton} onClick={() => handleActionClick(action.callback)}>
+                              <Flex justify={"center"} miw={20}>
+                                <Icon name={action.icon} size="sm" />
+                              </Flex>
+                              <Text size="md" className={classes.actionIconText}>
+                                {action.label}
+                              </Text>
+                            </UnstyledButton>
+                          </ListItem>
+                        ))}
+                      </List>
+                    </Popover.Dropdown>
+                  </Popover>
                 </Box>
-              ))}
-            <ActionIcon onClick={toggle} variant="subtle" aria-label={`${title}-panel-button`} disabled={disabled} className={classes.actionIcon}>
-              <Icon name={opened ? "angle-up" : "angle-down"} size="sm" />
-            </ActionIcon>
-            {actions.length > 0 && (
-              <Box hiddenFrom={"sm"}>
-                <Popover opened={popoverOpened} closeOnClickOutside position="bottom" withArrow shadow="md">
-                  <Popover.Target ref={setPopoverControl}>
-                    <ActionIcon
-                      onClick={togglePopover}
-                      variant="subtle"
-                      aria-label={`${title}-panel-popover-action`}
-                      disabled={disabled}
-                      className={classes.actionIcon}>
-                      <Icon name={"ellipsis-vertical"} size="sm" />
-                    </ActionIcon>
-                  </Popover.Target>
-                  <Popover.Dropdown ref={setPopoverDropdown} aria-label={`${title}-panel-popover-content`} hiddenFrom={"sm"}>
-                    <List listStyleType="none" spacing="xs">
-                      {actions.map((action) => (
-                        <ListItem
-                          key={action.label}
-                          onClick={() => handleActionClick(action.callback)}
-                          className={classes.actionItem}
-                          icon={
-                            <Flex justify={"center"} miw={20}>
-                              <Icon name={action.icon} size="sm" />
-                            </Flex>
-                          }>
-                          <Text size="md" className={classes.actionIconText}>
-                            {action.label}
-                          </Text>
-                        </ListItem>
-                      ))}
-                    </List>
-                  </Popover.Dropdown>
-                </Popover>
-              </Box>
-            )}
-          </Flex>
-        </Grid.Col>
-      </Grid>
-      <Collapse expanded={opened} aria-label={`${title}-panel-content`}>
+              )}
+            </Flex>
+          </Grid.Col>
+        </Grid>
+      </Box>
+      <Collapse id={panelId} expanded={opened} role="region" aria-label={title}>
         <Divider mt={20} />
         <Box mt={10}>{children}</Box>
       </Collapse>

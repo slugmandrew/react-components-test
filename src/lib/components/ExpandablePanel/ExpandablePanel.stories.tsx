@@ -229,15 +229,15 @@ type Story = StoryObj<typeof ExpandablePanel>
 export const Default: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    const dropdownArrow = canvas.getByLabelText(`${args.title}-panel-button`)
+    const dropdownArrow = canvas.getByRole("button", { name: `Expand ${args.title}` })
 
     /** Panel should be expanded after click on dropdown arrow */
     await userEvent.click(dropdownArrow)
-    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "false")
+    await expect(canvas.getByRole("region", { name: args.title })).toHaveAttribute("aria-hidden", "false")
 
     /** Wait for expand animation to finish (ensures consistent snapshot) */
     await waitFor(() => {
-      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("style", "box-sizing: border-box; opacity: 1; transition: opacity 200ms;")
+      expect(canvas.getByRole("region", { name: args.title })).toHaveAttribute("style", "box-sizing: border-box; opacity: 1; transition: opacity 200ms;")
     })
   },
 }
@@ -251,11 +251,13 @@ export const Disabled: Story = {
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    const dropdownArrow = canvas.getByLabelText(`${args.title}-panel-button`)
+    const dropdownArrow = canvas.getByRole("button", { name: `Expand ${args.title}` })
 
     /** Panel should not expand after click on dropdown arrow */
     await userEvent.click(dropdownArrow)
-    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
+    const region = canvas.getByRole("region", { hidden: true })
+    await expect(region).toHaveAttribute("aria-label", args.title)
+    await expect(region).toHaveAttribute("aria-hidden", "true")
   },
 }
 
@@ -373,7 +375,9 @@ export const WithActions: Story = {
     args.actions?.forEach((action) => expect(screen.queryByText(`${action.label}`)).toBeTruthy())
 
     /** Panel should still be collapsed */
-    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
+    const region = canvas.getByRole("region", { hidden: true })
+    await expect(region).toHaveAttribute("aria-label", args.title)
+    await expect(region).toHaveAttribute("aria-hidden", "true")
 
     /** Popover should not be shown after second click on button */
     await userEvent.click(popoverButton)
@@ -400,7 +404,7 @@ export const WithActions: Story = {
 
     /** Wait for collapse animation to finish and assert the panel is collapsed */
     await waitFor(() => {
-      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveStyle({
+      expect(canvas.getByRole("region", { hidden: true })).toHaveStyle({
         display: "none",
         height: "0px",
         opacity: "0",
@@ -436,19 +440,21 @@ export const CollapseOnClickAway: Story = {
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement)
-    const dropdownArrow = canvas.getByLabelText(`${args.title}-panel-button`)
+    const dropdownArrow = canvas.getByRole("button", { name: `Expand ${args.title}` })
 
     /** Panel should be expanded after click on dropdown arrow */
     await userEvent.click(dropdownArrow)
-    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "false")
+    await expect(await canvas.findByRole("region", { name: args.title })).toHaveAttribute("aria-hidden", "false")
 
     /** Panel should be collapsed after click away */
     await userEvent.click(document.body)
-    await expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveAttribute("aria-hidden", "true")
+    const region = await canvas.findByRole("region", { hidden: true })
+    await expect(region).toHaveAttribute("aria-label", args.title)
+    await expect(region).toHaveAttribute("aria-hidden", "true")
 
     /** Wait for collapse animation to finish and assert the panel is collapsed */
     await waitFor(() => {
-      expect(canvas.queryByLabelText(`${args.title}-panel-content`)).toHaveStyle({
+      expect(canvas.getByRole("region", { hidden: true })).toHaveStyle({
         display: "none",
         height: "0px",
         opacity: "0",

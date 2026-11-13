@@ -56,8 +56,12 @@ describe("SideDrawerTabbed", () => {
     )
 
     act(() => vi.runOnlyPendingTimers())
-    fireEvent.click(screen.getByRole("button", { name: "Properties Tab" }))
+    const propertiesTab = screen.getByRole("tab", { name: "Properties" })
+    expect(propertiesTab).toHaveAttribute("aria-selected", "false")
+    fireEvent.click(propertiesTab)
     expect(onTabChange).toHaveBeenCalledOnce()
+    expect(propertiesTab).toHaveAttribute("aria-selected", "true")
+    expect(screen.getByRole("tabpanel", { name: "Properties" })).toHaveTextContent("Document properties")
     expect(screen.getByText("Document properties")).toBeInTheDocument()
     expect(screen.getByText("Properties footer")).toBeInTheDocument()
 
@@ -85,9 +89,10 @@ describe("SideDrawerTabbed", () => {
     useGlobalStore.getState().setActiveLeftPanel("inspector")
     renderWithMantine(<SideDrawerTabbed name="inspector" location="left" tabs={tabs} pinnable onClose={onClose} />)
 
-    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    fireEvent.click(screen.getByRole("button", { name: "Pin panel" }))
     expect(useGlobalStore.getState().pinnedPanel.left).toBe("inspector")
-    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    const unpin = screen.getByRole("button", { name: "Unpin panel" })
+    fireEvent.click(unpin)
     expect(useGlobalStore.getState().pinnedPanel.left).toBeUndefined()
 
     fireEvent.click(screen.getByRole("button", { name: "Close side drawer" }))
@@ -106,7 +111,7 @@ describe("SideDrawerTabbed", () => {
     renderWithMantine(<SideDrawerTabbed name="documents" location="right" tabs={tabs} expandable pinnable />)
 
     expect(useGlobalStore.getState().pinnedPanel.right).toBeUndefined()
-    expect(screen.queryByRole("button", { name: "Pin" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Pin panel" })).not.toBeInTheDocument()
     expect(screen.getByLabelText("Expand panel")).toHaveStyle({ visibility: "hidden" })
   })
 })

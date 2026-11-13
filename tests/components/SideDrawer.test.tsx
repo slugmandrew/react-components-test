@@ -36,11 +36,15 @@ describe("SideDrawer", () => {
 
     expect(screen.getByTestId("side-drawer-right")).toHaveTextContent("Drawer content")
     expect(screen.getByTestId("side-drawer-footer")).toHaveTextContent("Footer actions")
-    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    const pin = screen.getByRole("button", { name: "Pin" })
+    expect(pin).toHaveAttribute("aria-pressed", "false")
+    fireEvent.click(pin)
     expect(useGlobalStore.getState().pinnedPanel.right).toBe("settings")
     expect(screen.getByRole("button", { name: "Close side drawer" })).toBeDisabled()
 
-    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    const unpin = screen.getByRole("button", { name: "Unpin" })
+    expect(unpin).toHaveAttribute("aria-pressed", "true")
+    fireEvent.click(unpin)
     expect(useGlobalStore.getState().pinnedPanel.right).toBeUndefined()
   })
 

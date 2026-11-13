@@ -8,11 +8,14 @@ describe("HeaderBurgerButton", () => {
 
   it("toggles the shared sidebar state", () => {
     renderWithMantine(<HeaderBurgerButton />)
-    const button = screen.getByRole("button")
+    const button = screen.getByRole("button", { name: "Open navigation menu" })
+    expect(button).toHaveAttribute("aria-expanded", "false")
 
     fireEvent.click(button)
     expect(useGlobalStore.getState().sidebarExpanded).toBe(true)
-    fireEvent.click(button)
+    const closeButton = screen.getByRole("button", { name: "Close navigation menu" })
+    expect(closeButton).toHaveAttribute("aria-expanded", "true")
+    fireEvent.click(closeButton)
     expect(useGlobalStore.getState().sidebarExpanded).toBe(false)
   })
 })

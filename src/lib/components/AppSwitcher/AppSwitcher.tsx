@@ -134,21 +134,25 @@ const AppSwitcherEntries: FC<{ currentApp?: AppName }> = ({ currentApp }) => {
 }
 
 /**
- * AppSwitcherLink renders a button for each application. If no URL is found, it renders a disabled button.
+ * AppSwitcherLink renders a native link for each available application and exposes unavailable applications as disabled links.
  */
 const AppSwitcherLink = ({ name, url, disabled }: { name: string; url: string; disabled?: boolean }) => {
+  const unavailable = disabled || !url
+
   return (
     <Anchor
       className={classes.switcherLink}
       key={name}
+      href={unavailable ? undefined : url}
+      target={unavailable ? undefined : "_blank"}
+      rel={unavailable ? undefined : "noopener noreferrer"}
+      role={unavailable ? "link" : undefined}
       variant={"subtle"}
       p={"sm"}
       px={"md"}
-      onClick={() => {
-        if (!disabled) window.open(url)
-      }}
-      data-disabled={disabled}
-      aria-label={`${name} Link`}
+      data-disabled={unavailable || undefined}
+      aria-disabled={unavailable || undefined}
+      aria-label={`${name} application`}
       underline={"never"}>
       <span className={classes.switcherIcon}>
         <Icon name={"arrow-up-right-from-square"} size={"sm"} />

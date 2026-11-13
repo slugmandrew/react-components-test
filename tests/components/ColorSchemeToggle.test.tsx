@@ -8,7 +8,13 @@ describe("ColorSchemeToggle", () => {
     ["dark", "light"],
   ] as const)("switches from %s to %s mode", async (initialScheme, expectedScheme) => {
     renderWithMantine(<ColorSchemeToggle />, { defaultColorScheme: initialScheme })
-    fireEvent.click(screen.getByRole("button", { name: "Color Scheme Toggle" }))
+    const toggle = screen.getByRole("button", { name: `Switch to ${expectedScheme} mode` })
+    expect(toggle).toHaveAttribute("aria-pressed", initialScheme === "dark" ? "true" : "false")
+    fireEvent.click(toggle)
     await waitFor(() => expect(document.documentElement).toHaveAttribute("data-mantine-color-scheme", expectedScheme))
+    expect(screen.getByRole("button", { name: `Switch to ${initialScheme} mode` })).toHaveAttribute(
+      "aria-pressed",
+      expectedScheme === "dark" ? "true" : "false",
+    )
   })
 })
