@@ -189,6 +189,7 @@ import {
   faHighlighter,
   faCirclePlus,
   faCircleMinus,
+  faGripDotsVertical,
 } from "@fortawesome/sharp-regular-svg-icons"
 import { library, type IconDefinition } from "@fortawesome/fontawesome-svg-core"
 
@@ -337,6 +338,7 @@ const iconDefinitions = {
   "grid-round-2": faGridRound2,
   "grip": faGrip,
   "grip-dots": faGripDots,
+  "grip-dots-vertical": faGripDotsVertical,
   "hand-pointer": faHandPointer,
   "handshake": faHandshake,
   "hashtag": faHashtag,

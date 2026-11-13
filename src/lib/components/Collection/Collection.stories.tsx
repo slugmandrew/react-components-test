@@ -14,6 +14,7 @@ import { ListItem, ListItemProps } from "components/ListItem/ListItem"
 import { FeatureStatus, FeatureStatusGrid } from "components/FeatureStatus/FeatureStatus"
 import { ItemStat, ItemStatGroup } from "components/ItemStat/ItemStat"
 import { ItemDescription } from "components/ItemDescription/ItemDescription"
+import { RowGrid } from "components/RowGrid/RowGrid"
 
 type ExampleItem = { name: string; label: string; type: "search" | "upload" | "download" }
 const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => {
@@ -489,9 +490,19 @@ const RowStatesExample: FC = () => {
   ]
   return (
     <Stack>
-      <ListItem icon={"file"} itemText={"Invoice"} simpleDetails={"invoice"} active modified onClick={() => setOpened("Invoice")} secondaryActions={actions} />
-      <ListItem icon={"file"} itemText={"Disabled invoice"} disabled onClick={() => setOpened("Disabled invoice")} secondaryActions={actions} />
-      <ListItem icon={"file"} itemText={"Display-only invoice"} simpleDetails={"No primary action"} />
+      <RowGrid bordered>
+        <ListItem
+          icon={"file"}
+          itemText={"Invoice"}
+          simpleDetails={"invoice"}
+          active
+          modified
+          onClick={() => setOpened("Invoice")}
+          secondaryActions={actions}
+        />
+        <ListItem icon={"file"} itemText={"Disabled invoice"} disabled onClick={() => setOpened("Disabled invoice")} secondaryActions={actions} />
+        <ListItem icon={"file"} itemText={"Display-only invoice"} simpleDetails={"No primary action"} />
+      </RowGrid>
       <Text>Opened: {opened || "none"}</Text>
       <Text>Edited: {edited || "none"}</Text>
     </Stack>

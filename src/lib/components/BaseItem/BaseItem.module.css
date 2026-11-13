@@ -24,7 +24,7 @@
 
     &:hover:not([data-disabled]) {
       /*box-shadow: var(--mantine-shadow-sm);*/
-      /*border-color: var(--mantine-color-gray-4);*/
+      /*border-color: var(--mantine-color-gray-4) !important;*/
     }
   }
 
