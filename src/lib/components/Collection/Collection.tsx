@@ -68,7 +68,7 @@ export const CollectionLayout = <T,>({
     const content = visibleItems.map((item) => (
       <Fragment key={getKey(item)}>{view === "grid" ? renderGridItem(item, density) : renderListItem(item, density)}</Fragment>
     ))
-    return view === "grid" ? <CardGrid>{content}</CardGrid> : <RowGrid>{content}</RowGrid>
+    return view === "grid" ? <CardGrid>{content}</CardGrid> : <RowGrid bordered>{content}</RowGrid>
   }
   return (
     <Stack>
