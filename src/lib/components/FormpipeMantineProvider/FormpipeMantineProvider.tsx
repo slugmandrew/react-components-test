@@ -208,8 +208,9 @@ const formpipeTheme: MantineThemeOverride = {
     },
     Card: {
       defaultProps: {
-        shadow: "xs",
-        radius: "sm",
+        shadow: "none",
+        radius: "lg",
+        bd: "1px solid var(--border-color)",
       },
     },
     Checkbox: Checkbox.extend({
