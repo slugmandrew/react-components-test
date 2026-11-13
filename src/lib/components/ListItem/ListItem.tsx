@@ -9,6 +9,7 @@ import { ActionItemProps, FormpipeIcon } from "../../../global/types"
 export type ListItemProps = ActionItemProps & {
   simpleDetails?: ReactNode
   isDeactivated?: boolean
+  type?: "card" | "item"
 }
 
 /**
@@ -24,6 +25,7 @@ export type ListItemProps = ActionItemProps & {
  * @param rest
  */
 export const ListItem: FC<ListItemProps> = ({
+  type = "item",
   itemText,
   icon,
   accentColor,
@@ -35,7 +37,7 @@ export const ListItem: FC<ListItemProps> = ({
   isDeactivated = false,
   ...rest
 }) => (
-  <BaseItem type={"item"} data-density={density} accentColor={accentColor} {...rest}>
+  <BaseItem type={type} data-density={density} accentColor={accentColor} {...rest}>
     <Box className={classes.internalWrapper} mod={{ density }}>
       <Group wrap={"nowrap"} pr={"md"}>
         {typeof icon === "string" ? (

@@ -95,6 +95,7 @@ export const Default: Story = {
 export const UploadCard: Story = {
   args: {
     ...Default.args,
+    type: "card",
     itemText: "Standard Document Upload",
     simpleDetails: "standard-document-upload",
     icon: "upload",
