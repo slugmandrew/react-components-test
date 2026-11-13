@@ -46,6 +46,7 @@
     "./NotificationDrawer.css": "./dist/lib/components/NotificationDrawer/NotificationDrawer.css",
     "./Page.css": "./dist/lib/components/Page/Page.css",
     "./Paper.css": "./dist/lib/components/Paper/Paper.css",
+    "./RowGrid.css": "./dist/lib/components/RowGrid/RowGrid.css",
     "./Table.css": "./dist/lib/components/Table/Table.css",
     "./Row.css": "./dist/lib/components/Row/Row.css",
     "./SelectionActionBar.css": "./dist/lib/components/SelectionActionBar/SelectionActionBar.css",
