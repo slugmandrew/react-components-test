@@ -25,7 +25,12 @@ export { ConfirmationModal } from "./components/ConfirmationModal/ConfirmationMo
 export { CopyableTextInput, type CopyableTextInputProps } from "./components/CopyableTextInput/CopyableTextInput"
 export { CopyablePasswordInput, type CopyablePasswordInputProps } from "./components/CopyablePasswordInput/CopyablePasswordInput"
 export { DocumentPagination, type DocumentPaginationProps } from "./components/DocumentPagination/DocumentPagination"
-export { DocumentViewer, type DocumentViewerProps, type DocumentHighlightOperator } from "./components/DocumentViewer/DocumentViewer"
+export {
+  DocumentViewer,
+  type DocumentViewerProps,
+  type DocumentViewerPagingProps,
+  type DocumentHighlightOperator,
+} from "./components/DocumentViewer/DocumentViewer"
 export { getPdfPage, renderPageAtScale, type PdfPage } from "./components/DocumentViewer/PdfWorker"
 export { ErrorDisplay, type ErrorDisplayProps } from "./components/ErrorDisplay/ErrorDisplay"
 export { ErrorReference, type ErrorReferenceProps, serialiseErrorReference } from "./components/ErrorReference/ErrorReference"

@@ -16,20 +16,21 @@ import { ZoomControls } from "components/DocumentViewer/ZoomControls"
 
 configurePdfWorker()
 
-type PdfViewerProps = Pick<DocumentViewerProps, "data" | "highlightTerms" | "highlightOperator"> & {
+type PdfViewerProps = Pick<DocumentViewerProps, "data" | "highlightTerms" | "highlightOperator" | "paging"> & {
   width: number
   onLoadError?: (error: Error) => void
-  onLoadSuccess?: () => void
+  onLoadSuccess?: DocumentViewerProps["onPdfLoadSuccess"]
 }
 
 /**
  * PDF preview with lazy page rendering, zoom, pagination, and search-match navigation.
- * A new Blob resets zoom, page position, and search state. Controls are disabled while
- * the first page renders or after loading fails; highlight extraction errors are reported separately.
+ * A new Blob resets zoom, internal page position, and search state. Controls are disabled while
+ * the initial page renders or after loading fails; highlight extraction errors are reported separately.
  *
  * @param width - Fallback viewport width in pixels. Non-positive values render no preview.
- * @param onLoadError - Handles PDF source/load/first-page-render errors instead of the default error toast.
- * @param onLoadSuccess - Called when document metadata loads; controls remain disabled until the first page renders.
+ * @param onLoadError - Handles PDF source/load/initial-page-render errors instead of the default error toast.
+ * @param onLoadSuccess - Reports the page count when metadata loads, before the initial page renders.
+ * @param paging - Render only the parent-selected page; buttons and search navigation request selection changes.
  */
 export const PdfViewer: FC<PdfViewerProps> = ({
   data,
@@ -38,6 +39,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   onLoadSuccess: onPdfLoadSuccess,
   highlightTerms,
   highlightOperator,
+  paging,
 }) => {
   const { toast } = useToast()
   const [showHighlights, setShowHighlights] = useState(true)
@@ -46,13 +48,20 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   const termsKey = contentHighlightTerms(highlightTerms?.join(" "), highlightOperator).join(" ")
   const textMatcher = useMemo(() => createPdfTextMatcher(termsKey.split(" "), highlightOperator), [termsKey, highlightOperator])
 
-  const [firstPageReady, setFirstPageReady] = useState(false)
+  const [initialPageReady, setInitialPageReady] = useState(false)
   const [loadFailed, setLoadFailed] = useState(false)
-  const loading = !firstPageReady && !loadFailed
+  const loading = !initialPageReady && !loadFailed
   const [key, setKey] = useState(0)
   const [pdfZoom, setPdfZoom] = useState(1)
   const pdfViewport = useRef<HTMLDivElement>(null)
   const [viewportWidth, setViewportWidth] = useState(width)
+  const pagingRef = useRef(paging)
+  const loadedData = useRef<Blob | null>(null)
+
+  // Keep navigation stable so recreating the paging object cannot repeat search-match navigation.
+  useLayoutEffect(() => {
+    pagingRef.current = paging
+  }, [paging])
 
   useLayoutEffect(() => {
     const viewport = pdfViewport.current
@@ -66,7 +75,8 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   }, [data, width])
 
   useLayoutEffect(() => {
-    setFirstPageReady(false)
+    setInitialPageReady(false)
+    loadedData.current = null
     setLoadFailed(false)
     setPdfZoom(1)
     setPageCount(0)
@@ -78,7 +88,38 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   }, [data])
 
   const [pageCount, setPageCount] = useState<number>(0)
-  const [pageNumber, setPageNumber] = useState<number>(1)
+  const [internalPageNumber, setPageNumber] = useState<number>(1)
+  const requestedPage = paging?.pageNumber
+  const normalisedPage = paging && Number.isFinite(paging.pageNumber) ? Math.trunc(paging.pageNumber) : 1
+  const pageNumber = paging ? Math.max(1, Math.min(pageCount || 1, normalisedPage)) : internalPageNumber
+  const lastCorrection = useRef<{ data: Blob; requested: number; corrected: number } | null>(null)
+
+  useEffect(() => {
+    const controlledPaging = pagingRef.current
+    if (!controlledPaging) {
+      lastCorrection.current = null
+      return
+    }
+
+    if (pageCount === 0 || loadedData.current !== data) return
+
+    if (requestedPage === pageNumber) {
+      lastCorrection.current = null
+      return
+    }
+
+    const previous = lastCorrection.current
+    if (previous?.data === data && Object.is(previous.requested, requestedPage) && previous.corrected === pageNumber) return
+
+    lastCorrection.current = { data, requested: controlledPaging.pageNumber, corrected: pageNumber }
+    controlledPaging.onPageNumberChange(pageNumber)
+  }, [data, pageCount, requestedPage, pageNumber])
+
+  useLayoutEffect(() => {
+    if (paging && pdfViewport.current) {
+      pdfViewport.current.scrollTop = 0
+    }
+  }, [paging !== undefined, pageNumber])
 
   // Search match navigation. Counts come from the browser's own PDF text extraction so "Match X of N"
   // stays in lockstep with the <mark> elements the text layer actually renders and can be walked exactly.
@@ -93,7 +134,12 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   const totalMatches = useMemo(() => (matchPageCounts ?? []).reduce((sum, count) => sum + count, 0), [matchPageCounts])
   const matchesCounted = matchPageCounts !== null
 
-  const scrollToPage = useCallback((target: number) => {
+  const navigateToPage = useCallback((target: number) => {
+    if (pagingRef.current) {
+      pagingRef.current.onPageNumberChange(target)
+      return
+    }
+
     const viewport = pdfViewport.current
     const page = viewport?.querySelector<HTMLElement>(`[data-pdf-page="${target}"]`)
     if (viewport && page) viewport.scrollTop += page.getBoundingClientRect().top - viewport.getBoundingClientRect().top
@@ -115,12 +161,12 @@ export const PdfViewer: FC<PdfViewerProps> = ({
 
   const increment = () => {
     const newPageNum = pageNumber + 1
-    scrollToPage(newPageNum <= pageCount ? newPageNum : pageCount)
+    navigateToPage(newPageNum <= pageCount ? newPageNum : pageCount)
   }
 
   const decrement = () => {
     const newPageNum = pageNumber - 1
-    scrollToPage(newPageNum >= 1 ? newPageNum : 1)
+    navigateToPage(newPageNum >= 1 ? newPageNum : 1)
   }
 
   useEffect(() => setCurrentMatch(0), [pdfDocument, textMatcher, highlighting])
@@ -136,19 +182,21 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   }, [currentMatch, matchPageCounts])
 
   useLayoutEffect(() => {
-    if (activeMatch) scrollToPage(activeMatch.page)
-  }, [activeMatch, scrollToPage])
+    if (activeMatch) {
+      navigateToPage(activeMatch.page)
+    }
+  }, [activeMatch, navigateToPage])
 
   const goToPreviousMatch = () => setCurrentMatch((match) => Math.max(1, match - 1))
   const goToNextMatch = () => setCurrentMatch((match) => Math.min(totalMatches, match + 1))
 
-  // When we successfully load a PDF, keep the document proxy (for match counting), set the page count and
-  // reset the page number, optionally calling a custom success function
+  // Keep the loaded PDF authoritative for page bounds, including after scanned pages are removed.
   const runPdfLoadSuccess = (pdf: PDFDocumentProxy): void => {
+    loadedData.current = data
     setPdfDocument(pdf)
     setPageCount(pdf.numPages)
     setPageNumber(1)
-    onPdfLoadSuccess?.()
+    onPdfLoadSuccess?.({ pageCount: pdf.numPages })
   }
 
   // When we fail to load a PDF, show a notification or call a custom error function
@@ -171,6 +219,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
   const buttonSize = "lg"
 
   const icons: IconProps[] = highlighting ? [{ name: "highlighter" }] : [{ name: "highlighter" }, { name: "slash" }]
+  const visiblePages = paging ? (pageCount > 0 ? [pageNumber] : []) : Array.from({ length: pageCount || 1 }, (_, index) => index + 1)
 
   const matchLabel = (() => {
     if (matchCountFailed) return "Unable to count matches"
@@ -263,7 +312,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
           ref={pdfViewport}
           data-testid="pdf-viewport"
           className={classes.pdfViewport}
-          onScroll={updateVisiblePage}
+          onScroll={paging ? undefined : updateVisiblePage}
           tabIndex={0}
           role="region"
           aria-label="PDF pages"
@@ -281,16 +330,16 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             onSourceError={runPdfLoadError}
             onLoadSuccess={runPdfLoadSuccess}
             noData={"No preview available"}>
-            {Array.from({ length: pageCount || 1 }, (_, index) => (
+            {visiblePages.map((page) => (
               <LazyPdfPage
-                key={index + 1}
-                pageNumber={index + 1}
-                onRenderSuccess={index === 0 ? () => setFirstPageReady(true) : undefined}
-                onRenderError={index === 0 ? runPdfLoadError : undefined}
+                key={page}
+                pageNumber={page}
+                onRenderSuccess={paging || page === 1 ? () => setInitialPageReady(true) : undefined}
+                onRenderError={paging || page === 1 ? runPdfLoadError : undefined}
                 width={viewportWidth * pdfZoom}
-                active={pageNumber === index + 1}
+                active={pageNumber === page}
                 scrollRoot={pdfViewport}
-                activeMatchIndex={activeMatch?.page === index + 1 ? currentMatch - 1 : undefined}
+                activeMatchIndex={activeMatch?.page === page ? currentMatch - 1 : undefined}
                 highlighting={highlighting}
                 renderText={renderHighlightedText}
               />

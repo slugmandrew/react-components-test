@@ -13,13 +13,21 @@ const PdfViewer = lazy(() => import("./PdfViewer").then(({ PdfViewer: Component 
 /** Search semantics shared with consumer applications, without an SDK dependency. */
 export type DocumentHighlightOperator = "ALL_WORDS" | "ANY_WORD" | "EXACT_PHRASE"
 
+export type DocumentViewerPagingProps = {
+  /** One-based PDF page number. Invalid values are normalised and clamped after loading. */
+  pageNumber: number
+  /** Receives navigation requests and corrections to invalid page numbers. */
+  onPageNumberChange: (pageNumber: number) => void
+}
+
 export type DocumentViewerProps = {
   data: Blob
   contentType: string
   highlightTerms?: readonly string[]
   highlightOperator?: DocumentHighlightOperator
   onPdfLoadError?: (error: Error) => void
-  onPdfLoadSuccess?: () => void
+  onPdfLoadSuccess?: (document: { pageCount: number }) => void
+  paging?: DocumentViewerPagingProps
 }
 
 type DocumentKind = "pdf" | "image" | "html" | "svg" | "xml" | "other"
@@ -64,8 +72,12 @@ function documentKind(contentType: string): DocumentKind {
  * @param highlightOperator - Defaults to whole-word highlighting; exact phrases can span text fragments and pages.
  * @param onPdfLoadError - Handles PDF source/load/render errors; overrides the default error toast.
  * @param onPdfLoadSuccess - Called when PDF metadata loads, before the first page necessarily finishes rendering.
+ * @param paging - PDF-only controlled single-page preview. Omit for continuous scrolling and internal navigation.
+ * The parent owns selection, including across Blob replacements. Loaded PDF bounds determine corrections:
+ * non-finite values become 1; fractions are truncated; values are clamped to 1…pageCount and reported once.
+ * Scrolling within the selected page remains available when it exceeds the viewport.
  */
-export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onPdfLoadError, onPdfLoadSuccess, highlightTerms, highlightOperator }) => {
+export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onPdfLoadError, onPdfLoadSuccess, highlightTerms, highlightOperator, paging }) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const [width, setWidth] = useState(0)
   const kind = documentKind(contentType)
@@ -94,6 +106,7 @@ export const DocumentViewer: FC<DocumentViewerProps> = ({ contentType, data, onP
           data={data}
           onLoadError={onPdfLoadError}
           onLoadSuccess={onPdfLoadSuccess}
+          paging={paging}
           width={width}
         />
       </Suspense>

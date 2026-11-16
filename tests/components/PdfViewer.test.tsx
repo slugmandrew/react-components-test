@@ -1,4 +1,4 @@
-import { ReactNode } from "react"
+import { ReactNode, StrictMode, useState } from "react"
 import { fireEvent, screen, waitFor } from "@testing-library/react"
 import { MantineProvider } from "@mantine/core"
 import { PdfViewer } from "components/DocumentViewer/PdfViewer"
@@ -83,6 +83,112 @@ function renderPdf({ width = 600 } = {}) {
   return render(<PdfViewer data={new Blob(["pdf"])} width={width} />)
 }
 describe("PdfViewer", () => {
+  test("requests controlled navigation without changing the parent's selection or responding to scrolling", () => {
+    const onPageNumberChange = vi.fn()
+    render(<PdfViewer data={new Blob(["pdf"])} width={600} paging={{ pageNumber: 2, onPageNumberChange }} />)
+    expect(screen.queryByTestId("pdf-canvas")).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 2" }))
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }))
+    expect(onPageNumberChange).toHaveBeenCalledExactlyOnceWith(3)
+    expect(screen.getByText("Page 2 of 3")).toBeInTheDocument()
+
+    const viewport = screen.getByRole("region", { name: "PDF pages" })
+    viewport.scrollTop = 200
+    fireEvent.scroll(viewport)
+    expect(viewport.scrollTop).toBe(200)
+    expect(onPageNumberChange).toHaveBeenCalledTimes(1)
+  })
+
+  test.each([
+    [8, 3],
+    [0, 1],
+    [-2, 1],
+    [2.9, 2],
+    [NaN, 1],
+    [Infinity, 1],
+  ])("corrects controlled page %s to %s only after loading, without repeated notifications", (requested, corrected) => {
+    const data = new Blob(["pdf"])
+    const onPageNumberChange = vi.fn()
+    const preview = () => (
+      <StrictMode>
+        <MantineProvider>
+          <PdfViewer data={data} width={600} paging={{ pageNumber: requested, onPageNumberChange: (page) => onPageNumberChange(page) }} />
+        </MantineProvider>
+      </StrictMode>
+    )
+    const { rerender } = render(preview())
+    expect(onPageNumberChange).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    expect(screen.getByTestId("pdf-canvas")).toHaveAttribute("data-page-number", String(corrected))
+    expect(onPageNumberChange).toHaveBeenCalledExactlyOnceWith(corrected)
+    rerender(preview())
+    expect(onPageNumberChange).toHaveBeenCalledTimes(1)
+  })
+
+  test("preserves controlled selection across new PDFs and corrects it when the document becomes shorter", () => {
+    const onPageNumberChange = vi.fn()
+    const preview = (data: Blob) => (
+      <MantineProvider>
+        <PdfViewer data={data} width={600} paging={{ pageNumber: 3, onPageNumberChange }} />
+      </MantineProvider>
+    )
+    const { rerender } = render(preview(new Blob(["first"])))
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 3" }))
+    expect(onPageNumberChange).not.toHaveBeenCalled()
+
+    rerender(preview(new Blob(["second"])))
+    expect(screen.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "true")
+    expect(onPageNumberChange).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    expect(screen.getByTestId("pdf-canvas")).toHaveAttribute("data-page-number", "3")
+    expect(onPageNumberChange).not.toHaveBeenCalled()
+
+    mocks.pdfPageCount = 2
+    rerender(preview(new Blob(["shorter"])))
+    expect(onPageNumberChange).not.toHaveBeenCalled()
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    expect(onPageNumberChange).toHaveBeenCalledExactlyOnceWith(2)
+    expect(screen.getByTestId("pdf-canvas")).toHaveAttribute("data-page-number", "2")
+  })
+
+  test("reports rendering errors on a controlled page other than page one", () => {
+    const onLoadError = vi.fn()
+    render(<PdfViewer data={new Blob(["pdf"])} width={600} onLoadError={onLoadError} paging={{ pageNumber: 2, onPageNumberChange: vi.fn() }} />)
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Fail rendering page 2" }))
+    expect(onLoadError).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ message: "Page render failed" }))
+    expect(screen.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "false")
+  })
+
+  test("shares search navigation with controlled selection without overriding subsequent external navigation", async () => {
+    mocks.pageTexts = ["", "payment", "payment"]
+    const data = new Blob(["pdf"])
+    const ControlledPreview = () => {
+      const [pageNumber, setPageNumber] = useState(1)
+      return (
+        <>
+          <button onClick={() => setPageNumber(3)}>Select last page</button>
+          <PdfViewer data={data} width={600} highlightTerms={["payment"]} paging={{ pageNumber, onPageNumberChange: (page) => setPageNumber(page) }} />
+        </>
+      )
+    }
+    render(<ControlledPreview />)
+    fireEvent.click(screen.getByRole("button", { name: "Finish loading PDF" }))
+    fireEvent.click(screen.getByRole("button", { name: "Finish rendering page 1" }))
+    expect(await screen.findByText("2 matches")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Next match" }))
+    expect(screen.getByTestId("pdf-canvas")).toHaveAttribute("data-page-number", "2")
+    expect(screen.getByText("Match 1 of 2")).toBeInTheDocument()
+
+    const viewport = screen.getByRole("region", { name: "PDF pages" })
+    viewport.scrollTop = 200
+    fireEvent.click(screen.getByRole("button", { name: "Select last page" }))
+    expect(screen.getByTestId("pdf-canvas")).toHaveAttribute("data-page-number", "3")
+    expect(viewport.scrollTop).toBe(0)
+  })
+
   test("fits the usable scroll width rather than overflowing behind the scrollbar", () => {
     vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(517)
     renderPdf({ width: 600 })
