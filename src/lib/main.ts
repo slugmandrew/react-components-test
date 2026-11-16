@@ -15,6 +15,7 @@ export { BaseModal, type BaseModalProps, type CommonModalProps } from "./compone
 export { Boundary, type BoundaryProps, type BoundaryErrorKind } from "./components/Boundary/Boundary"
 export { Button, type ButtonProps } from "./components/Button/Button"
 export { CardGrid } from "./components/CardGrid/CardGrid"
+export { CardSectionTitle } from "./components/CardSectionTitle/CardSectionTitle"
 export { CheckboxCard, type CheckboxCardProps } from "./components/CheckboxCard/CheckboxCard"
 export { CheckboxCardGroup } from "./components/CheckboxCardGroup/CheckboxCardGroup"
 export { ColorSchemeToggle } from "./components/ColorSchemeToggle/ColorSchemeToggle"
