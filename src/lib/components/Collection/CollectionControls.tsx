@@ -3,8 +3,7 @@ import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
 import { Box, ButtonGroup, Popover, Select, Stack, Switch, Text, TextInput, TextInputProps } from "@mantine/core"
 import { CollectionController, CollectionGrouping } from "../../hooks/useCollection"
-import { FC, ReactNode, useRef } from "react"
-import { CollectionDensity } from "../../utils/collection"
+import { FC, ReactNode } from "react"
 
 export type CollectionFilterProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery"> & {
   variant?: TextInputProps["variant"]
@@ -196,8 +195,8 @@ export const CollectionDisplayOptions: FC<CollectionDisplayOptionsProps> = ({
         <ActionIcon icon={"sliders"} variant={"subtle"} size={"lg"} aria-label={`Display options for ${label}`} tooltip={"Display options"} />
       </Popover.Target>
       <Popover.Dropdown aria-label={`Display options for ${label}`}>
-        <Stack gap={"md"}>
-          <Text size={"md"} fw={700}>
+        <Stack gap={"md"} py={"sm"}>
+          <Text ff={"heading"} size={"md"} fw={700}>
             Display options
           </Text>
           {sortControl ?? <CollectionSortControl label={label} sort={sort} setSort={setSort} sortLabel={sortLabel} />}

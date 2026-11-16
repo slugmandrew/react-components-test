@@ -190,6 +190,7 @@ import {
   faCirclePlus,
   faCircleMinus,
   faGripDotsVertical,
+  faTags,
 } from "@fortawesome/sharp-regular-svg-icons"
 import { library, type IconDefinition } from "@fortawesome/fontawesome-svg-core"
 
@@ -394,6 +395,7 @@ const iconDefinitions = {
   "stars": faStars,
   "sun-bright": faSunBright,
   "table-cells": faTableCells,
+  "tags": faTags,
   "text": faText,
   "thumbtack": faThumbtack,
   "thumbtack-slash": faThumbtackSlash,

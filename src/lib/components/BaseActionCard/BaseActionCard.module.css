@@ -38,6 +38,7 @@
 .bottomSection {
   flex: 1;
   min-width: 0;
+  align-items: flex-end;
 }
 
 /* Keep secondary actions above the invisible button layer. */
