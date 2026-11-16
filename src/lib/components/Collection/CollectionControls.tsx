@@ -1,10 +1,10 @@
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
-import { Box, ButtonGroup, Select, Popover, Stack, Switch, Text, TextInput, TextInputProps } from "@mantine/core"
+import { Box, ButtonGroup, Popover, Select, Stack, Switch, Text, TextInput, TextInputProps } from "@mantine/core"
 import { CollectionController, CollectionGrouping } from "../../hooks/useCollection"
 import { FC, ReactNode, useRef } from "react"
-import { CollectionDensity, CollectionView } from "../../utils/collection"
+import { CollectionDensity } from "../../utils/collection"
 
 export type CollectionFilterProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery"> & {
   variant?: TextInputProps["variant"]
@@ -58,18 +58,21 @@ export const CollectionFilter: FC<CollectionFilterProps> = ({ label, query, setQ
  * @param setSort - Updates the sort direction; the collection controller resets pagination.
  * @param sortLabel - Name of the sorted field; defaults to "Label".
  */
-export const CollectionSortControl: FC<CollectionSortControlProps> = ({ label, sort, setSort, sortLabel = "Label" }) => {
-  const props = {
-    label: "Sort by",
-    "aria-label": `Sort ${label}`,
-    value: sort,
-    data: [
+export const CollectionSortControl: FC<CollectionSortControlProps> = ({ label, sort, setSort, sortLabel = "Label" }) => (
+  <Select
+    variant={"outline"}
+    label={"Sort by"}
+    aria-label={`Sort ${label}`}
+    value={sort}
+    data={[
       { value: "asc", label: `${sortLabel} A–Z` },
       { value: "desc", label: `${sortLabel} Z–A` },
-    ],
-  }
-  return <Select {...props} allowDeselect={false} comboboxProps={{ withinPortal: false }} onChange={(value) => setSort(value === "desc" ? "desc" : "asc")} />
-}
+    ]}
+    allowDeselect={false}
+    comboboxProps={{ withinPortal: false }}
+    onChange={(value) => setSort(value === "desc" ? "desc" : "asc")}
+  />
+)
 
 /**
  * Switches grid/list presentation. The selected button is disabled; focus moves to the
@@ -79,14 +82,10 @@ export const CollectionSortControl: FC<CollectionSortControlProps> = ({ label, s
  * @param setView - Updates the view without resetting pagination.
  */
 export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, view, setView }) => {
-  const groupRef = useRef<HTMLDivElement>(null)
-  const changeView = (nextView: CollectionView) => {
-    setView(nextView)
-    // The selected button becomes disabled; keep keyboard focus inside the controls.
-    groupRef.current?.focus()
-  }
+  const isGridView = view === "grid"
+  const isListView = view === "list"
   return (
-    <Box ref={groupRef} tabIndex={-1}>
+    <Box tabIndex={-1}>
       <Text size={"md"} fw={700} mb={4}>
         View
       </Text>
@@ -94,23 +93,21 @@ export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, v
         <Button
           size={"sm"}
           fullWidth
-          variant={"outline"}
-          disabled={view === "grid"}
+          variant={isGridView ? "filled" : "outline"}
           leftIcon={"table-cells"}
           aria-label={"Toggle Grid View"}
-          aria-pressed={view === "grid"}
-          onClick={() => changeView("grid")}>
+          aria-pressed={isGridView}
+          onClick={() => setView("grid")}>
           Grid
         </Button>
         <Button
           size={"sm"}
           fullWidth
-          variant={"outline"}
-          disabled={view === "list"}
+          variant={isListView ? "filled" : "outline"}
           leftIcon={"list-ul"}
           aria-label={"Toggle List View"}
-          aria-pressed={view === "list"}
-          onClick={() => changeView("list")}>
+          aria-pressed={isListView}
+          onClick={() => setView("list")}>
           List
         </Button>
       </ButtonGroup>
@@ -126,13 +123,10 @@ export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, v
  * @param setDensity - Updates density for both grid and list renderers.
  */
 export const CollectionDensityControl: FC<CollectionDensityControlProps> = ({ label, density, setDensity }) => {
-  const groupRef = useRef<HTMLDivElement>(null)
-  const changeDensity = (nextDensity: CollectionDensity) => {
-    setDensity(nextDensity)
-    groupRef.current?.focus()
-  }
+  const isRegularDensity = density === "regular"
+  const isCompactDensity = density === "compact"
   return (
-    <Box ref={groupRef} tabIndex={-1}>
+    <Box tabIndex={-1}>
       <Text size={"md"} fw={700} mb={4}>
         Density
       </Text>
@@ -140,21 +134,19 @@ export const CollectionDensityControl: FC<CollectionDensityControlProps> = ({ la
         <Button
           size={"sm"}
           fullWidth
-          variant={"outline"}
-          disabled={density === "regular"}
+          variant={isRegularDensity ? "filled" : "outline"}
           aria-label={`Regular density for ${label}`}
-          aria-pressed={density === "regular"}
-          onClick={() => changeDensity("regular")}>
+          aria-pressed={isRegularDensity}
+          onClick={() => setDensity("regular")}>
           Regular
         </Button>
         <Button
           size={"sm"}
           fullWidth
-          variant={"outline"}
-          disabled={density === "compact"}
+          variant={isCompactDensity ? "filled" : "outline"}
           aria-label={`Compact density for ${label}`}
-          aria-pressed={density === "compact"}
-          onClick={() => changeDensity("compact")}>
+          aria-pressed={isCompactDensity}
+          onClick={() => setDensity("compact")}>
           Compact
         </Button>
       </ButtonGroup>
