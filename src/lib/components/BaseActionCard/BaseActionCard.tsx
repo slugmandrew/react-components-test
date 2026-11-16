@@ -47,7 +47,7 @@ export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>
               {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
             </>
           ) : (
-            <Group mt={"xs"}>
+            <Group mt={"xs"} align="flex-end">
               <div className={classes.bottomSection}>{bottomSection}</div>
               {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
             </Group>
