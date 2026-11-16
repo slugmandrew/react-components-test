@@ -15,6 +15,7 @@ import { FeatureStatus, FeatureStatusGrid } from "components/FeatureStatus/Featu
 import { ItemStat, ItemStatGroup } from "components/ItemStat/ItemStat"
 import { ItemDescription } from "components/ItemDescription/ItemDescription"
 import { RowGrid } from "components/RowGrid/RowGrid"
+import { CardSectionTitle } from "components/CardSectionTitle/CardSectionTitle"
 
 type ExampleItem = { name: string; label: string; type: "search" | "upload" | "download" }
 const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => {
@@ -70,6 +71,7 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
           <ItemStat stat={"0"} label={"editable keys"} />
         </ItemStatGroup>
         <Divider />
+        <CardSectionTitle color={"blue"}>Available Features</CardSectionTitle>
         <FeatureStatusGrid>
           <FeatureStatus enabled={true} label={"History"} />
           <FeatureStatus enabled={false} label={"Downloading"} />
@@ -80,7 +82,7 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
     ),
     secondaryActions: [
       { label: "Edit", icon: "pen-to-square", onClick: () => alert(`${item.label} edited!`) },
-      { label: "Delete", icon: "trash-can", onClick: () => alert(`${item.label} deleted!`) },
+      { label: "Delete", icon: "trash-can", onClick: () => alert(`${item.label} deleted!`), color: "red" },
     ],
   }
 }

@@ -46,7 +46,6 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
         mod={{ clickable, modified, active, disabled, type }}
         onClick={!disabled ? onClick : undefined}
         style={{
-          // "--card-hover-bg": `light-dark(var(--mantine-color-${accentColor || "petroleum"}-0), var(--mantine-color-${accentColor || "petroleum"}-9)`,
           "--card-accent-color": `light-dark(var(--mantine-color-${accentColor || "petroleum"}-1), var(--mantine-color-${accentColor || "petroleum"}-8)`,
         }}
         {...rest}>

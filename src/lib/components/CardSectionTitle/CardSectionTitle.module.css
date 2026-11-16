@@ -1,0 +1,9 @@
+
+
+.cardSectionTitle {
+  color: var(--card-title-color);
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}

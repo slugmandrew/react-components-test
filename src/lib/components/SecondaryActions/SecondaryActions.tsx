@@ -1,11 +1,15 @@
 import { FC } from "react"
-import { Group, Menu, Text, Tooltip } from "@mantine/core"
+import { Box, Group, Menu, Text, Tooltip } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { IconGraphic } from "../Icon/IconGraphic"
 import { FormpipeMenuItem } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
+import classes from "./SecondaryActions.module.css"
 
-type SecondaryActionsProps = { items: FormpipeMenuItem[]; className?: string }
+type SecondaryActionsProps = {
+  items: FormpipeMenuItem[]
+  className?: string
+}
 
 /**
  * Internal action group shared by cards and rows. Desktop actions are buttons; mobile uses a menu.
@@ -38,11 +42,16 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
           </Menu.Dropdown>
         </Menu>
       ) : (
-        items.map(({ color, icon, label, onClick }, index) => (
+        items.map(({ color = "petroleum", icon, label, onClick }, index) => (
           <Tooltip label={label}>
-            <div onClick={onClick}>
+            <Box
+              onClick={onClick}
+              style={{
+                "--action-hover-color": `var(--mantine-color-${color}-filled)`,
+              }}
+              className={classes.secondaryActionIcon}>
               <IconGraphic key={index} icon={icon} aria-label={label} size={"md"} />
-            </div>
+            </Box>
           </Tooltip>
         ))
       )}

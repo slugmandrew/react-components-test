@@ -46,19 +46,6 @@
   }
 }
 
-.secondaryText {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 1;
-}
-
-/* Keep secondary actions above the invisible button layer. */
-.secondaryActions {
-  position: relative;
-  z-index: 2;
-}
-
 /* Opacity preserves the actions' space and keeps them reachable by keyboard. */
 @media (hover: hover) and (pointer: fine) {
   .secondaryActions:not([data-mobile]) {

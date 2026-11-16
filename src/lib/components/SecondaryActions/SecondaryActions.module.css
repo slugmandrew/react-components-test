@@ -1,0 +1,6 @@
+.secondaryActionIcon {
+  padding: var(--mantine-spacing-xs);
+  &:hover {
+    color: var(--action-hover-color);
+  }
+}

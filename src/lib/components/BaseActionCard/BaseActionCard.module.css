@@ -41,13 +41,12 @@
   align-items: flex-end;
 }
 
-/* Keep secondary actions above the invisible button layer. */
 .secondaryActions {
+  padding-top: var(--mantine-spacing-xs);
   display: flex;
   flex-direction: row;
   justify-content: flex-end;
   position: relative;
-  z-index: 2;
 }
 
 /* Opacity preserves the actions' space and keeps them reachable by keyboard. */
