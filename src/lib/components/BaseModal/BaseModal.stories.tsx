@@ -7,7 +7,7 @@ import { PasswordInput, Stack, TextInput } from "@mantine/core"
 
 const meta = {
   component: BaseModal,
-  title: "Formpipe/Modals/BaseModal",
+  title: "Lasernet/Modals/BaseModal",
   args: {
     title: "Base Modal",
   },

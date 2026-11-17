@@ -1,6 +1,6 @@
 # Agent Guide
 
-This repository is the shared React component foundation for Formpipe products. Future changes should assume high downstream impact: a change here can affect multiple applications, Storybook coverage, sandbox routes, and exported testing helpers at the same time.
+This repository is the shared React component foundation for Lasernet products. Future changes should assume high downstream impact: a change here can affect multiple applications, Storybook coverage, sandbox routes, and exported testing helpers at the same time.
 
 ## What Lives Here
 

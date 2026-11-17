@@ -6,7 +6,7 @@ import { sidebarNavItems } from "../../../storybook/mixins"
 import { mockBottomLinkItem, MockLink, mockLinkPropName, MockLinkProps, MockRouterProvider, useMockRouter } from "../../../storybook/mocks"
 
 const meta = {
-  title: "Formpipe/Sidebar",
+  title: "Lasernet/Sidebar",
   component: Sidebar,
   args: {
     items: sidebarNavItems.slice(0, 5),

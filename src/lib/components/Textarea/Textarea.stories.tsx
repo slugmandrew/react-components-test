@@ -22,7 +22,7 @@ type Story = StoryObj<typeof Textarea>
  */
 export const Default: Story = {
   args: {
-    label: "Formpipe Text Area",
+    label: "Lasernet Text Area",
   },
 }
 
@@ -31,7 +31,7 @@ export const Default: Story = {
  */
 export const Autosize: Story = {
   args: {
-    label: "Formpipe Text Area",
+    label: "Lasernet Text Area",
     size: "sm",
     rows: 1,
     maxRows: 5,
@@ -44,8 +44,8 @@ export const Autosize: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "Formpipe Text Area",
-    value: "Formpipe Text Area Disabled",
+    label: "Lasernet Text Area",
+    value: "Lasernet Text Area Disabled",
     disabled: true,
   },
 }
@@ -55,7 +55,7 @@ export const Disabled: Story = {
  */
 export const Placeholder: Story = {
   args: {
-    label: "Formpipe Text Area",
+    label: "Lasernet Text Area",
     placeholder: "Test placeholder...",
   },
 }
@@ -76,7 +76,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Text Area",
+    label: "Lasernet Text Area",
   },
 }
 
@@ -92,14 +92,14 @@ export const WithDescription: Story = {
 
 export const WithLabelAndDescription: Story = {
   args: {
-    label: "Formpipe Text Area",
+    label: "Lasernet Text Area",
     description: "This is a test description sentence.",
   },
 }
 
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
-    label: "Formpipe Text Area",
+    label: "Lasernet Text Area",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },

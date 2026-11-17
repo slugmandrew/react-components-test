@@ -22,7 +22,7 @@ type Story = StoryObj<typeof TimeInput>
  */
 export const Default: Story = {
   args: {
-    label: "Formpipe Time Input",
+    label: "Lasernet Time Input",
   },
 }
 
@@ -31,7 +31,7 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "Formpipe Time Input",
+    label: "Lasernet Time Input",
     disabled: true,
   },
 }
@@ -60,7 +60,7 @@ export const Error: Story = {
  */
 export const WithLabel: Story = {
   args: {
-    label: "Formpipe Time Input",
+    label: "Lasernet Time Input",
   },
 }
 
@@ -75,14 +75,14 @@ export const WithDescription: Story = {
 
 export const WithLabelAndDescription: Story = {
   args: {
-    label: "Formpipe Time Input",
+    label: "Lasernet Time Input",
     description: "This is a test description sentence.",
   },
 }
 
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
-    label: "Formpipe Time Input",
+    label: "Lasernet Time Input",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },

@@ -73,7 +73,7 @@ export const Disabled: Story = {
  */
 export const WithLabel: Story = {
   args: {
-    label: "Formpipe Checkbox",
+    label: "Lasernet Checkbox",
   },
 }
 
@@ -82,7 +82,7 @@ export const WithLabel: Story = {
  */
 export const WithLabelLeft: Story = {
   args: {
-    label: "Formpipe Checkbox",
+    label: "Lasernet Checkbox",
     labelPosition: "left",
   },
 }
@@ -92,8 +92,8 @@ export const WithLabelLeft: Story = {
  */
 export const WithDescription: Story = {
   args: {
-    label: "Formpipe Checkbox",
-    description: "Formpipe Checkbox description example text",
+    label: "Lasernet Checkbox",
+    description: "Lasernet Checkbox description example text",
   },
 }
 
@@ -102,7 +102,7 @@ export const WithDescription: Story = {
  */
 export const WithError: Story = {
   args: {
-    label: "Formpipe Checkbox",
+    label: "Lasernet Checkbox",
     error: "There is something wrong!",
   },
 }
@@ -112,40 +112,40 @@ export const WithError: Story = {
  */
 export const ExtraSmall = {
   args: {
-    label: "Formpipe Extra Small Checkbox",
-    description: "Formpipe Checkbox description example text",
+    label: "Lasernet Extra Small Checkbox",
+    description: "Lasernet Checkbox description example text",
     size: "xs",
   },
 }
 
 export const Small = {
   args: {
-    label: "Formpipe Small Checkbox",
-    description: "Formpipe Checkbox description example text",
+    label: "Lasernet Small Checkbox",
+    description: "Lasernet Checkbox description example text",
     size: "sm",
   },
 }
 
 export const Medium = {
   args: {
-    label: "Formpipe Medium Checkbox",
-    description: "Formpipe Checkbox description example text",
+    label: "Lasernet Medium Checkbox",
+    description: "Lasernet Checkbox description example text",
     size: "md",
   },
 }
 
 export const Large = {
   args: {
-    label: "Formpipe Large Checkbox",
-    description: "Formpipe Checkbox description example text",
+    label: "Lasernet Large Checkbox",
+    description: "Lasernet Checkbox description example text",
     size: "lg",
   },
 }
 
 export const ExtraLarge = {
   args: {
-    label: "Formpipe Extra Large Checkbox",
-    description: "Formpipe Checkbox description example text",
+    label: "Lasernet Extra Large Checkbox",
+    description: "Lasernet Checkbox description example text",
     size: "xl",
   },
 }

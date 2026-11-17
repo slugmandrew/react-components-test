@@ -18,7 +18,7 @@ const actions: SelectionAction[] = [
 ]
 
 const meta = {
-  title: "Formpipe/SelectionActionBar",
+  title: "Lasernet/SelectionActionBar",
   component: SelectionActionBar,
   args: { selectedCount: 3, selectionLabel: "3 documents selected", onClear: fn(), actions },
   parameters: { layout: "padded" },

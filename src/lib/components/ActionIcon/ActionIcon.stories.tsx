@@ -5,7 +5,7 @@ import { ActionIcon } from "./ActionIcon"
 import { iconControl, sizeControl, variantControl } from "../../../storybook/mixins"
 
 const meta = {
-  title: "Formpipe/ActionIcon",
+  title: "Lasernet/ActionIcon",
   component: ActionIcon,
   parameters: {
     layout: "centered",

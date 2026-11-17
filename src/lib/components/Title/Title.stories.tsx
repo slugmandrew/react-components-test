@@ -3,7 +3,7 @@ import { Title } from "./Title"
 import { iconControl } from "../../../storybook/mixins"
 
 const meta = {
-  title: "Formpipe/Title",
+  title: "Lasernet/Title",
   component: Title,
   parameters: {
     layout: `padded`,

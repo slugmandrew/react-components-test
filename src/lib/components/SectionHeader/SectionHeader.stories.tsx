@@ -22,7 +22,7 @@ const CheckboxCards: FC = () => {
 }
 
 export default {
-  title: "Formpipe/SectionHeader",
+  title: "Lasernet/SectionHeader",
   component: SectionHeader,
 } satisfies Meta<typeof SectionHeader>
 

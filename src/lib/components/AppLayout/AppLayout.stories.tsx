@@ -342,9 +342,9 @@ const SideDrawerCheckboxCardButton: FC = () => {
       </Button>
       <SideDrawer name={"checkbox-cards"} location={"right"} title={"Side Drawer"} pinnable>
         <Stack>
-          <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-          <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
-          <CheckboxCard label="Formpipe Checkbox Card" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Lasernet Checkbox Card" description="Lasernet Checkbox Card description example text" />
+          <CheckboxCard label="Lasernet Checkbox Card" description="Lasernet Checkbox Card description example text" />
+          <CheckboxCard label="Lasernet Checkbox Card" description="Lasernet Checkbox Card description example text" />
         </Stack>
       </SideDrawer>
     </Page>
@@ -367,9 +367,9 @@ const SideDrawerFormFieldsButton: FC = () => {
             title: "Form Fields",
             content: (
               <Stack>
-                <TextInput label="Formpipe Text Input" description="Formpipe Text Input description example text" />
-                <TextInput label="Formpipe Text Input" description="Formpipe Text Input description example text" />
-                <TextInput label="Formpipe Text Input" description="Formpipe Text Input description example text" />
+                <TextInput label="Lasernet Text Input" description="Lasernet Text Input description example text" />
+                <TextInput label="Lasernet Text Input" description="Lasernet Text Input description example text" />
+                <TextInput label="Lasernet Text Input" description="Lasernet Text Input description example text" />
               </Stack>
             ),
           },
@@ -447,7 +447,7 @@ const MockPage: FC = () => (
 )
 
 const meta = {
-  title: "Formpipe/AppLayout",
+  title: "Lasernet/AppLayout",
   component: AppLayout,
   parameters: {
     layout: "center",
@@ -881,13 +881,13 @@ export const WithFormElements: Story = {
       <Page header={{ ...MockPageHeaderProps }}>
         <FormExample />
         <CheckboxCardGroup>
-          <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Lasernet Checkbox Card 1" description="Lasernet Checkbox Card description example text" />
           <CheckboxCard
-            label="Formpipe Checkbox Card 2"
-            description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+            label="Lasernet Checkbox Card 2"
+            description="Lasernet Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
           />
-          <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
-          <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+          <CheckboxCard label="Lasernet Checkbox Card 3" description="Lasernet Checkbox Card description example text" />
+          <CheckboxCard label="Lasernet Checkbox Card 4" description="Lasernet Checkbox Card description example text" />
         </CheckboxCardGroup>
       </Page>
     ),

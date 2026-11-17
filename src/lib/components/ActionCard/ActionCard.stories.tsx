@@ -7,7 +7,7 @@ import React from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
 
 const meta = {
-  title: "Formpipe/Cards/ActionCard",
+  title: "Lasernet/Cards/ActionCard",
   component: ActionCard,
   argTypes: {
     text: {

@@ -4,7 +4,7 @@ import { expect, fn, userEvent, within } from "storybook/test"
 import { iconControl } from "../../../storybook/mixins"
 
 const meta = {
-  title: "Formpipe/Cards/StatCard",
+  title: "Lasernet/Cards/StatCard",
   component: StatCard,
   argTypes: {
     text: {

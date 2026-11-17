@@ -8,7 +8,7 @@ import { iconControl } from "../../../storybook/mixins"
  */
 const meta = {
   component: ListCard,
-  title: "Formpipe/Cards/ListCard",
+  title: "Lasernet/Cards/ListCard",
   argTypes: {
     text: {
       control: "text",

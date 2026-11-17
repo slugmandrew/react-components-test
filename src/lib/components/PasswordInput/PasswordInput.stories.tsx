@@ -23,20 +23,20 @@ type Story = StoryObj<typeof PasswordInput>
  */
 export const Default: Story = {
   args: {
-    label: "Formpipe Password Input",
+    label: "Lasernet Password Input",
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const emailInput = canvas.getByLabelText("Formpipe Password Input", {
+    const emailInput = canvas.getByLabelText("Lasernet Password Input", {
       selector: "input",
     })
 
-    await userEvent.type(emailInput, "Formpipe Password Input Default", {
+    await userEvent.type(emailInput, "Lasernet Password Input Default", {
       delay: 100,
     })
 
     /** Input should have updated */
-    expect(emailInput).toHaveDisplayValue("Formpipe Password Input Default")
+    expect(emailInput).toHaveDisplayValue("Lasernet Password Input Default")
   },
 }
 
@@ -45,22 +45,22 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "Formpipe Password Input",
-    value: "Formpipe Password Input Disabled",
+    label: "Lasernet Password Input",
+    value: "Lasernet Password Input Disabled",
     disabled: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const emailInput = canvas.getByLabelText("Formpipe Password Input", {
+    const emailInput = canvas.getByLabelText("Lasernet Password Input", {
       selector: "input",
     })
 
-    await userEvent.type(emailInput, "Formpipe Password Input Default", {
+    await userEvent.type(emailInput, "Lasernet Password Input Default", {
       delay: 100,
     })
 
     /** Input should not have updated as it is disabled */
-    expect(emailInput).toHaveDisplayValue("Formpipe Password Input Disabled")
+    expect(emailInput).toHaveDisplayValue("Lasernet Password Input Disabled")
   },
 }
 
@@ -69,7 +69,7 @@ export const Disabled: Story = {
  */
 export const Placeholder: Story = {
   args: {
-    label: "Formpipe Password Input",
+    label: "Lasernet Password Input",
     placeholder: "Test placeholder...",
   },
   play: async ({ canvasElement }) => {
@@ -97,7 +97,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Password Input",
+    label: "Lasernet Password Input",
   },
 }
 
@@ -113,14 +113,14 @@ export const WithDescription: Story = {
 
 export const WithLabelAndDescription: Story = {
   args: {
-    label: "Formpipe Password Input",
+    label: "Lasernet Password Input",
     description: "This is a test description sentence.",
   },
 }
 
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
-    label: "Formpipe Password Input",
+    label: "Lasernet Password Input",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },

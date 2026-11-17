@@ -6,7 +6,7 @@ import { CardGrid } from "../CardGrid/CardGrid"
 import React from "react"
 
 const meta = {
-  title: "Formpipe/Cards/UserCard",
+  title: "Lasernet/Cards/UserCard",
   component: UserCard,
   argTypes: {
     onClick: {

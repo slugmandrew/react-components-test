@@ -3,7 +3,7 @@ import { useState } from "react"
 import { expect, userEvent, within } from "storybook/test"
 import { CopyablePasswordInput, CopyablePasswordInputProps } from "./CopyablePasswordInput"
 const meta = {
-  title: "Formpipe/CopyablePasswordInput",
+  title: "Lasernet/CopyablePasswordInput",
   component: CopyablePasswordInput,
   args: { label: "Client secret", value: "example-secret-123" },
   decorators: [

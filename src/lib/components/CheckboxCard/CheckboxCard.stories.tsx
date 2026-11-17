@@ -10,10 +10,10 @@ import { CheckboxCardGroup } from "../CheckboxCardGroup/CheckboxCardGroup"
  */
 const meta = {
   component: CheckboxCard,
-  title: "Formpipe/CheckboxCard",
+  title: "Lasernet/CheckboxCard",
   args: {
     checked: false,
-    label: "Formpipe Checkbox Card",
+    label: "Lasernet Checkbox Card",
     onChange: fn(),
   },
   argTypes: {
@@ -87,15 +87,15 @@ export const DisabledFalse: Story = {
 
 export const WithDescription: Story = {
   args: {
-    label: "Formpipe Checkbox Card",
-    description: "Formpipe Checkbox Card description example text",
+    label: "Lasernet Checkbox Card",
+    description: "Lasernet Checkbox Card description example text",
   },
 }
 
 export const WithLongDescription: Story = {
   args: {
-    label: "Formpipe Checkbox Card",
-    description: "Formpipe Checkbox Card description example text and some more text to make it longer",
+    label: "Lasernet Checkbox Card",
+    description: "Lasernet Checkbox Card description example text and some more text to make it longer",
   },
 }
 
@@ -130,8 +130,8 @@ export const ExternalChecked: Story = {
   args: {
     checked: false,
     externalChecked: true,
-    label: "Formpipe Checkbox Card",
-    description: "Formpipe Checkbox Card description example text",
+    label: "Lasernet Checkbox Card",
+    description: "Lasernet Checkbox Card description example text",
   },
 }
 
@@ -140,8 +140,8 @@ export const ExternalCheckedWithCustomIcon: Story = {
     checked: false,
     externalChecked: true,
     externalCheckedIcon: "users",
-    label: "Formpipe Checkbox Card",
-    description: "Formpipe Checkbox Card description example text",
+    label: "Lasernet Checkbox Card",
+    description: "Lasernet Checkbox Card description example text",
   },
 }
 
@@ -149,13 +149,13 @@ export const InsideGroup = () => (
   <Stack>
     <Center>Group - heights do not match (should use CheckboxCardGroup) ❌</Center>
     <Group>
-      <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Lasernet Checkbox Card 1" description="Lasernet Checkbox Card description example text" />
       <CheckboxCard
-        label="Formpipe Checkbox Card 2"
-        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+        label="Lasernet Checkbox Card 2"
+        description="Lasernet Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
       />
-      <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Lasernet Checkbox Card 3" description="Lasernet Checkbox Card description example text" />
+      <CheckboxCard label="Lasernet Checkbox Card 4" description="Lasernet Checkbox Card description example text" />
     </Group>
   </Stack>
 )
@@ -163,13 +163,13 @@ export const InsideGroup = () => (
 export const InsideStack = () => (
   <Stack>
     <Center>Stack - Cards reach their maximum width at a certain breakpoint (only use inside drawers, modals etc) ❌</Center>
-    <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard label="Lasernet Checkbox Card 1" description="Lasernet Checkbox Card description example text" />
     <CheckboxCard
-      label="Formpipe Checkbox Card 2"
-      description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+      label="Lasernet Checkbox Card 2"
+      description="Lasernet Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
     />
-    <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
-    <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+    <CheckboxCard label="Lasernet Checkbox Card 3" description="Lasernet Checkbox Card description example text" />
+    <CheckboxCard label="Lasernet Checkbox Card 4" description="Lasernet Checkbox Card description example text" />
   </Stack>
 )
 
@@ -177,13 +177,13 @@ export const InsideCardGroup = () => (
   <Stack>
     <Center>CheckboxCardGroup - Using this ensures height is uniform across rows, with multiple cards on a single row ✔️</Center>
     <CheckboxCardGroup>
-      <CheckboxCard label="Formpipe Checkbox Card 1" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Lasernet Checkbox Card 1" description="Lasernet Checkbox Card description example text" />
       <CheckboxCard
-        label="Formpipe Checkbox Card 2"
-        description="Formpipe Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
+        label="Lasernet Checkbox Card 2"
+        description="Lasernet Checkbox Card description example text but this one is a lot longer so it wraps onto two lines"
       />
-      <CheckboxCard label="Formpipe Checkbox Card 3" description="Formpipe Checkbox Card description example text" />
-      <CheckboxCard label="Formpipe Checkbox Card 4" description="Formpipe Checkbox Card description example text" />
+      <CheckboxCard label="Lasernet Checkbox Card 3" description="Lasernet Checkbox Card description example text" />
+      <CheckboxCard label="Lasernet Checkbox Card 4" description="Lasernet Checkbox Card description example text" />
     </CheckboxCardGroup>
   </Stack>
 )

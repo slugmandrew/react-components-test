@@ -7,7 +7,7 @@ import LasernetLogoDarkMode from "../../../storybook/assets/Lasernet-Logo-Off-Wh
 import { Title } from "components/Title/Title"
 
 const meta = {
-  title: "Formpipe/Header",
+  title: "Lasernet/Header",
   component: Header,
   args: {
     customConfig: {

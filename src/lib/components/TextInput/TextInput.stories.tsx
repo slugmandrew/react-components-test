@@ -28,23 +28,23 @@ type Story = StoryObj<typeof TextInput>
  */
 export const Default: Story = {
   args: {
-    label: "Formpipe Text Input",
+    label: "Lasernet Text Input",
     withAsterisk: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const emailInput = canvas.getByLabelText("Formpipe Text Input", {
+    const emailInput = canvas.getByLabelText("Lasernet Text Input", {
       selector: "input",
       // Substring match: Mantine appends an aria-hidden " *" required indicator to the label text
       exact: false,
     })
 
-    await userEvent.type(emailInput, "Formpipe Text Input Default", {
+    await userEvent.type(emailInput, "Lasernet Text Input Default", {
       delay: 100,
     })
 
     /** Input should have updated */
-    expect(emailInput).toHaveDisplayValue("Formpipe Text Input Default")
+    expect(emailInput).toHaveDisplayValue("Lasernet Text Input Default")
   },
 }
 
@@ -53,24 +53,24 @@ export const Default: Story = {
  */
 export const Disabled: Story = {
   args: {
-    label: "Formpipe Text Input",
-    value: "Formpipe Text Input Disabled",
+    label: "Lasernet Text Input",
+    value: "Lasernet Text Input Disabled",
     disabled: true,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const emailInput = canvas.getByLabelText("Formpipe Text Input", {
+    const emailInput = canvas.getByLabelText("Lasernet Text Input", {
       selector: "input",
       // Substring match: Mantine appends an aria-hidden " *" required indicator to the label text
       exact: false,
     })
 
-    await userEvent.type(emailInput, "Formpipe Text Input Default", {
+    await userEvent.type(emailInput, "Lasernet Text Input Default", {
       delay: 100,
     })
 
     /** Input should not have updated as it is disabled */
-    expect(emailInput).toHaveDisplayValue("Formpipe Text Input Disabled")
+    expect(emailInput).toHaveDisplayValue("Lasernet Text Input Disabled")
   },
 }
 
@@ -106,7 +106,7 @@ export const Error: Story = {
 export const WithLabel: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Text Input",
+    label: "Lasernet Text Input",
   },
 }
 
@@ -123,7 +123,7 @@ export const WithDescription: Story = {
 export const WithLabelAndDescription: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Text Input",
+    label: "Lasernet Text Input",
     description: "This is a test description sentence.",
   },
 }
@@ -131,7 +131,7 @@ export const WithLabelAndDescription: Story = {
 export const WithLabelAndDescriptionAndError: Story = {
   args: {
     placeholder: "Test placeholder...",
-    label: "Formpipe Text Input",
+    label: "Lasernet Text Input",
     description: "This is a test description sentence.",
     error: "This is a test error message",
   },

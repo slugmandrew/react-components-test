@@ -8,13 +8,13 @@ import { Button } from "components/Button/Button"
 /** Mock child component */
 const MockChild: ReactNode = (
   <Flex justify="center" p={10} direction="column">
-    <Text size="xl">Formpipe Paper</Text>
+    <Text size="xl">Lasernet Paper</Text>
     <Text size="sm">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</Text>
   </Flex>
 )
 
 const meta = {
-  title: "Formpipe/Paper",
+  title: "Lasernet/Paper",
   component: Paper,
   parameters: {
     layout: "centered",

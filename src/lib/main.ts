@@ -3,13 +3,16 @@
  */
 
 // Components
+export { AccountDrawer, type AccountDrawerProps } from "./components/AccountDrawer/AccountDrawer"
 export { ActionCard, type ActionCardProps } from "./components/ActionCard/ActionCard"
 export { ActionIcon, type ActionIconProps } from "./components/ActionIcon/ActionIcon"
 export { AppLayout, type AppLayoutProps } from "./components/AppLayout/AppLayout"
+export { AppStatus, type AppStatusProps } from "./components/AppStatus/AppStatus"
 export { AppSwitcher } from "./components/AppSwitcher/AppSwitcher"
 export { BaseActionCard, type BaseActionCardProps } from "./components/BaseActionCard/BaseActionCard"
 export { BaseCard, type BaseCardProps, type CommonCardProps } from "./components/BaseCard/BaseCard"
 export { BaseModal, type BaseModalProps, type CommonModalProps } from "./components/BaseModal/BaseModal"
+export { Boundary, type BoundaryProps, type BoundaryErrorKind } from "./components/Boundary/Boundary"
 export { Button, type ButtonProps } from "./components/Button/Button"
 export { CardGrid } from "./components/CardGrid/CardGrid"
 export { CheckboxCard, type CheckboxCardProps } from "./components/CheckboxCard/CheckboxCard"
@@ -21,6 +24,8 @@ export { CopyablePasswordInput, type CopyablePasswordInputProps } from "./compon
 export { DocumentPagination, type DocumentPaginationProps } from "./components/DocumentPagination/DocumentPagination"
 export { DocumentViewer, type DocumentViewerProps, type DocumentHighlightOperator } from "./components/DocumentViewer/DocumentViewer"
 export { getPdfPage, renderPageAtScale, type PdfPage } from "./components/DocumentViewer/PdfWorker"
+export { ErrorDisplay, type ErrorDisplayProps } from "./components/ErrorDisplay/ErrorDisplay"
+export { ErrorReference, type ErrorReferenceProps, serialiseErrorReference } from "./components/ErrorReference/ErrorReference"
 export { ExpandablePanel } from "./components/ExpandablePanel/ExpandablePanel"
 export { FormpipeMantineProvider } from "./components/FormpipeMantineProvider/FormpipeMantineProvider"
 export { Header, type CustomLogoConfig, type HeaderProps } from "./components/Header/Header"
@@ -29,11 +34,14 @@ export { IconStack, type IconStackProps } from "./components/IconStack/IconStack
 export { InfoCard, type InfoCardProps } from "./components/InfoCard/InfoCard"
 export { InfoModal } from "./components/InfoModal/InfoModal"
 export { ListCard, type ListCardProps } from "./components/ListCard/ListCard"
+export { LoadingSpinner, type LoadingSpinnerProps } from "./components/LoadingSpinner/LoadingSpinner"
 export { MessageBox } from "./components/MessageBox/MessageBox"
+export { NotFound, type NotFoundProps } from "./components/NotFound/NotFound"
 export { NotificationDrawer } from "./components/NotificationDrawer/NotificationDrawer"
 export { Page, type PageProps, SimplePage } from "./components/Page/Page"
 export { PageHeader, type PageHeaderProps } from "./components/PageHeader/PageHeader"
 export { Paper, type PaperProps } from "./components/Paper/Paper"
+export { QuickNavigation, type QuickNavigationProps } from "./components/QuickNavigation/QuickNavigation"
 export { SectionHeader } from "./components/SectionHeader/SectionHeader"
 export { SectionHeading } from "./components/SectionHeading/SectionHeading"
 export { SelectionActionBar, type SelectionActionBarProps, type SelectionAction } from "./components/SelectionActionBar/SelectionActionBar"
@@ -42,6 +50,7 @@ export { SideDrawer } from "./components/SideDrawer/SideDrawer"
 export { SideDrawerTabbed, type SideDrawerTab, type SideDrawerTabbedProps } from "./components/SideDrawerTabbed/SideDrawerTabbed"
 export { SidePanel, type SidePanelProps } from "./components/SidePanel/SidePanel"
 export { StatCard, type StatCardProps } from "./components/StatCard/StatCard"
+export { SuspenseSpinner, type SuspenseSpinnerProps } from "./components/SuspenseSpinner/SuspenseSpinner"
 export {
   Table,
   type TableProps,
@@ -52,6 +61,7 @@ export {
   type TableVisibilityProps,
 } from "./components/Table/Table"
 export { Title, type TitleProps } from "./components/Title/Title"
+export { ToggleButtons, type ToggleButtonsProps } from "./components/ToggleButtons/ToggleButtons"
 export { UserCard, type UserCardProps } from "./components/UserCard/UserCard"
 
 // Hooks
@@ -67,8 +77,11 @@ export { useIsMobile } from "./hooks/useIsMobile"
 export { useIsTablet } from "./hooks/useIsTablet"
 export { useIsWidescreen } from "./hooks/useIsWidescreen"
 export { useRequestedState } from "./hooks/useRequestedState"
+export { useCloseSideDrawer } from "./hooks/useCloseSideDrawer"
 
 // Types
 export * from "../global/types"
 export type { UseChangeHandlingReturn } from "./hooks/useChangeHandling"
 export type { RequestedStateSetter } from "./hooks/useRequestedState"
+export type { ErrorReferenceData } from "./components/ErrorReference/ErrorReference"
+export type { ToggleButtonOption } from "./components/ToggleButtons/ToggleButtons"

@@ -9,7 +9,7 @@ import { CardGrid } from "../CardGrid/CardGrid"
  */
 const meta = {
   component: InfoCard,
-  title: "Formpipe/Cards/InfoCard",
+  title: "Lasernet/Cards/InfoCard",
   argTypes: {
     text: {
       control: "text",

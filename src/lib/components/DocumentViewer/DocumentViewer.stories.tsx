@@ -5,17 +5,17 @@ import SearchablePDF from "../../../storybook/assets/searchable.pdf"
 import DummyPDF from "../../../storybook/assets/dummy.pdf"
 import DummySinglePagePDF from "../../../storybook/assets/dummySinglePage.pdf"
 import DummyGIF from "../../../storybook/assets/dummy.gif"
-import DummyICO from "../../../storybook/assets/Formpipe.ico"
-import DummyJPEG from "../../../storybook/assets/Formpipe.jpeg"
-import DummyJPG from "../../../storybook/assets/Formpipe.jpg"
-import DummyPNG from "../../../storybook/assets/Formpipe.png"
+import DummyICO from "../../../storybook/assets/Lasernet.ico"
+import DummyJPEG from "../../../storybook/assets/Lasernet.jpeg"
+import DummyJPG from "../../../storybook/assets/Lasernet.jpg"
+import DummyPNG from "../../../storybook/assets/Lasernet.png"
 import BurlingtonAdvice from "../../../storybook/assets/burlington-advice.png"
 import DummyHTML from "../../../storybook/assets/dummy.html?raw"
-import DummySVG from "../../../storybook/assets/Formpipe.svg?raw"
+import DummySVG from "../../../storybook/assets/Lasernet.svg?raw"
 import classes from "./DocumentViewer.module.css"
 
 const meta = {
-  title: "Formpipe/DocumentViewer",
+  title: "Lasernet/DocumentViewer",
   component: DocumentViewer,
   args: {
     data: new Blob(),
