@@ -5,7 +5,7 @@ import { renderWithMantine } from "./renderWithMantine"
 describe("ActionCard", () => {
   it("renders optional content and invokes its action", () => {
     const onClick = vi.fn()
-    renderWithMantine(<ActionCard itemText="Create report" richDetails="Start from scratch" icon="plus" tooltip="Create" onClick={onClick} />)
+    renderWithMantine(<ActionCard itemText="Create report" details="Start from scratch" icon="plus" tooltip="Create" onClick={onClick} />)
 
     fireEvent.click(screen.getByTestId("ActionCard-Create report"))
     expect(onClick).toHaveBeenCalledOnce()
@@ -24,8 +24,8 @@ describe("ActionCard", () => {
       <ActionCard
         itemText={"Invoice"}
         icon={"file"}
-        richDetails={"Ready to review"}
-        simpleDetails={"Ready"}
+        details={"Ready to review"}
+        summary={"Ready"}
         density={density}
         onClick={open}
         secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]}

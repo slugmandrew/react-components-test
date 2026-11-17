@@ -36,7 +36,7 @@ const meta = {
       options: ["regular", "compact"],
       description: "Compact reduces card spacing and shows simple details while retaining actions",
     },
-    richDetails: {
+    details: {
       control: "text",
       description: "The secondary text, shares the bottom row with actions",
       table: {
@@ -74,7 +74,7 @@ export const RegularCard: Story = {
   args: {
     itemText: "Invoice Search",
     icon: "file",
-    richDetails: "More Info",
+    details: "More Info",
     onClick: fn(),
     secondaryActions: [
       { icon: "pen-to-square", label: "Edit", onClick: fn() },
@@ -209,7 +209,7 @@ export const TruncatedText: Story = {
 export const LongSecondaryText: Story = {
   args: {
     ...TruncatedText.args,
-    richDetails: "You can click this card to perform a search, or click the icon to edit the search",
+    details: "You can click this card to perform a search, or click the icon to edit the search",
   },
 }
 
@@ -368,8 +368,8 @@ export const SecondaryActions: Story = {
     const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
     expect(lastButton.width).toBe(28)
     expect(Math.abs(primaryIcon.right - lastButton.right)).toBeLessThan(1)
-    if (typeof args.richDetails !== "string") throw new Error("This story requires secondary text")
-    const textBounds = canvas.getByText(args.richDetails).getBoundingClientRect()
+    if (typeof args.details !== "string") throw new Error("This story requires secondary text")
+    const textBounds = canvas.getByText(args.details).getBoundingClientRect()
     expect(textBounds.right).toBeLessThanOrEqual(actionBounds.left)
 
     primary.focus()

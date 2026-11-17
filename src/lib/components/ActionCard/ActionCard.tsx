@@ -7,8 +7,8 @@ import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
 
 export type ActionCardProps = ActionItemProps & {
-  simpleDetails?: ReactNode
-  richDetails?: ReactNode
+  summary?: ReactNode
+  details?: ReactNode
   isDeactivated?: boolean
 }
 
@@ -29,8 +29,8 @@ export const ActionCard: FC<ActionCardProps> = ({
   icon,
   accentColor,
   tooltip,
-  simpleDetails,
-  richDetails,
+  summary,
+  details,
   modified,
   density = "regular",
   isDeactivated = false,
@@ -67,7 +67,7 @@ export const ActionCard: FC<ActionCardProps> = ({
           </Tooltip>
         </Group>
       }
-      bottomSection={density === "regular" ? richDetails : simpleDetails}
+      bottomSection={density === "regular" ? details : summary}
     />
   )
 }

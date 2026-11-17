@@ -49,7 +49,7 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
     icon: itemIcons[item.type],
     accentColor: item.type === "search" ? "petroleum" : item.type === "upload" ? "brown" : "blue",
     itemText: item.label,
-    simpleDetails: (
+    summary: (
       <Group>
         <ItemStatGroup icon={"file"}>
           <ItemStat stat={"2"} label={"document definitions"} />
@@ -59,7 +59,7 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
         </ItemStatGroup>
       </Group>
     ),
-    richDetails: (
+    details: (
       <Stack pt={"md"}>
         <ItemDescription>{descriptions[3]}</ItemDescription>
         <ItemStatGroup icon={"file"}>
@@ -493,17 +493,9 @@ const RowStatesExample: FC = () => {
   return (
     <Stack>
       <RowGrid bordered>
-        <ListItem
-          icon={"file"}
-          itemText={"Invoice"}
-          simpleDetails={"invoice"}
-          active
-          modified
-          onClick={() => setOpened("Invoice")}
-          secondaryActions={actions}
-        />
+        <ListItem icon={"file"} itemText={"Invoice"} summary={"invoice"} active modified onClick={() => setOpened("Invoice")} secondaryActions={actions} />
         <ListItem icon={"file"} itemText={"Disabled invoice"} disabled onClick={() => setOpened("Disabled invoice")} secondaryActions={actions} />
-        <ListItem icon={"file"} itemText={"Display-only invoice"} simpleDetails={"No primary action"} />
+        <ListItem icon={"file"} itemText={"Display-only invoice"} summary={"No primary action"} />
       </RowGrid>
       <Text>Opened: {opened || "none"}</Text>
       <Text>Edited: {edited || "none"}</Text>

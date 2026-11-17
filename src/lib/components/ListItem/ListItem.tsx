@@ -7,7 +7,7 @@ import { BaseItem } from "components/BaseItem/BaseItem"
 import { ActionItemProps, FormpipeIcon } from "../../../global/types"
 
 export type ListItemProps = ActionItemProps & {
-  simpleDetails?: ReactNode
+  summary?: ReactNode
   isDeactivated?: boolean
   type?: "card" | "item"
 }
@@ -31,7 +31,7 @@ export const ListItem: FC<ListItemProps> = ({
   accentColor,
   tooltip,
   modified,
-  simpleDetails,
+  summary,
   secondaryActions,
   density = "regular",
   isDeactivated = false,
@@ -59,7 +59,7 @@ export const ListItem: FC<ListItemProps> = ({
           )}
         </Group>
       </Group>
-      <div className={classes.simpleDetails}>{simpleDetails}</div>
+      <div className={classes.summary}>{summary}</div>
       {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
     </Box>
   </BaseItem>

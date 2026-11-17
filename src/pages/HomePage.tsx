@@ -117,7 +117,7 @@ export const HomePage: FC = () => {
               <ActionCard
                 itemText="All documents"
                 icon="magnifying-glass"
-                richDetails="Browse your document archive"
+                details="Browse your document archive"
                 onClick={() => searchDocuments()}
                 secondaryActions={[
                   { label: "View latest document", icon: "file", onClick: () => setSelectedDocument(documents[0]) },
@@ -127,7 +127,7 @@ export const HomePage: FC = () => {
               <ActionCard
                 itemText="Needs review"
                 icon="file-circle-question"
-                richDetails="2 documents waiting for your attention"
+                details="2 documents waiting for your attention"
                 active={status === "Needs review"}
                 onClick={() => searchDocuments(true)}
               />
