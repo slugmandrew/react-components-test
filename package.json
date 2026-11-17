@@ -34,6 +34,8 @@
     "./BaseItem.css": "./dist/lib/components/BaseItem/BaseItem.css",
     "./BaseModal.css": "./dist/lib/components/BaseModal/BaseModal.css",
     "./Button.css": "./dist/lib/components/Button/Button.css",
+    "./CardFlexWrapper.css": "./dist/lib/components/CardFlexWrapper/CardFlexWrapper.css",
+    "./CardOptionalSection.css": "./dist/lib/components/CardOptionalSection/CardOptionalSection.css",
     "./CardSectionTitle.css": "./dist/lib/components/CardSectionTitle/CardSectionTitle.css",
     "./CheckboxCard.css": "./dist/lib/components/CheckboxCard/CheckboxCard.css",
     "./Dropdown.css": "./dist/lib/components/Dropdown/Dropdown.css",

@@ -1,10 +1,10 @@
 import { FC, ReactNode } from "react"
-import { Box, Group, Indicator, Stack, Text, Title, Tooltip } from "@mantine/core"
+import { Box, Group, Indicator, Title, Tooltip } from "@mantine/core"
 import classes from "./ListItem.module.css"
 import { Icon } from "../Icon/Icon"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 import { BaseItem } from "components/BaseItem/BaseItem"
-import { ActionItemProps, FormpipeIcon } from "../../../global/types"
+import { ActionItemProps } from "../../../global/types"
 
 export type ListItemProps = ActionItemProps & {
   summary?: ReactNode
@@ -38,7 +38,7 @@ export const ListItem: FC<ListItemProps> = ({
   ...rest
 }) => (
   <BaseItem type={type} data-density={density} accentColor={accentColor} {...rest}>
-    <Box className={classes.internalWrapper} mod={{ density }}>
+    <Box className={classes.internalWrapper} mod={{ density, type }}>
       <Group wrap={"nowrap"} pr={"md"}>
         {typeof icon === "string" ? (
           <Box className={classes.iconWrapper} mod={{ density }}>

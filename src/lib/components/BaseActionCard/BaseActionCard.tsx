@@ -38,7 +38,7 @@ export type BaseActionCardProps = CommonCardProps & {
 export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(
   ({ topSection, bottomSection, secondaryActions, density = "regular", ...rest }, ref) => {
     return (
-      <BaseItem type={"card"} ref={ref} classes={classes} data-density={density} {...rest}>
+      <BaseItem type={"card"} ref={ref} classes={classes} data-density={density} data-type={"card"} {...rest}>
         <Stack className={classes.wrapper} gap={"xs"}>
           <div className={classes.topSection}>{topSection}</div>
           {density === "regular" ? (

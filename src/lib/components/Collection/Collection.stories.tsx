@@ -1,7 +1,7 @@
 import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { Divider, Group, Stack, Text, Title } from "@mantine/core"
-import { FC, useMemo, useState } from "react"
+import { FC, useState } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { ActionCard, ActionCardProps } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
@@ -16,6 +16,8 @@ import { ItemStat, ItemStatGroup } from "components/ItemStat/ItemStat"
 import { ItemDescription } from "components/ItemDescription/ItemDescription"
 import { RowGrid } from "components/RowGrid/RowGrid"
 import { CardSectionTitle } from "components/CardSectionTitle/CardSectionTitle"
+import { CardFlexWrapper } from "components/CardFlexWrapper/CardFlexWrapper"
+import { CardOptionalSection } from "components/CardOptionalSection/CardOptionalSection"
 
 type ExampleItem = { name: string; label: string; type: "search" | "upload" | "download" }
 const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => {
@@ -50,13 +52,25 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
     accentColor: item.type === "search" ? "petroleum" : item.type === "upload" ? "brown" : "blue",
     itemText: item.label,
     summary: (
-      <Group>
-        <ItemStatGroup icon={"file"}>
-          <ItemStat stat={"2"} label={"document definitions"} />
-        </ItemStatGroup>
-        <ItemStatGroup icon={"key"}>
-          <ItemStat stat={"6"} label={"query keys"} />
-        </ItemStatGroup>
+      <Group gap={"lg"}>
+        <CardFlexWrapper>
+          <ItemStatGroup icon={"file"}>
+            <ItemStat stat={"2"} label={"document definitions"} />
+          </ItemStatGroup>
+          <ItemStatGroup icon={"key"}>
+            <ItemStat stat={"6"} label={"query keys"} />
+          </ItemStatGroup>
+        </CardFlexWrapper>
+        <CardOptionalSection>
+          <CardFlexWrapper>
+            <ItemStatGroup icon={"bug"}>
+              <ItemStat stat={"100%"} label={"bug free"} />
+            </ItemStatGroup>
+            <ItemStatGroup icon={"folder"}>
+              <ItemStat stat={"12"} label={"more things"} />
+            </ItemStatGroup>
+          </CardFlexWrapper>
+        </CardOptionalSection>
       </Group>
     ),
     details: (
