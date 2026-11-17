@@ -1,5 +1,5 @@
 import { FC, useState, PropsWithChildren, ChangeEvent, useEffect, ReactNode, useId } from "react"
-import { Box, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex, Tooltip, UnstyledButton } from "@mantine/core"
+import { Box, Text, Collapse, ActionIcon, Popover, List, ListItem, Card, Divider, Checkbox, Grid, Flex, Tooltip, UnstyledButton, Title } from "@mantine/core"
 import { useDisclosure, useClickOutside } from "@mantine/hooks"
 import classes from "./ExpandablePanel.module.css"
 import { FormpipeIcon, FormpipeLength } from "../../../global/types"
@@ -125,10 +125,14 @@ export const ExpandablePanel: FC<ExpandablePanelProps> = ({
             </Grid.Col>
           )}
           <Grid.Col span="content">
-            <Text id={titleId} className={classes.title}>
+            <Title order={5} component={"span"} id={titleId}>
               {title}
-            </Text>
-            {subtitle && <Text className={classes.subtitle}>{subtitle}</Text>}
+            </Title>
+            {subtitle && (
+              <Title order={6} component={"span"} className={classes.subtitle}>
+                {subtitle}
+              </Title>
+            )}
           </Grid.Col>
           {panelCentreContent && (
             <Grid.Col span="content" style={{ pointerEvents: "auto" }}>

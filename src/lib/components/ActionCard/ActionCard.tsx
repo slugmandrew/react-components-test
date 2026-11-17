@@ -1,5 +1,5 @@
 import React, { FC, useId } from "react"
-import { Group, Text, Tooltip } from "@mantine/core"
+import { Group, Text, Tooltip, Title } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
@@ -37,9 +37,9 @@ export const ActionCard: FC<ActionCardProps> = ({ text, icon, tooltip, secondary
       {...rest}
       topSection={
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-          <Text component={"span"} className={classes.title} id={labelId}>
+          <Title order={3} component={"span"} className={classes.title} id={labelId}>
             {text}
-          </Text>
+          </Title>
           {icon && (
             <Tooltip label={tooltip} disabled={!tooltip}>
               <Icon name={icon} />

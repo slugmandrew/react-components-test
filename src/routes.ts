@@ -4,6 +4,7 @@ export const Routes = {
     Main: "/playwright-showcase",
     // Cards
     ActionCard: "/playwright-showcase/action-card",
+    SectionHeading: "/playwright-showcase/section-heading",
     UserCard: "/playwright-showcase/user-card",
     // Panels
     Modal: "/playwright-showcase/modal",

@@ -9,12 +9,6 @@
   https://blog.logrocket.com/ways-truncate-text-css/#webkit-line-clamp-multi-line-text-truncation
 */
 .title {
-  /*style the title like a h4*/
-  font-family: var(--mantine-font-family-headings);
-  font-size: var(--mantine-h4-font-size);
-  line-height: var(--mantine-h4-line-height);
-  font-weight: var(--mantine-h4-font-weight);
-
   flex: 1;
   min-width: 0;
 
