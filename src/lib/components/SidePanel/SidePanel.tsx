@@ -1,4 +1,4 @@
-import React, { CSSProperties, FC, ReactNode, useState } from "react"
+import React, { CSSProperties, FC, ReactNode, useId, useState } from "react"
 import { Box, Divider, Group, Paper, Text } from "@mantine/core"
 import { FormpipeLength } from "../../../global/types"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
@@ -49,6 +49,7 @@ export const SidePanel: FC<SidePanelProps> = ({
   const isCollapsed = collapsed ?? internalCollapsed
   const isStringTitle = typeof title === "string"
   const railTitle = collapsedTitle ?? (isStringTitle ? title : "Panel")
+  const contentId = useId()
 
   const toggleCollapsed = () => {
     const nextCollapsed = !isCollapsed
@@ -78,7 +79,9 @@ export const SidePanel: FC<SidePanelProps> = ({
             size={"md"}
             variant={"subtle"}
             onClick={toggleCollapsed}
-            aria-label={"Expand search query panel"}
+            aria-label={`Expand ${railTitle}`}
+            aria-expanded={!isCollapsed}
+            aria-controls={contentId}
           />
         )}
         <Text className={classes.railTitle} data-side={side}>
@@ -86,7 +89,7 @@ export const SidePanel: FC<SidePanelProps> = ({
         </Text>
       </Box>
 
-      <Box className={classes.content} aria-hidden={isCollapsed}>
+      <Box id={contentId} className={classes.content} aria-hidden={isCollapsed}>
         <Box className={classes.header} p={"md"} data-testid={"side-panel-header"} mod={{ subtle: subtleHeader }}>
           <Group justify={"space-between"} wrap={"nowrap"} gap={"xs"}>
             {isStringTitle ? (
@@ -100,7 +103,16 @@ export const SidePanel: FC<SidePanelProps> = ({
               {headerContent}
               {headerContent && collapsible && <Divider orientation={"vertical"} mx={"sm"} />}
               {collapsible && (
-                <ActionIcon tooltip={"Collapse"} icon={collapseIcon} size={"md"} variant={"subtle"} onClick={toggleCollapsed} aria-label={"Collapse panel"} />
+                <ActionIcon
+                  tooltip={"Collapse"}
+                  icon={collapseIcon}
+                  size={"md"}
+                  variant={"subtle"}
+                  onClick={toggleCollapsed}
+                  aria-label={`Collapse ${railTitle}`}
+                  aria-expanded={!isCollapsed}
+                  aria-controls={contentId}
+                />
               )}
             </Group>
           </Group>

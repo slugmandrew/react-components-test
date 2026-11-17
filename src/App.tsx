@@ -28,6 +28,11 @@ const sidebarItems: FormpipeSidebarItem[] = [
         icon: "key",
       },
       {
+        label: "SectionHeading",
+        path: Routes.PlaywrightShowcase.SectionHeading,
+        icon: "key",
+      },
+      {
         label: "UserCard",
         path: `${Routes.PlaywrightShowcase.UserCard}`,
         icon: "key",

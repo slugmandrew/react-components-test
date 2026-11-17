@@ -156,8 +156,12 @@ describe("Table", () => {
     expect(screen.getByText("1-2 of 3").parentElement).toHaveTextContent("Showing 1-2 of 3 results")
 
     const nameHeader = screen.getByRole("columnheader", { name: /Name/ })
-    fireEvent.click(nameHeader)
-    fireEvent.click(nameHeader)
+    const nameSort = screen.getByRole("button", { name: "Name" })
+    expect(nameHeader).toHaveAttribute("aria-sort", "none")
+    fireEvent.click(nameSort)
+    expect(nameHeader).toHaveAttribute("aria-sort", "ascending")
+    fireEvent.click(nameSort)
+    expect(nameHeader).toHaveAttribute("aria-sort", "descending")
     expect(screen.getAllByRole("row")[1]).toHaveTextContent("Margaret")
 
     const resizer = nameHeader.querySelector("div[class*='resizer']") as HTMLElement
@@ -180,9 +184,7 @@ describe("Table", () => {
     fireEvent.click(screen.getByRole("button", { name: "Go to first page" }))
     expect(screen.getByText("Margaret")).toBeInTheDocument()
 
-    const visibilityButton = screen.getAllByRole("button").find((button) => !button.getAttribute("aria-label"))
-
-    if (!visibilityButton) throw new Error("Expected visibilityButton to exist")
+    const visibilityButton = screen.getByRole("button", { name: "Show / Hide Columns" })
     fireEvent.click(visibilityButton)
     expect(screen.getByRole("menuitem", { name: "Name" })).toHaveAttribute("data-disabled", "true")
     fireEvent.click(screen.getByRole("menuitem", { name: "Age" }))
@@ -202,6 +204,7 @@ describe("Table", () => {
     fireEvent.mouseDown(adaRow, { clientX: 10, clientY: 10 })
     fireEvent.click(adaRow, { clientX: 10, clientY: 10 })
     expect(adaRow).toHaveAttribute("data-selected", "true")
+    expect(adaRow).toHaveAttribute("aria-selected", "true")
 
     fireEvent.mouseDown(graceRow, { clientX: 10, clientY: 10 })
     fireEvent.click(graceRow, { clientX: 10, clientY: 10, ctrlKey: true })
@@ -266,7 +269,7 @@ describe("Table", () => {
     fireEvent.click(screen.getByText("Katherine"), { shiftKey: true })
     expectSelectedPeople("Dorothy", "Grace", "Katherine")
 
-    fireEvent.click(screen.getByRole("columnheader", { name: /Name/ }))
+    fireEvent.click(screen.getByRole("button", { name: "Name" }))
     fireEvent.click(screen.getByText("Grace"), { shiftKey: true })
     expectSelectedPeople("Grace", "Dorothy")
   })

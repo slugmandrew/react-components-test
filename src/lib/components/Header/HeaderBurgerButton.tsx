@@ -9,5 +9,14 @@ import { useShallow } from "zustand/react/shallow"
 export const HeaderBurgerButton: FC = () => {
   const [sidebarExpanded, setSidebarExpanded] = useGlobalStore(useShallow((state) => [state.sidebarExpanded, state.setSidebarExpanded]))
 
-  return <Burger opened={sidebarExpanded} onClick={() => setSidebarExpanded(!sidebarExpanded)} size="sm" hiddenFrom="md" />
+  return (
+    <Burger
+      opened={sidebarExpanded}
+      aria-label={sidebarExpanded ? "Close navigation menu" : "Open navigation menu"}
+      aria-expanded={sidebarExpanded}
+      onClick={() => setSidebarExpanded(!sidebarExpanded)}
+      size="sm"
+      hiddenFrom="md"
+    />
+  )
 }

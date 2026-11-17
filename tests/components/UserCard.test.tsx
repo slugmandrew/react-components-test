@@ -79,6 +79,6 @@ describe("UserCard status icon", () => {
 
     fireEvent.click(screen.getByTestId("UserCard-disabled.card"))
     expect(onClick).not.toHaveBeenCalled()
-    expect(screen.queryByRole("button", { name: "disabled.card" })).not.toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "disabled.card" })).toBeDisabled()
   })
 })

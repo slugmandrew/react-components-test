@@ -1,8 +1,8 @@
 import { Checkbox, Group, Text } from "@mantine/core"
 import { FC, forwardRef, useEffect, useState } from "react"
 import classes from "./CheckboxCard.module.css"
-import { Icon } from "../Icon/Icon"
 import { FormpipeIcon } from "../../../global/types"
+import { Icon } from "../Icon/Icon"
 
 export type CheckboxCardProps = {
   label: string
@@ -34,10 +34,7 @@ export type CheckboxCardProps = {
  * @param modified Whether the card is in a modified state.
  */
 export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, CheckboxCardProps>(
-  (
-    { checked, externalChecked = false, externalCheckedIcon = "minus", defaultChecked, value, label, description, disabled, modified, onChange },
-    ref,
-  ) => {
+  ({ checked, externalChecked = false, externalCheckedIcon = "minus", defaultChecked, value, label, description, disabled, modified, onChange }, ref) => {
     const [isChecked, setIsChecked] = useState(defaultChecked ?? checked ?? false)
 
     useEffect(() => {
@@ -66,19 +63,13 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
         disabled={disabled}
         aria-label={name}>
         <Group wrap="nowrap" align="center">
-          <Checkbox
-            value={value}
-            indeterminate={externalChecked}
-            icon={({ indeterminate, ...others }) => <Icon {...others} name={isChecked ? "check" : indeterminate ? externalCheckedIcon : "check"} />}
-            ref={ref}
+          <Checkbox.Indicator
             checked={isChecked}
-            onClick={(event) => {
-              event.stopPropagation()
-            }}
-            onChange={handleChange}
+            indeterminate={externalChecked}
             disabled={disabled}
-            tabIndex={-1}
+            icon={({ indeterminate, ...others }) => <Icon {...others} name={isChecked ? "check" : indeterminate ? externalCheckedIcon : "check"} />}
           />
+
           <div>
             <label htmlFor={name} className={classes.label}>
               {label}

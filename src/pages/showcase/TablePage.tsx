@@ -74,13 +74,11 @@ const SelectableTable: FC<SelectableTableProps> = ({ caption, enableDoubleClick 
 
   return (
     <>
-      <Table
-        columns={columns}
-        data={showcasePeople}
-        caption={caption}
-        selection={selection}
-        onRowDoubleClick={enableDoubleClick ? (row) => setOpenedPerson(row.original.name) : undefined}
-      />
+      {enableDoubleClick ? (
+        <Table columns={columns} data={showcasePeople} caption={caption} selection={selection} onRowDoubleClick={(row) => setOpenedPerson(row.original.name)} />
+      ) : (
+        <Table columns={columns} data={showcasePeople} caption={caption} selection={selection} />
+      )}
       {enableDoubleClick && <output aria-label="Opened row">{openedPerson ?? "No row opened"}</output>}
     </>
   )

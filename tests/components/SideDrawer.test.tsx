@@ -36,11 +36,15 @@ describe("SideDrawer", () => {
 
     expect(screen.getByTestId("side-drawer-right")).toHaveTextContent("Drawer content")
     expect(screen.getByTestId("side-drawer-footer")).toHaveTextContent("Footer actions")
-    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    const pin = screen.getByRole("button", { name: "Pin" })
+    expect(pin).toHaveAttribute("aria-pressed", "false")
+    fireEvent.click(pin)
     expect(useGlobalStore.getState().pinnedPanel.right).toBe("settings")
-    expect(screen.getByRole("button", { name: "Close" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Close side drawer" })).toBeDisabled()
 
-    fireEvent.click(screen.getByRole("button", { name: "Pin" }))
+    const unpin = screen.getByRole("button", { name: "Unpin" })
+    expect(unpin).toHaveAttribute("aria-pressed", "true")
+    fireEvent.click(unpin)
     expect(useGlobalStore.getState().pinnedPanel.right).toBeUndefined()
   })
 
@@ -48,7 +52,7 @@ describe("SideDrawer", () => {
     const onClose = vi.fn()
     useGlobalStore.getState().setActiveTopPanel("filters")
     renderWithMantine(
-      <SideDrawer name="filters" location="top" title={<strong>Filters</strong>} onClose={onClose}>
+      <SideDrawer name="filters" location="top" title="Filters" onClose={onClose}>
         <button data-expanded>Popup trigger</button>
       </SideDrawer>,
     )
@@ -61,7 +65,7 @@ describe("SideDrawer", () => {
 
     popup.removeAttribute("data-expanded")
     fireEvent.keyDown(drawer, { key: "Escape" })
-    fireEvent.click(screen.getByRole("button", { name: "Close" }))
+    fireEvent.click(screen.getByRole("button", { name: "Close side drawer" }))
     expect(onClose).toHaveBeenCalledTimes(2)
   })
 
@@ -73,7 +77,7 @@ describe("SideDrawer", () => {
       </SideDrawer>,
     )
 
-    fireEvent.click(screen.getByRole("button", { name: "Close" }))
+    fireEvent.click(screen.getByRole("button", { name: "Close side drawer" }))
     expect(useGlobalStore.getState().activeLeftPanel).toBeUndefined()
   })
 })

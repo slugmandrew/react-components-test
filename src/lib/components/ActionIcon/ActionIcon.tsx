@@ -7,6 +7,7 @@ import classes from "./ActionIcon.module.css"
 
 export type ActionIconProps = AriaAttributes & {
   icon: FormpipeIcon | IconProps[]
+  "aria-label": string
   onClick?: () => void
   size?: FormpipeSize
   matchFormSize?: boolean
@@ -28,7 +29,7 @@ export type ActionIconProps = AriaAttributes & {
  * @param tooltip - Optional hover tooltip; provide aria-label separately for an accessible name.
  */
 export const ActionIcon = forwardRef<HTMLButtonElement, ActionIconProps>(
-  ({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, tooltip, ...rest }, ref) => {
+  ({ icon, onClick, size = "lg", matchFormSize, variant = "outline", disabled, tooltip, "aria-label": ariaLabel, ...rest }, ref) => {
     return (
       <Tooltip label={tooltip} disabled={!tooltip}>
         <MantineActionIcon
@@ -38,6 +39,7 @@ export const ActionIcon = forwardRef<HTMLButtonElement, ActionIconProps>(
           size={matchFormSize ? `input-${size}` : size}
           onClick={onClick}
           disabled={disabled}
+          aria-label={ariaLabel}
           {...rest}>
           <IconGraphic icon={icon} />
         </MantineActionIcon>

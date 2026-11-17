@@ -1,5 +1,5 @@
 import { FC } from "react"
-import { Group, Stack, Text } from "@mantine/core"
+import { Group, Text } from "@mantine/core"
 import { ActionIcon } from "components/ActionIcon/ActionIcon"
 
 export type DocumentPaginationProps = {

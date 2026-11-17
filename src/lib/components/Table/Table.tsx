@@ -15,7 +15,7 @@ import {
   useReactTable,
   VisibilityState,
 } from "@tanstack/react-table"
-import { Center, Group, Loader, Menu, Select, Stack, Table as MantineTable, Text, Tooltip } from "@mantine/core"
+import { Center, Group, Loader, Menu, Select, Stack, Table as MantineTable, Text, Tooltip, UnstyledButton } from "@mantine/core"
 import classes from "./Table.module.css"
 import { FormpipeSpacing } from "../../../global/types"
 import { usePagination } from "@mantine/hooks"
@@ -440,16 +440,20 @@ export const Table = <T,>({
                       colSpan={header.colSpan}
                       style={headerCellStyles}
                       data-name={id}
-                      onClick={header.column.getToggleSortingHandler()}>
+                      aria-sort={
+                        sorting && column.getCanSort() ? (sortDirection === "asc" ? "ascending" : sortDirection === "desc" ? "descending" : "none") : undefined
+                      }>
                       <>
                         {/* Only sortable headers need the layout for a sort indicator. */}
                         {sorting && column.getCanSort() ? (
-                          <Group wrap={"nowrap"}>
-                            <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
-                              {flexRender(header.column.columnDef.header, header.getContext())}
-                            </div>
-                            {sortDirection && <Icon name={sortDirection === "asc" ? "arrow-up" : "arrow-down"} />}
-                          </Group>
+                          <UnstyledButton type="button" className={classes.sortButton} onClick={header.column.getToggleSortingHandler()}>
+                            <Group wrap={"nowrap"}>
+                              <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
+                                {flexRender(header.column.columnDef.header, header.getContext())}
+                              </div>
+                              {sortDirection && <Icon name={sortDirection === "asc" ? "arrow-up" : "arrow-down"} />}
+                            </Group>
+                          </UnstyledButton>
                         ) : (
                           // Otherwise, we just render the header
                           <div className={classes.cellContent} data-selection={column.id === selectionColumnId || undefined} style={internalDivStyles}>
@@ -488,6 +492,7 @@ export const Table = <T,>({
               table.getRowModel().rows.map((row, index) => (
                 <MantineTable.Tr
                   key={row.id ?? `row-${index}`}
+                  aria-selected={selection ? row.getIsSelected() : undefined}
                   onMouseDown={selection?.enableClickToSelect || onRowClick || onRowDoubleClick ? handleRowMouseDown : undefined}
                   onClick={
                     selection?.enableClickToSelect
@@ -725,7 +730,7 @@ export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
     <Menu id={"column-visibility-menu"} closeOnItemClick={false} position={"bottom-start"}>
       <Menu.Target>
         <Tooltip label={"Show / Hide Columns"}>
-          <ActionIcon icon={"bars-filter"} variant={"subtle"} />
+          <ActionIcon icon={"bars-filter"} variant={"subtle"} aria-label={"Show / Hide Columns"} />
         </Tooltip>
       </Menu.Target>
       <Menu.Dropdown>

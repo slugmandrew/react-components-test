@@ -91,6 +91,13 @@
   }
 }
 
+.sortButton {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: inherit;
+}
+
 .caption {
   text-align: left;
   color: var(--surface-color);

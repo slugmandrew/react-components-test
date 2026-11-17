@@ -10,7 +10,14 @@ const meta = {
   parameters: {
     layout: "centered",
   },
+  args: {
+    "aria-label": "Lock",
+  },
   argTypes: {
+    "aria-label": {
+      control: "text",
+      description: "The accessible name for the action",
+    },
     icon: iconControl,
     size: sizeControl,
     variant: variantControl,

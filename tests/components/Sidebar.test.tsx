@@ -65,7 +65,7 @@ describe("Sidebar", () => {
     expect(screen.getByRole("link", { name: "Reports" })).toHaveAttribute("aria-current", "page")
     expect(screen.getByTestId("Home-menu-item")).not.toHaveAttribute("data-active")
     expect(screen.getByRole("link", { name: "Teams" })).toHaveAttribute("href", "/teams")
-    expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute("href", "/profile")
+    expect(screen.getByRole("button", { name: "Account" })).not.toHaveAttribute("href")
     fireEvent.mouseEnter(screen.getByTestId("Teams-menu-item"))
     expect(await screen.findByTestId("Teams-popover-menu-dropdown")).toBeInTheDocument()
     fireEvent.click(screen.getByTestId("Alpha-popover-menu-item"))
@@ -101,13 +101,13 @@ describe("Sidebar", () => {
     expect(screen.getByTestId("Beta-sub-menu-item")).toHaveAttribute("aria-current", "page")
   })
 
-  it("navigates pathless categories to their first child and persists the desktop mode", async () => {
+  it("opens pathless categories without navigating and persists the desktop mode", async () => {
     render(sidebar())
     fireEvent.click(screen.getByRole("button", { name: "Expand sidebar" }))
     expect(localStorage.getItem("formpipe-sidebar-expanded")).toBe("true")
-    fireEvent.click(screen.getByRole("link", { name: "Account" }))
+    fireEvent.click(screen.getByRole("button", { name: "Account" }))
     expect(await screen.findByRole("link", { name: "Profile" })).toBeInTheDocument()
-    expect(navigate).toHaveBeenLastCalledWith("/profile")
+    expect(navigate).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole("button", { name: "Collapse sidebar" }))
     expect(localStorage.getItem("formpipe-sidebar-expanded")).toBe("false")
   })
@@ -120,6 +120,47 @@ describe("Sidebar", () => {
     expect(navigate).not.toHaveBeenCalled()
     fireEvent.click(screen.getByRole("menuitem", { name: "Beta" }))
     expect(navigate).toHaveBeenCalledWith("/teams/beta")
+  })
+
+  it("opens a pathless category with Enter instead of navigating to its first child", async () => {
+    render(sidebar())
+    const category = screen.getByRole("button", { name: "Account" })
+    fireEvent.keyDown(category, { key: "Enter" })
+    expect(await screen.findByRole("menuitem", { name: "Profile" })).toHaveFocus()
+    expect(category).toHaveAttribute("data-active", "true")
+    expect(navigate).not.toHaveBeenCalled()
+  })
+
+  it("toggles an expanded pathless category with Enter without navigating", async () => {
+    localStorage.setItem("formpipe-sidebar-expanded", "true")
+    render(sidebar())
+    const category = screen.getByRole("button", { name: "Account" })
+    fireEvent.keyDown(category, { key: "Enter" })
+    expect(category).toHaveAttribute("aria-expanded", "true")
+    expect(category).toHaveAttribute("data-active", "true")
+    expect(await screen.findByRole("link", { name: "Profile" })).toBeVisible()
+    expect(navigate).not.toHaveBeenCalled()
+  })
+
+  it("only highlights the most recently opened expanded category", () => {
+    localStorage.setItem("formpipe-sidebar-expanded", "true")
+    const { rerender } = render(sidebar())
+    const teams = screen.getByRole("link", { name: "Teams" })
+    const account = screen.getByRole("button", { name: "Account" })
+
+    fireEvent.keyDown(teams, { key: "Enter" })
+    expect(teams).toHaveAttribute("aria-expanded", "true")
+    expect(teams).toHaveAttribute("data-active", "true")
+
+    fireEvent.keyDown(account, { key: "Enter" })
+    expect(account).toHaveAttribute("data-active", "true")
+    expect(teams).toHaveAttribute("aria-expanded", "true")
+    expect(teams).not.toHaveAttribute("data-active")
+
+    rerender(sidebar("/workspace/teams/alpha"))
+    expect(teams).toHaveAttribute("data-active", "true")
+    expect(account).toHaveAttribute("aria-expanded", "true")
+    expect(account).not.toHaveAttribute("data-active")
   })
 
   it("does not mark partial route names as active", () => {

@@ -10,7 +10,7 @@ export class ActionCardObj extends BaseCardObj {
   }
 
   expectPrimaryText = async (text: string) => {
-    await expect(this.root.getByRole("heading", { name: text, level: 3, exact: true }), `${this.name} should have primary text ${text}`).toBeVisible()
+    await expect(this.root.getByText(text, { exact: true }), `${this.name} should have primary text ${text}`).toBeVisible()
   }
 
   expectSecondaryText = async (text: string) => {

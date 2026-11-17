@@ -25,7 +25,7 @@ describe("AccountDrawer", () => {
     expect(password).toHaveBeenCalledOnce()
     expect(signOut).toHaveBeenCalledOnce()
     expect(screen.getByText("Alex")).toBeVisible()
-    fireEvent.click(screen.getByRole("button", { name: "Close" }))
+    fireEvent.click(screen.getByRole("button", { name: "Close side drawer" }))
     expect(screen.queryByText("Alex")).not.toBeInTheDocument()
   })
 

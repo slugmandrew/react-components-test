@@ -16,7 +16,7 @@ export class ConfirmablePanelObj extends PanelObj {
     this.ConfirmButton = this.root.getByRole("button", { name: "Confirm", exact: true })
     this.CancelButton = this.root.getByRole("button", { name: "Cancel", exact: true })
     this.CloseButton = this.root.getByRole("button", { name: "Close", exact: true })
-    this.XButton = this.root.getByLabel("Close")
+    this.XButton = this.root.getByRole("button", { name: `Close ${this.name}`, exact: true })
   }
 
   /**

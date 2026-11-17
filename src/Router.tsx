@@ -5,6 +5,7 @@ import { Routes } from "./routes"
 import NotificationsSystem from "./pages/NotificationsSystem"
 import { PlaywrightShowcasePage } from "./pages/showcase/PlaywrightShowcasePage"
 import { ActionCardPage } from "./pages/showcase/ActionCardPage"
+import { SectionHeadingPage } from "./pages/showcase/SectionHeadingPage"
 import { UserCardPage } from "./pages/showcase/UserCardPage"
 import { SelectPage } from "./pages/showcase/SelectPage"
 import { ModalPage } from "./pages/showcase/ModalPage"
@@ -34,6 +35,7 @@ export const Router: FC = () => {
       <Route path={Routes.PlaywrightShowcase.Main} component={PlaywrightShowcasePage} />
       {/* Cards */}
       <Route path={Routes.PlaywrightShowcase.ActionCard} component={ActionCardPage} />
+      <Route path={Routes.PlaywrightShowcase.SectionHeading} component={SectionHeadingPage} />
       <Route path={Routes.PlaywrightShowcase.UserCard} component={UserCardPage} />
       {/* Panels */}
       <Route path={Routes.PlaywrightShowcase.Modal} component={ModalPage} />

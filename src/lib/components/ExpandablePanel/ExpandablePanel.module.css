@@ -27,3 +27,27 @@
 .actionItemIcon {
   min-width: 20px;
 }
+.header {
+  position: relative;
+}
+
+.gridToggle {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  cursor: pointer;
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.actionButton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: var(--mantine-spacing-xs);
+}
