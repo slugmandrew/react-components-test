@@ -630,7 +630,7 @@ export const PaginationTableControls: FC<TableControlsProps> = ({
             size={"xs"}
             variant={"outline"}
             onClick={pagination.first}
-            ariaLabel={"Go to first page"}
+            aria-label={"Go to first page"}
             disabled={firstPage}
           />
           <ActionIcon
@@ -639,7 +639,7 @@ export const PaginationTableControls: FC<TableControlsProps> = ({
             size={"xs"}
             variant={"outline"}
             onClick={pagination.previous}
-            ariaLabel={"Go to previous page"}
+            aria-label={"Go to previous page"}
             disabled={firstPage}
           />
 
@@ -663,7 +663,7 @@ export const PaginationTableControls: FC<TableControlsProps> = ({
             size={"xs"}
             variant={"outline"}
             onClick={pagination.next}
-            ariaLabel={"Go to next page"}
+            aria-label={"Go to next page"}
             disabled={lastPage}
           />
 
@@ -674,7 +674,7 @@ export const PaginationTableControls: FC<TableControlsProps> = ({
               size={"xs"}
               variant={"outline"}
               onClick={pagination.last}
-              ariaLabel={"Go to last page"}
+              aria-label={"Go to last page"}
               disabled={lastPage}
             />
           )}
@@ -730,7 +730,7 @@ export const ColumnVisibility = <T,>({ columns }: ColumnVisibilityProps<T>) => (
     <Menu id={"column-visibility-menu"} closeOnItemClick={false} position={"bottom-start"}>
       <Menu.Target>
         <Tooltip label={"Show / Hide Columns"}>
-          <ActionIcon icon={"bars-filter"} variant={"subtle"} ariaLabel={"Show / Hide Columns"} />
+          <ActionIcon icon={"bars-filter"} variant={"subtle"} aria-label={"Show / Hide Columns"} />
         </Tooltip>
       </Menu.Target>
       <Menu.Dropdown>

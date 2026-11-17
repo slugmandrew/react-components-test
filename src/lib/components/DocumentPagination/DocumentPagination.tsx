@@ -1,5 +1,5 @@
 import { FC } from "react"
-import { Group, Stack, Text } from "@mantine/core"
+import { Group, Text } from "@mantine/core"
 import { ActionIcon } from "components/ActionIcon/ActionIcon"
 
 export type DocumentPaginationProps = {
@@ -17,7 +17,7 @@ export const DocumentPagination: FC<DocumentPaginationProps> = ({ documentsIds, 
       <ActionIcon
         variant="subtle"
         size="lg"
-        ariaLabel="Previous document"
+        aria-label="Previous document"
         tooltip="Previous document"
         disabled={prevDisabled}
         icon="arrow-left"
@@ -29,7 +29,7 @@ export const DocumentPagination: FC<DocumentPaginationProps> = ({ documentsIds, 
       <ActionIcon
         variant="subtle"
         size="lg"
-        ariaLabel="Next document"
+        aria-label="Next document"
         tooltip="Next document"
         disabled={nextDisabled}
         icon={"arrow-right"}

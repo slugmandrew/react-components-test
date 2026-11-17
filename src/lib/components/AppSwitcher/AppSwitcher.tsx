@@ -71,7 +71,7 @@ export const AppSwitcher: FC<{ currentApp?: AppName }> = ({ currentApp }) => {
   return (
     <Popover position="bottom" withArrow arrowSize={12} offset={9} shadow={"sm"}>
       <Popover.Target>
-        <ActionIcon tooltip={"Applications"} ariaLabel={"Application Switcher"} variant={"subtle"} icon={"grid-round-2"} size={"lg"} />
+        <ActionIcon tooltip={"Applications"} aria-label={"Application Switcher"} variant={"subtle"} icon={"grid-round-2"} size={"lg"} />
       </Popover.Target>
       <Popover.Dropdown p={"sm"}>
         <AppSwitcherEntries currentApp={currentApp} />

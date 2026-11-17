@@ -52,7 +52,7 @@ const SecondaryActions: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => {
       {isMobile ? (
         <Menu shadow="md" position="bottom-end">
           <Menu.Target>
-            <ActionIcon icon="ellipsis-vertical" ariaLabel="Secondary Actions" variant="subtle" size="md" />
+            <ActionIcon icon="ellipsis-vertical" aria-label="Secondary Actions" variant="subtle" size="md" />
           </Menu.Target>
           <Menu.Dropdown>
             {items.map((item, index) => (
@@ -64,7 +64,7 @@ const SecondaryActions: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => {
         </Menu>
       ) : (
         items.map((item, index) => (
-          <ActionIcon key={index} icon={item.icon} ariaLabel={item.label} tooltip={item.label} variant="subtle" size="md" onClick={item.onClick} />
+          <ActionIcon key={index} icon={item.icon} aria-label={item.label} tooltip={item.label} variant="subtle" size="md" onClick={item.onClick} />
         ))
       )}
     </Group>

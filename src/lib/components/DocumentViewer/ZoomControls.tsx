@@ -26,11 +26,11 @@ export const ZoomControls: FC<ZoomControlsProps> = ({
 }) => {
   return (
     <Group gap={0} wrap="nowrap" role="group" aria-label="Zoom controls">
-      <ActionIcon size={size} icon="minus" ariaLabel="Zoom out" tooltip="Zoom out" variant="subtle" disabled={zoomOutDisabled} onClick={zoomOutFunc} />
+      <ActionIcon size={size} icon="minus" aria-label="Zoom out" tooltip="Zoom out" variant="subtle" disabled={zoomOutDisabled} onClick={zoomOutFunc} />
       <UnstyledButton className={classes.fitWidthButton} disabled={fitDisabled} onClick={fitFunc}>
         {fitText}
       </UnstyledButton>
-      <ActionIcon size={size} icon="plus" ariaLabel="Zoom in" tooltip="Zoom in" variant="subtle" disabled={zoomInDisabled} onClick={zoomInFunc} />
+      <ActionIcon size={size} icon="plus" aria-label="Zoom in" tooltip="Zoom in" variant="subtle" disabled={zoomInDisabled} onClick={zoomInFunc} />
     </Group>
   )
 }

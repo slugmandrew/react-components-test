@@ -11,10 +11,10 @@ const meta = {
     layout: "centered",
   },
   args: {
-    ariaLabel: "Lock",
+    "aria-label": "Lock",
   },
   argTypes: {
-    ariaLabel: {
+    "aria-label": {
       control: "text",
       description: "The accessible name for the action",
     },
@@ -124,7 +124,7 @@ export const StackedSearch: Story = {
       { name: "magnifying-glass", transform: { size: 14, x: -2, y: 2 } },
       { name: "plus", transform: { size: 8, x: 5, y: -5 } },
     ],
-    ariaLabel: "Create search",
+    "aria-label": "Create search",
     tooltip: "Create search",
     onClick: fn(),
   },

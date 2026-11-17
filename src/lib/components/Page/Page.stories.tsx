@@ -22,7 +22,7 @@ export const PageTitle: Story = {
       title: "This is the page title",
       highlight: "title",
       leftSection: [<Button onClick={() => console.log("Click!")}>Click Me</Button>],
-      rightSection: [<ActionIcon icon={"envelope"} onClick={() => console.log("You've got mail!")} ariaLabel={"Inbox"} />],
+      rightSection: [<ActionIcon icon={"envelope"} onClick={() => console.log("You've got mail!")} aria-label={"Inbox"} />],
       secondaryActions: [{ icon: "trash-can", label: "Delete", onClick: () => console.log("Deleted!") }],
     },
     children: <Text>Page content renders below the header.</Text>,

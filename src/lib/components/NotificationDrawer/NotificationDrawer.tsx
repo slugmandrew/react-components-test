@@ -40,7 +40,7 @@ export const NotificationDrawer: FC = () => {
       <Indicator size={6} offset={7} position="top-end" color={color} disabled={storedNotifications.length === 0}>
         <ActionIcon
           variant="subtle"
-          ariaLabel="Notifications"
+          aria-label="Notifications"
           aria-expanded={opened}
           icon={"bell"}
           onClick={toggle}

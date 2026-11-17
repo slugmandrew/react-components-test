@@ -175,7 +175,7 @@ function getScrollArea(header: HTMLElement) {
 const SecondaryActionsMenu: FC<{ items: FormpipeMenuItem[] }> = ({ items }) => (
   <Menu shadow="md" position="bottom-end">
     <Menu.Target>
-      <ActionIcon variant="subtle" size="md" matchFormSize icon="ellipsis-vertical" ariaLabel="More page actions" />
+      <ActionIcon variant="subtle" size="md" matchFormSize icon="ellipsis-vertical" aria-label="More page actions" />
     </Menu.Target>
     <Menu.Dropdown>
       {items.map((item, index) => (

@@ -53,7 +53,7 @@ export const CopyablePasswordInput: FC<CopyablePasswordInputProps> = ({
       rightSection={
         <Group gap={"sm"}>
           <ActionIcon
-            ariaLabel={visible ? "Hide password" : "Show password"}
+            aria-label={visible ? "Hide password" : "Show password"}
             tooltip={visible ? "Hide password" : "Show password"}
             icon={visible ? "eye-slash" : "eye"}
             onClick={toggle}
@@ -63,7 +63,7 @@ export const CopyablePasswordInput: FC<CopyablePasswordInputProps> = ({
           <CopyButton value={value} timeout={2000}>
             {({ copied, copy }) => (
               <ActionIcon
-                ariaLabel={copied ? "Password copied" : "Copy password"}
+                aria-label={copied ? "Password copied" : "Copy password"}
                 tooltip={copied ? "Copied" : "Copy password"}
                 variant={copied ? "filled" : "subtle"}
                 onClick={copy}
@@ -74,7 +74,7 @@ export const CopyablePasswordInput: FC<CopyablePasswordInputProps> = ({
           </CopyButton>
           {userGeneratedSecret && onRegenerateSecret && (
             <ActionIcon
-              ariaLabel={"Regenerate client secret"}
+              aria-label={"Regenerate client secret"}
               tooltip={"Regenerate client secret"}
               icon={"arrow-rotate-left"}
               onClick={onRegenerateSecret}

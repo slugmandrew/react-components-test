@@ -79,7 +79,7 @@ export const SidePanel: FC<SidePanelProps> = ({
             size={"md"}
             variant={"subtle"}
             onClick={toggleCollapsed}
-            ariaLabel={`Expand ${railTitle}`}
+            aria-label={`Expand ${railTitle}`}
             aria-expanded={!isCollapsed}
             aria-controls={contentId}
           />
@@ -109,7 +109,7 @@ export const SidePanel: FC<SidePanelProps> = ({
                   size={"md"}
                   variant={"subtle"}
                   onClick={toggleCollapsed}
-                  ariaLabel={`Collapse ${railTitle}`}
+                  aria-label={`Collapse ${railTitle}`}
                   aria-expanded={!isCollapsed}
                   aria-controls={contentId}
                 />

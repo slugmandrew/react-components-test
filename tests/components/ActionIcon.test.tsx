@@ -7,7 +7,7 @@ describe("ActionIcon", () => {
     const onClick = vi.fn()
     renderWithMantine(
       <ActionIcon
-        ariaLabel="Layer actions"
+        aria-label="Layer actions"
         size="sm"
         matchFormSize
         tooltip="Layers"
@@ -23,7 +23,7 @@ describe("ActionIcon", () => {
 
   it("uses ordinary sizing and prevents disabled actions", () => {
     const onClick = vi.fn()
-    renderWithMantine(<ActionIcon ariaLabel="Disabled layers" disabled onClick={onClick} icon={[{ name: "check" }]} />)
+    renderWithMantine(<ActionIcon aria-label="Disabled layers" disabled onClick={onClick} icon={[{ name: "check" }]} />)
     const button = screen.getByRole("button", { name: "Disabled layers" })
     expect(button).toHaveAttribute("data-size", "lg")
     fireEvent.click(button)

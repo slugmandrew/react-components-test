@@ -192,7 +192,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             variant="subtle"
             size={buttonSize}
             tooltip={"Previous page"}
-            ariaLabel={"Previous page"}
+            aria-label={"Previous page"}
           />
           <Text span className={classes.paginationText} mod={{ hover: false }}>
             {pageCount > 0 ? `Page ${pageNumber} of ${pageCount}` : "Page — of —"}
@@ -204,7 +204,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             variant="subtle"
             size={buttonSize}
             tooltip={"Next page"}
-            ariaLabel={"Next page"}
+            aria-label={"Next page"}
           />
         </Group>
         {!!highlightTerms?.length && (
@@ -212,7 +212,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
             <Tooltip label={"Toggle highlighting"}>
               <ActionIcon
                 icon={icons}
-                ariaLabel={"Highlight search words"}
+                aria-label={"Highlight search words"}
                 aria-pressed={highlighting}
                 size={"md"}
                 disabled={loading || loadFailed}
@@ -229,7 +229,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
                   variant="subtle"
                   size={buttonSize}
                   tooltip={"Previous match"}
-                  ariaLabel={"Previous match"}
+                  aria-label={"Previous match"}
                 />
                 <Text span className={classes.highlightText} mod={{ dimmed: !showHighlights }}>
                   {matchLabel}
@@ -241,7 +241,7 @@ export const PdfViewer: FC<PdfViewerProps> = ({
                   variant="subtle"
                   size={buttonSize}
                   tooltip={"Next match"}
-                  ariaLabel={"Next match"}
+                  aria-label={"Next match"}
                 />
               </Group>
             )}

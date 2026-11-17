@@ -10,7 +10,7 @@ export const ColorSchemeToggle: FC = () => {
     <ActionIcon
       tooltip={`Switch to ${isLight ? "Dark" : "Light"} Mode`}
       variant="subtle"
-      ariaLabel={`Switch to ${isLight ? "dark" : "light"} mode`}
+      aria-label={`Switch to ${isLight ? "dark" : "light"} mode`}
       aria-pressed={!isLight}
       icon={isLight ? "moon" : "sun-bright"}
       size={"lg"}

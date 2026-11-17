@@ -63,7 +63,7 @@ const SelectAndButtons: FC<MultiSelectProps> = (args) => {
       <Button variant={"outline"} size={args.size as FormpipeSize}>
         Button of same size
       </Button>
-      <ActionIcon matchFormSize icon={"stars"} size={args.size as FormpipeSize} ariaLabel={"Favourites"} />
+      <ActionIcon matchFormSize icon={"stars"} size={args.size as FormpipeSize} aria-label={"Favourites"} />
     </Group>
   )
 }
