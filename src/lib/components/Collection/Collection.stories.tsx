@@ -94,7 +94,7 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
           <FeatureStatus icon={"file-circle-plus"} enabled={true} label={"Auto-add document definitions"} />
           <FeatureStatus icon={"clock-rotate-left"} enabled={true} label={"View history"} />
           {/*<FeatureStatus icon={"file-download"} enabled={false} label={"Download files"} />*/}
-          <FeatureStatus icon={"file-pen"} enabled={true} label={"Replace files"} />
+          <FeatureStatus icon={"file-pen"} enabled={false} label={"Replace files"} />
           {/*<FeatureStatus icon={"share"} enabled={false} label={"Share files"} />*/}
           {/*<FeatureStatus icon={"eye-slash"} enabled={true} label={"Hide documents"} />*/}
           <FeatureStatus icon={"eye"} enabled={true} label={"Restore hidden documents"} />

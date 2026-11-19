@@ -5,10 +5,7 @@
 }
 
 .icon {
-  &[data-enabled="true"] {
-    /*color: var(--surface-color);*/
-  }
-
+  cursor: default;
   &[data-enabled="false"] {
     color: var(--mantine-color-dimmed);
     opacity: 0.5;

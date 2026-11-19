@@ -1,8 +1,8 @@
-import { SimpleGrid, Text, Tooltip } from "@mantine/core"
-import { IconGraphic } from "components/Icon/IconGraphic"
 import { FC, ReactNode } from "react"
+import { SimpleGrid, Text, Tooltip } from "@mantine/core"
 import styles from "./FeatureStatus.module.css"
-import { IconProps } from "components/Icon/Icon"
+import { IconProps } from "../Icon/Icon"
+import { IconGraphic } from "../Icon/IconGraphic"
 import { FormpipeIcon } from "../../../global/types"
 
 type FeatureStatusProps = {
@@ -14,8 +14,8 @@ type FeatureStatusProps = {
 
 export const FeatureStatus: FC<FeatureStatusProps> = ({ icon, enabled, label, showLabel = false }) => (
   <div className={styles.wrapper}>
-    <Tooltip label={`${label}: (${enabled ? "enabled" : "disabled"})`} disabled={showLabel}>
-      <span className={styles.icon} data-enabled={enabled}>
+    <Tooltip label={`${label} ${!enabled ? "(disabled)" : ""} `} disabled={showLabel}>
+      <span className={styles.icon} data-enabled={enabled} onClick={(e) => e.stopPropagation()}>
         <IconGraphic size={"md"} icon={icon} />
       </span>
     </Tooltip>
