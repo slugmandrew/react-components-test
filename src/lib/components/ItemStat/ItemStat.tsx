@@ -5,7 +5,7 @@ import { FormpipeIcon, FormpipeLength } from "../../../global/types"
 import { IconGraphic } from "../Icon/IconGraphic"
 
 type ItemStatProps = {
-  stat: string
+  stat: string | number // Also allow string in case we want percentages, etc.
   label: string
 }
 
