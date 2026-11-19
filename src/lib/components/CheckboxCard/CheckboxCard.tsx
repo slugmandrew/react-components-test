@@ -33,7 +33,7 @@ export type CheckboxCardProps = {
  * @param disabled Whether the checkbox is disabled or not.
  * @param modified Whether the card is in a modified state.
  */
-export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, CheckboxCardProps>(
+export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLButtonElement, CheckboxCardProps>(
   ({ checked, externalChecked = false, externalCheckedIcon = "minus", defaultChecked, value, label, description, disabled, modified, onChange }, ref) => {
     const [isChecked, setIsChecked] = useState(defaultChecked ?? checked ?? false)
 
@@ -61,7 +61,8 @@ export const CheckboxCard: FC<CheckboxCardProps> = forwardRef<HTMLInputElement, 
         value={value}
         onClick={handleChange}
         disabled={disabled}
-        aria-label={name}>
+        aria-label={name}
+        ref={ref}>
         <Group wrap="nowrap" align="center">
           <Checkbox.Indicator
             checked={isChecked}
