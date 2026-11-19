@@ -1,3 +1,5 @@
+import { UserCard, UserCardProps } from "../UserCard/UserCard"
+import userAvatar from "../../images/pink-hair-girl.png"
 import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { Divider, Group, Stack, Text, Title } from "@mantine/core"
@@ -11,7 +13,7 @@ import { CollectionOptions, useCollection } from "../../hooks/useCollection"
 import { FormpipeMenuItem } from "../../../global/types"
 import { CollectionDensity, CollectionView, namedCollection } from "../../utils/collection"
 import { ListItem, ListItemProps } from "components/ListItem/ListItem"
-import { FeatureStatus, FeatureStatusGrid } from "components/FeatureStatus/FeatureStatus"
+import { FeatureStatus } from "components/FeatureStatus/FeatureStatus"
 import { ItemStat, ItemStatGroup } from "components/ItemStat/ItemStat"
 import { ItemDescription } from "components/ItemDescription/ItemDescription"
 import { RowGrid } from "components/RowGrid/RowGrid"
@@ -596,4 +598,113 @@ export const ListOnly: Story = {
 
 export const FixedCompactGrid: Story = {
   args: { pageSize: 6, availableViews: ["grid"], availableDensities: ["compact"] },
+}
+
+type ExampleUser = Pick<UserCardProps, "username" | "fullName" | "isAdmin" | "isDeactivated" | "avatarUrl"> & { groups: string[] }
+
+const exampleUsers: ExampleUser[] = [
+  { username: "adam.min", fullName: "Adam Min", isAdmin: true, groups: ["Administrators", "Users"] },
+  { username: "cherry.pepper", fullName: "Cherry Pepper", avatarUrl: userAvatar, groups: ["Design", "Users"] },
+  { username: "dee.sabled", fullName: "Dee Sabled", isDeactivated: true, groups: [] },
+  {
+    username: "john.doe",
+    fullName: "John Doe",
+    groups: ["Engineering", "Developers", "Reviewers", "Support", "Users", "Admin Users", "Another Group", "And Another Group"],
+  },
+  { username: "sam.taylor", fullName: "Sam Taylor the hammer and nailer he is a failer never a mailer", groups: ["Contractors"] },
+  { username: "service.account", groups: ["Integrations", "Users"] },
+]
+
+/** Demonstrates one user collection with shared filtering, sorting and actions across cards and rows. */
+const UserCollectionExample: FC = () => {
+  const [activity, setActivity] = useState("No user selected")
+  const collection = useCollection({
+    label: "users",
+    items: exampleUsers,
+    getId: (user) => user.username,
+    getLabel: (user) => user.username,
+    getSearchText: (user) => [user.fullName ?? "", ...user.groups],
+    defaultView: "list",
+    availableDensities: ["compact"],
+    groupings: [
+      {
+        value: "admin",
+        label: "Administrator status",
+        groups: [
+          { key: "admin", label: "Administrators" },
+          { key: "non-admin", label: "Non-administrators" },
+        ],
+        getGroupKey: (user) => (user.isAdmin ? "admin" : "non-admin"),
+      },
+    ],
+    defaultGroupBy: "admin",
+  })
+  const getActions = (user: ExampleUser): FormpipeMenuItem[] => [
+    { label: "Edit", icon: "pen-to-square", onClick: () => setActivity(`Editing ${user.username}`) },
+    { label: "Clone", icon: "copy", onClick: () => setActivity(`Cloning ${user.username}`) },
+    { label: "Delete", icon: "trash-can", color: "red", onClick: () => setActivity(`Delete requested for ${user.username}`) },
+  ]
+
+  return (
+    <Stack>
+      <SectionHeader
+        leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+        rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
+      />
+      <CollectionLayout
+        {...collection}
+        renderGridItem={(user, density) => (
+          <UserCard type={"card"} {...user} density={density} onClick={() => setActivity(`Opened ${user.username}`)} secondaryActions={getActions(user)} />
+        )}
+        renderListItem={(user, density) => (
+          <UserCard type={"item"} {...user} density={density} onClick={() => setActivity(`Opened ${user.username}`)} secondaryActions={getActions(user)} />
+        )}
+      />
+      <Text size={"sm"} c={"dimmed"} aria-live={"polite"}>
+        {activity}
+      </Text>
+    </Stack>
+  )
+}
+
+export const UserGrid: Story = {
+  render: () => <UserCollectionExample />,
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A user collection using UserCard in grid view and avatar-led ListItem rows. Search matches usernames, full names and groups. Both views share sorting, administrator grouping and actions. Density is fixed to regular because UserCard has no compact variant.",
+      },
+    },
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(canvas.getByTestId("UserCard-adam.min")).toBeVisible()
+    await expect(canvas.getByText("Non-administrators", { exact: true })).toBeVisible()
+    await userEvent.type(canvas.getByRole("textbox", { name: "Filter users" }), "Engineering")
+    await expect(canvas.getByTestId("UserCard-john.doe")).toBeVisible()
+    await expect(canvas.getByRole("status")).toHaveTextContent("1 of 6 users")
+    await userEvent.click(canvas.getByRole("button", { name: "Display options for users" }))
+    const controls = within(canvasElement.ownerDocument.body)
+    await userEvent.click(await controls.findByRole("button", { name: "Toggle List View" }))
+    await expect(controls.queryByRole("button", { name: "Compact density for users" })).not.toBeInTheDocument()
+    await userEvent.keyboard("{Escape}")
+    await expect(canvas.queryByTestId("UserCard-john.doe")).not.toBeInTheDocument()
+    const username = canvas.getByRole("heading", { name: "john.doe" })
+    await expect(canvas.getByText("John Doe")).toBeVisible()
+    await userEvent.click(username)
+    await expect(canvas.getByText("Opened john.doe")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Clear users filter" }))
+    await expect(canvas.getByText("Deactivated", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("No groups")).toBeVisible()
+    await expect(canvas.getByRole("img", { name: "Administrator" })).toBeVisible()
+    await expect(canvas.getByText("Non-administrators", { exact: true })).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Display options for users" }))
+    await userEvent.click(await controls.findByRole("switch", { name: "Group by administrator status" }))
+    await expect(canvas.queryByText("Non-administrators", { exact: true })).not.toBeInTheDocument()
+    await userEvent.click(controls.getByRole("switch", { name: "Group by administrator status" }))
+    await expect(canvas.getByText("Non-administrators", { exact: true })).toBeVisible()
+    await userEvent.keyboard("{Escape}")
+    await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
+  },
 }

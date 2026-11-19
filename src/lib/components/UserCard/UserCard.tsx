@@ -1,11 +1,9 @@
 import { FC, useId } from "react"
-import { Avatar, Badge, Box, Group, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
-import classes from "./UserCard.module.css"
-import { BaseItem, BaseItemProps } from "../BaseItem/BaseItem"
-import { Icon } from "../Icon/Icon"
+import { Avatar, Badge, Box, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
+import { BaseItemProps } from "../BaseItem/BaseItem"
 import { kebabCase } from "../../../utils/strings"
 import { FormpipeMenuItem } from "../../../global/types"
-import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
+import { ActionCard, ActionCardProps, CollectionDensity, ItemStatGroup, ListItem, ListItemProps } from "../../main"
 
 export type UserCardProps = Omit<BaseItemProps, "type" | "children"> & {
   username: string
@@ -15,6 +13,8 @@ export type UserCardProps = Omit<BaseItemProps, "type" | "children"> & {
   avatarUrl?: string
   isDeactivated?: boolean
   secondaryActions?: FormpipeMenuItem[]
+  density?: CollectionDensity
+  type?: "card" | "item"
 }
 
 /**
@@ -39,7 +39,8 @@ export const UserCard: FC<UserCardProps> = ({
   onClick,
   avatarUrl,
   isDeactivated = false,
-  secondaryActions,
+  density = "compact",
+  type = "card",
   ...rest
 }) => {
   const tooltip = isDeactivated ? "User is deactivated" : undefined
@@ -47,51 +48,58 @@ export const UserCard: FC<UserCardProps> = ({
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
   const labelId = `user-label-${kebabCase(name)}-${autoId}`
-  return (
-    <BaseItem type={"card"} key={username} onClick={onClick} classes={classes} aria-labelledby={labelId} {...rest} data-testid={`UserCard-${username}`}>
-      <Stack h={"100%"} justify={"space-between"} p={"md"}>
-        <Stack align={"stretch"} gap={"sm"}>
-          <Group justify={"flex-end"}>
-            <Tooltip label={tooltip} disabled={!tooltip}>
-              <Icon name={isDeactivated ? "ban" : isAdmin ? "crown" : "user"} aria-label={tooltip} aria-hidden={tooltip ? false : undefined} />
-            </Tooltip>
-          </Group>
-          <Group align={"flex-start"} justify={"center"}>
-            <Avatar src={avatarUrl} key={name} name={name} size={100} color={"initials"} allowedInitialsColors={["petroleum", "blue", "brown"]} />
-          </Group>
-          <Stack gap={"xs"} mah={80}>
-            <Stack align={"center"} gap={"sm"}>
-              <Text fz={"lg"} fw={"bold"} className={classes.truncate} id={labelId}>
-                {username}
-              </Text>
-              <Text fz={"sm"} className={classes.truncate} mih={30}>
-                {fullName}
-              </Text>
-              <OverflowList
-                data={groups}
-                maxRows={1}
-                gap="xs"
-                className={classes.groups}
-                renderItem={(group) => (
-                  <Badge color="petroleum" key={group}>
-                    {group}
-                  </Badge>
-                )}
-                renderOverflow={(hiddenGroups) => (
-                  <Box display="flex">
-                    <Tooltip label={`${hiddenGroups.join(", ")}.`} position="top" withArrow multiline maw="18rem">
-                      <Badge color="petroleum">{hiddenGroups.length} more</Badge>
-                    </Tooltip>
-                  </Box>
-                )}
-              />
-            </Stack>
-          </Stack>
-        </Stack>
-        <Group className={classes.secondaryActions} justify="flex-end">
-          {secondaryActions && <SecondaryActions items={secondaryActions} />}
-        </Group>
-      </Stack>
-    </BaseItem>
+
+  const avatar = (
+    <Avatar
+      src={avatarUrl}
+      key={name}
+      name={name}
+      size={type === "card" ? 60 : density === "compact" ? 32 : 48}
+      color={"initials"}
+      allowedInitialsColors={["petroleum", "blue", "brown"]}
+    />
   )
+
+  const groupSummary = (
+    <ItemStatGroup icon={"users"}>
+      {groups.length ? (
+        <OverflowList
+          data={groups}
+          maxRows={1}
+          renderItem={(group) => <Badge key={group}>{group}</Badge>}
+          renderOverflow={(hiddenGroups) => (
+            <Box display="flex">
+              <Tooltip label={`${hiddenGroups.join(", ")}.`} position="top" withArrow multiline maw="18rem">
+                <Badge>{hiddenGroups.length} more</Badge>
+              </Tooltip>
+            </Box>
+          )}
+        />
+      ) : (
+        <Text size={"sm"} c={"dimmed"}>
+          No groups
+        </Text>
+      )}
+    </ItemStatGroup>
+  )
+
+  const itemProps: (ActionCardProps | ListItemProps) & { "data-testid": string } = {
+    density,
+    itemText: username,
+    icon: avatar,
+    cornerIcon: isDeactivated ? "ban" : isAdmin ? "crown" : "user",
+    tooltip,
+    onClick,
+    details: (
+      <Stack py={"md"} gap={"md"} justify={"flex-start"}>
+        {groupSummary}
+      </Stack>
+    ),
+    summary: groupSummary,
+    "aria-labelledby": labelId,
+    "data-testid": `UserCard-${username}`,
+    ...rest,
+  }
+
+  return type === "card" ? <ActionCard {...itemProps} /> : <ListItem {...itemProps} />
 }

@@ -1,5 +1,5 @@
 import { FC, ReactNode } from "react"
-import { Box, Group, Indicator, Title, Tooltip } from "@mantine/core"
+import { Box, Group, Indicator, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ListItem.module.css"
 import { Icon } from "../Icon/Icon"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
@@ -10,6 +10,7 @@ export type ListItemProps = ActionItemProps & {
   summary?: ReactNode
   isDeactivated?: boolean
   type?: "card" | "item"
+  subtext?: string
 }
 
 /**
@@ -27,6 +28,7 @@ export type ListItemProps = ActionItemProps & {
 export const ListItem: FC<ListItemProps> = ({
   type = "item",
   itemText,
+  subtext,
   icon,
   accentColor,
   tooltip,
@@ -49,9 +51,16 @@ export const ListItem: FC<ListItemProps> = ({
         )}
         <Group wrap={"nowrap"}>
           {modified && <Indicator />}
-          <Title order={4} className={classes.title}>
-            {itemText}
-          </Title>
+          <Stack gap={0}>
+            <Title order={4} className={classes.title}>
+              {itemText}
+            </Title>
+            {subtext && (
+              <Text fz={"sm"} c={"dimmed"} lineClamp={1}>
+                {subtext}
+              </Text>
+            )}
+          </Stack>
           {isDeactivated && (
             <Tooltip label={tooltip} disabled={!tooltip}>
               <Icon name={isDeactivated ? "ban" : "arrow-right"} size={"md"} />

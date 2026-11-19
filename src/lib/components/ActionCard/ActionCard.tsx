@@ -1,7 +1,7 @@
 import { FC, ReactNode, useId } from "react"
-import { Box, Group, Indicator, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
+import { Box, Group, Indicator, Stack, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
 import classes from "./ActionCard.module.css"
-import { ActionItemProps } from "../../../global/types"
+import { ActionItemProps, FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
@@ -10,6 +10,8 @@ export type ActionCardProps = ActionItemProps & {
   summary?: ReactNode
   details?: ReactNode
   isDeactivated?: boolean
+  subtext?: string
+  cornerIcon?: FormpipeIcon
 }
 
 /**
@@ -21,12 +23,14 @@ export type ActionCardProps = ActionItemProps & {
  * @param text - Primary heading and accessible card label.
  * @param icon - Optional decorative icon displayed at the top right.
  * @param tooltip - Tooltip for the decorative icon; only applies when icon is provided.
- * @param secondaryText - Optional supporting text shown beside the secondary actions in regular density.
+ * @param subtext - Optional supporting text shown beside the secondary actions in regular density.
  * @param density - Regular by default. Compact hides supporting text and reduces card height and padding; actions remain available.
  */
 export const ActionCard: FC<ActionCardProps> = ({
   itemText,
+  subtext,
   icon,
+  cornerIcon,
   accentColor,
   tooltip,
   summary,
@@ -58,12 +62,19 @@ export const ActionCard: FC<ActionCardProps> = ({
               icon
             )}
             {modified && <Indicator />}
-            <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }}>
-              {itemText}
-            </Title>
+            <Stack gap={0}>
+              <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }}>
+                {itemText}
+              </Title>
+              {subtext && (
+                <Text fz={"sm"} c={"dimmed"} lineClamp={1}>
+                  {subtext}
+                </Text>
+              )}
+            </Stack>
           </Group>
           <Tooltip label={tooltip} disabled={!tooltip}>
-            <Icon name={isDeactivated ? "ban" : "arrow-right"} size={"md"} />
+            <Icon name={isDeactivated ? "ban" : cornerIcon ? cornerIcon : "arrow-right"} size={"md"} />
           </Tooltip>
         </Group>
       }

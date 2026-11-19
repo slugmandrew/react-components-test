@@ -1,6 +1,7 @@
 import { FC, ReactNode } from "react"
 import {
   ActionIcon,
+  Badge,
   Checkbox,
   ColorSchemeScript,
   CSSVariablesResolver,
@@ -198,6 +199,11 @@ const formpipeTheme: MantineThemeOverride = {
     }),
     ActionIcon: ActionIcon.extend({
       classNames: actionIconClasses,
+    }),
+    Badge: Badge.extend({
+      defaultProps: {
+        variant: "light",
+      },
     }),
     Tooltip: {
       defaultProps: {
