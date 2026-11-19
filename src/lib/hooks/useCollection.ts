@@ -29,6 +29,8 @@ export type CollectionGrouping<T> = {
 export type CollectionOptions<T> = CollectionAccessors<T> & {
   label: string
   items: T[]
+  availableViews?: readonly CollectionView[]
+  availableDensities?: readonly CollectionDensity[]
   defaultView?: CollectionView
   defaultDensity?: CollectionDensity
   pageSize?: number
@@ -46,6 +48,8 @@ export type CollectionState = {
 }
 
 export type CollectionController<T> = CollectionState & {
+  availableViews: readonly CollectionView[]
+  availableDensities: readonly CollectionDensity[]
   label: string
   pageSize?: number
   items: T[]
@@ -79,7 +83,12 @@ export type CollectionController<T> = CollectionState & {
  * @param options.getLabel - Human-readable label used for natural, case-insensitive sorting and filtering.
  * @param options.getId - Stable identifier used for filtering, ascending sort tie-breaking and layout keys.
  * @param options.getSearchText - Optional additional searchable strings.
- * @param options.defaultView - Initial view; defaults to grid.
+ * @param options.availableViews - Allowed views; defaults to ["grid", "list"]. Must contain at least one choice.
+ * @param options.availableDensities - Allowed densities; defaults to ["regular", "compact"]. Must contain at least one choice.
+ * A single choice fixes that setting and hides its control. Unavailable setter requests are ignored.
+ * If the selected value is unavailable, the first allowed choice is used. Restrictions apply on every render;
+ * the previous selection is remembered if it becomes available again.
+ * @param options.defaultView - Initial preferred view; defaults to grid, falling back to the first allowed view.
  * @param options.defaultDensity - Initial item density shared by both views; defaults to regular. Density changes retain the current page.
  * @param options.pageSize - Positive page size; omit to return every matching item.
  * @param options.groupings - Selectable grouping schemes with unique values and display labels.
@@ -101,6 +110,8 @@ export type CollectionController<T> = CollectionState & {
 export function useCollection<T>({
   label,
   items,
+  availableViews = ["grid", "list"],
+  availableDensities = ["regular", "compact"],
   defaultView = "grid",
   defaultDensity = "regular",
   pageSize,
@@ -116,6 +127,11 @@ export function useCollection<T>({
     page: 1,
     groupBy: defaultGroupBy,
   })
+  const firstView = availableViews[0]
+  const firstDensity = availableDensities[0]
+  if (!firstView || !firstDensity) throw new Error("Collection must allow at least one view and one density.")
+  const view = availableViews.includes(state.view) ? state.view : firstView
+  const density = availableDensities.includes(state.density) ? state.density : firstDensity
   const grouping = state.groupBy === "none" ? undefined : groupings.find((group) => group.value === state.groupBy)
   const groupBy = grouping?.value ?? "none"
   const { getLabel, getId, getSearchText } = accessors
@@ -159,6 +175,10 @@ export function useCollection<T>({
 
   return {
     ...state,
+    view,
+    density,
+    availableViews,
+    availableDensities,
     label,
     groupBy,
     groupings,
@@ -174,8 +194,8 @@ export function useCollection<T>({
     setQuery: (query: string) => setState((current) => ({ ...current, query, page: 1 })),
     setSort: (sort: CollectionSort) => setState((current) => ({ ...current, sort, page: 1 })),
     setGroupBy: (next: string) => setState((current) => ({ ...current, groupBy: groupings.some((group) => group.value === next) ? next : "none", page: 1 })),
-    setView: (view: CollectionView) => setState((current) => ({ ...current, view })),
-    setDensity: (density: CollectionDensity) => setState((current) => ({ ...current, density })),
+    setView: (view: CollectionView) => setState((current) => (availableViews.includes(view) ? { ...current, view } : current)),
+    setDensity: (density: CollectionDensity) => setState((current) => (availableDensities.includes(density) ? { ...current, density } : current)),
     setPage: (next: number) => setState((current) => ({ ...current, page: pageSize ? clampCollectionPage(next, filteredItems.length, pageSize) : 1 })),
     matches: (item: T) => matchesCollectionItem(item, state.query, accessors),
     compare: (a: T, b: T) => compareCollectionItems(a, b, accessors, state.sort),

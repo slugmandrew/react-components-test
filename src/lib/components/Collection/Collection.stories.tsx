@@ -7,7 +7,7 @@ import { ActionCard, ActionCardProps } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { CollectionLayout, CollectionPagination } from "./Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "./CollectionControls"
-import { useCollection } from "../../hooks/useCollection"
+import { CollectionOptions, useCollection } from "../../hooks/useCollection"
 import { FormpipeMenuItem } from "../../../global/types"
 import { CollectionDensity, CollectionView, namedCollection } from "../../utils/collection"
 import { ListItem, ListItemProps } from "components/ListItem/ListItem"
@@ -117,21 +117,29 @@ const dashboardItemRenderers = {
   renderListItem: (item: ExampleDashboardItem, density: CollectionDensity) => <ListItem {...getDashboardItemProps(item, density)} />,
 }
 
-type BasicExampleProps = { pageSize?: number; data?: ExampleDashboardItem[]; defaultView?: CollectionView }
+type BasicExampleProps = Pick<CollectionOptions<ExampleDashboardItem>, "availableViews" | "availableDensities"> & {
+  pageSize?: number
+  data?: ExampleDashboardItem[]
+  defaultView?: CollectionView
+}
 
 /**
  * A page owns one controller and composes controls, item renderers and pagination.
  * @param pageSize - Optional page size; omitted collections show every match.
  * @param data - Example source data; defaults to the standard configurations.
  * @param defaultView - Initial presentation; defaults to list.
+ * @param availableViews - Allowed views; defaults to both.
+ * @param availableDensities - Allowed densities; defaults to both.
  */
-const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultView = "list" }) => {
+const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultView = "list", availableViews, availableDensities }) => {
   const collection = useCollection({
     label: "configurations",
     items: data,
     ...namedCollection,
     pageSize,
     defaultView,
+    availableViews,
+    availableDensities,
     defaultDensity: "regular",
   })
   return (
@@ -562,4 +570,30 @@ export const MinimalRows: Story = {
     await userEvent.keyboard("{Enter}")
     await expect(canvas.getByText("Opened: Invoice")).toBeVisible()
   },
+}
+
+export const CompactOnly: Story = {
+  args: { pageSize: 6, availableDensities: ["compact"] },
+  parameters: { docs: { description: { story: 'Set availableDensities: ["compact"] to retain both views while hiding the density selector.' } } },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
+    const controls = within(canvasElement.ownerDocument.body)
+    await expect(controls.queryByRole("button", { name: "Regular density for configurations" })).not.toBeInTheDocument()
+    await expect(controls.queryByRole("button", { name: "Compact density for configurations" })).not.toBeInTheDocument()
+    await userEvent.click(await controls.findByRole("button", { name: "Toggle Grid View" }))
+    await expect(controls.getByRole("button", { name: "Toggle Grid View" })).toHaveAttribute("aria-pressed", "true")
+    await userEvent.click(controls.getByRole("button", { name: "Toggle List View" }))
+    await expect(controls.getByRole("button", { name: "Toggle List View" })).toHaveAttribute("aria-pressed", "true")
+    await userEvent.keyboard("{Escape}")
+    await expect(canvas.getByText("Invoice download 3")).toBeVisible()
+  },
+}
+
+export const ListOnly: Story = {
+  args: { pageSize: 6, availableViews: ["list"] },
+}
+
+export const FixedCompactGrid: Story = {
+  args: { pageSize: 6, availableViews: ["grid"], availableDensities: ["compact"] },
 }

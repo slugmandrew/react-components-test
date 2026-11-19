@@ -320,3 +320,52 @@ test("density defaults to regular and changes without resetting browsing state",
   const next = renderHook(() => useCollection({ ...options, defaultDensity: "compact" }))
   expect(next.result.current.density).toBe("compact")
 })
+
+describe("collection presentation choices", () => {
+  test("allows both choices by default and honours allowed presentation defaults", () => {
+    const { result } = renderHook(() => useCollection({ ...options, defaultView: "list", defaultDensity: "compact" }))
+    expect(result.current).toMatchObject({
+      availableViews: ["grid", "list"],
+      availableDensities: ["regular", "compact"],
+      view: "list",
+      density: "compact",
+    })
+  })
+
+  test.each(["grid", "list"] as const)("fixes the %s view and compact density, ignoring unavailable defaults and setters", (view) => {
+    const { result } = renderHook(() =>
+      useCollection({
+        ...options,
+        defaultView: view === "grid" ? "list" : "grid",
+        defaultDensity: "regular",
+        availableViews: [view],
+        availableDensities: ["compact"],
+      }),
+    )
+    act(() => {
+      result.current.setQuery("item")
+      result.current.setSort("desc")
+      result.current.setPage(2)
+      result.current.setView(view === "grid" ? "list" : "grid")
+      result.current.setDensity("regular")
+    })
+    expect(result.current).toMatchObject({ view, density: "compact", query: "item", sort: "desc", page: 2, groupBy: "group" })
+  })
+
+  test("applies changed restrictions immediately while remembering the preferred selection", () => {
+    const { result, rerender } = renderHook((props) => useCollection(props), { initialProps: options })
+    act(() => {
+      result.current.setView("grid")
+      result.current.setDensity("compact")
+      result.current.setPage(2)
+    })
+    rerender({ ...options, availableViews: ["list"], availableDensities: ["regular"] })
+    expect(result.current).toMatchObject({ view: "list", density: "regular", page: 2 })
+    rerender(options)
+    expect(result.current).toMatchObject({ view: "grid", density: "compact", page: 2 })
+  })
+
+  test.each(["availableViews", "availableDensities"] as const)("rejects an empty %s configuration", (key) => {
+    expect(() => renderHook(() => useCollection({ ...options, [key]: [] }))).toThrow("Collection must allow at least one view and one density.")
+  })
+})

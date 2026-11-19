@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event"
 import { CollectionFilter, CollectionDisplayOptions } from "../../../src/lib/components/Collection/CollectionControls"
 import { CollectionLayout, CollectionPagination } from "../../../src/lib/components/Collection/Collection"
 import { FC } from "react"
-import { CollectionGrouping, useCollection } from "../../../src/lib/hooks/useCollection"
+import { CollectionGrouping, CollectionOptions, useCollection } from "../../../src/lib/hooks/useCollection"
 import { render } from "./render"
 import { CollectionView, namedCollection } from "../../../src/lib/utils/collection"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
@@ -22,20 +22,29 @@ const groupings: CollectionGrouping<(typeof items)[number]>[] = [
   },
 ]
 
-type BrowserProps = {
+type BrowserProps = Pick<CollectionOptions<(typeof items)[number]>, "availableViews" | "availableDensities"> & {
   label?: string
   defaultView?: CollectionView
   views?: boolean
   availableGroupings?: CollectionGrouping<(typeof items)[number]>[]
 }
 
-const Browser: FC<BrowserProps> = ({ label = "definitions", availableGroupings = groupings, defaultView, views = true }) => {
+const Browser: FC<BrowserProps> = ({
+  label = "definitions",
+  availableGroupings = groupings,
+  defaultView,
+  views = true,
+  availableViews,
+  availableDensities,
+}) => {
   const collection = useCollection({
     label,
     items,
     ...namedCollection,
     pageSize: 20,
     defaultView,
+    availableViews,
+    availableDensities,
     groupings: availableGroupings,
     defaultGroupBy: "parity",
   })
@@ -49,8 +58,16 @@ const Browser: FC<BrowserProps> = ({ label = "definitions", availableGroupings =
         <section aria-label={"Results"}>
           <CollectionLayout
             {...collection}
-            renderGridItem={(item, density) => <div data-density={density}>{item.label}</div>}
-            renderListItem={(item, density) => <div data-density={density}>{item.label}</div>}
+            renderGridItem={(item, density) => (
+              <div data-density={density} data-view={"grid"}>
+                {item.label}
+              </div>
+            )}
+            renderListItem={(item, density) => (
+              <div data-density={density} data-view={"list"}>
+                {item.label}
+              </div>
+            )}
           />
         </section>
         <CollectionPagination {...collection} />
@@ -157,24 +174,24 @@ describe("detached collection controls", () => {
     await user.click(screen.getByRole("button", { name: "2" }))
     const pageItems = results()
     await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
-    expect(await screen.findByRole("button", { name: "Regular density for definitions" })).toBeDisabled()
+    expect(await screen.findByRole("button", { name: "Regular density for definitions" })).toHaveAttribute("aria-pressed", "true")
     screen.getByRole("button", { name: "Compact density for definitions" }).focus()
     await user.keyboard("{Enter}")
     expect(screen.getByRole("button", { name: "Compact density for definitions" })).toHaveAttribute("aria-pressed", "true")
-    expect(screen.getByRole("group", { name: "definitions density" }).parentElement).toHaveFocus()
+    expect(screen.getByRole("button", { name: "Compact density for definitions" })).toHaveFocus()
     expect(screen.getByText("Showing 21–40 of 41")).toBeVisible()
     expect(results()).toEqual(pageItems)
     for (const item of within(screen.getByRole("region", { name: "Results" })).getAllByText(/^Item \d+$/)) {
       expect(item).toHaveAttribute("data-density", "compact")
     }
     await user.click(screen.getByRole("button", { name: "Toggle List View" }))
-    expect(screen.getByRole("button", { name: "Compact density for definitions" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Compact density for definitions" })).toHaveAttribute("aria-pressed", "true")
     for (const item of within(screen.getByRole("region", { name: "Results" })).getAllByText(/^Item \d+$/)) {
       expect(item).toHaveAttribute("data-density", "compact")
     }
     await user.click(screen.getByRole("button", { name: "Regular density for definitions" }))
     await user.click(screen.getByRole("button", { name: "Toggle Grid View" }))
-    expect(screen.getByRole("button", { name: "Regular density for definitions" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "Regular density for definitions" })).toHaveAttribute("aria-pressed", "true")
     expect(results()).toEqual(pageItems)
     for (const item of within(screen.getByRole("region", { name: "Results" })).getAllByText(/^Item \d+$/)) {
       expect(item).toHaveAttribute("data-density", "regular")
@@ -184,7 +201,48 @@ describe("detached collection controls", () => {
   test.each(["list", "grid"] as const)("offers density for a fixed %s view with the view switcher hidden", async (defaultView) => {
     render(<Browser defaultView={defaultView} views={false} />)
     await userEvent.click(screen.getByRole("button", { name: "Display options for definitions" }))
-    expect(await screen.findByRole("button", { name: "Regular density for definitions" })).toBeDisabled()
+    expect(await screen.findByRole("button", { name: "Regular density for definitions" })).toHaveAttribute("aria-pressed", "true")
     expect(screen.queryByRole("button", { name: "Toggle Grid View" })).toBeNull()
+  })
+
+  test("switches both views in compact-only mode without showing density controls", async () => {
+    const user = userEvent.setup()
+    render(<Browser availableDensities={["compact"]} />)
+    await user.click(screen.getByRole("button", { name: "2" }))
+    const pageItems = results()
+    await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
+    expect(await screen.findByRole("button", { name: "Toggle Grid View" })).toHaveAttribute("aria-pressed", "true")
+    expect(screen.queryByRole("button", { name: "Regular density for definitions" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Compact density for definitions" })).not.toBeInTheDocument()
+    for (const view of ["list", "grid"] as const) {
+      await user.click(screen.getByRole("button", { name: view === "list" ? "Toggle List View" : "Toggle Grid View" }))
+      expect(results()).toEqual(pageItems)
+      for (const item of within(screen.getByRole("region", { name: "Results" })).getAllByText(/^Item \d+$/)) {
+        expect(item).toHaveAttribute("data-view", view)
+        expect(item).toHaveAttribute("data-density", "compact")
+      }
+    }
+  })
+
+  test.each(["grid", "list"] as const)("hides the view control for a fixed %s view and keeps both densities usable", async (view) => {
+    const user = userEvent.setup()
+    render(<Browser availableViews={[view]} />)
+    await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
+    await waitFor(() => expect(screen.getByRole("button", { name: "Regular density for definitions" })).toBeVisible())
+    expect(screen.queryByRole("button", { name: "Toggle Grid View" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Toggle List View" })).not.toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Compact density for definitions" }))
+    for (const item of within(screen.getByRole("region", { name: "Results" })).getAllByText(/^Item \d+$/)) {
+      expect(item).toHaveAttribute("data-view", view)
+      expect(item).toHaveAttribute("data-density", "compact")
+    }
+  })
+
+  test("keeps sorting available when both presentation settings are fixed", async () => {
+    render(<Browser availableViews={["list"]} availableDensities={["regular"]} />)
+    await userEvent.click(screen.getByRole("button", { name: "Display options for definitions" }))
+    await waitFor(() => expect(screen.getByRole("combobox", { name: "Sort definitions" })).toBeVisible())
+    expect(screen.queryByRole("button", { name: "Toggle List View" })).not.toBeInTheDocument()
+    expect(screen.queryByRole("button", { name: "Regular density for definitions" })).not.toBeInTheDocument()
   })
 })
