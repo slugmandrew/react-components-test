@@ -1,8 +1,8 @@
 import { FC, ReactNode } from "react"
-import { Text } from "@mantine/core"
+import { Box, Text } from "@mantine/core"
 import classes from "./ItemStat.module.css"
-import { FormpipeIcon } from "../../../global/types"
-import { IconGraphic } from "components/Icon/IconGraphic"
+import { FormpipeIcon, FormpipeLength } from "../../../global/types"
+import { IconGraphic } from "../Icon/IconGraphic"
 
 type ItemStatProps = {
   stat: string
@@ -20,12 +20,13 @@ export const ItemStat: FC<ItemStatProps> = ({ stat, label }) => (
 
 type ItemStatGroupProps = {
   icon: FormpipeIcon
+  minWidth?: FormpipeLength
   children: ReactNode
 }
 
-export const ItemStatGroup: FC<ItemStatGroupProps> = ({ icon, children }) => (
-  <div className={classes.itemStatGroup}>
+export const ItemStatGroup: FC<ItemStatGroupProps> = ({ icon, minWidth, children }) => (
+  <Box className={classes.itemStatGroup} miw={minWidth}>
     <IconGraphic icon={icon} />
     <div className={classes.itemStatGroupChildren}>{children}</div>
-  </div>
+  </Box>
 )

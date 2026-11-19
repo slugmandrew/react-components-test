@@ -19,8 +19,9 @@ import { CardSectionTitle } from "components/CardSectionTitle/CardSectionTitle"
 import { CardFlexWrapper } from "components/CardFlexWrapper/CardFlexWrapper"
 import { CardOptionalSection } from "components/CardOptionalSection/CardOptionalSection"
 
-type ExampleItem = { name: string; label: string; type: "search" | "upload" | "download" }
-const items: ExampleItem[] = Array.from({ length: 24 }, (_, index) => {
+type ExampleDashboardItem = { name: string; label: string; type: "search" | "upload" | "download" }
+
+const items: ExampleDashboardItem[] = Array.from({ length: 24 }, (_, index) => {
   const type = index % 3 === 0 ? "search" : index % 3 === 1 ? "upload" : "download"
   return {
     name: `configuration-${index + 1}`,
@@ -35,14 +36,14 @@ const itemIcons = {
   download: "download",
 } as const
 
-const descriptions = [
-  null,
-  "A search that exists.",
-  "An upload that allows you to do some really cool stuff, so much so that we need another line",
-  "A download that allows you to do some really cool stuff! Now what happens when this is a really long description that needs to wrap to the next line?",
-]
+const descriptions = [null, "A search that exists.", "An upload that allows you to do some really cool stuff, so much so that we need another line", ,]
 
-const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCardProps | ListItemProps = (item: ExampleItem, density: CollectionDensity) => {
+const getDashboardItemProps: (item: ExampleDashboardItem, density: CollectionDensity) => ActionCardProps | ListItemProps = (
+  item: ExampleDashboardItem,
+  density: CollectionDensity,
+) => {
+  const random = Math.random() * 2
+
   return {
     onClick: () => {
       alert(`${item.label} clicked!`)
@@ -52,10 +53,10 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
     accentColor: item.type === "search" ? "petroleum" : item.type === "upload" ? "brown" : "blue",
     itemText: item.label,
     summary: (
-      <Group gap={"lg"}>
-        <CardFlexWrapper>
-          <ItemStatGroup icon={"file"}>
-            <ItemStat stat={"2"} label={"document definitions"} />
+      <Group gap={"lg"} wrap={"nowrap"}>
+        <CardFlexWrapper minWidth={200}>
+          <ItemStatGroup icon={"file"} minWidth={180}>
+            <ItemStat stat={"2"} label={`extended ${random < 0.5 ? "property" : "properties"}`} />
           </ItemStatGroup>
           <ItemStatGroup icon={"key"}>
             <ItemStat stat={"6"} label={"query keys"} />
@@ -75,7 +76,9 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
     ),
     details: (
       <Stack pt={"md"}>
-        <ItemDescription>{descriptions[3]}</ItemDescription>
+        <ItemDescription>
+          A download that allows you to do some really cool stuff! Now what happens when this is a really long description that needs to wrap to the next line?
+        </ItemDescription>
         <ItemStatGroup icon={"file"}>
           <ItemStat stat={"2"} label={"document definitions"} />
         </ItemStatGroup>
@@ -109,12 +112,12 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
   }
 }
 
-const itemRenderers = {
-  renderGridItem: (item: ExampleItem, density: CollectionDensity) => <ActionCard {...getItemProps(item, density)} />,
-  renderListItem: (item: ExampleItem, density: CollectionDensity) => <ListItem {...getItemProps(item, density)} />,
+const dashboardItemRenderers = {
+  renderGridItem: (item: ExampleDashboardItem, density: CollectionDensity) => <ActionCard {...getDashboardItemProps(item, density)} />,
+  renderListItem: (item: ExampleDashboardItem, density: CollectionDensity) => <ListItem {...getDashboardItemProps(item, density)} />,
 }
 
-type BasicExampleProps = { pageSize?: number; data?: ExampleItem[]; defaultView?: CollectionView }
+type BasicExampleProps = { pageSize?: number; data?: ExampleDashboardItem[]; defaultView?: CollectionView }
 
 /**
  * A page owns one controller and composes controls, item renderers and pagination.
@@ -122,7 +125,7 @@ type BasicExampleProps = { pageSize?: number; data?: ExampleItem[]; defaultView?
  * @param data - Example source data; defaults to the standard configurations.
  * @param defaultView - Initial presentation; defaults to list.
  */
-const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultView = "grid" }) => {
+const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultView = "list" }) => {
   const collection = useCollection({
     label: "configurations",
     items: data,
@@ -137,7 +140,7 @@ const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultVi
         leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
-      <CollectionLayout {...collection} {...itemRenderers} />
+      <CollectionLayout {...collection} {...dashboardItemRenderers} />
       <CollectionPagination {...collection} />
     </Stack>
   )
@@ -274,7 +277,7 @@ const GroupedExample: FC<BasicExampleProps> = ({ pageSize }) => {
         leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
-      <CollectionLayout {...collection} {...itemRenderers} />
+      <CollectionLayout {...collection} {...dashboardItemRenderers} />
       <CollectionPagination {...collection} />
     </Stack>
   )
@@ -373,7 +376,7 @@ const HeaderFilterExample: FC = () => {
         <SectionHeader rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]} />
       </aside>
       <main aria-label={"Configuration results"}>
-        <CollectionLayout {...collection} {...itemRenderers} />
+        <CollectionLayout {...collection} {...dashboardItemRenderers} />
       </main>
     </Stack>
   )
@@ -407,7 +410,7 @@ export const DetachedHeaderFilter: Story = {
 const SelectionExample: FC = () => {
   const [selected, setSelected] = useState<string[]>([])
   const collection = useCollection({ label: "configurations", items, ...namedCollection, pageSize: 6 })
-  const renderItem = (item: ExampleItem) => (
+  const renderItem = (item: ExampleDashboardItem) => (
     <CheckboxCard
       label={item.label}
       value={item.name}
@@ -444,14 +447,14 @@ export const WithSelection: Story = {
 
 /** Shows the standard empty-source message, including while a search is entered. */
 const EmptyExample: FC = () => {
-  const collection = useCollection<ExampleItem>({ label: "configurations", items: [], ...namedCollection })
+  const collection = useCollection<ExampleDashboardItem>({ label: "configurations", items: [], ...namedCollection })
   return (
     <Stack>
       <SectionHeader
         leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
-      <CollectionLayout {...collection} {...itemRenderers} />
+      <CollectionLayout {...collection} {...dashboardItemRenderers} />
     </Stack>
   )
 }
@@ -470,7 +473,7 @@ export const EmptyCollection: Story = {
   },
 }
 
-const longLabelItems: ExampleItem[] = [
+const longLabelItems: ExampleDashboardItem[] = [
   {
     name: "long-configuration",
     label: "Invoice reconciliation configuration with a very long descriptive label for finance and operations teams",
