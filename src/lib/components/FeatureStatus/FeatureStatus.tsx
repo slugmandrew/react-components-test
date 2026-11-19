@@ -14,7 +14,7 @@ type FeatureStatusProps = {
 
 export const FeatureStatus: FC<FeatureStatusProps> = ({ icon, enabled, label, showLabel = false }) => (
   <div className={styles.wrapper}>
-    <Tooltip label={label} disabled={showLabel}>
+    <Tooltip label={`${label}: (${enabled ? "enabled" : "disabled"})`} disabled={showLabel}>
       <span className={styles.icon} data-enabled={enabled}>
         <IconGraphic size={"md"} icon={icon} />
       </span>
