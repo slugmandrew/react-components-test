@@ -6,19 +6,20 @@
 
 .icon {
   &[data-enabled="true"] {
-    color: var(--mantine-color-success);
+    /*color: var(--surface-color);*/
   }
 
   &[data-enabled="false"] {
     color: var(--mantine-color-dimmed);
+    opacity: 0.5;
   }
 }
 
 .text {
-  font-size: 13px;
+  font-size: 14px;
   &[data-enabled="true"] {
-    font-weight: 500;
-    color: var(--mantine-color-text);
+    /*font-weight: 500;*/
+    color: var(--mantine-color-dimmed);
   }
 
   &[data-enabled="false"] {

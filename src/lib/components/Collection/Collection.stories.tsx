@@ -84,14 +84,22 @@ const getItemProps: (item: ExampleItem, density: CollectionDensity) => ActionCar
           <ItemStat stat={"9"} label={"result keys"} />
           <ItemStat stat={"0"} label={"editable keys"} />
         </ItemStatGroup>
+        <Group>
+          {/*<FeatureStatus icon={"eye"} enabled={true} label={"Shows visible documents"} showLabel />*/}
+          <FeatureStatus icon={"eye-slash"} enabled={true} label={"Shows hidden documents"} showLabel />
+        </Group>
         <Divider />
         <CardSectionTitle color={"blue"}>Available Features</CardSectionTitle>
-        <FeatureStatusGrid>
-          <FeatureStatus enabled={true} label={"History"} />
-          <FeatureStatus enabled={false} label={"Downloading"} />
-          <FeatureStatus enabled={true} label={"File Replacement"} />
-          <FeatureStatus enabled={false} label={"Sharing"} />
-        </FeatureStatusGrid>
+        <Group>
+          <FeatureStatus icon={"file-circle-plus"} enabled={true} label={"Auto-add document definitions"} />
+          <FeatureStatus icon={"clock-rotate-left"} enabled={true} label={"View history"} />
+          {/*<FeatureStatus icon={"file-download"} enabled={false} label={"Download files"} />*/}
+          <FeatureStatus icon={"file-pen"} enabled={true} label={"Replace files"} />
+          {/*<FeatureStatus icon={"share"} enabled={false} label={"Share files"} />*/}
+          {/*<FeatureStatus icon={"eye-slash"} enabled={true} label={"Hide documents"} />*/}
+          <FeatureStatus icon={"eye"} enabled={true} label={"Restore hidden documents"} />
+          <FeatureStatus icon={"file-xmark"} enabled={true} label={"Permanently delete documents"} />
+        </Group>
       </Stack>
     ),
     secondaryActions: [
