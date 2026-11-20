@@ -1,9 +1,9 @@
 import { FC, useId } from "react"
-import { Avatar, Badge, Box, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
+import { Avatar, Badge, Box, Group, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
 import { BaseItemProps } from "../BaseItem/BaseItem"
 import { kebabCase } from "../../../utils/strings"
 import { FormpipeMenuItem } from "../../../global/types"
-import { ActionCard, ActionCardProps, CollectionDensity, ItemStatGroup, ListItem, ListItemProps } from "../../main"
+import { ActionCard, ActionCardProps, CollectionDensity, Icon, ItemStatGroup, ListItem, ListItemProps } from "../../main"
 
 export type UserCardProps = Omit<BaseItemProps, "type" | "children"> & {
   username: string
@@ -83,11 +83,15 @@ export const UserCard: FC<UserCardProps> = ({
     </ItemStatGroup>
   )
 
+  const userTypeIcon = isAdmin ? "crown" : "user"
+
   const itemProps: (ActionCardProps | ListItemProps) & { "data-testid": string } = {
     density,
     itemText: username,
+    subtext: type === "card" ? fullName : undefined,
     icon: avatar,
-    cornerIcon: isDeactivated ? "ban" : isAdmin ? "crown" : "user",
+    cornerIcon: isDeactivated ? "ban" : userTypeIcon,
+    isDeactivated,
     tooltip,
     onClick,
     details: (
@@ -95,7 +99,22 @@ export const UserCard: FC<UserCardProps> = ({
         {groupSummary}
       </Stack>
     ),
-    summary: groupSummary,
+    summary: (
+      <Group gap={"lg"} wrap={"nowrap"}>
+        {/* A bit of a hack, but we only want the name to show for User list items */}
+        {type === "item" ? (
+          <Group w={170} wrap={"nowrap"} gap={"sm"}>
+            <Box display="flex" style={{ flexShrink: 0 }}>
+              <Icon name={userTypeIcon} />
+            </Box>
+            <Text size={"sm"} style={{ lineClamp: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {fullName ?? "Name not set"}
+            </Text>
+          </Group>
+        ) : null}
+        {groupSummary}
+      </Group>
+    ),
     "aria-labelledby": labelId,
     "data-testid": `UserCard-${username}`,
     ...rest,
