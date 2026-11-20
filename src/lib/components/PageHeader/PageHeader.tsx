@@ -14,6 +14,7 @@ export type PageHeaderProps = {
   autoFocusTitle?: boolean
   highlight: string | number
   description?: string
+  controls?: ReactNode[]
   titleSection?: ReactNode
   leftSection?: ReactNode[]
   rightSection?: ReactNode[]
@@ -35,6 +36,7 @@ export type PageHeaderProps = {
  * @param autoFocusTitle - Focus the heading on mount unless titleSection is supplied. Defaults to true.
  * @param highlight - Text or one-based word index to highlight in the title.
  * @param description - Optional supporting text that scrolls with the page.
+ * @param controls - Optional controls to display on the right.
  * @param titleSection - Replaces the title and left section, preserving right-hand actions and the mobile tray. The title remains accessible.
  * @param leftSection - Controls beside the title; hidden when titleSection is supplied.
  * @param rightSection - Page actions, moved to a bottom tray on mobile.
@@ -45,6 +47,7 @@ export const PageHeader: FC<PageHeaderProps> = ({
   autoFocusTitle = true,
   highlight,
   description,
+  controls,
   titleSection,
   leftSection,
   rightSection,
@@ -124,7 +127,7 @@ export const PageHeader: FC<PageHeaderProps> = ({
         data-page-header=""
         data-mobile={isMobile || undefined}
         data-compact={compact || undefined}
-        data-with-description={!!description || undefined}>
+        data-with-description={!!description || !!controls || undefined}>
         <Box className={classes.row}>
           <Box className={hasTitleSection ? classes.hiddenHeading : classes.heading}>
             <Title highlight={highlight} autoFocusTitle={autoFocusTitle && !hasTitleSection}>
@@ -159,7 +162,12 @@ export const PageHeader: FC<PageHeaderProps> = ({
           </Affix>
         )}
       </Box>
-      {description && <Text className={classes.description}>{description}</Text>}
+      {(description || controls) && (
+        <Group className={classes.description} justify={description ? "space-between" : "flex-end"}>
+          {description && description}
+          {controls && controls}
+        </Group>
+      )}
     </>
   )
 }
