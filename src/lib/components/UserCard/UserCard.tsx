@@ -1,7 +1,6 @@
-import { FC, useId } from "react"
+import { FC } from "react"
 import { Avatar, Badge, Box, Group, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
 import { BaseItemProps } from "../BaseItem/BaseItem"
-import { kebabCase } from "../../../utils/strings"
 import { FormpipeMenuItem } from "../../../global/types"
 import { ActionCard, ActionCardProps, CollectionDensity, Icon, ItemStatGroup, ListItem, ListItemProps } from "../../main"
 
@@ -45,9 +44,6 @@ export const UserCard: FC<UserCardProps> = ({
 }) => {
   const tooltip = isDeactivated ? "User is deactivated" : undefined
   const name = fullName ?? username
-  const autoId = useId()
-  // Assign unique ids for the label and value for accessibility
-  const labelId = `user-label-${kebabCase(name)}-${autoId}`
 
   const avatar = (
     <Avatar
@@ -117,7 +113,7 @@ export const UserCard: FC<UserCardProps> = ({
         {groupSummary}
       </Group>
     ),
-    "aria-labelledby": labelId,
+    "aria-label": username,
     "data-testid": `UserCard-${username}`,
     ...rest,
   }

@@ -10,22 +10,23 @@ describe("ListItem", () => {
     expect(item).toHaveAttribute("data-type", "item")
     expect(item).toHaveAttribute("data-active")
     expect(item).toHaveAttribute("data-modified")
-    expect(screen.getByRole("heading", { name: "Invoice" })).toBeInTheDocument()
+    expect(screen.getByText("Invoice")).toBeInTheDocument()
     fireEvent.click(item)
     expect(onClick).toHaveBeenCalledOnce()
   })
 
   it("renders minimal display-only content without actions", () => {
     renderWithMantine(<ListItem itemText={"Invoice"} icon={"file"} />)
-    expect(screen.getByRole("heading", { name: "Invoice" })).toBeInTheDocument()
+    expect(screen.getByText("Invoice")).toBeInTheDocument()
+    expect(screen.queryByRole("heading")).not.toBeInTheDocument()
     expect(screen.queryByRole("button")).not.toBeInTheDocument()
   })
 
   it("does not invoke a disabled primary action", () => {
     const onClick = vi.fn()
     renderWithMantine(<ListItem itemText={"Invoice"} icon={"file"} disabled onClick={onClick} />)
-    fireEvent.click(screen.getByRole("heading", { name: "Invoice" }))
-    expect(screen.queryByRole("button")).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Invoice" }))
+    expect(screen.getByRole("button", { name: "Invoice" })).toBeDisabled()
     expect(onClick).not.toHaveBeenCalled()
   })
 
@@ -35,7 +36,7 @@ describe("ListItem", () => {
     const item = screen.getByRole("button", { name: "Invoice Ready to review" })
     expect(item).toHaveAttribute("data-density", density)
     expect(screen.getByText("Ready to review")).toBeVisible()
-    expect(screen.getByRole("heading", { name: "Invoice" })).toBeVisible()
+    expect(screen.getByText("Invoice")).toBeVisible()
     fireEvent.click(item)
     expect(onClick).toHaveBeenCalledOnce()
   })

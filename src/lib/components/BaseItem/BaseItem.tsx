@@ -18,7 +18,7 @@ export type BaseItemProps = {
   }
 
 /**
- * Shared interactive item foundation. The primary content is a native button when clickable.
+ * Shared interactive item foundation. Items with a primary action remain native buttons when disabled.
  * Additional BoxProps and ARIA attributes can be passed in.
  * Additional CSS module classes can be merged with the base classes.
  *
@@ -33,15 +33,18 @@ export type BaseItemProps = {
  */
 export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
   ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor, children, classes, ...rest }, ref) => {
-    const clickable = !!onClick && !disabled
+    const actionable = !!onClick
+    const clickable = actionable && !disabled
 
-    // Use a different component depending on whether the item is clickable
-    const component = clickable ? "button" : "section"
+    // Preserve the action role and native disabled state for assistive technology.
+    const component = actionable ? "button" : "section"
 
     return (
       <Card
         ref={ref}
         component={component}
+        type={actionable ? "button" : undefined}
+        disabled={actionable ? disabled : undefined}
         classNames={mergeClassMaps(baseClasses, classes || {})}
         mod={{ clickable, modified, active, disabled, type }}
         onClick={!disabled ? onClick : undefined}

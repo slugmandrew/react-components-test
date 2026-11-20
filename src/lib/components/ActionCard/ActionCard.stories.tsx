@@ -358,7 +358,7 @@ export const SecondaryActions: Story = {
     const card = canvas.getByTestId(`ActionCard-${args.itemText}`)
     const cardBounds = card.getBoundingClientRect()
     const actionBounds = actions.getBoundingClientRect()
-    const titleBounds = canvas.getByText(args.text).getBoundingClientRect()
+    const titleBounds = canvas.getByText(args.itemText).getBoundingClientRect()
     expect(cardBounds.height).toBe(128)
     expect(titleBounds.bottom).toBeLessThanOrEqual(actionBounds.top)
     expect(actionBounds.bottom).toBeLessThan(cardBounds.bottom)

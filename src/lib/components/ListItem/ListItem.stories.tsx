@@ -38,7 +38,7 @@ type Story = StoryObj<typeof meta>
 const checkLayout: NonNullable<Story["play"]> = async ({ canvasElement, args }) => {
   const canvas = within(canvasElement)
   await canvasElement.ownerDocument.fonts.ready
-  const heading = canvas.getByRole("heading", { name: args.itemText })
+  const heading = canvas.getByText(args.itemText)
   const item = heading.closest("[data-type]")
   if (!item) throw new Error("ListItem must render a BaseItem surface")
   await expect(item).toHaveAttribute("data-type", "item")
@@ -224,7 +224,7 @@ export const KeyboardActions: Story = {
   args: { ...Default.args },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const heading = canvas.getByRole("heading", { name: args.itemText })
+    const heading = canvas.getByText(args.itemText)
     const primary = heading.closest("button")
     if (!primary) throw new Error("Clickable ListItem must expose a primary button")
     primary.focus()

@@ -35,17 +35,17 @@ export const SectionHeadingPage: FC = () => {
         description: "This page showcases SectionHeading with groups of ActionCards.",
         highlight: "SectionHeading",
       }}>
-      <Stack gap="xl">
+      <Stack gap={"xl"}>
         {sections.map((section) => (
-          <Stack key={section.heading} gap="sm">
+          <Stack key={section.heading} gap={"sm"}>
             <SectionHeading>{section.heading}</SectionHeading>
             <CardGrid>
               {section.actions.map((action) => (
                 <ActionCard
                   key={action}
-                  text={action}
-                  secondaryText={`${section.heading} action`}
-                  icon="arrow-right"
+                  itemText={action}
+                  subtext={`${section.heading} action`}
+                  icon={"arrow-right"}
                   onClick={() => toast(`${action} clicked!`)}
                 />
               ))}

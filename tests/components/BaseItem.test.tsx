@@ -5,7 +5,7 @@ import { BaseItem } from "components/BaseItem/BaseItem"
 import { renderWithMantine } from "./renderWithMantine"
 
 describe.each(["card", "item"] as const)("BaseItem in %s mode", (type) => {
-  it("uses button semantics only for an enabled primary action", () => {
+  it("preserves button semantics for enabled and disabled primary actions", () => {
     const onClick = vi.fn()
     const { rerender } = renderWithMantine(
       <BaseItem type={type} onClick={onClick}>
@@ -22,8 +22,8 @@ describe.each(["card", "item"] as const)("BaseItem in %s mode", (type) => {
         </BaseItem>
       </MantineProvider>,
     )
-    expect(screen.queryByRole("button")).not.toBeInTheDocument()
-    fireEvent.click(screen.getByText("Disabled record"))
+    expect(screen.getByRole("button", { name: "Disabled record" })).toBeDisabled()
+    fireEvent.click(screen.getByRole("button", { name: "Disabled record" }))
     expect(onClick).toHaveBeenCalledOnce()
 
     rerender(
@@ -63,7 +63,8 @@ describe.each(["card", "item"] as const)("BaseItem in %s mode", (type) => {
       </MantineProvider>,
     )
     expect(ref.current).toBe(screen.getByText("Record"))
-    expect(ref.current?.tagName).toBe("SECTION")
+    expect(ref.current).toBe(screen.getByRole("button", { name: "Record" }))
+    expect(ref.current).toBeDisabled()
     unmount()
     expect(ref.current).toBeNull()
   })

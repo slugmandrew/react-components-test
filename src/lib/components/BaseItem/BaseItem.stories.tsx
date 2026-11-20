@@ -85,7 +85,7 @@ export const Disabled: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.queryByRole("button")).not.toBeInTheDocument()
+    await expect(canvas.getByRole("button")).toBeDisabled()
     await userEvent.click(canvas.getByText(String(args.children)))
     await expect(args.onClick).not.toHaveBeenCalled()
   },

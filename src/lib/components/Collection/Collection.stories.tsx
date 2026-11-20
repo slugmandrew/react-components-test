@@ -496,14 +496,13 @@ export const LongLabels: Story = {
   args: { data: longLabelItems },
   parameters: {
     docs: {
-      description: { story: "List items retain their full accessible headings while long labels are constrained to the available width in both views." },
+      description: { story: "List items retain their full accessible labels while long labels are constrained to the available width in both views." },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     for (const item of longLabelItems) {
       await expect(canvas.getByText(item.label)).toBeVisible()
-      await expect(canvas.getByRole("heading", { name: item.label })).toBeVisible()
     }
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
     await userEvent.click(canvas.getByRole("button", { name: "Display options for configurations" }))
@@ -511,7 +510,7 @@ export const LongLabels: Story = {
     await userEvent.click(dialog.getByRole("button", { name: "Toggle Grid View" }))
     await userEvent.keyboard("{Escape}")
     for (const item of longLabelItems) {
-      await expect(canvas.getByRole("heading", { name: item.label })).toBeVisible()
+      await expect(canvas.getByText(item.label)).toBeVisible()
     }
     await expect(canvasElement.scrollWidth).toBeLessThanOrEqual(canvasElement.clientWidth)
   },
@@ -542,17 +541,17 @@ export const MinimalRows: Story = {
   render: () => <RowStatesExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const heading = canvas.getByRole("heading", { name: "Invoice" })
+    const heading = canvas.getByText("Invoice")
     const primary = heading.closest("button")
     if (!primary) throw new Error("The invoice list item must be clickable")
     await expect(primary).toHaveAttribute("data-type", "item")
     await expect(primary).toHaveAttribute("data-active")
     await expect(primary).toHaveAttribute("data-modified")
-    const disabled = canvas.getByRole("heading", { name: "Disabled invoice" })
-    await expect(disabled.closest("button")).toBeNull()
+    const disabled = canvas.getByText("Disabled invoice")
+    await expect(disabled.closest("button")).toBeDisabled()
     await userEvent.click(disabled)
     await expect(canvas.getByText("Opened: none")).toBeVisible()
-    const displayOnly = canvas.getByRole("heading", { name: "Display-only invoice" })
+    const displayOnly = canvas.getByText("Display-only invoice")
     await expect(displayOnly.closest("button")).toBeNull()
     const row = within(primary)
     primary.focus()
@@ -690,7 +689,7 @@ export const UserGrid: Story = {
     await expect(controls.queryByRole("button", { name: "Compact density for users" })).not.toBeInTheDocument()
     await userEvent.keyboard("{Escape}")
     await expect(canvas.queryByTestId("UserCard-john.doe")).not.toBeInTheDocument()
-    const username = canvas.getByRole("heading", { name: "john.doe" })
+    const username = canvas.getByText("john.doe")
     await expect(canvas.getByText("John Doe")).toBeVisible()
     await userEvent.click(username)
     await expect(canvas.getByText("Opened john.doe")).toBeVisible()

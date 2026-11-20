@@ -52,7 +52,7 @@ export const ListItem: FC<ListItemProps> = ({
         <Group wrap={"nowrap"}>
           {modified && <Indicator />}
           <Stack gap={0}>
-            <Title order={4} className={classes.title}>
+            <Title order={4} component={"span"} className={classes.title}>
               {itemText}
             </Title>
             {subtext && (

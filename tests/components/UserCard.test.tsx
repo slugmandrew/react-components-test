@@ -73,9 +73,9 @@ describe("UserCard status icon", () => {
     expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it("still disables card interactions when disabled is explicitly set", () => {
+  it.each(["card", "item"] as const)("still disables interactions when disabled is explicitly set (type: %s)", (type) => {
     const onClick = vi.fn()
-    renderWithMantine(<UserCard username="disabled.card" isDeactivated disabled onClick={onClick} />)
+    renderWithMantine(<UserCard username={"disabled.card"} type={type} isDeactivated disabled onClick={onClick} />)
 
     fireEvent.click(screen.getByTestId("UserCard-disabled.card"))
     expect(onClick).not.toHaveBeenCalled()
