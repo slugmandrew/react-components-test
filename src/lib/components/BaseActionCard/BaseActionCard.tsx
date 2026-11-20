@@ -43,12 +43,16 @@ export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>
           <div className={classes.topSection}>{topSection}</div>
           {density === "regular" ? (
             <>
-              <div className={classes.bottomSection}>{bottomSection}</div>
+              <div className={classes.bottomSection} data-card-secondary-section={""}>
+                {bottomSection}
+              </div>
               {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
             </>
           ) : (
             <Group mt={"xs"} align="flex-end">
-              <div className={classes.bottomSection}>{bottomSection}</div>
+              <div className={classes.bottomSection} data-card-secondary-section={""}>
+                {bottomSection}
+              </div>
               {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
             </Group>
           )}

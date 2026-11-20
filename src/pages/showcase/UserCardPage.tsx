@@ -6,6 +6,9 @@ import { Page } from "components/Page/Page"
 
 export const UserCardPage: FC = () => {
   const toast = useSimpleToast()
+  const params = new URLSearchParams(window.location.search)
+  const density = params.get("density") === "regular" ? "regular" : "compact"
+  const type = params.get("type") === "item" ? "item" : "card"
 
   return (
     <Page
@@ -15,12 +18,20 @@ export const UserCardPage: FC = () => {
         highlight: "UserCard",
       }}>
       <CardGrid>
-        <UserCard username="user-one" onClick={() => toast("User Card 1 clicked!")} groups={["group-one"]} type="card" density={"compact"} />
         <UserCard
-          username="user-two"
+          username={"user-one"}
+          fullName={"User One"}
+          secondaryActions={[]}
+          onClick={() => toast("User Card 1 clicked!")}
+          groups={["group-one"]}
+          type={type}
+          density={density}
+        />
+        <UserCard
+          username={"user-two"}
           onClick={() => toast("User Card 2 clicked!")}
-          type="card"
-          density={"compact"}
+          type={type}
+          density={density}
           secondaryActions={[
             { icon: "bell", label: "User Action 1", onClick: () => toast("User Action 1 clicked!") },
             { icon: "calendar", label: "User Action 2", onClick: () => toast("User Action 2 clicked!") },
@@ -28,20 +39,20 @@ export const UserCardPage: FC = () => {
           groups={["group-one", "group-two"]}
         />
         <UserCard
-          username="user-three"
-          type="card"
-          density={"compact"}
+          username={"user-three"}
+          type={type}
+          density={density}
           onClick={() => toast("User Card 3 clicked!")}
           groups={["group-one", "group-three"]}
           disabled
         />
         <UserCard
-          username="user-four"
-          type="card"
-          density={"compact"}
+          username={"user-four"}
+          type={type}
+          density={density}
           secondaryActions={[
-            { icon: "bell", label: "User Action 1", onClick: () => toast("User Action 1 clicked!") },
-            { icon: "calendar", label: "User Action 2", onClick: () => toast("User Action 2 clicked!") },
+            { icon: "bell", label: "User Action 1", onClick: () => toast("User Action 1 on user-four clicked!") },
+            { icon: "calendar", label: "User Action 2", onClick: () => toast("User Action 2 on user-four clicked!") },
           ]}
           groups={["group-four"]}
         />

@@ -83,7 +83,7 @@ export const UserCard: FC<UserCardProps> = ({
 
   const userTypeIcon = isAdmin ? "crown" : "user"
 
-  const itemProps: (ActionCardProps | ListItemProps) & { "data-testid": string } = {
+  const itemProps: (ActionCardProps | ListItemProps) & { "data-testid": string; "data-user-search-text": string } = {
     density,
     itemText: username,
     subtext: type === "card" ? fullName : undefined,
@@ -115,6 +115,8 @@ export const UserCard: FC<UserCardProps> = ({
     ),
     "aria-label": username,
     "data-testid": `UserCard-${username}`,
+    // Preserve text-based test-helper lookup when names or groups are omitted by the layout.
+    "data-user-search-text": [username, fullName ?? "", ...groups].join(" "),
     ...rest,
   }
 

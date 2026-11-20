@@ -14,11 +14,12 @@ type SecondaryActionsProps = {
 /**
  * Internal action group shared by cards and rows. Desktop actions are buttons; mobile uses a menu.
  * Clicks, including portalled menu items, do not propagate to the containing surface.
- * @param items - Available labeled icon actions; the caller handles visibility and permissions.
+ * @param items - Available labeled icon actions; an empty list renders nothing. The caller handles visibility and permissions.
  * @param className - Optional caller styling, such as BaseCard's hover/focus visibility and placement.
  */
 export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }) => {
   const isMobile = useIsMobile()
+  if (!items.length) return null
   return (
     <Group
       className={className}
@@ -43,14 +44,15 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
         </Menu>
       ) : (
         items.map(({ color = "petroleum", icon, label, onClick }, index) => (
-          <Tooltip label={label}>
+          <Tooltip key={index} label={label}>
             <Box
+              data-testid={`CardAction-${label}`}
               onClick={onClick}
               style={{
                 "--action-hover-color": `var(--mantine-color-${color}-filled)`,
               }}
               className={classes.secondaryActionIcon}>
-              <IconGraphic key={index} icon={icon} aria-label={label} size={"md"} />
+              <IconGraphic icon={icon} size={"md"} />
             </Box>
           </Tooltip>
         ))

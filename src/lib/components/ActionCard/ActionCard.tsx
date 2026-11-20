@@ -63,7 +63,7 @@ export const ActionCard: FC<ActionCardProps> = ({
             )}
             {modified && <Indicator />}
             <Stack gap={0}>
-              <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }}>
+              <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }} data-card-title={""}>
                 {itemText}
               </Title>
               {subtext && (

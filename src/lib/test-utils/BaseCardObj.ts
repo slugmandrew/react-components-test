@@ -16,8 +16,8 @@ export class BaseCardObj extends WrappedLocator {
   ) {
     super(root, name)
     this.SecondaryActions = this.root.getByRole("button", { name: "Secondary Actions", exact: true })
-    this.PrimaryAction = this.root.locator("[data-card-primary-action]")
-    this.Actions = this.root.getByRole("group", { name: "Card actions", exact: true })
+    this.PrimaryAction = this.root.and(page.locator("button")).or(this.root.locator("[data-card-primary-action]"))
+    this.Actions = this.root.locator("[data-card-actions]")
   }
 
   /**
@@ -63,37 +63,42 @@ export class BaseCardObj extends WrappedLocator {
   }
 
   /**
-   * Clicks the card root.
+   * Clicks the card root. Pass force=true to attempt a click on a disabled card;
+   * the native disabled button still does not invoke its action.
    */
   click = async (force: boolean = false) => {
     await this.root.click({ force: force })
   }
 
   /**
-   * Triggers a desktop icon action or its labeled mobile menu item.
+   * Triggers a desktop action or its labeled mobile menu item, without invoking the primary action.
+   * Desktop actions are revealed before looking up the requested label. Menu lookup is scoped to this card.
    * @param label
    */
   triggerSecondaryAction = async (label: string) => {
-    const action = this.Actions.getByRole("button", { name: label, exact: true })
-    if (await action.isVisible()) {
-      // Desktop actions only accept pointer events while the card is hovered or focused.
-      await this.root.hover()
-      await action.click()
+    await this.root.hover()
+    await expect(this.Actions, `${this.name} should expose secondary actions`).toBeVisible()
+    if (await this.SecondaryActions.isVisible()) {
+      await this.SecondaryActions.click()
+      const menuId = await this.SecondaryActions.getAttribute("aria-controls")
+      if (!menuId) throw new Error(`${this.name} secondary action trigger must identify its menu`)
+      const menu = this.page.locator(`[id=${JSON.stringify(menuId)}]`)
+      await expect(menu, `${this.name} secondary action menu should be open`).toBeVisible()
+      await menu.getByRole("menuitem", { name: label, exact: true }).click()
       return
     }
-    await this.SecondaryActions.click()
-    const menu = this.page.getByRole("menu")
-    await expect(menu, `${this.name} secondary action menu should be open`).toBeVisible()
-    const menuButton = menu.getByRole("menuitem", { name: label })
-    await menuButton.click()
+    await this.Actions.getByTestId(`CardAction-${label}`)
+      .or(this.Actions.getByRole("button", { name: label, exact: true }))
+      .click()
   }
 
   /**
    * Asserts that the secondary action menu is closed.
    */
   expectSecondaryActionMenuClosed = async () => {
-    const menu = this.page.getByRole("menu")
-    await expect(menu, `${this.name} secondary action menu should be closed`).not.toBeVisible()
+    if (await this.SecondaryActions.count()) {
+      await expect(this.SecondaryActions, `${this.name} secondary action menu should be closed`).toHaveAttribute("aria-expanded", "false")
+    }
   }
 
   /**
