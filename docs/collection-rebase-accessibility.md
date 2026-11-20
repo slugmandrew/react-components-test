@@ -54,3 +54,32 @@ The public API of `BaseCardObj`, `ActionCardObj`, and `UserCardObj` is retained,
 The targeted Playwright suite passes **49 tests**, covering desktop/mobile, regular/compact, user card/list modes, primary and secondary callbacks, disabled states, empty actions, stacked icons, quoted action labels, identically named actions on different cards, selected-tab lookup, text lookup, and viewport switching.
 
 `yarn build` passes. The full direct suite remains at **370 passed / 21 failed**, with the same failing cases recorded above. A broader standalone typecheck including Playwright also exposes existing table page-object/spec errors; the normal build does not include those files. This helper follow-up does not resolve the separate keyboard-accessibility and nested-button issues listed above.
+
+## Test-only correction after review
+
+All uncommitted production changes from the test-fixing work have been reverted to `656bb94`. Component TSX/CSS, public exports and testing helpers are unchanged. The remaining changes are direct tests, Storybook assertions and this report.
+
+The tests now exercise the existing implementation:
+
+- Desktop actions use the existing `CardAction-<label>` test identifiers; mobile actions use their button/menu roles. Tests still verify the selected callback and that the primary callback is not invoked.
+- List-row stories use synthetic click dispatch for callback checks because Storybook's synthetic hover does not activate CSS `:hover`. Real pointer interactions are checked through the unchanged consumer-helper Playwright tests.
+- Primary keyboard activation and mobile menu keyboard activation remain covered. Desktop secondary keyboard activation is not claimed: it is a production accessibility defect listed below.
+- Layout assertions reflect separate details/action rows in regular cards, inline summaries in compact cards, and summaries hidden at narrow list widths. Containment and non-overlap checks remain.
+- User status tests check the rendered glyphs and the existing deactivation tooltip. UserGrid exercises an actual grid-to-list switch while preserving UserCard IDs.
+- Overflow tests reacquire a badge that resize measurement can replace before synthetic hover completes.
+- Removed the eight parameterized sibling-button assertions inherited from the former card structure. They required a production markup change; existing desktop/mobile callback-isolation tests remain. No tests are skipped or marked as expected failures.
+
+### Production findings left unchanged
+
+These are separate follow-up items, not fixes claimed by the passing behavioral tests:
+
+1. **Desktop secondary actions lack keyboard semantics.** `SecondaryActions` renders clickable Boxes with no button role, tab stop or keyboard handler. Reproduce by tabbing from a card's primary button: desktop secondary actions are skipped.
+2. **Mobile controls are nested buttons.** A clickable `BaseItem` is a native button and contains the secondary-menu ActionIcon button. React reports the invalid nesting during browser tests.
+3. **Modified state is not forwarded.** ActionCard and ListItem consume `modified` for an Indicator but do not pass it to BaseItem, so its modified surface styling/state attribute is absent. Tests check the visual indicator instead of requiring the missing attribute. The indicator also lacks an accessible explanation.
+4. **User status is not exposed accessibly.** Deactivation/admin icons are decorative; deactivation is explained through a pointer tooltip. Tests establish the current visual behavior, not accessible status announcements.
+5. **Card-only props leak into user list markup.** UserCard passes `cornerIcon` and `details` through ListItem to its DOM surface. React logs an unknown-prop warning for `cornerIcon`.
+6. **Malformed accent CSS.** BaseItem's `light-dark(...)` value is missing its final closing parenthesis, making the accent value invalid when consumed by CSS.
+
+The broader colour/contrast and modified-state work recorded above is also still outstanding. No production fix or redesign is included in this test-only correction.
+
+Validation against the unchanged production implementation: **383 direct tests**, **517 Storybook stories**, and **49 card-helper Playwright tests** pass. `yarn build` (including typechecks), scoped Prettier checks and `git diff --check` pass. The generated local package was rebuilt from the restored source. The production-source diff against `656bb94` is empty.

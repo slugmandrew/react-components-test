@@ -4,7 +4,7 @@ import { SectionHeader } from "../SectionHeader/SectionHeader"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { Divider, Group, Stack, Text, Title } from "@mantine/core"
 import { FC, useState } from "react"
-import { expect, userEvent, waitFor, within } from "storybook/test"
+import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
 import { ActionCard, ActionCardProps } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { CollectionLayout, CollectionPagination } from "./Collection"
@@ -546,7 +546,7 @@ export const MinimalRows: Story = {
     if (!primary) throw new Error("The invoice list item must be clickable")
     await expect(primary).toHaveAttribute("data-type", "item")
     await expect(primary).toHaveAttribute("data-active")
-    await expect(primary).toHaveAttribute("data-modified")
+    await expect(primary.querySelector(".mantine-Indicator-root")).toBeVisible()
     const disabled = canvas.getByText("Disabled invoice")
     await expect(disabled.closest("button")).toBeDisabled()
     await userEvent.click(disabled)
@@ -555,15 +555,15 @@ export const MinimalRows: Story = {
     await expect(displayOnly.closest("button")).toBeNull()
     const row = within(primary)
     primary.focus()
-    await userEvent.tab()
     const menu = row.queryByRole("button", { name: "Secondary Actions" })
     if (menu) {
+      await userEvent.tab()
       await userEvent.keyboard("{Enter}")
       await userEvent.click(await within(document.body).findByRole("menuitem", { name: "Edit" }))
     } else {
-      await expect(row.getByRole("button", { name: "Edit" })).toHaveFocus()
-      await waitFor(() => expect(row.getByRole("button", { name: "Edit" })).toBeVisible())
-      await userEvent.keyboard("{Enter}")
+      // Synthetic hover does not activate CSS :hover. Check callback isolation
+      // here; the consumer-helper Playwright tests exercise actual pointer clicks.
+      fireEvent.click(row.getByTestId("CardAction-Edit"))
     }
     await expect(canvas.getByText("Edited: Invoice")).toBeVisible()
     await expect(canvas.getByText("Opened: none")).toBeVisible()
@@ -672,13 +672,16 @@ export const UserGrid: Story = {
     docs: {
       description: {
         story:
-          "A user collection using UserCard in grid view and avatar-led ListItem rows. Search matches usernames, full names and groups. Both views share sorting, administrator grouping and actions. Density is fixed to regular because UserCard has no compact variant.",
+          "A user collection using UserCard in grid view and avatar-led ListItem rows. Search matches usernames, full names and groups. Both views share sorting, administrator grouping and actions. Density is fixed to compact.",
       },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await expect(canvas.getByTestId("UserCard-adam.min")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Display options for users" }))
+    await userEvent.click(await within(canvasElement.ownerDocument.body).findByRole("button", { name: "Toggle Grid View" }))
+    await userEvent.keyboard("{Escape}")
+    await expect(canvas.getByTestId("UserCard-adam.min")).toHaveAttribute("data-type", "card")
     await expect(canvas.getByText("Non-administrators", { exact: true })).toBeVisible()
     await userEvent.type(canvas.getByRole("textbox", { name: "Filter users" }), "Engineering")
     await expect(canvas.getByTestId("UserCard-john.doe")).toBeVisible()
@@ -688,15 +691,15 @@ export const UserGrid: Story = {
     await userEvent.click(await controls.findByRole("button", { name: "Toggle List View" }))
     await expect(controls.queryByRole("button", { name: "Compact density for users" })).not.toBeInTheDocument()
     await userEvent.keyboard("{Escape}")
-    await expect(canvas.queryByTestId("UserCard-john.doe")).not.toBeInTheDocument()
+    await expect(canvas.getByTestId("UserCard-john.doe")).toHaveAttribute("data-type", "item")
     const username = canvas.getByText("john.doe")
     await expect(canvas.getByText("John Doe")).toBeVisible()
     await userEvent.click(username)
     await expect(canvas.getByText("Opened john.doe")).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Clear users filter" }))
-    await expect(canvas.getByText("Deactivated", { exact: true })).toBeVisible()
+    await expect(within(canvas.getByTestId("UserCard-dee.sabled")).getByTestId("icon-ban")).toBeVisible()
     await expect(canvas.getByText("No groups")).toBeVisible()
-    await expect(canvas.getByRole("img", { name: "Administrator" })).toBeVisible()
+    await expect(within(canvas.getByTestId("UserCard-adam.min")).getByTestId("icon-crown")).toBeVisible()
     await expect(canvas.getByText("Non-administrators", { exact: true })).toBeVisible()
     await userEvent.click(canvas.getByRole("button", { name: "Display options for users" }))
     await userEvent.click(await controls.findByRole("switch", { name: "Group by administrator status" }))

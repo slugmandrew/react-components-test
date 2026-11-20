@@ -85,7 +85,7 @@ export const DeactivatedUser: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const icon = canvas.getByRole("img", { name: "User is deactivated" })
+    const icon = canvas.getByTestId("icon-ban")
     await userEvent.hover(icon)
     await expect(await within(canvasElement.ownerDocument.body).findByRole("tooltip")).toHaveTextContent("User is deactivated")
     await userEvent.unhover(icon)
@@ -196,7 +196,7 @@ export const NarrowWithActions: Story = {
     await canvas.findByText(/^[0-9]+ more$/)
     const card = canvas.getByTestId("UserCard-john.doe")
     await userEvent.hover(card)
-    const actionButton = canvas.getByRole("button", { name: /^(Clone|Secondary Actions)$/ })
+    const actionButton = canvas.queryByRole("button", { name: "Secondary Actions" }) ?? canvas.getByTestId("CardAction-Clone")
     const actions = actionButton.closest("[data-card-actions]")
     if (!(actions instanceof HTMLElement)) throw new Error("UserCard must render its secondary action container")
     const actionBounds = actions.getBoundingClientRect()
@@ -204,14 +204,16 @@ export const NarrowWithActions: Story = {
     expect(cardBounds.height).toBeGreaterThan(0)
     expect(cardBounds.height).toBeLessThanOrEqual(304)
     const primaryIcon = canvas.getByTestId("icon-user").getBoundingClientRect()
-    const buttons = within(actions).getAllByRole("button")
+    const buttons = within(actions).queryByRole("button", { name: "Secondary Actions" })
+      ? within(actions).getAllByRole("button")
+      : within(actions).getAllByTestId(/^CardAction-/)
     const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
     expect(lastButton.width).toBe(28)
     expect(lastButton.right).toBeLessThan(cardBounds.right)
     expect(Math.abs(primaryIcon.right - lastButton.right)).toBeLessThan(1)
     for (const badge of canvasElement.querySelectorAll(".mantine-Badge-root")) {
       const bounds = badge.getBoundingClientRect()
-      expect(bounds.bottom).toBeLessThan(actionBounds.top)
+      expect(bounds.bottom <= actionBounds.top || bounds.right <= actionBounds.left).toBe(true)
       expect(bounds.left).toBeGreaterThan(cardBounds.left)
       expect(bounds.right).toBeLessThan(cardBounds.right)
     }
@@ -232,6 +234,7 @@ export const ResponsiveGroups: Story = {
   ),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
+    await canvasElement.ownerDocument.fonts.ready
     const summary = await canvas.findByText(/^[0-9]+ more$/)
     const initialHiddenCount = Number(summary.textContent?.split(" ")[0])
     expect(initialHiddenCount).toBeGreaterThan(0)
@@ -242,12 +245,18 @@ export const ResponsiveGroups: Story = {
     }
     const visibleGroups = badges.filter((badge) => !badge.contains(summary)).map((badge) => badge.textContent)
     expect(visibleGroups.length + initialHiddenCount).toBe(args.groups?.length)
-    await userEvent.hover(summary)
-    const tooltip = await within(canvasElement.ownerDocument.body).findByRole("tooltip")
+    // OverflowList can replace the badge during resize measurement. A synthetic
+    // pointer does not follow that replacement, so reacquire its hover target.
+    const tooltip = await waitFor(async () => {
+      await userEvent.hover(canvas.getByText(/^[0-9]+ more$/))
+      const currentTooltip = within(canvasElement.ownerDocument.body).getByRole("tooltip")
+      expect(currentTooltip).toBeVisible()
+      return currentTooltip
+    })
     for (const group of args.groups?.slice(visibleGroups.length) ?? []) {
       expect(tooltip).toHaveTextContent(group)
     }
-    await userEvent.unhover(summary)
+    await userEvent.unhover(canvas.getByText(/^[0-9]+ more$/))
     canvas.getByTestId("resizable-card").style.width = "760px"
     await waitFor(() => expect(canvas.queryByText(/^[0-9]+ more$/)).not.toBeInTheDocument())
     for (const group of args.groups ?? []) expect(canvas.getByText(group)).toBeVisible()

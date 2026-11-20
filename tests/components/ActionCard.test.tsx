@@ -40,7 +40,7 @@ describe("ActionCard", () => {
       expect(screen.getByText("Ready to review")).toBeVisible()
       expect(screen.queryByText("Ready", { exact: true })).not.toBeInTheDocument()
     }
-    fireEvent.click(screen.getByRole("button", { name: "Edit" }))
+    fireEvent.click(screen.getByTestId("CardAction-Edit"))
     expect(edit).toHaveBeenCalledOnce()
     expect(open).not.toHaveBeenCalled()
     fireEvent.click(card)

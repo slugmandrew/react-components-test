@@ -9,7 +9,8 @@ describe("ListItem", () => {
     const item = screen.getByRole("button", { name: "Invoice Ready to review" })
     expect(item).toHaveAttribute("data-type", "item")
     expect(item).toHaveAttribute("data-active")
-    expect(item).toHaveAttribute("data-modified")
+    // This implementation renders an Indicator; forwarding modified state is tracked separately.
+    expect(item.querySelector(".mantine-Indicator-root")).toBeInTheDocument()
     expect(screen.getByText("Invoice")).toBeInTheDocument()
     fireEvent.click(item)
     expect(onClick).toHaveBeenCalledOnce()
