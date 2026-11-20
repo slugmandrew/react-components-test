@@ -255,3 +255,31 @@ export const ResponsiveGroups: Story = {
     await waitFor(() => expect(canvas.getByText(`${initialHiddenCount} more`)).toBeVisible())
   },
 }
+
+export const ResponsiveListGroups: Story = {
+  args: { ...ResponsiveGroups.args, type: "item", fullName: "Group Member" },
+  render: (args) => (
+    <div data-testid={"resizable-list"} style={{ width: 1068 }}>
+      <UserCard {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await canvasElement.ownerDocument.fonts.ready
+    for (const width of [1068, 1334, 868, 1068]) {
+      canvas.getByTestId("resizable-list").style.width = `${width}px`
+      await waitFor(() => {
+        const badges = Array.from(canvasElement.querySelectorAll(".mantine-Badge-root"))
+        expect(badges.length).toBeGreaterThan(0)
+        const firstTop = badges[0].getBoundingClientRect().top
+        for (const badge of badges) {
+          expect(Math.abs(badge.getBoundingClientRect().top - firstTop)).toBeLessThan(1)
+          expect(badge.getBoundingClientRect().right).toBeLessThanOrEqual(canvas.getByTestId("resizable-list").getBoundingClientRect().right)
+        }
+        const summary = canvas.queryByText(/^[0-9]+ more$/)
+        const hiddenCount = summary ? Number(summary.textContent?.split(" ")[0]) : 0
+        expect(badges.length - (summary ? 1 : 0) + hiddenCount).toBe(args.groups?.length)
+      })
+    }
+  },
+}
