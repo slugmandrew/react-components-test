@@ -66,6 +66,8 @@ export const UserCard: FC<UserCardProps> = ({
         <OverflowList
           data={groups}
           maxRows={1}
+          w={"100%"}
+          miw={0}
           renderItem={(group) => <Badge key={group}>{group}</Badge>}
           renderOverflow={(hiddenGroups) => (
             <Box display="flex">
@@ -100,7 +102,7 @@ export const UserCard: FC<UserCardProps> = ({
       </Stack>
     ),
     summary: (
-      <Group gap={"lg"} wrap={"nowrap"}>
+      <Group gap={"lg"} wrap={"nowrap"} w={"100%"} miw={0}>
         {/* A bit of a hack, but we only want the name to show for User list items */}
         {type === "item" ? (
           <Group w={170} wrap={"nowrap"} gap={"sm"}>
