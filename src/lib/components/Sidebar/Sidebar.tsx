@@ -184,6 +184,7 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
                   key={child.path ?? child.label}
                   miw={150}
                   p="sm"
+                  mt={"xs"}
                   leftSection={
                     child.icon ? (
                       <Group w={16} align="center" justify="center">

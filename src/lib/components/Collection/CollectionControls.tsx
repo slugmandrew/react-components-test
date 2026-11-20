@@ -37,9 +37,9 @@ export type CollectionDisplayOptionsProps = Pick<
  * @param label - Plural collection label used for accessible names and placeholder.
  * @param query - Current filter text.
  * @param setQuery - Updates the query, including clearing it to an empty string.
- * @param variant - Optional Mantine input variant.
+ * @param variant - Optional Mantine input variant. Defaults to "outline".
  */
-export const CollectionFilter: FC<CollectionFilterProps> = ({ label, query, setQuery, variant }) => {
+export const CollectionFilter: FC<CollectionFilterProps> = ({ label, query, setQuery, variant = "outline" }) => {
   return (
     <TextInput
       miw={0}
