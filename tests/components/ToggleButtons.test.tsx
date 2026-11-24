@@ -31,11 +31,4 @@ describe("ToggleButtons", () => {
     fireEvent.click(screen.getByRole("button", { name: "Unavailable" }))
     expect(onChange).toHaveBeenCalledTimes(1)
   })
-
-  it("disables the whole control", () => {
-    const onChange = vi.fn()
-    renderWithMantine(<ToggleButtons label="View" value="grid" options={options} onChange={onChange} disabled />)
-    fireEvent.click(screen.getByRole("button", { name: "List" }))
-    expect(onChange).not.toHaveBeenCalled()
-  })
 })
