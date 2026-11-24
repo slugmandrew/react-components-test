@@ -1,12 +1,11 @@
 import { ButtonGroup } from "@mantine/core"
 import { Button } from "../Button/Button"
-import { FormpipeIcon } from "../../../global/types"
+import { FormpipeIcon, FormpipeSize } from "../../../global/types"
 
 export type ToggleButtonOption<T extends string> = {
   value: T
   label: string
   icon?: FormpipeIcon
-  disabled?: boolean
 }
 
 export type ToggleButtonsProps<T extends string> = {
@@ -14,7 +13,8 @@ export type ToggleButtonsProps<T extends string> = {
   options: readonly ToggleButtonOption<T>[]
   onChange: (value: T) => void
   label: string
-  disabled?: boolean
+  size?: FormpipeSize
+  fullWidth?: boolean
 }
 
 /**
@@ -24,18 +24,18 @@ export type ToggleButtonsProps<T extends string> = {
  * @param options Available option values, labels, icons and disabled states.
  * @param onChange Callback receiving the next selected value.
  * @param label Accessible group label.
- * @param disabled Whether all option buttons are disabled.
+ * @param size Button size. Defaults to "sm".
  */
-export const ToggleButtons = <T extends string>({ value, options, onChange, label, disabled = false }: ToggleButtonsProps<T>) => (
-  <ButtonGroup aria-label={label} data-testid={"ToggleButtons"}>
+export const ToggleButtons = <T extends string>({ value, options, onChange, label, size = "sm", fullWidth = false }: ToggleButtonsProps<T>) => (
+  <ButtonGroup aria-label={label} data-testid={`ToggleButtons-${label}`}>
     {options.map((option) => (
       <Button
         key={option.value}
-        size={"sm"}
+        size={size}
+        fullWidth={fullWidth}
         variant={value === option.value ? "filled" : "outline"}
         leftIcon={option.icon}
         aria-pressed={value === option.value}
-        disabled={disabled || option.disabled || value === option.value}
         onClick={() => {
           if (value !== option.value) onChange(option.value)
         }}>

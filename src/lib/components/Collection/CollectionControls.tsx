@@ -1,9 +1,9 @@
 import { ActionIcon } from "../ActionIcon/ActionIcon"
-import { Button } from "../Button/Button"
 import { Icon } from "../Icon/Icon"
-import { Box, ButtonGroup, Popover, Select, Stack, Switch, Text, TextInput, TextInputProps } from "@mantine/core"
+import { Box, InputLabel, Popover, Select, Stack, Switch, Text, TextInput, TextInputProps } from "@mantine/core"
 import { CollectionController, CollectionGrouping } from "../../hooks/useCollection"
 import { FC, ReactNode } from "react"
+import { CollectionDensity, CollectionDensity, CollectionView, ToggleButtons } from "../../main"
 
 export type CollectionFilterProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery"> & {
   variant?: TextInputProps["variant"]
@@ -89,36 +89,28 @@ export const CollectionSortControl: FC<CollectionSortControlProps> = ({ label, s
  */
 export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, view, setView, availableViews = ["grid", "list"] }) => {
   if (new Set(availableViews).size < 2) return null
-  const isGridView = view === "grid"
-  const isListView = view === "list"
   return (
-    <Box tabIndex={-1}>
-      <Text size={"md"} fw={700} mb={4}>
-        View
-      </Text>
-      <ButtonGroup aria-label={`${label} view`}>
-        <Button
-          size={"sm"}
-          fullWidth
-          variant={isGridView ? "filled" : "outline"}
-          leftIcon={"table-cells"}
-          aria-label={"Toggle Grid View"}
-          aria-pressed={isGridView}
-          onClick={() => setView("grid")}>
-          Grid
-        </Button>
-        <Button
-          size={"sm"}
-          fullWidth
-          variant={isListView ? "filled" : "outline"}
-          leftIcon={"list-ul"}
-          aria-label={"Toggle List View"}
-          aria-pressed={isListView}
-          onClick={() => setView("list")}>
-          List
-        </Button>
-      </ButtonGroup>
-    </Box>
+    <Stack tabIndex={-1} gap={0}>
+      <InputLabel>View</InputLabel>
+      <ToggleButtons<CollectionView>
+        value={view}
+        options={[
+          {
+            label: "Grid",
+            value: "grid",
+            icon: "table-cells",
+          },
+          {
+            label: "List",
+            value: "list",
+            icon: "list-ul",
+          },
+        ]}
+        onChange={setView}
+        label={"Toggle View"}
+        fullWidth
+      />
+    </Stack>
   )
 }
 
@@ -131,33 +123,21 @@ export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, v
  */
 export const CollectionDensityControl: FC<CollectionDensityControlProps> = ({ label, density, setDensity, availableDensities = ["regular", "compact"] }) => {
   if (new Set(availableDensities).size < 2) return null
-  const isRegularDensity = density === "regular"
-  const isCompactDensity = density === "compact"
   return (
     <Box tabIndex={-1}>
       <Text size={"md"} fw={700} mb={4}>
         Density
       </Text>
-      <ButtonGroup aria-label={`${label} density`}>
-        <Button
-          size={"sm"}
-          fullWidth
-          variant={isRegularDensity ? "filled" : "outline"}
-          aria-label={`Regular density for ${label}`}
-          aria-pressed={isRegularDensity}
-          onClick={() => setDensity("regular")}>
-          Regular
-        </Button>
-        <Button
-          size={"sm"}
-          fullWidth
-          variant={isCompactDensity ? "filled" : "outline"}
-          aria-label={`Compact density for ${label}`}
-          aria-pressed={isCompactDensity}
-          onClick={() => setDensity("compact")}>
-          Compact
-        </Button>
-      </ButtonGroup>
+      <ToggleButtons<CollectionDensity>
+        fullWidth
+        value={density}
+        options={[
+          { value: "regular", label: "Regular" },
+          { value: "compact", label: "Compact" },
+        ]}
+        onChange={setDensity}
+        label={`${label} density`}
+      />
     </Box>
   )
 }
@@ -199,7 +179,6 @@ export const CollectionDisplayOptions: FC<CollectionDisplayOptionsProps> = ({
   availableDensities,
   sortLabel,
   sortControl,
-  children,
 }) => {
   const grouping = groupings.length === 1 ? groupings[0] : undefined
   return (
@@ -216,11 +195,16 @@ export const CollectionDisplayOptions: FC<CollectionDisplayOptionsProps> = ({
           {views && <CollectionViewControl label={label} view={view} setView={setView} availableViews={availableViews} />}
           <CollectionDensityControl label={label} density={density} setDensity={setDensity} availableDensities={availableDensities} />
           {grouping ? (
-            <Switch
-              label={`Group by ${grouping.label.toLowerCase()}`}
-              checked={groupBy === grouping.value}
-              onChange={(event) => setGroupBy(event.currentTarget.checked ? grouping.value : "none")}
-            />
+            <Stack gap={"xs"}>
+              <InputLabel>Group by</InputLabel>
+              <Switch
+                size={"sm"}
+                label={`${grouping.label}`}
+                checked={groupBy === grouping.value}
+                onChange={(event) => setGroupBy(event.currentTarget.checked ? grouping.value : "none")}
+                withThumbIndicator={false}
+              />
+            </Stack>
           ) : groupings.length > 1 ? (
             <Select
               label={"Group by"}
@@ -231,7 +215,6 @@ export const CollectionDisplayOptions: FC<CollectionDisplayOptionsProps> = ({
               data={[{ value: "none", label: "None" }, ...groupings.map(({ value, label }) => ({ value, label }))]}
             />
           ) : null}
-          {children}
         </Stack>
       </Popover.Dropdown>
     </Popover>

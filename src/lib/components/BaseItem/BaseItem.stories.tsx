@@ -9,7 +9,7 @@ import { textOptions } from "../../../storybook/mixins"
 import React from "react"
 
 const meta = {
-  title: "Formpipe/Cards/BaseItem",
+  title: "Lasernet/Cards/BaseItem",
   component: BaseItem,
   argTypes: {
     onClick: {

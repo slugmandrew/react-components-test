@@ -105,7 +105,7 @@ export const UserCard: FC<UserCardProps> = ({
             <Box display="flex" style={{ flexShrink: 0 }}>
               <Icon name={userTypeIcon} />
             </Box>
-            <Text size={"sm"} style={{ lineClamp: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            <Text c={fullName ? "inherit" : "dimmed"} size={"sm"} style={{ lineClamp: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {fullName ?? "Name not set"}
             </Text>
           </Group>

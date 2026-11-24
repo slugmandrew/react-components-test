@@ -157,7 +157,7 @@ const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultVi
 }
 
 const meta = {
-  title: "Formpipe/Collections/Collection",
+  title: "Lasernet/Collection",
   component: BasicExample,
   tags: ["autodocs"],
   parameters: {
@@ -628,7 +628,7 @@ const UserCollectionExample: FC = () => {
     groupings: [
       {
         value: "admin",
-        label: "Administrator status",
+        label: "Role",
         groups: [
           { key: "admin", label: "Administrators" },
           { key: "non-admin", label: "Non-administrators" },
