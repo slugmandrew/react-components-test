@@ -5,21 +5,31 @@
   /* Remove the padding */
   padding: 0;
   /* Gap between buttons*/
-  gap: 1rem;
-  /* Stop radius cutting things off */
-  border-radius: 0;
+  gap: var(--mantine-spacing-md);
+  /* Let individual labels define the corners and keep their focus outlines visible. */
+  overflow: visible;
 }
 
 .label {
   composes: animate from "../../../global/animation.module.css";
 
-  /* Unselected buttons appear the same as outline buttons */
-  border: 1px solid var(--surface-color) !important;
-  border-radius: var(--mantine-radius-sm) !important;
+  /* A border on the label offsets Mantine’s floating indicator. */
+  position: relative;
+  box-shadow: inset 0 0 0 1px var(--surface-color);
+  border-radius: var(--mantine-radius-md) !important;
+  overflow: hidden;
   color: light-dark(var(--mantine-color-black), var(--mantine-color-white)) !important;
 
   &[data-active="true"] {
+    box-shadow: none;
     color: light-dark(var(--mantine-color-white), var(--mantine-color-white)) !important;
+
+    /* Match the indicator while Mantine initializes it. */
+    &::before {
+      border-radius: inherit;
+      background-color: var(--surface-color) !important;
+    }
+
     &:hover {
       background-color: var(--surface-color-hover) !important;
     }
@@ -30,7 +40,6 @@
   }
 
   &[data-disabled="true"] {
-    border: none;
     color: var(--disabled-color) !important;
 
     &:hover {
@@ -40,9 +49,9 @@
 }
 
 .indicator {
-  border-radius: var(--mantine-radius-sm) !important;
+  border-radius: var(--mantine-radius-md) !important;
 
-  /* Selected button is the standard solid purple */
+  /* Selected button uses the design system surface color. */
   background-color: var(--surface-color) !important;
 
   /* Customise transition */

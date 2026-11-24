@@ -3,7 +3,7 @@ import { Icon } from "../Icon/Icon"
 import { Box, InputLabel, Popover, Select, Stack, Switch, Text, TextInput, TextInputProps } from "@mantine/core"
 import { CollectionController, CollectionGrouping } from "../../hooks/useCollection"
 import { FC, ReactNode } from "react"
-import { CollectionDensity, CollectionDensity, CollectionView, ToggleButtons } from "../../main"
+import { CollectionDensity, CollectionView, ToggleButtons } from "../../main"
 
 export type CollectionFilterProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery"> & {
   variant?: TextInputProps["variant"]
