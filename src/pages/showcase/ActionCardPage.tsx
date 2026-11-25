@@ -2,6 +2,7 @@ import { FC } from "react"
 import { Tabs } from "@mantine/core"
 import { CardGrid } from "components/CardGrid/CardGrid"
 import { ActionCard } from "components/ActionCard/ActionCard"
+import { ListItem } from "components/ListItem/ListItem"
 import { useSimpleToast } from "../../hooks/UseSimpleToast"
 import { Page } from "components/Page/Page"
 
@@ -67,9 +68,11 @@ export const ActionCardPage: FC = () => {
         </Tabs.List>
         <Tabs.Panel value={"first"}>
           <ActionCard itemText={"Tabbed card"} icon={"file"} details={"First tab content"} />
+          <ListItem type={"item"} itemText={"Tabbed list item"} icon={"file"} onClick={() => toast("First list item clicked!")} />
         </Tabs.Panel>
         <Tabs.Panel value={"second"}>
           <ActionCard itemText={"Tabbed card"} icon={"file"} details={"Second tab content"} />
+          <ListItem type={"card"} itemText={"Tabbed list item"} icon={"file"} onClick={() => toast("Second list item clicked!")} />
         </Tabs.Panel>
       </Tabs>
     </Page>

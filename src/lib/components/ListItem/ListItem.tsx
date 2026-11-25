@@ -14,16 +14,20 @@ export type ListItemProps = ActionItemProps & {
 }
 
 /**
- *  ListCard component extends BaseCard to display primary text, an optional icon, and secondary text.
- *  It fills its container, with the primary icon at the top right and secondary actions at the bottom right.
- *  The card incorporates all the features of BaseCard, including featured, disabled, and modified states.
+ * Displays a collection row or card with a primary label, optional summary and secondary actions.
  *
- * @param text - Primary heading and accessible card label.
- * @param icon - Optional decorative icon displayed at the top right.
- * @param tooltip - Tooltip for the decorative icon; only applies when icon is provided.
- * @param details - Optional details section, which can display any type of content.
- * @param density - Regular by default. Compact reduces row padding and hides secondary text; primary text and actions remain available.
- * @param rest
+ * @param type - Presentation style. Defaults to item.
+ * @param itemText - Primary label used to identify the item.
+ * @param subtext - Optional supporting text, hidden at compact density.
+ * @param icon - Artwork displayed next to the label.
+ * @param accentColor - Colour used for the item surface.
+ * @param tooltip - Tooltip for the deactivated status icon.
+ * @param modified - Shows an indicator for unsaved changes.
+ * @param summary - Optional content displayed beside the label.
+ * @param secondaryActions - Actions displayed separately from the label and summary.
+ * @param density - Controls row spacing and supporting text. Defaults to regular.
+ * @param isDeactivated - Shows the deactivated status icon.
+ * @param rest - Remaining item props forwarded to the base surface.
  */
 export const ListItem: FC<ListItemProps> = ({
   type = "item",
@@ -39,7 +43,7 @@ export const ListItem: FC<ListItemProps> = ({
   isDeactivated = false,
   ...rest
 }) => (
-  <BaseItem type={type} data-density={density} accentColor={accentColor} {...rest}>
+  <BaseItem type={type} data-density={density} accentColor={accentColor} {...rest} data-list-item={""}>
     <Box className={classes.internalWrapper} mod={{ density, type }}>
       <Group wrap={"nowrap"} pr={"md"}>
         {typeof icon === "string" ? (
@@ -52,7 +56,7 @@ export const ListItem: FC<ListItemProps> = ({
         <Group wrap={"nowrap"}>
           {modified && <Indicator />}
           <Stack gap={0}>
-            <Title order={4} component={"span"} className={classes.title}>
+            <Title order={4} component={"span"} className={classes.title} data-list-item-title={""}>
               {itemText}
             </Title>
             {subtext && (

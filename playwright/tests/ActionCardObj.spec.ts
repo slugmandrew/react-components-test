@@ -1,5 +1,5 @@
 import { expect, test } from "playwright/fixtures/CustomTest"
-import { ActionCardObj } from "../../src/lib/testing"
+import { ActionCardObj } from "testing/ActionCardObj"
 
 for (const density of ["regular", "compact"] as const) {
   for (const layout of ["desktop", "mobile"] as const) {
