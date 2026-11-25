@@ -102,7 +102,7 @@ test("standalone controls accept only their consumed fields", async () => {
   expect(screen.getByRole("combobox", { name: "Sort items" })).toHaveValue("Label A–Z")
   await userEvent.click(screen.getByRole("button", { name: "Clear items filter" }))
   expect(setQuery).toHaveBeenCalledWith("")
-  await userEvent.click(screen.getByRole("button", { name: "Toggle List View" }))
+  await userEvent.click(screen.getByRole("button", { name: "List" }))
   expect(setView).toHaveBeenCalledWith("list")
 })
 
