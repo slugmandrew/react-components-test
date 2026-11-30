@@ -56,10 +56,6 @@
     border-bottom: 1px solid var(--border-color);
   }
 
-  &[data-modified] {
-    border-left-color: var(--accent-color);
-  }
-
   &[data-active] {
     background: var(--active-bg);
   }
@@ -69,6 +65,13 @@
     background-color: var(--disabled-bg-color);
     color: var(--disabled-color);
   }
+}
+
+.root > .modifiedIndicator {
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  pointer-events: none;
 }
 
 /* The primary button shares the surface grid with its sibling controls. Its content

@@ -98,7 +98,7 @@ export const DisabledListMode: Story = {
 
 export const Modified: Story = {
   args: {
-    children: "When something is being / has been edited, the modified prop shows a nice red bar.",
+    children: "A green dot marks this item as having unsaved changes.",
     modified: true,
   },
 }

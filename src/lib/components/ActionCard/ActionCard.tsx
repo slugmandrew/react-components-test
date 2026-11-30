@@ -1,5 +1,5 @@
 import { FC, ReactNode, useId } from "react"
-import { Box, Group, Indicator, Stack, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
+import { Box, Group, Stack, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { ActionItemProps, FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
@@ -47,6 +47,7 @@ export const ActionCard: FC<ActionCardProps> = ({
   return (
     <BaseActionCard
       accentColor={accentColor}
+      modified={modified}
       density={density}
       data-testid={`ActionCard-${itemText}`}
       aria-labelledby={labelId}
@@ -61,7 +62,6 @@ export const ActionCard: FC<ActionCardProps> = ({
             ) : (
               icon
             )}
-            {modified && <Indicator />}
             <Stack gap={0}>
               <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }} data-card-title={""}>
                 {itemText}

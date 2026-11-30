@@ -1,5 +1,5 @@
-import { AriaAttributes, forwardRef, ReactNode } from "react"
-import { BoxProps, Card } from "@mantine/core"
+import { AriaAttributes, forwardRef, ReactNode, useId } from "react"
+import { BoxProps, Card, Indicator } from "@mantine/core"
 import baseClasses from "./BaseItem.module.css"
 import { mergeClassMaps } from "../../utils/css"
 import { FormpipeColor } from "../../../global/types"
@@ -27,7 +27,7 @@ export type BaseItemProps = {
  * @param onClick - Primary card action. Omit for a display-only card; disabled cards never invoke it.
  * @param featured - Use the featured appearance and hide secondary actions. Defaults to false.
  * @param disabled - Disable the primary action, and use disabled styling. Defaults to false.
- * @param modified - Apply modified styling independently of selection. Defaults to false.
+ * @param modified - Shows a green dot and adds “Unsaved changes” to the accessible description. Defaults to false.
  * @param active - Apply active/selected styling. Defaults to false.
  * @param classes - Additional Mantine style classes merged with the base card classes.
  * @param actions - Secondary controls rendered alongside the primary content, in keyboard navigation order.
@@ -35,6 +35,8 @@ export type BaseItemProps = {
  */
 export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
   ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor = "petroleum", actions, children, classes, ...rest }, ref) => {
+    const modifiedId = useId()
+    const describedBy = [rest["aria-describedby"], modified && modifiedId].filter(Boolean).join(" ") || undefined
     const actionable = !!onClick
     const clickable = actionable && !disabled
 
@@ -58,7 +60,8 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
           "--card-accent-edge": `var(--mantine-color-${accentColor}-filled)`,
           "--card-accent-color": `light-dark(var(--mantine-color-${accentColor}-1), var(--mantine-color-${accentColor}-8))`,
         }}
-        {...surfaceProps}>
+        {...surfaceProps}
+        aria-describedby={separateButton ? undefined : describedBy}>
         {separateButton ? (
           <button
             type={"button"}
@@ -67,13 +70,21 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
             ref={ref}
             disabled={disabled}
             onClick={onClick}
-            {...buttonAria}>
+            {...buttonAria}
+            aria-describedby={describedBy}>
             {children}
           </button>
         ) : (
           children
         )}
         {actions}
+        {modified && (
+          <Indicator className={baseClasses.modifiedIndicator} size={8} color={"green"} position={"middle-center"} aria-hidden={true}>
+            <span hidden id={modifiedId}>
+              Unsaved changes
+            </span>
+          </Indicator>
+        )}
       </Card>
     )
   },

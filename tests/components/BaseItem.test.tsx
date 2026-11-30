@@ -96,13 +96,13 @@ describe.each(["card", "item"] as const)("BaseItem in %s mode", (type) => {
 
   it("passes accessible labels and custom root classes to the surface", () => {
     renderWithMantine(
-      <BaseItem type={type} onClick={vi.fn()} aria-label={"Open invoice"} aria-describedby={"details"} classes={{ root: "custom-item" }}>
+      <BaseItem type={type} onClick={vi.fn()} modified aria-label={"Open invoice"} aria-describedby={"details"} classes={{ root: "custom-item" }}>
         Record
         <span id={"details"}>Invoice details</span>
       </BaseItem>,
     )
     const item = screen.getByRole("button", { name: "Open invoice" })
-    expect(item).toHaveAccessibleDescription("Invoice details")
+    expect(item).toHaveAccessibleDescription("Invoice details Unsaved changes")
     expect(item).toHaveClass("custom-item")
     expect(item).toHaveClass("mantine-Card-root")
   })

@@ -105,7 +105,6 @@ export const LargeTopAndBottomText: Story = {
   },
 }
 
-// a card that is modified will have a purple glow around it
 export const ModifiedCard: Story = {
   args: {
     ...TwoTextSections.args,

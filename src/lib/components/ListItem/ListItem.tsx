@@ -1,5 +1,5 @@
 import { FC, ReactNode } from "react"
-import { Box, Group, Indicator, Stack, Text, Title, Tooltip } from "@mantine/core"
+import { Box, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ListItem.module.css"
 import { Icon } from "../Icon/Icon"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
@@ -48,6 +48,7 @@ export const ListItem: FC<ListItemProps> = ({
     classes={classes}
     data-density={density}
     accentColor={accentColor}
+    modified={modified}
     actions={secondaryActions?.length ? <SecondaryActions className={classes.secondaryActions} items={secondaryActions} /> : undefined}
     {...rest}
     data-list-item={""}>
@@ -61,7 +62,6 @@ export const ListItem: FC<ListItemProps> = ({
           icon
         )}
         <Group wrap={"nowrap"}>
-          {modified && <Indicator />}
           <Stack gap={0}>
             <Title order={4} component={"span"} className={classes.title} data-list-item-title={""}>
               {itemText}

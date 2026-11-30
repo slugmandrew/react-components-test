@@ -27,12 +27,15 @@ describe("ActionCard", () => {
         details={"Ready to review"}
         summary={"Ready"}
         density={density}
+        modified
         onClick={open}
         secondaryActions={[{ label: "Edit", icon: "pen-to-square", onClick: edit }]}
       />,
     )
     const card = screen.getByRole("button", { name: "Invoice" })
     expect(screen.getByTestId("ActionCard-Invoice")).toHaveAttribute("data-density", density)
+    expect(screen.getByTestId("ActionCard-Invoice")).toHaveAttribute("data-modified")
+    expect(card).toHaveAccessibleDescription("Unsaved changes")
     if (density === "compact") {
       expect(screen.queryByText("Ready to review")).not.toBeInTheDocument()
       expect(screen.getByText("Ready", { exact: true })).toBeVisible()
