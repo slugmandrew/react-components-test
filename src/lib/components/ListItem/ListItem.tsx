@@ -1,6 +1,7 @@
 import { FC, ReactNode } from "react"
 import { Box, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ListItem.module.css"
+import { useModifiedIndicator } from "../../hooks/useModifiedIndicator"
 import { Icon } from "../Icon/Icon"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 import { BaseItem } from "components/BaseItem/BaseItem"
@@ -37,49 +38,55 @@ export const ListItem: FC<ListItemProps> = ({
   accentColor,
   tooltip,
   modified,
+  "aria-describedby": describedBy,
   summary,
   secondaryActions,
   density = "regular",
   isDeactivated = false,
   ...rest
-}) => (
-  <BaseItem
-    type={type}
-    classes={classes}
-    data-density={density}
-    accentColor={accentColor}
-    modified={modified}
-    actions={secondaryActions?.length ? <SecondaryActions className={classes.secondaryActions} items={secondaryActions} /> : undefined}
-    {...rest}
-    data-list-item={""}>
-    <Box className={classes.internalWrapper} mod={{ density, type }}>
-      <Group wrap={"nowrap"} pr={"md"}>
-        {typeof icon === "string" ? (
-          <Box className={classes.iconWrapper} mod={{ density }}>
-            <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
-          </Box>
-        ) : (
-          icon
-        )}
-        <Group wrap={"nowrap"}>
-          <Stack gap={0}>
-            <Title order={4} component={"span"} className={classes.title} data-list-item-title={""}>
-              {itemText}
-            </Title>
-            {subtext && (
-              <Text fz={"sm"} c={"dimmed"} lineClamp={1}>
-                {subtext}
-              </Text>
-            )}
-          </Stack>
-          {isDeactivated && (
-            <Tooltip label={tooltip} disabled={!tooltip}>
-              <Icon name={isDeactivated ? "ban" : "arrow-right"} size={"md"} />
-            </Tooltip>
+}) => {
+  const { indicator, descriptionIds } = useModifiedIndicator(modified, describedBy)
+  return (
+    <BaseItem
+      type={type}
+      classes={classes}
+      data-density={density}
+      accentColor={accentColor}
+      data-modified={modified || undefined}
+      aria-describedby={descriptionIds}
+      actions={secondaryActions?.length ? <SecondaryActions className={classes.secondaryActions} items={secondaryActions} /> : undefined}
+      {...rest}
+      data-list-item={""}>
+      <Box className={classes.internalWrapper} mod={{ density, type }}>
+        <Group wrap={"nowrap"} pr={"md"}>
+          {typeof icon === "string" ? (
+            <Box className={classes.iconWrapper} mod={{ density }}>
+              <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
+            </Box>
+          ) : (
+            icon
           )}
+          <Group wrap={"nowrap"}>
+            {indicator}
+            <Stack gap={0}>
+              <Title order={4} component={"span"} className={classes.title} data-list-item-title={""}>
+                {itemText}
+              </Title>
+              {subtext && (
+                <Text fz={"sm"} c={"dimmed"} lineClamp={1}>
+                  {subtext}
+                </Text>
+              )}
+            </Stack>
+            {isDeactivated && (
+              <Tooltip label={tooltip} disabled={!tooltip}>
+                <Icon name={isDeactivated ? "ban" : "arrow-right"} size={"md"} />
+              </Tooltip>
+            )}
+          </Group>
         </Group>
-      </Group>
-      <div className={classes.summary}>{summary}</div>
-    </Box>
-  </BaseItem>
-)
+        <div className={classes.summary}>{summary}</div>
+      </Box>
+    </BaseItem>
+  )
+}

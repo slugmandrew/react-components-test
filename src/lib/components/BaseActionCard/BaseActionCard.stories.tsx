@@ -21,13 +21,6 @@ const meta = {
         category: "Toggles",
       },
     },
-    modified: {
-      control: "boolean",
-      description: "Whether the card represents a thing in a modified state",
-      table: {
-        category: "Toggles",
-      },
-    },
   },
 } satisfies Meta<typeof BaseActionCard>
 
@@ -102,13 +95,6 @@ export const LargeTopAndBottomText: Story = {
     card.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onClick).toHaveBeenCalledOnce()
-  },
-}
-
-export const ModifiedCard: Story = {
-  args: {
-    ...TwoTextSections.args,
-    modified: true,
   },
 }
 

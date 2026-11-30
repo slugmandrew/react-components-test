@@ -31,13 +31,6 @@ const meta = {
         defaultValue: { summary: "false" },
       },
     },
-    modified: {
-      control: "boolean",
-      description: "Whether the card represents a thing in a modified state",
-      table: {
-        category: "Toggles",
-      },
-    },
   },
 } satisfies Meta<typeof UserCard>
 
@@ -93,15 +86,6 @@ export const DeactivatedUser: Story = {
     card.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onClick).toHaveBeenCalledOnce()
-  },
-}
-
-export const Modified: Story = {
-  args: {
-    ...Default.args,
-    username: "modified.user",
-    fullName: "Mo D. Fied",
-    modified: true,
   },
 }
 
@@ -174,7 +158,6 @@ export const UserCardGrid = () => (
     <UserCard {...(Admin.args as UserCardProps)} />
     <UserCard {...(Disabled.args as UserCardProps)} />
     <UserCard {...(DeactivatedUser.args as UserCardProps)} />
-    <UserCard {...(Modified.args as UserCardProps)} />
     <UserCard {...(NoFullName.args as UserCardProps)} />
     <UserCard {...(NoGroups.args as UserCardProps)} />
     <UserCard {...(LotsOfGroups.args as UserCardProps)} />

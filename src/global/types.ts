@@ -137,7 +137,6 @@ export type CommonCardProps = {
   disabled?: boolean
   featured?: boolean
   active?: boolean
-  modified?: boolean
 }
 
 /**
@@ -145,6 +144,8 @@ export type CommonCardProps = {
  * Each component owns its layout and the visual treatment of these states.
  */
 export type ActionItemProps = CommonCardProps & {
+  modified?: boolean
+  "aria-describedby"?: string
   itemText: string
   icon: FormpipeIcon | ReactElement
   accentColor?: FormpipeColor

@@ -111,6 +111,7 @@ export const UserCard: FC<UserCardProps> = ({
     // Preserve text-based test-helper lookup when names or groups are omitted by the layout.
     "data-user-search-text": [username, fullName ?? "", ...groups].join(" "),
     ...rest,
+    modified: false,
   }
 
   if (type === "item") return <ListItem {...itemProps} />

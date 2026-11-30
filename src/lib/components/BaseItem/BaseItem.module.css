@@ -11,29 +11,9 @@
   &[data-clickable="true"] {
     cursor: pointer;
 
-    &::before {
-      content: "";
-      position: absolute;
-      inset-block: 0;
-      inset-inline-start: 0;
-      width: 3px;
-      border-radius: 2px;
-      background-color: var(--card-accent-edge);
-      pointer-events: none;
-      transform: scaleY(0.45);
-    }
-
     @media (hover: hover) {
       &:hover {
         background: var(--card-hover-bg);
-      }
-      @media (prefers-reduced-motion: no-preference) {
-        &::before {
-          transition: transform 150ms ease-out;
-        }
-        &:hover::before {
-          transform: scaleY(0.8);
-        }
       }
     }
 
@@ -65,13 +45,6 @@
     background-color: var(--disabled-bg-color);
     color: var(--disabled-color);
   }
-}
-
-.root > .modifiedIndicator {
-  position: absolute;
-  inset-block-start: 8px;
-  inset-inline-start: 8px;
-  pointer-events: none;
 }
 
 /* The primary button shares the surface grid with its sibling controls. Its content

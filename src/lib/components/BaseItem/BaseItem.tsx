@@ -1,5 +1,5 @@
-import { AriaAttributes, forwardRef, ReactNode, useId } from "react"
-import { BoxProps, Card, Indicator } from "@mantine/core"
+import { AriaAttributes, forwardRef, ReactNode } from "react"
+import { BoxProps, Card } from "@mantine/core"
 import baseClasses from "./BaseItem.module.css"
 import { mergeClassMaps } from "../../utils/css"
 import { FormpipeColor } from "../../../global/types"
@@ -9,7 +9,6 @@ export type BaseItemProps = {
   onClick?: () => void
   disabled?: boolean
   active?: boolean
-  modified?: boolean
   actions?: ReactNode
   accentColor?: FormpipeColor
 } & BoxProps &
@@ -27,16 +26,13 @@ export type BaseItemProps = {
  * @param onClick - Primary card action. Omit for a display-only card; disabled cards never invoke it.
  * @param featured - Use the featured appearance and hide secondary actions. Defaults to false.
  * @param disabled - Disable the primary action, and use disabled styling. Defaults to false.
- * @param modified - Shows a green dot and adds “Unsaved changes” to the accessible description. Defaults to false.
  * @param active - Apply active/selected styling. Defaults to false.
  * @param classes - Additional Mantine style classes merged with the base card classes.
  * @param actions - Secondary controls rendered alongside the primary content, in keyboard navigation order.
  * @param children - Main content; keep interactive controls outside the primary button when onClick is provided.
  */
 export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
-  ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor = "petroleum", actions, children, classes, ...rest }, ref) => {
-    const modifiedId = useId()
-    const describedBy = [rest["aria-describedby"], modified && modifiedId].filter(Boolean).join(" ") || undefined
+  ({ type = "card", onClick, disabled = false, active = false, accentColor = "petroleum", actions, children, classes, ...rest }, ref) => {
     const actionable = !!onClick
     const clickable = actionable && !disabled
 
@@ -54,14 +50,12 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
         type={rootButton ? "button" : undefined}
         disabled={rootButton ? disabled : undefined}
         classNames={mergeClassMaps(baseClasses, classes || {})}
-        mod={{ clickable, modified, active, disabled, type, "with-actions": !!actions }}
+        mod={{ clickable, active, disabled, type, "with-actions": !!actions }}
         onClick={rootButton && !disabled ? onClick : undefined}
         style={{
-          "--card-accent-edge": `var(--mantine-color-${accentColor}-filled)`,
           "--card-accent-color": `light-dark(var(--mantine-color-${accentColor}-1), var(--mantine-color-${accentColor}-8))`,
         }}
-        {...surfaceProps}
-        aria-describedby={separateButton ? undefined : describedBy}>
+        {...surfaceProps}>
         {separateButton ? (
           <button
             type={"button"}
@@ -70,21 +64,13 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
             ref={ref}
             disabled={disabled}
             onClick={onClick}
-            {...buttonAria}
-            aria-describedby={describedBy}>
+            {...buttonAria}>
             {children}
           </button>
         ) : (
           children
         )}
         {actions}
-        {modified && (
-          <Indicator className={baseClasses.modifiedIndicator} size={8} color={"green"} position={"middle-center"} aria-hidden={true}>
-            <span hidden id={modifiedId}>
-              Unsaved changes
-            </span>
-          </Indicator>
-        )}
       </Card>
     )
   },

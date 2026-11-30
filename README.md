@@ -145,7 +145,8 @@ to one layout. Feedback appears once above all groups, even when no groups conta
 Grid mode uses `CardGrid` container breakpoints (one column below 48rem, up to eight at 192rem); list mode uses a gapless `Stack`.
 Renderers retain their own card/row dimensions and text styles.
 Collection rows use plain Mantine layout with always-visible desktop actions and mobile menus.
-Active, modified and featured states expose data attributes for caller styling; disabled and featured action restrictions still apply.
+On `ActionCard` and `ListItem`, `modified` shows an unsaved-changes dot beside the title and sets `data-modified`.
+Active and featured states expose data attributes for caller styling; disabled and featured action restrictions still apply.
 Import the provider and rendered cards/controls' styles (including `ActionIcon.css` for row actions); rows need no dedicated stylesheet.
 `CardGrid` and `Stack` use the Mantine styles supplied by the provider; no Collection or CardGrid stylesheet is required.
 

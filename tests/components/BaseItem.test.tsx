@@ -69,16 +69,15 @@ describe.each(["card", "item"] as const)("BaseItem in %s mode", (type) => {
     expect(ref.current).toBeNull()
   })
 
-  it("updates mode and independent active, modified and disabled states", () => {
+  it("updates mode and independent active and disabled states", () => {
     const { rerender } = renderWithMantine(
-      <BaseItem type={type} active modified disabled>
+      <BaseItem type={type} active disabled>
         Record
       </BaseItem>,
     )
     const item = screen.getByText("Record")
     expect(item).toHaveAttribute("data-type", type)
     expect(item).toHaveAttribute("data-active")
-    expect(item).toHaveAttribute("data-modified")
     expect(item).toHaveAttribute("data-disabled")
 
     rerender(
@@ -90,19 +89,18 @@ describe.each(["card", "item"] as const)("BaseItem in %s mode", (type) => {
     )
     expect(item).toHaveAttribute("data-type", type === "card" ? "item" : "card")
     expect(item).toHaveAttribute("data-active")
-    expect(item).not.toHaveAttribute("data-modified")
     expect(item).not.toHaveAttribute("data-disabled")
   })
 
   it("passes accessible labels and custom root classes to the surface", () => {
     renderWithMantine(
-      <BaseItem type={type} onClick={vi.fn()} modified aria-label={"Open invoice"} aria-describedby={"details"} classes={{ root: "custom-item" }}>
+      <BaseItem type={type} onClick={vi.fn()} aria-label={"Open invoice"} aria-describedby={"details"} classes={{ root: "custom-item" }}>
         Record
         <span id={"details"}>Invoice details</span>
       </BaseItem>,
     )
     const item = screen.getByRole("button", { name: "Open invoice" })
-    expect(item).toHaveAccessibleDescription("Invoice details Unsaved changes")
+    expect(item).toHaveAccessibleDescription("Invoice details")
     expect(item).toHaveClass("custom-item")
     expect(item).toHaveClass("mantine-Card-root")
   })

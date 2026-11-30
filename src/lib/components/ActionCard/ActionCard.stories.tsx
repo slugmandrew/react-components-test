@@ -109,7 +109,7 @@ export const ModifiedCard: Story = {
     itemText: RegularCard.args?.itemText + " (Modified)",
     modified: true,
   },
-  play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
+  play: RegularCard.play,
 }
 
 export const Active: Story = {
@@ -126,6 +126,17 @@ export const ModifiedAndActive: Story = {
     itemText: RegularCard.args?.itemText + " (Both)",
     modified: true,
     active: true,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const title = canvas.getByText(args.itemText).getBoundingClientRect()
+    const dot = canvasElement.querySelector(".mantine-Indicator-indicator")
+    await expect(dot).toBeVisible()
+    if (!dot) throw new Error("Expected an unsaved-changes indicator")
+    const bounds = dot.getBoundingClientRect()
+    expect(bounds.right).toBeLessThanOrEqual(title.left)
+    expect(bounds.top).toBeGreaterThanOrEqual(title.top)
+    expect(bounds.bottom).toBeLessThanOrEqual(title.bottom)
   },
 }
 

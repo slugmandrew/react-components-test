@@ -26,13 +26,6 @@ const meta = {
         category: "Toggles",
       },
     },
-    modified: {
-      control: "boolean",
-      description: "Whether the item represents a thing in a modified state",
-      table: {
-        category: "Toggles",
-      },
-    },
     active: {
       control: "boolean",
       description: "Whether the item represents a thing in an active state",
@@ -96,24 +89,9 @@ export const DisabledListMode: Story = {
   args: { ...Disabled.args, type: "item" },
 }
 
-export const Modified: Story = {
-  args: {
-    children: "A green dot marks this item as having unsaved changes.",
-    modified: true,
-  },
-}
-
 export const Active: Story = {
   args: {
     children: "The active prop shows a slightly darker border to indicate selection.",
-    active: true,
-  },
-}
-
-export const ModifiedAndActive: Story = {
-  args: {
-    children: "The modified and active props can be combined.",
-    modified: true,
     active: true,
   },
 }

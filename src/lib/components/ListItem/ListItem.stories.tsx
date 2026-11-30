@@ -187,6 +187,17 @@ export const ModifiedAndActive: Story = {
     modified: true,
     active: true,
   },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const title = canvas.getByText(args.itemText).getBoundingClientRect()
+    const dot = canvasElement.querySelector(".mantine-Indicator-indicator")
+    await expect(dot).toBeVisible()
+    if (!dot) throw new Error("Expected an unsaved-changes indicator")
+    const bounds = dot.getBoundingClientRect()
+    expect(bounds.right).toBeLessThanOrEqual(title.left)
+    expect(bounds.top).toBeGreaterThanOrEqual(title.top)
+    expect(bounds.bottom).toBeLessThanOrEqual(title.bottom)
+  },
 }
 
 // Can be used to pass in almost anything

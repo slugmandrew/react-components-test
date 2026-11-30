@@ -2,6 +2,7 @@ import { FC, ReactNode, useId } from "react"
 import { Box, Group, Stack, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { ActionItemProps, FormpipeIcon } from "../../../global/types"
+import { useModifiedIndicator } from "../../hooks/useModifiedIndicator"
 import { Icon } from "../Icon/Icon"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
@@ -18,7 +19,7 @@ export type ActionCardProps = ActionItemProps & {
  * ActionCard component with a primary action and list of secondary actions.
  * The primary action is called by clicking the card itself, which can also have an icon that appears in the top right.
  * Secondary actions share the bottom row with the secondary text; mobile uses a menu.
- * The card incorporates all the features of BaseCard, including featured, disabled, and modified states.
+ * @param modified - Shows the unsaved-changes dot beside the title.
  *
  * @param text - Primary heading and accessible card label.
  * @param icon - Optional decorative icon displayed at the top right.
@@ -36,10 +37,12 @@ export const ActionCard: FC<ActionCardProps> = ({
   summary,
   details,
   modified,
+  "aria-describedby": describedBy,
   density = "regular",
   isDeactivated = false,
   ...rest
 }) => {
+  const { indicator, descriptionIds } = useModifiedIndicator(modified, describedBy)
   const autoId = useId()
   // Assign unique ids for the label and value for accessibility
   const labelId = `action-label-${kebabCase(itemText)}-${autoId}`
@@ -47,7 +50,8 @@ export const ActionCard: FC<ActionCardProps> = ({
   return (
     <BaseActionCard
       accentColor={accentColor}
-      modified={modified}
+      data-modified={modified || undefined}
+      aria-describedby={descriptionIds}
       density={density}
       data-testid={`ActionCard-${itemText}`}
       aria-labelledby={labelId}
@@ -62,6 +66,7 @@ export const ActionCard: FC<ActionCardProps> = ({
             ) : (
               icon
             )}
+            {indicator}
             <Stack gap={0}>
               <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }} data-card-title={""}>
                 {itemText}
