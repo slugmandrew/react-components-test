@@ -35,7 +35,7 @@ export const ActionCardPage: FC = () => {
           icon={"star"}
           secondaryActions={[
             { icon: "bell", label: "Secondary Action 1", onClick: () => toast("Secondary Action 1 clicked!") },
-            { icon: "bell", label: "Secondary Action 2", onClick: () => toast("Secondary Action 2 clicked!") },
+            { icon: "bell", label: "Secondary Action 2", color: "red", onClick: () => toast("Secondary Action 2 clicked!") },
             { icon: [{ name: "file" }, { name: "pen-to-square" }], label: 'Review "draft" [v2]', onClick: () => toast("Reviewed draft!") },
           ]}
         />

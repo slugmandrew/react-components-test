@@ -1,9 +1,10 @@
 import { FC } from "react"
-import { Box, Group, Menu, Text, Tooltip } from "@mantine/core"
+import { Group, Menu, Text } from "@mantine/core"
 import { ActionIcon } from "../ActionIcon/ActionIcon"
 import { IconGraphic } from "../Icon/IconGraphic"
 import { FormpipeMenuItem } from "../../../global/types"
 import { useIsMobile } from "../../hooks/useIsMobile"
+import clsx from "clsx"
 import classes from "./SecondaryActions.module.css"
 
 type SecondaryActionsProps = {
@@ -22,7 +23,8 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
   if (!items.length) return null
   return (
     <Group
-      className={className}
+      className={clsx(classes.actions, className)}
+      role={"group"}
       gap={"sm"}
       wrap={"nowrap"}
       aria-label={"Card actions"}
@@ -44,17 +46,17 @@ export const SecondaryActions: FC<SecondaryActionsProps> = ({ items, className }
         </Menu>
       ) : (
         items.map(({ color = "petroleum", icon, label, onClick }, index) => (
-          <Tooltip key={index} label={label}>
-            <Box
-              data-testid={`CardAction-${label}`}
-              onClick={onClick}
-              style={{
-                "--action-hover-color": `var(--mantine-color-${color}-filled)`,
-              }}
-              className={classes.secondaryActionIcon}>
-              <IconGraphic icon={icon} size={"md"} />
-            </Box>
-          </Tooltip>
+          <ActionIcon
+            key={index}
+            data-testid={`CardAction-${label}`}
+            icon={icon}
+            aria-label={label}
+            tooltip={label}
+            size={"md"}
+            variant={"transparent"}
+            hoverColor={color}
+            onClick={onClick}
+          />
         ))
       )}
     </Group>

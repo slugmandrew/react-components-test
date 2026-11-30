@@ -1,4 +1,4 @@
-import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test"
+import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 import { ListItem, ListItemProps } from "./ListItem"
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { iconControl } from "../../../storybook/mixins"
@@ -237,10 +237,9 @@ export const KeyboardActions: Story = {
       await userEvent.keyboard("{Enter}")
       await userEvent.click(await within(canvasElement.ownerDocument.body).findByRole("menuitem", { name: "Edit" }))
     } else {
-      // Desktop actions currently support pointer activation; keyboard support is tracked separately.
-      // Synthetic hover does not activate CSS :hover. Check callback isolation
-      // here; the consumer-helper Playwright tests exercise actual pointer clicks.
-      fireEvent.click(canvas.getByTestId("CardAction-Edit"))
+      await userEvent.tab()
+      await expect(canvas.getByRole("button", { name: "Edit" })).toHaveFocus()
+      await userEvent.keyboard(" ")
     }
     await expect(args.secondaryActions?.[0].onClick).toHaveBeenCalledOnce()
     await expect(args.onClick).toHaveBeenCalledOnce()

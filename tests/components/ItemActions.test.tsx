@@ -48,7 +48,7 @@ describe.each(surfaces)("$name secondary actions", ({ render }) => {
       fireEvent.click(screen.getByRole("button", { name: "Secondary Actions" }))
       fireEvent.click(await screen.findByRole("menuitem", { name: "Archive" }))
     } else {
-      fireEvent.click(screen.getByTestId("CardAction-Archive"))
+      fireEvent.click(screen.getByRole("button", { name: "Archive" }))
     }
     expect(archive).toHaveBeenCalledOnce()
     expect(onClick).not.toHaveBeenCalled()
@@ -60,7 +60,7 @@ describe.each(surfaces)("$name secondary actions", ({ render }) => {
     const archive = vi.fn()
     renderWithMantine(render({ secondaryActions: [{ label: "Archive", icon: "file", onClick: archive }] }))
     expect(screen.queryByRole("button", { name: "Record" })).not.toBeInTheDocument()
-    fireEvent.click(screen.getByTestId("CardAction-Archive"))
+    fireEvent.click(screen.getByRole("button", { name: "Archive" }))
     expect(archive).toHaveBeenCalledOnce()
   })
 })

@@ -62,13 +62,11 @@
 @media (hover: hover) and (pointer: fine) {
   .secondaryActions:not([data-mobile]) {
     opacity: 0.5;
-    pointer-events: none;
     transition: opacity 125ms ease;
   }
 
   .root:hover .secondaryActions,
   .root:focus-within .secondaryActions {
     opacity: 1;
-    pointer-events: auto;
   }
 }

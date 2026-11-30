@@ -1,6 +1,17 @@
 import { expect, test } from "playwright/fixtures/CustomTest"
 import { ActionCardObj } from "testing/ActionCardObj"
 
+test("a transparent secondary action uses its theme colour only on hover", async ({ actionCardPage, page }) => {
+  const action = actionCardPage.ActionCardTwo.Actions.getByRole("button", { name: "Secondary Action 2" })
+  const icon = action.locator("svg")
+  await page.mouse.move(0, 0)
+  await action.evaluate((button) => button.style.setProperty("--mantine-color-red-filled", "rgb(176, 20, 48)"))
+  await expect(icon).not.toHaveCSS("color", "rgb(176, 20, 48)")
+  await action.hover()
+  await expect(icon).toHaveCSS("color", "rgb(176, 20, 48)")
+  await expect(action).toHaveCSS("background-color", "rgba(0, 0, 0, 0)")
+})
+
 for (const density of ["regular", "compact"] as const) {
   for (const layout of ["desktop", "mobile"] as const) {
     test.describe(`ActionCardObj ${density} on ${layout}`, () => {

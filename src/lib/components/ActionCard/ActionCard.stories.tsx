@@ -384,9 +384,9 @@ export const SecondaryActions: Story = {
       edit.focus()
       await userEvent.keyboard("{Enter}")
     } else {
-      // Desktop actions currently support pointer activation; keyboard support is a separate production issue.
-      await userEvent.hover(primary)
-      await userEvent.click(within(actions).getByTestId("CardAction-Create search"))
+      await userEvent.tab()
+      await expect(within(actions).getByRole("button", { name: "Create search" })).toHaveFocus()
+      await userEvent.keyboard("{Enter}")
     }
     const firstAction = args.secondaryActions?.[0]
     if (!firstAction) throw new Error("This story requires a secondary action")
