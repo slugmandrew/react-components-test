@@ -1,10 +1,11 @@
 import { FC } from "react"
-import { FormpipeIcon } from "../../../global/types"
+import { FormpipeIcon, FormpipeIconSize, FormpipeSize } from "../../../global/types"
 import { Icon, IconProps } from "./Icon"
 import { IconStack } from "../IconStack/IconStack"
 
 type IconGraphicProps = {
   icon: FormpipeIcon | IconProps[]
+  size?: FormpipeIconSize
 }
 
 /**
@@ -12,13 +13,13 @@ type IconGraphicProps = {
  *
  * @param icon - Icon name or ordered layers rendered from back to front.
  */
-export const IconGraphic: FC<IconGraphicProps> = ({ icon }) => {
-  if (!Array.isArray(icon)) return <Icon name={icon} />
+export const IconGraphic: FC<IconGraphicProps> = ({ icon, size }) => {
+  if (!Array.isArray(icon)) return <Icon name={icon} size={size} />
 
   return (
     <IconStack>
       {icon.map((layer, index) => (
-        <Icon key={index} {...layer} />
+        <Icon size={size} key={index} {...layer} />
       ))}
     </IconStack>
   )

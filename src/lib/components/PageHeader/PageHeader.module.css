@@ -13,7 +13,7 @@
     border-color 250ms ease;
 
   &[data-with-description]:not([data-compact]) {
-    padding-bottom: var(--mantine-spacing-md);
+    padding-bottom: var(--mantine-spacing-sm);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -118,6 +118,7 @@
 }
 
 .description {
+  line-height: 2;
   flex: 0 0 auto;
   padding-inline: var(--mantine-spacing-lg);
   /* Cancel a parent Stack's gap: the header already supplies this spacing. */

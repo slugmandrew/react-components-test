@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { BaseActionCard } from "./BaseActionCard"
-import { fn, within } from "storybook/test"
+import { expect, fn, userEvent, within } from "storybook/test"
 import { Title, Tooltip } from "@mantine/core"
 
 const meta = {
@@ -14,23 +14,9 @@ const meta = {
         category: "Primary Action",
       },
     },
-    featured: {
-      control: "boolean",
-      description: "Whether the card is a call to action",
-      table: {
-        category: "Toggles",
-      },
-    },
     disabled: {
       control: "boolean",
       description: "Whether the card is disabled",
-      table: {
-        category: "Toggles",
-      },
-    },
-    modified: {
-      control: "boolean",
-      description: "Whether the card represents a thing in a modified state",
       table: {
         category: "Toggles",
       },
@@ -48,7 +34,10 @@ export const TwoTextSections: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -59,7 +48,10 @@ export const MultipleLines: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -70,7 +62,10 @@ export const LargeTopText: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -81,7 +76,10 @@ export const LargeBottomText: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
@@ -93,23 +91,10 @@ export const LargeTopAndBottomText: Story = {
     onClick: fn(),
   },
   play: async ({ canvasElement, args }) => {
-    const canvas = within(canvasElement)
-  },
-}
-
-// A card that is featured will have a purple background and white text
-export const FeaturedCard: Story = {
-  args: {
-    ...TwoTextSections.args,
-    featured: true,
-  },
-}
-
-// a card that is modified will have a purple glow around it
-export const ModifiedCard: Story = {
-  args: {
-    ...TwoTextSections.args,
-    modified: true,
+    const card = within(canvasElement).getByRole("button")
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 

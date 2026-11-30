@@ -1,0 +1,15 @@
+.cardFlexWrapper {
+  display: flex;
+  flex-direction: row;
+  gap: var(--mantine-spacing-lg);
+}
+
+:global([data-density="regular"][data-type="item"]) .cardFlexWrapper {
+  flex-direction: column;
+  gap: var(--mantine-spacing-xs);
+}
+
+:global([data-density="compact"][data-type="card"]) .cardFlexWrapper {
+  flex-direction: column;
+  gap: var(--mantine-spacing-sm);
+}

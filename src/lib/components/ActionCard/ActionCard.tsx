@@ -1,57 +1,93 @@
-import React, { FC, useId } from "react"
-import { Group, Text, Tooltip, Title } from "@mantine/core"
+import { FC, ReactNode, useId } from "react"
+import { Box, Group, Indicator, Stack, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
 import classes from "./ActionCard.module.css"
-import { FormpipeIcon } from "../../../global/types"
+import { ActionItemProps, FormpipeIcon } from "../../../global/types"
 import { Icon } from "../Icon/Icon"
-import { CommonCardProps } from "../BaseCard/BaseCard"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
 
-export type ActionCardProps = CommonCardProps & {
-  text: string
-  icon?: FormpipeIcon
-  tooltip?: string
-  secondaryText?: string
+export type ActionCardProps = ActionItemProps & {
+  summary?: ReactNode
+  details?: ReactNode
+  isDeactivated?: boolean
+  subtext?: string
+  cornerIcon?: FormpipeIcon
 }
 
 /**
  * ActionCard component with a primary action and list of secondary actions.
  * The primary action is called by clicking the card itself, which can also have an icon that appears in the top right.
  * Secondary actions share the bottom row with the secondary text; mobile uses a menu.
- * The card incorporates all the features of BaseCard, including featured, disabled, and modified states.
+ * @param modified - Shows the unsaved-changes dot beside the title.
  *
  * @param text - Primary heading and accessible card label.
  * @param icon - Optional decorative icon displayed at the top right.
  * @param tooltip - Tooltip for the decorative icon; only applies when icon is provided.
- * @param secondaryText - Optional supporting text shown beside the secondary actions.
+ * @param subtext - Optional supporting text shown beside the secondary actions in regular density.
+ * @param density - Regular by default. Compact hides supporting text and reduces card height and padding; actions remain available.
  */
-export const ActionCard: FC<ActionCardProps> = ({ text, icon, tooltip, secondaryText, ...rest }) => {
+export const ActionCard: FC<ActionCardProps> = ({
+  itemText,
+  subtext,
+  icon,
+  cornerIcon,
+  accentColor,
+  tooltip,
+  summary,
+  details,
+  modified,
+  "aria-describedby": describedBy,
+  density = "regular",
+  isDeactivated = false,
+  ...rest
+}) => {
   const autoId = useId()
-  // Assign unique ids for the label and value for accessibility
-  const labelId = `action-label-${kebabCase(text)}-${autoId}`
+  const modifiedId = `modified-${autoId}`
+  const labelId = `action-label-${kebabCase(itemText)}-${autoId}`
 
   return (
     <BaseActionCard
-      data-testid={`ActionCard-${text}`}
+      accentColor={accentColor}
+      data-modified={modified || undefined}
+      aria-describedby={modified ? [describedBy, modifiedId].filter(Boolean).join(" ") : describedBy}
+      density={density}
+      data-testid={`ActionCard-${itemText}`}
       aria-labelledby={labelId}
       {...rest}
       topSection={
         <Group justify={"space-between"} align={"flex-start"} wrap={"nowrap"}>
-          <Title order={3} component={"span"} className={classes.title} id={labelId}>
-            {text}
-          </Title>
-          {icon && (
-            <Tooltip label={tooltip} disabled={!tooltip}>
-              <Icon name={icon} />
-            </Tooltip>
-          )}
+          <Group justify={"space-between"} align={"center"} wrap={"nowrap"}>
+            {typeof icon === "string" ? (
+              <Box className={classes.iconWrapper} mod={{ density }}>
+                <Icon name={icon} size={density === "regular" ? "lg" : "md"} />
+              </Box>
+            ) : (
+              icon
+            )}
+            {modified && (
+              <Indicator size={8} color={"green"} position={"middle-center"}>
+                <span hidden id={modifiedId}>
+                  Unsaved changes
+                </span>
+              </Indicator>
+            )}
+            <Stack gap={0}>
+              <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }} data-card-title={""}>
+                {itemText}
+              </Title>
+              {subtext && (
+                <Text fz={"sm"} c={"dimmed"} lineClamp={1}>
+                  {subtext}
+                </Text>
+              )}
+            </Stack>
+          </Group>
+          <Tooltip label={tooltip} disabled={!tooltip}>
+            <Icon name={isDeactivated ? "ban" : cornerIcon ? cornerIcon : "arrow-right"} size={"md"} />
+          </Tooltip>
         </Group>
       }
-      bottomSection={
-        <Group justify={"space-between"} data-testid={`ActionCard-${text}-Secondary-Section`} wrap={"nowrap"}>
-          <Text className={classes.secondaryText}>{secondaryText}</Text>
-        </Group>
-      }
+      bottomSection={density === "regular" ? details : summary}
     />
   )
 }

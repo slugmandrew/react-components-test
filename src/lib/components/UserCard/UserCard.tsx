@@ -1,17 +1,19 @@
-import { FC, useId } from "react"
+import { FC } from "react"
 import { Avatar, Badge, Box, Group, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
-import classes from "./UserCard.module.css"
-import { BaseCard, BaseCardProps } from "../BaseCard/BaseCard"
-import { Icon } from "../Icon/Icon"
-import { kebabCase } from "../../../utils/strings"
+import { BaseItemProps } from "../BaseItem/BaseItem"
+import { FormpipeMenuItem } from "../../../global/types"
+import { ActionCard, CollectionDensity, Icon, ItemStatGroup, ListItem } from "../../main"
 
-export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
+export type UserCardProps = Omit<BaseItemProps, "type" | "children" | "actions"> & {
   username: string
   fullName?: string
   isAdmin?: boolean
   groups?: string[]
   avatarUrl?: string
   isDeactivated?: boolean
+  secondaryActions?: FormpipeMenuItem[]
+  density?: CollectionDensity
+  type?: "card" | "item"
 }
 
 /**
@@ -22,57 +24,107 @@ export type UserCardProps = Omit<BaseCardProps, "featured" | "children"> & {
  * @param fullName - Optional display name, also used to derive avatar initials.
  * @param isAdmin - Show an administrator icon instead of the user icon. Defaults to false.
  * @param groups - Group labels displayed on one row; labels that do not fit collapse into an x more summary. Defaults to an empty array.
+ * @param onClick
  * @param avatarUrl - Optional avatar image URL; otherwise initials are derived from fullName or username.
  * @param isDeactivated Optional. Defaults to false. Deactivated users show a ban icon and tooltip while card interactions remain available.
+ * @param secondaryActions
+ * @param rest
  */
-export const UserCard: FC<UserCardProps> = ({ username, fullName, isAdmin, groups = [], onClick, avatarUrl, isDeactivated = false, ...rest }) => {
+export const UserCard: FC<UserCardProps> = ({
+  username,
+  fullName,
+  isAdmin,
+  groups = [],
+  onClick,
+  avatarUrl,
+  isDeactivated = false,
+  density = "compact",
+  type = "card",
+  ...rest
+}) => {
   const tooltip = isDeactivated ? "User is deactivated" : undefined
   const name = fullName ?? username
-  const autoId = useId()
-  // Assign unique ids for the label and value for accessibility
-  const labelId = `user-label-${kebabCase(name)}-${autoId}`
+
+  const avatar = (
+    <Avatar
+      src={avatarUrl}
+      key={name}
+      name={name}
+      size={type === "card" ? 60 : density === "compact" ? 32 : 48}
+      color={"initials"}
+      allowedInitialsColors={["petroleum", "blue", "brown"]}
+    />
+  )
+
+  const groupSummary = (
+    <ItemStatGroup icon={"users"}>
+      {groups.length ? (
+        <OverflowList
+          data={groups}
+          maxRows={1}
+          w={"100%"}
+          miw={0}
+          renderItem={(group) => <Badge key={group}>{group}</Badge>}
+          renderOverflow={(hiddenGroups) => (
+            <Box display="flex">
+              <Tooltip label={`${hiddenGroups.join(", ")}.`} position="top" withArrow multiline maw="18rem">
+                <Badge>{hiddenGroups.length} more</Badge>
+              </Tooltip>
+            </Box>
+          )}
+        />
+      ) : (
+        <Text size={"sm"} c={"dimmed"}>
+          No groups
+        </Text>
+      )}
+    </ItemStatGroup>
+  )
+
+  const userTypeIcon = isAdmin ? "crown" : "user"
+
+  const itemProps = {
+    density,
+    itemText: username,
+    icon: avatar,
+    isDeactivated,
+    tooltip,
+    onClick,
+    summary: (
+      <Group gap={"lg"} wrap={"nowrap"} w={"100%"} miw={0}>
+        {/* A bit of a hack, but we only want the name to show for User list items */}
+        {type === "item" ? (
+          <Group w={170} wrap={"nowrap"} gap={"sm"}>
+            <Box display="flex" style={{ flexShrink: 0 }}>
+              <Icon name={userTypeIcon} />
+            </Box>
+            <Text c={fullName ? "inherit" : "dimmed"} size={"sm"} style={{ lineClamp: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              {fullName ?? "Name not set"}
+            </Text>
+          </Group>
+        ) : null}
+        {groupSummary}
+      </Group>
+    ),
+    "aria-label": username,
+    "data-testid": `UserCard-${username}`,
+    // Preserve text-based test-helper lookup when names or groups are omitted by the layout.
+    "data-user-search-text": [username, fullName ?? "", ...groups].join(" "),
+    ...rest,
+    modified: false,
+  }
+
+  if (type === "item") return <ListItem {...itemProps} />
   return (
-    <BaseCard key={username} onClick={onClick} classes={classes} aria-labelledby={labelId} {...rest} data-testid={`UserCard-${username}`}>
-      <Stack h={"100%"} justify={"space-between"}>
-        <Stack align={"stretch"} gap={"sm"}>
-          <Group justify={"flex-end"}>
-            <Tooltip label={tooltip} disabled={!tooltip}>
-              <Icon name={isDeactivated ? "ban" : isAdmin ? "crown" : "user"} aria-label={tooltip} aria-hidden={tooltip ? false : undefined} />
-            </Tooltip>
-          </Group>
-          <Group align={"flex-start"} justify={"center"}>
-            <Avatar src={avatarUrl} key={name} name={name} size={100} color={"initials"} allowedInitialsColors={["petroleum", "blue", "brown"]} />
-          </Group>
-          <Stack gap={"xs"} mah={80}>
-            <Stack align={"center"} gap={"sm"}>
-              <Text fz={"lg"} fw={"bold"} className={classes.truncate} id={labelId}>
-                {username}
-              </Text>
-              <Text fz={"sm"} className={classes.truncate} mih={30}>
-                {fullName}
-              </Text>
-              <OverflowList
-                data={groups}
-                maxRows={1}
-                gap="xs"
-                className={classes.groups}
-                renderItem={(group) => (
-                  <Badge color="petroleum" key={group}>
-                    {group}
-                  </Badge>
-                )}
-                renderOverflow={(hiddenGroups) => (
-                  <Box display="flex">
-                    <Tooltip label={`${hiddenGroups.join(", ")}.`} position="top" withArrow multiline maw="18rem">
-                      <Badge color="petroleum">{hiddenGroups.length} more</Badge>
-                    </Tooltip>
-                  </Box>
-                )}
-              />
-            </Stack>
-          </Stack>
+    <ActionCard
+      {...itemProps}
+      subtext={fullName}
+      cornerIcon={isDeactivated ? "ban" : userTypeIcon}
+      details={
+        <Stack py={"md"} gap={"md"} justify={"flex-start"}>
+          {groupSummary}
         </Stack>
-      </Stack>
-    </BaseCard>
+      }
+    />
   )
 }

@@ -1,6 +1,7 @@
 import { FC, ReactNode } from "react"
 import {
   ActionIcon,
+  Badge,
   Checkbox,
   ColorSchemeScript,
   CSSVariablesResolver,
@@ -73,9 +74,9 @@ const colors: Record<string, MantineColorsTuple> = {
   // Brand anchors are rounded to three decimals; exact hex values remain in brandColors.
   petroleum: [
     "oklch(0.97 0.014 191.489)",
-    "oklch(0.9 0.033 191.489)",
-    "oklch(0.83 0.055 191.489)",
-    "oklch(0.76 0.075 191.489)",
+    "oklch(0.94 0.023 191.489)",
+    "oklch(0.88 0.040 191.489)",
+    "oklch(0.79 0.065 191.489)",
     "oklch(0.69 0.094 191.489)",
     "oklch(0.621 0.104 191.489)", // 5. Light Petroleum (#149A96)
     "oklch(0.528 0.09 194.769)", // 6. Petroleum (#007B7B)
@@ -133,7 +134,7 @@ const colors: Record<string, MantineColorsTuple> = {
     "oklch(0.299 0.049 87.736)", // Dark Olive (#382C0D)
   ],
   // orange: ["#fff2e4", "#ffe4cf", "#fcc79e", "#faa869", "#f98e3e", "#f87d22", "#f87412", "#dd6306", "#c55600", "#ac4800"],
-  // red: ["#ffe8ee", "#ffd1d9", "#fba1b1", "#f66d86", "#f24261", "#f0274a", "#f0163e", "#d60530", "#c00029", "#a80021"],
+  red: ["#ffe8ee", "#ffd1d9", "#fba1b1", "#f66d86", "#f24261", "#f0274a", "#f0163e", "#d60530", "#c00029", "#a80021"],
   // pink: ["#ffe9f7", "#ffd3e6", "#f7a4c8", "#f173a9", "#eb498f", "#e92f7f", "#e82077", "#cf1165", "#ba075a", "#a3004d"],
   // Beige to dark brown: a muted, warm OKLCH scale.
   // Brand anchors are rounded to three decimals; exact hex values remain in brandColors.
@@ -172,7 +173,7 @@ const formpipeTheme: MantineThemeOverride = {
     xl: "4rem",
     xxl: "8rem",
   },
-  defaultRadius: "sm", // 4px
+  defaultRadius: "md", // 6px
   white: "#fff",
   black: "#222",
   cursorType: "pointer",
@@ -199,6 +200,11 @@ const formpipeTheme: MantineThemeOverride = {
     ActionIcon: ActionIcon.extend({
       classNames: actionIconClasses,
     }),
+    Badge: Badge.extend({
+      defaultProps: {
+        variant: "light",
+      },
+    }),
     Tooltip: {
       defaultProps: {
         radius: "sm",
@@ -208,8 +214,9 @@ const formpipeTheme: MantineThemeOverride = {
     },
     Card: {
       defaultProps: {
-        shadow: "xs",
-        radius: "sm",
+        shadow: "none",
+        radius: "lg",
+        bd: "1px solid var(--border-color)",
       },
     },
     Checkbox: Checkbox.extend({
@@ -335,8 +342,8 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--mantine-color-petroleum-light-color": theme.colors.petroleum[8],
     "--mantine-color-petroleum-outline": theme.colors.petroleum[8],
     "--mantine-color-petroleum-filled-hover": theme.colors.petroleum[8],
-    "--mantine-color-error": theme.colors.red[9],
-    "--mantine-color-success": theme.colors.green[8],
+    "--mantine-color-error": theme.colors.red[7],
+    "--mantine-color-success": theme.colors.green[6],
     "--input-asterisk-color": theme.colors.petroleum[4],
     // Custom Styles
     "--surface-color": theme.colors.petroleum[6],
@@ -344,14 +351,13 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--accent-color": theme.colors.petroleum[6],
     "--muted-color": theme.colors.gray[2],
     "--muted-color-hover": theme.colors.gray[3],
-    "--hover-bg": theme.colors.gray[1],
-    "--modified-bg": theme.colors.gray[3],
+    "--hover-bg": theme.colors.petroleum[0],
+    "--card-hover-bg": theme.colors.gray[0],
+    "--modified-bg": theme.colors.gray[0],
     "--active-bg": theme.colors.petroleum[0],
-    "--disabled-color": theme.colors.gray[5],
+    "--disabled-color": theme.colors.gray[7],
     "--disabled-bg-color": theme.colors.gray[1],
     "--outline-color": theme.colors.petroleum[6],
-    "--error-color": theme.colors.red[9],
-    "--success-color": theme.colors.green[8],
     "--border-color": theme.colors.gray[3],
     "--description-color": theme.colors.gray[7],
   },
@@ -381,8 +387,8 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--mantine-color-petroleum-light-color": theme.colors.petroleum[2],
     "--mantine-color-petroleum-outline": theme.colors.petroleum[2],
     "--mantine-color-petroleum-filled-hover": theme.colors.petroleum[8],
-    "--mantine-color-error": theme.colors.red[6],
     "--mantine-color-success": theme.colors.green[4],
+    "--mantine-color-error": theme.colors.red[9],
     "--input-asterisk-color": theme.colors.petroleum[6],
     // Custom Styles
     "--surface-color": theme.colors.petroleum[6],
@@ -391,13 +397,12 @@ const resolver: CSSVariablesResolver = (theme) => ({
     "--muted-color": theme.colors.dark[6],
     "--muted-color-hover": theme.colors.dark[5],
     "--hover-bg": theme.colors.dark[6],
-    "--modified-bg": theme.colors.dark[3],
+    "--card-hover-bg": theme.colors.dark[5],
+    "--modified-bg": theme.colors.dark[5],
     "--active-bg": theme.colors.petroleum[9],
     "--disabled-color": theme.colors.gray[6],
     "--disabled-bg-color": theme.colors.dark[6],
     "--outline-color": theme.colors.petroleum[4],
-    "--error-color": theme.colors.red[6],
-    "--success-color": theme.colors.green[4],
     "--border-color": theme.colors.dark[4],
     "--description-color": theme.colors.gray[6],
   },

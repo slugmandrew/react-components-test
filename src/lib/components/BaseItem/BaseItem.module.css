@@ -1,0 +1,71 @@
+.root {
+  composes: animate from "../../../global/animation.module.css";
+
+  text-align: start;
+  width: 100%;
+  height: auto;
+
+  padding: 0;
+  gap: var(--mantine-spacing-xs);
+
+  &[data-clickable="true"] {
+    cursor: pointer;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--card-hover-bg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &[data-type="card"] {
+    box-shadow: none;
+    border-radius: var(--mantine-radius-lg);
+  }
+
+  &[data-type="item"] {
+    border-radius: 0;
+    box-shadow: none;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  &[data-active] {
+    background: var(--active-bg);
+  }
+
+  &[data-disabled] {
+    cursor: not-allowed;
+    background-color: var(--disabled-bg-color);
+    color: var(--disabled-color);
+  }
+}
+
+/* The primary button shares the surface grid with its sibling controls. Its content
+   remains directly under the pointer, including tooltips and inspectable icons. */
+.primaryContent {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template: subgrid / subgrid;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: inherit;
+}
+
+button.root:focus-visible,
+.primaryContent:focus-visible {
+  outline: 2px solid var(--mantine-color-text);
+  outline-offset: -2px;
+}

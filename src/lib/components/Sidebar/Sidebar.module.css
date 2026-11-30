@@ -5,9 +5,9 @@
   --sidebar-text: light-dark(var(--mantine-color-gray-8), var(--mantine-color-gray-2));
   --sidebar-muted: light-dark(var(--mantine-color-gray-6), var(--mantine-color-dark-2));
   --sidebar-border: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
-  --sidebar-hover: light-dark(var(--mantine-color-gray-2), var(--mantine-color-dark-5));
-  --sidebar-active-bg: var(--active-bg);
-  --sidebar-active-text: var(--accent-text-color);
+  --sidebar-active-bg: light-dark(var(--mantine-color-brown-0), var(--mantine-color-dark-5));
+  --sidebar-hover: light-dark(var(--mantine-color-blue-0), var(--mantine-color-blue-9));
+  --sidebar-active-text: light-dark(var(--mantine-color-blue-9), var(--mantine-color-blue-0));
 
   /* AppLayout reserves a 70px collapsed rail, including its 1px border. */
   --sidebar-rail-width: 69px;
@@ -173,6 +173,10 @@
 
 /* Match PageHeader's standard Menu.Item styling, adding only route selection. */
 .menuItem {
+  &:hover {
+    background-color: var(--sidebar-hover);
+  }
+
   &[data-active],
   &[data-active]:hover,
   &[data-active]:focus {

@@ -8,8 +8,8 @@ export default class UserCardPageObj extends BasePageObj {
   readonly UserCardThree: UserCardObj
   readonly UserCardFour: UserCardObj
 
-  constructor(page: Page) {
-    super(page, "UserCard Showcase", "playwright-showcase/user-card")
+  constructor(page: Page, density: "regular" | "compact" = "compact", type: "card" | "item" = "card") {
+    super(page, "UserCard Showcase", `playwright-showcase/user-card?density=${density}&type=${type}`)
     this.UserCardOne = UserCardObj.getByUsername(this.page, "user-one")
     this.UserCardTwo = UserCardObj.getByUsername(this.page, "user-two")
     this.UserCardThree = UserCardObj.getByUsername(this.page, "user-three")

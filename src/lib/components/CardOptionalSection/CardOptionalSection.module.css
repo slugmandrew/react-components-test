@@ -1,0 +1,7 @@
+.cardOptionalSection {
+  display: none;
+}
+
+:global([data-density="regular"][data-type="item"]) .cardOptionalSection {
+  display: block;
+}

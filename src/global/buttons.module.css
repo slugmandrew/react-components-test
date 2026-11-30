@@ -18,19 +18,19 @@
 
 .outline {
   &[data-variant="outline"] {
-    border: none;
+    border: 1px solid var(--outline-color);
     color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
-    background-color: var(--muted-color);
+    /*background-color: var(--muted-color);*/
 
     &:hover {
-      background-color: var(--muted-color-hover);
+      /*background-color: var(--muted-color-hover);*/
       color: light-dark(var(--mantine-color-black), var(--mantine-color-white));
     }
 
     &[disabled] {
       background-color: var(--disabled-bg-color);
       color: var(--disabled-color);
-      border: none;
+      border-color: var(--border-color);
     }
   }
 }

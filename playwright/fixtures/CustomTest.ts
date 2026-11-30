@@ -23,6 +23,8 @@ import ToggleButtonsPageObj from "../pagemodels/ToggleButtonsPageObj"
 import QuickNavigationPageObj from "../pagemodels/QuickNavigationPageObj"
 
 type Fixtures = {
+  cardDensity: "regular" | "compact"
+  userCardType: "card" | "item"
   /* Page Objects */
   actionCardPage: ActionCardPageObj
   userCardPage: UserCardPageObj
@@ -52,16 +54,18 @@ type Fixtures = {
  * Import test and expect from this file instead of @playwright/test most of the time.
  */
 export const test = base.extend<Fixtures>({
+  cardDensity: ["regular", { option: true }],
+  userCardType: ["card", { option: true }],
   /**
    *  Page Objects
    */
-  actionCardPage: async ({ page }, use) => {
-    const actionCardPageObj = new ActionCardPageObj(page)
+  actionCardPage: async ({ page, cardDensity }, use) => {
+    const actionCardPageObj = new ActionCardPageObj(page, cardDensity)
     await actionCardPageObj.goto()
     await use(actionCardPageObj)
   },
-  userCardPage: async ({ page }, use) => {
-    const userCardPageObj = new UserCardPageObj(page)
+  userCardPage: async ({ page, cardDensity, userCardType }, use) => {
+    const userCardPageObj = new UserCardPageObj(page, cardDensity, userCardType)
     await userCardPageObj.goto()
     await use(userCardPageObj)
   },

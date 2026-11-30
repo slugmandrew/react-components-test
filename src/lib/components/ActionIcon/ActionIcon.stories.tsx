@@ -2,7 +2,7 @@ import { Group } from "@mantine/core"
 import { expect, fn, userEvent, within } from "storybook/test"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionIcon } from "./ActionIcon"
-import { iconControl, sizeControl, variantControl } from "../../../storybook/mixins"
+import { iconControl, sizeControl } from "../../../storybook/mixins"
 
 const meta = {
   title: "Lasernet/ActionIcon",
@@ -20,7 +20,14 @@ const meta = {
     },
     icon: iconControl,
     size: sizeControl,
-    variant: variantControl,
+    variant: {
+      control: "inline-radio",
+      options: ["filled", "outline", "subtle", "transparent"],
+      table: {
+        type: { summary: 'FormpipeVariant | "transparent"' },
+        category: "Visual",
+      },
+    },
   },
 } satisfies Meta<typeof ActionIcon>
 
@@ -30,6 +37,15 @@ type Story = StoryObj<typeof ActionIcon>
 export const Default: Story = {
   args: {
     icon: "lock-keyhole",
+  },
+}
+
+export const Transparent: Story = {
+  args: {
+    icon: "trash-can",
+    "aria-label": "Delete",
+    variant: "transparent",
+    hoverColor: "red",
   },
 }
 

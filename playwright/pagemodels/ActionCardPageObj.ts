@@ -8,8 +8,8 @@ export default class ActionCardPageObj extends BasePageObj {
   readonly ActionCardThree: ActionCardObj
   readonly ActionCardFour: ActionCardObj
 
-  constructor(page: Page) {
-    super(page, "ActionCard Showcase", "playwright-showcase/action-card")
+  constructor(page: Page, density: "regular" | "compact" = "regular") {
+    super(page, "ActionCard Showcase", `playwright-showcase/action-card?density=${density}`)
     this.ActionCardOne = ActionCardObj.getByText(this.page, "Action Card 1")
     this.ActionCardTwo = ActionCardObj.getByText(this.page, "Action Card 2")
     this.ActionCardThree = ActionCardObj.getByText(this.page, "Action Card 3")

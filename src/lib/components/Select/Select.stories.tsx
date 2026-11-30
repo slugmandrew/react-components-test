@@ -13,7 +13,7 @@ const groupedData = [
   { group: "Group 2", items: ["Option 4", "Option 5", "Option 6"] },
 ]
 
-const meta = {
+const meta: Meta<typeof Select<string>> = {
   title: "Mantine/Select",
   component: Select,
   parameters: {
@@ -32,7 +32,7 @@ const meta = {
       </Stack>
     ),
   ],
-} satisfies Meta<typeof Select<string>>
+}
 
 export default meta
 type Story = StoryObj<typeof Select<string>>

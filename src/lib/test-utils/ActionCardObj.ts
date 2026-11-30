@@ -2,19 +2,22 @@ import { expect, Locator, Page } from "@playwright/test"
 import { BaseCardObj } from "./BaseCardObj"
 
 export class ActionCardObj extends BaseCardObj {
+  /** The primary title, regardless of its HTML heading level or element. */
   readonly Header: Locator
 
   constructor(page: Page, root: Locator) {
     super(page, root, "ActionCard")
-    this.Header = this.root.getByRole("heading")
+    this.Header = this.root.locator("[data-card-title]")
   }
 
   expectPrimaryText = async (text: string) => {
-    await expect(this.root.getByText(text, { exact: true }), `${this.name} should have primary text ${text}`).toBeVisible()
+    await expect(this.Header, `${this.name} primary text should be visible`).toBeVisible()
+    await expect(this.Header, `${this.name} should have primary text ${text}`).toHaveText(text)
   }
 
+  /** Checks details in regular cards or the summary in compact cards. */
   expectSecondaryText = async (text: string) => {
-    await expect(this.root.getByTestId(/ActionCard-(.+)-Secondary-Section/), `${this.name} should have secondary text ${text}`).toContainText(text)
+    await expect(this.root.locator("[data-card-secondary-section]"), `${this.name} should have secondary text ${text}`).toContainText(text)
   }
 
   /**

@@ -1,10 +1,15 @@
 import { forwardRef, ReactNode } from "react"
 import classes from "./BaseActionCard.module.css"
-import { CommonCardProps, BaseCard } from "../BaseCard/BaseCard"
+import { BaseItem } from "components/BaseItem/BaseItem"
+import { CommonCardProps, FormpipeColor } from "../../../global/types"
+import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
+import { CollectionDensity } from "../../utils/collection"
 
 export type BaseActionCardProps = CommonCardProps & {
   topSection: ReactNode
   bottomSection?: ReactNode
+  density?: CollectionDensity
+  accentColor?: FormpipeColor
 }
 
 /**
@@ -15,6 +20,7 @@ export type BaseActionCardProps = CommonCardProps & {
  *
  * @param topSection - Main card content, typically a heading and decorative icon.
  * @param bottomSection - Optional supporting content in the footer beside secondary actions.
+ * @param density - Regular by default. Compact reduces minimum height and padding while allowing content and actions to fit.
  *
  * @example
  * <BaseActionCard
@@ -28,10 +34,16 @@ export type BaseActionCardProps = CommonCardProps & {
  * @see StatCard
  * @see CardGrid
  */
-export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(({ topSection, bottomSection, ...rest }, ref) => {
-  return (
-    <BaseCard ref={ref} classes={classes} bottomSection={bottomSection} {...rest}>
-      <div className={classes.topSection}>{topSection}</div>
-    </BaseCard>
-  )
-})
+export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(
+  ({ topSection, bottomSection, secondaryActions, density = "regular", ...rest }, ref) => {
+    const actions = secondaryActions?.length ? <SecondaryActions className={classes.secondaryActions} items={secondaryActions} /> : undefined
+    return (
+      <BaseItem type={"card"} ref={ref} classes={classes} data-density={density} actions={actions} {...rest}>
+        <div className={classes.topSection}>{topSection}</div>
+        <div className={classes.bottomSection} data-card-secondary-section={""}>
+          {bottomSection}
+        </div>
+      </BaseItem>
+    )
+  },
+)

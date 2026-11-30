@@ -41,8 +41,14 @@ type Story = StoryObj<typeof ToggleButtons>
  */
 export const Default: Story = {}
 
-export const Disabled: Story = {
+export const ExtraSmall: Story = {
   args: {
-    disabled: true,
+    size: "xs",
+  },
+}
+
+export const ExtraLarge: Story = {
+  args: {
+    size: "xl",
   },
 }

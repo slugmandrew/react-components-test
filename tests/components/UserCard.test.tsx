@@ -19,6 +19,15 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe("UserCard", () => {
+  it.each(["card", "item"] as const)("keeps card presentation props off the %s DOM element", (type) => {
+    renderWithMantine(<UserCard type={type} density={"regular"} username={"ada"} isAdmin groups={["Authors"]} />)
+    const surface = screen.getByTestId("UserCard-ada")
+    expect(surface).not.toHaveAttribute("cornericon")
+    expect(surface).not.toHaveAttribute("details")
+    expect(within(surface).getByText("Authors")).toBeVisible()
+    expect(within(surface).getByTestId("icon-crown")).toBeInTheDocument()
+  })
+
   it("renders group labels and invokes its action", () => {
     const onClick = vi.fn()
     renderWithMantine(
@@ -63,19 +72,19 @@ describe("UserCard status icon", () => {
     )
 
     const card = screen.getByRole("button", { name: "disabled.user" })
-    expect(within(card).getByRole("img", { name: "User is deactivated" })).toHaveAttribute("data-icon", "ban")
+    expect(within(card).getByTestId("icon-ban")).toHaveAttribute("data-icon", "ban")
     expect(within(card).queryByTestId("icon-user")).not.toBeInTheDocument()
     expect(within(card).queryByTestId("icon-crown")).not.toBeInTheDocument()
     fireEvent.click(card)
     expect(onClick).toHaveBeenCalledOnce()
-    fireEvent.click(screen.getByRole("button", { name: "Reset password" }))
+    fireEvent.click(screen.getByTestId("CardAction-Reset password"))
     expect(onReset).toHaveBeenCalledOnce()
     expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it("still disables card interactions when disabled is explicitly set", () => {
+  it.each(["card", "item"] as const)("still disables interactions when disabled is explicitly set (type: %s)", (type) => {
     const onClick = vi.fn()
-    renderWithMantine(<UserCard username="disabled.card" isDeactivated disabled onClick={onClick} />)
+    renderWithMantine(<UserCard username={"disabled.card"} type={type} isDeactivated disabled onClick={onClick} />)
 
     fireEvent.click(screen.getByTestId("UserCard-disabled.card"))
     expect(onClick).not.toHaveBeenCalled()

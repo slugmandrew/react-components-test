@@ -24,8 +24,15 @@ const meta = {
       // Hack to ensure the control is initialized and has the correct transition state
       const radioGroup = canvas.getByRole("radiogroup")
       expect(radioGroup.getAttribute("data-initialized")).toBe("true")
-      const span = radioGroup.querySelector("span")
-      expect(span).toHaveStyle("transition-duration: 0.2s")
+      const indicator = radioGroup.querySelector(":scope > span")
+      expect(indicator).toHaveStyle("transition-duration: 0.2s")
+
+      const selectedLabel = radioGroup.querySelector("input:checked + label")
+      const indicatorBounds = indicator!.getBoundingClientRect()
+      const labelBounds = selectedLabel!.getBoundingClientRect()
+      for (const edge of ["top", "right", "bottom", "left"] as const) {
+        expect(Math.abs(indicatorBounds[edge] - labelBounds[edge]), `${edge} edge`).toBeLessThan(0.5)
+      }
     })
   },
 } satisfies Meta<typeof SegmentedControl>
@@ -37,6 +44,14 @@ type Story = StoryObj<typeof SegmentedControl>
 export const Default: Story = {
   args: {
     data: ["One", "Two", "Three"],
+  },
+  play: async (context) => {
+    const canvas = within(context.canvasElement)
+    await context.userEvent.click(canvas.getByText("Three"))
+    await expect(canvas.getByRole("radio", { name: "Three" })).toBeChecked()
+    await meta.play(context)
+    const selectedLabel = canvas.getByRole("radiogroup").querySelector("input:checked + label")
+    await waitFor(() => expect(selectedLabel).toHaveStyle("box-shadow: none"))
   },
 }
 

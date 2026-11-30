@@ -7,13 +7,13 @@
 
   &[data-variant="success"] {
     .section {
-      --progress-section-color: var(--success-color) !important;
+      --progress-section-color: var(--mantine-color-success) !important;
     }
   }
 
   &[data-variant="error"] {
     .section {
-      --progress-section-color: var(--error-color) !important;
+      --progress-section-color: var(--mantine-color-error) !important;
     }
   }
 }

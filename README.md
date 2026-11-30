@@ -110,6 +110,51 @@ export function App() {
 }
 ```
 
+### Collections
+
+Call `useCollection` once in the page and spread its controller into the controls and layout.
+Each component accepts only the fields it consumes as direct props, plus its own presentation options.
+`CollectionLayout` maps visible items with stable keys and chooses the supplied grid or list renderer.
+Selection, permissions, actions and group headings stay with the page.
+
+```tsx
+const collection = useCollection({ label: "users", items: users, ...userCollection, pageSize: 20 })
+
+return (
+  <>
+    <SectionHeader
+      leftSection={[<CollectionFilter key={"filter"} {...collection} />]}
+      rightSection={[<CollectionDisplayOptions key={"display"} {...collection} sortLabel={"Username"} />]}
+    />
+    <CollectionLayout
+      {...collection}
+      getKey={(user) => user.username}
+      renderGridItem={(user) => <UserCard {...user} />}
+      renderListItem={(user) => <UserCollectionRow {...user} />}
+    />
+    <CollectionPagination {...collection} />
+  </>
+)
+```
+
+Search and display options can live independently in a page header, a `SectionHeader`, or another page location.
+`CollectionLayout` shows the filtered count above the results and a clear-filter message when there are no matches.
+An empty source shows “No {label} yet.”, including while searching. Creation actions stay outside the layout, owned by the page.
+For grouped results, pass `groups` containing stable keys, caller-rendered headings and partitions of `collection.items`
+to one layout. Feedback appears once above all groups, even when no groups contain matches.
+Grid mode uses `CardGrid` container breakpoints (one column below 48rem, up to eight at 192rem); list mode uses a gapless `Stack`.
+Renderers retain their own card/row dimensions and text styles.
+Collection rows use plain Mantine layout with always-visible desktop actions and mobile menus.
+On `ActionCard` and `ListItem`, `modified` shows an unsaved-changes dot beside the title and sets `data-modified`.
+Active and featured states expose data attributes for caller styling; disabled and featured action restrictions still apply.
+Import the provider and rendered cards/controls' styles (including `ActionIcon.css` for row actions); rows need no dedicated stylesheet.
+`CardGrid` and `Stack` use the Mantine styles supplied by the provider; no Collection or CardGrid stylesheet is required.
+
+Query, sort, view, page and grouping reset on unmount. Grouping happens before pagination,
+with group order independent of sort direction. Empty data clamps the page to one, including
+during asynchronous refreshes; keep previous items while loading to retain the page.
+See the Collection stories for grouping, detached controls and caller-owned selection.
+
 ### Document previews
 
 `DocumentViewer` measures its container; give it a bounded height. PDFs use a continuous

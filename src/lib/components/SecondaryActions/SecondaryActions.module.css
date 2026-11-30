@@ -1,0 +1,4 @@
+/* Inline actions share the surrounding card's text colour at rest. */
+.actions > [data-variant="transparent"] {
+  color: inherit;
+}

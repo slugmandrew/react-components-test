@@ -4,3 +4,9 @@
   min-width: var(--page-header-action-icon-size, var(--ai-size));
   min-height: var(--page-header-action-icon-size, var(--ai-size));
 }
+
+@media (hover: hover) {
+  .root[data-hover-color]:enabled:hover .icon {
+    color: var(--action-icon-hover-color);
+  }
+}

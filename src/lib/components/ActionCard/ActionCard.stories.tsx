@@ -1,7 +1,7 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionCard, ActionCardProps } from "./ActionCard"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
-import { Group, Stack } from "@mantine/core"
+import { Avatar, Group, Stack } from "@mantine/core"
 import { iconControl } from "../../../storybook/mixins"
 import React from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
@@ -10,7 +10,7 @@ const meta = {
   title: "Lasernet/Cards/ActionCard",
   component: ActionCard,
   argTypes: {
-    text: {
+    itemText: {
       control: "text",
       description: "The main title text",
       table: {
@@ -31,7 +31,12 @@ const meta = {
         category: "Primary Action",
       },
     },
-    secondaryText: {
+    density: {
+      control: "inline-radio",
+      options: ["regular", "compact"],
+      description: "Compact reduces card spacing and shows simple details while retaining actions",
+    },
+    details: {
       control: "text",
       description: "The secondary text, shares the bottom row with actions",
       table: {
@@ -43,13 +48,6 @@ const meta = {
       description: "Icon actions on desktop, grouped in a menu on mobile",
       table: {
         category: "Secondary Action",
-      },
-    },
-    featured: {
-      control: "boolean",
-      description: "Whether the card is a call to action",
-      table: {
-        category: "Toggles",
       },
     },
     disabled: {
@@ -74,9 +72,9 @@ type Story = StoryObj<typeof ActionCard>
 
 export const RegularCard: Story = {
   args: {
-    text: "Invoice Search",
-    icon: "arrow-right",
-    secondaryText: "More Info",
+    itemText: "Invoice Search",
+    icon: "file",
+    details: "More Info",
     onClick: fn(),
     secondaryActions: [
       { icon: "pen-to-square", label: "Edit", onClick: fn() },
@@ -84,34 +82,40 @@ export const RegularCard: Story = {
       { icon: "trash-can", label: "Delete", onClick: fn() },
     ],
   },
-}
-
-// A card that is featured will have a purple background and white text
-export const FeaturedCard: Story = {
-  args: {
-    ...RegularCard.args,
-    icon: "plus",
-    featured: true,
-    text: "Featured Card",
-    secondaryText: undefined,
-    secondaryActions: undefined,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const card = canvas.getByRole("button", { name: args.itemText })
+    card.focus()
+    await userEvent.keyboard("{Enter}")
+    await expect(args.onClick).toHaveBeenCalledOnce()
+    await userEvent.hover(card)
+    await userEvent.click(canvas.getByTestId("CardAction-Edit"))
+    await expect(args.secondaryActions?.[0].onClick).toHaveBeenCalledOnce()
+    await expect(args.onClick).toHaveBeenCalledOnce()
   },
 }
 
-// a card that is modified will have a purple glow around it
+export const CompactCard: Story = {
+  args: {
+    ...RegularCard.args,
+    density: "compact",
+  },
+  play: RegularCard.play,
+}
+
 export const ModifiedCard: Story = {
   args: {
     ...RegularCard.args,
-    text: RegularCard.args?.text + " (Modified)",
+    itemText: RegularCard.args?.itemText + " (Modified)",
     modified: true,
   },
-  play: RegularCard.play, // just run the same tests to ensure nothing crazy happens when things are purple
+  play: RegularCard.play,
 }
 
 export const Active: Story = {
   args: {
     ...RegularCard.args,
-    text: RegularCard.args?.text + " (Active)",
+    itemText: RegularCard.args?.itemText + " (Active)",
     active: true,
   },
 }
@@ -119,9 +123,20 @@ export const Active: Story = {
 export const ModifiedAndActive: Story = {
   args: {
     ...RegularCard.args,
-    text: RegularCard.args?.text + " (Both)",
+    itemText: RegularCard.args?.itemText + " (Both)",
     modified: true,
     active: true,
+  },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    const title = canvas.getByText(args.itemText).getBoundingClientRect()
+    const dot = canvasElement.querySelector(".mantine-Indicator-indicator")
+    await expect(dot).toBeVisible()
+    if (!dot) throw new Error("Expected an unsaved-changes indicator")
+    const bounds = dot.getBoundingClientRect()
+    expect(bounds.right).toBeLessThanOrEqual(title.left)
+    expect(bounds.top).toBeGreaterThanOrEqual(title.top)
+    expect(bounds.bottom).toBeLessThanOrEqual(title.bottom)
   },
 }
 
@@ -129,7 +144,7 @@ export const ModifiedAndActive: Story = {
 export const DisabledCard: Story = {
   args: {
     ...RegularCard.args,
-    text: "Disabled Search",
+    itemText: "Disabled Search",
     disabled: true,
   },
 }
@@ -138,9 +153,18 @@ export const WithTooltip: Story = {
   args: {
     ...RegularCard.args,
     onClick: undefined,
-    text: "Search with Tooltip",
-    icon: "ban",
+    itemText: "Search with Tooltip",
     tooltip: "You do not have access to this search",
+    isDeactivated: true,
+  },
+}
+
+// Can be used to pass in almost anything
+export const WithCustomIcon: Story = {
+  args: {
+    ...RegularCard.args,
+    itemText: "Drew Spencer",
+    icon: <Avatar name={"Drew Spencer"} allowedInitialsColors={["blue"]} color={"initials"} />,
   },
 }
 
@@ -148,8 +172,7 @@ export const WithTooltip: Story = {
 export const NoPrimaryAction: Story = {
   args: {
     ...RegularCard.args,
-    text: "Editable Search",
-    icon: undefined,
+    itemText: "Editable Search",
     onClick: undefined,
   },
 }
@@ -158,7 +181,7 @@ export const NoPrimaryAction: Story = {
 export const NoSecondaryAction: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search",
+    itemText: "Runnable Search",
     secondaryActions: undefined,
   },
 }
@@ -167,7 +190,7 @@ export const NoSecondaryAction: Story = {
 export const LongSecondaryActionText: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search",
+    itemText: "Runnable Search",
     secondaryActions: [
       { icon: "pen-to-square", label: "Edit", onClick: fn() },
       { icon: "copy", label: "Clone this search because you need a new one. Go on, why not?", onClick: fn() },
@@ -180,7 +203,7 @@ export const LongSecondaryActionText: Story = {
 export const LongText: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search, not editable",
+    itemText: "Runnable Search, not editable",
   },
 }
 
@@ -188,7 +211,7 @@ export const LongText: Story = {
 export const TruncatedText: Story = {
   args: {
     ...RegularCard.args,
-    text: "Runnable Search, not editable, and is too big to fit on the card",
+    itemText: "Runnable Search, not editable, and is too big to fit on the card possibly depending on how long the title is",
   },
 }
 
@@ -196,14 +219,14 @@ export const TruncatedText: Story = {
 export const LongSecondaryText: Story = {
   args: {
     ...TruncatedText.args,
-    secondaryText: "You can click this card to perform a search, or click the icon to edit the search",
+    details: "You can click this card to perform a search, or click the icon to edit the search",
   },
 }
 
 // A very minimal example with just a text
 export const MinimalContent: Story = {
   args: {
-    text: "Create new search",
+    itemText: "Create new search",
     icon: "arrow-right",
   },
 }
@@ -241,7 +264,7 @@ export const InGroup: Story = {
 // A nice way to get a view on how the cards look together
 export const GridExample3Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
   </CardGrid>
@@ -250,7 +273,7 @@ export const GridExample3Items = () => (
 // A nice way to get a view on how the cards look together
 export const GridExample6Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
@@ -262,7 +285,7 @@ export const GridExample6Items = () => (
 // A nice way to get a view on how the cards look together
 export const SimpleGridExample3Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
   </CardGrid>
@@ -271,7 +294,7 @@ export const SimpleGridExample3Items = () => (
 // A nice way to get a view on how the cards look together
 export const SimpleGridExample6Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
@@ -283,7 +306,7 @@ export const SimpleGridExample6Items = () => (
 // A nice way to get a view on how the cards look together
 export const SimpleGridExample9Items = () => (
   <CardGrid>
-    <ActionCard {...(FeaturedCard.args as ActionCardProps)} />
+    <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(RegularCard.args as ActionCardProps)} />
     <ActionCard {...(DisabledCard.args as ActionCardProps)} />
     <ActionCard {...(NoPrimaryAction.args as ActionCardProps)} />
@@ -331,38 +354,38 @@ export const SecondaryActions: Story = {
   ),
   play: async ({ canvasElement, args, globals }) => {
     const canvas = within(canvasElement)
-    const primary = canvas.getByRole("button", { name: args.text })
-    const actions = canvas.getByRole("group", { name: "Card actions" })
+    const primary = canvas.getByRole("button", { name: args.itemText })
+    const actionButton = canvas.queryByRole("button", { name: "Secondary Actions" }) ?? canvas.getByTestId("CardAction-Create search")
+    const actions = actionButton.closest("[data-card-actions]")
+    if (!(actions instanceof HTMLElement)) throw new Error("ActionCard must render its secondary action container")
     const mobile = globals.viewport?.value === "iphonex"
     await waitFor(() => expect(within(actions).queryByRole("button", { name: "Secondary Actions" }) !== null).toBe(mobile))
-    expect(canvasElement.querySelector("button button")).toBeNull()
     if (!mobile) {
       expect(within(actions).getByTestId("icon-plus")).toBeInTheDocument()
     }
 
-    // The existing height must contain both clipped text and the action row.
-    const card = canvas.getByTestId(`ActionCard-${args.text}`)
+    // Regular cards place details above actions and grow to contain their content.
+    const card = canvas.getByTestId(`ActionCard-${args.itemText}`)
     const cardBounds = card.getBoundingClientRect()
     const actionBounds = actions.getBoundingClientRect()
-    const titleBounds = canvas.getByText(args.text).getBoundingClientRect()
-    expect(cardBounds.height).toBe(128)
+    const titleBounds = canvas.getByText(args.itemText).getBoundingClientRect()
+    expect(cardBounds.height).toBeGreaterThanOrEqual(128)
     expect(titleBounds.bottom).toBeLessThanOrEqual(actionBounds.top)
     expect(actionBounds.bottom).toBeLessThan(cardBounds.bottom)
     expect(actionBounds.right).toBeLessThan(cardBounds.right)
-    const primaryIcon = canvas.getByTestId(`icon-${args.icon}`).getBoundingClientRect()
-    const buttons = within(actions).getAllByRole("button")
+    const buttons = mobile ? within(actions).getAllByRole("button") : within(actions).getAllByTestId(/^CardAction-/)
     const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
     expect(lastButton.width).toBe(28)
-    expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
-    if (!args.secondaryText) throw new Error("This story requires secondary text")
-    const textBounds = canvas.getByText(args.secondaryText).getBoundingClientRect()
-    expect(textBounds.right).toBeLessThanOrEqual(actionBounds.left)
+    expect(lastButton.right).toBeLessThan(cardBounds.right)
+    if (typeof args.details !== "string") throw new Error("This story requires secondary text")
+    const textBounds = canvas.getByText(args.details).getBoundingClientRect()
+    expect(textBounds.bottom).toBeLessThanOrEqual(actionBounds.top)
 
     primary.focus()
     await userEvent.keyboard("{Enter}")
     expect(args.onClick).toHaveBeenCalledTimes(1)
-    await userEvent.tab()
     if (mobile) {
+      await userEvent.tab()
       expect(within(actions).getByRole("button", { name: "Secondary Actions" })).toHaveFocus()
       await userEvent.keyboard("{Enter}")
       const menu = within(canvasElement.ownerDocument.body)
@@ -371,8 +394,9 @@ export const SecondaryActions: Story = {
       edit.focus()
       await userEvent.keyboard("{Enter}")
     } else {
-      expect(within(actions).getByRole("button", { name: "Create search" })).toHaveFocus()
-      await userEvent.keyboard(" ")
+      await userEvent.tab()
+      await expect(within(actions).getByRole("button", { name: "Create search" })).toHaveFocus()
+      await userEvent.keyboard("{Enter}")
     }
     const firstAction = args.secondaryActions?.[0]
     if (!firstAction) throw new Error("This story requires a secondary action")

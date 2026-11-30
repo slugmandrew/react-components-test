@@ -9,6 +9,7 @@ import { AppLayout } from "../AppLayout/AppLayout"
 import { Page } from "../Page/Page"
 import { SidePanel } from "../SidePanel/SidePanel"
 import { useGlobalStore } from "../../hooks/useGlobalStore"
+import { ActionIcon } from "../../main"
 
 type Story = StoryObj<typeof PageHeader>
 
@@ -54,6 +55,21 @@ export const UploadFiles8: Story = {
         Upload files (8)
       </Button>,
     ],
+  },
+}
+
+export const WithControls: Story = {
+  args: {
+    ...UploadFiles8.args,
+    controls: [<ActionIcon variant={"subtle"} icon={"sliders"} aria-label={"Display options"} />],
+  },
+}
+
+export const WithControlsButNoDescription: Story = {
+  args: {
+    ...UploadFiles8.args,
+    description: undefined,
+    controls: [<ActionIcon variant={"subtle"} icon={"sliders"} aria-label={"Display options"} />],
   },
 }
 

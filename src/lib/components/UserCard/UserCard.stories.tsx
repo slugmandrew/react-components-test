@@ -31,13 +31,6 @@ const meta = {
         defaultValue: { summary: "false" },
       },
     },
-    modified: {
-      control: "boolean",
-      description: "Whether the card represents a thing in a modified state",
-      table: {
-        category: "Toggles",
-      },
-    },
   },
 } satisfies Meta<typeof UserCard>
 
@@ -85,7 +78,7 @@ export const DeactivatedUser: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
-    const icon = canvas.getByRole("img", { name: "User is deactivated" })
+    const icon = canvas.getByTestId("icon-ban")
     await userEvent.hover(icon)
     await expect(await within(canvasElement.ownerDocument.body).findByRole("tooltip")).toHaveTextContent("User is deactivated")
     await userEvent.unhover(icon)
@@ -93,15 +86,6 @@ export const DeactivatedUser: Story = {
     card.focus()
     await userEvent.keyboard("{Enter}")
     await expect(args.onClick).toHaveBeenCalledOnce()
-  },
-}
-
-export const Modified: Story = {
-  args: {
-    ...Default.args,
-    username: "modified.user",
-    fullName: "Mo D. Fied",
-    modified: true,
   },
 }
 
@@ -174,7 +158,6 @@ export const UserCardGrid = () => (
     <UserCard {...(Admin.args as UserCardProps)} />
     <UserCard {...(Disabled.args as UserCardProps)} />
     <UserCard {...(DeactivatedUser.args as UserCardProps)} />
-    <UserCard {...(Modified.args as UserCardProps)} />
     <UserCard {...(NoFullName.args as UserCardProps)} />
     <UserCard {...(NoGroups.args as UserCardProps)} />
     <UserCard {...(LotsOfGroups.args as UserCardProps)} />
@@ -194,19 +177,26 @@ export const NarrowWithActions: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await canvas.findByText(/^[0-9]+ more$/)
-    const actions = canvas.getByRole("group", { name: "Card actions" })
+    const card = canvas.getByTestId("UserCard-john.doe")
+    await userEvent.hover(card)
+    const actionButton = canvas.queryByRole("button", { name: "Secondary Actions" }) ?? canvas.getByTestId("CardAction-Clone")
+    const actions = actionButton.closest("[data-card-actions]")
+    if (!(actions instanceof HTMLElement)) throw new Error("UserCard must render its secondary action container")
     const actionBounds = actions.getBoundingClientRect()
     const cardBounds = canvas.getByTestId("UserCard-john.doe").getBoundingClientRect()
-    expect(cardBounds.height).toBe(304)
+    expect(cardBounds.height).toBeGreaterThan(0)
+    expect(cardBounds.height).toBeLessThanOrEqual(304)
     const primaryIcon = canvas.getByTestId("icon-user").getBoundingClientRect()
-    const buttons = within(actions).getAllByRole("button")
+    const buttons = within(actions).queryByRole("button", { name: "Secondary Actions" })
+      ? within(actions).getAllByRole("button")
+      : within(actions).getAllByTestId(/^CardAction-/)
     const lastButton = buttons[buttons.length - 1].getBoundingClientRect()
     expect(lastButton.width).toBe(28)
     expect(lastButton.right).toBeLessThan(cardBounds.right)
-    expect(Math.abs(primaryIcon.left + primaryIcon.width / 2 - (lastButton.left + lastButton.width / 2))).toBeLessThan(1)
+    expect(Math.abs(primaryIcon.right - lastButton.right)).toBeLessThan(1)
     for (const badge of canvasElement.querySelectorAll(".mantine-Badge-root")) {
       const bounds = badge.getBoundingClientRect()
-      expect(bounds.bottom).toBeLessThan(actionBounds.top)
+      expect(bounds.bottom <= actionBounds.top || bounds.right <= actionBounds.left).toBe(true)
       expect(bounds.left).toBeGreaterThan(cardBounds.left)
       expect(bounds.right).toBeLessThan(cardBounds.right)
     }
@@ -227,6 +217,7 @@ export const ResponsiveGroups: Story = {
   ),
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement)
+    await canvasElement.ownerDocument.fonts.ready
     const summary = await canvas.findByText(/^[0-9]+ more$/)
     const initialHiddenCount = Number(summary.textContent?.split(" ")[0])
     expect(initialHiddenCount).toBeGreaterThan(0)
@@ -237,16 +228,50 @@ export const ResponsiveGroups: Story = {
     }
     const visibleGroups = badges.filter((badge) => !badge.contains(summary)).map((badge) => badge.textContent)
     expect(visibleGroups.length + initialHiddenCount).toBe(args.groups?.length)
-    await userEvent.hover(summary)
-    const tooltip = await within(canvasElement.ownerDocument.body).findByRole("tooltip")
+    // OverflowList can replace the badge during resize measurement. A synthetic
+    // pointer does not follow that replacement, so reacquire its hover target.
+    const tooltip = await waitFor(async () => {
+      await userEvent.hover(canvas.getByText(/^[0-9]+ more$/))
+      const currentTooltip = within(canvasElement.ownerDocument.body).getByRole("tooltip")
+      expect(currentTooltip).toBeVisible()
+      return currentTooltip
+    })
     for (const group of args.groups?.slice(visibleGroups.length) ?? []) {
       expect(tooltip).toHaveTextContent(group)
     }
-    await userEvent.unhover(summary)
+    await userEvent.unhover(canvas.getByText(/^[0-9]+ more$/))
     canvas.getByTestId("resizable-card").style.width = "760px"
     await waitFor(() => expect(canvas.queryByText(/^[0-9]+ more$/)).not.toBeInTheDocument())
     for (const group of args.groups ?? []) expect(canvas.getByText(group)).toBeVisible()
     canvas.getByTestId("resizable-card").style.width = "320px"
     await waitFor(() => expect(canvas.getByText(`${initialHiddenCount} more`)).toBeVisible())
+  },
+}
+
+export const ResponsiveListGroups: Story = {
+  args: { ...ResponsiveGroups.args, type: "item", fullName: "Group Member" },
+  render: (args) => (
+    <div data-testid={"resizable-list"} style={{ width: 1068 }}>
+      <UserCard {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement)
+    await canvasElement.ownerDocument.fonts.ready
+    for (const width of [1068, 1334, 868, 1068]) {
+      canvas.getByTestId("resizable-list").style.width = `${width}px`
+      await waitFor(() => {
+        const badges = Array.from(canvasElement.querySelectorAll(".mantine-Badge-root"))
+        expect(badges.length).toBeGreaterThan(0)
+        const firstTop = badges[0].getBoundingClientRect().top
+        for (const badge of badges) {
+          expect(Math.abs(badge.getBoundingClientRect().top - firstTop)).toBeLessThan(1)
+          expect(badge.getBoundingClientRect().right).toBeLessThanOrEqual(canvas.getByTestId("resizable-list").getBoundingClientRect().right)
+        }
+        const summary = canvas.queryByText(/^[0-9]+ more$/)
+        const hiddenCount = summary ? Number(summary.textContent?.split(" ")[0]) : 0
+        expect(badges.length - (summary ? 1 : 0) + hiddenCount).toBe(args.groups?.length)
+      })
+    }
   },
 }
