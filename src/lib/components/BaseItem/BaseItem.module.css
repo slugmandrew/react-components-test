@@ -11,21 +11,40 @@
   &[data-clickable="true"] {
     cursor: pointer;
 
-    &:hover {
-      /*background: color-mix(white 50%, var(--card-hover-color) 50%);*/
-      background: var(--card-hover-bg);
+    &::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: 3px;
+      border-radius: 2px;
+      background-color: var(--card-accent-edge);
+      pointer-events: none;
+      transform: scaleY(0.45);
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--card-hover-bg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        &::before {
+          transition: transform 150ms ease-out;
+        }
+        &:hover::before {
+          transform: scaleY(0.8);
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
   &[data-type="card"] {
     box-shadow: none;
     border-radius: var(--mantine-radius-lg);
-    /*border: 1px solid var(--border-color);*/
-
-    &:hover:not([data-disabled]) {
-      /*box-shadow: var(--mantine-shadow-sm);*/
-      /*border-color: var(--mantine-color-gray-4) !important;*/
-    }
   }
 
   &[data-type="item"] {

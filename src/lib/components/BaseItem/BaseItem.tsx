@@ -55,6 +55,7 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
         mod={{ clickable, modified, active, disabled, type, "with-actions": !!actions }}
         onClick={rootButton && !disabled ? onClick : undefined}
         style={{
+          "--card-accent-edge": `var(--mantine-color-${accentColor}-filled)`,
           "--card-accent-color": `light-dark(var(--mantine-color-${accentColor}-1), var(--mantine-color-${accentColor}-8))`,
         }}
         {...surfaceProps}>
