@@ -34,7 +34,7 @@ export type BaseItemProps = {
  * @param children - Main content; keep interactive controls outside the primary button when onClick is provided.
  */
 export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
-  ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor, actions, children, classes, ...rest }, ref) => {
+  ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor = "petroleum", actions, children, classes, ...rest }, ref) => {
     const actionable = !!onClick
     const clickable = actionable && !disabled
 
@@ -55,7 +55,7 @@ export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
         mod={{ clickable, modified, active, disabled, type, "with-actions": !!actions }}
         onClick={rootButton && !disabled ? onClick : undefined}
         style={{
-          "--card-accent-color": `light-dark(var(--mantine-color-${accentColor || "petroleum"}-1), var(--mantine-color-${accentColor || "petroleum"}-8)`,
+          "--card-accent-color": `light-dark(var(--mantine-color-${accentColor}-1), var(--mantine-color-${accentColor}-8))`,
         }}
         {...surfaceProps}>
         {separateButton ? (

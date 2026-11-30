@@ -1,6 +1,19 @@
 import { expect, test } from "playwright/fixtures/CustomTest"
 import { ActionCardObj } from "testing/ActionCardObj"
 
+test("a custom card accent resolves in light and dark mode", async ({ actionCardPage, page }) => {
+  const primary = actionCardPage.ActionCardTwo.PrimaryAction
+  await page.getByTestId("ActionCard-Action Card 2").evaluate((card) => {
+    card.style.setProperty("--mantine-color-orange-1", "rgb(255, 224, 180)")
+    card.style.setProperty("--mantine-color-orange-8", "rgb(133, 61, 9)")
+  })
+  const artwork = primary.getByTestId("icon-star").locator("..")
+  await page.emulateMedia({ colorScheme: "light" })
+  await expect(artwork).toHaveCSS("background-color", "rgb(255, 224, 180)")
+  await page.emulateMedia({ colorScheme: "dark" })
+  await expect(artwork).toHaveCSS("background-color", "rgb(133, 61, 9)")
+})
+
 test("keyboard focus is visible on primary buttons with and without secondary actions", async ({ actionCardPage, page }) => {
   const first = actionCardPage.ActionCardOne.PrimaryAction
   const second = actionCardPage.ActionCardTwo.PrimaryAction

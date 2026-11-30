@@ -29,6 +29,7 @@ export const ActionCardPage: FC = () => {
         <ActionCard
           density={density}
           itemText={"Action Card 2"}
+          accentColor={"orange"}
           details={"This is the second action card."}
           summary={"This is the second action card."}
           onClick={() => toast("Action Card 2 clicked!")}
