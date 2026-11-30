@@ -51,7 +51,6 @@
     "./Paper.css": "./dist/lib/components/Paper/Paper.css",
     "./RowGrid.css": "./dist/lib/components/RowGrid/RowGrid.css",
     "./Table.css": "./dist/lib/components/Table/Table.css",
-    "./Row.css": "./dist/lib/components/Row/Row.css",
     "./SecondaryActions.css": "./dist/lib/components/SecondaryActions/SecondaryActions.css",
     "./SelectionActionBar.css": "./dist/lib/components/SelectionActionBar/SelectionActionBar.css",
     "./Sidebar.css": "./dist/lib/components/Sidebar/Sidebar.css",
@@ -60,7 +59,6 @@
     "./SidePanel.css": "./dist/lib/components/SidePanel/SidePanel.css",
     "./StatCard.css": "./dist/lib/components/StatCard/StatCard.css",
     "./Title.css": "./dist/lib/components/Title/Title.css",
-    "./UserCard.css": "./dist/lib/components/UserCard/UserCard.css",
     "./QuickNavigation.css": "./dist/lib/components/QuickNavigation/QuickNavigation.css"
   },
   "files": [

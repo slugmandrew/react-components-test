@@ -22,32 +22,33 @@ export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "
 }
 
 /**
- * Presents one collection's results, filtered count and empty states independently of its controls.
- * Maps visible items with stable keys into CardGrid's responsive columns or RowGrid's shared content-sized columns.
- * List renderers can return Row (including through a custom component) to align cells across visible items.
- * Each group has its own RowGrid and sizes columns independently. Import Row.css for published list layouts.
- * Item renderers own card/row sizing and text presentation; layout does not override their styles.
- * Owns no collection state; selection, permissions and actions stay with the caller.
- * An empty source shows "No {label} yet." regardless of query. A nonempty source with no
- * filter matches instead shows the clear-filter message. Creation actions belong outside the layout.
- * @param items - Visible items after filtering, ordering and pagination.
- * @param view - The controller's single effective grid/list view.
- * @param density - Item density passed to both renderers; defaults to regular.
- * @param label - Plural collection label used in result feedback.
- * @param query - Current filter text.
- * @param setQuery - Updates the query; the no-results action clears it.
- * @param count - Total matching items across all pages and groups.
- * @param total - Source item count before filtering.
- * @param getKey - Stable, unique item key, supplied by the controller from getId unless overridden.
- * @param renderGridItem - Renders one grid item with the current density; only called in grid view.
- * @param renderListItem - Renders one list item with the current density; only called in list view.
- * Forward density to ActionCard or ListItem with density={density}. Existing one-argument renderers remain supported.
- * Render callbacks can supply different content, props and actions for each presentation.
- * @param groups - Current-page groups derived by useCollection. Omit for the flat collection.
- * Each group renders its label using SectionHeading by default. Empty groups are omitted.
- * Use one layout for all groups so global feedback is shown exactly once.
- * @param renderGroupHeader - Optional replacement for a group heading. Receives its key, label,
- * current-page items and matching count across all pages.
+ * Displays the current page from `useCollection`. Spread the same controller into the layout,
+ * controls and pagination so they share the query, view and page.
+ *
+ * Grid view uses `CardGrid` columns that respond to the container width. List view stacks items
+ * in a bordered, gapless `RowGrid`. Import `@formpipe/react-components/RowGrid.css` for its border
+ * styling. Each item renderer controls its own dimensions, text, selection and actions.
+ *
+ * One layout shows filter feedback above all groups. An empty source shows “No {label} yet.”
+ * even while searching. A search with zero matches offers a Clear filter button. Place any
+ * creation action alongside the layout.
+ *
+ * @param items - Filtered and ordered items on the current page, used when `groups` is omitted.
+ * @param view - Selects the grid or list renderer for every visible item.
+ * @param density - Second argument to the active renderer. Defaults to `"regular"`. Forward it
+ * to components such as `ActionCard` or `ListItem` with `density={density}` to apply the setting.
+ * Renderers that only need the item can omit this argument.
+ * @param label - Plural collection name used in counts and empty messages.
+ * @param query - Current filter text. A nonblank query enables feedback for a nonempty source.
+ * @param setQuery - Called with an empty string when the user selects Clear filter.
+ * @param count - Number of matching items across all pages and groups.
+ * @param total - Number of source items before filtering.
+ * @param getKey - Returns a stable, unique React key for each item. The controller supplies its `getId` accessor.
+ * @param renderGridItem - Renders an item in grid view.
+ * @param renderListItem - Renders an item in list view.
+ * @param groups - Current-page groups in display order. Each group with visible items gets its own heading and grid or list.
+ * @param renderGroupHeader - Replaces the default `SectionHeading`, which shows the group label.
+ * Receives the group key, label, current-page items and count of all matches in that group across pages.
  */
 export const CollectionLayout = <T,>({
   items,
@@ -95,12 +96,14 @@ export const CollectionLayout = <T,>({
 }
 
 /**
- * Shows the visible item range and page selector only when pagination spans multiple pages.
- * @param page - Clamped one-based current page.
- * @param pageSize - Items per page; omit to hide pagination.
- * @param pages - Number of available pages.
- * @param count - Total matching items across all pages.
- * @param setPage - Requests a page; the controller clamps it to the available range.
+ * Shows the one-based range of visible items and a page selector when the collection spans
+ * multiple pages. Grouped collections use one selector for the whole collection.
+ *
+ * @param page - Current one-based page, already clamped by `useCollection`.
+ * @param pageSize - Maximum items per page. Omit to hide pagination.
+ * @param pages - Number of pages of matching items. The selector and range are hidden for fewer than two pages.
+ * @param count - Total matches across all pages, used to cap the last visible item number.
+ * @param setPage - Called with the one-based page selected by the user.
  */
 export const CollectionPagination: FC<CollectionPaginationProps> = ({ page, pageSize, pages, count, setPage }) => {
   if (!pageSize || pages < 2) return null
@@ -115,13 +118,14 @@ export const CollectionPagination: FC<CollectionPaginationProps> = ({ page, page
 }
 
 /**
- * Announces filtered counts and offers a clear action when a nonempty collection has no matches.
- * Renders nothing for an empty source or a whitespace-only query; layout owns source-empty content.
- * @param label - Plural result label.
- * @param query - Current filter text; whitespace-only text is unfiltered.
- * @param setQuery - Clears the query through the shared controller.
- * @param count - Total matching items.
- * @param total - Source item count before filtering.
+ * Announces the filtered count in a polite live region for a nonempty source and a nonblank query.
+ * When the search has zero matches, also shows a message with a Clear filter button.
+ *
+ * @param label - Plural collection name used in the count and message.
+ * @param query - Current filter text. Leading and trailing whitespace are ignored when checking for a blank query.
+ * @param setQuery - Called with an empty string to clear the filter.
+ * @param count - Number of matching items across all pages and groups.
+ * @param total - Number of source items before filtering.
  */
 const CollectionFeedback: FC<CollectionFeedbackProps> = ({ label, query, setQuery, count, total }) => {
   if (total === 0 || !query.trim()) return null
