@@ -165,7 +165,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Call useCollection once per page, compose the controls, and supply grid/list item renderers to CollectionLayout. All browsing state resets on unmount. Configure the label once. Rendering, selection and domain actions remain with the caller. Grid mode uses CardGrid container breakpoints and list mode uses RowGrid. Return Row from a list renderer to share content-sized columns; custom row components are supported. Column widths are independent per group. Import the provider stylesheet, Row.css and styles for rendered cards and controls (including ActionIcon.css for row actions).",
+          "Call useCollection once per page, compose the controls, and supply grid/list item renderers to CollectionLayout. All browsing state resets on unmount. Configure the label once. Rendering, selection and domain actions remain with the caller. Grid mode uses CardGrid container breakpoints. List mode stacks items in a bordered RowGrid. Import the provider stylesheet, RowGrid.css and the styles for the cards and controls you render, including ActionIcon.css and SecondaryActions.css for inline actions.",
       },
     },
   },
