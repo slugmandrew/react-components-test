@@ -2,9 +2,9 @@ import { FC } from "react"
 import { Avatar, Badge, Box, Group, OverflowList, Stack, Text, Tooltip } from "@mantine/core"
 import { BaseItemProps } from "../BaseItem/BaseItem"
 import { FormpipeMenuItem } from "../../../global/types"
-import { ActionCard, ActionCardProps, CollectionDensity, Icon, ItemStatGroup, ListItem, ListItemProps } from "../../main"
+import { ActionCard, CollectionDensity, Icon, ItemStatGroup, ListItem } from "../../main"
 
-export type UserCardProps = Omit<BaseItemProps, "type" | "children"> & {
+export type UserCardProps = Omit<BaseItemProps, "type" | "children" | "actions"> & {
   username: string
   fullName?: string
   isAdmin?: boolean
@@ -83,20 +83,13 @@ export const UserCard: FC<UserCardProps> = ({
 
   const userTypeIcon = isAdmin ? "crown" : "user"
 
-  const itemProps: (ActionCardProps | ListItemProps) & { "data-testid": string; "data-user-search-text": string } = {
+  const itemProps = {
     density,
     itemText: username,
-    subtext: type === "card" ? fullName : undefined,
     icon: avatar,
-    cornerIcon: isDeactivated ? "ban" : userTypeIcon,
     isDeactivated,
     tooltip,
     onClick,
-    details: (
-      <Stack py={"md"} gap={"md"} justify={"flex-start"}>
-        {groupSummary}
-      </Stack>
-    ),
     summary: (
       <Group gap={"lg"} wrap={"nowrap"} w={"100%"} miw={0}>
         {/* A bit of a hack, but we only want the name to show for User list items */}
@@ -120,5 +113,17 @@ export const UserCard: FC<UserCardProps> = ({
     ...rest,
   }
 
-  return type === "card" ? <ActionCard {...itemProps} /> : <ListItem {...itemProps} />
+  if (type === "item") return <ListItem {...itemProps} />
+  return (
+    <ActionCard
+      {...itemProps}
+      subtext={fullName}
+      cornerIcon={isDeactivated ? "ban" : userTypeIcon}
+      details={
+        <Stack py={"md"} gap={"md"} justify={"flex-start"}>
+          {groupSummary}
+        </Stack>
+      }
+    />
+  )
 }

@@ -19,6 +19,15 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe("UserCard", () => {
+  it.each(["card", "item"] as const)("keeps card presentation props off the %s DOM element", (type) => {
+    renderWithMantine(<UserCard type={type} density={"regular"} username={"ada"} isAdmin groups={["Authors"]} />)
+    const surface = screen.getByTestId("UserCard-ada")
+    expect(surface).not.toHaveAttribute("cornericon")
+    expect(surface).not.toHaveAttribute("details")
+    expect(within(surface).getByText("Authors")).toBeVisible()
+    expect(within(surface).getByTestId("icon-crown")).toBeInTheDocument()
+  })
+
   it("renders group labels and invokes its action", () => {
     const onClick = vi.fn()
     renderWithMantine(
