@@ -1,7 +1,6 @@
-import { FC, ReactNode } from "react"
-import { Box, Group, Stack, Text, Title, Tooltip } from "@mantine/core"
+import { FC, ReactNode, useId } from "react"
+import { Box, Group, Indicator, Stack, Text, Title, Tooltip } from "@mantine/core"
 import classes from "./ListItem.module.css"
-import { useModifiedIndicator } from "../../hooks/useModifiedIndicator"
 import { Icon } from "../Icon/Icon"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 import { BaseItem } from "components/BaseItem/BaseItem"
@@ -45,7 +44,7 @@ export const ListItem: FC<ListItemProps> = ({
   isDeactivated = false,
   ...rest
 }) => {
-  const { indicator, descriptionIds } = useModifiedIndicator(modified, describedBy)
+  const modifiedId = useId()
   return (
     <BaseItem
       type={type}
@@ -53,7 +52,7 @@ export const ListItem: FC<ListItemProps> = ({
       data-density={density}
       accentColor={accentColor}
       data-modified={modified || undefined}
-      aria-describedby={descriptionIds}
+      aria-describedby={modified ? [describedBy, modifiedId].filter(Boolean).join(" ") : describedBy}
       actions={secondaryActions?.length ? <SecondaryActions className={classes.secondaryActions} items={secondaryActions} /> : undefined}
       {...rest}
       data-list-item={""}>
@@ -67,7 +66,13 @@ export const ListItem: FC<ListItemProps> = ({
             icon
           )}
           <Group wrap={"nowrap"}>
-            {indicator}
+            {modified && (
+              <Indicator size={8} color={"green"} position={"middle-center"}>
+                <span hidden id={modifiedId}>
+                  Unsaved changes
+                </span>
+              </Indicator>
+            )}
             <Stack gap={0}>
               <Title order={4} component={"span"} className={classes.title} data-list-item-title={""}>
                 {itemText}

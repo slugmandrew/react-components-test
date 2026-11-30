@@ -1,8 +1,7 @@
 import { FC, ReactNode, useId } from "react"
-import { Box, Group, Stack, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
+import { Box, Group, Indicator, Stack, Text, Title, Tooltip, useMantineTheme } from "@mantine/core"
 import classes from "./ActionCard.module.css"
 import { ActionItemProps, FormpipeIcon } from "../../../global/types"
-import { useModifiedIndicator } from "../../hooks/useModifiedIndicator"
 import { Icon } from "../Icon/Icon"
 import { BaseActionCard } from "../BaseActionCard/BaseActionCard"
 import { kebabCase } from "../../../utils/strings"
@@ -42,16 +41,15 @@ export const ActionCard: FC<ActionCardProps> = ({
   isDeactivated = false,
   ...rest
 }) => {
-  const { indicator, descriptionIds } = useModifiedIndicator(modified, describedBy)
   const autoId = useId()
-  // Assign unique ids for the label and value for accessibility
+  const modifiedId = `modified-${autoId}`
   const labelId = `action-label-${kebabCase(itemText)}-${autoId}`
 
   return (
     <BaseActionCard
       accentColor={accentColor}
       data-modified={modified || undefined}
-      aria-describedby={descriptionIds}
+      aria-describedby={modified ? [describedBy, modifiedId].filter(Boolean).join(" ") : describedBy}
       density={density}
       data-testid={`ActionCard-${itemText}`}
       aria-labelledby={labelId}
@@ -66,7 +64,13 @@ export const ActionCard: FC<ActionCardProps> = ({
             ) : (
               icon
             )}
-            {indicator}
+            {modified && (
+              <Indicator size={8} color={"green"} position={"middle-center"}>
+                <span hidden id={modifiedId}>
+                  Unsaved changes
+                </span>
+              </Indicator>
+            )}
             <Stack gap={0}>
               <Title order={3} component={"p"} className={classes.title} id={labelId} mod={{ density }} data-card-title={""}>
                 {itemText}
