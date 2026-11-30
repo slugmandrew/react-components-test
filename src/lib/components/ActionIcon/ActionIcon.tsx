@@ -37,7 +37,7 @@ export const ActionIcon = forwardRef<HTMLButtonElement, ActionIconProps>(
       <Tooltip label={tooltip} disabled={!tooltip}>
         <MantineActionIcon
           classNames={classes}
-          data-hover-color={hoverColor}
+          mod={{ hoverColor }}
           style={hoverColor ? { "--action-icon-hover-color": `var(--mantine-color-${hoverColor}-filled)` } : undefined}
           ref={ref}
           variant={variant}
