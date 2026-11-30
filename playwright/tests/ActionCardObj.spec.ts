@@ -1,6 +1,20 @@
 import { expect, test } from "playwright/fixtures/CustomTest"
 import { ActionCardObj } from "testing/ActionCardObj"
 
+test("keyboard focus is visible on primary buttons with and without secondary actions", async ({ actionCardPage, page }) => {
+  const first = actionCardPage.ActionCardOne.PrimaryAction
+  const second = actionCardPage.ActionCardTwo.PrimaryAction
+  await first.focus()
+  await page.keyboard.press("Tab")
+  await expect(second).toBeFocused()
+  await expect(second).toHaveCSS("outline-style", "solid")
+  await expect(second).toHaveCSS("outline-offset", "-2px")
+  await page.keyboard.press("Shift+Tab")
+  await expect(first).toBeFocused()
+  await expect(first).toHaveCSS("outline-style", "solid")
+  await expect(first).toHaveCSS("outline-offset", "-2px")
+})
+
 test("a transparent secondary action uses its theme colour only on hover", async ({ actionCardPage, page }) => {
   const action = actionCardPage.ActionCardTwo.Actions.getByRole("button", { name: "Secondary Action 2" })
   const icon = action.locator("svg")

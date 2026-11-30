@@ -69,17 +69,8 @@
   cursor: inherit;
 }
 
-.primaryAction {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid var(--mantine-primary-color-filled);
-    outline-offset: -2px;
-    border-radius: inherit;
-  }
+button.root:focus-visible,
+.primaryContent:focus-visible {
+  outline: 2px solid var(--mantine-color-text);
+  outline-offset: -2px;
 }
