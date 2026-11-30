@@ -42,6 +42,8 @@ describe.each(surfaces)("$name secondary actions", ({ render }) => {
     const onClick = vi.fn()
     const archive = vi.fn()
     renderWithMantine(render({ onClick, secondaryActions: [{ label: "Archive", icon: "file", onClick: archive }] }))
+    const primary = screen.getByRole("button", { name: "Record" })
+    expect(primary.querySelector("[data-card-actions]")).toBeNull()
     if (mobile) {
       fireEvent.click(screen.getByRole("button", { name: "Secondary Actions" }))
       fireEvent.click(await screen.findByRole("menuitem", { name: "Archive" }))
@@ -61,8 +63,4 @@ describe.each(surfaces)("$name secondary actions", ({ render }) => {
     fireEvent.click(screen.getByTestId("CardAction-Archive"))
     expect(archive).toHaveBeenCalledOnce()
   })
-
-  // The former sibling-button assertion belongs to the separate accessibility
-  // follow-up in docs/collection-rebase-accessibility.md. Callback isolation is
-  // covered above for both desktop actions and the mobile menu.
 })

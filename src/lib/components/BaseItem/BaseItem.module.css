@@ -52,6 +52,23 @@
   }
 }
 
+/* The primary button shares the surface grid with its sibling controls. Its content
+   remains directly under the pointer, including tooltips and inspectable icons. */
+.primaryContent {
+  grid-area: 1 / 1 / -1 / -1;
+  display: grid;
+  grid-template: subgrid / subgrid;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  cursor: inherit;
+}
+
 .primaryAction {
   position: absolute;
   inset: 0;

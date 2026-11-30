@@ -10,6 +10,7 @@ export type BaseItemProps = {
   disabled?: boolean
   active?: boolean
   modified?: boolean
+  actions?: ReactNode
   accentColor?: FormpipeColor
 } & BoxProps &
   AriaAttributes & {
@@ -29,30 +30,49 @@ export type BaseItemProps = {
  * @param modified - Apply modified styling independently of selection. Defaults to false.
  * @param active - Apply active/selected styling. Defaults to false.
  * @param classes - Additional Mantine style classes merged with the base card classes.
+ * @param actions - Secondary controls rendered alongside the primary content, in keyboard navigation order.
  * @param children - Main content; keep interactive controls outside the primary button when onClick is provided.
  */
 export const BaseItem = forwardRef<HTMLButtonElement, BaseItemProps>(
-  ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor, children, classes, ...rest }, ref) => {
+  ({ type = "card", onClick, disabled = false, modified = false, active = false, accentColor, actions, children, classes, ...rest }, ref) => {
     const actionable = !!onClick
     const clickable = actionable && !disabled
 
-    // Preserve the action role and native disabled state for assistive technology.
-    const component = actionable ? "button" : "section"
+    const separateButton = actionable && !!actions
+    const rootButton = actionable && !separateButton
+    // Keep caller-supplied action semantics on the focusable element.
+    const entries = Object.entries(rest)
+    const buttonAria = separateButton ? Object.fromEntries(entries.filter(([key]) => key.startsWith("aria-"))) : {}
+    const surfaceProps = separateButton ? Object.fromEntries(entries.filter(([key]) => !key.startsWith("aria-"))) : rest
 
     return (
       <Card
-        ref={ref}
-        component={component}
-        type={actionable ? "button" : undefined}
-        disabled={actionable ? disabled : undefined}
+        ref={separateButton ? undefined : ref}
+        component={rootButton ? "button" : "section"}
+        type={rootButton ? "button" : undefined}
+        disabled={rootButton ? disabled : undefined}
         classNames={mergeClassMaps(baseClasses, classes || {})}
-        mod={{ clickable, modified, active, disabled, type }}
-        onClick={!disabled ? onClick : undefined}
+        mod={{ clickable, modified, active, disabled, type, "with-actions": !!actions }}
+        onClick={rootButton && !disabled ? onClick : undefined}
         style={{
           "--card-accent-color": `light-dark(var(--mantine-color-${accentColor || "petroleum"}-1), var(--mantine-color-${accentColor || "petroleum"}-8)`,
         }}
-        {...rest}>
-        {children}
+        {...surfaceProps}>
+        {separateButton ? (
+          <button
+            type={"button"}
+            className={baseClasses.primaryContent}
+            data-card-primary-action={""}
+            ref={ref}
+            disabled={disabled}
+            onClick={onClick}
+            {...buttonAria}>
+            {children}
+          </button>
+        ) : (
+          children
+        )}
+        {actions}
       </Card>
     )
   },

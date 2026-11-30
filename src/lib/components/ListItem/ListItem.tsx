@@ -43,7 +43,14 @@ export const ListItem: FC<ListItemProps> = ({
   isDeactivated = false,
   ...rest
 }) => (
-  <BaseItem type={type} data-density={density} accentColor={accentColor} {...rest} data-list-item={""}>
+  <BaseItem
+    type={type}
+    classes={classes}
+    data-density={density}
+    accentColor={accentColor}
+    actions={secondaryActions?.length ? <SecondaryActions className={classes.secondaryActions} items={secondaryActions} /> : undefined}
+    {...rest}
+    data-list-item={""}>
     <Box className={classes.internalWrapper} mod={{ density, type }}>
       <Group wrap={"nowrap"} pr={"md"}>
         {typeof icon === "string" ? (
@@ -73,7 +80,6 @@ export const ListItem: FC<ListItemProps> = ({
         </Group>
       </Group>
       <div className={classes.summary}>{summary}</div>
-      {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
     </Box>
   </BaseItem>
 )

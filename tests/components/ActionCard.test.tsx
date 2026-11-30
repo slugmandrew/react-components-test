@@ -32,7 +32,7 @@ describe("ActionCard", () => {
       />,
     )
     const card = screen.getByRole("button", { name: "Invoice" })
-    expect(card).toHaveAttribute("data-density", density)
+    expect(screen.getByTestId("ActionCard-Invoice")).toHaveAttribute("data-density", density)
     if (density === "compact") {
       expect(screen.queryByText("Ready to review")).not.toBeInTheDocument()
       expect(screen.getByText("Ready", { exact: true })).toBeVisible()

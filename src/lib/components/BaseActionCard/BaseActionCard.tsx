@@ -1,7 +1,6 @@
 import { forwardRef, ReactNode } from "react"
 import classes from "./BaseActionCard.module.css"
 import { BaseItem } from "components/BaseItem/BaseItem"
-import { Group, Stack } from "@mantine/core"
 import { CommonCardProps, FormpipeColor } from "../../../global/types"
 import { SecondaryActions } from "components/SecondaryActions/SecondaryActions"
 import { CollectionDensity } from "../../utils/collection"
@@ -37,26 +36,13 @@ export type BaseActionCardProps = CommonCardProps & {
  */
 export const BaseActionCard = forwardRef<HTMLButtonElement, BaseActionCardProps>(
   ({ topSection, bottomSection, secondaryActions, density = "regular", ...rest }, ref) => {
+    const actions = secondaryActions?.length ? <SecondaryActions className={classes.secondaryActions} items={secondaryActions} /> : undefined
     return (
-      <BaseItem type={"card"} ref={ref} classes={classes} data-density={density} data-type={"card"} {...rest}>
-        <Stack className={classes.wrapper} gap={"xs"}>
-          <div className={classes.topSection}>{topSection}</div>
-          {density === "regular" ? (
-            <>
-              <div className={classes.bottomSection} data-card-secondary-section={""}>
-                {bottomSection}
-              </div>
-              {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
-            </>
-          ) : (
-            <Group mt={"xs"} align="flex-end">
-              <div className={classes.bottomSection} data-card-secondary-section={""}>
-                {bottomSection}
-              </div>
-              {secondaryActions && <SecondaryActions className={classes.secondaryActions} items={secondaryActions} />}
-            </Group>
-          )}
-        </Stack>
+      <BaseItem type={"card"} ref={ref} classes={classes} data-density={density} actions={actions} {...rest}>
+        <div className={classes.topSection}>{topSection}</div>
+        <div className={classes.bottomSection} data-card-secondary-section={""}>
+          {bottomSection}
+        </div>
       </BaseItem>
     )
   },

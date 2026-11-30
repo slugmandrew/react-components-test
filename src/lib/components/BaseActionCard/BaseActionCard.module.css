@@ -1,6 +1,10 @@
-/* .root.root here ensures this overrides any styles in BaseCard.module.css */
 .root {
-  composes: animate from "../../../global/animation.module.css";
+  --card-padding: var(--mantine-spacing-md);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  gap: var(--mantine-spacing-xs) 0;
+  min-height: 8rem;
 
   @media (min-width: $mantine-breakpoint-sm) {
     flex: 1 0 25rem;
@@ -8,45 +12,50 @@
     max-width: 50rem;
   }
 
-  height: 8rem;
-  min-height: 8rem;
+  &[data-with-actions][data-density="regular"] {
+    grid-template-rows: auto 1fr auto;
+  }
 
   &[data-density="compact"] {
-    height: auto;
+    --card-padding: 12px;
     min-height: 5rem;
-    max-height: none;
-
-    .wrapper {
-      padding: 12px;
-    }
   }
-}
-
-.wrapper {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: var(--mantine-spacing-md);
 }
 
 .topSection,
 .bottomSection {
-  text-align: start;
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin-inline: var(--card-padding);
+}
+
+.topSection {
+  grid-row: 1;
+  margin-top: var(--card-padding);
 }
 
 .bottomSection {
-  flex: 1;
-  min-width: 0;
-  align-items: flex-end;
+  grid-row: 2;
+  margin-bottom: var(--card-padding);
+  align-self: end;
+}
+
+.root[data-with-actions][data-density="compact"] .bottomSection {
+  grid-column: 1;
+  margin-inline-end: var(--mantine-spacing-xs);
+}
+
+.root[data-with-actions][data-density="regular"] .bottomSection {
+  margin-bottom: 0;
 }
 
 .secondaryActions {
-  padding-top: var(--mantine-spacing-xs);
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
+  grid-column: 2;
+  grid-row: -2 / -1;
   position: relative;
+  justify-self: end;
+  align-self: end;
+  margin: 0 var(--card-padding) var(--card-padding) 0;
 }
 
 /* Opacity preserves the actions' space and keeps them reachable by keyboard. */
