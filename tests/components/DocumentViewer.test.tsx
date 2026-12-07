@@ -1,4 +1,4 @@
-import { ReactNode, StrictMode } from "react"
+import { ReactNode, StrictMode, useState } from "react"
 import { ReactZoomPanPinchState } from "react-zoom-pan-pinch"
 import { MantineProvider } from "@mantine/core"
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
@@ -226,6 +226,7 @@ describe("DocumentViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Paint page 1" }))
 
     expect(onPdfLoadSuccess).toHaveBeenCalledOnce()
+    expect(onPdfLoadSuccess).toHaveBeenCalledWith({ pageCount: 3 })
     expect(screen.getByText("Page 1 of 3")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
 
@@ -234,6 +235,37 @@ describe("DocumentViewer", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
     expect(screen.getByText("Page 3 of 3")).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
+  })
+
+  it("shares single-page selection with an external controller", async () => {
+    const data = new Blob(["pdf"])
+    const ControlledPreview = () => {
+      const [pageNumber, setPageNumber] = useState(2)
+      return (
+        <>
+          <button onClick={() => setPageNumber(1)}>Select first page</button>
+          <output aria-label="Selected page">{pageNumber}</output>
+          <DocumentViewer data={data} contentType="application/pdf" paging={{ pageNumber, onPageNumberChange: setPageNumber }} />
+        </>
+      )
+    }
+    renderWithMantine(<ControlledPreview />)
+    fireEvent.click(await screen.findByRole("button", { name: "Finish loading PDF" }))
+    expect(screen.getAllByTestId("pdf-page")).toHaveLength(1)
+    expect(screen.getByTestId("pdf-page")).toHaveAttribute("data-page-number", "2")
+    fireEvent.click(screen.getByRole("button", { name: "Paint page 2" }))
+    expect(screen.getByRole("region", { name: "PDF pages" })).toHaveAttribute("aria-busy", "false")
+
+    fireEvent.click(screen.getByRole("button", { name: "Next page" }))
+    expect(screen.getByLabelText("Selected page")).toHaveTextContent("3")
+    expect(screen.getByTestId("pdf-page")).toHaveAttribute("data-page-number", "3")
+    expect(screen.getByRole("button", { name: "Next page" })).toBeDisabled()
+
+    fireEvent.click(screen.getByRole("button", { name: "Previous page" }))
+    expect(screen.getByLabelText("Selected page")).toHaveTextContent("2")
+    fireEvent.click(screen.getByRole("button", { name: "Select first page" }))
+    expect(screen.getByTestId("pdf-page")).toHaveAttribute("data-page-number", "1")
+    expect(screen.getByRole("button", { name: "Previous page" })).toBeDisabled()
   })
 
   it("keeps the toolbar stable and shows loading until the first page is painted", async () => {

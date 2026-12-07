@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { useState } from "react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { DocumentViewer } from "./DocumentViewer"
 import SearchablePDF from "../../../storybook/assets/searchable.pdf"
@@ -26,6 +27,7 @@ const meta = {
     contentType: { control: false },
     onPdfLoadError: { control: false },
     onPdfLoadSuccess: { control: false },
+    paging: { control: false },
   },
   decorators: [
     (Story) => (
@@ -75,6 +77,47 @@ export const PDF: Story = {
     await waitFor(() => expect(page.getBoundingClientRect().width).toBeGreaterThan(initialWidth))
     await userEvent.click(canvas.getByRole("button", { name: "Fit width" }))
     await waitFor(() => expect(Math.abs(page.getBoundingClientRect().width - initialWidth)).toBeLessThan(1))
+  },
+}
+
+export const ControlledPDF: Story = {
+  args: { contentType: "application/pdf" },
+  loaders: [blobLoader(DummyPDF)],
+  render: function ControlledPreview(args, { loaded }) {
+    const [pageNumber, setPageNumber] = useState(2)
+    return (
+      <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+        <div role="group" aria-label="External page selection">
+          {[1, 2, 3, 4, 5].map((page) => (
+            <button key={page} aria-pressed={pageNumber === page} onClick={() => setPageNumber(page)}>
+              Select page {page}
+            </button>
+          ))}
+        </div>
+        <div style={{ flex: 1, minHeight: 0 }}>
+          <DocumentViewer {...args} data={loaded.data} paging={{ pageNumber, onPageNumberChange: setPageNumber }} />
+        </div>
+      </div>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const toolbar = within(await canvas.findByRole("toolbar", { name: "PDF controls" }))
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Next page" })).toBeEnabled(), { timeout: 15_000 })
+    await expect(toolbar.getByText("Page 2 of 5")).toBeInTheDocument()
+    await expect(canvas.getAllByLabelText(/^PDF page \d+$/)).toHaveLength(1)
+    await userEvent.click(canvas.getByRole("button", { name: "Next page" }))
+    await expect(canvas.getByRole("button", { name: "Select page 3" })).toHaveAttribute("aria-pressed", "true")
+    await expect(canvas.getByLabelText("PDF page 3")).toBeInTheDocument()
+    await userEvent.click(canvas.getByRole("button", { name: "Select page 1" }))
+    await expect(toolbar.getByText("Page 1 of 5")).toBeInTheDocument()
+    await expect(canvas.getByRole("button", { name: "Previous page" })).toBeDisabled()
+    const viewport = canvas.getByRole("region", { name: "PDF pages" })
+    await waitFor(() => expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight))
+    viewport.scrollTop = 100
+    viewport.dispatchEvent(new Event("scroll"))
+    await expect(viewport.scrollTop).toBe(100)
+    await expect(toolbar.getByText("Page 1 of 5")).toBeInTheDocument()
   },
 }
 
