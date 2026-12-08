@@ -113,7 +113,7 @@ export const WithMenuScroll: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Expand sidebar" }))
     await userEvent.click(canvas.getByRole("link", { name: "Invoices" }))
     await waitFor(() => expect(canvas.getByRole("link", { name: "Invoice Settings" })).toBeVisible())
-    await userEvent.click(canvas.getByRole("button", { name: "Profile" }))
+    await userEvent.click(canvas.getByRole("link", { name: "Profile" }))
     const profile = await canvas.findByRole("link", { name: "Profile Settings" })
     await userEvent.click(profile)
     await expect(profile).toHaveAttribute("aria-current", "page")
@@ -128,7 +128,7 @@ export const WithSubMenu: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const body = within(canvasElement.ownerDocument.body)
-    const item = canvas.getByRole("button", { name: "Profile" })
+    const item = canvas.getByRole("link", { name: "Profile" })
     const home = canvas.getByRole("link", { name: "Home" })
     home.focus()
     await userEvent.hover(item)
@@ -145,7 +145,7 @@ export const WithSubMenu: Story = {
     await expect(item).toHaveAttribute("data-active", "true")
     await userEvent.click(canvas.getByRole("button", { name: "Expand sidebar" }))
     await expect(canvas.getByRole("link", { name: "Profile Settings" })).toBeVisible()
-    await userEvent.hover(canvas.getByRole("button", { name: "Profile" }))
+    await userEvent.hover(canvas.getByRole("link", { name: "Profile" }))
     await expect(body.queryByRole("menu")).not.toBeInTheDocument()
   },
 }
@@ -163,13 +163,53 @@ export const KeyboardNavigation: Story = {
     await userEvent.keyboard("{Escape}")
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument())
     await waitFor(() => expect(invoices).toHaveFocus())
-    const profile = canvas.getByRole("button", { name: "Profile" })
+    const profile = canvas.getByRole("link", { name: "Profile" })
     profile.focus()
     await userEvent.keyboard("{Enter}")
     await waitFor(() => expect(body.getByRole("menuitem", { name: "Profile Settings" })).toHaveFocus())
     await expect(profile).toHaveAttribute("aria-expanded", "true")
     await expect(profile).toHaveAttribute("data-active", "true")
     await expect(home).toHaveAttribute("aria-current", "page")
+  },
+}
+
+export const SpaceActivatesLeafParentLink: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const environments = canvas.getByRole("link", { name: "Manage Environments" })
+    environments.focus()
+    await userEvent.keyboard(" ")
+    await waitFor(() => expect(environments).toHaveAttribute("aria-current", "page"))
+  },
+}
+
+export const SpaceDisclosesParentWithChildren: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const body = within(canvasElement.ownerDocument.body)
+    const home = canvas.getByRole("link", { name: "Home" })
+    const invoices = canvas.getByRole("link", { name: "Invoices" })
+    invoices.focus()
+    await userEvent.keyboard(" ")
+    await waitFor(() => expect(body.getByRole("menuitem", { name: "Invoice Settings" })).toHaveFocus())
+    await expect(home).toHaveAttribute("aria-current", "page")
+    await expect(invoices).not.toHaveAttribute("aria-current")
+  },
+}
+
+export const SpaceActivatesMenuItemLink: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const body = within(canvasElement.ownerDocument.body)
+    const profile = canvas.getByRole("link", { name: "Profile" })
+    profile.focus()
+    await userEvent.keyboard("{ArrowRight}")
+    const settings = await body.findByRole("menuitem", { name: "Profile Settings" })
+    await waitFor(() => expect(settings).toHaveFocus())
+    await userEvent.keyboard(" ")
+    await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument())
+    await userEvent.click(canvas.getByRole("button", { name: "Expand sidebar" }))
+    await expect(await canvas.findByRole("link", { name: "Profile Settings" })).toHaveAttribute("aria-current", "page")
   },
 }
 
@@ -199,7 +239,7 @@ export const TabNavigation: Story = {
     const canvas = within(canvasElement)
     const body = within(canvasElement.ownerDocument.body)
     const home = canvas.getByRole("link", { name: "Home" })
-    const profile = canvas.getByRole("button", { name: "Profile" })
+    const profile = canvas.getByRole("link", { name: "Profile" })
     home.focus()
     await userEvent.tab()
     await expect(profile).toHaveFocus()
@@ -240,7 +280,7 @@ export const ExpandedKeyboardNavigation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     const home = canvas.getByRole("link", { name: "Home" })
-    const profile = canvas.getByRole("button", { name: "Profile" })
+    const profile = canvas.getByRole("link", { name: "Profile" })
     home.focus()
     await userEvent.tab()
     await expect(profile).toHaveFocus()
@@ -274,7 +314,7 @@ export const ExpandedKeyboardNavigation: Story = {
 export const InstantMenuSwitching: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    const profile = canvas.getByRole("button", { name: "Profile" })
+    const profile = canvas.getByRole("link", { name: "Profile" })
     const invoices = canvas.getByRole("link", { name: "Invoices" })
     let previousPanel: HTMLElement | null = null
     for (const target of [profile, invoices, profile, invoices]) {
@@ -303,7 +343,7 @@ export const InstantMenuSwitching: Story = {
 export const MenuLeaveTransition: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.hover(canvas.getByRole("button", { name: "Profile" }))
+    await userEvent.hover(canvas.getByRole("link", { name: "Profile" }))
     const dropdown = await canvas.findByTestId("Profile-popover-menu-dropdown")
     await waitFor(() => expect(dropdown).toBeVisible())
     await userEvent.hover(dropdown)
