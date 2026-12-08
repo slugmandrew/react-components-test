@@ -2,7 +2,7 @@ import { FormpipeMantineProvider } from "../../../src/lib/main"
 import { screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { CollectionFilter, CollectionDisplayOptions } from "../../../src/lib/components/Collection/CollectionControls"
-import { CollectionLayout, CollectionPagination } from "../../../src/lib/components/Collection/Collection"
+import { CollectionLayout } from "../../../src/lib/components/Collection/Collection"
 import { FC } from "react"
 import { CollectionGrouping, CollectionOptions, useCollection } from "../../../src/lib/hooks/useCollection"
 import { render } from "./render"
@@ -41,7 +41,7 @@ const Browser: FC<BrowserProps> = ({
     label,
     items,
     ...namedCollection,
-    pageSize: 20,
+    batchSize: 20,
     defaultView,
     availableViews,
     availableDensities,
@@ -70,7 +70,6 @@ const Browser: FC<BrowserProps> = ({
             )}
           />
         </section>
-        <CollectionPagination {...collection} />
       </main>
     </>
   )
@@ -87,19 +86,21 @@ describe("detached collection controls", () => {
     vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(768)
   })
   afterEach(() => vi.restoreAllMocks())
-  test("shares state between header, popover and results; groups before paging and resets page when grouping changes", async () => {
+  test("shares state between header, popover and results; groups before revealing and returns to the first batch when grouping changes", async () => {
     const user = userEvent.setup()
     render(<Browser />)
     expect(screen.queryByRole("status")).toBeNull()
     expect(screen.queryByLabelText("Sort definitions")).toBeNull()
     expect(results()[0]).toBe("Item 2")
     expect(screen.getByText("Even", { exact: true })).toBeVisible()
-    await user.click(screen.getByRole("button", { name: "3" }))
-    expect(results()).toEqual(["Item 41"])
+    expect(screen.queryByText("Odd", { exact: true })).toBeNull()
+    await user.click(screen.getByRole("button", { name: "Show more (21 remaining)" }))
+    expect(results()).toHaveLength(40)
     expect(screen.getByText("Odd", { exact: true })).toBeVisible()
     await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
     await user.click(await screen.findByRole("switch", { name: "Parity" }))
     expect(results()[0]).toBe("Item 1")
+    expect(results()).toHaveLength(20)
     expect(screen.queryByRole("heading")).toBeNull()
     await user.click(screen.getByRole("combobox", { name: "Sort definitions" }))
     await user.click(await screen.findByRole("option", { name: "Label Z–A" }))
@@ -168,10 +169,10 @@ describe("detached collection controls", () => {
     expect(screen.queryByRole("combobox", { name: "Group by" })).toBeNull()
   })
 
-  test("changes density from either view without changing the page", async () => {
+  test("changes density from either view without hiding revealed items", async () => {
     const user = userEvent.setup()
     render(<Browser />)
-    await user.click(screen.getByRole("button", { name: "2" }))
+    await user.click(screen.getByRole("button", { name: "Show more (21 remaining)" }))
     const pageItems = results()
     await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
     expect(await screen.findByRole("button", { name: "Regular" })).toHaveAttribute("aria-pressed", "true")
@@ -179,7 +180,7 @@ describe("detached collection controls", () => {
     await user.keyboard("{Enter}")
     expect(screen.getByRole("button", { name: "Compact" })).toHaveAttribute("aria-pressed", "true")
     expect(screen.getByRole("button", { name: "Compact" })).toHaveFocus()
-    expect(screen.getByText("Showing 21–40 of 41")).toBeVisible()
+    expect(screen.getByText("Showing 40 of 41 definitions")).toBeVisible()
     expect(results()).toEqual(pageItems)
     for (const item of within(screen.getByRole("region", { name: "Results" })).getAllByText(/^Item \d+$/)) {
       expect(item).toHaveAttribute("data-density", "compact")
@@ -208,7 +209,7 @@ describe("detached collection controls", () => {
   test("switches both views in compact-only mode without showing density controls", async () => {
     const user = userEvent.setup()
     render(<Browser availableDensities={["compact"]} />)
-    await user.click(screen.getByRole("button", { name: "2" }))
+    await user.click(screen.getByRole("button", { name: "Show more (21 remaining)" }))
     const pageItems = results()
     await user.click(screen.getByRole("button", { name: "Display options for definitions" }))
     expect(await screen.findByRole("button", { name: "Grid" })).toHaveAttribute("aria-pressed", "true")

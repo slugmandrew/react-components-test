@@ -16,7 +16,7 @@ const options: CollectionOptions<Item> = {
   label: "items",
   items,
   ...namedCollection,
-  pageSize: 2,
+  batchSize: 2,
   defaultView: "list",
   groupings: [
     {
@@ -58,7 +58,7 @@ describe("useCollection saved preferences", () => {
     expect(storedPreferences()).toEqual({ defaultView: "grid", defaultDensity: "compact", defaultGroupings: { items: "reverse-group" } })
     first.unmount()
     const second = renderHook(() => useCollection(options))
-    expect(second.result.current).toMatchObject({ view: "grid", density: "compact", groupBy: "reverse-group", query: "", page: 1 })
+    expect(second.result.current).toMatchObject({ view: "grid", density: "compact", groupBy: "reverse-group", query: "" })
   })
 
   test("uses saved preferences on the first render, ahead of the collection defaults", () => {
@@ -118,18 +118,20 @@ describe("useCollection saved preferences", () => {
 })
 
 describe("useCollection lifecycle", () => {
-  test("keeps query, sort and page local, retains them on rerender and resets them on remount", () => {
+  test("keeps query, sort and revealed items local, retains them on rerender and resets them on remount", () => {
     const first = renderHook((props) => useCollection(props), { initialProps: options })
     act(() => {
       first.result.current.setQuery("item")
       first.result.current.setSort("desc")
     })
-    act(() => first.result.current.setPage(2))
+    act(() => first.result.current.showMore())
     first.rerender({ ...options, items: [...items] })
-    expect(first.result.current).toMatchObject({ query: "item", sort: "desc", page: 2 })
+    expect(first.result.current).toMatchObject({ query: "item", sort: "desc", remaining: 1 })
+    expect(first.result.current.items).toHaveLength(4)
     first.unmount()
     const second = renderHook(() => useCollection(options))
-    expect(second.result.current).toMatchObject({ query: "", sort: "asc", view: "list", groupBy: "group", page: 1 })
+    expect(second.result.current).toMatchObject({ query: "", sort: "asc", view: "list", groupBy: "group", remaining: 3 })
+    expect(second.result.current.items).toHaveLength(2)
     expect(storedPreferences()).toEqual({})
   })
 
@@ -142,16 +144,16 @@ describe("useCollection lifecycle", () => {
     expect(second.result.current.count).toBe(5)
   })
 
-  test("groups before pagination, sorts naturally within groups and leaves source data untouched", () => {
+  test("groups before revealing a batch, sorts naturally within groups and leaves source data untouched", () => {
     const original = structuredClone(items)
     const { result } = renderHook(() => useCollection(options))
     expect(result.current.items.map((item) => item.name)).toEqual(["one", "ten"])
     act(() => result.current.setSort("desc"))
     expect(result.current.items.map((item) => item.name)).toEqual(["ten", "one"])
-    act(() => result.current.setPage(2))
-    expect(result.current.items.map((item) => item.name)).toEqual(["four", "three"])
+    act(() => result.current.showMore())
+    expect(result.current.items.map((item) => item.name)).toEqual(["ten", "one", "four", "three"])
     act(() => result.current.setGroupBy("reverse-group"))
-    expect(result.current.page).toBe(1)
+    expect(result.current.remaining).toBe(3)
     expect(result.current.items.map((item) => item.name)).toEqual(["four", "three"])
     act(() => result.current.setQuery("one"))
     expect(result.current.filteredItems.map((item) => item.name)).toEqual(["one"])
@@ -178,42 +180,57 @@ describe("useCollection lifecycle", () => {
     expect(result.current.groupBy).toBe("none")
   })
 
-  test.each(["query", "sort", "grouping"] as const)("%s changes reset the current page", (change) => {
+  test.each(["query", "sort", "grouping"] as const)("%s changes return to the first batch", (change) => {
     const { result } = renderHook(() => useCollection(options))
-    act(() => result.current.setPage(3))
+    act(() => result.current.showMore())
+    act(() => result.current.showMore())
+    expect(result.current.items).toHaveLength(5)
     act(() => {
       if (change === "query") result.current.setQuery("item")
       if (change === "sort") result.current.setSort("desc")
       if (change === "grouping") result.current.setGroupBy("none")
     })
-    expect(result.current.page).toBe(1)
+    expect(result.current.items).toHaveLength(2)
+    expect(result.current.remaining).toBe(3)
   })
 
-  test("view changes retain the current page and explicit page requests are clamped", () => {
+  test("view and density changes keep the revealed items and showMore stops at the end", () => {
     const { result } = renderHook(() => useCollection(options))
-    act(() => result.current.setPage(99))
-    expect(result.current.page).toBe(3)
-    act(() => result.current.setView("grid"))
-    expect(result.current.page).toBe(3)
-    act(() => result.current.setPage(0))
-    expect(result.current.page).toBe(1)
+    act(() => result.current.showMore())
+    expect(result.current).toMatchObject({ count: 5, remaining: 1 })
+    act(() => {
+      result.current.setView("grid")
+      result.current.setDensity("compact")
+    })
+    expect(result.current.items).toHaveLength(4)
+    act(() => result.current.showMore())
+    expect(result.current.items).toHaveLength(5)
+    expect(result.current.remaining).toBe(0)
+    act(() => result.current.showMore())
+    expect(result.current.items).toHaveLength(5)
+    expect(result.current.remaining).toBe(0)
   })
 
-  test.each([{ smaller: items.slice(0, 3) }, { smaller: [] }])("commits the clamped page after data shrinks, even if later restored", ({ smaller }) => {
+  test.each([{ smaller: items.slice(0, 3) }, { smaller: [] }])("keeps the revealed number while data shrinks and is later restored", ({ smaller }) => {
     const { result, rerender } = renderHook((data) => useCollection({ ...options, items: data }), { initialProps: items })
-    act(() => result.current.setPage(3))
+    act(() => result.current.showMore())
     rerender(smaller)
-    const expected = smaller.length ? 2 : 1
-    expect(result.current.page).toBe(expected)
+    expect(result.current.items).toHaveLength(smaller.length)
+    expect(result.current.remaining).toBe(0)
+    act(() => result.current.showMore())
     rerender(items)
-    expect(result.current.page).toBe(expected)
+    expect(result.current.items).toHaveLength(4)
+    expect(result.current.remaining).toBe(1)
   })
 
-  test("shows every matching item without pagination and exposes matching and label comparison", () => {
-    const { result } = renderHook(() => useCollection({ ...options, pageSize: undefined }))
-    act(() => result.current.setPage(3))
-    expect(result.current.page).toBe(1)
-    expect(result.current.pages).toBe(1)
+  test("shows up to 100 matching items by default and exposes matching and label comparison", () => {
+    const many = Array.from({ length: 101 }, (_, index) => ({ name: `many-${index}`, label: `Many ${index}`, group: 0 }))
+    const large = renderHook(() => useCollection({ ...options, items: many, batchSize: undefined }))
+    expect(large.result.current.items).toHaveLength(100)
+    expect(large.result.current.remaining).toBe(1)
+    large.unmount()
+    const { result } = renderHook(() => useCollection({ ...options, batchSize: undefined }))
+    expect(result.current.remaining).toBe(0)
     expect(result.current.items).toHaveLength(5)
     act(() => result.current.setQuery(" ten "))
     expect(result.current.matches(items[0])).toBe(true)
@@ -224,30 +241,33 @@ describe("useCollection lifecycle", () => {
 })
 
 describe("derived collection groups", () => {
-  test("partitions a global page across group boundaries and retains matching group counts", () => {
-    const { result } = renderHook(() => useCollection({ ...options, pageSize: 3 }))
+  test("partitions the revealed items across group boundaries and retains matching group counts", () => {
+    const { result } = renderHook(() => useCollection({ ...options, batchSize: 3 }))
     expect(result.current.groups).toEqual([
       { key: "0", label: "First", items: [items[2], items[0]], count: 2 },
       { key: "1", label: "Second", items: [items[1]], count: 3 },
     ])
     expect(result.current.groups?.flatMap((group) => group.items)).toEqual(result.current.items)
-    act(() => result.current.setPage(2))
-    expect(result.current.groups).toEqual([{ key: "1", label: "Second", items: [items[3], items[4]], count: 3 }])
-    expect(result.current.items).toEqual([items[3], items[4]])
+    act(() => result.current.showMore())
+    expect(result.current.groups).toEqual([
+      { key: "0", label: "First", items: [items[2], items[0]], count: 2 },
+      { key: "1", label: "Second", items: [items[1], items[3], items[4]], count: 3 },
+    ])
+    expect(result.current.items).toEqual([items[2], items[0], items[1], items[3], items[4]])
     act(() => result.current.setQuery("one"))
-    expect(result.current.page).toBe(1)
+    expect(result.current.remaining).toBe(0)
     expect(result.current.groups).toEqual([{ key: "0", label: "First", items: [items[2]], count: 1 }])
     act(() => result.current.setQuery("absent"))
     expect(result.current.groups).toEqual([])
     expect(result.current.count).toBe(0)
   })
 
-  test("turning grouping off returns all matches in label order and resets the page", () => {
-    const { result } = renderHook(() => useCollection({ ...options, pageSize: 3 }))
-    act(() => result.current.setPage(2))
+  test("turning grouping off returns matches in label order and returns to the first batch", () => {
+    const { result } = renderHook(() => useCollection({ ...options, batchSize: 3 }))
+    act(() => result.current.showMore())
     act(() => result.current.setGroupBy("none"))
     expect(result.current.groups).toBeUndefined()
-    expect(result.current.page).toBe(1)
+    expect(result.current.remaining).toBe(2)
     expect(result.current.items).toEqual([items[2], items[1], items[3]])
     act(() => result.current.setGroupBy("group"))
     expect(result.current.groups?.map((group) => group.key)).toEqual(["0", "1"])
@@ -258,7 +278,7 @@ describe("derived collection groups", () => {
     const { result } = renderHook(() =>
       useCollection({
         ...options,
-        pageSize: 3,
+        batchSize: 3,
         groupings: [
           {
             value: "group",
@@ -280,8 +300,11 @@ describe("derived collection groups", () => {
     ])
     expect(result.current.filteredItems).toEqual([items[0], items[2], items[1], items[3], items[4]])
     expect(result.current.count).toBe(items.length)
-    act(() => result.current.setPage(2))
-    expect(result.current.groups).toEqual([{ key: "other", label: "Other", items: [items[3], items[4]], count: 4 }])
+    act(() => result.current.showMore())
+    expect(result.current.groups).toEqual([
+      { key: "priority", label: "Priority", items: [items[0]], count: 1 },
+      { key: "other", label: "Other", items: [items[2], items[1], items[3], items[4]], count: 4 },
+    ])
   })
 
   test("rejects undeclared keys rather than silently inventing a group", () => {
@@ -314,10 +337,10 @@ describe("derived collection groups", () => {
   })
 
   test("recomputes membership, labels and order when the selected definition changes", () => {
-    const { result, rerender } = renderHook((props) => useCollection(props), { initialProps: { ...options, pageSize: undefined } })
+    const { result, rerender } = renderHook((props) => useCollection(props), { initialProps: { ...options, batchSize: undefined } })
     rerender({
       ...options,
-      pageSize: undefined,
+      batchSize: undefined,
       groupings: [
         {
           value: "group",
@@ -371,21 +394,23 @@ describe("derived collection groups", () => {
   })
 })
 
-test("density defaults to regular, changes without resetting browsing state and outlives a remount", () => {
+test("density defaults to regular, changes without resetting browsing state or revealed items and outlives a remount", () => {
   const { result, rerender, unmount } = renderHook((props) => useCollection(props), { initialProps: options })
   expect(result.current.density).toBe("regular")
   act(() => {
     result.current.setQuery("item")
     result.current.setSort("desc")
-    result.current.setPage(2)
+  })
+  act(() => {
+    result.current.showMore()
     result.current.setDensity("compact")
   })
-  expect(result.current).toMatchObject({ density: "compact", query: "item", sort: "desc", groupBy: "group", page: 2 })
+  expect(result.current).toMatchObject({ density: "compact", query: "item", sort: "desc", groupBy: "group", remaining: 1 })
   act(() => result.current.setView("grid"))
   rerender({ ...options, defaultDensity: "regular" })
-  expect(result.current).toMatchObject({ density: "compact", view: "grid", page: 2 })
+  expect(result.current).toMatchObject({ density: "compact", view: "grid", remaining: 1 })
   act(() => result.current.setDensity("regular"))
-  expect(result.current).toMatchObject({ density: "regular", page: 2 })
+  expect(result.current).toMatchObject({ density: "regular", remaining: 1 })
   unmount()
   const next = renderHook(() => useCollection({ ...options, defaultDensity: "compact" }))
   expect(next.result.current.density).toBe("regular")
@@ -415,11 +440,10 @@ describe("collection presentation choices", () => {
     act(() => {
       result.current.setQuery("item")
       result.current.setSort("desc")
-      result.current.setPage(2)
       result.current.setView(view === "grid" ? "list" : "grid")
       result.current.setDensity("regular")
     })
-    expect(result.current).toMatchObject({ view, density: "compact", query: "item", sort: "desc", page: 2, groupBy: "group" })
+    expect(result.current).toMatchObject({ view, density: "compact", query: "item", sort: "desc", groupBy: "group" })
   })
 
   test("applies changed restrictions immediately while remembering the preferred selection", () => {
@@ -427,12 +451,12 @@ describe("collection presentation choices", () => {
     act(() => {
       result.current.setView("grid")
       result.current.setDensity("compact")
-      result.current.setPage(2)
+      result.current.showMore()
     })
     rerender({ ...options, availableViews: ["list"], availableDensities: ["regular"] })
-    expect(result.current).toMatchObject({ view: "list", density: "regular", page: 2 })
+    expect(result.current).toMatchObject({ view: "list", density: "regular", remaining: 1 })
     rerender(options)
-    expect(result.current).toMatchObject({ view: "grid", density: "compact", page: 2 })
+    expect(result.current).toMatchObject({ view: "grid", density: "compact", remaining: 1 })
   })
 
   test.each(["availableViews", "availableDensities"] as const)("rejects an empty %s configuration", (key) => {

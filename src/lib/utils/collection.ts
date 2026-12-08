@@ -52,17 +52,6 @@ export function filterCollectionTree<T extends { children: T[] }>(entries: T[], 
     .sort(compare)
 }
 
-/**
- * Bounds a requested page to the available range, using page one for an empty collection.
- * @param page - Requested one-based page number.
- * @param count - Number of filtered items.
- * @param pageSize - Positive number of items per page.
- * @returns A page between one and the last available page.
- */
-export function clampCollectionPage(page: number, count: number, pageSize: number): number {
-  return Math.max(1, Math.min(page, Math.max(1, Math.ceil(count / pageSize))))
-}
-
 /** Accessors for named entities: display label for sorting, internal name for identity and filtering. */
 export const namedCollection = {
   getLabel: (item: { label: string }): string => item.label,

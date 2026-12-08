@@ -2,7 +2,7 @@ import { SectionHeader } from "../../../src/lib/components/SectionHeader/Section
 import { CheckboxCard, FormpipeMantineProvider } from "../../../src/lib/main"
 import { screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { CollectionLayout, CollectionPagination } from "../../../src/lib/components/Collection/Collection"
+import { CollectionLayout } from "../../../src/lib/components/Collection/Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "../../../src/lib/components/Collection/CollectionControls"
 import { CollectionGrouping, useCollection } from "../../../src/lib/hooks/useCollection"
 import { FC, useState } from "react"
@@ -24,7 +24,7 @@ const Browser: FC<BrowserProps> = ({ data = items, groupings, unpaged = false, v
     label: "definitions",
     items: data,
     ...namedCollection,
-    pageSize: unpaged ? undefined : 20,
+    batchSize: unpaged ? undefined : 20,
     groupings,
     defaultGroupBy: groupings?.[0]?.value,
     defaultView,
@@ -40,7 +40,6 @@ const Browser: FC<BrowserProps> = ({ data = items, groupings, unpaged = false, v
         renderGridItem={(item) => <div data-testid={"grid-item"}>{item.label}</div>}
         renderListItem={(item) => <div data-testid={"list-item"}>{item.label}</div>}
       />
-      <CollectionPagination {...collection} />
     </>
   )
 }
@@ -50,6 +49,8 @@ async function showOptions(user: ReturnType<typeof userEvent.setup>) {
   if (trigger.getAttribute("aria-expanded") !== "true") await user.click(trigger)
   await screen.findByRole("dialog", { name: "Display options for definitions" })
 }
+
+const showMore = (user: ReturnType<typeof userEvent.setup>) => user.click(screen.getByRole("button", { name: /^Show more/ }))
 
 async function sortDescending(user: ReturnType<typeof userEvent.setup>) {
   await showOptions(user)
@@ -66,24 +67,43 @@ describe("collection browsing", () => {
     vi.spyOn(HTMLElement.prototype, "clientHeight", "get").mockReturnValue(768)
   })
   afterEach(() => vi.restoreAllMocks())
-  test("shows the full collection by default, including matches beyond the former page boundary", async () => {
+  test("shows a collection that fits the default batch in full, without a Show more control", async () => {
     const user = userEvent.setup()
     render(<Browser unpaged />)
     expect(screen.getAllByText(/^Item \d+$/)).toHaveLength(41)
-    expect(screen.queryByLabelText("Collection pages")).toBeNull()
+    expect(screen.queryByRole("button", { name: /^Show more/ })).toBeNull()
+    expect(screen.queryByText(/^Showing/)).toBeNull()
     await user.type(screen.getByLabelText("Filter definitions"), "item-41")
     expect(screen.getByText("Item 41")).toBeTruthy()
     expect(screen.queryByText("Item 1")).toBeNull()
     await user.click(screen.getByRole("button", { name: "Clear definitions filter" }))
     expect(screen.getAllByText(/^Item \d+$/)).toHaveLength(41)
   })
-  test("reaches the final page, resets for a filter, and retains the query while switching views", async () => {
+  test("reveals further batches below the first, then moves focus to the results when none remain", async () => {
     const user = userEvent.setup()
     render(<Browser />)
-    await user.click(screen.getByRole("button", { name: "3" }))
+    expect(screen.getAllByText(/^Item \d+$/)).toHaveLength(20)
+    expect(screen.getByText("Showing 20 of 41 definitions")).toHaveAttribute("aria-live", "polite")
+    await user.click(screen.getByRole("button", { name: "Show more (21 remaining)" }))
+    expect(screen.getAllByText(/^Item \d+$/)).toHaveLength(40)
+    expect(screen.getByText("Item 1")).toBeTruthy()
+    expect(screen.getByText("Showing 40 of 41 definitions")).toBeTruthy()
+    expect(screen.getByRole("button", { name: "Show more (1 remaining)" })).toHaveFocus()
+    await user.keyboard("{Enter}")
+    expect(screen.getAllByText(/^Item \d+$/)).toHaveLength(41)
+    expect(screen.queryByRole("button", { name: /^Show more/ })).toBeNull()
+    expect(screen.queryByText(/^Showing/)).toBeNull()
+    expect(document.activeElement).toContainElement(screen.getByText("Item 41"))
+  })
+  test("returns to the first batch for a filter and retains the query while switching views", async () => {
+    const user = userEvent.setup()
+    render(<Browser />)
+    await showMore(user)
+    await showMore(user)
     expect(screen.getByText("Item 41")).toBeTruthy()
-    expect(screen.queryByText("Item 1")).toBeNull()
-    await user.type(screen.getByLabelText("Filter definitions"), "item-2")
+    await user.type(screen.getByLabelText("Filter definitions"), "item")
+    expect(screen.getAllByText(/^Item \d+$/)).toHaveLength(20)
+    await user.type(screen.getByLabelText("Filter definitions"), "-2")
     expect(screen.getByRole("status").textContent).toBe("11 of 41 definitions")
     await showOptions(user)
     await user.click(await screen.findByRole("button", { name: "List" }))
@@ -91,7 +111,7 @@ describe("collection browsing", () => {
     expect(screen.getByText("Item 2")).toBeTruthy()
     expect(screen.getByRole("button", { name: "List" }).getAttribute("aria-pressed")).toBe("true")
   })
-  test("sorts the entire collection before paging and keeps the input focused during typing", async () => {
+  test("sorts the entire collection before revealing a batch and keeps the input focused during typing", async () => {
     const user = userEvent.setup()
     render(<Browser />)
     await sortDescending(user)
@@ -104,7 +124,7 @@ describe("collection browsing", () => {
     await user.click(screen.getByRole("button", { name: "Clear filter" }))
     expect(screen.getByText("Item 41")).toBeTruthy()
   })
-  test("preserves group order when reversing labels and paginates after grouping", async () => {
+  test("preserves group order when reversing labels and reveals batches after grouping", async () => {
     const user = userEvent.setup()
     render(
       <Browser
@@ -124,14 +144,16 @@ describe("collection browsing", () => {
     await sortDescending(user)
     expect(screen.getByText("Item 40")).toBeTruthy()
     expect(screen.queryByText("Item 41")).toBeNull()
-    await user.click(screen.getByRole("button", { name: "2" }))
+    expect(screen.queryByText("Odd", { exact: true })).toBeNull()
+    await showMore(user)
     expect(screen.getByText("Item 41")).toBeTruthy()
-    expect(screen.queryByText("Item 40")).toBeNull()
+    expect(screen.getByText("Item 40")).toBeTruthy()
+    expect(screen.getByText("Odd", { exact: true })).toBeTruthy()
   })
-  test("clamps the current page after data shrinks", async () => {
+  test("shows everything that is left, without Show more, after data shrinks", async () => {
     const user = userEvent.setup()
     const result = render(<Browser />)
-    await user.click(screen.getByRole("button", { name: "3" }))
+    await showMore(user)
     result.rerender(
       <FormpipeMantineProvider>
         <Browser data={items.slice(0, 3)} />
@@ -139,12 +161,13 @@ describe("collection browsing", () => {
     )
     expect(screen.getByText("Item 1")).toBeTruthy()
     expect(screen.getByText("Item 3")).toBeTruthy()
+    expect(screen.queryByRole("button", { name: /^Show more/ })).toBeNull()
   })
-  test("keeps selections across filtering, view changes and pagination", async () => {
+  test("keeps selections across filtering, view changes and showing more", async () => {
     const user = userEvent.setup()
     const Selection: FC = () => {
       const [selected, setSelected] = useState(["item-1"])
-      const collection = useCollection({ label: "definitions", items, ...namedCollection, pageSize: 20 })
+      const collection = useCollection({ label: "definitions", items: [items[0], items[1], items[40]], ...namedCollection, batchSize: 2 })
       const renderItem = (item: (typeof items)[number]) => (
         <CheckboxCard
           label={item.label}
@@ -160,7 +183,6 @@ describe("collection browsing", () => {
             rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
           />
           <CollectionLayout {...collection} renderGridItem={renderItem} renderListItem={renderItem} />
-          <CollectionPagination {...collection} />
         </>
       )
     }
@@ -172,7 +194,8 @@ describe("collection browsing", () => {
     expect(screen.getByLabelText("Selection").textContent).toBe("item-1,item-41")
     await user.click(screen.getByRole("button", { name: "Clear definitions filter" }))
     expect(screen.getByRole("checkbox", { name: "Item 1-CheckboxCard" }).getAttribute("aria-checked")).toBe("true")
-    await user.click(screen.getByRole("button", { name: "3" }))
+    expect(screen.queryByRole("checkbox", { name: "Item 41-CheckboxCard" })).toBeNull()
+    await showMore(user)
     expect(screen.getByRole("checkbox", { name: "Item 41-CheckboxCard" }).getAttribute("aria-checked")).toBe("true")
   })
   test.each(["grid", "list"] as const)("hiding view controls keeps the controller's %s view", async (defaultView) => {

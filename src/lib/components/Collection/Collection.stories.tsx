@@ -7,7 +7,7 @@ import { FC, useState } from "react"
 import { expect, fireEvent, userEvent, waitFor, within } from "storybook/test"
 import { ActionCard, ActionCardProps } from "../ActionCard/ActionCard"
 import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
-import { CollectionLayout, CollectionPagination } from "./Collection"
+import { CollectionLayout } from "./Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "./CollectionControls"
 import { CollectionOptions, useCollection } from "../../hooks/useCollection"
 import { COLLECTION_PREFERENCES_STORAGE_KEY } from "../../hooks/useCollectionPreferencesStorage"
@@ -121,25 +121,25 @@ const dashboardItemRenderers = {
 }
 
 type BasicExampleProps = Pick<CollectionOptions<ExampleDashboardItem>, "availableViews" | "availableDensities"> & {
-  pageSize?: number
+  batchSize?: number
   data?: ExampleDashboardItem[]
   defaultView?: CollectionView
 }
 
 /**
- * A page owns one controller and composes controls, item renderers and pagination.
- * @param pageSize - Optional page size; omitted collections show every match.
+ * A page owns one controller and composes controls and item renderers; the layout offers Show more itself.
+ * @param batchSize - Optional number of items shown initially and added by each Show more; defaults to 100.
  * @param data - Example source data; defaults to the standard configurations.
  * @param defaultView - Initial presentation; defaults to list.
  * @param availableViews - Allowed views; defaults to both.
  * @param availableDensities - Allowed densities; defaults to both.
  */
-const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultView = "list", availableViews, availableDensities }) => {
+const BasicExample: FC<BasicExampleProps> = ({ batchSize, data = items, defaultView = "list", availableViews, availableDensities }) => {
   const collection = useCollection({
     label: "configurations",
     items: data,
     ...namedCollection,
-    pageSize,
+    batchSize,
     defaultView,
     availableViews,
     availableDensities,
@@ -152,7 +152,6 @@ const BasicExample: FC<BasicExampleProps> = ({ pageSize, data = items, defaultVi
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
       <CollectionLayout {...collection} {...dashboardItemRenderers} />
-      <CollectionPagination {...collection} />
     </Stack>
   )
 }
@@ -199,12 +198,12 @@ export const Basic: Story = {
 }
 
 export const ListDensity: Story = {
-  args: { pageSize: 6 },
+  args: { batchSize: 6 },
   parameters: {
     docs: {
       description: {
         story:
-          "List density switches between Regular and Compact without changing the current page. Both renderers receive density as their second argument and forward it to the item component to reduce spacing and hide supporting text.",
+          "List density switches between Regular and Compact without hiding items already revealed. Both renderers receive density as their second argument and forward it to the item component to reduce spacing and hide supporting text.",
       },
     },
   },
@@ -230,12 +229,12 @@ export const ListDensity: Story = {
   //   await userEvent.keyboard("{Escape}")
   //   await expect(row).toHaveAttribute("data-density", "regular")
   //   await expect(canvas.getByText("configuration-3", { exact: true })).toBeVisible()
-  //   await expect(canvas.getByText("Showing 1–6 of 24")).toBeVisible()
+  //   await expect(canvas.getByText("Showing 6 of 24 configurations")).toBeVisible()
   // },
 }
 
 export const GridDensity: Story = {
-  args: { pageSize: 6, defaultView: "grid" },
+  args: { batchSize: 6, defaultView: "grid" },
   parameters: {
     docs: {
       description: {
@@ -247,31 +246,34 @@ export const GridDensity: Story = {
   play: ListDensity.play,
 }
 
-export const Paginated: Story = {
-  args: { pageSize: 6 },
+export const ShowMore: Story = {
+  args: { batchSize: 6 },
   parameters: {
     docs: {
       description: {
-        story: "Pagination is opt-in. The entire collection is filtered and sorted before selecting a page; changes to the query reset to page one.",
+        story:
+          "Collections reveal matches in batches of 100 by default; this example uses batchSize: 6. The entire collection is filtered and sorted first. Show more adds a batch below the items already shown, and changes to the query, sort or grouping return to the first batch.",
       },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
-    await userEvent.click(canvas.getByRole("button", { name: "4" }))
-    await expect(canvas.getByText("Showing 19–24 of 24")).toBeVisible()
+    await expect(canvas.getByText("Showing 6 of 24 configurations")).toBeVisible()
+    await userEvent.click(canvas.getByRole("button", { name: "Show more (18 remaining)" }))
+    await expect(canvas.getByText("Showing 12 of 24 configurations")).toBeVisible()
+    await expect(canvas.getByText("Invoice download 3")).toBeVisible()
     await userEvent.type(canvas.getByRole("textbox", { name: "Filter configurations" }), "configuration-1")
-    await expect(canvas.getByText("Showing 1–6 of 11")).toBeVisible()
+    await expect(canvas.getByText("Showing 6 of 11 configurations")).toBeVisible()
   },
 }
 
 /** Declares group labels and membership once; the controller and layout handle the rest. */
-const GroupedExample: FC<BasicExampleProps> = ({ pageSize }) => {
+const GroupedExample: FC<BasicExampleProps> = ({ batchSize }) => {
   const collection = useCollection({
     label: "configurations",
     items,
     ...namedCollection,
-    pageSize,
+    batchSize,
     groupings: [
       {
         value: "type",
@@ -293,7 +295,6 @@ const GroupedExample: FC<BasicExampleProps> = ({ pageSize }) => {
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
       <CollectionLayout {...collection} {...dashboardItemRenderers} />
-      <CollectionPagination {...collection} />
     </Stack>
   )
 }
@@ -339,36 +340,36 @@ export const OptionalGrouping: Story = {
   },
 }
 
-export const GroupedPagination: Story = {
-  render: () => <GroupedExample pageSize={6} />,
+export const GroupedShowMore: Story = {
+  render: () => <GroupedExample batchSize={6} />,
   parameters: {
     docs: {
       description: {
         story:
-          "Pages count items across the whole collection. A group can span pages, with its heading repeated where needed. Page two crosses from Searches into Uploads; page three crosses from Uploads into Downloads.",
+          "Batches count items across the whole collection, in group order. A group can be partly shown until more is revealed, and later groups appear as their first items are reached. The second batch finishes Searches and starts Uploads; the third finishes Uploads and starts Downloads.",
       },
     },
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
+    const showMore = () => userEvent.click(canvas.getByRole("button", { name: /^Show more/ }))
     await expect(canvas.getByText("Searches", { exact: true })).toBeVisible()
     await expect(canvas.queryByText("Uploads", { exact: true })).not.toBeInTheDocument()
-    await userEvent.click(canvas.getByRole("button", { name: "2" }))
-    await expect(canvas.getByText("Showing 7–12 of 24")).toBeVisible()
+    await showMore()
+    await expect(canvas.getByText("Showing 12 of 24 configurations")).toBeVisible()
     await expect(canvas.getByText("Searches", { exact: true })).toBeVisible()
     await expect(canvas.getByText("Uploads", { exact: true })).toBeVisible()
+    await expect(canvas.getByText("Invoice search 1")).toBeVisible()
     await expect(canvas.getByText("Invoice search 19")).toBeVisible()
     await expect(canvas.getByText("Invoice upload 2")).toBeVisible()
-    await expect(canvas.queryByText("Invoice search 1")).not.toBeInTheDocument()
-    await userEvent.click(canvas.getByRole("button", { name: "3" }))
-    await expect(canvas.queryByText("Searches", { exact: true })).not.toBeInTheDocument()
-    await expect(canvas.getByText("Uploads", { exact: true })).toBeVisible()
+    await expect(canvas.queryByText("Downloads", { exact: true })).not.toBeInTheDocument()
+    await showMore()
     await expect(canvas.getByText("Downloads", { exact: true })).toBeVisible()
     await expect(canvas.getByText("Invoice download 3")).toBeVisible()
-    await userEvent.click(canvas.getByRole("button", { name: "4" }))
-    await expect(canvas.queryByText("Uploads", { exact: true })).not.toBeInTheDocument()
-    await expect(canvas.getByText("Downloads", { exact: true })).toBeVisible()
+    await expect(canvas.queryByText("Invoice download 24")).not.toBeInTheDocument()
+    await showMore()
     await expect(canvas.getByText("Invoice download 24")).toBeVisible()
+    await expect(canvas.queryByRole("button", { name: /^Show more/ })).not.toBeInTheDocument()
   },
 }
 
@@ -421,10 +422,10 @@ export const DetachedHeaderFilter: Story = {
   },
 }
 
-/** Selection remains outside the collection so filtering and pagination do not discard it. */
+/** Selection remains outside the collection so filtering and showing more do not discard it. */
 const SelectionExample: FC = () => {
   const [selected, setSelected] = useState<string[]>([])
-  const collection = useCollection({ label: "configurations", items, ...namedCollection, pageSize: 6 })
+  const collection = useCollection({ label: "configurations", items, ...namedCollection, batchSize: 6 })
   const renderItem = (item: ExampleDashboardItem) => (
     <CheckboxCard
       label={item.label}
@@ -441,14 +442,15 @@ const SelectionExample: FC = () => {
         rightSection={[<CollectionDisplayOptions key={"display"} {...collection} />]}
       />
       <CollectionLayout {...collection} renderGridItem={renderItem} renderListItem={renderItem} />
-      <CollectionPagination {...collection} />
     </Stack>
   )
 }
 
 export const WithSelection: Story = {
   render: () => <SelectionExample />,
-  parameters: { docs: { description: { story: "The consumer owns selected IDs. Selection survives filtering, paging and switching between grid and list." } } },
+  parameters: {
+    docs: { description: { story: "The consumer owns selected IDs. Selection survives filtering, showing more and switching between grid and list." } },
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole("checkbox", { name: "Invoice download 3-CheckboxCard" }))
@@ -582,7 +584,7 @@ export const MinimalRows: Story = {
 }
 
 export const CompactOnly: Story = {
-  args: { pageSize: 6, availableDensities: ["compact"] },
+  args: { batchSize: 6, availableDensities: ["compact"] },
   parameters: { docs: { description: { story: 'Set availableDensities: ["compact"] to retain both views while hiding the density selector.' } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -600,11 +602,11 @@ export const CompactOnly: Story = {
 }
 
 export const ListOnly: Story = {
-  args: { pageSize: 6, availableViews: ["list"] },
+  args: { batchSize: 6, availableViews: ["list"] },
 }
 
 export const FixedCompactGrid: Story = {
-  args: { pageSize: 6, availableViews: ["grid"], availableDensities: ["compact"] },
+  args: { batchSize: 6, availableViews: ["grid"], availableDensities: ["compact"] },
 }
 
 type ExampleUser = Pick<UserCardProps, "username" | "fullName" | "isAdmin" | "isDeactivated" | "avatarUrl"> & { groups: string[] }

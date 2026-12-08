@@ -99,7 +99,7 @@ export type { ErrorReferenceData } from "./components/ErrorReference/ErrorRefere
 export type { ToggleButtonOption } from "./components/ToggleButtons/ToggleButtons"
 
 // Collection browsing
-export { CollectionLayout, CollectionPagination, type CollectionLayoutProps, type CollectionPaginationProps } from "./components/Collection/Collection"
+export { CollectionLayout, type CollectionLayoutProps } from "./components/Collection/Collection"
 export {
   CollectionFilter,
   CollectionSortControl,
@@ -126,7 +126,6 @@ export {
   compareCollectionItems,
   matchesCollectionItem,
   filterCollectionTree,
-  clampCollectionPage,
   type CollectionView,
   type CollectionDensity,
   type CollectionSort,
