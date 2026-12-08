@@ -10,6 +10,7 @@ import { CheckboxCard } from "../CheckboxCard/CheckboxCard"
 import { CollectionLayout, CollectionPagination } from "./Collection"
 import { CollectionDisplayOptions, CollectionFilter } from "./CollectionControls"
 import { CollectionOptions, useCollection } from "../../hooks/useCollection"
+import { COLLECTION_PREFERENCES_STORAGE_KEY } from "../../hooks/useCollectionPreferencesStorage"
 import { FormpipeMenuItem } from "../../../global/types"
 import { CollectionDensity, CollectionView, namedCollection } from "../../utils/collection"
 import { ListItem, ListItemProps } from "components/ListItem/ListItem"
@@ -165,9 +166,13 @@ const meta = {
     docs: {
       description: {
         component:
-          "Call useCollection once per page, compose the controls, and supply grid/list item renderers to CollectionLayout. All browsing state resets on unmount. Configure the label once. Rendering, selection and domain actions remain with the caller. Grid mode uses CardGrid container breakpoints. List mode stacks items in a bordered RowGrid. Import the provider stylesheet, RowGrid.css and the styles for the cards and controls you render, including ActionIcon.css and SecondaryActions.css for inline actions.",
+          "Call useCollection once per page, compose the controls, and supply grid/list item renderers to CollectionLayout. Query, sort and page reset on unmount; view, density and grouping are saved to local storage as user preferences, with view and density shared by every collection and grouping remembered per label. Configure the label once. Rendering, selection and domain actions remain with the caller. Grid mode uses CardGrid container breakpoints. List mode stacks items in a bordered RowGrid. Import the provider stylesheet, RowGrid.css and the styles for the cards and controls you render, including ActionIcon.css and SecondaryActions.css for inline actions.",
       },
     },
+  },
+  // Each story starts from its own defaults rather than preferences saved by a previous story.
+  beforeEach: () => {
+    window.localStorage.removeItem(COLLECTION_PREFERENCES_STORAGE_KEY)
   },
 } satisfies Meta<typeof BasicExample>
 

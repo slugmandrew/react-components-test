@@ -1,6 +1,7 @@
 import { act, renderHook } from "@testing-library/react"
 import { afterEach, describe, expect, test, vi } from "vitest"
 import { CollectionOptions, useCollection } from "../../src/lib/hooks/useCollection"
+import { COLLECTION_PREFERENCES_STORAGE_KEY } from "../../src/lib/hooks/useCollectionPreferencesStorage"
 import { namedCollection } from "../../src/lib/utils/collection"
 
 type Item = { name: string; label: string; group: number }
@@ -40,27 +41,96 @@ const options: CollectionOptions<Item> = {
   defaultGroupBy: "group",
 }
 
+const storedPreferences = (): unknown => JSON.parse(window.localStorage.getItem(COLLECTION_PREFERENCES_STORAGE_KEY) ?? "null")
+const storePreferences = (value: unknown) => window.localStorage.setItem(COLLECTION_PREFERENCES_STORAGE_KEY, JSON.stringify(value))
+
 afterEach(() => vi.restoreAllMocks())
 
+describe("useCollection saved preferences", () => {
+  test("saves view, density and grouping in the shared shape and restores them on remount", () => {
+    const first = renderHook(() => useCollection(options))
+    act(() => {
+      first.result.current.setView("grid")
+      first.result.current.setDensity("compact")
+      first.result.current.setGroupBy("reverse-group")
+    })
+    expect(first.result.current).toMatchObject({ view: "grid", density: "compact", groupBy: "reverse-group" })
+    expect(storedPreferences()).toEqual({ defaultView: "grid", defaultDensity: "compact", defaultGroupings: { items: "reverse-group" } })
+    first.unmount()
+    const second = renderHook(() => useCollection(options))
+    expect(second.result.current).toMatchObject({ view: "grid", density: "compact", groupBy: "reverse-group", query: "", page: 1 })
+  })
+
+  test("uses saved preferences on the first render, ahead of the collection defaults", () => {
+    storePreferences({ defaultView: "grid", defaultDensity: "compact", defaultGroupings: { items: "none" } })
+    const views: string[] = []
+    const { result } = renderHook(() => {
+      const collection = useCollection(options)
+      views.push(collection.view)
+      return collection
+    })
+    expect(views[0]).toBe("grid")
+    expect(result.current).toMatchObject({ view: "grid", density: "compact", groupBy: "none" })
+    expect(result.current.groups).toBeUndefined()
+  })
+
+  test("shares view and density across collections but remembers grouping per label", () => {
+    const users = renderHook(() => useCollection({ ...options, label: "users" }))
+    const definitions = renderHook(() => useCollection({ ...options, label: "document definitions", defaultView: "grid" }))
+    act(() => {
+      users.result.current.setView("grid")
+      users.result.current.setDensity("compact")
+      users.result.current.setGroupBy("none")
+    })
+    expect(definitions.result.current).toMatchObject({ view: "grid", density: "compact", groupBy: "group" })
+    act(() => definitions.result.current.setGroupBy("reverse-group"))
+    expect(users.result.current.groupBy).toBe("none")
+    expect(storedPreferences()).toEqual({
+      defaultView: "grid",
+      defaultDensity: "compact",
+      defaultGroupings: { users: "none", "document definitions": "reverse-group" },
+    })
+  })
+
+  test("falls back to what the collection allows without overwriting the saved preference", () => {
+    storePreferences({ defaultView: "grid", defaultDensity: "compact", defaultGroupings: { items: "removed" } })
+    const { result } = renderHook(() => useCollection({ ...options, availableViews: ["list"], availableDensities: ["regular"] }))
+    expect(result.current).toMatchObject({ view: "list", density: "regular", groupBy: "group" })
+    act(() => {
+      result.current.setView("grid")
+      result.current.setDensity("compact")
+    })
+    expect(result.current).toMatchObject({ view: "list", density: "regular" })
+    expect(storedPreferences()).toEqual({ defaultView: "grid", defaultDensity: "compact", defaultGroupings: { items: "removed" } })
+  })
+
+  test.each([
+    ["a null value", null],
+    ["unknown values", { defaultView: "table", defaultDensity: 3, defaultGroupings: { constructor: "removed" } }],
+    ["a label matching an inherited property", { defaultGroupings: {} }],
+  ])("ignores %s in storage", (_, stored) => {
+    storePreferences(stored)
+    const { result } = renderHook(() => useCollection({ ...options, label: "constructor" }))
+    expect(result.current).toMatchObject({ view: "list", density: "regular", groupBy: "group" })
+    act(() => result.current.setGroupBy("reverse-group"))
+    expect(result.current.groupBy).toBe("reverse-group")
+  })
+})
+
 describe("useCollection lifecycle", () => {
-  test("keeps all browsing state local, retains it on rerender and resets it on remount without storage", () => {
-    const read = vi.spyOn(Storage.prototype, "getItem")
-    const write = vi.spyOn(Storage.prototype, "setItem")
+  test("keeps query, sort and page local, retains them on rerender and resets them on remount", () => {
     const first = renderHook((props) => useCollection(props), { initialProps: options })
     act(() => {
       first.result.current.setQuery("item")
       first.result.current.setSort("desc")
-      first.result.current.setView("grid")
-      first.result.current.setGroupBy("reverse-group")
     })
     act(() => first.result.current.setPage(2))
-    first.rerender({ ...options, label: "renamed items", items: [...items], defaultView: "grid", defaultGroupBy: "none" })
-    expect(first.result.current).toMatchObject({ query: "item", sort: "desc", view: "grid", groupBy: "reverse-group", page: 2, label: "renamed items" })
+    first.rerender({ ...options, items: [...items] })
+    expect(first.result.current).toMatchObject({ query: "item", sort: "desc", page: 2 })
     first.unmount()
     const second = renderHook(() => useCollection(options))
     expect(second.result.current).toMatchObject({ query: "", sort: "asc", view: "list", groupBy: "group", page: 1 })
-    expect(read).not.toHaveBeenCalled()
-    expect(write).not.toHaveBeenCalled()
+    expect(storedPreferences()).toEqual({})
   })
 
   test("keeps two mounted controllers independent", () => {
@@ -301,7 +371,7 @@ describe("derived collection groups", () => {
   })
 })
 
-test("density defaults to regular and changes without resetting browsing state", () => {
+test("density defaults to regular, changes without resetting browsing state and outlives a remount", () => {
   const { result, rerender, unmount } = renderHook((props) => useCollection(props), { initialProps: options })
   expect(result.current.density).toBe("regular")
   act(() => {
@@ -318,7 +388,7 @@ test("density defaults to regular and changes without resetting browsing state",
   expect(result.current).toMatchObject({ density: "regular", page: 2 })
   unmount()
   const next = renderHook(() => useCollection({ ...options, defaultDensity: "compact" }))
-  expect(next.result.current.density).toBe("compact")
+  expect(next.result.current.density).toBe("regular")
 })
 
 describe("collection presentation choices", () => {

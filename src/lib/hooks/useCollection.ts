@@ -8,6 +8,7 @@ import {
   compareCollectionItems,
   matchesCollectionItem,
 } from "../utils/collection"
+import { useCollectionPreferencesStorage } from "./useCollectionPreferencesStorage"
 
 export type CollectionGroupDefinition = {
   key: string
@@ -47,6 +48,9 @@ export type CollectionState = {
   groupBy: string
 }
 
+type CollectionBrowsingState = Pick<CollectionState, "query" | "sort" | "page">
+type CollectionDefaults = Pick<CollectionState, "view" | "density" | "groupBy">
+
 export type CollectionController<T> = CollectionState & {
   availableViews: readonly CollectionView[]
   availableDensities: readonly CollectionDensity[]
@@ -74,8 +78,13 @@ export type CollectionController<T> = CollectionState & {
  * Single state owner for one collection surface. Pass this returned controller to every
  * control and renderer; do not call the hook again for a detached header or popover.
  * Filters, groups and sorts the full collection before selecting a global page.
- * All state is local to this hook and resets on unmount. Defaults are read only on mount.
- * Changing the data or label does not create a new collection; remount the page to reset it.
+ * Query, sort and page are local to this hook and reset on unmount.
+ * View, density and grouping are user preferences saved to local storage, so they survive remounts
+ * and reloads and stay in step across mounted collections and browser tabs. View and density are
+ * one preference shared by every collection; grouping is remembered per collection label, so
+ * collections sharing a label share a grouping preference. A saved preference takes precedence
+ * over the matching default; restrict availableViews or availableDensities to force a presentation.
+ * Defaults are read only on mount. Changing the data does not create a new collection.
  *
  * @param options - Collection label, data, accessors and presentation defaults.
  * @param options.label - Plural display label shared by filters, controls and result feedback.
@@ -86,10 +95,10 @@ export type CollectionController<T> = CollectionState & {
  * @param options.availableViews - Allowed views; defaults to ["grid", "list"]. Must contain at least one choice.
  * @param options.availableDensities - Allowed densities; defaults to ["regular", "compact"]. Must contain at least one choice.
  * A single choice fixes that setting and hides its control. Unavailable setter requests are ignored.
- * If the selected value is unavailable, the first allowed choice is used. Restrictions apply on every render;
- * the previous selection is remembered if it becomes available again.
- * @param options.defaultView - Initial preferred view; defaults to grid, falling back to the first allowed view.
- * @param options.defaultDensity - Initial item density shared by both views; defaults to regular. Density changes retain the current page.
+ * If the saved value is unavailable, the default is used, falling back to the first allowed choice. Restrictions apply on every render;
+ * the saved selection is used again if it becomes available.
+ * @param options.defaultView - View used until the user saves a preference; defaults to grid, falling back to the first allowed view.
+ * @param options.defaultDensity - Item density used until the user saves a preference; defaults to regular. Density changes retain the current page.
  * @param options.pageSize - Positive page size; omit to return every matching item.
  * @param options.groupings - Selectable grouping schemes with unique values and display labels.
  * "none" is reserved for the flat collection. Each scheme declares groups with unique string keys
@@ -97,7 +106,8 @@ export type CollectionController<T> = CollectionState & {
  * Label sorting applies within groups; reversing it never reverses group order.
  * getGroupKey must return a declared key. Unknown keys and duplicate group keys throw configuration
  * errors. Declare a catch-all group explicitly when the domain needs one.
- * @param options.defaultGroupBy - Initial grouping value; defaults to "none". Unknown values are ignored.
+ * @param options.defaultGroupBy - Grouping used until the user saves a choice for this label, including "none";
+ * defaults to "none". Unknown values are ignored, and a saved grouping that is no longer offered falls back to this default.
  * @returns Shared controller containing current page items, all filtered/ordered items, counts,
  * state and setters. groups contains only nonempty partitions of the current page, or undefined
  * when grouping is off. Each group's count covers all matching items in that group across pages.
@@ -119,20 +129,20 @@ export function useCollection<T>({
   defaultGroupBy = "none",
   ...accessors
 }: CollectionOptions<T>): CollectionController<T> {
-  const [state, setState] = useState<CollectionState>({
-    query: "",
-    sort: "asc",
-    view: defaultView,
-    density: defaultDensity,
-    page: 1,
-    groupBy: defaultGroupBy,
-  })
+  const [state, setState] = useState<CollectionBrowsingState>({ query: "", sort: "asc", page: 1 })
+  const [defaults] = useState<CollectionDefaults>({ view: defaultView, density: defaultDensity, groupBy: defaultGroupBy })
+  const [preferences, setPreferences] = useCollectionPreferencesStorage()
   const firstView = availableViews[0]
   const firstDensity = availableDensities[0]
   if (!firstView || !firstDensity) throw new Error("Collection must allow at least one view and one density.")
-  const view = availableViews.includes(state.view) ? state.view : firstView
-  const density = availableDensities.includes(state.density) ? state.density : firstDensity
-  const grouping = state.groupBy === "none" ? undefined : groupings.find((group) => group.value === state.groupBy)
+  // A saved preference wins when this collection allows it, then the collection default, then the first allowed choice.
+  const view = [preferences.defaultView, defaults.view].find((choice) => choice && availableViews.includes(choice)) ?? firstView
+  const density = [preferences.defaultDensity, defaults.density].find((choice) => choice && availableDensities.includes(choice)) ?? firstDensity
+  const isGroupingChoice = (value: unknown): value is string => value === "none" || groupings.some((group) => group.value === value)
+  // Own-property lookup: labels are arbitrary strings and must not resolve to Object.prototype members.
+  const savedGroupBy = preferences.defaultGroupings && Object.hasOwn(preferences.defaultGroupings, label) ? preferences.defaultGroupings[label] : undefined
+  const preferredGroupBy = isGroupingChoice(savedGroupBy) ? savedGroupBy : defaults.groupBy
+  const grouping = preferredGroupBy === "none" ? undefined : groupings.find((group) => group.value === preferredGroupBy)
   const groupBy = grouping?.value ?? "none"
   const { getLabel, getId, getSearchText } = accessors
   const { filteredItems, allGroups } = useMemo(() => {
@@ -193,9 +203,17 @@ export function useCollection<T>({
     pages: pageSize ? Math.ceil(filteredItems.length / pageSize) : 1,
     setQuery: (query: string) => setState((current) => ({ ...current, query, page: 1 })),
     setSort: (sort: CollectionSort) => setState((current) => ({ ...current, sort, page: 1 })),
-    setGroupBy: (next: string) => setState((current) => ({ ...current, groupBy: groupings.some((group) => group.value === next) ? next : "none", page: 1 })),
-    setView: (view: CollectionView) => setState((current) => (availableViews.includes(view) ? { ...current, view } : current)),
-    setDensity: (density: CollectionDensity) => setState((current) => (availableDensities.includes(density) ? { ...current, density } : current)),
+    setGroupBy: (next: string) => {
+      const groupBy = groupings.some((group) => group.value === next) ? next : "none"
+      setPreferences((current) => ({ ...current, defaultGroupings: { ...current.defaultGroupings, [label]: groupBy } }))
+      setState((current) => ({ ...current, page: 1 }))
+    },
+    setView: (next: CollectionView) => {
+      if (availableViews.includes(next)) setPreferences((current) => ({ ...current, defaultView: next }))
+    },
+    setDensity: (next: CollectionDensity) => {
+      if (availableDensities.includes(next)) setPreferences((current) => ({ ...current, defaultDensity: next }))
+    },
     setPage: (next: number) => setState((current) => ({ ...current, page: pageSize ? clampCollectionPage(next, filteredItems.length, pageSize) : 1 })),
     matches: (item: T) => matchesCollectionItem(item, state.query, accessors),
     compare: (a: T, b: T) => compareCollectionItems(a, b, accessors, state.sort),
