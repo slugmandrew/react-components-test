@@ -1,10 +1,14 @@
 import { Meta, StoryObj } from "@storybook/react-vite"
 import { ActionCard, ActionCardProps } from "./ActionCard"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
-import { Avatar, Group, Stack } from "@mantine/core"
+import { Avatar, Box, Divider, Group, Stack } from "@mantine/core"
 import { iconControl } from "../../../storybook/mixins"
 import React from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
+import { CardSectionTitle } from "../CardSectionTitle/CardSectionTitle"
+import { FeatureStatus } from "../FeatureStatus/FeatureStatus"
+import { ItemDescription } from "../ItemDescription/ItemDescription"
+import { ItemStat, ItemStatGroup } from "../ItemStat/ItemStat"
 
 const meta = {
   title: "Lasernet/Cards/ActionCard",
@@ -92,6 +96,96 @@ export const RegularCard: Story = {
     await userEvent.click(canvas.getByTestId("CardAction-Edit"))
     await expect(args.secondaryActions?.[0].onClick).toHaveBeenCalledOnce()
     await expect(args.onClick).toHaveBeenCalledOnce()
+  },
+}
+
+export const ArchiveDashboard: Story = {
+  globals: { viewport: { value: "smallLaptop" } },
+  render: () => {
+    const documentCount = (
+      <ItemStatGroup icon={"file"} minWidth={200}>
+        <ItemStat stat={1} label={"document definition"} />
+      </ItemStatGroup>
+    )
+    return (
+      <Box maw={"60rem"}>
+        <CardGrid>
+          <ActionCard
+            {...RegularCard.args}
+            itemText={"All documents"}
+            icon={"magnifying-glass"}
+            accentColor={"blue"}
+            details={
+              <Stack pt={"md"}>
+                <ItemDescription>{null}</ItemDescription>
+                {documentCount}
+                <ItemStatGroup icon={"key"}>
+                  <ItemStat stat={10} label={"query keys"} />
+                  <ItemStat stat={9} label={"result keys"} />
+                  <ItemStat stat={0} label={"editable keys"} />
+                </ItemStatGroup>
+                <FeatureStatus icon={"eye"} label={"Shows visible documents"} enabled showLabel />
+                <Divider />
+                <CardSectionTitle color={"blue"}>Available Features</CardSectionTitle>
+                <Group>
+                  <FeatureStatus icon={"file-circle-plus"} label={"Auto-add document definitions"} enabled={false} />
+                  <FeatureStatus icon={"clock-rotate-left"} label={"View history"} enabled />
+                  <FeatureStatus icon={"download"} label={"Download files"} enabled />
+                  <FeatureStatus icon={"file-pen"} label={"Replace files"} enabled />
+                  <FeatureStatus icon={"share"} label={"Share files"} enabled={false} />
+                  <FeatureStatus icon={"eye-slash"} label={"Hide documents"} enabled />
+                </Group>
+              </Stack>
+            }
+          />
+          <ActionCard
+            {...RegularCard.args}
+            itemText={"Standard Document Upload"}
+            icon={"upload"}
+            accentColor={"brown"}
+            details={
+              <Stack pt={"md"}>
+                <ItemDescription>Default document upload for Standard Document</ItemDescription>
+                {documentCount}
+                <ItemStatGroup icon={"key"}>
+                  <ItemStat stat={6} label={"input keys"} />
+                </ItemStatGroup>
+                <Divider />
+                <CardSectionTitle color={"brown"}>Permitted File Types</CardSectionTitle>
+                <Group>
+                  <FeatureStatus icon={"file-pdf"} label={"PDF"} enabled />
+                  <FeatureStatus icon={"image"} label={"Image"} enabled />
+                  <FeatureStatus icon={"file-word"} label={"Word"} enabled />
+                  <FeatureStatus icon={"file-excel"} label={"Excel"} enabled />
+                  <FeatureStatus icon={"files"} label={"Any other filetype"} enabled />
+                  <FeatureStatus icon={"file-circle-question"} label={"Custom"} enabled={false} />
+                </Group>
+              </Stack>
+            }
+          />
+        </CardGrid>
+      </Box>
+    )
+  },
+  play: async ({ canvasElement }) => {
+    await document.fonts.ready
+    const canvas = within(canvasElement)
+    const search = canvas.getByTestId("ActionCard-All documents")
+    const upload = canvas.getByTestId("ActionCard-Standard Document Upload")
+    const searchBounds = search.getBoundingClientRect()
+    const uploadBounds = upload.getBoundingClientRect()
+    expect(uploadBounds.left).toBeGreaterThan(searchBounds.right)
+    expect(uploadBounds.top).toBeCloseTo(searchBounds.top, 0)
+    expect(uploadBounds.height).toBeCloseTo(searchBounds.height, 0)
+
+    const searchDescription = within(search).getByText("No description")
+    const uploadDescription = within(upload).getByText("Default document upload for Standard Document")
+    expect(uploadDescription.getBoundingClientRect().top).toBeCloseTo(searchDescription.getBoundingClientRect().top, 0)
+
+    const actions = { name: "Card actions" }
+    const searchActions = within(search).getByRole("group", actions)
+    const uploadActions = within(upload).getByRole("group", actions)
+    expect(uploadActions.getBoundingClientRect().bottom).toBeCloseTo(searchActions.getBoundingClientRect().bottom, 0)
   },
 }
 

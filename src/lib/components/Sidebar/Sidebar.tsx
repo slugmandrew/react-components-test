@@ -47,7 +47,7 @@ type SidebarItemProps<T> = Pick<SidebarProps<T>, "activePath" | "LinkComponent" 
 function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropName, onNavigate, activeItemId, setActiveItemId, footer }: SidebarItemProps<T>) {
   const children = footer ? undefined : item.subItems
   const hasChildren = Boolean(children?.length)
-  const destination = item.path
+  const destination = item.path ?? children?.[0]?.path
   const isLink = Boolean(destination)
   const current = matchesPath(activePath, item.path, footer)
   const childActive = children?.some((child) => matchesPath(activePath, child.path, true)) ?? false
@@ -117,9 +117,14 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
         if (isLink) onNavigate()
       }}
       onKeyDown={(event) => {
+        if (event.key === " " && item.path && !hasChildren) {
+          event.preventDefault()
+          event.currentTarget.click()
+          return
+        }
         if (!hasChildren) return
         if (expanded) {
-          if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "Enter" || (event.key === " " && isLink)) {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft" || event.key === "Enter" || event.key === " ") {
             event.preventDefault()
             const nextOpened = event.key === "Enter" || event.key === " " ? !opened : event.key === "ArrowRight"
             setOpened(nextOpened)
@@ -197,6 +202,12 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
                   data-testid={`${child.label}-popover-menu-item`}
                   disabled={!child.path}
                   onClick={onNavigate}
+                  onKeyDown={(event) => {
+                    if (event.key === " ") {
+                      event.preventDefault()
+                      event.currentTarget.click()
+                    }
+                  }}
                   renderRoot={child.path ? (props) => <LinkComponent {...({ [linkPropName]: child.path } as T)} {...props} /> : undefined}>
                   <Text size="sm" px="sm">
                     {child.label}
@@ -240,6 +251,12 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
                 tabIndex={opened ? undefined : -1}
                 disabled={!child.path}
                 onClick={onNavigate}
+                onKeyDown={(event) => {
+                  if (event.key === " ") {
+                    event.preventDefault()
+                    event.currentTarget.click()
+                  }
+                }}
                 renderRoot={child.path ? (props) => <LinkComponent {...({ [linkPropName]: child.path } as T)} {...props} /> : undefined}
               />
             ))}
@@ -256,7 +273,7 @@ function SidebarItem<T>({ item, expanded, activePath, LinkComponent, linkPropNam
  * Collapsed menus fade on entry/exit; switching rail buttons immediately removes the previous panel.
  * Navigation closes the mobile drawer. The supplied link component owns routing.
  *
- * @param items - Sections with a path navigate to it; pathless sections with children act as submenu disclosure controls.
+ * @param items - Sections navigate to their own path, or to their first sub-item when no path is provided.
  * @param activePath - Current route used to highlight matching sections and descendants.
  * @param LinkComponent - Router link component that accepts the destination prop and standard anchor props.
  * @param linkPropName - Destination prop name on LinkComponent, for example href or to.
@@ -293,7 +310,8 @@ export const Sidebar = <T,>({ items, activePath, LinkComponent, linkPropName, bo
             aria-expanded={desktopExpanded}
             onMouseEnter={() => setActiveItemId(null)}
             onFocus={() => setActiveItemId(null)}
-            onClick={() => setDesktopExpanded((value) => !value)}>
+            onClick={() => setDesktopExpanded((value) => !value)}
+            onKeyDown={(e) => (e.key === "Enter" || e.key === " " ? setActiveItemId(null) : undefined)}>
             <Icon name={desktopExpanded ? "arrow-left-from-line" : "arrow-right-from-line"} />
           </ActionIcon>
         </Tooltip>

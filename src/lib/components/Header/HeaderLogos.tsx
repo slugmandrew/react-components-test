@@ -35,7 +35,7 @@ export const HeaderLogos: FC<HeaderLogoProps> = ({ customConfig, title }) => {
 
   return (
     <Group gap={5} wrap={"nowrap"} style={isMobile ? undefined : { cursor: "pointer" }}>
-      {showCustomerLogo && customConfig ? (
+      {!isMobile && showCustomerLogo && customConfig ? (
         <Image pl={"xs"} src={activeLogoSrc} h={30} w={"auto"} fit={"contain"} alt={customConfig.logoAlt} onError={() => setFailedLogoSrc(activeLogoSrc)} />
       ) : (
         <>

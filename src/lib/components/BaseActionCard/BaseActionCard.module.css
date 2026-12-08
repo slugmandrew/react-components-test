@@ -37,6 +37,10 @@
 .bottomSection {
   grid-row: 2;
   margin-bottom: var(--card-padding);
+  align-self: start;
+}
+
+.root[data-density="compact"] .bottomSection {
   align-self: end;
 }
 
