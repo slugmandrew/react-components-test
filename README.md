@@ -118,7 +118,7 @@ Each component accepts only the fields it consumes as direct props, plus its own
 Selection, permissions, actions and group headings stay with the page.
 
 ```tsx
-const collection = useCollection({ label: "users", items: users, ...userCollection, pageSize: 20 })
+const collection = useCollection({ label: "users", items: users, ...userCollection })
 
 return (
   <>
@@ -132,7 +132,6 @@ return (
       renderGridItem={(user) => <UserCard {...user} />}
       renderListItem={(user) => <UserCollectionRow {...user} />}
     />
-    <CollectionPagination {...collection} />
   </>
 )
 ```
@@ -150,9 +149,15 @@ Active and featured states expose data attributes for caller styling; disabled a
 Import the provider and rendered cards/controls' styles (including `ActionIcon.css` for row actions); rows need no dedicated stylesheet.
 `CardGrid` and `Stack` use the Mantine styles supplied by the provider; no Collection or CardGrid stylesheet is required.
 
-Query, sort, view, page and grouping reset on unmount. Grouping happens before pagination,
-with group order independent of sort direction. Empty data clamps the page to one, including
-during asynchronous refreshes; keep previous items while loading to retain the page.
+Collections are not paginated. `CollectionLayout` shows the first 100 matches and, while more remain,
+a “Showing x of y” summary and a Show more button that adds the next 100 below; pass `batchSize` to
+`useCollection` to change the batch. Query, sort and grouping changes return to the first batch.
+Query, sort and the revealed items reset on unmount. View, density and grouping are user preferences saved to
+local storage under `lasernet-collection-preferences`: view and density are shared by every collection,
+grouping is remembered per `label`. A saved preference takes precedence over `defaultView`,
+`defaultDensity` and `defaultGroupBy`; restrict `availableViews` or `availableDensities` to force a presentation.
+Grouping happens before batches are revealed,
+with group order independent of sort direction, so a group can be partly shown until more is revealed.
 See the Collection stories for grouping, detached controls and caller-owned selection.
 
 ### Document previews

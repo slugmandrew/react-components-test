@@ -3,9 +3,10 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 
-/** runs a cleanup after each test case */
+/** runs a cleanup after each test case, including preferences saved to local storage */
 afterEach(() => {
   cleanup()
+  window.localStorage.clear()
 });
 
 /** Prevents "TypeError: window.matchMedia" on Mantine components that use window.matchMedia. https://github.com/vitest-dev/vitest/issues/821#issuecomment-1046954558 */

@@ -1,29 +1,35 @@
-import { Box, Group, Pagination, Stack, Text } from "@mantine/core"
+import { Box, Stack, Text } from "@mantine/core"
 import { Button } from "../Button/Button"
 import { MessageBox } from "../MessageBox/MessageBox"
 import { CollectionController, CollectionGroup } from "../../hooks/useCollection"
 import { CollectionDensity } from "../../utils/collection"
-import { FC, Fragment, Key, ReactElement, ReactNode } from "react"
+import { FC, Fragment, Key, ReactElement, ReactNode, useEffect, useRef } from "react"
 import { CardGrid } from "../CardGrid/CardGrid"
 import { RowGrid } from "../RowGrid/RowGrid"
 import { SectionHeading } from "components/SectionHeading/SectionHeading"
 
 type CollectionFeedbackProps = Pick<CollectionController<unknown>, "label" | "query" | "setQuery" | "count" | "total">
 
-export type CollectionPaginationProps = Pick<CollectionController<unknown>, "page" | "pageSize" | "pages" | "count" | "setPage">
+type CollectionShowMoreProps = Pick<CollectionController<unknown>, "label" | "count" | "remaining" | "showMore">
 
-export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "view" | "label" | "query" | "setQuery" | "count" | "total"> & {
-  getKey: (item: T) => Key
-  renderGridItem: (item: T, density: CollectionDensity) => ReactNode
-  renderListItem: (item: T, density: CollectionDensity) => ReactNode
-  density?: CollectionDensity
-  groups?: CollectionGroup<T>[]
-  renderGroupHeader?: (group: CollectionGroup<T>) => ReactNode
-}
+export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "view" | "label" | "query" | "setQuery" | "count" | "total"> &
+  Partial<Pick<CollectionController<T>, "remaining" | "showMore">> & {
+    getKey: (item: T) => Key
+    renderGridItem: (item: T, density: CollectionDensity) => ReactNode
+    renderListItem: (item: T, density: CollectionDensity) => ReactNode
+    density?: CollectionDensity
+    groups?: CollectionGroup<T>[]
+    renderGroupHeader?: (group: CollectionGroup<T>) => ReactNode
+  }
 
 /**
- * Displays the current page from `useCollection`. Spread the same controller into the layout,
- * controls and pagination so they share the query, view and page.
+ * Displays the revealed items from `useCollection`. Spread the same controller into the layout
+ * and controls so they share the query, view and revealed items.
+ *
+ * Large collections are revealed in batches. While matches remain hidden, a Show more button
+ * and a "Showing x of y" summary follow the results; nothing else is needed from the page.
+ * The summary is announced politely as it changes, and focus moves to the results when the
+ * button is used for the last time, so keyboard focus is never lost with it.
  *
  * Grid view uses `CardGrid` columns that respond to the container width. List view stacks items
  * in a bordered, gapless `RowGrid`. Import `@formpipe/react-components/RowGrid.css` for its border
@@ -33,7 +39,7 @@ export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "
  * even while searching. A search with zero matches offers a Clear filter button. Place any
  * creation action alongside the layout.
  *
- * @param items - Filtered and ordered items on the current page, used when `groups` is omitted.
+ * @param items - Filtered and ordered items revealed so far, used when `groups` is omitted.
  * @param view - Selects the grid or list renderer for every visible item.
  * @param density - Second argument to the active renderer. Defaults to `"regular"`. Forward it
  * to components such as `ActionCard` or `ListItem` with `density={density}` to apply the setting.
@@ -41,14 +47,16 @@ export type CollectionLayoutProps<T> = Pick<CollectionController<T>, "items" | "
  * @param label - Plural collection name used in counts and empty messages.
  * @param query - Current filter text. A nonblank query enables feedback for a nonempty source.
  * @param setQuery - Called with an empty string when the user selects Clear filter.
- * @param count - Number of matching items across all pages and groups.
+ * @param count - Number of matching items across all groups, revealed or not.
  * @param total - Number of source items before filtering.
+ * @param remaining - Number of matching items not yet revealed. Show more is hidden when zero or omitted.
+ * @param showMore - Reveals the next batch. Show more is hidden when omitted.
  * @param getKey - Returns a stable, unique React key for each item. The controller supplies its `getId` accessor.
  * @param renderGridItem - Renders an item in grid view.
  * @param renderListItem - Renders an item in list view.
- * @param groups - Current-page groups in display order. Each group with visible items gets its own heading and grid or list.
+ * @param groups - Groups of revealed items in display order. Each group with visible items gets its own heading and grid or list.
  * @param renderGroupHeader - Replaces the default `SectionHeading`, which shows the group label.
- * Receives the group key, label, current-page items and count of all matches in that group across pages.
+ * Receives the group key, label, revealed items and count of all matches in that group.
  */
 export const CollectionLayout = <T,>({
   items,
@@ -59,12 +67,21 @@ export const CollectionLayout = <T,>({
   setQuery,
   count,
   total,
+  remaining = 0,
+  showMore,
   getKey,
   renderGridItem,
   renderListItem,
   groups,
   renderGroupHeader,
 }: CollectionLayoutProps<T>): ReactElement => {
+  const results = useRef<HTMLDivElement>(null)
+  const revealing = useRef(false)
+  // The button unmounts with the last batch; move focus to the results rather than losing it to the page.
+  useEffect(() => {
+    if (revealing.current && !remaining) results.current?.focus({ preventScroll: true })
+    revealing.current = false
+  }, [remaining])
   const renderItems = (visibleItems: T[]) => {
     const content = visibleItems.map((item) => (
       <Fragment key={getKey(item)}>{view === "grid" ? renderGridItem(item, density) : renderListItem(item, density)}</Fragment>
@@ -72,7 +89,7 @@ export const CollectionLayout = <T,>({
     return view === "grid" ? <CardGrid>{content}</CardGrid> : <RowGrid bordered>{content}</RowGrid>
   }
   return (
-    <Stack>
+    <Stack ref={results} tabIndex={-1} style={{ outline: "none" }}>
       <CollectionFeedback label={label} query={query} setQuery={setQuery} count={count} total={total} />
       {total === 0 ? (
         <Text size={"sm"} c={"dimmed"}>
@@ -91,31 +108,40 @@ export const CollectionLayout = <T,>({
               ))
           : renderItems(items))
       )}
+      {showMore && remaining > 0 && (
+        <CollectionShowMore
+          label={label}
+          count={count}
+          remaining={remaining}
+          showMore={() => {
+            revealing.current = true
+            showMore()
+          }}
+        />
+      )}
     </Stack>
   )
 }
 
 /**
- * Shows the one-based range of visible items and a page selector when the collection spans
- * multiple pages. Grouped collections use one selector for the whole collection.
+ * Summarises how many matches are revealed and offers the next batch. One control serves the
+ * whole collection, including grouped results.
  *
- * @param page - Current one-based page, already clamped by `useCollection`.
- * @param pageSize - Maximum items per page. Omit to hide pagination.
- * @param pages - Number of pages of matching items. The selector and range are hidden for fewer than two pages.
- * @param count - Total matches across all pages, used to cap the last visible item number.
- * @param setPage - Called with the one-based page selected by the user.
+ * @param label - Plural collection name used in the summary.
+ * @param count - Number of matching items, revealed or not.
+ * @param remaining - Number of matching items not yet revealed.
+ * @param showMore - Called when the user asks for the next batch.
  */
-export const CollectionPagination: FC<CollectionPaginationProps> = ({ page, pageSize, pages, count, setPage }) => {
-  if (!pageSize || pages < 2) return null
-  return (
-    <Group justify={"space-between"} mt={"md"}>
-      <Text size={"sm"} c={"dimmed"}>
-        Showing {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, count)} of {count}
-      </Text>
-      <Pagination size={"md"} gap={4} siblings={0} value={page} total={pages} onChange={setPage} aria-label={"Collection pages"} />
-    </Group>
-  )
-}
+const CollectionShowMore: FC<CollectionShowMoreProps> = ({ label, count, remaining, showMore }) => (
+  <Stack align={"center"} gap={"sm"} mt={"md"}>
+    <Text size={"sm"} c={"dimmed"} aria-live={"polite"}>
+      Showing {count - remaining} of {count} {label}
+    </Text>
+    <Button variant={"outline"} onClick={showMore}>
+      Show more ({remaining} remaining)
+    </Button>
+  </Stack>
+)
 
 /**
  * Announces the filtered count in a polite live region for a nonempty source and a nonblank query.
@@ -124,7 +150,7 @@ export const CollectionPagination: FC<CollectionPaginationProps> = ({ page, page
  * @param label - Plural collection name used in the count and message.
  * @param query - Current filter text. Leading and trailing whitespace are ignored when checking for a blank query.
  * @param setQuery - Called with an empty string to clear the filter.
- * @param count - Number of matching items across all pages and groups.
+ * @param count - Number of matching items across all groups, revealed or not.
  * @param total - Number of source items before filtering.
  */
 const CollectionFeedback: FC<CollectionFeedbackProps> = ({ label, query, setQuery, count, total }) => {

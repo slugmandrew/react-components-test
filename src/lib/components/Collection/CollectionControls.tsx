@@ -58,10 +58,10 @@ export const CollectionFilter: FC<CollectionFilterProps> = ({ label, query, setQ
 }
 
 /**
- * Selects ascending or descending label order and resets pagination through the controller.
+ * Selects ascending or descending label order and returns to the first batch of results through the controller.
  * @param label - Plural collection label used for the accessible name.
  * @param sort - Current label sort direction.
- * @param setSort - Updates the sort direction; the collection controller resets pagination.
+ * @param setSort - Updates the sort direction; the collection controller returns to the first batch of results.
  * @param sortLabel - Name of the sorted field; defaults to "Label".
  */
 export const CollectionSortControl: FC<CollectionSortControlProps> = ({ label, sort, setSort, sortLabel = "Label" }) => (
@@ -84,7 +84,7 @@ export const CollectionSortControl: FC<CollectionSortControlProps> = ({ label, s
  * Switches grid/list presentation. Hides when fewer than two distinct views are available.
  * @param label - Plural collection label used for the accessible group name.
  * @param view - Current effective grid/list view.
- * @param setView - Updates the view without resetting pagination.
+ * @param setView - Updates the view without hiding results already revealed.
  * @param availableViews - Allowed views from the controller; defaults to both.
  */
 export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, view, setView, availableViews = ["grid", "list"] }) => {
@@ -115,7 +115,7 @@ export const CollectionViewControl: FC<CollectionViewControlProps> = ({ label, v
 }
 
 /**
- * Switches item density without resetting pagination. Hides when fewer than two distinct densities are available.
+ * Switches item density without hiding results already revealed. Hides when fewer than two distinct densities are available.
  * @param label - Plural collection label used for accessible names.
  * @param density - Current effective item density.
  * @param setDensity - Updates density for both grid and list renderers.
@@ -152,7 +152,7 @@ export const CollectionDensityControl: FC<CollectionDensityControlProps> = ({ la
  * @param view - Current effective grid/list view.
  * @param setView - Updates the view.
  * @param density - Current item density, shared by grid and list views. Available even when the view switcher is hidden.
- * @param setDensity - Updates item density without resetting the current page.
+ * @param setDensity - Updates item density without hiding results already revealed.
  * @param groupBy - Current grouping value, or "none".
  * @param groupings - Available grouping values and labels; definitions and membership stay in the controller.
  * @param setGroupBy - Selects a grouping value, or "none" to disable selectable grouping.

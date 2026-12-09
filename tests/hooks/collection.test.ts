@@ -1,11 +1,4 @@
-import {
-  clampCollectionPage,
-  compareCollectionItems,
-  filterCollectionTree,
-  matchesCollectionItem,
-  namedCollection,
-  userCollection,
-} from "../../src/lib/utils/collection"
+import { compareCollectionItems, filterCollectionTree, matchesCollectionItem, namedCollection, userCollection } from "../../src/lib/utils/collection"
 import { describe, expect, test } from "vitest"
 
 describe("collection presentation", () => {
@@ -34,15 +27,6 @@ describe("collection presentation", () => {
   test("matches a user's full name as well as username", () => {
     expect(matchesCollectionItem({ username: "jsmith", fullName: "Jane Smith" }, "jane", userCollection)).toBe(true)
     expect(matchesCollectionItem({ username: "jsmith" }, "JSMITH", userCollection)).toBe(true)
-  })
-  test.each([
-    [0, 41, 20, 1],
-    [3, 41, 20, 3],
-    [4, 41, 20, 3],
-    [3, 20, 20, 1],
-    [3, 0, 20, 1],
-  ])("clamps page %s for %s items of size %s to %s", (page, count, size, expected) => {
-    expect(clampCollectionPage(page, count, size)).toBe(expected)
   })
   test("retains ancestor context without retaining unrelated siblings or mutating the full tree", () => {
     type Node = { label: string; children: Node[] }
